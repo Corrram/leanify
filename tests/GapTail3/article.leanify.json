@@ -575,7 +575,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapTail3",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapTail3.Proofs",
  "definitions": [],
  "claims":
@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ 0<s\\Rightarrow (\\forall t\\in \\mathbb{R},\\ t=\\operatorname{gaussNorm}(y)(z)(s)\\Rightarrow t=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }0<s,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{gaussNorm}(y)(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -609,7 +609,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 1\\le s\\Rightarrow \\operatorname{IsSeparableContraction}(y)(s)(z)\\Rightarrow \\operatorname{IsSeparableContraction}(y)(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 1\\le s,\\ \\operatorname{IsSeparableContraction}(y)(s)(z)\\Rightarrow \\operatorname{IsSeparableContraction}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -632,7 +632,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 1\\le z\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=\\operatorname{degree}(y)(z)\\Rightarrow s=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 1\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{degree}(y)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -654,7 +654,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\land \\operatorname{NormalizationMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ z=\\operatorname{divRadical}(y)\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\land \\operatorname{NormalizationMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{divRadical}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -677,7 +677,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\land \\operatorname{NormalizationMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z=\\mu(y)\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\land \\operatorname{NormalizationMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\mu(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -700,7 +700,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ a=\\star(z)(s)(t)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\star(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -723,7 +723,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ a=\\star(z)(s)(t)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\star(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -745,7 +745,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ z(t,a)\\Leftrightarrow \\operatorname{mulFiber}(y)(t)(a))\\Rightarrow (\\forall s\\in X,\\ \\top\\Leftrightarrow \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)\\Leftrightarrow \\operatorname{mulFiber}(y)(s)(t)),\\ \\forall s\\in X,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -767,7 +767,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ z(t,a)\\Leftrightarrow \\operatorname{addFiber}(y)(t)(a))\\Rightarrow (\\forall s\\in X,\\ \\top\\Leftrightarrow \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)\\Leftrightarrow \\operatorname{addFiber}(y)(s)(t)),\\ \\forall s\\in X,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -789,7 +789,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsBoundedSMul}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{IsBoundedSMul}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -812,7 +812,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{TopologicalSpace.SeparableSpace}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in X,\\ z=\\operatorname{denseSeq}(y)\\Rightarrow z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{TopologicalSpace.SeparableSpace}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in X\\text{ with }z=\\operatorname{denseSeq}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -834,7 +834,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{CWComplex}(y)\\Rightarrow \\operatorname{CWComplex}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CWComplex}(y),\\ \\operatorname{CWComplex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -856,7 +856,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{RelCWComplex}(y)(z)\\Rightarrow \\operatorname{RelCWComplex}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{RelCWComplex}(y)(z),\\ \\operatorname{RelCWComplex}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -878,7 +878,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)(z)\\Rightarrow \\operatorname{Finite}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y)(z),\\ \\operatorname{Finite}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -900,7 +900,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{FiniteType}(y)(z)\\Rightarrow \\operatorname{FiniteType}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{FiniteType}(y)(z),\\ \\operatorname{FiniteType}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -922,7 +922,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{FiniteDimensional}(y)(z)\\Rightarrow \\operatorname{FiniteDimensional}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{FiniteDimensional}(y)(z),\\ \\operatorname{FiniteDimensional}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

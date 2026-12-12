@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredAnalyticnumbertheory1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredAnalyticnumbertheory1.Proofs",
  "definitions": [],
  "claims":
@@ -42,7 +42,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ 2\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\sum_{t=2}^{\\lfloor x\\rfloor}\\begin{cases}1&t\\in \\mathbb{Z}\\land 2\\le t\\land (\\forall a\\in \\mathbb{R},\\ \\forall b\\in \\mathbb{R},\\ (a\\in \\mathbb{N}\\land b\\in \\mathbb{N})\\land a\\,b=t\\Rightarrow a=1\\lor b=1)\\\\0&\\text{otherwise}\\end{cases}\\,\\log(t)\\Rightarrow y=y)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }2\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\sum_{s=2}^{\\lfloor x\\rfloor}\\begin{cases}1&s\\in \\mathbb{Z}\\land 2\\le s\\land (\\forall t\\in \\mathbb{R},\\ \\forall a\\in \\mathbb{R}\\text{ with }(t\\in \\mathbb{N}\\land a\\in \\mathbb{N})\\land t\\,a=s,\\ t=1\\lor a=1)\\\\0&\\text{otherwise}\\end{cases}\\,\\log(s),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",

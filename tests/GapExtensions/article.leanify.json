@@ -930,7 +930,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "GapExtensions",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapExtensions.Proofs",
  "definitions": [],
  "claims":
@@ -942,7 +942,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{Normal}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{Normal}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -964,7 +964,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{Algebra.IsSeparable}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{Algebra.IsSeparable}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -986,7 +986,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{Normal}(X)(Y)\\land \\operatorname{Algebra.IsSeparable}(X)(Y)\\Rightarrow \\operatorname{IsGalois}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{Normal}(X)(Y)\\land \\operatorname{Algebra.IsSeparable}(X)(Y)\\Rightarrow \\operatorname{IsGalois}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1008,7 +1008,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{Normal}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\land \\operatorname{IsGalois}(X)(Y)\\Rightarrow \\operatorname{Normal}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1030,7 +1030,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsIntegral}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{Integral}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsIntegral}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Integral}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1052,7 +1052,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsSeparable}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{SeparableElement}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsSeparable}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{SeparableElement}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1074,7 +1074,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\operatorname{Algebra.IsIntegral}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\operatorname{Algebra.IsIntegral}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1096,7 +1096,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\operatorname{Algebra.IsIntegral}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\operatorname{Algebra.IsIntegral}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1118,7 +1118,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsPurelyInseparable}(X)(Y)\\Rightarrow \\operatorname{Algebra.IsIntegral}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsPurelyInseparable}(X)(Y)\\Rightarrow \\operatorname{Algebra.IsIntegral}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1140,7 +1140,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FinitePresentation}(X)(Y)\\Rightarrow \\operatorname{Algebra.FiniteType}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FinitePresentation}(X)(Y)\\Rightarrow \\operatorname{Algebra.FiniteType}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1162,7 +1162,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FiniteType}(X)(Y)\\Rightarrow \\operatorname{Algebra.FiniteType}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FiniteType}(X)(Y)\\Rightarrow \\operatorname{Algebra.FiniteType}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1184,7 +1184,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FiniteType}(X)(Y)\\Rightarrow \\operatorname{Algebra.EssFiniteType}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FiniteType}(X)(Y)\\Rightarrow \\operatorname{Algebra.EssFiniteType}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1206,7 +1206,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Etale}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallyEtale}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Etale}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallyEtale}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1228,7 +1228,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Smooth}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallySmooth}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Smooth}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallySmooth}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1250,7 +1250,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Unramified}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallyUnramified}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Unramified}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallyUnramified}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1272,7 +1272,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Unramified}(X)(Y)\\Rightarrow \\operatorname{Algebra.FiniteType}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Unramified}(X)(Y)\\Rightarrow \\operatorname{Algebra.FiniteType}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1294,7 +1294,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FormallyEtale}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallySmooth}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FormallyEtale}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallySmooth}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1316,7 +1316,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FormallyEtale}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallyUnramified}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.FormallyEtale}(X)(Y)\\Rightarrow \\operatorname{Algebra.FormallyUnramified}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1338,7 +1338,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Etale}(X)(Y)\\Rightarrow \\operatorname{Algebra.Smooth}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Etale}(X)(Y)\\Rightarrow \\operatorname{Algebra.Smooth}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1360,7 +1360,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.QuasiFinite}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z\\,1=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.QuasiFinite}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z\\,1=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1382,7 +1382,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Transcendental}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.Transcendental}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1404,7 +1404,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z\\,1=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z\\,1=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1426,7 +1426,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ z\\,s=s\\,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ z\\,s=s\\,z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1449,7 +1449,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.IsTorsionFree}(X)(Y)\\land \\operatorname{IsAlgClosure}(X)(Y)\\Rightarrow \\operatorname{IsAlgClosed}(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Module.IsTorsionFree}(X)(Y)\\land \\operatorname{IsAlgClosure}(X)(Y)\\Rightarrow \\operatorname{IsAlgClosed}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1471,7 +1471,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsSepClosure}(X)(Y)\\Rightarrow \\operatorname{IsSepClosed}(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsSepClosure}(X)(Y)\\Rightarrow \\operatorname{IsSepClosed}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1493,14 +1493,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow 0\\le \\operatorname{sepdeg}(Y,X))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow 0\\le \\operatorname{sepdeg}(Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapExtensions.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (L : Type) [inst_1 : Field L] [inst_2 : Algebra K L], 0 ≤ Leanify.Types.finSepDegreeOf L K",
+   "∀ (K : Type) [inst : Field K] (L : Type) [inst_1 : Field L] [inst_2 : Algebra K L], 0 ≤ finSepDegreeOf L K",
    "justification": "GapExtensions.Proofs.proof25",
    "index": 25,
    "hypothesesOf": 25,
@@ -1515,14 +1515,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow 0\\le \\operatorname{insepdeg}(Y,X))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow 0\\le \\operatorname{insepdeg}(Y,X)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapExtensions.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (L : Type) [inst_1 : Field L] [inst_2 : Algebra K L],\n  0 ≤ Leanify.Types.finInsepDegreeOf L K",
+   "∀ (K : Type) [inst : Field K] (L : Type) [inst_1 : Field L] [inst_2 : Algebra K L], 0 ≤ finInsepDegreeOf L K",
    "justification": "GapExtensions.Proofs.proof26",
    "index": 26,
    "hypothesesOf": 25,
@@ -1537,7 +1537,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{HopfAlgebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z\\,1=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{HopfAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z\\,1=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1559,7 +1559,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\land \\operatorname{Coalgebra.IsCocomm}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\land \\operatorname{Coalgebra.IsCocomm}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1581,7 +1581,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{GroupLike}(z)\\Rightarrow z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\text{ with }\\operatorname{GroupLike}(z),\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",

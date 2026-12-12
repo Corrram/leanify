@@ -276,7 +276,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapSortKN4",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapSortKN4.Proofs",
  "definitions": [],
  "claims":
@@ -288,14 +288,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ t=\\operatorname{monomial}(s)(z)\\Rightarrow \\operatorname{coeff}(t)(s)=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }t=\\operatorname{monomial}(s)(z),\\ \\operatorname{coeff}(t)(s)=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKN4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (a : R) (m : Leanify.Types.KNMultiIndex X) (p : MvPolynomial X R),\n  p = (MvPolynomial.monomial m) a → p.coeff m = a",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (a : R) (m : KNMultiIndex X) (p : MvPolynomial X R),\n  p = (MvPolynomial.monomial m) a → p.coeff m = a",
    "justification": "GapSortKN4.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{Finite}(\\operatorname{vars}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{Finite}(\\operatorname{vars}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -331,14 +331,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\neg (\\operatorname{coeff}(z)(s)=0)\\Rightarrow \\operatorname{coeffs}(z)(\\operatorname{coeff}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y)\\text{ with }\\neg (\\operatorname{coeff}(z)(s)=0),\\ \\operatorname{coeffs}(z)(\\operatorname{coeff}(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKN4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (p : MvPolynomial X R) (m : Leanify.Types.KNMultiIndex X),\n  ¬p.coeff m = 0 → p.coeff m ∈ p.coeffs",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (p : MvPolynomial X R) (m : KNMultiIndex X),\n  ¬p.coeff m = 0 → p.coeff m ∈ p.coeffs",
    "justification": "GapSortKN4.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -353,14 +353,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\neg (\\operatorname{coeff}(z)(s)=0)\\Rightarrow \\operatorname{support}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y)\\text{ with }\\neg (\\operatorname{coeff}(z)(s)=0),\\ \\operatorname{support}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKN4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (p : MvPolynomial X R) (m : Leanify.Types.KNMultiIndex X),\n  ¬p.coeff m = 0 → m ∈ p.support",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (p : MvPolynomial X R) (m : KNMultiIndex X), ¬p.coeff m = 0 → m ∈ p.support",
    "justification": "GapSortKN4.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 2,
@@ -375,7 +375,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{X}(z)((t\\in X\\mapsto \\top))\\Rightarrow \\operatorname{IsHomogeneous}(1)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{X}(z)(t\\mapsto \\top),\\ \\operatorname{IsHomogeneous}(1)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -397,7 +397,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in Y,\\ \\operatorname{degreeOf}(z)(s)\\le \\operatorname{totalDegree}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in Y,\\ \\operatorname{degreeOf}(z)(s)\\le \\operatorname{totalDegree}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -419,14 +419,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall t\\in \\operatorname{KNMultiIndex}(Y),\\ s=\\operatorname{modMonomial}(z)(t)\\Rightarrow \\operatorname{coeff}(s)(t)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall t\\in \\operatorname{KNMultiIndex}(Y)\\text{ with }s=\\operatorname{modMonomial}(z)(t),\\ \\operatorname{coeff}(s)(t)=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKN4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (p q : MvPolynomial X R) (m : Leanify.Types.KNMultiIndex X),\n  q = p.modMonomial m → q.coeff m = 0",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (p q : MvPolynomial X R) (m : KNMultiIndex X),\n  q = p.modMonomial m → q.coeff m = 0",
    "justification": "GapSortKN4.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,
@@ -441,14 +441,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall b\\in \\operatorname{MvPolynomial}(Y)(X),\\ a=\\operatorname{C}(z)((p\\in Y\\mapsto \\top))\\Rightarrow b=\\operatorname{pderiv}(s)(a)\\Rightarrow \\operatorname{coeff}(b)(t)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall b\\in \\operatorname{MvPolynomial}(Y)(X),\\ a=\\operatorname{C}(z)(p\\mapsto \\top)\\Rightarrow b=\\operatorname{pderiv}(s)(a)\\Rightarrow \\operatorname{coeff}(b)(t)=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKN4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (a : R) (i : X) (m : Leanify.Types.KNMultiIndex X) (p q : MvPolynomial X R),\n  p = MvPolynomial.C a → q = (MvPolynomial.pderiv i) p → q.coeff m = 0",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (a : R) (i : X) (m : KNMultiIndex X) (p q : MvPolynomial X R),\n  p = MvPolynomial.C a → q = (MvPolynomial.pderiv i) p → q.coeff m = 0",
    "justification": "GapSortKN4.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -463,7 +463,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{C}(z)((t\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{IsSymmetric}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(t\\mapsto \\top),\\ \\operatorname{IsSymmetric}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -485,7 +485,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{C}(z)((t\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{card}(\\operatorname{degrees}(s))=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(t\\mapsto \\top),\\ \\operatorname{card}(\\operatorname{degrees}(s))=0",
    "rank": 0,
    "premises": [],
    "note": "",

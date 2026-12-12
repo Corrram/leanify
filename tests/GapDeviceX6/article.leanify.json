@@ -406,7 +406,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapDeviceX6",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceX6.Proofs",
  "definitions": [],
  "claims":
@@ -419,7 +419,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\land \\operatorname{Infinite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(s\\in X\\mapsto \\top)}(y)\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=\\operatorname{Ideal.absNorm}(y)\\Rightarrow z=1\\Rightarrow y(1)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDedekindDomain}(X)\\land \\operatorname{Infinite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{Ideal.absNorm}(y),\\ z=1\\Rightarrow y(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -437,19 +437,19 @@
    "status": "companion",
    "sentence": 3,
    "satisfiable":
-   "∃ K inst L inst_1 M inst_2 s,\n  (isInt s ∧ 1 ≤ s) ∧\n    ∃ t,\n      Leanify.Types.IsRingHom t ∧\n        ∃ a, Leanify.Types.IsRingHom a ∧ (∃ ψ, ⇑ψ = t ∧ IsPRadical ψ ⌊s⌋₊) ∧ ∃ ψ, ⇑ψ = a ∧ IsPRadical ψ ⌊s⌋₊",
+   "∃ K inst L inst_1 M inst_2 s,\n  (isInt s ∧ 1 ≤ s) ∧\n    ∃ t, IsRingHom t ∧ ∃ a, IsRingHom a ∧ (∃ ψ, ⇑ψ = t ∧ IsPRadical ψ ⌊s⌋₊) ∧ ∃ ψ, ⇑ψ = a ∧ IsPRadical ψ ⌊s⌋₊",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 1\\le s\\Rightarrow (\\forall t\\in X\\to Y,\\ \\operatorname{RingHom}(t)\\Rightarrow (\\forall a\\in Y\\to Z,\\ \\operatorname{RingHom}(a)\\Rightarrow \\operatorname{IsPRadical}(s)(t)\\land \\operatorname{IsPRadical}(s)(a)\\Rightarrow \\operatorname{IsPRadical}(s)((b\\in X\\mapsto a(t(b)))))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 1\\le s,\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{RingHom}(t),\\ \\forall a\\in Y\\to Z\\text{ with }\\operatorname{RingHom}(a),\\ \\operatorname{IsPRadical}(s)(t)\\land \\operatorname{IsPRadical}(s)(a)\\Rightarrow \\operatorname{IsPRadical}(s)(b\\mapsto a(t(b)))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX6.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : CommRing K] (L : Type) [inst_1 : CommRing L] (M : Type) [inst_2 : CommRing M] (p : ℝ),\n  isInt p ∧ 1 ≤ p →\n    ∀ (f : K → L),\n      Leanify.Types.IsRingHom f →\n        ∀ (g : L → M),\n          Leanify.Types.IsRingHom g →\n            ((∃ ψ, ⇑ψ = f ∧ IsPRadical ψ ⌊p⌋₊) ∧ ∃ ψ, ⇑ψ = g ∧ IsPRadical ψ ⌊p⌋₊) → ∃ ψ, ⇑ψ = g ∘ f ∧ IsPRadical ψ ⌊p⌋₊",
+   "∀ (K : Type) [inst : CommRing K] (L : Type) [inst_1 : CommRing L] (M : Type) [inst_2 : CommRing M] (p : ℝ),\n  isInt p ∧ 1 ≤ p →\n    ∀ (f : K → L),\n      IsRingHom f →\n        ∀ (g : L → M),\n          IsRingHom g →\n            ((∃ ψ, ⇑ψ = f ∧ IsPRadical ψ ⌊p⌋₊) ∧ ∃ ψ, ⇑ψ = g ∧ IsPRadical ψ ⌊p⌋₊) → ∃ ψ, ⇑ψ = g ∘ f ∧ IsPRadical ψ ⌊p⌋₊",
    "justification": "GapDeviceX6.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -459,20 +459,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 5,
-   "satisfiable":
-   "∃ F inst I z s t, t.Finite ∧ ((Lagrange.interpolate (Leanify.Types.finsetOf t) z) s).Monic",
+   "satisfiable": "∃ F inst I z s t, t.Finite ∧ ((Lagrange.interpolate (finsetOf t) z) s).Monic",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Finite}(t)\\Rightarrow \\operatorname{Monic}(\\operatorname{Lagrange.interpolate}(s)(z)(t))\\Rightarrow \\operatorname{Monic}(\\operatorname{Lagrange.interpolate}(s)(z)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(t),\\ \\operatorname{Monic}(\\operatorname{Lagrange.interpolate}(s)(z)(t))\\Rightarrow \\operatorname{Monic}(\\operatorname{Lagrange.interpolate}(s)(z)(t))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX6.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (F : Type) [inst : Field F] (I : Type) (v r : I → F) (A : Set I),\n  A.Finite →\n    ((Lagrange.interpolate (Leanify.Types.finsetOf A) v) r).Monic →\n      ((Lagrange.interpolate (Leanify.Types.finsetOf A) v) r).Monic",
+   "∀ (F : Type) [inst : Field F] (I : Type) (v r : I → F) (A : Set I),\n  A.Finite → ((Lagrange.interpolate (finsetOf A) v) r).Monic → ((Lagrange.interpolate (finsetOf A) v) r).Monic",
    "justification": "GapDeviceX6.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -487,7 +486,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\operatorname{Monic}(\\operatorname{sumIDeriv}(y))\\Rightarrow \\operatorname{Monic}(\\operatorname{sumIDeriv}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{Monic}(\\operatorname{sumIDeriv}(y)),\\ \\operatorname{Monic}(\\operatorname{sumIDeriv}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -510,7 +509,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsIntegral}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X,\\ t=\\operatorname{Algebra.normalizedTrace}(z)\\Rightarrow (\\forall a\\in X,\\ a=\\operatorname{Algebra.normalizedTrace}(s)\\Rightarrow (\\forall b\\in X,\\ b=\\operatorname{Algebra.normalizedTrace}(z+s)\\Rightarrow b=t+a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{CharZero}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsIntegral}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{Algebra.normalizedTrace}(z),\\ \\forall a\\in X\\text{ with }a=\\operatorname{Algebra.normalizedTrace}(s),\\ \\forall b\\in X\\text{ with }b=\\operatorname{Algebra.normalizedTrace}(z+s),\\ b=t+a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -532,7 +531,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{AddChar}(z)\\Rightarrow (\\exists s\\in X,\\ \\neg (z(s)=1))\\Rightarrow \\operatorname{AddChar.IsPrimitive}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{AddChar}(z),\\ (\\exists s\\in X,\\ \\neg (z(s)=1))\\Rightarrow \\operatorname{AddChar.IsPrimitive}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -554,7 +553,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{MulChar}(z)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{MulChar.IsQuadratic}(z)\\Rightarrow z(s)=0\\lor z(s)=1\\lor z(s)+1=0)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MulChar}(z),\\ \\forall s\\in X,\\ \\operatorname{MulChar.IsQuadratic}(z)\\Rightarrow z(s)=0\\lor z(s)=1\\lor z(s)+1=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -572,19 +571,19 @@
    "status": "companion",
    "sentence": 17,
    "satisfiable":
-   "∃ R inst,\n  ∃ (inst_1 : Finite R),\n    ∃ K inst_2 z,\n      (∃ ψ, ⇑ψ = z) ∧\n        ∃ s,\n          (∃ ψ, ⇑ψ = s) ∧\n            ∃ t a,\n              a = Leanify.Types.XAt z (fun χ' => Leanify.Types.XAt s (fun ψ' => gaussSum χ' ψ') 0) 0 ∧\n                ∀ (b : R), (¬z t = 0 ∧ ¬z t = 1) ∧ s b = 1",
+   "∃ R inst,\n  ∃ (inst_1 : Finite R),\n    ∃ K inst_2 z,\n      (∃ ψ, ⇑ψ = z) ∧\n        ∃ s,\n          (∃ ψ, ⇑ψ = s) ∧\n            ∃ t a,\n              a = XAt z (fun χ' => XAt s (fun ψ' => gaussSum χ' ψ') 0) 0 ∧ ∀ (b : R), (¬z t = 0 ∧ ¬z t = 1) ∧ s b = 1",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{MulChar}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\operatorname{AddChar}(s)\\Rightarrow (\\forall t\\in X,\\ \\forall a\\in Y,\\ a=\\operatorname{gaussSum}(z)(s)\\Rightarrow (\\forall b\\in X,\\ (\\neg (z(t)=0)\\land \\neg (z(t)=1))\\land s(b)=1)\\Rightarrow a=0))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MulChar}(z),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{AddChar}(s),\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{gaussSum}(z)(s),\\ (\\forall b\\in X,\\ (\\neg (z(t)=0)\\land \\neg (z(t)=1))\\land s(b)=1)\\Rightarrow a=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX6.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : Finite R] (K : Type) [inst_2 : Field K] (χ : R → K),\n  (∃ ψ, ⇑ψ = χ) →\n    ∀ (ψ : R → K),\n      (∃ ψ_1, ⇑ψ_1 = ψ) →\n        ∀ (a : R) (g : K),\n          g = Leanify.Types.XAt χ (fun χ' => Leanify.Types.XAt ψ (fun ψ' => gaussSum χ' ψ') 0) 0 →\n            (∀ (v7 : R), (¬χ a = 0 ∧ ¬χ a = 1) ∧ ψ v7 = 1) → g = 0",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : Finite R] (K : Type) [inst_2 : Field K] (χ : R → K),\n  (∃ ψ, ⇑ψ = χ) →\n    ∀ (ψ : R → K),\n      (∃ ψ_1, ⇑ψ_1 = ψ) →\n        ∀ (a : R) (g : K),\n          g = XAt χ (fun χ' => XAt ψ (fun ψ' => gaussSum χ' ψ') 0) 0 →\n            (∀ (v7 : R), (¬χ a = 0 ∧ ¬χ a = 1) ∧ ψ v7 = 1) → g = 0",
    "justification": "GapDeviceX6.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -595,19 +594,19 @@
    "status": "companion",
    "sentence": 20,
    "satisfiable":
-   "∃ R inst,\n  ∃ (inst_1 : Finite R),\n    ∃ K inst_2 z,\n      (∃ ψ, ⇑ψ = z) ∧\n        ∃ s,\n          (∃ ψ, ⇑ψ = s) ∧\n            ∃ t,\n              t = Leanify.Types.XAt z (fun χ' => Leanify.Types.XAt s (fun ψ' => jacobiSum χ' ψ') 0) 0 ∧\n                ∃ a, a = Leanify.Types.XAt s (fun χ' => Leanify.Types.XAt z (fun ψ' => jacobiSum χ' ψ') 0) 0",
+   "∃ R inst,\n  ∃ (inst_1 : Finite R),\n    ∃ K inst_2 z,\n      (∃ ψ, ⇑ψ = z) ∧\n        ∃ s,\n          (∃ ψ, ⇑ψ = s) ∧\n            ∃ t,\n              t = XAt z (fun χ' => XAt s (fun ψ' => jacobiSum χ' ψ') 0) 0 ∧\n                ∃ a, a = XAt s (fun χ' => XAt z (fun ψ' => jacobiSum χ' ψ') 0) 0",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{MulChar}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\operatorname{MulChar}(s)\\Rightarrow (\\forall t\\in Y,\\ t=\\operatorname{jacobiSum}(z)(s)\\Rightarrow (\\forall a\\in Y,\\ a=\\operatorname{jacobiSum}(s)(z)\\Rightarrow t=a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{MulChar}(z),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{MulChar}(s),\\ \\forall t\\in Y\\text{ with }t=\\operatorname{jacobiSum}(z)(s),\\ \\forall a\\in Y\\text{ with }a=\\operatorname{jacobiSum}(s)(z),\\ t=a",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX6.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : Finite R] (K : Type) [inst_2 : CommRing K] (χ : R → K),\n  (∃ ψ, ⇑ψ = χ) →\n    ∀ (ψ : R → K),\n      (∃ ψ_1, ⇑ψ_1 = ψ) →\n        ∀ (a : K),\n          a = Leanify.Types.XAt χ (fun χ' => Leanify.Types.XAt ψ (fun ψ' => jacobiSum χ' ψ') 0) 0 →\n            ∀ (b : K), b = Leanify.Types.XAt ψ (fun χ' => Leanify.Types.XAt χ (fun ψ' => jacobiSum χ' ψ') 0) 0 → a = b",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : Finite R] (K : Type) [inst_2 : CommRing K] (χ : R → K),\n  (∃ ψ, ⇑ψ = χ) →\n    ∀ (ψ : R → K),\n      (∃ ψ_1, ⇑ψ_1 = ψ) →\n        ∀ (a : K),\n          a = XAt χ (fun χ' => XAt ψ (fun ψ' => jacobiSum χ' ψ') 0) 0 →\n            ∀ (b : K), b = XAt ψ (fun χ' => XAt χ (fun ψ' => jacobiSum χ' ψ') 0) 0 → a = b",
    "justification": "GapDeviceX6.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -622,7 +621,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{Differential}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ s=\\operatorname{Differential.deriv}(y)\\Rightarrow (\\forall t\\in X,\\ t=\\operatorname{Differential.deriv}(z)\\Rightarrow (\\forall a\\in X,\\ a=\\operatorname{Differential.deriv}(y\\,z)\\Rightarrow a=s\\,z+y\\,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{Differential}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }s=\\operatorname{Differential.deriv}(y),\\ \\forall t\\in X\\text{ with }t=\\operatorname{Differential.deriv}(z),\\ \\forall a\\in X\\text{ with }a=\\operatorname{Differential.deriv}(y\\,z),\\ a=s\\,z+y\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -645,7 +644,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Valuation}(z)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{Valuation.IsUniformizer}(z)(s)\\Rightarrow z(s)<1)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Valuation}(z),\\ \\forall s\\in X\\text{ with }\\operatorname{Valuation.IsUniformizer}(z)(s),\\ z(s)<1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -667,7 +666,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Valuation}(z)\\Rightarrow \\operatorname{Valuation.RankOne}(z)\\Rightarrow \\operatorname{Valuation.RankLeOne}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Valuation}(z),\\ \\operatorname{Valuation.RankOne}(z)\\Rightarrow \\operatorname{Valuation.RankLeOne}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -689,7 +688,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ t=z \\bmod s\\Rightarrow \\operatorname{AbsoluteValue.IsEuclidean}(y)\\land \\neg (s=0)\\Rightarrow y(t)<y(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=z \\bmod s,\\ \\operatorname{AbsoluteValue.IsEuclidean}(y)\\land \\neg (s=0)\\Rightarrow y(t)<y(s)",
    "rank": 0,
    "premises": [],
    "note": "",

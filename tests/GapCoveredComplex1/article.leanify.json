@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCoveredComplex1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredComplex1.Proofs",
  "definitions": [],
  "claims":
@@ -193,7 +193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{R},\\ 0<y\\Rightarrow \\exp(\\frac{2\\,\\pi\\,\\mathrm{i}\\,x}{y})=\\exp(\\frac{2\\,\\pi\\,\\mathrm{i}\\,x}{y})",
+   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y,\\ \\exp(\\frac{2\\,\\pi\\,\\mathrm{i}\\,x}{y})=\\exp(\\frac{2\\,\\pi\\,\\mathrm{i}\\,x}{y})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{C},\\ \\top\\land x\\le \\operatorname{Re}(z)\\land \\operatorname{Re}(z)\\le y\\Rightarrow \\top\\land x\\le \\operatorname{Re}(z)\\land \\operatorname{Re}(z)\\le y",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{C}\\text{ with }\\top\\land x\\le \\operatorname{Re}(z)\\land \\operatorname{Re}(z)\\le y,\\ \\top\\land x\\le \\operatorname{Re}(z)\\land \\operatorname{Re}(z)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{C},\\ \\top\\land x<\\operatorname{Re}(z)\\land \\operatorname{Re}(z)<y\\Rightarrow \\top\\land x<\\operatorname{Re}(z)\\land \\operatorname{Re}(z)<y",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{C}\\text{ with }\\top\\land x<\\operatorname{Re}(z)\\land \\operatorname{Re}(z)<y,\\ \\top\\land x<\\operatorname{Re}(z)\\land \\operatorname{Re}(z)<y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -259,7 +259,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{C},\\ \\top\\land \\lvert y\\rvert<1\\land \\lvert 1-y\\rvert<x\\,(1-\\lvert y\\rvert)\\Rightarrow \\top\\land \\lvert y\\rvert<1\\land \\lvert 1-y\\rvert<x\\,(1-\\lvert y\\rvert)",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{C}\\text{ with }\\top\\land \\lvert y\\rvert<1\\land \\lvert 1-y\\rvert<x\\,(1-\\lvert y\\rvert),\\ \\top\\land \\lvert y\\rvert<1\\land \\lvert 1-y\\rvert<x\\,(1-\\lvert y\\rvert)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -281,7 +281,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{C},\\ \\top\\land \\lvert \\operatorname{Im}(y)\\rvert<x\\,(1-\\operatorname{Re}(y))\\Rightarrow \\top\\land \\lvert \\operatorname{Im}(y)\\rvert<x\\,(1-\\operatorname{Re}(y))",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{C}\\text{ with }\\top\\land \\lvert \\operatorname{Im}(y)\\rvert<x\\,(1-\\operatorname{Re}(y)),\\ \\top\\land \\lvert \\operatorname{Im}(y)\\rvert<x\\,(1-\\operatorname{Re}(y))",
    "rank": 0,
    "premises": [],
    "note": "",

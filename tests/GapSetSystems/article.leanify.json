@@ -562,7 +562,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapSetSystems",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapSetSystems.Proofs",
  "definitions": [],
  "claims":
@@ -574,7 +574,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{IsPartition}(y)\\Rightarrow \\operatorname{IsPartition}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsPartition}(y),\\ \\operatorname{IsPartition}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -595,7 +595,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{IsSetAlgebra}(y)\\Rightarrow \\operatorname{IsSetRing}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSetAlgebra}(y),\\ \\operatorname{IsSetRing}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -617,7 +617,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{IsCompactSystem}(y)\\Rightarrow \\operatorname{IsCompactSystem}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCompactSystem}(y),\\ \\operatorname{IsCompactSystem}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -638,7 +638,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{IsCountablySpanning}(y)\\Rightarrow \\operatorname{IsCountablySpanning}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCountablySpanning}(y),\\ \\operatorname{IsCountablySpanning}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -659,7 +659,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{FiniteInter}(y)\\Rightarrow \\operatorname{FiniteInter}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{FiniteInter}(y),\\ \\operatorname{FiniteInter}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -680,7 +680,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{IsOfFiniteCharacter}(y)\\Rightarrow \\operatorname{IsOfFiniteCharacter}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsOfFiniteCharacter}(y),\\ \\operatorname{IsOfFiniteCharacter}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -702,7 +702,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{IsCoherentWith}(y)\\Rightarrow \\operatorname{IsCoherentWith}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCoherentWith}(y),\\ \\operatorname{IsCoherentWith}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -724,7 +724,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{GenerateMeasurable}(y)(z)\\Rightarrow \\operatorname{GenerateMeasurable}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{GenerateMeasurable}(y)(z),\\ \\operatorname{GenerateMeasurable}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -746,7 +746,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{GenerateOpen}(y)(z)\\Rightarrow \\operatorname{GenerateOpen}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{GenerateOpen}(y)(z),\\ \\operatorname{GenerateOpen}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -768,7 +768,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{GenerateHas}(y)(z)\\Rightarrow \\operatorname{GenerateHas}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{GenerateHas}(y)(z),\\ \\operatorname{GenerateHas}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -790,7 +790,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{GenerateSets}(y)(z)\\Rightarrow \\operatorname{GenerateSets}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{GenerateSets}(y)(z),\\ \\operatorname{GenerateSets}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -812,7 +812,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{CountableGenerateSets}(y)(z)\\Rightarrow \\operatorname{CountableGenerateSets}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CountableGenerateSets}(y)(z),\\ \\operatorname{CountableGenerateSets}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -834,7 +834,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{DirSupClosedOn}(y)(z)\\Rightarrow \\operatorname{DirSupClosedOn}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{DirSupClosedOn}(y)(z),\\ \\operatorname{DirSupClosedOn}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -856,7 +856,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{DirSupInaccOn}(y)(z)\\Rightarrow \\operatorname{DirSupInaccOn}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{DirSupInaccOn}(y)(z),\\ \\operatorname{DirSupInaccOn}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -878,7 +878,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall s\\in X\\to \\mathrm{Prop},\\ y(s)\\Leftrightarrow \\operatorname{irreducibleComponents}((t\\in X\\mapsto \\top))(s))\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Rightarrow y(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{irreducibleComponents}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -901,7 +901,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall s\\in X\\to \\mathrm{Prop},\\ y(s)\\Leftrightarrow \\operatorname{constructibleTopologySubbasis}((t\\in X\\mapsto \\top))(s))\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Rightarrow y(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{constructibleTopologySubbasis}(s\\mapsto \\top)(z)),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",

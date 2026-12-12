@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapNewDevT5",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapNewDevT5.Proofs",
  "definitions": [],
  "claims":
@@ -94,7 +94,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Subgroup}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ t=\\operatorname{Subgroup.IsComplement.rightQuotientEquiv}(s)(z)(y)\\Rightarrow \\operatorname{Complement}(y)(z)\\Rightarrow z(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=\\operatorname{Subgroup.IsComplement.rightQuotientEquiv}(s)(z)(y),\\ \\operatorname{Complement}(y)(z)\\Rightarrow z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -117,7 +117,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(s\\in X\\mapsto \\top)}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ t=\\operatorname{AddSubgroup.IsComplement.rightQuotientEquiv}(s)(z)(y)\\Rightarrow \\operatorname{Complement}(y)(z)\\Rightarrow z(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{z\\mapsto \\top}(y),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=\\operatorname{AddSubgroup.IsComplement.rightQuotientEquiv}(s)(z)(y),\\ \\operatorname{Complement}(y)(z)\\Rightarrow z(t)",
    "rank": 0,
    "premises": [],
    "note": "",

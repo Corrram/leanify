@@ -705,7 +705,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapCalculus2",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCalculus2.Proofs",
  "definitions": [],
  "claims":
@@ -717,7 +717,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\operatorname{MeromorphicNFAt}(z)(s)\\Rightarrow \\operatorname{MeromorphicAt}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\text{ with }\\operatorname{MeromorphicNFAt}(z)(s),\\ \\operatorname{MeromorphicAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -739,7 +739,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{MeromorphicNFOn}(z)(s)\\Rightarrow \\operatorname{MeromorphicNFOn}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MeromorphicNFOn}(z)(s),\\ \\operatorname{MeromorphicNFOn}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -761,7 +761,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ t=\\operatorname{meromorphicTrailingCoeffAt}(z)(s)\\Rightarrow t=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{meromorphicTrailingCoeffAt}(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -783,7 +783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ a=\\operatorname{dslope}(z)(s)(t)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{dslope}(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -805,7 +805,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ t=\\operatorname{analyticOrderNatAt}(z)(s)\\Rightarrow t=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{analyticOrderNatAt}(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -827,7 +827,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ a=\\operatorname{toMeromorphicNFAt}(t)(z)(s)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{toMeromorphicNFAt}(t)(z)(s),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -849,7 +849,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ a=\\operatorname{toMeromorphicNFOn}(t)(z)(s)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{toMeromorphicNFOn}(t)(z)(s),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -871,7 +871,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\operatorname{CPolynomialAt}(s)(t)\\Rightarrow \\operatorname{AnalyticAt}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\text{ with }\\operatorname{CPolynomialAt}(s)(t),\\ \\operatorname{AnalyticAt}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -893,7 +893,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{CPolynomialOn}(s)(t)\\Rightarrow \\operatorname{CPolynomialOn}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{CPolynomialOn}(s)(t),\\ \\operatorname{CPolynomialOn}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -915,7 +915,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\operatorname{IsSymmSndFDerivAt}(s)(t)\\Rightarrow \\operatorname{IsSymmSndFDerivAt}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\text{ with }\\operatorname{IsSymmSndFDerivAt}(s)(t),\\ \\operatorname{IsSymmSndFDerivAt}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -937,7 +937,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ \\operatorname{IsSymmSndFDerivWithinAt}(s)(t)(a)\\Rightarrow \\operatorname{IsSymmSndFDerivWithinAt}(s)(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y\\text{ with }\\operatorname{IsSymmSndFDerivWithinAt}(s)(t)(a),\\ \\operatorname{IsSymmSndFDerivWithinAt}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -959,7 +959,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\operatorname{LineDifferentiableAt}(s)(t)(a)\\Rightarrow \\operatorname{LineDifferentiableAt}(s)(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }\\operatorname{LineDifferentiableAt}(s)(t)(a),\\ \\operatorname{LineDifferentiableAt}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -982,7 +982,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{LineDifferentiableWithinAt}(s)(t)(a)(b)\\Rightarrow \\operatorname{LineDifferentiableWithinAt}(s)(t)(a)(b))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }\\operatorname{LineDifferentiableWithinAt}(s)(t)(a)(b),\\ \\operatorname{LineDifferentiableWithinAt}(s)(t)(a)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1004,7 +1004,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\operatorname{HasLineDerivAt}(s)(t)(a)(b)\\Rightarrow \\operatorname{LineDifferentiableAt}(s)(a)(b))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }\\operatorname{HasLineDerivAt}(s)(t)(a)(b),\\ \\operatorname{LineDifferentiableAt}(s)(a)(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1027,7 +1027,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Z,\\ \\forall b\\in Y,\\ \\forall p\\in Y,\\ \\operatorname{HasLineDerivWithinAt}(s)(a)(t)(b)(p)\\Rightarrow \\operatorname{HasLineDerivWithinAt}(s)(a)(t)(b)(p))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Z,\\ \\forall b\\in Y,\\ \\forall p\\in Y\\text{ with }\\operatorname{HasLineDerivWithinAt}(s)(a)(t)(b)(p),\\ \\operatorname{HasLineDerivWithinAt}(s)(a)(t)(b)(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1050,7 +1050,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\forall p\\in Z,\\ p=\\operatorname{lineDerivWithin}(s)(t)(a)(b)\\Rightarrow p=p)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ \\forall p\\in Z\\text{ with }p=\\operatorname{lineDerivWithin}(s)(t)(a)(b),\\ p=p",
    "rank": 0,
    "premises": [],
    "note": "",

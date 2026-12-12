@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredStructures1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredStructures1.Proofs",
  "definitions": [],
  "claims":
@@ -37,19 +37,19 @@
    "status": "companion",
    "sentence": 1,
    "satisfiable":
-   "∃ x,\n  Leanify.Structures.IsNormedSpace x ∧\n    ∃ x_1,\n      Leanify.Structures.IsNormedSpace x_1 ∧\n        ∃ x_2, Leanify.Structures.BoundedLinearM x_2 ∧ Leanify.Structures.MapSig x x_1 x_2",
+   "∃ x, IsNormedSpace x ∧ ∃ x_1, IsNormedSpace x_1 ∧ ∃ x_2, BoundedLinearM x_2 ∧ MapSig x x_1 x_2",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathrm{El}\\to \\mathrm{Prop},\\ \\operatorname{NormedSpace}(x)\\Rightarrow (\\forall y\\in \\mathrm{El}\\to \\mathrm{Prop},\\ \\operatorname{NormedSpace}(y)\\Rightarrow (\\forall z\\in \\mathrm{Map},\\ \\operatorname{BoundedLinear}(z)\\land z\\colon x\\to y\\Rightarrow \\operatorname{BoundedLinear}(z)))",
+   "\\forall x\\in \\mathrm{El}\\to \\mathrm{Prop}\\text{ with }\\operatorname{NormedSpace}(x),\\ \\forall y\\in \\mathrm{El}\\to \\mathrm{Prop}\\text{ with }\\operatorname{NormedSpace}(y),\\ \\forall z\\in \\mathrm{Map}\\text{ with }\\operatorname{BoundedLinear}(z)\\land z\\colon x\\to y,\\ \\operatorname{BoundedLinear}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCoveredStructures1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (x : Leanify.Structures.El → Prop),\n  Leanify.Structures.IsNormedSpace x →\n    ∀ (x_2 : Leanify.Structures.El → Prop),\n      Leanify.Structures.IsNormedSpace x_2 →\n        ∀ (x_4 : Leanify.Structures.Map),\n          Leanify.Structures.BoundedLinearM x_4 ∧ Leanify.Structures.MapSig x x_2 x_4 →\n            Leanify.Structures.BoundedLinearM x_4",
+   "∀ (x : El → Prop),\n  IsNormedSpace x →\n    ∀ (x_2 : El → Prop), IsNormedSpace x_2 → ∀ (x_4 : Map), BoundedLinearM x_4 ∧ MapSig x x_2 x_4 → BoundedLinearM x_4",
    "justification": "GapCoveredStructures1.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,

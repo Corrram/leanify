@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredSpecial1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredSpecial1.Proofs",
  "definitions": [],
  "claims":
@@ -40,7 +40,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ x=\\frac{1+{5}^{\\frac{1}{2}}}{2}\\Rightarrow x=x",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }x=\\frac{1+{5}^{\\frac{1}{2}}}{2},\\ x=x",
    "rank": 0,
    "premises": [],
    "note": "",

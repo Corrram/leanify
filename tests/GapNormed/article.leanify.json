@@ -770,7 +770,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapNormed",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapNormed.Proofs",
  "definitions": [],
  "claims":
@@ -870,7 +870,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Bornology}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ y(t)\\Rightarrow z(t))\\Rightarrow \\operatorname{Cobounded}(y)\\Rightarrow \\operatorname{Cobounded}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Bornology}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\operatorname{Cobounded}(y)\\Rightarrow \\operatorname{Cobounded}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -955,14 +955,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X,\\ t=\\operatorname{vsub}(z)(s)\\Rightarrow d(z,s)=\\lVert t\\rVert))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Y)\\land \\operatorname{NormedAddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{vsub}(z)(s),\\ d(z,s)=\\lVert t\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapNormed.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (V : Type) [inst : SeminormedAddCommGroup V] (P : Type) [inst_1 : PseudoMetricSpace P] [inst_2 : NormedAddTorsor V P]\n  (p q : P) (v : V), v = p -ᵥ q → dist p q = ‖v‖",
+   "∀ (V : Type) [inst : SeminormedAddCommGroup V] (P : Type) [inst_1 : PseudoMetricSpace P] [inst_2 : NormedAddTorsor V P]\n  (p q : P) (v : V), v = p -ᵥ q → Dist.dist p q = ‖v‖",
    "justification": "GapNormed.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -1021,7 +1021,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpaceable}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y+z\\rVert\\,\\lVert y+z\\rVert+\\lVert y-z\\rVert\\,\\lVert y-z\\rVert=2\\,(\\lVert y\\rVert\\,\\lVert y\\rVert+\\lVert z\\rVert\\,\\lVert z\\rVert))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpaceable}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y+z\\rVert\\,\\lVert y+z\\rVert+\\lVert y-z\\rVert\\,\\lVert y-z\\rVert=2\\,(\\lVert y\\rVert\\,\\lVert y\\rVert+\\lVert z\\rVert\\,\\lVert z\\rVert)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1064,7 +1064,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\land \\operatorname{StarAddMonoid}(X)\\land \\operatorname{NormedStarGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y+z\\rVert\\le \\lVert y\\rVert+\\lVert z\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\land \\operatorname{StarAddMonoid}(X)\\land \\operatorname{NormedStarGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y+z\\rVert\\le \\lVert y\\rVert+\\lVert z\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1087,7 +1087,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{ProperSMul}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{ProperSMul}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1109,14 +1109,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{MulAction.IsMinimal}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{Dense}(\\operatorname{Orb}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{MulAction.IsMinimal}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Dense}(\\operatorname{Orb}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapNormed.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : Group G] (X : Type) [inst_1 : TopologicalSpace X] [inst_2 : MulAction G X]\n  [MulAction.IsMinimal G X] (x : X), Dense (Leanify.Types.orbitOf G x)",
+   "∀ (G : Type) [inst : Group G] (X : Type) [inst_1 : TopologicalSpace X] [inst_2 : MulAction G X]\n  [MulAction.IsMinimal G X] (x : X), Dense (orbitOf G x)",
    "justification": "GapNormed.Proofs.proof15",
    "index": 15,
    "hypothesesOf": 15,
@@ -1131,7 +1131,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{MulAction.IsTopologicallyTransitive}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{MulAction.IsTopologicallyTransitive}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1153,7 +1153,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoEMetricSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{IsIsometricSMul}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoEMetricSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{IsIsometricSMul}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1175,7 +1175,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{ProperlyDiscontinuousSMul}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{ProperlyDiscontinuousSMul}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1198,7 +1198,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{ProperVAdd}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{ProperVAdd}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1220,7 +1220,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{AddAction.IsMinimal}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{AddAction.IsMinimal}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1242,7 +1242,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{AddAction.IsTopologicallyTransitive}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{AddAction.IsTopologicallyTransitive}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1264,7 +1264,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoEMetricSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{IsIsometricVAdd}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoEMetricSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{IsIsometricVAdd}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1286,7 +1286,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{ProperlyDiscontinuousVAdd}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{ProperlyDiscontinuousVAdd}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(z))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -588,7 +588,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapCatOZ8",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCatOZ8.Proofs",
  "definitions": [],
  "claims":
@@ -601,15 +601,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasCoequalizers}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s)\\Rightarrow b\\circ t=b\\circ a\\land \\operatorname{Epi}(b)\\Rightarrow \\operatorname{Epi}((w\\in \\operatorname{ArrowsOf}(X)\\,[b\\circ t=b\\circ w]\\mapsto \\operatorname{CoequalizerDesc}(b)(t)(w))(a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasCoequalizers}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ b\\circ t=b\\circ a\\land \\operatorname{Epi}(b)\\Rightarrow \\operatorname{Epi}((w\\in \\operatorname{ArrowsOf}(X)\\,[b\\circ t=b\\circ w]\\mapsto \\operatorname{CoequalizerDesc}(b)(t)(w))(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] (y z s : C) (t a : y ⟶ z)\n  (b : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t b = CategoryTheory.CategoryStruct.comp a b ∧ CategoryTheory.Epi b →\n    CategoryTheory.CategoryStruct.comp t b = CategoryTheory.CategoryStruct.comp a b",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] (y z s : C) (t a : y ⟶ z) (b : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t b = CategoryTheory.CategoryStruct.comp a b ∧ CategoryTheory.Epi b →\n    CategoryTheory.CategoryStruct.comp t b = CategoryTheory.CategoryStruct.comp a b",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasCoequalizers C] (X Y W : C)\n  (f g : X ⟶ Y) (k : Y ⟶ W)\n  (h : CategoryTheory.CategoryStruct.comp f k = CategoryTheory.CategoryStruct.comp g k ∧ CategoryTheory.Epi k),\n  CategoryTheory.Epi (CategoryTheory.Limits.coequalizer.desc k ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasCoequalizers C] (X Y W : C) (f g : X ⟶ Y)\n  (k : Y ⟶ W)\n  (h : CategoryTheory.CategoryStruct.comp f k = CategoryTheory.CategoryStruct.comp g k ∧ CategoryTheory.Epi k),\n  CategoryTheory.Epi (CategoryTheory.Limits.coequalizer.desc k ⋯)",
    "justification": "GapCatOZ8.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -625,15 +625,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasEqualizers}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s)\\Rightarrow a\\circ t=b\\circ t\\land \\operatorname{Mono}(t)\\Rightarrow \\operatorname{Mono}((w\\in \\operatorname{ArrowsOf}(X)\\,[a\\circ t=w\\circ t]\\mapsto \\operatorname{EqualizerLift}(t)(a)(w))(b)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasEqualizers}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ a\\circ t=b\\circ t\\land \\operatorname{Mono}(t)\\Rightarrow \\operatorname{Mono}((w\\in \\operatorname{ArrowsOf}(X)\\,[a\\circ t=w\\circ t]\\mapsto \\operatorname{EqualizerLift}(t)(a)(w))(b))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] (y z s : C) (t : y ⟶ z)\n  (a b : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t a = CategoryTheory.CategoryStruct.comp t b ∧ CategoryTheory.Mono t →\n    CategoryTheory.CategoryStruct.comp t a = CategoryTheory.CategoryStruct.comp t b",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] (y z s : C) (t : y ⟶ z) (a b : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t a = CategoryTheory.CategoryStruct.comp t b ∧ CategoryTheory.Mono t →\n    CategoryTheory.CategoryStruct.comp t a = CategoryTheory.CategoryStruct.comp t b",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasEqualizers C] (W X Y : C)\n  (k : W ⟶ X) (f g : X ⟶ Y)\n  (h : CategoryTheory.CategoryStruct.comp k f = CategoryTheory.CategoryStruct.comp k g ∧ CategoryTheory.Mono k),\n  CategoryTheory.Mono (CategoryTheory.Limits.equalizer.lift k ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasEqualizers C] (W X Y : C) (k : W ⟶ X)\n  (f g : X ⟶ Y)\n  (h : CategoryTheory.CategoryStruct.comp k f = CategoryTheory.CategoryStruct.comp k g ∧ CategoryTheory.Mono k),\n  CategoryTheory.Mono (CategoryTheory.Limits.equalizer.lift k ⋯)",
    "justification": "GapCatOZ8.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -649,15 +649,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t)\\Rightarrow q\\circ a=b\\circ p\\land \\operatorname{Mono}(p)\\Rightarrow \\operatorname{Mono}((m\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[v_{1}\\circ a=b\\circ m]\\mapsto \\operatorname{KernelMap}(a)(b)(m)(v_{1})))(p)(q))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t),\\ q\\circ a=b\\circ p\\land \\operatorname{Mono}(p)\\Rightarrow \\operatorname{Mono}((m\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[v_{1}\\circ a=b\\circ m]\\mapsto \\operatorname{KernelMap}(a)(b)(m)(v_{1})))(p)(q))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasKernels C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b ∧ CategoryTheory.Mono p →\n    CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasKernels C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b ∧ CategoryTheory.Mono p →\n    CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasKernels C] (X Y U V : C) (f : X ⟶ Y) (g : U ⟶ V) (p : X ⟶ U) (q : Y ⟶ V)\n  (h : CategoryTheory.CategoryStruct.comp f q = CategoryTheory.CategoryStruct.comp p g ∧ CategoryTheory.Mono p),\n  CategoryTheory.Mono (CategoryTheory.Limits.kernel.map f g p q ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasKernels C] (X Y U V : C) (f : X ⟶ Y) (g : U ⟶ V) (p : X ⟶ U) (q : Y ⟶ V)\n  (h : CategoryTheory.CategoryStruct.comp f q = CategoryTheory.CategoryStruct.comp p g ∧ CategoryTheory.Mono p),\n  CategoryTheory.Mono (CategoryTheory.Limits.kernel.map f g p q ⋯)",
    "justification": "GapCatOZ8.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -673,15 +673,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t)\\Rightarrow q\\circ a=b\\circ p\\land \\operatorname{IsIso}(p)\\land \\operatorname{IsIso}(q)\\Rightarrow \\operatorname{IsIso}((m\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[v_{1}\\circ a=b\\circ m]\\mapsto \\operatorname{KernelMap}(a)(b)(m)(v_{1})))(p)(q))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t),\\ q\\circ a=b\\circ p\\land \\operatorname{IsIso}(p)\\land \\operatorname{IsIso}(q)\\Rightarrow \\operatorname{IsIso}((m\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[v_{1}\\circ a=b\\circ m]\\mapsto \\operatorname{KernelMap}(a)(b)(m)(v_{1})))(p)(q))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasKernels C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b ∧\n      CategoryTheory.IsIso p ∧ CategoryTheory.IsIso q →\n    CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasKernels C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b ∧\n      CategoryTheory.IsIso p ∧ CategoryTheory.IsIso q →\n    CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasKernels C] (X Y U V : C) (f : X ⟶ Y) (g : U ⟶ V) (p : X ⟶ U) (q : Y ⟶ V)\n  (h :\n    CategoryTheory.CategoryStruct.comp f q = CategoryTheory.CategoryStruct.comp p g ∧\n      CategoryTheory.IsIso p ∧ CategoryTheory.IsIso q),\n  CategoryTheory.IsIso (CategoryTheory.Limits.kernel.map f g p q ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasKernels C] (X Y U V : C) (f : X ⟶ Y) (g : U ⟶ V) (p : X ⟶ U) (q : Y ⟶ V)\n  (h :\n    CategoryTheory.CategoryStruct.comp f q = CategoryTheory.CategoryStruct.comp p g ∧\n      CategoryTheory.IsIso p ∧ CategoryTheory.IsIso q),\n  CategoryTheory.IsIso (CategoryTheory.Limits.kernel.map f g p q ⋯)",
    "justification": "GapCatOZ8.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -697,15 +697,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasCokernels}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t)\\Rightarrow q\\circ a=b\\circ p\\land \\operatorname{Epi}(q)\\Rightarrow \\operatorname{Epi}((m\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[v_{1}\\circ a=b\\circ m]\\mapsto \\operatorname{CokernelMap}(a)(b)(m)(v_{1})))(p)(q))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasCokernels}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t),\\ q\\circ a=b\\circ p\\land \\operatorname{Epi}(q)\\Rightarrow \\operatorname{Epi}((m\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[v_{1}\\circ a=b\\circ m]\\mapsto \\operatorname{CokernelMap}(a)(b)(m)(v_{1})))(p)(q))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasCokernels C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b ∧ CategoryTheory.Epi q →\n    CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasCokernels C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b ∧ CategoryTheory.Epi q →\n    CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasCokernels C] (X Y U V : C) (f : X ⟶ Y) (g : U ⟶ V) (p : X ⟶ U) (q : Y ⟶ V)\n  (h : CategoryTheory.CategoryStruct.comp f q = CategoryTheory.CategoryStruct.comp p g ∧ CategoryTheory.Epi q),\n  CategoryTheory.Epi (CategoryTheory.Limits.cokernel.map f g p q ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasCokernels C] (X Y U V : C) (f : X ⟶ Y) (g : U ⟶ V) (p : X ⟶ U) (q : Y ⟶ V)\n  (h : CategoryTheory.CategoryStruct.comp f q = CategoryTheory.CategoryStruct.comp p g ∧ CategoryTheory.Epi q),\n  CategoryTheory.Epi (CategoryTheory.Limits.cokernel.map f g p q ⋯)",
    "justification": "GapCatOZ8.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -721,15 +721,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasCokernels}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t)\\Rightarrow q\\circ a=b\\circ p\\land \\operatorname{IsIso}(p)\\land \\operatorname{IsIso}(q)\\Rightarrow \\operatorname{IsIso}((m\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[v_{1}\\circ a=b\\circ m]\\mapsto \\operatorname{CokernelMap}(a)(b)(m)(v_{1})))(p)(q))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasCokernels}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t),\\ q\\circ a=b\\circ p\\land \\operatorname{IsIso}(p)\\land \\operatorname{IsIso}(q)\\Rightarrow \\operatorname{IsIso}((m\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[v_{1}\\circ a=b\\circ m]\\mapsto \\operatorname{CokernelMap}(a)(b)(m)(v_{1})))(p)(q))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasCokernels C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b ∧\n      CategoryTheory.IsIso p ∧ CategoryTheory.IsIso q →\n    CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasCokernels C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b ∧\n      CategoryTheory.IsIso p ∧ CategoryTheory.IsIso q →\n    CategoryTheory.CategoryStruct.comp a q = CategoryTheory.CategoryStruct.comp p b",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasCokernels C] (X Y U V : C) (f : X ⟶ Y) (g : U ⟶ V) (p : X ⟶ U) (q : Y ⟶ V)\n  (h :\n    CategoryTheory.CategoryStruct.comp f q = CategoryTheory.CategoryStruct.comp p g ∧\n      CategoryTheory.IsIso p ∧ CategoryTheory.IsIso q),\n  CategoryTheory.IsIso (CategoryTheory.Limits.cokernel.map f g p q ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasCokernels C] (X Y U V : C) (f : X ⟶ Y) (g : U ⟶ V) (p : X ⟶ U) (q : Y ⟶ V)\n  (h :\n    CategoryTheory.CategoryStruct.comp f q = CategoryTheory.CategoryStruct.comp p g ∧\n      CategoryTheory.IsIso p ∧ CategoryTheory.IsIso q),\n  CategoryTheory.IsIso (CategoryTheory.Limits.cokernel.map f g p q ⋯)",
    "justification": "GapCatOZ8.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,
@@ -745,15 +745,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(a)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(a)\\Rightarrow (\\forall w\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(w)(s)\\land \\operatorname{target}(w)(b)\\Rightarrow (\\forall k\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(k)(t)\\land \\operatorname{target}(k)(b)\\Rightarrow (\\forall m\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(m)(y)\\land \\operatorname{target}(m)(s)\\Rightarrow (\\forall v_{1}\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(v_{1})(z)\\land \\operatorname{target}(v_{1})(t)\\Rightarrow (\\forall v_{2}\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(v_{2})(a)\\land \\operatorname{target}(v_{2})(b)\\Rightarrow \\operatorname{IsIso}(m)\\land \\operatorname{IsIso}(v_{1})\\land \\operatorname{IsIso}(v_{2})\\Rightarrow v_{2}\\circ p=w\\circ m\\land v_{2}\\circ q=k\\circ v_{1}\\Rightarrow \\operatorname{IsIso}((v_{5}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{6}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{7}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{8}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{9}\\in \\operatorname{ArrowsOf}(X)\\,[v_{9}\\circ p=v_{5}\\circ v_{7}\\land v_{9}\\circ q=v_{6}\\circ v_{8}]\\mapsto \\operatorname{PullbackMap}(p)(q)(v_{5})(v_{6})(v_{7})(v_{8})(v_{9}))))))(w)(k)(m)(v_{1})(v_{2})))))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(a),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(a),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(s)\\land \\operatorname{target}(w)(b),\\ \\forall k\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(k)(t)\\land \\operatorname{target}(k)(b),\\ \\forall m\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(m)(y)\\land \\operatorname{target}(m)(s),\\ \\forall v_{1}\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(v_{1})(z)\\land \\operatorname{target}(v_{1})(t),\\ \\forall v_{2}\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(v_{2})(a)\\land \\operatorname{target}(v_{2})(b),\\ \\operatorname{IsIso}(m)\\land \\operatorname{IsIso}(v_{1})\\land \\operatorname{IsIso}(v_{2})\\Rightarrow v_{2}\\circ p=w\\circ m\\land v_{2}\\circ q=k\\circ v_{1}\\Rightarrow \\operatorname{IsIso}(((v_{5},v_{6},v_{7},v_{8})\\mapsto (v_{9}\\in \\operatorname{ArrowsOf}(X)\\,[v_{9}\\circ p=v_{5}\\circ v_{7}\\land v_{9}\\circ q=v_{6}\\circ v_{8}]\\mapsto \\operatorname{PullbackMap}(p)(q)(v_{5})(v_{6})(v_{7})(v_{8})(v_{9})))(w)(k)(m)(v_{1})(v_{2}))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] (y z s t a b : C) (p : y ⟶ a)\n  (q : z ⟶ a) (w : s ⟶ b) (k : t ⟶ b) (m : y ⟶ s) (v1 : z ⟶ t) (v2 : a ⟶ b),\n  CategoryTheory.IsIso m ∧ CategoryTheory.IsIso v1 ∧ CategoryTheory.IsIso v2 →\n    CategoryTheory.CategoryStruct.comp p v2 = CategoryTheory.CategoryStruct.comp m w ∧\n        CategoryTheory.CategoryStruct.comp q v2 = CategoryTheory.CategoryStruct.comp v1 k →\n      CategoryTheory.CategoryStruct.comp p v2 = CategoryTheory.CategoryStruct.comp m w ∧\n        CategoryTheory.CategoryStruct.comp q v2 = CategoryTheory.CategoryStruct.comp v1 k",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] (y z s t a b : C) (p : y ⟶ a) (q : z ⟶ a)\n  (w : s ⟶ b) (k : t ⟶ b) (m : y ⟶ s) (v1 : z ⟶ t) (v2 : a ⟶ b),\n  CategoryTheory.IsIso m ∧ CategoryTheory.IsIso v1 ∧ CategoryTheory.IsIso v2 →\n    CategoryTheory.CategoryStruct.comp p v2 = CategoryTheory.CategoryStruct.comp m w ∧\n        CategoryTheory.CategoryStruct.comp q v2 = CategoryTheory.CategoryStruct.comp v1 k →\n      CategoryTheory.CategoryStruct.comp p v2 = CategoryTheory.CategoryStruct.comp m w ∧\n        CategoryTheory.CategoryStruct.comp q v2 = CategoryTheory.CategoryStruct.comp v1 k",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPullbacks C] (W X Y Z S T : C)\n  (a : W ⟶ S) (b : X ⟶ S) (c : Y ⟶ T) (d : Z ⟶ T) (u : W ⟶ Y) (v : X ⟶ Z) (w : S ⟶ T),\n  CategoryTheory.IsIso u ∧ CategoryTheory.IsIso v ∧ CategoryTheory.IsIso w →\n    ∀\n      (h :\n        CategoryTheory.CategoryStruct.comp a w = CategoryTheory.CategoryStruct.comp u c ∧\n          CategoryTheory.CategoryStruct.comp b w = CategoryTheory.CategoryStruct.comp v d),\n      CategoryTheory.IsIso (CategoryTheory.Limits.pullback.map a b c d u v w ⋯ ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPullbacks C] (W X Y Z S T : C) (a : W ⟶ S)\n  (b : X ⟶ S) (c : Y ⟶ T) (d : Z ⟶ T) (u : W ⟶ Y) (v : X ⟶ Z) (w : S ⟶ T),\n  CategoryTheory.IsIso u ∧ CategoryTheory.IsIso v ∧ CategoryTheory.IsIso w →\n    ∀\n      (h :\n        CategoryTheory.CategoryStruct.comp a w = CategoryTheory.CategoryStruct.comp u c ∧\n          CategoryTheory.CategoryStruct.comp b w = CategoryTheory.CategoryStruct.comp v d),\n      CategoryTheory.IsIso (CategoryTheory.Limits.pullback.map a b c d u v w ⋯ ⋯)",
    "justification": "GapCatOZ8.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,
@@ -769,15 +769,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(y)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(z)\\Rightarrow (\\forall w\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(w)(b)\\land \\operatorname{target}(w)(s)\\Rightarrow (\\forall k\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(k)(b)\\land \\operatorname{target}(k)(t)\\Rightarrow (\\forall m\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(m)(y)\\land \\operatorname{target}(m)(s)\\Rightarrow (\\forall v_{1}\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(v_{1})(z)\\land \\operatorname{target}(v_{1})(t)\\Rightarrow (\\forall v_{2}\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(v_{2})(a)\\land \\operatorname{target}(v_{2})(b)\\Rightarrow \\operatorname{IsIso}(m)\\land \\operatorname{IsIso}(v_{1})\\land \\operatorname{IsIso}(v_{2})\\Rightarrow m\\circ p=w\\circ v_{2}\\land v_{1}\\circ q=k\\circ v_{2}\\Rightarrow \\operatorname{IsIso}((v_{5}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{6}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{7}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{8}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{9}\\in \\operatorname{ArrowsOf}(X)\\,[v_{7}\\circ p=v_{5}\\circ v_{9}\\land v_{8}\\circ q=v_{6}\\circ v_{9}]\\mapsto \\operatorname{PushoutMap}(p)(q)(v_{5})(v_{6})(v_{7})(v_{8})(v_{9}))))))(w)(k)(m)(v_{1})(v_{2})))))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(a)\\land \\operatorname{target}(p)(y),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(a)\\land \\operatorname{target}(q)(z),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(b)\\land \\operatorname{target}(w)(s),\\ \\forall k\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(k)(b)\\land \\operatorname{target}(k)(t),\\ \\forall m\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(m)(y)\\land \\operatorname{target}(m)(s),\\ \\forall v_{1}\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(v_{1})(z)\\land \\operatorname{target}(v_{1})(t),\\ \\forall v_{2}\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(v_{2})(a)\\land \\operatorname{target}(v_{2})(b),\\ \\operatorname{IsIso}(m)\\land \\operatorname{IsIso}(v_{1})\\land \\operatorname{IsIso}(v_{2})\\Rightarrow m\\circ p=w\\circ v_{2}\\land v_{1}\\circ q=k\\circ v_{2}\\Rightarrow \\operatorname{IsIso}(((v_{5},v_{6},v_{7},v_{8})\\mapsto (v_{9}\\in \\operatorname{ArrowsOf}(X)\\,[v_{7}\\circ p=v_{5}\\circ v_{9}\\land v_{8}\\circ q=v_{6}\\circ v_{9}]\\mapsto \\operatorname{PushoutMap}(p)(q)(v_{5})(v_{6})(v_{7})(v_{8})(v_{9})))(w)(k)(m)(v_{1})(v_{2}))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] (y z s t a b : C) (p : a ⟶ y)\n  (q : a ⟶ z) (w : b ⟶ s) (k : b ⟶ t) (m : y ⟶ s) (v1 : z ⟶ t) (v2 : a ⟶ b),\n  CategoryTheory.IsIso m ∧ CategoryTheory.IsIso v1 ∧ CategoryTheory.IsIso v2 →\n    CategoryTheory.CategoryStruct.comp p m = CategoryTheory.CategoryStruct.comp v2 w ∧\n        CategoryTheory.CategoryStruct.comp q v1 = CategoryTheory.CategoryStruct.comp v2 k →\n      CategoryTheory.CategoryStruct.comp p m = CategoryTheory.CategoryStruct.comp v2 w ∧\n        CategoryTheory.CategoryStruct.comp q v1 = CategoryTheory.CategoryStruct.comp v2 k",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Limits.HasPushouts C] (y z s t a b : C) (p : a ⟶ y) (q : a ⟶ z)\n  (w : b ⟶ s) (k : b ⟶ t) (m : y ⟶ s) (v1 : z ⟶ t) (v2 : a ⟶ b),\n  CategoryTheory.IsIso m ∧ CategoryTheory.IsIso v1 ∧ CategoryTheory.IsIso v2 →\n    CategoryTheory.CategoryStruct.comp p m = CategoryTheory.CategoryStruct.comp v2 w ∧\n        CategoryTheory.CategoryStruct.comp q v1 = CategoryTheory.CategoryStruct.comp v2 k →\n      CategoryTheory.CategoryStruct.comp p m = CategoryTheory.CategoryStruct.comp v2 w ∧\n        CategoryTheory.CategoryStruct.comp q v1 = CategoryTheory.CategoryStruct.comp v2 k",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPushouts C] (W X Y Z S T : C)\n  (a : S ⟶ W) (b : S ⟶ X) (c : T ⟶ Y) (d : T ⟶ Z) (u : W ⟶ Y) (v : X ⟶ Z) (w : S ⟶ T),\n  CategoryTheory.IsIso u ∧ CategoryTheory.IsIso v ∧ CategoryTheory.IsIso w →\n    ∀\n      (h :\n        CategoryTheory.CategoryStruct.comp a u = CategoryTheory.CategoryStruct.comp w c ∧\n          CategoryTheory.CategoryStruct.comp b v = CategoryTheory.CategoryStruct.comp w d),\n      CategoryTheory.IsIso (CategoryTheory.Limits.pushout.map a b c d u v w ⋯ ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPushouts C] (W X Y Z S T : C) (a : S ⟶ W)\n  (b : S ⟶ X) (c : T ⟶ Y) (d : T ⟶ Z) (u : W ⟶ Y) (v : X ⟶ Z) (w : S ⟶ T),\n  CategoryTheory.IsIso u ∧ CategoryTheory.IsIso v ∧ CategoryTheory.IsIso w →\n    ∀\n      (h :\n        CategoryTheory.CategoryStruct.comp a u = CategoryTheory.CategoryStruct.comp w c ∧\n          CategoryTheory.CategoryStruct.comp b v = CategoryTheory.CategoryStruct.comp w d),\n      CategoryTheory.IsIso (CategoryTheory.Limits.pushout.map a b c d u v w ⋯ ⋯)",
    "justification": "GapCatOZ8.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -792,14 +792,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(s)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t)\\Rightarrow \\operatorname{Mono}((k\\in \\operatorname{ArrowsOf}(X)\\mapsto \\operatorname{PullbackMapDesc}(a)(b)(k))(p)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\operatorname{Mono}((k\\mapsto \\operatorname{PullbackMapDesc}(a)(b)(k))(p))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPullbacks C] (X Y S T : C)\n  (f : X ⟶ S) (g : Y ⟶ S) (i : S ⟶ T), CategoryTheory.Mono (CategoryTheory.Limits.pullback.mapDesc f g i)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPullbacks C] (X Y S T : C) (f : X ⟶ S)\n  (g : Y ⟶ S) (i : S ⟶ T), CategoryTheory.Mono (CategoryTheory.Limits.pullback.mapDesc f g i)",
    "justification": "GapCatOZ8.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -814,14 +814,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(t)\\land \\operatorname{target}(a)(y)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(z)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t)\\Rightarrow \\operatorname{Epi}((k\\in \\operatorname{ArrowsOf}(X)\\mapsto \\operatorname{PushoutMapLift}(a)(b)(k))(p)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasPushouts}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(t)\\land \\operatorname{target}(a)(y),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(z),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\operatorname{Epi}((k\\mapsto \\operatorname{PushoutMapLift}(a)(b)(k))(p))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPushouts C] (X Y S T : C)\n  (f : T ⟶ X) (g : T ⟶ Y) (i : S ⟶ T), CategoryTheory.Epi (CategoryTheory.Limits.pushout.mapLift f g i)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasPushouts C] (X Y S T : C) (f : T ⟶ X)\n  (g : T ⟶ Y) (i : S ⟶ T), CategoryTheory.Epi (CategoryTheory.Limits.pushout.mapLift f g i)",
    "justification": "GapCatOZ8.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,
@@ -837,15 +837,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(y)\\land \\operatorname{target}(b)(z)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t)\\Rightarrow (\\forall w\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(w)(s)\\land \\operatorname{target}(w)(t)\\Rightarrow (\\forall k\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(k)(a)\\land \\operatorname{target}(k)(z)\\Rightarrow (\\forall m\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(m)(a)\\land \\operatorname{target}(m)(s)\\Rightarrow \\operatorname{YIsPullbackOf}(b)(p)(q)(w)\\Rightarrow q\\circ k=w\\circ m\\land \\operatorname{Mono}(k)\\Rightarrow \\operatorname{Mono}((v_{3}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{4}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{5}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{6}\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{YIsPullbackOf}(v_{3})(v_{4})(v_{5})(v_{6})\\land v_{5}\\circ k=v_{6}\\circ m]\\mapsto \\operatorname{IsPullbackLift}(k)(m)(v_{3})(v_{4})(v_{5})(v_{6})))))(b)(p)(q)(w))))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(y)\\land \\operatorname{target}(b)(z),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(s)\\land \\operatorname{target}(w)(t),\\ \\forall k\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(k)(a)\\land \\operatorname{target}(k)(z),\\ \\forall m\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(m)(a)\\land \\operatorname{target}(m)(s),\\ \\operatorname{YIsPullbackOf}(b)(p)(q)(w)\\Rightarrow q\\circ k=w\\circ m\\land \\operatorname{Mono}(k)\\Rightarrow \\operatorname{Mono}(((v_{3},v_{4},v_{5})\\mapsto (v_{6}\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{YIsPullbackOf}(v_{3})(v_{4})(v_{5})(v_{6})\\land v_{5}\\circ k=v_{6}\\circ m]\\mapsto \\operatorname{IsPullbackLift}(k)(m)(v_{3})(v_{4})(v_{5})(v_{6})))(b)(p)(q)(w))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] (y z s t a : C) (b : y ⟶ z) (p : y ⟶ s) (q : z ⟶ t) (w : s ⟶ t)\n  (k : a ⟶ z) (m : a ⟶ s),\n  CategoryTheory.IsPullback b p q w →\n    CategoryTheory.CategoryStruct.comp k q = CategoryTheory.CategoryStruct.comp m w ∧ CategoryTheory.Mono k →\n      CategoryTheory.IsPullback b p q w ∧\n        CategoryTheory.CategoryStruct.comp k q = CategoryTheory.CategoryStruct.comp m w",
+   "∀ (C : Type) [inst : SmallCategory C] (y z s t a : C) (b : y ⟶ z) (p : y ⟶ s) (q : z ⟶ t) (w : s ⟶ t) (k : a ⟶ z)\n  (m : a ⟶ s),\n  CategoryTheory.IsPullback b p q w →\n    CategoryTheory.CategoryStruct.comp k q = CategoryTheory.CategoryStruct.comp m w ∧ CategoryTheory.Mono k →\n      CategoryTheory.IsPullback b p q w ∧\n        CategoryTheory.CategoryStruct.comp k q = CategoryTheory.CategoryStruct.comp m w",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] (P X Y Z W : C) (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)\n  (h : W ⟶ X) (k : W ⟶ Y) (h_1 : CategoryTheory.IsPullback p q f g)\n  (h_2 : CategoryTheory.CategoryStruct.comp h f = CategoryTheory.CategoryStruct.comp k g ∧ CategoryTheory.Mono h),\n  CategoryTheory.Mono (h_1.lift h k ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] (P X Y Z W : C) (p : P ⟶ X) (q : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) (h : W ⟶ X)\n  (k : W ⟶ Y) (h_1 : CategoryTheory.IsPullback p q f g)\n  (h_2 : CategoryTheory.CategoryStruct.comp h f = CategoryTheory.CategoryStruct.comp k g ∧ CategoryTheory.Mono h),\n  CategoryTheory.Mono (h_1.lift h k ⋯)",
    "justification": "GapCatOZ8.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -861,15 +861,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(y)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(y)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(t)\\land \\operatorname{target}(q)(z)\\Rightarrow (\\forall w\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(w)(t)\\land \\operatorname{target}(w)(s)\\Rightarrow (\\forall k\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(k)(z)\\land \\operatorname{target}(k)(a)\\Rightarrow (\\forall m\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(m)(s)\\land \\operatorname{target}(m)(a)\\Rightarrow \\operatorname{YIsPushoutOf}(b)(p)(q)(w)\\Rightarrow k\\circ q=m\\circ w\\land \\operatorname{Epi}(k)\\Rightarrow \\operatorname{Epi}((v_{3}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{4}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{5}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{6}\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{YIsPushoutOf}(v_{3})(v_{4})(v_{5})(v_{6})\\land k\\circ v_{5}=m\\circ v_{6}]\\mapsto \\operatorname{IsPushoutDesc}(k)(m)(v_{3})(v_{4})(v_{5})(v_{6})))))(b)(p)(q)(w))))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(y),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(y),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(t)\\land \\operatorname{target}(q)(z),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(t)\\land \\operatorname{target}(w)(s),\\ \\forall k\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(k)(z)\\land \\operatorname{target}(k)(a),\\ \\forall m\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(m)(s)\\land \\operatorname{target}(m)(a),\\ \\operatorname{YIsPushoutOf}(b)(p)(q)(w)\\Rightarrow k\\circ q=m\\circ w\\land \\operatorname{Epi}(k)\\Rightarrow \\operatorname{Epi}(((v_{3},v_{4},v_{5})\\mapsto (v_{6}\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{YIsPushoutOf}(v_{3})(v_{4})(v_{5})(v_{6})\\land k\\circ v_{5}=m\\circ v_{6}]\\mapsto \\operatorname{IsPushoutDesc}(k)(m)(v_{3})(v_{4})(v_{5})(v_{6})))(b)(p)(q)(w))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] (y z s t a : C) (b : z ⟶ y) (p : s ⟶ y) (q : t ⟶ z) (w : t ⟶ s)\n  (k : z ⟶ a) (m : s ⟶ a),\n  CategoryTheory.IsPushout q w b p →\n    CategoryTheory.CategoryStruct.comp q k = CategoryTheory.CategoryStruct.comp w m ∧ CategoryTheory.Epi k →\n      CategoryTheory.IsPushout q w b p ∧ CategoryTheory.CategoryStruct.comp q k = CategoryTheory.CategoryStruct.comp w m",
+   "∀ (C : Type) [inst : SmallCategory C] (y z s t a : C) (b : z ⟶ y) (p : s ⟶ y) (q : t ⟶ z) (w : t ⟶ s) (k : z ⟶ a)\n  (m : s ⟶ a),\n  CategoryTheory.IsPushout q w b p →\n    CategoryTheory.CategoryStruct.comp q k = CategoryTheory.CategoryStruct.comp w m ∧ CategoryTheory.Epi k →\n      CategoryTheory.IsPushout q w b p ∧ CategoryTheory.CategoryStruct.comp q k = CategoryTheory.CategoryStruct.comp w m",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] (P X Y Z W : C) (i : X ⟶ P) (j : Y ⟶ P) (f : Z ⟶ X) (g : Z ⟶ Y)\n  (h : X ⟶ W) (k : Y ⟶ W) (h_1 : CategoryTheory.IsPushout f g i j)\n  (h_2 : CategoryTheory.CategoryStruct.comp f h = CategoryTheory.CategoryStruct.comp g k ∧ CategoryTheory.Epi h),\n  CategoryTheory.Epi (h_1.desc h k ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] (P X Y Z W : C) (i : X ⟶ P) (j : Y ⟶ P) (f : Z ⟶ X) (g : Z ⟶ Y) (h : X ⟶ W)\n  (k : Y ⟶ W) (h_1 : CategoryTheory.IsPushout f g i j)\n  (h_2 : CategoryTheory.CategoryStruct.comp f h = CategoryTheory.CategoryStruct.comp g k ∧ CategoryTheory.Epi h),\n  CategoryTheory.Epi (h_1.desc h k ⋯)",
    "justification": "GapCatOZ8.Proofs.proof11",
    "index": 11,
    "hypothesesOf": 11,
@@ -885,15 +885,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(t)\\land \\operatorname{target}(a)(z)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(z)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(z)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(y)\\land \\operatorname{target}(q)(z)\\Rightarrow (\\forall w\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(w)(z)\\land \\operatorname{target}(w)(s)\\Rightarrow \\operatorname{YIsKernelPairOf}(p)(q)(w)\\Rightarrow w\\circ a=w\\circ b\\land \\operatorname{Mono}(a)\\Rightarrow \\operatorname{Mono}((v_{1}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{2}\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{3}\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{YIsKernelPairOf}(v_{1})(v_{2})(v_{3})\\land v_{3}\\circ a=v_{3}\\circ b]\\mapsto \\operatorname{IsKernelPairLift}(a)(b)(v_{1})(v_{2})(v_{3}))))(p)(q)(w)))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(t)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(t)\\land \\operatorname{target}(b)(z),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(z),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(y)\\land \\operatorname{target}(q)(z),\\ \\forall w\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(w)(z)\\land \\operatorname{target}(w)(s),\\ \\operatorname{YIsKernelPairOf}(p)(q)(w)\\Rightarrow w\\circ a=w\\circ b\\land \\operatorname{Mono}(a)\\Rightarrow \\operatorname{Mono}(((v_{1},v_{2})\\mapsto (v_{3}\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{YIsKernelPairOf}(v_{1})(v_{2})(v_{3})\\land v_{3}\\circ a=v_{3}\\circ b]\\mapsto \\operatorname{IsKernelPairLift}(a)(b)(v_{1})(v_{2})(v_{3})))(p)(q)(w))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] (y z s t : C) (a b : t ⟶ z) (p q : y ⟶ z) (w : z ⟶ s),\n  CategoryTheory.IsKernelPair w p q →\n    CategoryTheory.CategoryStruct.comp a w = CategoryTheory.CategoryStruct.comp b w ∧ CategoryTheory.Mono a →\n      CategoryTheory.IsKernelPair w p q ∧\n        CategoryTheory.CategoryStruct.comp a w = CategoryTheory.CategoryStruct.comp b w",
+   "∀ (C : Type) [inst : SmallCategory C] (y z s t : C) (a b : t ⟶ z) (p q : y ⟶ z) (w : z ⟶ s),\n  CategoryTheory.IsKernelPair w p q →\n    CategoryTheory.CategoryStruct.comp a w = CategoryTheory.CategoryStruct.comp b w ∧ CategoryTheory.Mono a →\n      CategoryTheory.IsKernelPair w p q ∧\n        CategoryTheory.CategoryStruct.comp a w = CategoryTheory.CategoryStruct.comp b w",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] (R X Y S : C) (p q : S ⟶ X) (a c : R ⟶ X) (f : X ⟶ Y)\n  (h : CategoryTheory.IsKernelPair f a c)\n  (h_1 : CategoryTheory.CategoryStruct.comp p f = CategoryTheory.CategoryStruct.comp q f ∧ CategoryTheory.Mono p),\n  CategoryTheory.Mono (h.lift p q ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] (R X Y S : C) (p q : S ⟶ X) (a c : R ⟶ X) (f : X ⟶ Y)\n  (h : CategoryTheory.IsKernelPair f a c)\n  (h_1 : CategoryTheory.CategoryStruct.comp p f = CategoryTheory.CategoryStruct.comp q f ∧ CategoryTheory.Mono p),\n  CategoryTheory.Mono (h.lift p q ⋯)",
    "justification": "GapCatOZ8.Proofs.proof12",
    "index": 12,
    "hypothesesOf": 12,
@@ -909,15 +909,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\land \\operatorname{CategoryTheory.Limits.HasImageMaps}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t)\\Rightarrow b\\circ p=q\\circ a\\land \\operatorname{Mono}(q)\\Rightarrow \\operatorname{Mono}((m\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[b\\circ m=v_{1}\\circ a]\\mapsto \\operatorname{ImageMap}(a)(b)(m)(v_{1})))(p)(q))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\land \\operatorname{CategoryTheory.Limits.HasImageMaps}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(s)\\land \\operatorname{target}(b)(t),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(y)\\land \\operatorname{target}(p)(s),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(z)\\land \\operatorname{target}(q)(t),\\ b\\circ p=q\\circ a\\land \\operatorname{Mono}(q)\\Rightarrow \\operatorname{Mono}((m\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[b\\circ m=v_{1}\\circ a]\\mapsto \\operatorname{ImageMap}(a)(b)(m)(v_{1})))(p)(q))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasImages C]\n  [CategoryTheory.Limits.HasImageMaps C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp p b = CategoryTheory.CategoryStruct.comp a q ∧ CategoryTheory.Mono q →\n    CategoryTheory.CategoryStruct.comp p b = CategoryTheory.CategoryStruct.comp a q",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasImages C]\n  [CategoryTheory.Limits.HasImageMaps C] (y z s t : C) (a : y ⟶ z) (b : s ⟶ t) (p : y ⟶ s) (q : z ⟶ t),\n  CategoryTheory.CategoryStruct.comp p b = CategoryTheory.CategoryStruct.comp a q ∧ CategoryTheory.Mono q →\n    CategoryTheory.CategoryStruct.comp p b = CategoryTheory.CategoryStruct.comp a q",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasImages C]\n  [inst_2 : CategoryTheory.Limits.HasImageMaps C] (X Y P Q : C) (f : X ⟶ Y) (g : P ⟶ Q) (u : X ⟶ P) (v : Y ⟶ Q)\n  (h : CategoryTheory.CategoryStruct.comp u g = CategoryTheory.CategoryStruct.comp f v ∧ CategoryTheory.Mono v),\n  CategoryTheory.Mono (CategoryTheory.Limits.image.map (CategoryTheory.Arrow.homMk' u v ⋯))",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasImages C]\n  [inst_2 : CategoryTheory.Limits.HasImageMaps C] (X Y P Q : C) (f : X ⟶ Y) (g : P ⟶ Q) (u : X ⟶ P) (v : Y ⟶ Q)\n  (h : CategoryTheory.CategoryStruct.comp u g = CategoryTheory.CategoryStruct.comp f v ∧ CategoryTheory.Mono v),\n  CategoryTheory.Mono (CategoryTheory.Limits.image.map (CategoryTheory.Arrow.homMk' u v ⋯))",
    "justification": "GapCatOZ8.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 13,
@@ -933,14 +933,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasEqualizers}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsIso}(\\operatorname{ImageCompIso}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasEqualizers}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsIso}(\\operatorname{ImageCompIso}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasEqualizers C]\n  [inst_2 : CategoryTheory.Limits.HasImages C] (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z) (h : CategoryTheory.IsIso g),\n  CategoryTheory.IsIso (CategoryTheory.Limits.image.compIso f g).hom",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasEqualizers C]\n  [inst_2 : CategoryTheory.Limits.HasImages C] (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z) (h : CategoryTheory.IsIso g),\n  CategoryTheory.IsIso (CategoryTheory.Limits.image.compIso f g).hom",
    "justification": "GapCatOZ8.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,
@@ -956,15 +956,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasStrongEpiMonoFactorisations}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{YStrongEpiOf}(t)\\land \\operatorname{Mono}(a)\\Rightarrow \\operatorname{IsIso}(\\operatorname{ImageStrongEpiMono}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasStrongEpiMonoFactorisations}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{YStrongEpiOf}(t)\\land \\operatorname{Mono}(a)\\Rightarrow \\operatorname{IsIso}(\\operatorname{ImageStrongEpiMono}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasStrongEpiMonoFactorisations C] (y z s : C)\n  (t : y ⟶ z) (a : z ⟶ s),\n  CategoryTheory.StrongEpi t ∧ CategoryTheory.Mono a → CategoryTheory.StrongEpi t ∧ CategoryTheory.Mono a",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Limits.HasStrongEpiMonoFactorisations C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s), CategoryTheory.StrongEpi t ∧ CategoryTheory.Mono a → CategoryTheory.StrongEpi t ∧ CategoryTheory.Mono a",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasStrongEpiMonoFactorisations C]\n  (X I Y : C) (e : X ⟶ I) (m : I ⟶ Y) (h : CategoryTheory.StrongEpi e ∧ CategoryTheory.Mono m),\n  CategoryTheory.IsIso (CategoryTheory.Limits.image.isoStrongEpiMono e m ⋯).hom",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasStrongEpiMonoFactorisations C] (X I Y : C)\n  (e : X ⟶ I) (m : I ⟶ Y) (h : CategoryTheory.StrongEpi e ∧ CategoryTheory.Mono m),\n  CategoryTheory.IsIso (CategoryTheory.Limits.image.isoStrongEpiMono e m ⋯).hom",
    "justification": "GapCatOZ8.Proofs.proof15",
    "index": 15,
    "hypothesesOf": 15,
@@ -980,15 +980,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasWeakEqualizers}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s)\\Rightarrow a\\circ t=b\\circ t\\land \\operatorname{Mono}(t)\\Rightarrow \\operatorname{Mono}((w\\in \\operatorname{ArrowsOf}(X)\\,[a\\circ t=w\\circ t]\\mapsto \\operatorname{WeakEqualizerLift}(t)(a)(w))(b)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasWeakEqualizers}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ a\\circ t=b\\circ t\\land \\operatorname{Mono}(t)\\Rightarrow \\operatorname{Mono}((w\\in \\operatorname{ArrowsOf}(X)\\,[a\\circ t=w\\circ t]\\mapsto \\operatorname{WeakEqualizerLift}(t)(a)(w))(b))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] (y z s : C) (t : y ⟶ z)\n  (a b : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t a = CategoryTheory.CategoryStruct.comp t b ∧ CategoryTheory.Mono t →\n    CategoryTheory.CategoryStruct.comp t a = CategoryTheory.CategoryStruct.comp t b",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] (y z s : C) (t : y ⟶ z) (a b : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t a = CategoryTheory.CategoryStruct.comp t b ∧ CategoryTheory.Mono t →\n    CategoryTheory.CategoryStruct.comp t a = CategoryTheory.CategoryStruct.comp t b",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasWeakEqualizers C] (W X Y : C)\n  (k : W ⟶ X) (f g : X ⟶ Y)\n  (h : CategoryTheory.CategoryStruct.comp k f = CategoryTheory.CategoryStruct.comp k g ∧ CategoryTheory.Mono k),\n  CategoryTheory.Mono (CategoryTheory.Limits.weakEqualizer.lift k ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasWeakEqualizers C] (W X Y : C) (k : W ⟶ X)\n  (f g : X ⟶ Y)\n  (h : CategoryTheory.CategoryStruct.comp k f = CategoryTheory.CategoryStruct.comp k g ∧ CategoryTheory.Mono k),\n  CategoryTheory.Mono (CategoryTheory.Limits.weakEqualizer.lift k ⋯)",
    "justification": "GapCatOZ8.Proofs.proof16",
    "index": 16,
    "hypothesesOf": 16,
@@ -1004,15 +1004,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasWeakPullbacks}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(y)\\land \\operatorname{target}(b)(s)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(z)\\land \\operatorname{target}(p)(t)\\Rightarrow (\\forall q\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(q)(s)\\land \\operatorname{target}(q)(t)\\Rightarrow p\\circ a=q\\circ b\\land \\operatorname{Mono}(a)\\Rightarrow \\operatorname{Mono}((m\\in \\operatorname{ArrowsOf}(X)\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[m\\circ a=v_{1}\\circ b]\\mapsto \\operatorname{WeakPullbackLift}(a)(b)(m)(v_{1})))(p)(q))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasWeakPullbacks}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(y)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(z)\\land \\operatorname{target}(p)(t),\\ \\forall q\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(q)(s)\\land \\operatorname{target}(q)(t),\\ p\\circ a=q\\circ b\\land \\operatorname{Mono}(a)\\Rightarrow \\operatorname{Mono}((m\\mapsto (v_{1}\\in \\operatorname{ArrowsOf}(X)\\,[m\\circ a=v_{1}\\circ b]\\mapsto \\operatorname{WeakPullbackLift}(a)(b)(m)(v_{1})))(p)(q))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] (y z s t : C) (a : y ⟶ z)\n  (b : y ⟶ s) (p : z ⟶ t) (q : s ⟶ t),\n  CategoryTheory.CategoryStruct.comp a p = CategoryTheory.CategoryStruct.comp b q ∧ CategoryTheory.Mono a →\n    CategoryTheory.CategoryStruct.comp a p = CategoryTheory.CategoryStruct.comp b q",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] (y z s t : C) (a : y ⟶ z) (b : y ⟶ s)\n  (p : z ⟶ t) (q : s ⟶ t),\n  CategoryTheory.CategoryStruct.comp a p = CategoryTheory.CategoryStruct.comp b q ∧ CategoryTheory.Mono a →\n    CategoryTheory.CategoryStruct.comp a p = CategoryTheory.CategoryStruct.comp b q",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasWeakPullbacks C] (W X Y Z : C)\n  (h : W ⟶ X) (k : W ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)\n  (h_1 : CategoryTheory.CategoryStruct.comp h f = CategoryTheory.CategoryStruct.comp k g ∧ CategoryTheory.Mono h),\n  CategoryTheory.Mono (CategoryTheory.Limits.weakPullback.lift h k ⋯)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasWeakPullbacks C] (W X Y Z : C) (h : W ⟶ X)\n  (k : W ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z)\n  (h_1 : CategoryTheory.CategoryStruct.comp h f = CategoryTheory.CategoryStruct.comp k g ∧ CategoryTheory.Mono h),\n  CategoryTheory.Mono (CategoryTheory.Limits.weakPullback.lift h k ⋯)",
    "justification": "GapCatOZ8.Proofs.proof17",
    "index": 17,
    "hypothesesOf": 17,
@@ -1027,14 +1027,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow (\\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\operatorname{HasWeakLimit}(z)\\Rightarrow \\operatorname{WeakLimit}(z)=\\operatorname{WeakLimit}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y)\\text{ with }\\operatorname{HasWeakLimit}(z),\\ \\operatorname{WeakLimit}(z)=\\operatorname{WeakLimit}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (J : Type) [inst : Leanify.Types.SmallCategory J] (C : Type) [inst_1 : Leanify.Types.SmallCategory C]\n  (F : Leanify.Types.UFunctorOf J C) (h : CategoryTheory.Limits.HasWeakLimit F),\n  CategoryTheory.Limits.weakLimit F = CategoryTheory.Limits.weakLimit F",
+   "∀ (J : Type) [inst : SmallCategory J] (C : Type) [inst_1 : SmallCategory C] (F : UFunctorOf J C)\n  (h : CategoryTheory.Limits.HasWeakLimit F), CategoryTheory.Limits.weakLimit F = CategoryTheory.Limits.weakLimit F",
    "justification": "GapCatOZ8.Proofs.proof18",
    "index": 18,
    "hypothesesOf": 18,
@@ -1049,15 +1049,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow (\\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\operatorname{HasWeakLimit}(z)\\Rightarrow \\operatorname{WeakLimitPi}(z)(s)=\\operatorname{WeakLimitPi}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in X,\\ \\operatorname{HasWeakLimit}(z)\\Rightarrow \\operatorname{WeakLimitPi}(z)(s)=\\operatorname{WeakLimitPi}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ8.Proofs",
    "meaningful":
-   "∀ (J : Type) [inst : Leanify.Types.SmallCategory J] (C : Type) [inst_1 : Leanify.Types.SmallCategory C]\n  (z : Leanify.Types.UFunctorOf J C) (s : J),\n  CategoryTheory.Limits.HasWeakLimit z → CategoryTheory.Limits.HasWeakLimit z ∧ CategoryTheory.Limits.HasWeakLimit z",
+   "∀ (J : Type) [inst : SmallCategory J] (C : Type) [inst_1 : SmallCategory C] (z : UFunctorOf J C) (s : J),\n  CategoryTheory.Limits.HasWeakLimit z → CategoryTheory.Limits.HasWeakLimit z ∧ CategoryTheory.Limits.HasWeakLimit z",
    "lean":
-   "∀ (J : Type) [inst : Leanify.Types.SmallCategory J] (C : Type) [inst_1 : Leanify.Types.SmallCategory C]\n  (F : Leanify.Types.UFunctorOf J C) (j : J) (h : CategoryTheory.Limits.HasWeakLimit F),\n  CategoryTheory.Limits.weakLimit.π F j = CategoryTheory.Limits.weakLimit.π F j",
+   "∀ (J : Type) [inst : SmallCategory J] (C : Type) [inst_1 : SmallCategory C] (F : UFunctorOf J C) (j : J)\n  (h : CategoryTheory.Limits.HasWeakLimit F),\n  CategoryTheory.Limits.weakLimit.π F j = CategoryTheory.Limits.weakLimit.π F j",
    "justification": "GapCatOZ8.Proofs.proof19",
    "index": 19,
    "hypothesesOf": 19,

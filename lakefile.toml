@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.11.1"
+version = "0.11.2"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]

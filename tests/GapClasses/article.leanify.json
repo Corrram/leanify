@@ -693,7 +693,7 @@
    "claims": [26]}],
  "notDefined": [],
  "namespace": "GapClasses",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapClasses.Proofs",
  "definitions": [],
  "claims":
@@ -705,7 +705,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,0=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\Rightarrow \\forall y\\in X,\\ y\\,0=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -726,7 +726,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GroupWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow y\\,y^{-1}=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GroupWithZero}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ y\\,y^{-1}=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -747,7 +747,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -768,7 +768,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroupWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow y^{-1}\\,y=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroupWithZero}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ y^{-1}\\,y=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -789,7 +789,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ 0\\,y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\Rightarrow \\forall y\\in X,\\ 0\\,y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -810,7 +810,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalNonAssocSemiring}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,(z+s)=y\\,z+y\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalNonAssocSemiring}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,(z+s)=y\\,z+y\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -832,7 +832,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalSemiring}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z\\,s=y\\,(z\\,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalSemiring}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z\\,s=y\\,(z\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -853,7 +853,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonAssocSemiring}(X)\\Rightarrow (\\forall y\\in X,\\ 1\\,y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonAssocSemiring}(X)\\Rightarrow \\forall y\\in X,\\ 1\\,y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -874,7 +874,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalNonAssocRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,(z-s)=y\\,z-y\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalNonAssocRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,(z-s)=y\\,z-y\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -895,7 +895,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z\\,s=y\\,(z\\,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z\\,s=y\\,(z\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -916,7 +916,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonAssocRing}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonAssocRing}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -937,14 +937,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderBot}(X)\\Rightarrow (\\forall y\\in X,\\ \\bot(X)\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderBot}(X)\\Rightarrow \\forall y\\in X,\\ \\bot(X)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapClasses.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderBot X] (a : X), Leanify.Types.botOf ≤ a",
+   "lean": "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderBot X] (a : X), botOf ≤ a",
    "justification": "GapClasses.Proofs.proof11",
    "index": 11,
    "hypothesesOf": 11,
@@ -959,14 +958,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTop}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le \\top(X))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTop}(X)\\Rightarrow \\forall y\\in X,\\ y\\le \\top(X)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapClasses.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderTop X] (a : X), a ≤ Leanify.Types.topOf",
+   "lean": "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderTop X] (a : X), a ≤ topOf",
    "justification": "GapClasses.Proofs.proof12",
    "index": 12,
    "hypothesesOf": 12,
@@ -987,8 +985,7 @@
    "note": "",
    "module": "GapClasses.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : BoundedOrder X], Leanify.Types.botOf ≤ Leanify.Types.topOf",
+   "lean": "∀ (X : Type) [inst : PartialOrder X] [inst_1 : BoundedOrder X], botOf ≤ topOf",
    "justification": "GapClasses.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 13,
@@ -1003,14 +1000,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{BoundedOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\bot(X)\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{BoundedOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\bot(X)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapClasses.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (X : Type) [inst : Lattice X] [inst_1 : BoundedOrder X] (a : X), Leanify.Types.botOf ≤ a",
+   "lean": "∀ (X : Type) [inst : Lattice X] [inst_1 : BoundedOrder X] (a : X), botOf ≤ a",
    "justification": "GapClasses.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,
@@ -1025,7 +1021,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\lor z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\lor z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1046,7 +1042,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Finite}([y, z]))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Finite}([y, z])",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1068,7 +1064,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Open}((z\\in X\\mapsto z<y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Open}((z\\mapsto z<y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1090,7 +1086,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Open}((z\\in X\\mapsto y<z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Open}((z\\mapsto y<z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1112,7 +1108,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PseudoEMetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PseudoEMetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1133,13 +1129,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(X)\\Rightarrow (\\forall y\\in X,\\ d(y,y)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ d(y,y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapClasses.Proofs",
    "meaningful": "True",
-   "lean": "∀ (X : Type) [inst : PseudoMetricSpace X] (x : X), dist x x = 0",
+   "lean": "∀ (X : Type) [inst : PseudoMetricSpace X] (x : X), Dist.dist x x = 0",
    "justification": "GapClasses.Proofs.proof20",
    "index": 20,
    "hypothesesOf": 20,
@@ -1154,13 +1150,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ d(y,z)=d(z,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ d(y,z)=d(z,y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapClasses.Proofs",
    "meaningful": "True",
-   "lean": "∀ (X : Type) [inst : PseudoMetricSpace X] (x y : X), dist x y = dist y x",
+   "lean": "∀ (X : Type) [inst : PseudoMetricSpace X] (x y : X), Dist.dist x y = Dist.dist y x",
    "justification": "GapClasses.Proofs.proof21",
    "index": 21,
    "hypothesesOf": 20,
@@ -1175,7 +1171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y+z\\rVert\\le \\lVert y\\rVert+\\lVert z\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y+z\\rVert\\le \\lVert y\\rVert+\\lVert z\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1196,7 +1192,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\lVert -y\\rVert=\\lVert y\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\lVert -y\\rVert=\\lVert y\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1217,7 +1213,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert\\le \\lVert y\\rVert\\,\\lVert z\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert\\le \\lVert y\\rVert\\,\\lVert z\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1238,7 +1234,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulOneClass}(X)\\Rightarrow (\\forall y\\in X,\\ 1\\,y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulOneClass}(X)\\Rightarrow \\forall y\\in X,\\ 1\\,y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1259,7 +1255,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddZeroClass}(X)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddZeroClass}(X)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -497,7 +497,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapIntervals",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapIntervals.Proofs",
  "definitions": [],
  "claims":
@@ -509,7 +509,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow [y, z](y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ [y, z](y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -530,7 +530,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y<z\\Rightarrow (y, z](z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y<z,\\ (y, z](z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -551,7 +551,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y<z\\Rightarrow [y, z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y<z,\\ [y, z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -572,7 +572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ (y, z)(s)\\Rightarrow y<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }(y, z)(s),\\ y<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -593,7 +593,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ [y, \\infty)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ [y, \\infty)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -614,7 +614,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (y, \\infty)(z)\\Rightarrow y<z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }(y, \\infty)(z),\\ y<z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -635,7 +635,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ (-\\infty, y](y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ (-\\infty, y](y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -656,7 +656,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (-\\infty, y)(z)\\Rightarrow z<y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }(-\\infty, y)(z),\\ z<y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -677,7 +677,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Finite}([y, z]))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{LocallyFiniteOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Finite}([y, z])",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -699,7 +699,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderClosedTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Closed}([y, \\infty)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderClosedTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Closed}([y, \\infty))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -721,7 +721,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderClosedTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Closed}((-\\infty, y]))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderClosedTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Closed}((-\\infty, y])",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -743,7 +743,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ [y, z](s)\\Rightarrow [y, \\infty)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }[y, z](s),\\ [y, \\infty)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -764,7 +764,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ (y, z](s)\\Rightarrow [y, z](s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }(y, z](s),\\ [y, z](s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -785,7 +785,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (y, \\infty)(z)\\Rightarrow [y, \\infty)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }(y, \\infty)(z),\\ [y, \\infty)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -806,7 +806,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\neg [y, \\infty)(z)\\Rightarrow \\neg (y=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\neg [y, \\infty)(z),\\ \\neg (y=z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -827,7 +827,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Open}((y, \\infty)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Open}((y, \\infty))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -849,7 +849,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Open}((-\\infty, y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Open}((-\\infty, y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -870,7 +870,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ 0<x\\land x\\le 1\\Rightarrow 0<x\\land x\\le 1",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }0<x\\land x\\le 1,\\ 0<x\\land x\\le 1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -890,7 +890,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ 0\\le x\\Rightarrow 0\\le x",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }0\\le x,\\ 0\\le x",
    "rank": 0,
    "premises": [],
    "note": "",

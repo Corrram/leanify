@@ -718,7 +718,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapFinsuppMN1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapFinsuppMN1.Proofs",
  "definitions": [],
  "claims":
@@ -726,12 +726,12 @@
    "status": "companion",
    "sentence": 2,
    "satisfiable":
-   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s t, (∀ (a : X), a ∈ t ↔ a ∈ (Leanify.Types.MNfsOf z).support) ∧ s ∈ t",
+   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s t, (∀ (a : X), a ∈ t ↔ a ∈ (MNfsOf z).support) ∧ s ∈ t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsFinsupp}(z)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ (\\forall b\\in X,\\ t(b)\\Leftrightarrow \\operatorname{supp}(z)(b))\\Rightarrow t(s)\\Rightarrow \\neg (z(s)=0)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{supp}(z)(a)),\\ t(s)\\Rightarrow \\neg (z(s)=0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -739,7 +739,7 @@
    "meaningful":
    "∀ (X M : Type) [inst : AddCommMonoid M] (z : X → M), (∃ g, ⇑g = z) → ∀ (s : X) (t : Set X) (a : X), ∃ g, ⇑g = z",
    "lean":
-   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) → ∀ (x : X) (S : Set X), (∀ (w : X), w ∈ S ↔ w ∈ (Leanify.Types.MNfsOf f).support) → x ∈ S → ¬f x = 0",
+   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) → ∀ (x : X) (S : Set X), (∀ (w : X), w ∈ S ↔ w ∈ (MNfsOf f).support) → x ∈ S → ¬f x = 0",
    "justification": "GapFinsuppMN1.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -749,13 +749,12 @@
   {"step": "",
    "status": "companion",
    "sentence": 5,
-   "satisfiable":
-   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s t a, a = ⇑((Leanify.Types.MNfsOf z).update s t)",
+   "satisfiable": "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s t a, a = ⇑((MNfsOf z).update s t)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsFinsupp}(z)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in X\\to Y,\\ a=\\operatorname{update}(z)(s)(t)\\Rightarrow a(s)=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\text{ with }a=\\operatorname{update}(z)(s)(t),\\ a(s)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -763,7 +762,7 @@
    "meaningful":
    "∀ (X M : Type) [inst : AddCommMonoid M] (z : X → M), (∃ g, ⇑g = z) → ∀ (s : X) (t : M) (a : X → M), ∃ g, ⇑g = z",
    "lean":
-   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) → ∀ (a : X) (c : M) (g : X → M), g = ⇑((Leanify.Types.MNfsOf f).update a c) → g a = c",
+   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) → ∀ (a : X) (c : M) (g : X → M), g = ⇑((MNfsOf f).update a c) → g a = c",
    "justification": "GapFinsuppMN1.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -773,13 +772,12 @@
   {"step": "",
    "status": "companion",
    "sentence": 8,
-   "satisfiable":
-   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s t, t = ⇑(Finsupp.erase s (Leanify.Types.MNfsOf z))",
+   "satisfiable": "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s t, t = ⇑(Finsupp.erase s (MNfsOf z))",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsFinsupp}(z)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in X\\to Y,\\ t=\\operatorname{erase}(z)(s)\\Rightarrow t(s)=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall s\\in X,\\ \\forall t\\text{ with }t=\\operatorname{erase}(z)(s),\\ t(s)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -787,7 +785,7 @@
    "meaningful":
    "∀ (X M : Type) [inst : AddCommMonoid M] (z : X → M), (∃ g, ⇑g = z) → ∀ (s : X) (t : X → M), ∃ g, ⇑g = z",
    "lean":
-   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) → ∀ (a : X) (g : X → M), g = ⇑(Finsupp.erase a (Leanify.Types.MNfsOf f)) → g a = 0",
+   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) → ∀ (a : X) (g : X → M), g = ⇑(Finsupp.erase a (MNfsOf f)) → g a = 0",
    "justification": "GapFinsuppMN1.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -798,12 +796,12 @@
    "status": "companion",
    "sentence": 11,
    "satisfiable":
-   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s, ∃ t ∈ s, ∃ a, a = ⇑(Finsupp.filter (fun x => x ∈ s) (Leanify.Types.MNfsOf z))",
+   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s, ∃ t ∈ s, ∃ a, a = ⇑(Finsupp.filter (fun x => x ∈ s) (MNfsOf z))",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsFinsupp}(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ s(t)\\Rightarrow (\\forall a\\in X\\to Y,\\ a=\\operatorname{filter}(z)(s)\\Rightarrow a(t)=z(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }s(t),\\ \\forall a\\text{ with }a=\\operatorname{filter}(z)(s),\\ a(t)=z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -811,7 +809,7 @@
    "meaningful":
    "∀ (X M : Type) [inst : AddCommMonoid M] (z : X → M), (∃ g, ⇑g = z) → ∀ (s : Set X), ∀ t ∈ s, ∀ (a : X → M), ∃ g, ⇑g = z",
    "lean":
-   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) →\n    ∀ (S : Set X), ∀ x ∈ S, ∀ (g : X → M), g = ⇑(Finsupp.filter (fun x => x ∈ S) (Leanify.Types.MNfsOf f)) → g x = f x",
+   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) → ∀ (S : Set X), ∀ x ∈ S, ∀ (g : X → M), g = ⇑(Finsupp.filter (fun x => x ∈ S) (MNfsOf f)) → g x = f x",
    "justification": "GapFinsuppMN1.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -822,12 +820,12 @@
    "status": "companion",
    "sentence": 14,
    "satisfiable":
-   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s, ∀ (t : X), t ∈ s ↔ t ∈ (Leanify.Types.MNfsOf z).neLocus (Leanify.Types.MNfsOf z)",
+   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ s, ∀ (t : X), t ∈ s ↔ t ∈ (MNfsOf z).neLocus (MNfsOf z)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsFinsupp}(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{neLocus}(z)(z)(a))\\Rightarrow s=(t\\in X\\mapsto \\bot)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{neLocus}(z)(z)(t)),\\ s=(t\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -835,7 +833,7 @@
    "meaningful":
    "∀ (X M : Type) [inst : AddCommMonoid M] (z : X → M), (∃ g, ⇑g = z) → ∀ (s : Set X) (t : X), (∃ g, ⇑g = z) ∧ ∃ g, ⇑g = z",
    "lean":
-   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) →\n    ∀ (S : Set X),\n      (∀ (q : X), q ∈ S ↔ q ∈ (Leanify.Types.MNfsOf f).neLocus (Leanify.Types.MNfsOf f)) → S = setOf fun q => ¬True",
+   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) → ∀ (S : Set X), (∀ (q : X), q ∈ S ↔ q ∈ (MNfsOf f).neLocus (MNfsOf f)) → S = setOf fun q => ¬True",
    "justification": "GapFinsuppMN1.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -850,7 +848,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in X\\to Y,\\ t=\\operatorname{single}(z)(s)\\Rightarrow \\operatorname{IsFinsupp}(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\text{ with }t=\\operatorname{single}(z)(s),\\ \\operatorname{IsFinsupp}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -872,7 +870,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in X\\to Y,\\ \\operatorname{IsFinsupp}(t)\\Rightarrow t=\\operatorname{single}(z)(s)\\Rightarrow \\operatorname{sum}(t)=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(t),\\ t=\\operatorname{single}(z)(s)\\Rightarrow \\operatorname{sum}(t)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -880,7 +878,7 @@
    "meaningful":
    "∀ (X M : Type) [inst : AddCommMonoid M] (z : X) (s : M) (t : X → M),\n  (∃ g, ⇑g = t) → t = ⇑(Finsupp.single z s) → ∃ g, ⇑g = t",
    "lean":
-   "∀ (X M : Type) [inst : AddCommMonoid M] (a : X) (c : M) (g : X → M),\n  (∃ g_1, ⇑g_1 = g) → g = ⇑(Finsupp.single a c) → ((Leanify.Types.MNfsOf g).sum fun x m => m) = c",
+   "∀ (X M : Type) [inst : AddCommMonoid M] (a : X) (c : M) (g : X → M),\n  (∃ g_1, ⇑g_1 = g) → g = ⇑(Finsupp.single a c) → ((MNfsOf g).sum fun x m => m) = c",
    "justification": "GapFinsuppMN1.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,
@@ -895,7 +893,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\neg (s=0)\\Rightarrow (\\forall t\\in X\\to Y,\\ \\operatorname{IsFinsupp}(t)\\Rightarrow t=\\operatorname{single}(z)(s)\\Rightarrow \\operatorname{prod}(t)=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\neg (s=0),\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(t),\\ t=\\operatorname{single}(z)(s)\\Rightarrow \\operatorname{prod}(t)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -903,7 +901,7 @@
    "meaningful":
    "∀ (X R : Type) [inst : CommRing R] (z : X) (s : R),\n  ¬s = 0 → ∀ (t : X → R), (∃ g, ⇑g = t) → t = ⇑(Finsupp.single z s) → ∃ g, ⇑g = t",
    "lean":
-   "∀ (X R : Type) [inst : CommRing R] (a : X) (c : R),\n  ¬c = 0 →\n    ∀ (g : X → R), (∃ g_1, ⇑g_1 = g) → g = ⇑(Finsupp.single a c) → ((Leanify.Types.MNfsOf g).prod fun x m => m) = c",
+   "∀ (X R : Type) [inst : CommRing R] (a : X) (c : R),\n  ¬c = 0 → ∀ (g : X → R), (∃ g_1, ⇑g_1 = g) → g = ⇑(Finsupp.single a c) → ((MNfsOf g).prod fun x m => m) = c",
    "justification": "GapFinsuppMN1.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -914,12 +912,12 @@
    "status": "companion",
    "sentence": 23,
    "satisfiable":
-   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ Y t, Function.Injective t ∧ ∃ a b, a = ⇑(Finsupp.mapDomain t (Leanify.Types.MNfsOf z))",
+   "∃ X M inst z, (∃ g, ⇑g = z) ∧ ∃ Y t, Function.Injective t ∧ ∃ a b, a = ⇑(Finsupp.mapDomain t (MNfsOf z))",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsFinsupp}(z)\\Rightarrow (\\forall S\\in \\mathrm{Type},\\ \\forall t\\in X\\to S,\\ \\operatorname{Injective}(t)\\Rightarrow (\\forall a\\in S\\to Y,\\ \\forall b\\in X,\\ a=\\operatorname{mapDomain}(z)(t)\\Rightarrow a(t(b))=z(b))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsFinsupp}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in X\\to S\\text{ with }\\operatorname{Injective}(t),\\ \\forall a\\in S\\to Y,\\ \\forall b\\in X,\\ a=\\operatorname{mapDomain}(z)(t)\\Rightarrow a(t(b))=z(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -927,7 +925,7 @@
    "meaningful":
    "∀ (X M : Type) [inst : AddCommMonoid M] (z : X → M),\n  (∃ g, ⇑g = z) → ∀ (Y : Type) (t : X → Y), Function.Injective t → ∀ (a : Y → M) (b : X), ∃ g, ⇑g = z",
    "lean":
-   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) →\n    ∀ (Y : Type) (v : X → Y),\n      Function.Injective v → ∀ (h : Y → M) (x : X), h = ⇑(Finsupp.mapDomain v (Leanify.Types.MNfsOf f)) → h (v x) = f x",
+   "∀ (X M : Type) [inst : AddCommMonoid M] (f : X → M),\n  (∃ g, ⇑g = f) →\n    ∀ (Y : Type) (v : X → Y),\n      Function.Injective v → ∀ (h : Y → M) (x : X), h = ⇑(Finsupp.mapDomain v (MNfsOf f)) → h (v x) = f x",
    "justification": "GapFinsuppMN1.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -942,7 +940,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in X,\\ \\forall b\\in Z\\to X,\\ \\operatorname{IsFinsupp}(b)\\Rightarrow b=\\operatorname{single}(t)(a)\\Rightarrow \\operatorname{linComb}(s)(b)=a\\,s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in X,\\ \\forall b\\in Z\\to X\\text{ with }\\operatorname{IsFinsupp}(b),\\ b=\\operatorname{single}(t)(a)\\Rightarrow \\operatorname{linComb}(s)(b)=a\\,s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -950,7 +948,7 @@
    "meaningful":
    "∀ (R : Type) [inst : Ring R] (V : Type) [inst_1 : AddCommGroup V] [Module R V] (X : Type) (s : X → V) (t : X) (a : R)\n  (b : X → R), (∃ g, ⇑g = b) → b = ⇑(Finsupp.single t a) → ∃ g, ⇑g = b",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module R V] (X : Type) (v : X → V) (a : X)\n  (u : R) (c : X → R),\n  (∃ g, ⇑g = c) → c = ⇑(Finsupp.single a u) → (Finsupp.linearCombination R v) (Leanify.Types.MNfsOf c) = u • v a",
+   "∀ (R : Type) [inst : Ring R] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module R V] (X : Type) (v : X → V) (a : X)\n  (u : R) (c : X → R), (∃ g, ⇑g = c) → c = ⇑(Finsupp.single a u) → (Finsupp.linearCombination R v) (MNfsOf c) = u • v a",
    "justification": "GapFinsuppMN1.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,
@@ -961,19 +959,19 @@
    "status": "companion",
    "sentence": 28,
    "satisfiable":
-   "∃ I M inst inst_1 z,\n  ∃ s ∈ {x | x ∈ Set.univ ∧ Leanify.Types.fibreIndexOf x = z},\n    ∃ t,\n      ∀ (a : I),\n        t a =\n          (Leanify.Types.famEquivOf I M).symm\n            ⟨a, (DFinsupp.single ((Leanify.Types.famEquivOf I M) s).fst ((Leanify.Types.famEquivOf I M) s).snd) a⟩",
+   "∃ I M inst inst_1 z,\n  ∃ s ∈ {x | x ∈ Set.univ ∧ fibreIndexOf x = z},\n    ∃ t,\n      ∀ (a : I), t a = (famEquivOf I M).symm ⟨a, (DFinsupp.single ((famEquivOf I M) s).fst ((famEquivOf I M) s).snd) a⟩",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\operatorname{fibre}((t\\in Y\\mapsto \\top))(z)(s)\\Rightarrow (\\forall t\\in X\\to Y,\\ (\\forall b\\in X,\\ t(b)=\\operatorname{single}(s)(b))\\Rightarrow t(z)=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(t\\mapsto \\top)(z)(s),\\ \\forall t\\text{ with }t=\\operatorname{single}(s),\\ t(z)=s",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (i : I),\n  ∀ a ∈ {x | x ∈ Set.univ ∧ Leanify.Types.fibreIndexOf x = i},\n    ∀ (s : I → M),\n      (∀ (w : I),\n          s w =\n            (Leanify.Types.famEquivOf I M).symm\n              ⟨w, (DFinsupp.single ((Leanify.Types.famEquivOf I M) a).fst ((Leanify.Types.famEquivOf I M) a).snd) w⟩) →\n        s i = a",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (i : I),\n  ∀ a ∈ {x | x ∈ Set.univ ∧ fibreIndexOf x = i},\n    ∀ (s : I → M),\n      (∀ (w : I),\n          s w = (famEquivOf I M).symm ⟨w, (DFinsupp.single ((famEquivOf I M) a).fst ((famEquivOf I M) a).snd) w⟩) →\n        s i = a",
    "justification": "GapFinsuppMN1.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -988,14 +986,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\operatorname{fibre}((t\\in Y\\mapsto \\top))(z)(s)\\Rightarrow (\\forall t\\in X\\to Y,\\ (\\forall b\\in X,\\ t(b)=\\operatorname{single}(s)(b))\\Rightarrow \\operatorname{IsDFinsupp}(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(t\\mapsto \\top)(z)(s),\\ \\forall t\\text{ with }t=\\operatorname{single}(s),\\ \\operatorname{IsDFinsupp}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (i : I),\n  ∀ a ∈ {x | x ∈ Set.univ ∧ Leanify.Types.fibreIndexOf x = i},\n    ∀ (s : I → M),\n      (∀ (w : I),\n          s w =\n            (Leanify.Types.famEquivOf I M).symm\n              ⟨w, (DFinsupp.single ((Leanify.Types.famEquivOf I M) a).fst ((Leanify.Types.famEquivOf I M) a).snd) w⟩) →\n        ∃ g, Leanify.Types.famSectionOf ⇑g = s",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (i : I),\n  ∀ a ∈ {x | x ∈ Set.univ ∧ fibreIndexOf x = i},\n    ∀ (s : I → M),\n      (∀ (w : I),\n          s w = (famEquivOf I M).symm ⟨w, (DFinsupp.single ((famEquivOf I M) a).fst ((famEquivOf I M) a).snd) w⟩) →\n        ∃ g, famSectionOf ⇑g = s",
    "justification": "GapFinsuppMN1.Proofs.proof11",
    "index": 11,
    "hypothesesOf": 10,
@@ -1005,20 +1003,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 34,
-   "satisfiable":
-   "∃ I M inst inst_1 z s, s ∈ {x | x ∈ Set.univ ∧ Leanify.Types.fibreIndexOf x = z}",
+   "satisfiable": "∃ I M inst inst_1 z s, s ∈ {x | x ∈ Set.univ ∧ fibreIndexOf x = z}",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\operatorname{fibre}((t\\in Y\\mapsto \\top))(z)(s)\\Rightarrow \\operatorname{of}(s)=\\operatorname{single}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fibre}(t\\mapsto \\top)(z)(s),\\ \\operatorname{of}(s)=\\operatorname{single}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (i : I),\n  ∀ a ∈ {x | x ∈ Set.univ ∧ Leanify.Types.fibreIndexOf x = i},\n    Leanify.Types.famSectionOf\n        ⇑((DirectSum.of (Leanify.Types.famOf I M) ((Leanify.Types.famEquivOf I M) a).fst)\n            ((Leanify.Types.famEquivOf I M) a).snd) =\n      Leanify.Types.famSectionOf\n        ⇑(DFinsupp.single ((Leanify.Types.famEquivOf I M) a).fst ((Leanify.Types.famEquivOf I M) a).snd)",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (i : I),\n  ∀ a ∈ {x | x ∈ Set.univ ∧ fibreIndexOf x = i},\n    famSectionOf ⇑((DirectSum.of (famOf I M) ((famEquivOf I M) a).fst) ((famEquivOf I M) a).snd) =\n      famSectionOf ⇑(DFinsupp.single ((famEquivOf I M) a).fst ((famEquivOf I M) a).snd)",
    "justification": "GapFinsuppMN1.Proofs.proof12",
    "index": 12,
    "hypothesesOf": 12,
@@ -1029,20 +1026,20 @@
    "status": "companion",
    "sentence": 38,
    "satisfiable":
-   "∃ I M inst inst_1 z,\n  (∃ g, Leanify.Types.famSectionOf ⇑g = z) ∧\n    ∃ s t,\n      (∀ (a : I), t a = (Leanify.Types.famEquivOf I M).symm ⟨a, (DFinsupp.erase s (Leanify.Types.MNdfOf z)) a⟩) ∧\n        ∃ a, ∀ (b : I), b ∈ a ↔ b ∈ (Leanify.Types.MNdfOf t).support",
+   "∃ I M inst inst_1 z,\n  (∃ g, famSectionOf ⇑g = z) ∧\n    ∃ s t,\n      (∀ (a : I), t a = (famEquivOf I M).symm ⟨a, (DFinsupp.erase s (MNdfOf z)) a⟩) ∧\n        ∃ a, ∀ (b : I), b ∈ a ↔ b ∈ (MNdfOf t).support",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsDFinsupp}(z)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in X\\to Y,\\ (\\forall b\\in X,\\ t(b)=\\operatorname{erase}(z)(s)(b))\\Rightarrow (\\forall a\\in X\\to \\mathrm{Prop},\\ (\\forall p\\in X,\\ a(p)\\Leftrightarrow \\operatorname{supp}(t)(p))\\Rightarrow \\neg a(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(z),\\ \\forall s\\in X,\\ \\forall t\\text{ with }t=\\operatorname{erase}(z)(s),\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ a(b)\\Leftrightarrow \\operatorname{supp}(t)(b)),\\ \\neg a(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (z : I → M),\n  (∃ g, Leanify.Types.famSectionOf ⇑g = z) →\n    ∀ (s : I) (t : I → M),\n      (∀ (a : I), ∃ g, Leanify.Types.famSectionOf ⇑g = z) ∧\n        ((∀ (a : I), t a = (Leanify.Types.famEquivOf I M).symm ⟨a, (DFinsupp.erase s (Leanify.Types.MNdfOf z)) a⟩) →\n          ∀ (a : Set I) (b : I), ∃ g, Leanify.Types.famSectionOf ⇑g = t)",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (z : I → M),\n  (∃ g, famSectionOf ⇑g = z) →\n    ∀ (s : I) (t : I → M),\n      (∀ (a : I), ∃ g, famSectionOf ⇑g = z) ∧\n        ((∀ (a : I), t a = (famEquivOf I M).symm ⟨a, (DFinsupp.erase s (MNdfOf z)) a⟩) →\n          ∀ (a : Set I) (b : I), ∃ g, famSectionOf ⇑g = t)",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (s : I → M),\n  (∃ g, Leanify.Types.famSectionOf ⇑g = s) →\n    ∀ (i : I) (t : I → M),\n      (∀ (w : I), t w = (Leanify.Types.famEquivOf I M).symm ⟨w, (DFinsupp.erase i (Leanify.Types.MNdfOf s)) w⟩) →\n        ∀ (S : Set I), (∀ (k : I), k ∈ S ↔ k ∈ (Leanify.Types.MNdfOf t).support) → i ∉ S",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (s : I → M),\n  (∃ g, famSectionOf ⇑g = s) →\n    ∀ (i : I) (t : I → M),\n      (∀ (w : I), t w = (famEquivOf I M).symm ⟨w, (DFinsupp.erase i (MNdfOf s)) w⟩) →\n        ∀ (S : Set I), (∀ (k : I), k ∈ S ↔ k ∈ (MNdfOf t).support) → i ∉ S",
    "justification": "GapFinsuppMN1.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 13,
@@ -1053,20 +1050,20 @@
    "status": "companion",
    "sentence": 41,
    "satisfiable":
-   "∃ I M inst inst_1 z,\n  (∃ g, Leanify.Types.famSectionOf ⇑g = z) ∧\n    ∃ s, ∀ (t : I), t ∈ s ↔ t ∈ (Leanify.Types.MNdfOf z).neLocus (Leanify.Types.MNdfOf z)",
+   "∃ I M inst inst_1 z, (∃ g, famSectionOf ⇑g = z) ∧ ∃ s, ∀ (t : I), t ∈ s ↔ t ∈ (MNdfOf z).neLocus (MNdfOf z)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsDFinsupp}(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{neLocus}(z)(z)(a))\\Rightarrow s=(t\\in X\\mapsto \\bot)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{neLocus}(z)(z)(t)),\\ s=(t\\mapsto \\bot)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (z : I → M),\n  (∃ g, Leanify.Types.famSectionOf ⇑g = z) →\n    ∀ (s : Set I) (t : I), (∃ g, Leanify.Types.famSectionOf ⇑g = z) ∧ ∃ g, Leanify.Types.famSectionOf ⇑g = z",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (z : I → M),\n  (∃ g, famSectionOf ⇑g = z) → ∀ (s : Set I) (t : I), (∃ g, famSectionOf ⇑g = z) ∧ ∃ g, famSectionOf ⇑g = z",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (s : I → M),\n  (∃ g, Leanify.Types.famSectionOf ⇑g = s) →\n    ∀ (S : Set I),\n      (∀ (q : I), q ∈ S ↔ q ∈ (Leanify.Types.MNdfOf s).neLocus (Leanify.Types.MNdfOf s)) → S = setOf fun q => ¬True",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (s : I → M),\n  (∃ g, famSectionOf ⇑g = s) →\n    ∀ (S : Set I), (∀ (q : I), q ∈ S ↔ q ∈ (MNdfOf s).neLocus (MNdfOf s)) → S = setOf fun q => ¬True",
    "justification": "GapFinsuppMN1.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,
@@ -1077,20 +1074,20 @@
    "status": "companion",
    "sentence": 45,
    "satisfiable":
-   "∃ I M inst inst_1 z,\n  (∃ g, Leanify.Types.famSectionOf ⇑g = z) ∧\n    ∃ s,\n      ∃ t ∈ {x | x ∈ Set.univ ∧ Leanify.Types.fibreIndexOf x = s},\n        ∃ a,\n          ∀ (b : I),\n            a b =\n              (Leanify.Types.famEquivOf I M).symm\n                ⟨b,\n                  ((Leanify.Types.MNdfOf z).update ((Leanify.Types.famEquivOf I M) t).fst\n                      ((Leanify.Types.famEquivOf I M) t).snd)\n                    b⟩",
+   "∃ I M inst inst_1 z,\n  (∃ g, famSectionOf ⇑g = z) ∧\n    ∃ s,\n      ∃ t ∈ {x | x ∈ Set.univ ∧ fibreIndexOf x = s},\n        ∃ a,\n          ∀ (b : I),\n            a b = (famEquivOf I M).symm ⟨b, ((MNdfOf z).update ((famEquivOf I M) t).fst ((famEquivOf I M) t).snd) b⟩",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsDFinsupp}(z)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in Y,\\ \\operatorname{fibre}((a\\in Y\\mapsto \\top))(s)(t)\\Rightarrow (\\forall a\\in X\\to Y,\\ (\\forall p\\in X,\\ a(p)=\\operatorname{update}(z)(t)(p))\\Rightarrow a(s)=t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(z),\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }\\operatorname{fibre}(a\\mapsto \\top)(s)(t),\\ \\forall a\\text{ with }a=\\operatorname{update}(z)(t),\\ a(s)=t",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (z : I → M),\n  (∃ g, Leanify.Types.famSectionOf ⇑g = z) →\n    ∀ (s : I),\n      ∀ t ∈ {x | x ∈ Set.univ ∧ Leanify.Types.fibreIndexOf x = s},\n        ∀ (a : I → M) (b : I), ∃ g, Leanify.Types.famSectionOf ⇑g = z",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (z : I → M),\n  (∃ g, famSectionOf ⇑g = z) →\n    ∀ (s : I), ∀ t ∈ {x | x ∈ Set.univ ∧ fibreIndexOf x = s}, ∀ (a : I → M) (b : I), ∃ g, famSectionOf ⇑g = z",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (s : I → M),\n  (∃ g, Leanify.Types.famSectionOf ⇑g = s) →\n    ∀ (i : I),\n      ∀ a ∈ {x | x ∈ Set.univ ∧ Leanify.Types.fibreIndexOf x = i},\n        ∀ (t : I → M),\n          (∀ (k : I),\n              t k =\n                (Leanify.Types.famEquivOf I M).symm\n                  ⟨k,\n                    ((Leanify.Types.MNdfOf s).update ((Leanify.Types.famEquivOf I M) a).fst\n                        ((Leanify.Types.famEquivOf I M) a).snd)\n                      k⟩) →\n            t i = a",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (s : I → M),\n  (∃ g, famSectionOf ⇑g = s) →\n    ∀ (i : I),\n      ∀ a ∈ {x | x ∈ Set.univ ∧ fibreIndexOf x = i},\n        ∀ (t : I → M),\n          (∀ (k : I),\n              t k =\n                (famEquivOf I M).symm ⟨k, ((MNdfOf s).update ((famEquivOf I M) a).fst ((famEquivOf I M) a).snd) k⟩) →\n            t i = a",
    "justification": "GapFinsuppMN1.Proofs.proof15",
    "index": 15,
    "hypothesesOf": 15,
@@ -1101,20 +1098,20 @@
    "status": "companion",
    "sentence": 49,
    "satisfiable":
-   "∃ I M inst inst_1 z,\n  (∃ g, Leanify.Types.famSectionOf ⇑g = z) ∧\n    ∃ s,\n      ∃ t ∈ s,\n        ∃ a,\n          ∀ (b : I),\n            a b = (Leanify.Types.famEquivOf I M).symm ⟨b, (DFinsupp.filter (fun x => x ∈ s) (Leanify.Types.MNdfOf z)) b⟩",
+   "∃ I M inst inst_1 z,\n  (∃ g, famSectionOf ⇑g = z) ∧\n    ∃ s, ∃ t ∈ s, ∃ a, ∀ (b : I), a b = (famEquivOf I M).symm ⟨b, (DFinsupp.filter (fun x => x ∈ s) (MNdfOf z)) b⟩",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsDFinsupp}(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ s(t)\\Rightarrow (\\forall a\\in X\\to Y,\\ (\\forall p\\in X,\\ a(p)=\\operatorname{filter}(z)(s)(p))\\Rightarrow a(t)=z(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{AddCommMonoidFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsDFinsupp}(z),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }s(t),\\ \\forall a\\text{ with }a=\\operatorname{filter}(z)(s),\\ a(t)=z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (z : I → M),\n  (∃ g, Leanify.Types.famSectionOf ⇑g = z) →\n    ∀ (s : Set I), ∀ t ∈ s, ∀ (a : I → M) (b : I), ∃ g, Leanify.Types.famSectionOf ⇑g = z",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (z : I → M),\n  (∃ g, famSectionOf ⇑g = z) → ∀ (s : Set I), ∀ t ∈ s, ∀ (a : I → M) (b : I), ∃ g, famSectionOf ⇑g = z",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] [inst_1 : Leanify.Types.AddCommMonoidFamilyOf I M] (s : I → M),\n  (∃ g, Leanify.Types.famSectionOf ⇑g = s) →\n    ∀ (S : Set I),\n      ∀ i ∈ S,\n        ∀ (t : I → M),\n          (∀ (k : I),\n              t k =\n                (Leanify.Types.famEquivOf I M).symm\n                  ⟨k, (DFinsupp.filter (fun x => x ∈ S) (Leanify.Types.MNdfOf s)) k⟩) →\n            t i = s i",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] [inst_1 : AddCommMonoidFamilyOf I M] (s : I → M),\n  (∃ g, famSectionOf ⇑g = s) →\n    ∀ (S : Set I),\n      ∀ i ∈ S,\n        ∀ (t : I → M),\n          (∀ (k : I), t k = (famEquivOf I M).symm ⟨k, (DFinsupp.filter (fun x => x ∈ S) (MNdfOf s)) k⟩) → t i = s i",
    "justification": "GapFinsuppMN1.Proofs.proof16",
    "index": 16,
    "hypothesesOf": 16,
@@ -1125,19 +1122,19 @@
    "status": "companion",
    "sentence": 52,
    "satisfiable":
-   "∃ I M inst z s t,\n  (∀ (a : M),\n      a ∈ t ↔\n        a ∈\n          {x |\n            (Leanify.Types.famEquivOf I M) x ∈ s.sigma fun i => {a | (Leanify.Types.famEquivOf I M).symm ⟨i, a⟩ ∈ z}}) ∧\n    ∃ a ∈ t, ∃ b, b = ((Leanify.Types.famEquivOf I M) a).fst",
+   "∃ I M inst z s t,\n  (∀ (a : M), a ∈ t ↔ a ∈ {x | (famEquivOf I M) x ∈ s.sigma fun i => {a | (famEquivOf I M).symm ⟨i, a⟩ ∈ z}}) ∧\n    ∃ a ∈ t, ∃ b, b = ((famEquivOf I M) a).fst",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ (\\forall b\\in Y,\\ t(b)\\Leftrightarrow \\operatorname{sigma}(z)(s)(b))\\Rightarrow (\\forall a\\in Y,\\ t(a)\\Rightarrow (\\forall b\\in X,\\ b=\\operatorname{idx}(a)\\Rightarrow s(b))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{sigma}(z)(s)(a)),\\ \\forall a\\in Y\\text{ with }t(a),\\ \\forall b\\in X\\text{ with }b=\\operatorname{idx}(a),\\ s(b)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] (T : Set M) (S : Set I) (U : Set M),\n  (∀ (w : M),\n      w ∈ U ↔\n        w ∈\n          {x |\n            (Leanify.Types.famEquivOf I M) x ∈ S.sigma fun i => {a | (Leanify.Types.famEquivOf I M).symm ⟨i, a⟩ ∈ T}}) →\n    ∀ x ∈ U, ∀ (j : I), j = ((Leanify.Types.famEquivOf I M) x).fst → j ∈ S",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] (T : Set M) (S : Set I) (U : Set M),\n  (∀ (w : M), w ∈ U ↔ w ∈ {x | (famEquivOf I M) x ∈ S.sigma fun i => {a | (famEquivOf I M).symm ⟨i, a⟩ ∈ T}}) →\n    ∀ x ∈ U, ∀ (j : I), j = ((famEquivOf I M) x).fst → j ∈ S",
    "justification": "GapFinsuppMN1.Proofs.proof17",
    "index": 17,
    "hypothesesOf": 17,
@@ -1148,19 +1145,19 @@
    "status": "companion",
    "sentence": 54,
    "satisfiable":
-   "∃ I M inst z s t,\n  (∀ (a : M),\n      a ∈ t ↔\n        a ∈\n          {x |\n            (Leanify.Types.famEquivOf I M) x ∈ s.sigma fun i => {a | (Leanify.Types.famEquivOf I M).symm ⟨i, a⟩ ∈ z}}) ∧\n    ∃ a, a ∈ t",
+   "∃ I M inst z s t,\n  (∀ (a : M), a ∈ t ↔ a ∈ {x | (famEquivOf I M) x ∈ s.sigma fun i => {a | (famEquivOf I M).symm ⟨i, a⟩ ∈ z}}) ∧\n    ∃ a, a ∈ t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ (\\forall b\\in Y,\\ t(b)\\Leftrightarrow \\operatorname{sigma}(z)(s)(b))\\Rightarrow (\\forall a\\in Y,\\ t(a)\\Rightarrow z(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{sigma}(z)(s)(a)),\\ \\forall a\\in Y\\text{ with }t(a),\\ z(a)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFinsuppMN1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (I M : Type) [inst : Leanify.Types.TypeFamilyOf I M] (T : Set M) (S : Set I) (U : Set M),\n  (∀ (w : M),\n      w ∈ U ↔\n        w ∈\n          {x |\n            (Leanify.Types.famEquivOf I M) x ∈ S.sigma fun i => {a | (Leanify.Types.famEquivOf I M).symm ⟨i, a⟩ ∈ T}}) →\n    ∀ x ∈ U, x ∈ T",
+   "∀ (I M : Type) [inst : TypeFamilyOf I M] (T : Set M) (S : Set I) (U : Set M),\n  (∀ (w : M), w ∈ U ↔ w ∈ {x | (famEquivOf I M) x ∈ S.sigma fun i => {a | (famEquivOf I M).symm ⟨i, a⟩ ∈ T}}) →\n    ∀ x ∈ U, x ∈ T",
    "justification": "GapFinsuppMN1.Proofs.proof18",
    "index": 18,
    "hypothesesOf": 18,

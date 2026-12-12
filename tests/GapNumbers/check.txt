@@ -1,24 +1,24 @@
 tests/GapNumbers/article.tex:14:1: info: claim 0: \forall x\in \mathbb{R},\ \sinh(\operatorname{arsinh}(x))=x
 tests/GapNumbers/article.tex:18:1: info: claim 1: \operatorname{arsinh}(0)=0
-tests/GapNumbers/article.tex:22:1: info: claim 2: \forall x\in \mathbb{R},\ 1\le x\Rightarrow \cosh(\operatorname{arcosh}(x))=x
-tests/GapNumbers/article.tex:26:1: info: claim 3: \forall x\in \mathbb{R},\ -1<x\land x<1\Rightarrow \tanh(\operatorname{artanh}(x))=x
+tests/GapNumbers/article.tex:22:1: info: claim 2: \forall x\in \mathbb{R}\text{ with }1\le x,\ \cosh(\operatorname{arcosh}(x))=x
+tests/GapNumbers/article.tex:26:1: info: claim 3: \forall x\in \mathbb{R}\text{ with }-1<x\land x<1,\ \tanh(\operatorname{artanh}(x))=x
 tests/GapNumbers/article.tex:32:1: info: claim 4: \forall x\in \mathbb{C},\ {\cos(x)}^{2}+{\sin(x)}^{2}=1
 tests/GapNumbers/article.tex:36:1: info: claim 5: \forall x\in \mathbb{C},\ \exp(\mathrm{i}\,x)=\cos(x)+\mathrm{i}\,\sin(x)
 tests/GapNumbers/article.tex:41:1: info: defines \@n0 (n0)
-tests/GapNumbers/article.tex:44:1: info: claim 6: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow 0<\@n0(x)
+tests/GapNumbers/article.tex:44:1: info: claim 6: \forall x\in \mathbb{Z}\text{ with }0\le x,\ 0<\@n0(x)
 tests/GapNumbers/article.tex:48:1: info: claim 7: 5!!=15
 tests/GapNumbers/article.tex:48:1: info: claim 7 is meaningful if: 5\in \mathbb{Z}\land 0\le 5
-tests/GapNumbers/article.tex:52:1: info: claim 8: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow x^{\underline{x}}=x!
-tests/GapNumbers/article.tex:52:1: info: claim 8 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow ((x\in \mathbb{Z}\land 0\le x)\land x\in \mathbb{Z}\land 0\le x)\land x\in \mathbb{N}
-tests/GapNumbers/article.tex:56:1: info: claim 9: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow 1^{\overline{x}}=x!
-tests/GapNumbers/article.tex:56:1: info: claim 9 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow ((x\in \mathbb{Z}\land 0\le x)\land 1\in \mathbb{Z}\land 0\le 1)\land x\in \mathbb{N}
+tests/GapNumbers/article.tex:52:1: info: claim 8: \forall x\in \mathbb{Z}\text{ with }0\le x,\ x^{\underline{x}}=x!
+tests/GapNumbers/article.tex:52:1: info: claim 8 is meaningful if: \forall x\in \mathbb{Z}\text{ with }0\le x,\ ((x\in \mathbb{Z}\land 0\le x)\land x\in \mathbb{Z}\land 0\le x)\land x\in \mathbb{N}
+tests/GapNumbers/article.tex:56:1: info: claim 9: \forall x\in \mathbb{Z}\text{ with }0\le x,\ 1^{\overline{x}}=x!
+tests/GapNumbers/article.tex:56:1: info: claim 9 is meaningful if: \forall x\in \mathbb{Z}\text{ with }0\le x,\ ((x\in \mathbb{Z}\land 0\le x)\land 1\in \mathbb{Z}\land 0\le 1)\land x\in \mathbb{N}
 tests/GapNumbers/article.tex:63:1: info: claim 10: \forall x\in \mathbb{C},\ {\cosh(x)}^{2}-{\sinh(x)}^{2}=1
-tests/GapNumbers/article.tex:67:1: info: claim 11: \forall x\in \mathbb{C},\ \neg (x=0)\Rightarrow \exp(\log(x))=x
-tests/GapNumbers/article.tex:71:1: info: claim 12: \forall x\in \mathbb{C},\ \neg (x=0)\Rightarrow -\pi<\arg(x)
-tests/GapNumbers/article.tex:71:1: info: claim 13: \forall x\in \mathbb{C},\ \neg (x=0)\Rightarrow \arg(x)\le \pi
-tests/GapNumbers/article.tex:75:1: info: claim 14: \forall x\in \mathbb{C},\ \neg (\cos(x)=0)\Rightarrow \tan(x)\,\cos(x)=\sin(x)
-tests/GapNumbers/article.tex:82:1: info: claim 15: \forall x\in \mathbb{R},\ 1<x\Rightarrow 0<\log_{2}(x)
-tests/GapNumbers/article.tex:82:1: info: claim 15 is meaningful if: \forall x\in \mathbb{R},\ 1<x\Rightarrow (0<2\land \neg (2=1))\land 0<x
+tests/GapNumbers/article.tex:67:1: info: claim 11: \forall x\in \mathbb{C}\text{ with }\neg (x=0),\ \exp(\log(x))=x
+tests/GapNumbers/article.tex:71:1: info: claim 12: \forall x\in \mathbb{C}\text{ with }\neg (x=0),\ -\pi<\arg(x)
+tests/GapNumbers/article.tex:71:1: info: claim 13: \forall x\in \mathbb{C}\text{ with }\neg (x=0),\ \arg(x)\le \pi
+tests/GapNumbers/article.tex:75:1: info: claim 14: \forall x\in \mathbb{C}\text{ with }\neg (\cos(x)=0),\ \tan(x)\,\cos(x)=\sin(x)
+tests/GapNumbers/article.tex:82:1: info: claim 15: \forall x\in \mathbb{R}\text{ with }1<x,\ 0<\log_{2}(x)
+tests/GapNumbers/article.tex:82:1: info: claim 15 is meaningful if: \forall x\in \mathbb{R}\text{ with }1<x,\ (0<2\land \neg (2=1))\land 0<x
 tests/GapNumbers/article.tex:86:1: info: claim 16: \log_{2}(1)=0
 tests/GapNumbers/article.tex:86:1: info: claim 16 is meaningful if: (0<2\land \neg (2=1))\land 0<1
 tests/GapNumbers/article.tex:90:1: info: claim 17: \operatorname{primorial}(5)=30
@@ -27,7 +27,7 @@ tests/GapNumbers/article.tex:94:1: info: claim 18: \left(\frac{2}{15}\right)=1
 tests/GapNumbers/article.tex:94:1: info: claim 18 is meaningful if: (0<15\land 15\in \mathbb{Z}\land (\exists y\in \mathbb{R},\ y\in \mathbb{Z}\land 15=2\,y+1))\land 2\in \mathbb{Z}
 tests/GapNumbers/article.tex:98:1: info: claim 19: \operatorname{A}(2,3)=9
 tests/GapNumbers/article.tex:98:1: info: claim 19 is meaningful if: (3\in \mathbb{Z}\land 0\le 3)\land 2\in \mathbb{Z}\land 0\le 2
-tests/GapNumbers/article.tex:102:32: info: claim 20: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow \neg (\operatorname{p}(x)<2)
+tests/GapNumbers/article.tex:102:32: info: claim 20: \forall x\in \mathbb{Z}\text{ with }0<x,\ \neg (\operatorname{p}(x)<2)
 tests/GapNumbers/article.tex: 1 definitions, 21 claims
   results: 21 compiled, 0 failed, 0 prose (of 21)
   text: 1 compiled, 0 failed, 0 prose (of 1)

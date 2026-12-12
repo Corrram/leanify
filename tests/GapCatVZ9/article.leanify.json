@@ -393,7 +393,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapCatVZ9",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCatVZ9.Proofs",
  "definitions": [],
  "claims":
@@ -405,14 +405,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z)\\Rightarrow \\operatorname{YIsSplitMonoOf}(s)\\Rightarrow \\operatorname{YIsSplitEpiOf}(\\operatorname{ChosenRetraction}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YIsSplitMonoOf}(s)\\Rightarrow \\operatorname{YIsSplitEpiOf}(\\operatorname{ChosenRetraction}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y : C)\n  (f : X ⟶ Y),\n  CategoryTheory.IsSplitMono f →\n    CategoryTheory.IsSplitEpi (if h : CategoryTheory.IsSplitMono f then CategoryTheory.retraction f else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y : C) (f : X ⟶ Y),\n  CategoryTheory.IsSplitMono f →\n    CategoryTheory.IsSplitEpi (if h : CategoryTheory.IsSplitMono f then CategoryTheory.retraction f else 0)",
    "justification": "GapCatVZ9.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -427,14 +427,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z)\\Rightarrow \\operatorname{YIsSplitEpiOf}(s)\\Rightarrow \\operatorname{YIsSplitMonoOf}(\\operatorname{ChosenSection}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z),\\ \\operatorname{YIsSplitEpiOf}(s)\\Rightarrow \\operatorname{YIsSplitMonoOf}(\\operatorname{ChosenSection}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y : C)\n  (f : X ⟶ Y),\n  CategoryTheory.IsSplitEpi f →\n    CategoryTheory.IsSplitMono (if h : CategoryTheory.IsSplitEpi f then CategoryTheory.section_ f else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y : C) (f : X ⟶ Y),\n  CategoryTheory.IsSplitEpi f →\n    CategoryTheory.IsSplitMono (if h : CategoryTheory.IsSplitEpi f then CategoryTheory.section_ f else 0)",
    "justification": "GapCatVZ9.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -450,15 +450,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X),\\ (\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z))\\land \\operatorname{IsIso}(s)\\Rightarrow \\operatorname{ClassifyingMorphism}(s)=\\operatorname{ClassifyingMorphism}(\\mathrm{id}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.HasSubobjectClassifier}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(s)(y)\\land \\operatorname{target}(s)(z))\\land \\operatorname{IsIso}(s),\\ \\operatorname{ClassifyingMorphism}(s)=\\operatorname{ClassifyingMorphism}(\\mathrm{id}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (y z : C) (s : y ⟶ z),\n  CategoryTheory.IsIso s → CategoryTheory.Mono s ∧ CategoryTheory.Mono (CategoryTheory.CategoryStruct.id z)",
+   "∀ (C : Type) [inst : SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (y z : C) (s : y ⟶ z),\n  CategoryTheory.IsIso s → CategoryTheory.Mono s ∧ CategoryTheory.Mono (CategoryTheory.CategoryStruct.id z)",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.HasSubobjectClassifier C] (U X : C)\n  (m : U ⟶ X),\n  CategoryTheory.IsIso m →\n    (if h : CategoryTheory.Mono m then CategoryTheory.HasSubobjectClassifier.χ m\n      else CategoryTheory.HasSubobjectClassifier.χ (CategoryTheory.CategoryStruct.id X)) =\n      if h : CategoryTheory.Mono (CategoryTheory.CategoryStruct.id X) then\n        CategoryTheory.HasSubobjectClassifier.χ (CategoryTheory.CategoryStruct.id X)\n      else CategoryTheory.HasSubobjectClassifier.χ (CategoryTheory.CategoryStruct.id X)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.HasSubobjectClassifier C] (U X : C) (m : U ⟶ X),\n  CategoryTheory.IsIso m →\n    (if h : CategoryTheory.Mono m then CategoryTheory.HasSubobjectClassifier.χ m\n      else CategoryTheory.HasSubobjectClassifier.χ (CategoryTheory.CategoryStruct.id X)) =\n      if h : CategoryTheory.Mono (CategoryTheory.CategoryStruct.id X) then\n        CategoryTheory.HasSubobjectClassifier.χ (CategoryTheory.CategoryStruct.id X)\n      else CategoryTheory.HasSubobjectClassifier.χ (CategoryTheory.CategoryStruct.id X)",
    "justification": "GapCatVZ9.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -474,15 +474,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{SCHasHomology}(t)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{HomologyProjection}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{SCHasHomology}(t)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{HomologyProjection}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C)\n  (t : y ⟶ z) (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C)\n  (f : X ⟶ Y) (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) →\n    CategoryTheory.Epi\n      (if h : Leanify.Types.VZSCHasHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.homologyπ\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) →\n    CategoryTheory.Epi\n      (if h : VZSCHasHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.homologyπ\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -497,15 +497,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{SCHasHomology}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{HomologyInclusion}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{SCHasHomology}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{HomologyInclusion}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C)\n  (t : y ⟶ z) (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C)\n  (f : X ⟶ Y) (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) →\n    CategoryTheory.Mono\n      (if h : Leanify.Types.VZSCHasHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.homologyι\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) →\n    CategoryTheory.Mono\n      (if h : VZSCHasHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.homologyι\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 3,
@@ -521,15 +521,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{SCHasLeftHomology}(t)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{LeftHomologyProjection}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{SCHasLeftHomology}(t)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{LeftHomologyProjection}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C)\n  (t : y ⟶ z) (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasLeftHomology) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasLeftHomology",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasLeftHomology) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasLeftHomology",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C)\n  (f : X ⟶ Y) (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasLeftHomology) →\n    CategoryTheory.Epi\n      (if h : Leanify.Types.VZSCHasLeftHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.leftHomologyπ\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasLeftHomology) →\n    CategoryTheory.Epi\n      (if h : VZSCHasLeftHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.leftHomologyπ\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,
@@ -545,15 +545,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{SCHasRightHomology}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{RightHomologyInclusion}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{SCHasRightHomology}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{RightHomologyInclusion}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C)\n  (t : y ⟶ z) (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasRightHomology) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasRightHomology",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasRightHomology) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasRightHomology",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C)\n  (f : X ⟶ Y) (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasRightHomology) →\n    CategoryTheory.Mono\n      (if h : Leanify.Types.VZSCHasRightHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.rightHomologyι\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasRightHomology) →\n    CategoryTheory.Mono\n      (if h : VZSCHasRightHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.rightHomologyι\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,
@@ -569,15 +569,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{SCHasHomology}(t)(a)\\land \\operatorname{ExactBefore}(t)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{InducedCyclesMorphism}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{SCHasHomology}(t)(a)\\land \\operatorname{ExactBefore}(t)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{InducedCyclesMorphism}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s),\n  ((∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.Exact) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasLeftHomology",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z) (a : z ⟶ s),\n  ((∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.Exact) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasLeftHomology",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  ((∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.Exact) →\n    CategoryTheory.Epi\n      (if h : Leanify.Types.VZSCHasLeftHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.toCycles\n          (CategoryTheory.eqToHom ⋯)\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z),\n  ((∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.Exact) →\n    CategoryTheory.Epi\n      (if h : VZSCHasLeftHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.toCycles\n          (CategoryTheory.eqToHom ⋯)\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -592,15 +592,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{SCHasHomology}(t)(a)\\land \\operatorname{ExactBefore}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{InducedOpcyclesMorphism}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{SCHasHomology}(t)(a)\\land \\operatorname{ExactBefore}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{InducedOpcyclesMorphism}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s),\n  ((∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.Exact) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasRightHomology",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z) (a : z ⟶ s),\n  ((∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.Exact) →\n    ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasRightHomology",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  ((∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.Exact) →\n    CategoryTheory.Mono\n      (if h : Leanify.Types.VZSCHasRightHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.fromOpcycles\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z),\n  ((∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.Exact) →\n    CategoryTheory.Mono\n      (if h : VZSCHasRightHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.fromOpcycles\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 7,
@@ -616,15 +616,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ (\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(s))\\land \\operatorname{Mono}(a)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t)\\Rightarrow \\operatorname{SCHasLeftHomology}(b)(p)\\land \\operatorname{ComposesToZero}(a)(p)\\Rightarrow \\operatorname{Mono}((k\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{SCHasLeftHomology}(b)(k)\\land \\operatorname{ComposesToZero}(a)(k)]\\mapsto \\operatorname{CyclesLift}(a)(b)(k))(p)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(s))\\land \\operatorname{Mono}(a),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\operatorname{SCHasLeftHomology}(b)(p)\\land \\operatorname{ComposesToZero}(a)(p)\\Rightarrow \\operatorname{Mono}((k\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{SCHasLeftHomology}(b)(k)\\land \\operatorname{ComposesToZero}(a)(k)]\\mapsto \\operatorname{CyclesLift}(a)(b)(k))(p))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s t : C)\n  (a : y ⟶ s),\n  CategoryTheory.Mono a →\n    ∀ (b : z ⟶ s) (p : s ⟶ t),\n      (∃ (w : CategoryTheory.CategoryStruct.comp b p = 0),\n            { X₁ := z, X₂ := s, X₃ := t, f := b, g := p, zero := w }.HasLeftHomology) ∧\n          CategoryTheory.CategoryStruct.comp a p = 0 →\n        (∃ (w : CategoryTheory.CategoryStruct.comp b p = 0),\n            { X₁ := z, X₂ := s, X₃ := t, f := b, g := p, zero := w }.HasLeftHomology) ∧\n          CategoryTheory.CategoryStruct.comp a p = 0",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s t : C) (a : y ⟶ s),\n  CategoryTheory.Mono a →\n    ∀ (b : z ⟶ s) (p : s ⟶ t),\n      (∃ (w : CategoryTheory.CategoryStruct.comp b p = 0),\n            { X₁ := z, X₂ := s, X₃ := t, f := b, g := p, zero := w }.HasLeftHomology) ∧\n          CategoryTheory.CategoryStruct.comp a p = 0 →\n        (∃ (w : CategoryTheory.CategoryStruct.comp b p = 0),\n            { X₁ := z, X₂ := s, X₃ := t, f := b, g := p, zero := w }.HasLeftHomology) ∧\n          CategoryTheory.CategoryStruct.comp a p = 0",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (A X Y Z : C)\n  (k : A ⟶ Y),\n  CategoryTheory.Mono k →\n    ∀ (f : X ⟶ Y) (g : Y ⟶ Z),\n      (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n            { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasLeftHomology) ∧\n          CategoryTheory.CategoryStruct.comp k g = 0 →\n        CategoryTheory.Mono\n          (if h : Leanify.Types.VZSCHasLeftHomologyOf f g ∧ CategoryTheory.CategoryStruct.comp k g = 0 then\n            CategoryTheory.CategoryStruct.comp ({ X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.liftCycles k ⋯)\n              (CategoryTheory.eqToHom ⋯)\n          else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (A X Y Z : C) (k : A ⟶ Y),\n  CategoryTheory.Mono k →\n    ∀ (f : X ⟶ Y) (g : Y ⟶ Z),\n      (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n            { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasLeftHomology) ∧\n          CategoryTheory.CategoryStruct.comp k g = 0 →\n        CategoryTheory.Mono\n          (if h : VZSCHasLeftHomologyOf f g ∧ CategoryTheory.CategoryStruct.comp k g = 0 then\n            CategoryTheory.CategoryStruct.comp ({ X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.liftCycles k ⋯)\n              (CategoryTheory.eqToHom ⋯)\n          else 0)",
    "justification": "GapCatVZ9.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,
@@ -640,15 +640,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X),\\ (\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(y))\\land \\operatorname{Epi}(a)\\Rightarrow (\\forall b\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s)\\Rightarrow (\\forall p\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t)\\Rightarrow \\operatorname{SCHasRightHomology}(b)(p)\\land \\operatorname{ComposesToZero}(b)(a)\\Rightarrow \\operatorname{Epi}((k\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{SCHasRightHomology}(b)(k)\\land \\operatorname{ComposesToZero}(b)(a)]\\mapsto \\operatorname{OpcyclesDescent}(a)(b)(k))(p)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }(\\operatorname{source}(a)(s)\\land \\operatorname{target}(a)(y))\\land \\operatorname{Epi}(a),\\ \\forall b\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(b)(z)\\land \\operatorname{target}(b)(s),\\ \\forall p\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(p)(s)\\land \\operatorname{target}(p)(t),\\ \\operatorname{SCHasRightHomology}(b)(p)\\land \\operatorname{ComposesToZero}(b)(a)\\Rightarrow \\operatorname{Epi}((k\\in \\operatorname{ArrowsOf}(X)\\,[\\operatorname{SCHasRightHomology}(b)(k)\\land \\operatorname{ComposesToZero}(b)(a)]\\mapsto \\operatorname{OpcyclesDescent}(a)(b)(k))(p))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s t : C)\n  (a : s ⟶ y),\n  CategoryTheory.Epi a →\n    ∀ (b : z ⟶ s) (p : s ⟶ t),\n      (∃ (w : CategoryTheory.CategoryStruct.comp b p = 0),\n            { X₁ := z, X₂ := s, X₃ := t, f := b, g := p, zero := w }.HasRightHomology) ∧\n          CategoryTheory.CategoryStruct.comp b a = 0 →\n        (∃ (w : CategoryTheory.CategoryStruct.comp b p = 0),\n            { X₁ := z, X₂ := s, X₃ := t, f := b, g := p, zero := w }.HasRightHomology) ∧\n          CategoryTheory.CategoryStruct.comp b a = 0",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s t : C) (a : s ⟶ y),\n  CategoryTheory.Epi a →\n    ∀ (b : z ⟶ s) (p : s ⟶ t),\n      (∃ (w : CategoryTheory.CategoryStruct.comp b p = 0),\n            { X₁ := z, X₂ := s, X₃ := t, f := b, g := p, zero := w }.HasRightHomology) ∧\n          CategoryTheory.CategoryStruct.comp b a = 0 →\n        (∃ (w : CategoryTheory.CategoryStruct.comp b p = 0),\n            { X₁ := z, X₂ := s, X₃ := t, f := b, g := p, zero := w }.HasRightHomology) ∧\n          CategoryTheory.CategoryStruct.comp b a = 0",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (A X Y Z : C)\n  (k : Y ⟶ A),\n  CategoryTheory.Epi k →\n    ∀ (f : X ⟶ Y) (g : Y ⟶ Z),\n      (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n            { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasRightHomology) ∧\n          CategoryTheory.CategoryStruct.comp f k = 0 →\n        CategoryTheory.Epi\n          (if h : Leanify.Types.VZSCHasRightHomologyOf f g ∧ CategoryTheory.CategoryStruct.comp f k = 0 then\n            CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n              ({ X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.descOpcycles k ⋯)\n          else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (A X Y Z : C) (k : Y ⟶ A),\n  CategoryTheory.Epi k →\n    ∀ (f : X ⟶ Y) (g : Y ⟶ Z),\n      (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n            { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasRightHomology) ∧\n          CategoryTheory.CategoryStruct.comp f k = 0 →\n        CategoryTheory.Epi\n          (if h : VZSCHasRightHomologyOf f g ∧ CategoryTheory.CategoryStruct.comp f k = 0 then\n            CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n              ({ X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.descOpcycles k ⋯)\n          else 0)",
    "justification": "GapCatVZ9.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -663,15 +663,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{SCHasHomology}(t)(a)\\Rightarrow \\operatorname{IsIso}(\\operatorname{LeftRightHomologyComparison}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{SCHasHomology}(t)(a)\\Rightarrow \\operatorname{IsIso}(\\operatorname{LeftRightHomologyComparison}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C)\n  (t : y ⟶ z) (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) →\n    (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasLeftHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasRightHomology",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s),\n  (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n      { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasHomology) →\n    (∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasLeftHomology) ∧\n      ∃ (w : CategoryTheory.CategoryStruct.comp t a = 0),\n        { X₁ := y, X₂ := z, X₃ := s, f := t, g := a, zero := w }.HasRightHomology",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C)\n  (f : X ⟶ Y) (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) →\n    CategoryTheory.IsIso\n      (if h : Leanify.Types.VZSCHasLeftHomologyOf f g ∧ Leanify.Types.VZSCHasRightHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp\n            { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.leftRightHomologyComparison\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  (∃ (w : CategoryTheory.CategoryStruct.comp f g = 0),\n      { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := w }.HasHomology) →\n    CategoryTheory.IsIso\n      (if h : VZSCHasLeftHomologyOf f g ∧ VZSCHasRightHomologyOf f g then\n        CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n          (CategoryTheory.CategoryStruct.comp\n            { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := ⋯ }.leftRightHomologyComparison\n            (CategoryTheory.eqToHom ⋯))\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof11",
    "index": 11,
    "hypothesesOf": 3,
@@ -686,15 +686,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{ComposesToZero}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{AbelianImageToKernel}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{ComposesToZero}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{AbelianImageToKernel}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s), CategoryTheory.CategoryStruct.comp t a = 0 → CategoryTheory.CategoryStruct.comp t a = 0",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z) (a : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t a = 0 → CategoryTheory.CategoryStruct.comp t a = 0",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  CategoryTheory.CategoryStruct.comp f g = 0 →\n    CategoryTheory.Mono\n      (if h : CategoryTheory.CategoryStruct.comp f g = 0 then\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := h }.abelianImageToKernel\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z),\n  CategoryTheory.CategoryStruct.comp f g = 0 →\n    CategoryTheory.Mono\n      (if h : CategoryTheory.CategoryStruct.comp f g = 0 then\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := h }.abelianImageToKernel\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof12",
    "index": 12,
    "hypothesesOf": 12,
@@ -709,15 +709,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{ComposesToZero}(t)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{CokernelToAbelianCoimage}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{ComposesToZero}(t)(a)\\Rightarrow \\operatorname{Epi}(\\operatorname{CokernelToAbelianCoimage}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z)\n  (a : z ⟶ s), CategoryTheory.CategoryStruct.comp t a = 0 → CategoryTheory.CategoryStruct.comp t a = 0",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y z s : C) (t : y ⟶ z) (a : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t a = 0 → CategoryTheory.CategoryStruct.comp t a = 0",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  CategoryTheory.CategoryStruct.comp f g = 0 →\n    CategoryTheory.Epi\n      (if h : CategoryTheory.CategoryStruct.comp f g = 0 then\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := h }.cokernelToAbelianCoimage\n      else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (X Y Z : C) (f : X ⟶ Y) (g : Y ⟶ Z),\n  CategoryTheory.CategoryStruct.comp f g = 0 →\n    CategoryTheory.Epi\n      (if h : CategoryTheory.CategoryStruct.comp f g = 0 then\n        { X₁ := X, X₂ := Y, X₃ := Z, f := f, g := g, zero := h }.cokernelToAbelianCoimage\n      else 0)",
    "justification": "GapCatVZ9.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 12,
@@ -733,15 +733,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z)\\Rightarrow (\\forall a\\in \\operatorname{ArrowsOf}(X),\\ \\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s)\\Rightarrow \\operatorname{ComposesToZero}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{ImageToKernel}(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroMorphisms}(X)\\land \\operatorname{CategoryTheory.Limits.HasKernels}(X)\\land \\operatorname{CategoryTheory.Limits.HasImages}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(y)\\land \\operatorname{target}(t)(z),\\ \\forall a\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(a)(z)\\land \\operatorname{target}(a)(s),\\ \\operatorname{ComposesToZero}(t)(a)\\Rightarrow \\operatorname{Mono}(\\operatorname{ImageToKernel}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatVZ9.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasKernels C] [CategoryTheory.Limits.HasImages C] (y z s : C) (t : y ⟶ z) (a : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t a = 0 → CategoryTheory.CategoryStruct.comp t a = 0",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [CategoryTheory.Limits.HasKernels C] [CategoryTheory.Limits.HasImages C] (y z s : C) (t : y ⟶ z) (a : z ⟶ s),\n  CategoryTheory.CategoryStruct.comp t a = 0 → CategoryTheory.CategoryStruct.comp t a = 0",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasKernels C] [inst_3 : CategoryTheory.Limits.HasImages C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  CategoryTheory.CategoryStruct.comp f g = 0 →\n    CategoryTheory.Mono (if h : CategoryTheory.CategoryStruct.comp f g = 0 then imageToKernel' f g h else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C]\n  [inst_2 : CategoryTheory.Limits.HasKernels C] [inst_3 : CategoryTheory.Limits.HasImages C] (X Y Z : C) (f : X ⟶ Y)\n  (g : Y ⟶ Z),\n  CategoryTheory.CategoryStruct.comp f g = 0 →\n    CategoryTheory.Mono (if h : CategoryTheory.CategoryStruct.comp f g = 0 then imageToKernel' f g h else 0)",
    "justification": "GapCatVZ9.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,

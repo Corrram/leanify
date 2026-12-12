@@ -706,7 +706,7 @@
    "claims": [24]}],
  "notDefined": [],
  "namespace": "GapDomains",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapDomains.Proofs",
  "definitions": [],
  "claims":
@@ -718,7 +718,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X,\\ \\gcd(y)(0)=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\gcd(y)(0)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -739,7 +739,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{lcm}(y)(0)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{lcm}(y)(0)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -760,7 +760,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow y / y=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ y / y=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -781,7 +781,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X,\\ y \\bmod y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ y \\bmod y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -802,7 +802,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\land \\operatorname{NormalizationMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{normalize}(\\operatorname{normalize}(y))=\\operatorname{normalize}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\land \\operatorname{NormalizationMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{normalize}(\\operatorname{normalize}(y))=\\operatorname{normalize}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -824,7 +824,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{InvolutiveNeg}(X)\\Rightarrow (\\forall y\\in X,\\ --y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{InvolutiveNeg}(X)\\Rightarrow \\forall y\\in X,\\ --y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -845,7 +845,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{InvolutiveInv}(X)\\Rightarrow (\\forall y\\in X,\\ (y^{-1})^{-1}=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{InvolutiveInv}(X)\\Rightarrow \\forall y\\in X,\\ (y^{-1})^{-1}=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -866,7 +866,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\land \\operatorname{HasDistribNeg}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ -y\\,z=-(y\\,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\land \\operatorname{HasDistribNeg}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ -y\\,z=-(y\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -887,7 +887,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{NormalizedGCDMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\gcd(y)(z)=\\gcd(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{NormalizedGCDMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\gcd(y)(z)=\\gcd(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -909,7 +909,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{StrongNormalizationMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{StrongNormalizationMonoid}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -931,7 +931,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{StrongNormalizedGCDMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{StrongNormalizedGCDMonoid}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -953,7 +953,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LeftCancelMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z=y\\,s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LeftCancelMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z=y\\,s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -974,7 +974,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RightCancelMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z\\,y=s\\,y\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RightCancelMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\,y=s\\,y,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -995,7 +995,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CancelCommMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z=y\\,s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CancelCommMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z=y\\,s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1016,7 +1016,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddRightCancelMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z+y=s+y\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddRightCancelMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z+y=s+y,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1037,7 +1037,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCancelMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z=y+s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCancelMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z=y+s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1058,7 +1058,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\land \\operatorname{IsDedekindFiniteMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=1\\Rightarrow z\\,y=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\land \\operatorname{IsDedekindFiniteMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\,z=1,\\ z\\,y=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1080,7 +1080,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\land \\operatorname{IsDedekindFiniteAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y+z=0\\Rightarrow z+y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\land \\operatorname{IsDedekindFiniteAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y+z=0,\\ z+y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1102,7 +1102,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulArchimedean}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{MulArchimedean}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1124,7 +1124,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{IsFormallyReal}(X)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{IsFormallyReal}(X)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1145,7 +1145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{MixedCharZero}(5)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{MixedCharZero}(5)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1167,7 +1167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\land \\operatorname{LieModule.IsNilpotent}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\land \\operatorname{LieModule.IsNilpotent}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1189,7 +1189,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\land \\operatorname{LieModule.IsTrivial}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\land \\operatorname{LieModule.IsTrivial}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1211,7 +1211,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{AddAction.IsPretransitive}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{AddAction.IsPretransitive}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1233,7 +1233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{FaithfulVAdd}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{FaithfulVAdd}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",

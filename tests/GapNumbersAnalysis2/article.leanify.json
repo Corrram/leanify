@@ -562,7 +562,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapNumbersAnalysis2",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapNumbersAnalysis2.Proofs",
  "definitions": [],
  "claims":
@@ -575,14 +575,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ \\neg z\\in \\mathbb{N}\\Rightarrow x(z)=0)\\Rightarrow (\\forall y\\in \\operatorname{PBoundingSieveAt}(\\mathbb{R}),\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{mainSum}(y)(x)\\Rightarrow z=z)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }\\neg y\\in \\mathbb{N},\\ x(y)=0),\\ \\forall y\\in \\operatorname{PBoundingSieveAt}(\\mathbb{R}),\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{mainSum}(y)(x),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapNumbersAnalysis2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (f : ℝ → ℝ),\n  (∀ (b : ℝ), ¬isNat b → f b = 0) →\n    ∀ (s : Leanify.Types.PBoundingSieveAt ℝ) (y : ℝ), (y = BoundingSieve.mainSum fun n => f ↑n) → y = y",
+   "∀ (f : ℝ → ℝ),\n  (∀ (b : ℝ), ¬isNat b → f b = 0) →\n    ∀ (s : PBoundingSieveAt ℝ) (y : ℝ), (y = BoundingSieve.mainSum fun n => f ↑n) → y = y",
    "justification": "GapNumbersAnalysis2.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -598,14 +598,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ \\neg z\\in \\mathbb{N}\\Rightarrow x(z)=0)\\Rightarrow (\\forall y\\in \\operatorname{PBoundingSieveAt}(\\mathbb{R}),\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{siftedSum}(y)\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=\\operatorname{totalMass}(y)\\Rightarrow (\\forall t\\in \\mathbb{R},\\ t=\\operatorname{mainSum}(y)(x)\\Rightarrow (\\forall a\\in \\mathbb{R},\\ a=\\operatorname{errSum}(y)(x)\\Rightarrow \\operatorname{IsUpperMoebius}(x)\\Rightarrow z\\le s\\,t+a))))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }\\neg y\\in \\mathbb{N},\\ x(y)=0),\\ \\forall y\\in \\operatorname{PBoundingSieveAt}(\\mathbb{R}),\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{siftedSum}(y),\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{totalMass}(y),\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{mainSum}(y)(x),\\ \\forall a\\in \\mathbb{R}\\text{ with }a=\\operatorname{errSum}(y)(x),\\ \\operatorname{IsUpperMoebius}(x)\\Rightarrow z\\le s\\,t+a",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapNumbersAnalysis2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (f : ℝ → ℝ),\n  (∀ (b : ℝ), ¬isNat b → f b = 0) →\n    ∀ (s : Leanify.Types.PBoundingSieveAt ℝ) (a : ℝ),\n      a = BoundingSieve.siftedSum →\n        ∀ (m : ℝ),\n          m = s.totalMass →\n            ∀ (c : ℝ),\n              (c = BoundingSieve.mainSum fun n => f ↑n) →\n                ∀ (e : ℝ),\n                  (e = BoundingSieve.errSum fun n => f ↑n) →\n                    (BoundingSieve.IsUpperMoebius fun n => f ↑n) → a ≤ m * c + e",
+   "∀ (f : ℝ → ℝ),\n  (∀ (b : ℝ), ¬isNat b → f b = 0) →\n    ∀ (s : PBoundingSieveAt ℝ) (a : ℝ),\n      a = BoundingSieve.siftedSum →\n        ∀ (m : ℝ),\n          m = s.totalMass →\n            ∀ (c : ℝ),\n              (c = BoundingSieve.mainSum fun n => f ↑n) →\n                ∀ (e : ℝ),\n                  (e = BoundingSieve.errSum fun n => f ↑n) →\n                    (BoundingSieve.IsUpperMoebius fun n => f ↑n) → a ≤ m * c + e",
    "justification": "GapNumbersAnalysis2.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -621,7 +621,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ \\neg z\\in \\mathbb{N}\\Rightarrow x(z)=0)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 1\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=\\operatorname{lambdaSquared}(x)(y)\\Rightarrow z=z))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }\\neg y\\in \\mathbb{N},\\ x(y)=0),\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{lambdaSquared}(x)(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -644,7 +644,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (\\mathbb{R}\\to X)\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R}\\to X,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{shortestPrefixDiff}(z)(y)\\Rightarrow 0\\le s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (\\mathbb{R}\\to X)\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R}\\to X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{shortestPrefixDiff}(z)(y),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -667,7 +667,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (\\mathbb{R}\\to X)\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R}\\to X,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{longestPrefix}(z)(y)\\Rightarrow 0\\le s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (\\mathbb{R}\\to X)\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R}\\to X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{longestPrefix}(z)(y),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -690,7 +690,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{Finite}(X)\\land \\operatorname{BoundedOrder}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\chi((s\\in X\\mapsto \\top))\\Rightarrow y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{Finite}(X)\\land \\operatorname{BoundedOrder}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\chi(z\\mapsto \\top),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -712,7 +712,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{QuasilinearOn}(z)(s)\\Rightarrow \\operatorname{QuasilinearOn}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{QuasilinearOn}(z)(s),\\ \\operatorname{QuasilinearOn}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -734,7 +734,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ t=(q\\in X\\mapsto \\operatorname{evalEval}(z)(q)(y))(s)\\Rightarrow t=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=(p\\mapsto \\operatorname{evalEval}(z)(p)(y))(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -756,7 +756,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ y=\\operatorname{CC}(t)\\Rightarrow (p\\in X\\mapsto \\operatorname{evalEval}(z)(p)(y))(s)=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(\\operatorname{Polynomial}(X)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }y=\\operatorname{CC}(t),\\ (p\\mapsto \\operatorname{evalEval}(z)(p)(y))(s)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -778,7 +778,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathbb{R},\\ \\operatorname{DiophFn}(y)\\Rightarrow \\operatorname{DiophFn}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathbb{R}\\text{ with }\\operatorname{DiophFn}(y),\\ \\operatorname{DiophFn}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -800,7 +800,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathbb{R},\\ \\operatorname{IsPoly}(y)\\Rightarrow \\operatorname{IsPoly}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathbb{R}\\text{ with }\\operatorname{IsPoly}(y),\\ \\operatorname{IsPoly}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -823,7 +823,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{StandardBorelSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in X\\to Z\\to \\mathbb{R},\\ \\forall b\\in X\\to \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall p\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall q\\in Y,\\ \\forall w\\in Z,\\ w=\\operatorname{argminEstimator}(a)(b)(p)(q)\\Rightarrow w=w)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{StandardBorelSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in X\\to Z\\to \\mathbb{R},\\ \\forall b\\in X\\to \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall p\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall q\\in Y,\\ \\forall w\\in Z\\text{ with }w=\\operatorname{argminEstimator}(a)(b)(p)(q),\\ w=w",
    "rank": 0,
    "premises": [],
    "note": "",

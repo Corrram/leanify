@@ -237,7 +237,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDeviceQN6",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceQN6.Proofs",
  "definitions": [],
  "claims":
@@ -249,14 +249,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{square}(y\\,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{square}(y\\,y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQN6.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (S : Type) [inst : CommSemigroup S] (a : S), a * a ∈ Leanify.Types.QNSubsemigroupSquareOf",
+   "lean": "∀ (S : Type) [inst : CommSemigroup S] (a : S), a * a ∈ QNSubsemigroupSquareOf",
    "justification": "GapDeviceQN6.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -271,7 +270,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +292,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{IsWeierstrassDivisor}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X)\\text{ with }\\operatorname{NonzeroModMax}(y),\\ \\operatorname{IsWeierstrassDivisor}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -311,20 +310,20 @@
    "status": "companion",
    "sentence": 8,
    "satisfiable":
-   "∃ R inst,\n  ∃ (inst_1 : IsLocalRing R),\n    ∃ y z,\n      (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) ∧\n        (∃ K, ↑K = z ∧ IsAdicComplete K R) ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
+   "∃ R inst,\n  ∃ (inst_1 : IsLocalRing R),\n    ∃ y z,\n      (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) ∧\n        (∃ K, ↑K = z ∧ IsAdicComplete K R) ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{MaximalIdeal}(t))\\Rightarrow \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{NonzeroModMax}(\\operatorname{weierstrassDiv}(y)(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{NonzeroModMax}(\\operatorname{weierstrassDiv}(y)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQN6.Proofs",
    "meaningful":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (y : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0 →\n        IsPrecomplete (IsLocalRing.maximalIdeal R) R ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (y : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0 →\n        IsPrecomplete (IsLocalRing.maximalIdeal R) R ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (g : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) g ≠ 0 →\n        (PowerSeries.map (IsLocalRing.residue R)) (Leanify.Types.QNWeierstrassDivOf g g) ≠ 0",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (g : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) g ≠ 0 →\n        (PowerSeries.map (IsLocalRing.residue R)) (QNWeierstrassDivOf g g) ≠ 0",
    "justification": "GapDeviceQN6.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -339,15 +338,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{MaximalIdeal}(t))\\Rightarrow \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{Polynomial.IsWeaklyEisensteinAt}(\\operatorname{weierstrassMod}(y)(y))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{Polynomial.IsWeaklyEisensteinAt}(\\operatorname{weierstrassMod}(y)(y))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQN6.Proofs",
    "meaningful":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (y : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0 →\n        IsPrecomplete (IsLocalRing.maximalIdeal R) R ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (y : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0 →\n        IsPrecomplete (IsLocalRing.maximalIdeal R) R ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (g : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) g ≠ 0 →\n        ∃ P, ↑P = z ∧ (Leanify.Types.QNWeierstrassModOf g g).IsWeaklyEisensteinAt P",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (g : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) g ≠ 0 → ∃ P, ↑P = z ∧ (QNWeierstrassModOf g g).IsWeaklyEisensteinAt P",
    "justification": "GapDeviceQN6.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 3,
@@ -362,15 +361,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{MaximalIdeal}(t))\\Rightarrow \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{Polynomial.IsDistinguishedAt}(\\operatorname{weierstrassDistinguished}(y))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{Polynomial.IsDistinguishedAt}(\\operatorname{weierstrassDistinguished}(y))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQN6.Proofs",
    "meaningful":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (y : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0 →\n        IsAdicComplete (IsLocalRing.maximalIdeal R) R ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (y : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0 →\n        IsAdicComplete (IsLocalRing.maximalIdeal R) R ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (g : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) g ≠ 0 →\n        ∃ P, ↑P = z ∧ (Leanify.Types.QNWeierstrassPolyOf g).IsDistinguishedAt P",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (g : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) g ≠ 0 → ∃ P, ↑P = z ∧ (QNWeierstrassPolyOf g).IsDistinguishedAt P",
    "justification": "GapDeviceQN6.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 3,
@@ -385,15 +384,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{MaximalIdeal}(t))\\Rightarrow \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{NonzeroModMax}(\\operatorname{weierstrassUnit}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsLocalRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{MaximalIdeal}(s)),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{NonzeroModMax}(y)\\Rightarrow \\operatorname{NonzeroModMax}(\\operatorname{weierstrassUnit}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQN6.Proofs",
    "meaningful":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (y : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0 →\n        IsAdicComplete (IsLocalRing.maximalIdeal R) R ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (y : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0 →\n        IsAdicComplete (IsLocalRing.maximalIdeal R) R ∧ (PowerSeries.map (IsLocalRing.residue R)) y ≠ 0",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (g : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ Leanify.Types.ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) g ≠ 0 →\n        (PowerSeries.map (IsLocalRing.residue R)) (Leanify.Types.QNWeierstrassUnitOf g) ≠ 0",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : IsLocalRing R] (g : PowerSeries R) (z : Set R),\n  (∀ (s : R), s ∈ z ↔ s ∈ ZMaximalIdealOf) →\n    (∃ K, ↑K = z ∧ IsAdicComplete K R) →\n      (PowerSeries.map (IsLocalRing.residue R)) g ≠ 0 →\n        (PowerSeries.map (IsLocalRing.residue R)) (QNWeierstrassUnitOf g) ≠ 0",
    "justification": "GapDeviceQN6.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 3,

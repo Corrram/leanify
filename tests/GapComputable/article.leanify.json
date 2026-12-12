@@ -588,7 +588,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapComputable",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapComputable.Proofs",
  "definitions": [],
  "claims":
@@ -600,7 +600,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall y\\in X,\\ y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall y\\in X,\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -621,7 +621,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Primrec}(z)\\Rightarrow \\operatorname{Computable}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Primrec}(z),\\ \\operatorname{Computable}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -643,7 +643,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{PrimrecPred}(y)\\Rightarrow \\operatorname{PrimrecPred}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimrecPred}(y),\\ \\operatorname{PrimrecPred}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -665,7 +665,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{ComputablePred}(y)\\Rightarrow \\operatorname{ComputablePred}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{ComputablePred}(y),\\ \\operatorname{ComputablePred}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -687,7 +687,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{Primrec₂}(s)\\Rightarrow \\operatorname{Primrec₂}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{Primrec₂}(s),\\ \\operatorname{Primrec₂}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -709,7 +709,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{Computable₂}(s)\\Rightarrow \\operatorname{Computable₂}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{Computable₂}(s),\\ \\operatorname{Computable₂}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -731,7 +731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{PrimrecRel}(z)\\Rightarrow \\operatorname{PrimrecRel}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimrecRel}(z),\\ \\operatorname{PrimrecRel}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -753,7 +753,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\operatorname{Injective2}(s)\\land s(t,b)=s(a,b)\\Rightarrow t=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in Y\\text{ with }\\operatorname{Injective2}(s)\\land s(t,b)=s(a,b),\\ t=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -775,7 +775,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\forall b\\in Z\\to \\mathrm{Prop},\\ (\\forall q\\in Z,\\ b(q)\\Leftrightarrow (m\\in X\\to Y\\to Z\\mapsto \\operatorname{image2}(m)(t)(a))(s)(q))\\Rightarrow (\\forall p\\in Z,\\ b(p)\\Rightarrow b(p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\forall b\\in Z\\to \\mathrm{Prop}\\text{ with }(\\forall p\\in Z,\\ b(p)\\Leftrightarrow (k\\mapsto \\operatorname{image2}(k)(t)(a))(s)(p)),\\ \\forall p\\in Z\\text{ with }b(p),\\ b(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -797,7 +797,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{UniformContinuous₂}(s)\\Rightarrow \\operatorname{UniformContinuous₂}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{UniformContinuous₂}(s),\\ \\operatorname{UniformContinuous₂}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -819,7 +819,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z,\\ \\operatorname{Exact}(s)(t)\\Rightarrow \\operatorname{Exact}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{Exact}(s)(t),\\ \\operatorname{Exact}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -841,7 +841,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z,\\ \\operatorname{MulExact}(s)(t)\\Rightarrow \\operatorname{MulExact}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{MulExact}(s)(t),\\ \\operatorname{MulExact}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -863,7 +863,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ t=\\operatorname{truncation}(y)(z)(s)\\Rightarrow t=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{truncation}(y)(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -885,7 +885,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{index}(y)(z)\\Rightarrow 0\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{index}(y)(z),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -907,7 +907,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{index}(y)(z)\\Rightarrow 0\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{index}(y)(z),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",

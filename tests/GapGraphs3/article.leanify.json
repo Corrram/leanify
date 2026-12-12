@@ -601,7 +601,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapGraphs3",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapGraphs3.Proofs",
  "definitions": [],
  "claims":
@@ -613,7 +613,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ z(a)\\Rightarrow s(a))\\Rightarrow (\\forall t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land 0\\le t\\Rightarrow \\operatorname{CliqueFreeOn}(y)(s)(t)\\Rightarrow \\operatorname{CliqueFreeOn}(y)(z)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\text{ with }z(t),\\ s(t)),\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{Z}\\land 0\\le t,\\ \\operatorname{CliqueFreeOn}(y)(s)(t)\\Rightarrow \\operatorname{CliqueFreeOn}(y)(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -635,7 +635,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ z(a)\\Rightarrow s(a))\\Rightarrow (\\forall t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land 0\\le t\\Rightarrow \\operatorname{IndepSetFreeOn}(y)(s)(t)\\Rightarrow \\operatorname{IndepSetFreeOn}(y)(z)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\text{ with }z(t),\\ s(t)),\\ \\forall t\\in \\mathbb{R}\\text{ with }t\\in \\mathbb{Z}\\land 0\\le t,\\ \\operatorname{IndepSetFreeOn}(y)(s)(t)\\Rightarrow \\operatorname{IndepSetFreeOn}(y)(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -657,7 +657,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 0\\le s\\Rightarrow \\operatorname{IndepSetFree}(y)(s)\\Rightarrow \\operatorname{IndepSetFreeOn}(y)(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 0\\le s,\\ \\operatorname{IndepSetFree}(y)(s)\\Rightarrow \\operatorname{IndepSetFreeOn}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -684,7 +684,7 @@
    "note": "",
    "module": "GapGraphs3.Proofs",
    "meaningful": "True",
-   "lean": "∀ (V : Type), Leanify.Types.emptyGraphOf.IsCycles",
+   "lean": "∀ (V : Type), emptyGraphOf.IsCycles",
    "justification": "GapGraphs3.Proofs.proof3",
    "index": 3,
    "hypothesesOf": null,
@@ -699,7 +699,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{TutteViolator}(y)(z)\\Rightarrow \\operatorname{MatchingFree}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{TutteViolator}(y)(z),\\ \\operatorname{MatchingFree}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -727,7 +727,7 @@
    "note": "",
    "module": "GapGraphs3.Proofs",
    "meaningful": "True",
-   "lean": "∀ (V : Type) (G : SimpleGraph V), Leanify.Types.emptyGraphOf.IsAlternating G",
+   "lean": "∀ (V : Type) (G : SimpleGraph V), emptyGraphOf.IsAlternating G",
    "justification": "GapGraphs3.Proofs.proof5",
    "index": 5,
    "hypothesesOf": null,
@@ -743,7 +743,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ (y\\in \\mathbb{Z}\\land 0\\le y)\\land x\\le y\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\forall s\\in \\operatorname{SimpleGraph}(Z),\\ \\operatorname{Partitionable}(s)(x)\\Rightarrow \\operatorname{Partitionable}(s)(y)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }(y\\in \\mathbb{Z}\\land 0\\le y)\\land x\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in \\operatorname{SimpleGraph}(Z)\\text{ with }\\operatorname{Partitionable}(s)(x),\\ \\operatorname{Partitionable}(s)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -765,7 +765,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\trianglelefteq(z)(y)\\Rightarrow \\sqsubseteq(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\trianglelefteq(z)(y),\\ \\sqsubseteq(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -828,7 +828,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow (\\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\sqsubseteq(z)(y)\\Rightarrow 0<\\operatorname{copyCount}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\sqsubseteq(z)(y),\\ 0<\\operatorname{copyCount}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -850,7 +850,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow (\\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{copyCount}(y)(z)\\le \\operatorname{labelledCopyCount}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{copyCount}(y)(z)\\le \\operatorname{labelledCopyCount}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -893,7 +893,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 0\\le s\\Rightarrow \\sqsubseteq(y)(z)\\Rightarrow \\operatorname{ex}(s)(y)\\le \\operatorname{ex}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 0\\le s,\\ \\sqsubseteq(y)(z)\\Rightarrow \\operatorname{ex}(s)(y)\\le \\operatorname{ex}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -936,7 +936,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{TuranMaximal}(z)(x)\\Rightarrow \\operatorname{CliqueFreeOn}(z)((s\\in Y\\mapsto \\top))(x+1)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y)\\text{ with }\\operatorname{TuranMaximal}(z)(x),\\ \\operatorname{CliqueFreeOn}(z)(s\\mapsto \\top)(x+1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -958,7 +958,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ x\\le y\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow (\\forall s\\in \\operatorname{SimpleGraph}(Z),\\ \\operatorname{FarFromTriangleFree}(s)(y)\\Rightarrow \\operatorname{FarFromTriangleFree}(s)(x)))",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\text{ with }x\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in \\operatorname{SimpleGraph}(Z)\\text{ with }\\operatorname{FarFromTriangleFree}(s)(y),\\ \\operatorname{FarFromTriangleFree}(s)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -980,7 +980,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow (\\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{MaximumClique}(y)(z)\\Rightarrow \\operatorname{Clique}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaximumClique}(y)(z),\\ \\operatorname{Clique}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1002,7 +1002,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow (\\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{MaximumIndepSet}(y)(z)\\Rightarrow \\operatorname{Indep}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaximumIndepSet}(y)(z),\\ \\operatorname{Indep}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1024,7 +1024,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow (\\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{ExtremalFree}(y)(z)\\Rightarrow \\operatorname{Free}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Fintype}(X)\\land \\operatorname{DecidableEq}(X)\\Rightarrow \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\operatorname{ExtremalFree}(y)(z),\\ \\operatorname{Free}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",

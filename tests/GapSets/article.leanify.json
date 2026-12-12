@@ -692,7 +692,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapSets",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapSets.Proofs",
  "definitions": [],
  "claims":
@@ -704,7 +704,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Unique}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Unique}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -788,7 +788,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoidWithOne}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoidWithOne}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -809,7 +809,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroupWithOne}(X)\\Rightarrow (\\forall y\\in X,\\ y-y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroupWithOne}(X)\\Rightarrow \\forall y\\in X,\\ y-y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -915,7 +915,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{SymmGen}(y)(s,t)\\Rightarrow \\operatorname{SymmGen}(y)(t,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{SymmGen}(y)(s,t),\\ \\operatorname{SymmGen}(y)(t,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -937,7 +937,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{AntisymmRel}(y)(s,t)\\Rightarrow \\operatorname{AntisymmRel}(y)(t,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{AntisymmRel}(y)(s,t),\\ \\operatorname{AntisymmRel}(y)(t,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -958,7 +958,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{IncompRel}(y)(s,t)\\Rightarrow \\operatorname{IncompRel}(y)(t,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{IncompRel}(y)(s,t),\\ \\operatorname{IncompRel}(y)(t,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -979,7 +979,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{WellQuasiOrdered}(y)\\Rightarrow (\\forall s\\in X,\\ y(s,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{WellQuasiOrdered}(y),\\ \\forall s\\in X,\\ y(s,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1000,7 +1000,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{StrictTotalOrder}(y)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrictTotalOrder}(y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1022,7 +1022,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{StrictWeakOrder}(y)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrictWeakOrder}(y),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1044,7 +1044,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{StrictTotalOrder}(y)\\Rightarrow \\operatorname{OrderConnected}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrictTotalOrder}(y),\\ \\operatorname{OrderConnected}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1065,7 +1065,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ y(z,t)\\Rightarrow \\operatorname{OrderConnected}(y)\\Rightarrow y(z,s)\\lor y(s,t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }y(z,t),\\ \\operatorname{OrderConnected}(y)\\Rightarrow y(z,s)\\lor y(s,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1108,7 +1108,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{ThreeGPFree}(y)\\Rightarrow \\operatorname{ThreeGPFree}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{ThreeGPFree}(y)\\Rightarrow \\operatorname{ThreeGPFree}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1130,7 +1130,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{AddDissociated}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{AddDissociated}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{AddDissociated}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{AddDissociated}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1152,7 +1152,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{MulDissociated}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{MulDissociated}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MulDissociated}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{MulDissociated}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1174,7 +1174,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Semiring}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{Subsingleton}(s)\\Rightarrow \\operatorname{EquitableOn}(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Semiring}(Y)\\land \\operatorname{PartialOrder}(Y)\\land \\operatorname{IsOrderedRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subsingleton}(s),\\ \\operatorname{EquitableOn}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1196,7 +1196,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\operatorname{PowMul}(y)\\Rightarrow y(1)=y(1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{PowMul}(y),\\ y(1)=y(1)",
    "rank": 0,
    "premises": [],
    "note": "",

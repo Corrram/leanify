@@ -390,7 +390,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "LimitsConstants",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "[anonymous]",
  "definitions": [],
  "claims":
@@ -402,7 +402,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ 1\\le z\\Rightarrow x(z)=\\frac{1}{z}+\\frac{1}{{z}^{2}})\\Rightarrow (\\exists y\\in \\mathbb{R},\\ \\exists z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{N}\\land z\\le s\\Rightarrow s\\in \\mathbb{N}\\land \\neg (s=0)\\land \\lvert x(s)\\rvert\\le y\\,\\lvert \\frac{1}{s}\\rvert)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }1\\le y,\\ x(y)=\\frac{1}{y}+\\frac{1}{{y}^{2}}),\\ \\exists y\\in \\mathbb{R},\\ \\exists z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{N}\\text{ with }z\\le s,\\ s\\in \\mathbb{N}\\land \\neg (s=0)\\land \\lvert x(s)\\rvert\\le y\\,\\lvert \\frac{1}{s}\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -425,7 +425,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ 0<y\\land (\\forall z\\in \\mathbb{R},\\ 0<\\lvert z-0\\rvert\\land \\lvert z-0\\rvert<y\\Rightarrow \\lvert \\sin(z)\\rvert\\le x\\,\\lvert z\\rvert)",
+   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ 0<y\\land (\\forall z\\in \\mathbb{R}\\text{ with }0<\\lvert z-0\\rvert\\land \\lvert z-0\\rvert<y,\\ \\lvert \\sin(z)\\rvert\\le x\\,\\lvert z\\rvert)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -447,7 +447,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ y\\le z\\Rightarrow \\lvert {z}^{3}+z\\rvert\\le x\\,\\lvert {z}^{3}\\rvert",
+   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R}\\text{ with }y\\le z,\\ \\lvert {z}^{3}+z\\rvert\\le x\\,\\lvert {z}^{3}\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -468,7 +468,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ z\\le y\\Rightarrow \\lvert \\exp(z)\\rvert\\le x\\,\\lvert 1\\rvert",
+   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\le y,\\ \\lvert \\exp(z)\\rvert\\le x\\,\\lvert 1\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -489,7 +489,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\land y\\le z\\Rightarrow (z\\in \\mathbb{N}\\land 2\\,z\\in \\mathbb{N})\\land (z\\in \\mathbb{Z}\\land (\\neg (4=0)\\lor 0\\le z))\\land \\lvert \\binom{2\\,z}{z}\\rvert\\le x\\,\\lvert {4}^{z}\\rvert",
+   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{N}\\text{ with }y\\le z,\\ (z\\in \\mathbb{N}\\land 2\\,z\\in \\mathbb{N})\\land (z\\in \\mathbb{Z}\\land (\\neg (4=0)\\lor 0\\le z))\\land \\lvert \\binom{2\\,z}{z}\\rvert\\le x\\,\\lvert {4}^{z}\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -512,7 +512,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ 0<x\\land x<1\\Rightarrow (\\exists y\\in \\mathbb{R},\\ \\exists z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{N}\\land z\\le s\\Rightarrow \\neg (s=0)\\land \\neg (s=0)\\land \\lvert \\frac{x\\,(1-x)}{s}\\rvert\\le y\\,\\lvert \\frac{1}{s}\\rvert)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }0<x\\land x<1,\\ \\exists y\\in \\mathbb{R},\\ \\exists z\\in \\mathbb{R},\\ \\forall s\\in \\mathbb{N}\\text{ with }z\\le s,\\ \\neg (s=0)\\land \\neg (s=0)\\land \\lvert \\frac{x\\,(1-x)}{s}\\rvert\\le y\\,\\lvert \\frac{1}{s}\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -555,7 +555,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ 0<y\\land (\\forall z\\in \\mathbb{R},\\ 0<\\lvert z-0\\rvert\\land \\lvert z-0\\rvert<y\\Rightarrow \\neg (1+{z}^{2}=0)\\land \\lvert \\frac{{z}^{2}}{1+{z}^{2}}\\rvert\\le x\\,\\lvert {z}^{2}\\rvert)",
+   "\\exists x\\in \\mathbb{R},\\ \\exists y\\in \\mathbb{R},\\ 0<y\\land (\\forall z\\in \\mathbb{R}\\text{ with }0<\\lvert z-0\\rvert\\land \\lvert z-0\\rvert<y,\\ \\neg (1+{z}^{2}=0)\\land \\lvert \\frac{{z}^{2}}{1+{z}^{2}}\\rvert\\le x\\,\\lvert {z}^{2}\\rvert)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -577,7 +577,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ 0<x\\land x<1\\Rightarrow \\lim_{y\\to\\infty,\\ y\\in \\mathbb{N}}\\frac{{(1-x)}^{y}}{\\frac{1}{y}}=0",
+   "\\forall x\\in \\mathbb{R}\\text{ with }0<x\\land x<1,\\ \\lim_{y\\to\\infty,\\ y\\in \\mathbb{N}}\\frac{{(1-x)}^{y}}{\\frac{1}{y}}=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -600,7 +600,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ 1\\le z\\Rightarrow x(z)=\\frac{z\\,(z-1)}{2})\\Rightarrow \\lim_{y\\to\\infty,\\ y\\in \\mathbb{N}}\\frac{x(y)}{\\frac{{y}^{2}}{2}}=1",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }1\\le y,\\ x(y)=\\frac{y\\,(y-1)}{2}),\\ \\lim_{y\\to\\infty,\\ y\\in \\mathbb{N}}\\frac{x(y)}{\\frac{{y}^{2}}{2}}=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -623,7 +623,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ 1\\le z\\Rightarrow x(z)=z+{z}^{\\frac{1}{2}})\\Rightarrow \\lim_{y\\to\\infty,\\ y\\in \\mathbb{N}}\\frac{x(y)}{y}=1",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }1\\le y,\\ x(y)=y+{y}^{\\frac{1}{2}}),\\ \\lim_{y\\to\\infty,\\ y\\in \\mathbb{N}}\\frac{x(y)}{y}=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -646,7 +646,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ 1\\le x\\Rightarrow (\\exists y\\in \\mathbb{R},\\ 0<y\\land (\\forall z\\in \\mathbb{R},\\ 0\\le z\\land z\\le 1\\Rightarrow {z}^{x}\\le y))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }1\\le x,\\ \\exists y\\in \\mathbb{R},\\ 0<y\\land (\\forall z\\in \\mathbb{R}\\text{ with }0\\le z\\land z\\le 1,\\ {z}^{x}\\le y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -667,7 +667,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\exists y\\in \\mathbb{R},\\ 0<y\\land (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x\\le z\\Rightarrow \\binom{z}{x}\\le y\\,{z}^{x}))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\exists y\\in \\mathbb{R},\\ 0<y\\land (\\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land x\\le z,\\ \\binom{z}{x}\\le y\\,{z}^{x})",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -690,7 +690,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ 0<x\\land (\\forall y\\in \\mathbb{R},\\ 0\\le y\\land y\\le 1\\Rightarrow {y}^{2}\\le x)",
+   "\\exists x\\in \\mathbb{R},\\ 0<x\\land (\\forall y\\in \\mathbb{R}\\text{ with }0\\le y\\land y\\le 1,\\ {y}^{2}\\le x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -711,7 +711,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ 0<x\\land (\\forall y\\in \\mathbb{R},\\ 0\\le y\\land y\\le 1\\Rightarrow {y}^{2}\\le x)",
+   "\\exists x\\in \\mathbb{R},\\ 0<x\\land (\\forall y\\in \\mathbb{R}\\text{ with }0\\le y\\land y\\le 1,\\ {y}^{2}\\le x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -732,7 +732,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ 0<x\\land (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 1\\le y\\Rightarrow \\binom{2\\,y}{y}\\le x\\,{4}^{y})",
+   "\\exists x\\in \\mathbb{R},\\ 0<x\\land (\\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\binom{2\\,y}{y}\\le x\\,{4}^{y})",
    "rank": 0,
    "premises": [],
    "note": "",

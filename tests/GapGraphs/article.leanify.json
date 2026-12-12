@@ -601,7 +601,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapGraphs",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapGraphs.Proofs",
  "definitions": [],
  "claims":
@@ -613,7 +613,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{Adj}(y)(z)(s)\\Rightarrow \\operatorname{Adj}(y)(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{Adj}(y)(z)(s),\\ \\operatorname{Adj}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -655,7 +655,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Clique}(y)(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Rightarrow z(a))\\Rightarrow \\operatorname{Clique}(y)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Clique}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\text{ with }s(t),\\ z(t)),\\ \\operatorname{Clique}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -677,7 +677,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Indep}(y)(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Rightarrow z(a))\\Rightarrow \\operatorname{Indep}(y)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Indep}(y)(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\text{ with }s(t),\\ z(t)),\\ \\operatorname{Indep}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -699,7 +699,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{Cover}(y)((z\\in X\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{Cover}(y)(z\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -720,7 +720,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{Connected}(y)\\Rightarrow \\operatorname{Preconnected}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\operatorname{Connected}(y),\\ \\operatorname{Preconnected}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -746,7 +746,7 @@
    "note": "",
    "module": "GapGraphs.Proofs",
    "meaningful": "True",
-   "lean": "∀ (V : Type), Leanify.Types.completeGraphOf.IsCompleteMultipartite",
+   "lean": "∀ (V : Type), completeGraphOf.IsCompleteMultipartite",
    "justification": "GapGraphs.Proofs.proof6",
    "index": 6,
    "hypothesesOf": null,
@@ -766,7 +766,7 @@
    "note": "",
    "module": "GapGraphs.Proofs",
    "meaningful": "True",
-   "lean": "∀ (V : Type), Leanify.Types.completeGraphOf.Preconnected",
+   "lean": "∀ (V : Type), completeGraphOf.Preconnected",
    "justification": "GapGraphs.Proofs.proof7",
    "index": 7,
    "hypothesesOf": null,
@@ -802,7 +802,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ (p\\in \\operatorname{SimpleGraph}(X)\\mapsto \\operatorname{CN}(p)(s)(t))(y)(z)\\Rightarrow \\operatorname{Adj}(y)(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }(p\\mapsto \\operatorname{CN}(p)(s)(t))(y)(z),\\ \\operatorname{Adj}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -823,7 +823,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ N(y)(s)(z)\\Rightarrow \\operatorname{Adj}(y)(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }N(y)(s)(z),\\ \\operatorname{Adj}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -844,7 +844,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\operatorname{Isolated}(y)(z)\\Rightarrow (\\forall s\\in X,\\ \\neg \\operatorname{Adj}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{Isolated}(y)(z),\\ \\forall s\\in X,\\ \\neg \\operatorname{Adj}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -865,7 +865,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\operatorname{Universal}(y)(z)\\Rightarrow (\\forall s\\in X,\\ \\neg (s=z)\\Rightarrow \\operatorname{Adj}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{Universal}(y)(z),\\ \\forall s\\in X\\text{ with }\\neg (s=z),\\ \\operatorname{Adj}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -887,7 +887,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{Bip}(y)(z)(s)\\Rightarrow \\operatorname{Bip}(y)(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Bip}(y)(z)(s),\\ \\operatorname{Bip}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -930,7 +930,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{Free}(z)(y)\\Rightarrow \\neg \\sqsubseteq(z)(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\operatorname{Free}(z)(y),\\ \\neg \\sqsubseteq(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -951,7 +951,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{Symm}(A(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{Symm}(A(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -973,7 +973,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{tr}(A(z))=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{tr}(A(z))=0",
    "rank": 0,
    "premises": [],
    "note": "",

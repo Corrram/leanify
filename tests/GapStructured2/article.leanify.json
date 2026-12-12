@@ -640,26 +640,25 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapStructured2",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapStructured2.Proofs",
  "definitions": [],
  "claims":
  [{"step": "",
    "status": "companion",
    "sentence": 1,
-   "satisfiable": "∃ B inst, Leanify.Types.LocallyDiscreteBicategory B",
+   "satisfiable": "∃ B inst, LocallyDiscreteBicategory B",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\land \\operatorname{LocallyDiscreteBicategory}(X)\\Rightarrow (\\forall y\\in X,\\ y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallBicategory}(X)\\land \\operatorname{LocallyDiscreteBicategory}(X)\\Rightarrow \\forall y\\in X,\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapStructured2.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (B : Type) [inst : Leanify.Types.SmallBicategory B] [Leanify.Types.LocallyDiscreteBicategory B] (a : B), a = a",
+   "lean": "∀ (B : Type) [inst : SmallBicategory B] [LocallyDiscreteBicategory B] (a : B), a = a",
    "justification": "GapStructured2.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -675,14 +674,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalLeftAction}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\mathrm{id}(z)\\circ \\mathrm{id}(z)=\\mathrm{id}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalLeftAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\mathrm{id}(z)\\circ \\mathrm{id}(z)=\\mathrm{id}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapStructured2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (V : Type) [inst : Leanify.Types.SmallCategory V] [inst_1 : CategoryTheory.MonoidalCategory V] (D : Type)\n  [inst_2 : Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory.MonoidalLeftAction V D] (s : D),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id s) (CategoryTheory.CategoryStruct.id s) =\n    CategoryTheory.CategoryStruct.id s",
+   "∀ (V : Type) [inst : SmallCategory V] [inst_1 : CategoryTheory.MonoidalCategory V] (D : Type) [inst_2 : SmallCategory D]\n  [CategoryTheory.MonoidalCategory.MonoidalLeftAction V D] (s : D),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id s) (CategoryTheory.CategoryStruct.id s) =\n    CategoryTheory.CategoryStruct.id s",
    "justification": "GapStructured2.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -698,14 +697,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalRightAction}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\mathrm{id}(z)\\circ \\mathrm{id}(z)=\\mathrm{id}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.MonoidalCategory.MonoidalRightAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\mathrm{id}(z)\\circ \\mathrm{id}(z)=\\mathrm{id}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapStructured2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (V : Type) [inst : Leanify.Types.SmallCategory V] [inst_1 : CategoryTheory.MonoidalCategory V] (D : Type)\n  [inst_2 : Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory.MonoidalRightAction V D] (s : D),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id s) (CategoryTheory.CategoryStruct.id s) =\n    CategoryTheory.CategoryStruct.id s",
+   "∀ (V : Type) [inst : SmallCategory V] [inst_1 : CategoryTheory.MonoidalCategory V] (D : Type) [inst_2 : SmallCategory D]\n  [CategoryTheory.MonoidalCategory.MonoidalRightAction V D] (s : D),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id s) (CategoryTheory.CategoryStruct.id s) =\n    CategoryTheory.CategoryStruct.id s",
    "justification": "GapStructured2.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -721,14 +720,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.EnrichedOrdinaryCategory}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\mathrm{id}(z)\\circ \\mathrm{id}(z)=\\mathrm{id}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.EnrichedOrdinaryCategory}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\mathrm{id}(z)\\circ \\mathrm{id}(z)=\\mathrm{id}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapStructured2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (V : Type) [inst : Leanify.Types.SmallCategory V] [inst_1 : CategoryTheory.MonoidalCategory V] (D : Type)\n  [inst_2 : Leanify.Types.SmallCategory D] [CategoryTheory.EnrichedOrdinaryCategory V D] (s : D),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id s) (CategoryTheory.CategoryStruct.id s) =\n    CategoryTheory.CategoryStruct.id s",
+   "∀ (V : Type) [inst : SmallCategory V] [inst_1 : CategoryTheory.MonoidalCategory V] (D : Type) [inst_2 : SmallCategory D]\n  [CategoryTheory.EnrichedOrdinaryCategory V D] (s : D),\n  CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.id s) (CategoryTheory.CategoryStruct.id s) =\n    CategoryTheory.CategoryStruct.id s",
    "justification": "GapStructured2.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -743,7 +742,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{GradedMonoid}(z)\\Rightarrow \\operatorname{GradedMonoid}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{GradedMonoid}(z),\\ \\operatorname{GradedMonoid}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -765,7 +764,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{GradedOne}(z)\\Rightarrow \\operatorname{GradedOne}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{GradedOne}(z),\\ \\operatorname{GradedOne}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -787,7 +786,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{GradedMul}(z)\\Rightarrow \\operatorname{GradedMul}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{GradedMul}(z),\\ \\operatorname{GradedMul}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -809,7 +808,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{GradedRing}(z)\\Rightarrow \\operatorname{GradedRing}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{GradedRing}(z),\\ \\operatorname{GradedRing}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -832,7 +831,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{Decomposition}(z)\\Rightarrow \\operatorname{Decomposition}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Decomposition}(z),\\ \\operatorname{Decomposition}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -854,7 +853,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in Y,\\ \\operatorname{IsHomogeneousElem}(z)(s)\\Rightarrow \\operatorname{IsHomogeneousElem}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\text{ with }\\operatorname{IsHomogeneousElem}(z)(s),\\ \\operatorname{IsHomogeneousElem}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -876,7 +875,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X,\\ t(a)\\Rightarrow \\operatorname{pi}(s)(z)(t)\\Rightarrow z(a,s(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X\\text{ with }t(a),\\ \\operatorname{pi}(s)(z)(t)\\Rightarrow z(a,s(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -898,7 +897,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\operatorname{StrongLT}(z)(s)\\Rightarrow z(t)<s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ \\operatorname{StrongLT}(z)(s)\\Rightarrow z(t)<s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -919,7 +918,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ z(t,a)\\Leftrightarrow \\operatorname{offDiag}(y)(t)(a))\\Rightarrow (\\forall s\\in X,\\ y(s)\\Leftrightarrow y(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)\\Leftrightarrow \\operatorname{offDiag}(y)(s)(t)),\\ \\forall s\\in X,\\ y(s)\\Leftrightarrow y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -942,7 +941,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{ball}(z)(y)(a))\\Rightarrow (\\forall t\\in X,\\ s(t)\\Rightarrow s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{ball}(z)(y)(t)),\\ \\forall t\\in X\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -964,7 +963,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow (\\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{IsCornerFree}(y)\\Rightarrow \\operatorname{IsCornerFree}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCornerFree}(y),\\ \\operatorname{IsCornerFree}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -986,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall b\\in X,\\ \\forall p\\in X,\\ t(b,p)\\Leftrightarrow \\operatorname{antidiag}(y)(z)(s)(b)(p))\\Rightarrow (\\forall a\\in X,\\ y(a)\\Leftrightarrow y(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in X,\\ t(a,b)\\Leftrightarrow \\operatorname{antidiag}(y)(z)(s)(a)(b)),\\ \\forall a\\in X,\\ y(a)\\Leftrightarrow y(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1008,7 +1007,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall b\\in X,\\ \\forall p\\in X,\\ t(b,p)\\Leftrightarrow \\operatorname{antidiag}(y)(z)(s)(b)(p))\\Rightarrow (\\forall a\\in X,\\ y(a)\\Leftrightarrow y(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in X,\\ t(a,b)\\Leftrightarrow \\operatorname{antidiag}(y)(z)(s)(a)(b)),\\ \\forall a\\in X,\\ y(a)\\Leftrightarrow y(a)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -974,7 +974,7 @@
    "claims": [34]}],
  "notDefined": [],
  "namespace": "GapOrders",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapOrders.Proofs",
  "definitions": [],
  "claims":
@@ -986,14 +986,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{BoundedOrder}(X)\\land \\operatorname{IsSimpleOrder}(X)\\Rightarrow (\\forall y\\in X,\\ y=\\bot(X)\\lor y=\\top(X))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{BoundedOrder}(X)\\land \\operatorname{IsSimpleOrder}(X)\\Rightarrow \\forall y\\in X,\\ y=\\bot(X)\\lor y=\\top(X)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrders.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : BoundedOrder X] [IsSimpleOrder X] (a : X),\n  a = Leanify.Types.botOf ∨ a = Leanify.Types.topOf",
+   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : BoundedOrder X] [IsSimpleOrder X] (a : X), a = botOf ∨ a = topOf",
    "justification": "GapOrders.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -1003,19 +1003,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 3,
-   "satisfiable": "∃ X inst inst_1, ∃ (_ : IsAtomic X), ∃ y, ¬y = Leanify.Types.botOf",
+   "satisfiable": "∃ X inst inst_1, ∃ (_ : IsAtomic X), ∃ y, ¬y = botOf",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderBot}(X)\\land \\operatorname{IsAtomic}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=\\bot(X))\\Rightarrow (\\exists z\\in X,\\ \\operatorname{Atom}(z)\\land z\\le y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderBot}(X)\\land \\operatorname{IsAtomic}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=\\bot(X)),\\ \\exists z\\in X,\\ \\operatorname{Atom}(z)\\land z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrders.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderBot X] [IsAtomic X] (a : X),\n  ¬a = Leanify.Types.botOf → ∃ z, IsAtom z ∧ z ≤ a",
+   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderBot X] [IsAtomic X] (a : X), ¬a = botOf → ∃ z, IsAtom z ∧ z ≤ a",
    "justification": "GapOrders.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -1025,19 +1025,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 5,
-   "satisfiable": "∃ X inst inst_1, ∃ (_ : IsCoatomic X), ∃ y, ¬y = Leanify.Types.topOf",
+   "satisfiable": "∃ X inst inst_1, ∃ (_ : IsCoatomic X), ∃ y, ¬y = topOf",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTop}(X)\\land \\operatorname{IsCoatomic}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=\\top(X))\\Rightarrow (\\exists z\\in X,\\ \\operatorname{Coatom}(z)\\land y\\le z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTop}(X)\\land \\operatorname{IsCoatomic}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=\\top(X)),\\ \\exists z\\in X,\\ \\operatorname{Coatom}(z)\\land y\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapOrders.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderTop X] [IsCoatomic X] (a : X),\n  ¬a = Leanify.Types.topOf → ∃ z, IsCoatom z ∧ a ≤ z",
+   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderTop X] [IsCoatomic X] (a : X), ¬a = topOf → ∃ z, IsCoatom z ∧ a ≤ z",
    "justification": "GapOrders.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -1139,7 +1139,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{IsStronglyCoatomic}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y<z\\Rightarrow (\\exists s\\in X,\\ y\\le s\\land s\\lessdot z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{IsStronglyCoatomic}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y<z,\\ \\exists s\\in X,\\ y\\le s\\land s\\lessdot z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1161,7 +1161,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{IsStronglyAtomic}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y<z\\Rightarrow (\\exists s\\in X,\\ y\\lessdot s\\land s\\le z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{IsStronglyAtomic}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y<z,\\ \\exists s\\in X,\\ y\\lessdot s\\land s\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1204,7 +1204,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{OrderIdeal}(y)\\Rightarrow \\operatorname{LowerSet}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{OrderIdeal}(y),\\ \\operatorname{LowerSet}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1225,7 +1225,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{OrderIdeal}(y)\\Rightarrow \\operatorname{Directed}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{OrderIdeal}(y),\\ \\operatorname{Directed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1247,7 +1247,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{OrderFilter}(y)\\Rightarrow (\\exists s\\in X,\\ y(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{OrderFilter}(y),\\ \\exists s\\in X,\\ y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1268,7 +1268,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Cofinal}(y)\\Rightarrow (\\forall z\\in X,\\ \\exists s\\in X,\\ y(s)\\land z\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Cofinal}(y),\\ \\forall z\\in X,\\ \\exists s\\in X,\\ y(s)\\land z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1290,7 +1290,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Coinitial}(y)\\Rightarrow (\\forall z\\in X,\\ \\exists s\\in X,\\ y(s)\\land s\\le z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Coinitial}(y),\\ \\forall z\\in X,\\ \\exists s\\in X,\\ y(s)\\land s\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1312,7 +1312,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{MaxAntichain}(y)\\Rightarrow \\operatorname{Antichain}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaxAntichain}(y),\\ \\operatorname{Antichain}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1335,7 +1335,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{MaxChain}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{MaxChain}(z)\\land (\\forall t\\in X,\\ y(t)\\Rightarrow z(t))\\Rightarrow (\\forall s\\in X,\\ y(s)\\Leftrightarrow z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaxChain}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MaxChain}(z)\\land (\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\forall s\\in X,\\ y(s)\\Leftrightarrow z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1357,7 +1357,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrderBot}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Finite}((-\\infty, y]))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrderBot}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Finite}((-\\infty, y])",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1379,7 +1379,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrderTop}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Finite}([y, \\infty)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{LocallyFiniteOrderTop}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Finite}([y, \\infty))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1422,7 +1422,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{NoTopOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\exists z\\in X,\\ \\neg z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{NoTopOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\exists z\\in X,\\ \\neg z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1443,7 +1443,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{NoBotOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\exists z\\in X,\\ \\neg y\\le z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{NoBotOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\exists z\\in X,\\ \\neg y\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1464,7 +1464,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LE}(X)\\land \\operatorname{IsCodirectedOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\exists s\\in X,\\ s\\le y\\land s\\le z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LE}(X)\\land \\operatorname{IsCodirectedOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\exists s\\in X,\\ s\\le y\\land s\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1485,7 +1485,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{SuccOrder}(X)\\land \\operatorname{IsSuccArchimedean}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le \\operatorname{succ}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{SuccOrder}(X)\\land \\operatorname{IsSuccArchimedean}(X)\\Rightarrow \\forall y\\in X,\\ y\\le \\operatorname{succ}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1507,7 +1507,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{PredOrder}(X)\\land \\operatorname{IsPredArchimedean}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{pred}(y)\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{PredOrder}(X)\\land \\operatorname{IsPredArchimedean}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{pred}(y)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1529,7 +1529,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{IsBot}(y)\\Rightarrow y\\le z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{IsBot}(y)\\Rightarrow y\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1550,7 +1550,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{IsTop}(y)\\Rightarrow z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{IsTop}(y)\\Rightarrow z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1571,7 +1571,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{uIcc}(y)(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{uIcc}(y)(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1592,7 +1592,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{uIoo}(y)(z)(s)\\Rightarrow \\operatorname{uIoo}(z)(y)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{uIoo}(y)(z)(s),\\ \\operatorname{uIoo}(z)(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1613,7 +1613,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow \\operatorname{PWO}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\operatorname{PWO}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1634,7 +1634,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{PWO}(y)\\Rightarrow \\operatorname{WF}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PWO}(y),\\ \\operatorname{WF}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1655,7 +1655,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{ScottContinuous}(z)\\Rightarrow \\operatorname{Monotone}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{ScottContinuous}(z),\\ \\operatorname{Monotone}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1677,7 +1677,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Lattice}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{LeftOrdContinuous}(z)\\Rightarrow \\operatorname{Monotone}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Lattice}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{LeftOrdContinuous}(z),\\ \\operatorname{Monotone}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1699,7 +1699,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Lattice}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{RightOrdContinuous}(z)\\Rightarrow \\operatorname{Monotone}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Lattice}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RightOrdContinuous}(z),\\ \\operatorname{Monotone}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1721,7 +1721,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\operatorname{GaloisConnection}(z)(s)\\Rightarrow \\operatorname{Monotone}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X\\text{ with }\\operatorname{GaloisConnection}(z)(s),\\ \\operatorname{Monotone}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

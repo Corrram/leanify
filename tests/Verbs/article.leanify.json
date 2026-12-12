@@ -1436,7 +1436,7 @@
    "claims": [67]}],
  "notDefined": [],
  "namespace": "Verbs",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "Verbs.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -1609,7 +1609,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\operatorname{dominates}(x,y)\\land \\operatorname{dominates}(y,z)\\Rightarrow \\operatorname{dominates}(x,z)",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R}\\text{ with }\\operatorname{dominates}(x,y)\\land \\operatorname{dominates}(y,z),\\ \\operatorname{dominates}(x,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1690,7 +1690,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ \\operatorname{dominates}(x,1)\\Rightarrow 0<x",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }\\operatorname{dominates}(x,1),\\ 0<x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1710,8 +1710,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0<x\\Rightarrow \\operatorname{dominates}(x,0)",
+   "reading": "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\operatorname{dominates}(x,0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1731,8 +1730,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land x<0\\Rightarrow \\operatorname{dominates}(3,x)",
+   "reading": "\\forall x\\in \\mathbb{Z}\\text{ with }x<0,\\ \\operatorname{dominates}(3,x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1877,7 +1875,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\operatorname{dominates}(x,1)\\Rightarrow \\operatorname{dominates}(x,0)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }\\operatorname{dominates}(x,1),\\ \\operatorname{dominates}(x,0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1980,7 +1978,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\operatorname{beats}(x,y)\\Rightarrow \\text{strictly dominates}(x,y)",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{beats}(x,y),\\ \\text{strictly dominates}(x,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2001,7 +1999,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\operatorname{beats}(x,y)\\Rightarrow \\operatorname{outdoes}(x,y)",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{beats}(x,y),\\ \\operatorname{outdoes}(x,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2082,7 +2080,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\operatorname{fades}(x)\\Rightarrow x\\in \\mathbb{Z}",
+   "\\forall x\\in \\mathbb{R}\\text{ with }\\operatorname{fades}(x),\\ x\\in \\mathbb{Z}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2103,7 +2101,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\text{commutes with}(y,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\text{commutes with}(y,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2124,7 +2122,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\text{commutes with}(y,z)\\Rightarrow \\text{commutes with}(z,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\text{commutes with}(y,z),\\ \\text{commutes with}(z,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2145,7 +2143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\text{commutes with}(y,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\text{commutes with}(y,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2166,7 +2164,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\text{commutes with}(y,1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\text{commutes with}(y,1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2208,7 +2206,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{fixes}(y,z)\\Leftrightarrow \\text{commutes with}(y,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{fixes}(y,z)\\Leftrightarrow \\text{commutes with}(y,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2229,7 +2227,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ (\\forall z\\in X,\\ \\text{commutes with}(y,z))\\Rightarrow (\\forall z\\in X,\\ \\operatorname{fixes}(y,z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\text{ with }(\\forall z\\in X,\\ \\text{commutes with}(y,z)),\\ \\forall z\\in X,\\ \\operatorname{fixes}(y,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2251,7 +2249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{splits}(y)\\land \\neg (y=1)\\Rightarrow \\neg \\text{commutes with}(y,y^{-1})\\lor y=y^{-1})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{splits}(y)\\land \\neg (y=1),\\ \\neg \\text{commutes with}(y,y^{-1})\\lor y=y^{-1}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2273,7 +2271,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{splits}(y)\\Rightarrow \\text{commutes with}(y,1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{splits}(y),\\ \\text{commutes with}(y,1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2294,7 +2292,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{centralizes}(1,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{centralizes}(1,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2315,7 +2313,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{annihilates}(y,z)\\land \\neg (y=0)\\Rightarrow z=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{annihilates}(y,z)\\land \\neg (y=0),\\ z=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2375,7 +2373,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ \\operatorname{dominates}(0,x)\\Rightarrow x<0",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }\\operatorname{dominates}(0,x),\\ x<0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2395,7 +2393,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ \\operatorname{dominates}(x,1)\\Rightarrow 0<x",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }\\operatorname{dominates}(x,1),\\ 0<x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2416,7 +2414,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\operatorname{dominates}(x,2)\\Rightarrow \\operatorname{dominates}(x,1)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }\\operatorname{dominates}(x,2),\\ \\operatorname{dominates}(x,1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2436,7 +2434,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ \\operatorname{dominates}(x,2)\\Rightarrow 2<x",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }\\operatorname{dominates}(x,2),\\ 2<x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2456,8 +2454,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0<x\\Rightarrow \\operatorname{dominates}(x,0)",
+   "reading": "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\operatorname{dominates}(x,0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2498,8 +2495,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land x<0\\Rightarrow \\neg \\operatorname{dominates}(x,0)",
+   "reading": "\\forall x\\in \\mathbb{Z}\\text{ with }x<0,\\ \\neg \\operatorname{dominates}(x,0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2519,8 +2515,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land x<0\\Rightarrow \\neg \\operatorname{dominates}(x,0)",
+   "reading": "\\forall x\\in \\mathbb{Z}\\text{ with }x<0,\\ \\neg \\operatorname{dominates}(x,0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2541,7 +2536,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0<y\\Rightarrow \\operatorname{dominates}(y,x)",
+   "\\exists x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0<y,\\ \\operatorname{dominates}(y,x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2562,7 +2557,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{fixes}(y,1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{fixes}(y,1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2583,7 +2578,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\text{commutes with}(z,y)\\Rightarrow \\operatorname{fixes}(y,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\text{commutes with}(z,y),\\ \\operatorname{fixes}(y,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2604,7 +2599,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{fixes}(y,1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{fixes}(y,1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2625,7 +2620,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\text{commutes with}(z,y)\\Rightarrow \\operatorname{fixes}(y,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\text{commutes with}(z,y),\\ \\operatorname{fixes}(y,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2646,7 +2641,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0<y\\Rightarrow \\operatorname{dominates}(y,x))\\Rightarrow x\\le 0",
+   "\\forall x\\in \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{Z}\\text{ with }0<y,\\ \\operatorname{dominates}(y,x)),\\ x\\le 0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2667,7 +2662,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ (\\exists y\\in \\mathbb{R},\\ (y\\in \\mathbb{Z}\\land 0<y)\\land \\operatorname{dominates}(y,x))\\Rightarrow (\\exists y\\in \\mathbb{R},\\ \\operatorname{dominates}(y,x))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }(\\exists y\\in \\mathbb{R},\\ (y\\in \\mathbb{Z}\\land 0<y)\\land \\operatorname{dominates}(y,x)),\\ \\exists y\\in \\mathbb{R},\\ \\operatorname{dominates}(y,x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2688,7 +2683,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\neg (\\exists y\\in \\mathbb{R},\\ (y\\in \\mathbb{Z}\\land 0<y)\\land \\operatorname{dominates}(y,x))\\Rightarrow 0<x",
+   "\\forall x\\in \\mathbb{R}\\text{ with }\\neg (\\exists y\\in \\mathbb{R},\\ (y\\in \\mathbb{Z}\\land 0<y)\\land \\operatorname{dominates}(y,x)),\\ 0<x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2728,8 +2723,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0<x\\Rightarrow \\operatorname{dominates}(x,0)",
+   "reading": "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\operatorname{dominates}(x,0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2769,7 +2763,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ \\operatorname{dominates}(x,1)\\Rightarrow 1<x",
+   "reading": "\\forall x\\in \\mathbb{R}\\text{ with }\\operatorname{dominates}(x,1),\\ 1<x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2790,7 +2784,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\exists x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0<y\\Rightarrow \\operatorname{dominates}(y,x)",
+   "\\exists x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0<y,\\ \\operatorname{dominates}(y,x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2832,7 +2826,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{splits}(y)\\Rightarrow \\text{commutes with}(y,1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{splits}(y),\\ \\text{commutes with}(y,1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2853,7 +2847,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ (\\forall z\\in X,\\ \\text{commutes with}(z,y))\\Rightarrow (\\forall z\\in X,\\ \\operatorname{fixes}(z,y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\text{ with }(\\forall z\\in X,\\ \\text{commutes with}(z,y)),\\ \\forall z\\in X,\\ \\operatorname{fixes}(z,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2934,8 +2928,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0<x\\Rightarrow \\neg \\operatorname{dominates}(0,x)",
+   "reading": "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\neg \\operatorname{dominates}(0,x)",
    "rank": 0,
    "premises": [],
    "note": "",

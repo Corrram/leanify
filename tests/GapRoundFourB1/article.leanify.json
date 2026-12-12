@@ -926,7 +926,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapRoundFourB1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapRoundFourB1.Proofs",
  "definitions": [],
  "claims":
@@ -938,7 +938,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\forall a\\in Y\\to Z,\\ \\forall b\\in Y,\\ \\forall p\\in Z,\\ p=(m\\in Y\\to Z\\mapsto (v_{1}\\in Y\\mapsto \\operatorname{extend}(s)(t)(m)(v_{1})))(a)(b)\\Rightarrow p=p",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\forall a\\in Y\\to Z,\\ \\forall b\\in Y,\\ \\forall p\\in Z\\text{ with }p=((k,m)\\mapsto \\operatorname{extend}(s)(t)(k)(m))(a)(b),\\ p=p",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -983,7 +983,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to Z\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Z\\to \\mathrm{Prop},\\ (\\forall p\\in X,\\ \\forall q\\in Z,\\ a(p,q)\\Leftrightarrow \\operatorname{Comp}(s)(t)(p)(q))\\Rightarrow (\\forall b\\in X,\\ \\forall p\\in Z,\\ a(b,p)\\Rightarrow a(b,p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to Z\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Z\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ \\forall p\\in Z,\\ a(b,p)\\Leftrightarrow \\operatorname{Comp}(s)(t)(b)(p)),\\ \\forall b\\in X,\\ \\forall p\\in Z\\text{ with }a(b,p),\\ a(b,p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1006,7 +1006,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\land \\operatorname{WellFoundedLT}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ b=\\operatorname{transfiniteIterate}(s)(t)(a)\\Rightarrow b=b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\land \\operatorname{WellFoundedLT}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }b=\\operatorname{transfiniteIterate}(s)(t)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1028,7 +1028,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow (\\forall z\\in (X\\to Y)\\to \\mathrm{Prop},\\ \\operatorname{WeakAntichain}(z)\\Rightarrow \\operatorname{WeakAntichain}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow \\forall z\\in (X\\to Y)\\to \\mathrm{Prop}\\text{ with }\\operatorname{WeakAntichain}(z),\\ \\operatorname{WeakAntichain}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1051,7 +1051,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{Nonempty}(Y)\\land \\operatorname{CompactSpace}(Y)\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=\\operatorname{ghDist}((t\\in X\\mapsto \\top))((t\\in Y\\mapsto \\top))\\Rightarrow 0\\le z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\land \\operatorname{Nonempty}(Y)\\land \\operatorname{CompactSpace}(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{ghDist}(s\\mapsto \\top)(s\\mapsto \\top),\\ 0\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1074,7 +1074,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in \\mathbb{R},\\ p\\in \\mathbb{Z}\\land 0\\le p\\Rightarrow (\\forall q\\in X,\\ q=(v_{1}\\in \\mathbb{R}\\mapsto (v_{2}\\in X\\mapsto (v_{3}\\in \\mathbb{R}\\mapsto (v_{4}\\in Y\\mapsto \\operatorname{upperCrossingTime}(s)(v_{1})(z)(v_{2})(v_{3})(v_{4})))))(t)(a)(p)(b)\\Rightarrow q=q))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in \\mathbb{R}\\text{ with }p\\in \\mathbb{Z}\\land 0\\le p,\\ \\forall q\\in X\\text{ with }q=((m,v_{1},v_{2},v_{3})\\mapsto \\operatorname{upperCrossingTime}(s)(m)(z)(v_{1})(v_{2})(v_{3}))(t)(a)(p)(b),\\ q=q",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1097,7 +1097,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in \\mathbb{R},\\ p\\in \\mathbb{Z}\\land 0\\le p\\Rightarrow (\\forall q\\in X,\\ q=(v_{1}\\in \\mathbb{R}\\mapsto (v_{2}\\in X\\mapsto (v_{3}\\in \\mathbb{R}\\mapsto (v_{4}\\in Y\\mapsto \\operatorname{lowerCrossingTime}(s)(v_{1})(z)(v_{2})(v_{3})(v_{4})))))(t)(a)(p)(b)\\Rightarrow q=q))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in \\mathbb{R}\\text{ with }p\\in \\mathbb{Z}\\land 0\\le p,\\ \\forall q\\in X\\text{ with }q=((m,v_{1},v_{2},v_{3})\\mapsto \\operatorname{lowerCrossingTime}(s)(m)(z)(v_{1})(v_{2})(v_{3}))(t)(a)(p)(b),\\ q=q",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1119,7 +1119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in \\mathbb{R},\\ p=(m\\in \\mathbb{R}\\mapsto (v_{1}\\in X\\mapsto (v_{2}\\in Y\\mapsto \\operatorname{upcrossingsBefore}(s)(m)(z)(v_{1})(v_{2}))))(t)(a)(b)\\Rightarrow 0\\le p)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in \\mathbb{R},\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in \\mathbb{R}\\text{ with }p=((k,m,v_{1})\\mapsto \\operatorname{upcrossingsBefore}(s)(k)(z)(m)(v_{1}))(t)(a)(b),\\ 0\\le p",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1141,7 +1141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z,\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in Z,\\ p=\\operatorname{stoppedAbove}(s)(t)(a)(b)\\Rightarrow p=p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z,\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ \\forall p\\in Z\\text{ with }p=\\operatorname{stoppedAbove}(s)(t)(a)(b),\\ p=p",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1163,7 +1163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop},\\ \\operatorname{Dioph}(y)\\Rightarrow \\operatorname{Dioph}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathbb{R})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Dioph}(y),\\ \\operatorname{Dioph}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1186,7 +1186,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\land \\operatorname{CyclotomicExtension}(x)\\Rightarrow (\\forall s\\in Z,\\ \\top\\Leftrightarrow \\top)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\land \\operatorname{CyclotomicExtension}(x)\\Rightarrow \\forall s\\in Z,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1209,7 +1209,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\land \\operatorname{StandardSmoothOfRelativeDimension}(x)\\Rightarrow (\\forall s\\in Z,\\ \\top\\Leftrightarrow \\top)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\land \\operatorname{StandardSmoothOfRelativeDimension}(x)\\Rightarrow \\forall s\\in Z,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1232,7 +1232,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(Y)(Z)\\land \\operatorname{AddMultiplyPretransitive}(x)\\Rightarrow (\\forall s\\in Z,\\ \\top\\Leftrightarrow \\top)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(Y)(Z)\\land \\operatorname{AddMultiplyPretransitive}(x)\\Rightarrow \\forall s\\in Z,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1254,14 +1254,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\operatorname{charmatrix}(z)=\\operatorname{charmatrix}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\operatorname{charmatrix}=\\operatorname{charmatrix}",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRoundFourB1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (I : Type) [inst_1 : Fintype I] [inst_2 : DecidableEq I]\n  (w : Leanify.Types.SqMatrix I R), Matrix.charmatrix w = Matrix.charmatrix w",
+   "∀ (R : Type) [inst : CommRing R] (I : Type) [inst_1 : Fintype I] [inst_2 : DecidableEq I] (w : SqMatrix I R),\n  Matrix.charmatrix w = Matrix.charmatrix w",
    "justification": "GapRoundFourB1.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,
@@ -1276,14 +1276,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\operatorname{LeadingEntry}(z)(s)(t)\\Rightarrow \\operatorname{LeadingEntry}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\land \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }\\operatorname{LeadingEntry}(z)(s)(t),\\ \\operatorname{LeadingEntry}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRoundFourB1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (I : Type) [Fintype I] [DecidableEq I] [inst_3 : LinearOrder I]\n  (w : Leanify.Types.SqMatrix I R) (i j : I), Matrix.IsLeadingEntry w i j → Matrix.IsLeadingEntry w i j",
+   "∀ (R : Type) [inst : Ring R] (I : Type) [Fintype I] [DecidableEq I] [inst_3 : LinearOrder I] (w : SqMatrix I R)\n  (i j : I), Matrix.IsLeadingEntry w i j → Matrix.IsLeadingEntry w i j",
    "justification": "GapRoundFourB1.Proofs.proof15",
    "index": 15,
    "hypothesesOf": 15,
@@ -1298,7 +1298,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{IsInteger}(1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\operatorname{IsInteger}(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1320,7 +1320,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\deg(\\operatorname{minpolyDiv}(z))=\\deg(\\operatorname{minpolyDiv}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\deg(\\operatorname{minpolyDiv}(z))=\\deg(\\operatorname{minpolyDiv}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1342,7 +1342,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{spectralNorm}(z)\\Rightarrow s=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{spectralNorm}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1364,7 +1364,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{spectralValue}(y)\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{spectralValue}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",

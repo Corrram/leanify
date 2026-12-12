@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapReopenedB4",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapReopenedB4.Proofs",
  "definitions": [],
  "claims":
@@ -94,14 +94,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{WLevelOneFormAt}(\\mathbb{R}),\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{weight}(x)\\Rightarrow (\\forall s\\in \\mathbb{C},\\ s=\\operatorname{Λ}(x)(y)\\Rightarrow z\\le 0\\Rightarrow s=0)",
+   "\\forall x\\in \\operatorname{WLevelOneFormAt}(\\mathbb{R}),\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{weight}(x),\\ \\forall s\\in \\mathbb{C}\\text{ with }s=\\operatorname{Λ}(x)(y),\\ z\\le 0\\Rightarrow s=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (f : Leanify.Types.WLevelOneFormAt ℝ) (s : ℂ) (k : ℝ),\n  k = ↑f.fst → ∀ (z : ℂ), (z = if h : 0 < f.fst then ModularForm.Λ h f.snd s else 0) → k ≤ 0 → z = ↑0",
+   "∀ (f : WLevelOneFormAt ℝ) (s : ℂ) (k : ℝ),\n  k = ↑f.fst → ∀ (z : ℂ), (z = if h : 0 < f.fst then ModularForm.Λ h f.snd s else 0) → k ≤ 0 → z = ↑0",
    "justification": "GapReopenedB4.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -117,14 +117,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{WLevelOneFormAt}(\\mathbb{R}),\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{weight}(x)\\Rightarrow (\\forall s\\in \\mathbb{C},\\ s=\\operatorname{L}(x)(y)\\Rightarrow z\\le 0\\Rightarrow s=0)",
+   "\\forall x\\in \\operatorname{WLevelOneFormAt}(\\mathbb{R}),\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{weight}(x),\\ \\forall s\\in \\mathbb{C}\\text{ with }s=\\operatorname{L}(x)(y),\\ z\\le 0\\Rightarrow s=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (f : Leanify.Types.WLevelOneFormAt ℝ) (s : ℂ) (k : ℝ),\n  k = ↑f.fst → ∀ (z : ℂ), (z = if h : 0 < f.fst then ModularForm.L h f.snd s else 0) → k ≤ 0 → z = ↑0",
+   "∀ (f : WLevelOneFormAt ℝ) (s : ℂ) (k : ℝ),\n  k = ↑f.fst → ∀ (z : ℂ), (z = if h : 0 < f.fst then ModularForm.L h f.snd s else 0) → k ≤ 0 → z = ↑0",
    "justification": "GapReopenedB4.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,

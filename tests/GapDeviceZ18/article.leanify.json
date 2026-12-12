@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDeviceZ18",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceZ18.Proofs",
  "definitions": [],
  "claims":
@@ -41,14 +41,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{TensorUnitRight}((y\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\operatorname{Faithful}(\\operatorname{TensorUnitRight}(y\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceZ18.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C],\n  (CategoryTheory.MonoidalCategory.tensorUnitRight C).Faithful",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C],\n  (CategoryTheory.MonoidalCategory.tensorUnitRight C).Faithful",
    "justification": "GapDeviceZ18.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,

@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapTuplesMatrices2",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapTuplesMatrices2.Proofs",
  "definitions": [],
  "claims":
@@ -146,7 +146,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ \\neg z\\in \\mathbb{N}\\Rightarrow x(z)=0)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 2\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=\\operatorname{ofDigitsTerm}(x)(y)(z)\\Rightarrow s=s)))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }\\neg y\\in \\mathbb{N},\\ x(y)=0),\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 2\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{ofDigitsTerm}(x)(y)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -169,7 +169,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 2\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=\\operatorname{digits}(x)(y)(z)\\Rightarrow s=s))",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 2\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{digits}(x)(y)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -191,7 +191,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\operatorname{HolderTriple}(x)(y)(z)\\Rightarrow 0<x",
+   "\\forall x\\in \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ \\forall z\\in \\mathbb{R}\\text{ with }\\operatorname{HolderTriple}(x)(y)(z),\\ 0<x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -212,7 +212,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\operatorname{UnitTrinomial}(y)\\Rightarrow \\operatorname{UnitTrinomial}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{UnitTrinomial}(y),\\ \\operatorname{UnitTrinomial}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

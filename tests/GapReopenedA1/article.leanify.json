@@ -471,7 +471,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapReopenedA1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapReopenedA1.Proofs",
  "definitions": [],
  "claims":
@@ -483,7 +483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{DistribMulAction}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,(s+t)=z\\,s+z\\,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{DistribMulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,(s+t)=z\\,s+z\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -505,7 +505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(Y)\\land \\operatorname{MulDistribMulAction}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,(s\\,t)=z\\,s\\,(z\\,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(Y)\\land \\operatorname{MulDistribMulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,(s\\,t)=z\\,s\\,(z\\,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -527,7 +527,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z\\le s\\Rightarrow y\\,z\\le y\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\le s,\\ y\\,z\\le y\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -549,7 +549,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\land \\operatorname{MulRightMono}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\le z\\Rightarrow y\\,s\\le z\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{MulLeftMono}(X)\\land \\operatorname{MulRightMono}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\le z\\Rightarrow y\\,s\\le z\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -572,7 +572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{CanonicallyOrderedAdd}(X)\\land \\operatorname{Sub}(X)\\land \\operatorname{OrderedSub}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y-z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{CanonicallyOrderedAdd}(X)\\land \\operatorname{Sub}(X)\\land \\operatorname{OrderedSub}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y-z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -594,7 +594,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{sdiv}(z)(z)=1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{sdiv}(z)(z)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -615,7 +615,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X,\\ t=\\operatorname{sdiv}(z)(s)\\Rightarrow t\\cdot s=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{sdiv}(z)(s),\\ t\\cdot s=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -637,7 +637,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ (\\forall a\\in Y,\\ s(a)\\Leftrightarrow \\operatorname{Orb}(z)(a))\\Rightarrow s(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{Orb}(z)(t)),\\ s(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -659,7 +659,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Block}(z)\\Rightarrow \\operatorname{Block}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Block}(z),\\ \\operatorname{Block}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -681,7 +681,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\operatorname{fixedBy}(z)((t\\in Y\\mapsto \\top))(s)\\Rightarrow \\operatorname{fixedBy}(z)((t\\in Y\\mapsto \\top))(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }\\operatorname{fixedBy}(z)(t\\mapsto \\top)(s),\\ \\operatorname{fixedBy}(z)(t\\mapsto \\top)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -703,7 +703,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{AddAction.IsPreprimitive}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{AddAction.IsPreprimitive}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -725,7 +725,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(X)\\Rightarrow \\forall y\\in X,\\ y\\,y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -746,7 +746,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(X)\\Rightarrow (\\forall y\\in X,\\ y+y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BooleanRing}(X)\\Rightarrow \\forall y\\in X,\\ y+y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -767,14 +767,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonAssocRing}(X)\\land \\operatorname{VNatPow}(X)\\land \\operatorname{NatPowAssoc}(X)\\Rightarrow (\\forall y\\in X,\\ {y}^{2}=y\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonAssocRing}(X)\\land \\operatorname{VNatPow}(X)\\land \\operatorname{NatPowAssoc}(X)\\Rightarrow \\forall y\\in X,\\ {y}^{2}=y\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedA1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : Type) [inst : NonAssocRing A] [inst_1 : Leanify.Types.VNatPow A] [NatPowAssoc A] (a : A), a ^ 2 = a * a",
+   "∀ (A : Type) [inst : NonAssocRing A] [inst_1 : VNatPow A] [NatPowAssoc A] (a : A), a ^ 2 = a * a",
    "justification": "GapReopenedA1.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 13,

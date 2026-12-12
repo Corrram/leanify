@@ -445,7 +445,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapCoveredTypes2",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredTypes2.Proofs",
  "definitions": [],
  "claims":
@@ -457,7 +457,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{GCDMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\gcd(y)(z)=\\gcd(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{GCDMonoid}(X)\\Rightarrow \\gcd=\\gcd",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -480,7 +480,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathbb{R},\\ \\operatorname{antidiagonalTuple}(z)(x)\\Rightarrow \\operatorname{antidiagonalTuple}(z)(x)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{antidiagonalTuple}(z)(x),\\ \\operatorname{antidiagonalTuple}(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -502,7 +502,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow (\\forall s\\in Z,\\ \\operatorname{vadd}(0)(s)=s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z,\\ \\operatorname{vadd}(0)(s)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -545,7 +545,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to X,\\ (\\forall a\\in X,\\ s(a)=\\operatorname{swap}(y)(z)(a))\\Rightarrow s(y)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\text{ with }s=\\operatorname{swap}(y)(z),\\ s(y)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -566,7 +566,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{gcdA}(y)(z)=\\operatorname{gcdA}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\operatorname{gcdA}=\\operatorname{gcdA}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -588,7 +588,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathbb{R},\\ \\operatorname{antidiagonalTuple}(z)(x)\\Rightarrow \\operatorname{antidiagonalTuple}(z)(x)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{antidiagonalTuple}(z)(x),\\ \\operatorname{antidiagonalTuple}(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -610,7 +610,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow (\\exists s\\in X,\\ y(s))\\Rightarrow (\\exists s\\in X,\\ y(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ (\\exists s\\in X,\\ y(s))\\Rightarrow (\\exists s\\in X,\\ y(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -631,7 +631,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\operatorname{AnalyticAt}(s)(t)\\Rightarrow \\operatorname{AnalyticAt}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\text{ with }\\operatorname{AnalyticAt}(s)(t),\\ \\operatorname{AnalyticAt}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -653,7 +653,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow (\\forall z\\in X,\\ (\\exists t\\in X,\\ (s\\in X\\mapsto y(s)\\land \\neg (s=z))(t))\\Rightarrow (\\exists t\\in X,\\ (s\\in X\\mapsto y(s)\\land \\neg (s=z))(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\text{ with }(\\exists s\\in X,\\ y(s)\\land \\neg (s=z)),\\ \\exists t\\in X,\\ (s\\mapsto y(s)\\land \\neg (s=z))(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -674,14 +674,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\operatorname{Diag}(z)\\Rightarrow \\operatorname{Diag}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X)\\text{ with }\\operatorname{Diag}(z),\\ \\operatorname{Diag}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCoveredTypes2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (I : Type) [Fintype I] [DecidableEq I] (q : Leanify.Types.SqMatrix I R),\n  Matrix.IsDiag q → Matrix.IsDiag q",
+   "∀ (R : Type) [inst : CommRing R] (I : Type) [Fintype I] [DecidableEq I] (q : SqMatrix I R),\n  Matrix.IsDiag q → Matrix.IsDiag q",
    "justification": "GapCoveredTypes2.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -696,7 +696,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Finite}(s)\\Rightarrow \\operatorname{Finite}((t\\in X\\mapsto \\exists a\\in Y,\\ s(a)\\land z(a,t)))\\Rightarrow \\operatorname{Finite}((t\\in X\\mapsto \\exists a\\in Y,\\ s(a)\\land z(a,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\operatorname{Finite}((t\\mapsto \\exists a\\in Y,\\ s(a)\\land z(a,t)))\\Rightarrow \\operatorname{Finite}((t\\mapsto \\exists a\\in Y,\\ s(a)\\land z(a,t)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -718,7 +718,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ t(a)\\Rightarrow \\operatorname{AnalyticWithinAt}(s)(t)(a)\\Rightarrow \\operatorname{AnalyticWithinAt}(s)(t)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y\\text{ with }t(a),\\ \\operatorname{AnalyticWithinAt}(s)(t)(a)\\Rightarrow \\operatorname{AnalyticWithinAt}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -740,7 +740,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow (\\forall z\\in X,\\ (\\exists t\\in X,\\ (s\\in X\\mapsto s=z\\lor y(s))(t))\\Rightarrow (\\exists t\\in X,\\ (s\\in X\\mapsto s=z\\lor y(s))(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\text{ with }(\\exists s\\in X,\\ s=z\\lor y(s)),\\ \\exists t\\in X,\\ (s\\mapsto s=z\\lor y(s))(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -762,7 +762,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Finite}(s)\\Rightarrow \\operatorname{Finite}(z^{-1}(s))\\Rightarrow \\operatorname{Finite}(z^{-1}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(s),\\ \\operatorname{Finite}(z^{-1}(s))\\Rightarrow \\operatorname{Finite}(z^{-1}(s))",
    "rank": 0,
    "premises": [],
    "note": "",

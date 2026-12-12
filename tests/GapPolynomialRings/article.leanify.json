@@ -575,7 +575,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapPolynomialRings",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapPolynomialRings.Proofs",
  "definitions": [],
  "claims":
@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(\\operatorname{eraseLead}(y))\\le \\deg(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(\\operatorname{eraseLead}(y))\\le \\deg(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -609,7 +609,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(\\operatorname{divX}(y))\\le \\deg(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(\\operatorname{divX}(y))\\le \\deg(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -631,7 +631,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in \\operatorname{Polynomial}(Y),\\ \\forall s\\in \\operatorname{Polynomial}(Y),\\ \\operatorname{coeff}(x)(\\operatorname{erase}(z)(x))=0))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{Polynomial}(Y),\\ \\forall s\\in \\operatorname{Polynomial}(Y),\\ \\operatorname{coeff}(x)(\\operatorname{erase}(z)(x))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -653,7 +653,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 0\\le s\\Rightarrow (\\forall t\\in X,\\ \\operatorname{coeff}(s)(\\operatorname{update}(y)(s)(t))=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 0\\le s,\\ \\forall t\\in X,\\ \\operatorname{coeff}(s)(\\operatorname{update}(y)(s)(t))=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -675,7 +675,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in \\operatorname{Polynomial}(Y),\\ \\forall s\\in \\operatorname{Polynomial}(Y),\\ \\operatorname{reflect}(z+s)(x)=\\operatorname{reflect}(z)(x)+\\operatorname{reflect}(s)(x)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{Polynomial}(Y),\\ \\forall s\\in \\operatorname{Polynomial}(Y),\\ \\operatorname{reflect}(z+s)(x)=\\operatorname{reflect}(z)(x)+\\operatorname{reflect}(s)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -697,7 +697,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{contract}(y)(1)=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{contract}(y)(1)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -718,7 +718,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{TrailingMonic}(y)\\Rightarrow \\operatorname{tc}(y)=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{TrailingMonic}(y)\\Rightarrow \\operatorname{tc}(y)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -740,7 +740,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(y)=0\\Rightarrow \\operatorname{nextCoeffUp}(y)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(y)=0\\Rightarrow \\operatorname{nextCoeffUp}(y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -762,7 +762,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{cancelLeads}(y)(y)=y-y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{cancelLeads}(y)(y)=y-y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -783,7 +783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{Finite}(\\operatorname{rootSet}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{Finite}(\\operatorname{rootSet}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -805,7 +805,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{ann}(z)=\\mu(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{ann}(z)=\\mu(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -827,7 +827,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\operatorname{Irreducible}(\\operatorname{factor}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\operatorname{Irreducible}(\\operatorname{factor}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -848,7 +848,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 1\\le s\\Rightarrow \\operatorname{nthRoots}(s)(y)(z)\\Rightarrow {z}^{s}=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 1\\le s,\\ \\operatorname{nthRoots}(s)(y)(z)\\Rightarrow {z}^{s}=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -871,7 +871,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\forall s\\in X,\\ \\operatorname{coeffs}(y)(s)\\Rightarrow \\neg (s=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\forall s\\in X\\text{ with }\\operatorname{coeffs}(y)(s),\\ \\neg (s=0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -892,7 +892,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ 0\\le \\operatorname{supNorm}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ 0\\le \\operatorname{supNorm}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -913,7 +913,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land y<z\\Rightarrow \\deg((a\\in X\\to \\mathrm{Prop}\\mapsto \\operatorname{bernstein}(y)(z))((s\\in X\\mapsto \\top)))=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land y<z,\\ \\deg((a\\mapsto \\operatorname{bernstein}(y)(z))(s\\mapsto \\top))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -957,7 +957,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow \\operatorname{dickson}(1)(z)(y)=\\operatorname{S}(1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{dickson}(1)(z)(y)=\\operatorname{S}(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -979,7 +979,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ 1\\le \\deg(z)\\Rightarrow \\deg(\\operatorname{rem}(y)(z))<\\deg(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X)\\text{ with }1\\le \\deg(z),\\ \\deg(\\operatorname{rem}(y)(z))<\\deg(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1001,7 +1001,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(\\operatorname{quo}(y)(z))\\le \\deg(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(\\operatorname{quo}(y)(z))\\le \\deg(y)",
    "rank": 0,
    "premises": [],
    "note": "",

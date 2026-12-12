@@ -796,7 +796,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapRelFam2",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapRelFam2.Proofs",
  "definitions": [],
  "claims":
@@ -804,19 +804,19 @@
    "status": "companion",
    "sentence": 2,
    "satisfiable":
-   "∃ X,\n  ∃ (inst : Finite X),\n    ∃ y, Function.Bijective y ∧ ∃ z, (∀ (s : X), s ∈ z ↔ s ∈ (Leanify.Types.permOf y).support) ∧ ∃ s, s ∈ z",
+   "∃ X, ∃ (inst : Finite X), ∃ y, Function.Bijective y ∧ ∃ z, (∀ (s : X), s ∈ z ↔ s ∈ (permOf y).support) ∧ ∃ s, s ∈ z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Bijective}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{supp}(y)(t))\\Rightarrow (\\forall s\\in X,\\ z(s)\\Rightarrow z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Bijective}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{supp}(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRelFam2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : Finite X] (f : X → X),\n  Function.Bijective f → ∀ (S : Set X), (∀ (s : X), s ∈ S ↔ s ∈ (Leanify.Types.permOf f).support) → ∀ s ∈ S, s ∈ S",
+   "∀ (X : Type) [inst : Finite X] (f : X → X),\n  Function.Bijective f → ∀ (S : Set X), (∀ (s : X), s ∈ S ↔ s ∈ (permOf f).support) → ∀ s ∈ S, s ∈ S",
    "justification": "GapRelFam2.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -831,7 +831,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{Equicontinuous}(s)\\Rightarrow \\operatorname{Equicontinuous}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{Equicontinuous}(s),\\ \\operatorname{Equicontinuous}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -853,7 +853,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y,\\ \\operatorname{EquicontinuousAt}(s)(t)\\Rightarrow \\operatorname{EquicontinuousAt}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\text{ with }\\operatorname{EquicontinuousAt}(s)(t),\\ \\operatorname{EquicontinuousAt}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -875,7 +875,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{EquicontinuousOn}(s)(t)\\Rightarrow \\operatorname{EquicontinuousOn}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{EquicontinuousOn}(s)(t),\\ \\operatorname{EquicontinuousOn}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -897,7 +897,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ \\operatorname{EquicontinuousWithinAt}(s)(t)(a)\\Rightarrow \\operatorname{EquicontinuousWithinAt}(s)(t)(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y\\text{ with }\\operatorname{EquicontinuousWithinAt}(s)(t)(a),\\ \\operatorname{EquicontinuousWithinAt}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -919,7 +919,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{UniformEquicontinuous}(s)\\Rightarrow \\operatorname{UniformEquicontinuous}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{UniformEquicontinuous}(s),\\ \\operatorname{UniformEquicontinuous}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -941,7 +941,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{UniformEquicontinuousOn}(s)(t)\\Rightarrow \\operatorname{UniformEquicontinuousOn}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{UniformEquicontinuousOn}(s)(t),\\ \\operatorname{UniformEquicontinuousOn}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -963,7 +963,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\operatorname{HasSumUniformlyOn}(s)(t)(a)\\Rightarrow \\operatorname{HasSumUniformlyOn}(s)(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{HasSumUniformlyOn}(s)(t)(a),\\ \\operatorname{HasSumUniformlyOn}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -985,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\operatorname{HasSumUniformly}(s)(t)\\Rightarrow \\operatorname{HasSumUniformly}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{HasSumUniformly}(s)(t),\\ \\operatorname{HasSumUniformly}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1007,7 +1007,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{SummableUniformlyOn}(s)(t)\\Rightarrow \\operatorname{SummableUniformlyOn}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{SummableUniformlyOn}(s)(t),\\ \\operatorname{SummableUniformlyOn}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1029,7 +1029,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\operatorname{HasSumLocallyUniformlyOn}(s)(t)(a)\\Rightarrow \\operatorname{HasSumLocallyUniformlyOn}(s)(t)(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{HasSumLocallyUniformlyOn}(s)(t)(a),\\ \\operatorname{HasSumLocallyUniformlyOn}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1051,7 +1051,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\operatorname{HasSumLocallyUniformly}(s)(t)\\Rightarrow \\operatorname{HasSumLocallyUniformly}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{HasSumLocallyUniformly}(s)(t),\\ \\operatorname{HasSumLocallyUniformly}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1073,7 +1073,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{SummableLocallyUniformlyOn}(s)(t)\\Rightarrow \\operatorname{SummableLocallyUniformlyOn}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{SummableLocallyUniformlyOn}(s)(t),\\ \\operatorname{SummableLocallyUniformlyOn}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1095,7 +1095,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\operatorname{HasProdUniformlyOn}(s)(t)(a)\\Rightarrow \\operatorname{HasProdUniformlyOn}(s)(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{HasProdUniformlyOn}(s)(t)(a),\\ \\operatorname{HasProdUniformlyOn}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1117,7 +1117,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\operatorname{HasProdUniformly}(s)(t)\\Rightarrow \\operatorname{HasProdUniformly}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{HasProdUniformly}(s)(t),\\ \\operatorname{HasProdUniformly}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1139,7 +1139,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{MultipliableUniformlyOn}(s)(t)\\Rightarrow \\operatorname{MultipliableUniformlyOn}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{MultipliableUniformlyOn}(s)(t),\\ \\operatorname{MultipliableUniformlyOn}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1161,7 +1161,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\operatorname{HasProdLocallyUniformlyOn}(s)(t)(a)\\Rightarrow \\operatorname{HasProdLocallyUniformlyOn}(s)(t)(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{HasProdLocallyUniformlyOn}(s)(t)(a),\\ \\operatorname{HasProdLocallyUniformlyOn}(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1183,7 +1183,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z,\\ \\operatorname{HasProdLocallyUniformly}(s)(t)\\Rightarrow \\operatorname{HasProdLocallyUniformly}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to Z\\text{ with }\\operatorname{HasProdLocallyUniformly}(s)(t),\\ \\operatorname{HasProdLocallyUniformly}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1205,7 +1205,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{MultipliableLocallyUniformlyOn}(s)(t)\\Rightarrow \\operatorname{MultipliableLocallyUniformlyOn}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{MultipliableLocallyUniformlyOn}(s)(t),\\ \\operatorname{MultipliableLocallyUniformlyOn}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",

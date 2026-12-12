@@ -654,7 +654,7 @@
    "claims": [24]}],
  "notDefined": [],
  "namespace": "GapMeasurable",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapMeasurable.Proofs",
  "definitions": [],
  "claims":
@@ -884,7 +884,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{DiscreteMeasurableSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Measurable}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{DiscreteMeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Measurable}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -973,7 +973,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\lVert y^{-1}\\rVert=\\lVert y\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\lVert y^{-1}\\rVert=\\lVert y\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -994,7 +994,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedCommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedCommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1015,7 +1015,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\lVert -y\\rVert=\\lVert y\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\lVert -y\\rVert=\\lVert y\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1036,7 +1036,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedCommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\lVert y^{-1}\\rVert=\\lVert y\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedCommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\lVert y^{-1}\\rVert=\\lVert y\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1057,7 +1057,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedCommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedCommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1078,7 +1078,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalSeminormedRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert\\le \\lVert y\\rVert\\,\\lVert z\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalSeminormedRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert\\le \\lVert y\\rVert\\,\\lVert z\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1099,7 +1099,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalNormedCommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalNormedCommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1120,7 +1120,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalSeminormedCommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalSeminormedCommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1141,7 +1141,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DenselyNormedField}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DenselyNormedField}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",

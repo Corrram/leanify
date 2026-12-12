@@ -166,6 +166,143 @@ def Tm.eraseAt (t : Tm) : Tm :=
     | t => t
   go t
 
+/-- `t` without its last `k` arguments, when they are the variables bound last, in order
+(`y(s,t)` under `∀s, ∀t`: `y`), through definedness guards. -/
+partial def Tm.dropBoundArgs (k : Nat) (t : Tm) (i : Nat := 0) : Option Tm :=
+  if i == k then some t else match t with
+  | .guard _ e => e.dropBoundArgs k i
+  | .app g (.loc j) => if j == i then g.dropBoundArgs k (i + 1) else none
+  | _ => none
+
+/-- The names of constants that stand for an operation or place their arguments (`+`,
+`#^{-1}`, `\int_0^1`): such a constant is not written alone, as a function. -/
+def placedName (n : String) : Bool :=
+  n.isEmpty || n.contains '#' || ["+", "-", "\\cdot", "/", "^"].contains n ||
+    n.startsWith "\\int" || n.startsWith "\\sum" || n.startsWith "\\prod"
+
+/-- Whether a function can be written alone, by its name (`y`, `\operatorname{copula}(x)`):
+a variable, a definition or a constant, or one applied to arguments, with the names of the
+definitions and constants that are written around their arguments left out. -/
+def Tm.namedFn (cs gs : List String) (t : Tm) : Bool :=
+  let rec spine : Tm → Nat → Tm × Nat
+    | .app g _, n => spine g (n + 1)
+    | .guard _ e, n => spine e n
+    | h, n => (h, n)
+  match spine t 0 with
+  | (.loc _, _) | (.globAt .., _) | (.constAt .., _) => true
+  | (.glob i, n) => let nm := gs.getD i ""
+    n > 0 || !(nm.startsWith "^" || nm == "\\widehat" || nm.endsWith familyMark || (familyOf nm).isSome)
+  | (.const i, n) => let nm := cs.getD i ""
+    if n == 0 then !placedName nm
+    else !(nm.isEmpty || ["#1", "#2", "#3"].any (fun s => (nm.splitOn s).length > 1) ||
+      ["+", "-", "\\cdot", "/", "^"].contains nm || nm.startsWith "\\int" || nm.startsWith "\\sum" ||
+      nm.startsWith "\\prod")
+  | _ => false
+
+/-- Pointwise equality of two functions, `∀s, ∀t, y(s,t)=f(x)(s)(t)`, read as the equality of
+the functions, `y=f(x)`: the number of binders and the two functions (under the binders,
+which neither mentions). Only where each side is the function applied to the bound variables,
+in order, and nothing else mentions them. -/
+partial def Tm.pointwiseEq (cs gs : List String) (t : Tm) (k : Nat := 0) : Option (Nat × Tm × Tm) :=
+  match t with
+  | .all (.kind _) _ => none
+  | .all _ b => b.pointwiseEq cs gs (k + 1)
+  | .eq l r =>
+    if k == 0 then none else
+    match l.dropBoundArgs k, r.dropBoundArgs k with
+    | some f, some g =>
+      if (List.range k).any (fun j => Compile.occursLoc j f || Compile.occursLoc j g) then none
+      else if f.namedFn cs gs && g.namedFn cs gs then some (k, f, g) else none
+    | _, _ => none
+  | _ => none
+
+/-- The binding strength of a term in a reading: an equality of functions (`Tm.pointwiseEq`)
+is an equation. -/
+def Tm.texPrec (cs gs : List String) (t : Tm) : Nat :=
+  match t with
+  -- (a predicate applied to an argument is read as its body)
+  | .app (.app (.lam _ _ (.lam _ _ b)) _) _ => b.texPrec cs gs
+  | .app (.lam _ _ b) _ => b.texPrec cs gs
+  | _ => if (t.pointwiseEq cs gs).isSome then 5 else t.prec
+
+/-- The symbol of a class that a hypothesis `P(x)` says the bound variable `x` is in
+(`\mathcal{C}(x)`: `\mathcal{C}`; `x\in \mathbb{Z}`: `\mathbb{Z}`): a definition or a constant
+named by a symbol, not by a word (`\operatorname{…}`, `\text{…}`). -/
+def classSymbol (cs gs : List String) : Tm → Option String
+  | .app (.prim .isInt) (.loc 0) => some "\\mathbb{Z}"
+  | .app (.prim .isNat) (.loc 0) => some "\\mathbb{N}"
+  | .app (.glob i) (.loc 0) => let n := gs.getD i ""; if symbolic n then some n else none
+  | .app (.const i) (.loc 0) => let n := cs.getD i ""; if symbolic n && !placedName n then some n else none
+  | .guard _ e => classSymbol cs gs e
+  | _ => none
+where
+  symbolic (n : String) : Bool :=
+    !(n.isEmpty || n.startsWith "\\operatorname" || n.startsWith "\\text" || n.startsWith "\\mathrm" ||
+      n.startsWith "^" || n == "\\widehat" || n.endsWith familyMark || (familyOf n).isSome ||
+      n.contains '#')
+
+/-- A predicate applied to its arguments, `(x\mapsto P(x))(a)`, as its body at them, `P(a)`. -/
+partial def Tm.betaHead : Tm → Tm
+  | .app (.lam _ _ b) a => Tm.subst a 0 b
+  | .app f@(.app (.lam ..) _) a => match f.betaHead with
+    | .lam _ _ b => Tm.subst a 0 b
+    | g => .app g a
+  | t => t
+
+/-- Whether a hypothesis of the variable bound last says which object it is: `x=e`, or as an
+equality of functions `y=\operatorname{coupling}(x)` (`Tm.pointwiseEq`), with `e` free of it. -/
+def Tm.fixesVar (cs gs : List String) (p : Tm) : Bool :=
+  match p.betaHead with
+  | .eq (.loc 0) e | .eq e (.loc 0) => !Compile.occursLoc 0 e
+  | q => match q.pointwiseEq cs gs with
+    | some (k, .loc i, g) | some (k, g, .loc i) => i == k && !Compile.occursLoc k g
+    | _ => false
+
+/-- The head of a universal binder over `t` whose body is `b` (`\forall x\in T,\ `), and what
+remains of the body. A hypothesis of the bound variable is written in the head:
+`\forall x\in \mathcal{C},\ ` for `∀x∈T, \mathcal{C}(x) ⇒ B` (a class with a symbol), else
+`\forall x\in \mathbb{R}\text{ with }0<x,\ `, and a class before more hypotheses is the domain
+(`\forall x\in \mathbb{Z}\text{ with }0<x,\ `). A type of functions (`[0,1]\to [0,1]\to \mathbb{R}`)
+is left out where the hypothesis says which function the variable is (`Tm.fixesVar`):
+`\forall y\text{ with }y=\operatorname{copula}(x),\ `. -/
+def binderHead (cs gs : List String) (ls : List String) (render : List String → Tm → String)
+    (t : Ty) (b : Tm) : String × Tm :=
+  let v := varNames.getD ls.length "v"
+  let plain := "\\forall " ++ v ++ "\\in " ++ t.tex ++ ",\\ "
+  match b with
+  | .imp p q =>
+    if !Compile.occursLoc 0 p then (plain, b) else
+    -- (a predicate applied to the variable is read as its body at it)
+    let p := p.betaHead
+    match classSymbol cs gs p with
+    | some c => ("\\forall " ++ v ++ "\\in " ++ c ++ ",\\ ", q)
+    | none =>
+    -- (a class and more: `\forall x\in \mathbb{Z}\text{ with }0<x,\ `)
+    match p.conjuncts with
+    | c :: r :: rs =>
+      match classSymbol cs gs c with
+      | some s =>
+        let rest := (r :: rs).dropLast.foldr Tm.and ((r :: rs).getLast?.getD r)
+        let h := render (v :: ls) rest
+        let h := if rest.texPrec cs gs < 3 then "(" ++ h ++ ")" else h
+        ("\\forall " ++ v ++ "\\in " ++ s ++ "\\text{ with }" ++ h ++ ",\\ ", q)
+      | none => withHyp v p q
+    | _ => withHyp v p q
+  | _ => (plain, b)
+where
+  withHyp (v : String) (p q : Tm) : String × Tm :=
+      let dom := match t with | .fn .. => if p.fixesVar cs gs then "" else "\\in " ++ t.tex | _ => "\\in " ++ t.tex
+      let h := render (v :: ls) p
+      let h := if p.texPrec cs gs < 3 then "(" ++ h ++ ")" else h
+      ("\\forall " ++ v ++ dom ++ "\\text{ with }" ++ h ++ ",\\ ", q)
+
+/-- The variables of nested functions on the whole of their types, `z\mapsto (s\mapsto zs)`,
+written as one function of several variables, `(z,s)\mapsto zs`: the names, the body and the
+names of the locals of the body. -/
+def Tm.lamVars : Tm → List String → List String → List String × Tm × List String
+  | .lam _ .tt b, vs, ls => let v := varNames.getD ls.length "v"; b.lamVars (vs ++ [v]) (v :: ls)
+  | b, vs, ls => (vs, b, ls)
+
 partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
   | .glob i => gs.getD i s!"g_{i}"
   | .globAt i σ => gs.getD i s!"g_{i}" ++ "(" ++ ", ".intercalate (σ.map fun e => e.2.tex) ++ ")"
@@ -326,8 +463,8 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
           match a with
           | .app (.app (.const j) _) _ => if between.contains n && between.contains (cs.getD j "") then "(" ++ t ++ ")" else t
           | _ => t
-        (n.replace "#1" (arg x)).replace "#2" (arg y)
-      else (Tm.app (.const i) x).texCore cs gs ls ++ "(" ++ y.texCore cs gs ls ++ ")"
+        fill (fill n "#1" x (arg x)) "#2" y (arg y)
+      else (Tm.app (.const i) x).texCore cs gs ls ++ "(" ++ arg y ++ ")"
   | .app (.const i) x =>
     let n := cs.getD i s!"c_{i}"
     -- an integral of the vocabulary (`\int_0^1`), of a function: over its variable
@@ -350,8 +487,8 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
       let t := x.texCore cs gs ls
       let t := if cprec x < 9 || t.contains '^' then "(" ++ t ++ ")" else t
       "".intercalate (n.splitOn "#" |>.intersperse t)
-    else if (n.splitOn "#").length > 1 then "".intercalate (n.splitOn "#" |>.intersperse (x.texCore cs gs ls))
-    else n ++ "(" ++ x.texCore cs gs ls ++ ")"
+    else if (n.splitOn "#").length > 1 then fill n "#" x (x.texCore cs gs ls)
+    else n ++ "(" ++ arg x ++ ")"
   -- a domain predicate applied to an argument: read it about the argument
   -- (the argument stands where the variable does: one that is no atom, in parentheses, so
   -- that `x\,x` of `1-e` is not printed `1-e\,1-e`)
@@ -422,7 +559,7 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
     | some (i, args) =>
       let n := if i ≥ 1000000 then ls.getD (i - 1000000) "?" else gs.getD i s!"g_{i}"
       if n.startsWith "^" || n == "\\widehat" then
-        (Tm.app f x).texCore cs gs ls ++ "(" ++ y.texCore cs gs ls ++ ")"
+        (Tm.app f x).texCore cs gs ls ++ "(" ++ arg y ++ ")"
       -- a family at its index: `S_{s}(u,v)`
       else if let some (base, k) := familyOf n then
         if args.length < k then n ++ "(" ++ ",".intercalate (args.map (·.texCore cs gs ls)) ++ ")" else
@@ -430,21 +567,28 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
         base ++ "_{" ++ ",".intercalate ((args.take k).map (·.texCore cs gs ls)) ++ "}" ++
           (if rest.isEmpty then "" else "(" ++ ",".intercalate (rest.map (·.texCore cs gs ls)) ++ ")")
       else n ++ "(" ++ ",".intercalate (args.map (·.texCore cs gs ls)) ++ ")"
-    | none => (Tm.app f x).texCore cs gs ls ++ "(" ++ y.texCore cs gs ls ++ ")"
+    | none => (Tm.app f x).texCore cs gs ls ++ "(" ++ arg y ++ ")"
   | .app (.glob i) x =>
     let n := gs.getD i s!"g_{i}"
     if n.startsWith "^" then "{" ++ wrap 9 x ++ "}" ++ n
     else if n == "\\widehat" then "\\widehat{" ++ x.texCore cs gs ls ++ "}"
     else if n.endsWith familyMark then (n.dropEnd familyMark.length).toString ++ "_{" ++ x.texCore cs gs ls ++ "}"
     else if (familyOf n).isSome then n ++ "(" ++ x.texCore cs gs ls ++ ")"
-    else n ++ "(" ++ x.texCore cs gs ls ++ ")"
+    else n ++ "(" ++ arg x ++ ")"
   | .app f x => (match f with
       | .lam .. => "(" ++ f.texCore cs gs ls ++ ")"
-      | _ => f.texCore cs gs ls) ++ "(" ++ x.texCore cs gs ls ++ ")"
+      | _ => f.texCore cs gs ls) ++ "(" ++ arg x ++ ")"
+  -- a function on the whole of its type, of one or several variables: `(z,s)\mapsto zs`
+  -- (`Tm.lamVars`)
+  | .lam _ .tt b =>
+    let v := varNames.getD ls.length "v"
+    let (vs, body, ls') := b.lamVars [v] (v :: ls)
+    "(" ++ (if vs.length == 1 then v else "(" ++ ",".intercalate vs ++ ")") ++ "\\mapsto " ++
+      body.texCore cs gs ls' ++ ")"
+  -- (on a part of its type: the type and the condition)
   | .lam t d b =>
     let v := varNames.getD ls.length "v"
-    let dom := match d with | .tt => "" | d => "\\,[" ++ d.texCore cs gs (v :: ls) ++ "]"
-    "(" ++ v ++ "\\in " ++ t.tex ++ dom ++ "\\mapsto " ++ b.texCore cs gs (v :: ls) ++ ")"
+    "(" ++ v ++ "\\in " ++ t.tex ++ "\\,[" ++ d.texCore cs gs (v :: ls) ++ "]" ++ "\\mapsto " ++ b.texCore cs gs (v :: ls) ++ ")"
   | .num n => toString n
   | .add x y => wrap 6 x ++ "+" ++ wrapR 7 y
   | .sub x y => wrap 6 x ++ "-" ++ wrapR 7 y
@@ -487,8 +631,16 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
     "\\forall " ++ v ++ "\\in \\mathrm{Type},\\ " ++ (b.texCore cs gs (v :: ls)).replace (Ty.tex (.tvar n)) v
   | .ex (.kind n) b => let v := typeName (varNames.getD ls.length "v")
     "\\exists " ++ v ++ "\\in \\mathrm{Type},\\ " ++ (b.texCore cs gs (v :: ls)).replace (Ty.tex (.tvar n)) v
-  | .all t b => let v := varNames.getD ls.length "v"
-    "\\forall " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
+  -- an equality of functions, `∀s, y(s)=f(s)`: `y=f` (`Tm.pointwiseEq`)
+  | .all t b => match (Tm.all t b).pointwiseEq cs gs with
+    | some (k, f, g) =>
+      let ls' := List.replicate k "?" ++ ls
+      f.texCore cs gs ls' ++ "=" ++ g.texCore cs gs ls'
+    -- (a hypothesis of the variable in the head: `binderHead`)
+    | none =>
+      let v := varNames.getD ls.length "v"
+      let (h, body) := binderHead cs gs ls (fun ls' u => u.texCore cs gs ls') t b
+      h ++ body.texCore cs gs (v :: ls)
   | .ex t b => let v := varNames.getD ls.length "v"
     "\\exists " ++ v ++ "\\in " ++ t.tex ++ ",\\ " ++ b.texCore cs gs (v :: ls)
   | .constAt i tys => cs.getD i s!"c_{i}" ++ (if tys.isEmpty then "" else "(" ++ ",".intercalate (tys.map Ty.tex) ++ ")")
@@ -539,10 +691,33 @@ partial def Tm.texCore (cs gs : List String) (ls : List String) : Tm → String
   | .the t b => let v := varNames.getD ls.length "v"
     "\\iota " ++ v ++ "\\in " ++ t.tex ++ ".\\ " ++ b.texCore cs gs (v :: ls)
 where
+  /-- An argument in the parentheses of an application: a function written out without
+  parentheses of its own, `\operatorname{Int}(t\mapsto f(t))`. -/
+  arg (t : Tm) : String :=
+    let s := t.texCore cs gs ls
+    match unguard t with
+    | .lam .. => if s.startsWith "(" && s.endsWith ")" then ((s.drop 1).dropEnd 1).toString else s
+    | _ => s
+  /-- The name `n` with its place `hole` filled by the argument `t`, written `s`: a function
+  written out has no parentheses of its own where the name puts brackets around it
+  (`\mathbb{E}_{y}\bigl[(z,s)\mapsto zs\bigr]`). -/
+  fill (n hole : String) (t : Tm) (s : String) : String :=
+    let bare := match unguard t with
+      | .lam .. => if s.startsWith "(" && s.endsWith ")" then ((s.drop 1).dropEnd 1).toString else s
+      | _ => s
+    let n := ["(" ++ hole ++ ")", "[" ++ hole ++ "]", "[" ++ hole ++ "\\bigr]", "{" ++ hole ++ "}"].foldl
+      (fun n h => n.replace h (h.replace hole bare)) n
+    n.replace hole s
+  /-- `t` without what is not shown around it: definedness guards, and constants with an
+  empty name (an element of a type as a number). -/
+  unguard : Tm → Tm
+    | .guard _ e => unguard e
+    | .app (.const i) e => if (cs.getD i "x").isEmpty then unguard e else .app (.const i) e
+    | t => t
   /-- `t`, parenthesized when it binds more loosely than `p`. -/
   wrap (p : Nat) (t : Tm) : String :=
     let s := t.texCore cs gs ls
-    if t.prec < p then "(" ++ s ++ ")" else s
+    if t.texPrec cs gs < p then "(" ++ s ++ ")" else s
   /-- The right operand of a sum, a difference or a product: a negative term is put in
   parentheses, so that `x\,(-y)` is not printed as `x\,-y`, which reads as a difference. -/
   wrapR (p : Nat) (t : Tm) : String :=
@@ -554,12 +729,12 @@ where
     | .app (.app (.const i) _) _ => match cs.getD i "" with
       | "+" | "-" => 6
       | "\\cdot" => 7
-      | _ => t.prec
+      | _ => t.texPrec cs gs
     | .app (.const i) x =>
       let n := cs.getD i ""
       if n == "-" then 8 else if n.isEmpty then cprec x else t.prec
     | .guard _ e => cprec e
-    | _ => t.prec
+    | _ => t.texPrec cs gs
   /-- `t` in the names `ls`, in parentheses if it binds less than `p`. -/
   cwrap (p : Nat) (t : Tm) (ls : List String) : String :=
     let s := t.texCore cs gs ls
@@ -570,8 +745,58 @@ where
     -- (the value elsewhere)
     | r => r.texCore cs gs ls ++ "&\\text{otherwise}"
 
+/-- The reading of a whole statement: its binders and hypotheses, the chain
+`\forall x\in \mathcal{C},\ \forall y\text{ with }…,\ A\Rightarrow `, and its conclusion. A
+hypothesis that ends in a binder needs no parentheses there (`A\Rightarrow \forall y,\ B`). A
+conclusion that is a conjunction of several equations, and long (60 characters or more), is
+written one equation to a line, after the binders and hypotheses on a line of their own
+(`\begin{array}{l}`: LaTeX's `aligned` breaks on `\operatorname` with `mathtools`, and KaTeX
+renders both). A function at the top (the value of a definition) keeps the types of its
+variables: they are the types of the definition's arguments. -/
+partial def Tm.texTop (cs gs : List String) (ls : List String) (t : Tm) : String :=
+  chain ls "" [] false t
+where
+  chain (ls : List String) (pre : String) (reps : List (String × String)) (afterImp : Bool) :
+      Tm → String
+    -- (a type that the article binds: its name stands for the types of its elements)
+    | .all (.kind n) b =>
+      let v := typeName (varNames.getD ls.length "v")
+      chain (v :: ls) (pre ++ "\\forall " ++ v ++ "\\in \\mathrm{Type},\\ ") ((Ty.tex (.tvar n), v) :: reps) false b
+    | .all t b =>
+      if ((Tm.all t b).pointwiseEq cs gs).isSome then finish ls pre reps afterImp (.all t b) else
+      let v := varNames.getD ls.length "v"
+      let (h, body) := binderHead cs gs ls (fun ls' u => u.texCore cs gs ls') t b
+      chain (v :: ls) (pre ++ h) reps false body
+    | .imp p q =>
+      let h := p.texCore cs gs ls
+      chain ls (pre ++ (if p.texPrec cs gs < 3 then "(" ++ h ++ ")" else h) ++ "\\Rightarrow ") reps true q
+    | .lam t d b =>
+      if !pre.isEmpty then finish ls pre reps afterImp (.lam t d b) else
+      let v := varNames.getD ls.length "v"
+      let dom := match d with | .tt => "" | d => "\\,[" ++ d.texCore cs gs (v :: ls) ++ "]"
+      "(" ++ v ++ "\\in " ++ t.tex ++ dom ++ "\\mapsto " ++ Tm.texTop cs gs (v :: ls) b ++ ")"
+    | t => finish ls pre reps afterImp t
+  finish (ls : List String) (pre : String) (reps : List (String × String)) (afterImp : Bool) (t : Tm) :
+      String :=
+    let eqs := t.conjuncts
+    let lines := eqs.map (·.texCore cs gs ls)
+    let several := eqs.length ≥ 2 && eqs.all (fun e => match e with | .eq .. => true | _ => false) &&
+      (lines.foldl (· + ·.length) 0) ≥ 60
+    let s :=
+      if several then
+        let ind := if pre.isEmpty then "" else "\\quad "
+        "\\begin{array}{l}" ++ (if pre.isEmpty then "" else trimComma pre ++ "\\\\") ++
+          "\\land\\\\".intercalate (lines.map (ind ++ ·)) ++ "\\end{array}"
+      else
+        let c := t.texCore cs gs ls
+        pre ++ (if afterImp && t.texPrec cs gs < 2 then "(" ++ c ++ ")" else c)
+    reps.foldl (fun s (a, b) => s.replace a b) s
+  /-- The binders and hypotheses on a line of their own end with a comma. -/
+  trimComma (pre : String) : String :=
+    if pre.endsWith ",\\ " then (pre.dropEnd 2).toString else pre
+
 /-- The reading of a term. -/
-def Tm.tex (cs gs : List String) (ls : List String) (t : Tm) : String := t.eraseAt.texCore cs gs ls
+def Tm.tex (cs gs : List String) (ls : List String) (t : Tm) : String := t.eraseAt.texTop cs gs ls
 
 /-- A phrase as text: words separated by spaces, hyphens joined (`left-tail`). -/
 def phraseText (ws : List Codes) : String :=

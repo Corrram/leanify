@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapReopenedB3",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapReopenedB3.Proofs",
  "definitions": [],
  "claims":
@@ -249,14 +249,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{WRealFunLikeOf}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathbb{R},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{dsupport}(z)(a))\\Rightarrow \\operatorname{Closed}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{WRealFunLikeOf}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathbb{R},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{dsupport}(z)(t)),\\ \\operatorname{Closed}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedB3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : TopologicalSpace X] (F : Type) [inst_1 : Leanify.Types.WRealFunLikeOf X F] (T : F → ℝ) (S : Set X),\n  (∀ (b : X), b ∈ S ↔ b ∈ Distribution.dsupport T) → IsClosed S",
+   "∀ (X : Type) [inst : TopologicalSpace X] (F : Type) [inst_1 : WRealFunLikeOf X F] (T : F → ℝ) (S : Set X),\n  (∀ (b : X), b ∈ S ↔ b ∈ Distribution.dsupport T) → IsClosed S",
    "justification": "GapReopenedB3.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -267,19 +267,19 @@
    "status": "companion",
    "sentence": 5,
    "satisfiable":
-   "∃ X y z s,\n  ∀ (t : Set (Set X)),\n    t ∈ s ↔\n      t ∈ {C | ∃ D ∈ (Leanify.Types.finsetsOf y).dualFamily (Leanify.Types.finsetOf z), Leanify.Types.setsOf D = C}",
+   "∃ X y z s, ∀ (t : Set (Set X)), t ∈ s ↔ t ∈ {C | ∃ D ∈ (finsetsOf y).dualFamily (finsetOf z), setsOf D = C}",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in ((X\\to \\mathrm{Prop})\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall a\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ s(a)\\Leftrightarrow \\operatorname{dualFamily}(y)(z)(a))\\Rightarrow (\\forall t\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ s(t)\\Leftrightarrow s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in ((X\\to \\mathrm{Prop})\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ s(t)\\Leftrightarrow \\operatorname{dualFamily}(y)(z)(t)),\\ \\forall t\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ s(t)\\Leftrightarrow s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedB3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) (y : Set (Set X)) (S : Set X) (t : Set (Set (Set X))),\n  (∀ (b : Set (Set X)),\n      b ∈ t ↔\n        b ∈ {C | ∃ D ∈ (Leanify.Types.finsetsOf y).dualFamily (Leanify.Types.finsetOf S), Leanify.Types.setsOf D = C}) →\n    ∀ (b : Set (Set X)), b ∈ t ↔ b ∈ t",
+   "∀ (X : Type) (y : Set (Set X)) (S : Set X) (t : Set (Set (Set X))),\n  (∀ (b : Set (Set X)), b ∈ t ↔ b ∈ {C | ∃ D ∈ (finsetsOf y).dualFamily (finsetOf S), setsOf D = C}) →\n    ∀ (b : Set (Set X)), b ∈ t ↔ b ∈ t",
    "justification": "GapReopenedB3.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -294,14 +294,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y\\to X,\\ \\operatorname{Diag}(\\operatorname{diagonal}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y\\to X,\\ \\operatorname{Diag}(\\operatorname{diagonal}(s))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedB3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (I : Type) [Fintype I] [inst_2 : DecidableEq I] (A : Leanify.Types.SqMatrix I R)\n  (d : I → R), (Matrix.diagonal d).IsDiag",
+   "∀ (R : Type) [inst : Ring R] (I : Type) [Fintype I] [inst_2 : DecidableEq I] (A : SqMatrix I R) (d : I → R),\n  (Matrix.diagonal d).IsDiag",
    "justification": "GapReopenedB3.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -316,7 +316,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{AnalyticOn}(s)(t)\\Rightarrow \\operatorname{DifferentiableOn}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{AnalyticOn}(s)(t),\\ \\operatorname{DifferentiableOn}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -338,7 +338,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ y(z)\\Rightarrow (\\forall s\\in X,\\ s=\\operatorname{sSup}(y)\\Rightarrow z\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }y(z),\\ \\forall s\\in X\\text{ with }s=\\operatorname{sSup}(y),\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -360,7 +360,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ y(z)\\Rightarrow (\\forall s\\in X,\\ s=\\operatorname{sInf}(y)\\Rightarrow s\\le z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }y(z),\\ \\forall s\\in X\\text{ with }s=\\operatorname{sInf}(y),\\ s\\le z",
    "rank": 0,
    "premises": [],
    "note": "",

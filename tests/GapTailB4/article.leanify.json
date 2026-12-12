@@ -471,7 +471,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapTailB4",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapTailB4.Proofs",
  "definitions": [],
  "claims":
@@ -483,7 +483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{ExistsMaximalSubsetProperty}(y)(z)\\Rightarrow \\operatorname{ExistsMaximalSubsetProperty}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{ExistsMaximalSubsetProperty}(y)(z),\\ \\operatorname{ExistsMaximalSubsetProperty}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -506,7 +506,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Sized}(z)(x)\\Rightarrow \\operatorname{Sized}(z)(x))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Sized}(z)(x),\\ \\operatorname{Sized}(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -529,7 +529,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ (\\forall z\\in \\mathbb{R},\\ x(z)\\Rightarrow z\\in \\mathbb{N})\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{IsIntersectingOf}(z)(x)\\Rightarrow \\operatorname{IsIntersectingOf}(z)(x))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }x(y),\\ y\\in \\mathbb{N}),\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in (Y\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsIntersectingOf}(z)(x),\\ \\operatorname{IsIntersectingOf}(z)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -552,7 +552,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall t\\in X\\to \\mathrm{Prop},\\ z(t)\\Leftrightarrow \\operatorname{powersetCard}(y)((a\\in X\\mapsto \\top))(t))\\Rightarrow (\\forall s\\in X,\\ \\top\\Leftrightarrow \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow \\operatorname{powersetCard}(y)(t\\mapsto \\top)(s)),\\ \\forall s\\in X,\\ \\top\\Leftrightarrow \\top",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -574,14 +574,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{Nontrivial}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\operatorname{toGraph}(z)=\\operatorname{toGraph}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{Nontrivial}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\operatorname{toGraph}=\\operatorname{toGraph}",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapTailB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] [inst_1 : Nontrivial R] (I : Type) [Fintype I] [DecidableEq I]\n  (A : Leanify.Types.SqMatrix I R),\n  (if h : Matrix.IsAdjMatrix A then h.toGraph else ⊥) = if h : Matrix.IsAdjMatrix A then h.toGraph else ⊥",
+   "∀ (R : Type) [inst : Ring R] [inst_1 : Nontrivial R] (I : Type) [Fintype I] [DecidableEq I] (A : SqMatrix I R),\n  (if h : Matrix.IsAdjMatrix A then h.toGraph else ⊥) = if h : Matrix.IsAdjMatrix A then h.toGraph else ⊥",
    "justification": "GapTailB4.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -618,7 +618,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{ComputablePred}(y)\\Rightarrow \\operatorname{REPred}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{ComputablePred}(y),\\ \\operatorname{REPred}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -640,7 +640,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{PrimrecBounded}(z)\\Rightarrow \\operatorname{PrimrecBounded}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{PrimrecBounded}(z),\\ \\operatorname{PrimrecBounded}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -662,14 +662,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y,\\ \\forall a\\in X,\\ a=\\operatorname{vecMul}(s)(z)(t)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y,\\ \\forall a\\in X\\text{ with }a=\\operatorname{vecMul}(s)(z)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapTailB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (I : Type) [inst_1 : Fintype I] [DecidableEq I] (A : Leanify.Types.SqMatrix I R)\n  (v : I → R) (i : I) (y : R), y = Matrix.vecMul v A i → y = y",
+   "∀ (R : Type) [inst : CommRing R] (I : Type) [inst_1 : Fintype I] [DecidableEq I] (A : SqMatrix I R) (v : I → R) (i : I)\n  (y : R), y = Matrix.vecMul v A i → y = y",
    "justification": "GapTailB4.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -685,7 +685,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Y,\\ \\forall a\\in X\\to Y\\to \\mathrm{Prop},\\ (\\forall p\\in X,\\ \\forall q\\in Y,\\ a(p,q)\\Leftrightarrow \\operatorname{smulAntidiagonal}(z)(s)(t)(p)(q))\\Rightarrow t=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Y,\\ \\forall a\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ \\forall p\\in Y,\\ a(b,p)\\Leftrightarrow \\operatorname{smulAntidiagonal}(z)(s)(t)(b)(p)),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -708,7 +708,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Y,\\ \\forall a\\in X\\to Y\\to \\mathrm{Prop},\\ (\\forall p\\in X,\\ \\forall q\\in Y,\\ a(p,q)\\Leftrightarrow \\operatorname{vaddAntidiagonal}(z)(s)(t)(p)(q))\\Rightarrow t=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Y,\\ \\forall a\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ \\forall p\\in Y,\\ a(b,p)\\Leftrightarrow \\operatorname{vaddAntidiagonal}(z)(s)(t)(b)(p)),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -731,7 +731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land 0\\le a\\Rightarrow (\\forall b\\in X,\\ b=(k\\in \\mathbb{R}\\mapsto (m\\in Y\\mapsto \\operatorname{birkhoffAverage}(z)(s)(k)(m)))(a)(t)\\Rightarrow b=b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\forall b\\in X\\text{ with }b=((w,k)\\mapsto \\operatorname{birkhoffAverage}(z)(s)(w)(k))(a)(t),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredLearning1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredLearning1.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ x(z)=\\frac{1}{1+\\exp(-z)})\\Rightarrow x(0)=x(0)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R},\\ x(y)=\\frac{1}{1+\\exp(-y)}),\\ x(0)=x(0)",
    "rank": 0,
    "premises": [],
    "note": "",

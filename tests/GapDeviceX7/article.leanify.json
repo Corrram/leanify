@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapDeviceX7",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceX7.Proofs",
  "definitions": [],
  "claims":
@@ -67,14 +67,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow (\\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\operatorname{IsVanKampenColimit}(z)(s)\\Rightarrow \\operatorname{IsUniversalColimit}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y\\text{ with }\\operatorname{IsVanKampenColimit}(z)(s),\\ \\operatorname{IsUniversalColimit}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX7.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (J : Type) [inst : Leanify.Types.SmallCategory J] (C : Type) [inst_1 : Leanify.Types.SmallCategory C]\n  (F : Leanify.Types.UFunctorOf J C) (L : C),\n  (∃ c, c.pt = L ∧ CategoryTheory.IsVanKampenColimit c) → ∃ c, c.pt = L ∧ CategoryTheory.IsUniversalColimit c",
+   "∀ (J : Type) [inst : SmallCategory J] (C : Type) [inst_1 : SmallCategory C] (F : UFunctorOf J C) (L : C),\n  (∃ c, c.pt = L ∧ CategoryTheory.IsVanKampenColimit c) → ∃ c, c.pt = L ∧ CategoryTheory.IsUniversalColimit c",
    "justification": "GapDeviceX7.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -89,14 +89,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow (\\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y,\\ \\operatorname{IsUniversalColimit}(z)(s)\\Rightarrow \\operatorname{IsColimitPoint}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in Y\\text{ with }\\operatorname{IsUniversalColimit}(z)(s),\\ \\operatorname{IsColimitPoint}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX7.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (J : Type) [inst : Leanify.Types.SmallCategory J] (C : Type) [inst_1 : Leanify.Types.SmallCategory C]\n  (F : Leanify.Types.UFunctorOf J C) (L : C),\n  (∃ c, c.pt = L ∧ CategoryTheory.IsUniversalColimit c) → ∃ c, c.pt = L ∧ Nonempty (CategoryTheory.Limits.IsColimit c)",
+   "∀ (J : Type) [inst : SmallCategory J] (C : Type) [inst_1 : SmallCategory C] (F : UFunctorOf J C) (L : C),\n  (∃ c, c.pt = L ∧ CategoryTheory.IsUniversalColimit c) → ∃ c, c.pt = L ∧ Nonempty (CategoryTheory.Limits.IsColimit c)",
    "justification": "GapDeviceX7.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,

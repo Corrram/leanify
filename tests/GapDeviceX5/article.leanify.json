@@ -432,7 +432,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapDeviceX5",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceX5.Proofs",
  "definitions": [],
  "claims":
@@ -444,7 +444,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Monotone}(y)\\Rightarrow (\\forall z\\in X,\\ z=\\operatorname{sInf}((t\\in X\\mapsto y(t)\\le t))\\Rightarrow y(z)=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Monotone}(y),\\ \\forall z\\in X\\text{ with }z=\\operatorname{sInf}(s\\mapsto y(s)\\le s),\\ y(z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -466,7 +466,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Monotone}(y)\\Rightarrow (\\forall z\\in X,\\ z=\\operatorname{sSup}((t\\in X\\mapsto t\\le y(t)))\\Rightarrow y(z)=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Monotone}(y),\\ \\forall z\\in X\\text{ with }z=\\operatorname{sSup}(s\\mapsto s\\le y(s)),\\ y(z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -484,19 +484,19 @@
    "status": "companion",
    "sentence": 6,
    "satisfiable":
-   "∃ x,\n  (isInt x ∧ 0 ≤ x) ∧\n    ∃ R inst S inst_1 s, Leanify.Types.IsRingHom s ∧ ∃ ψ, ⇑ψ = s ∧ RingHom.IsStandardSmoothOfRelativeDimension ⌊x⌋₊ ψ",
+   "∃ x,\n  (isInt x ∧ 0 ≤ x) ∧\n    ∃ R inst S inst_1 s, IsRingHom s ∧ ∃ ψ, ⇑ψ = s ∧ RingHom.IsStandardSmoothOfRelativeDimension ⌊x⌋₊ ψ",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{RingHom}(s)\\Rightarrow \\operatorname{RingHom.IsStandardSmoothOfRelativeDimension}(x)(s)\\Rightarrow \\operatorname{RingHom.IsStandardSmooth}(s))))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{RingHom}(s),\\ \\operatorname{RingHom.IsStandardSmoothOfRelativeDimension}(x)(s)\\Rightarrow \\operatorname{RingHom.IsStandardSmooth}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX5.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (n : ℝ),\n  isInt n ∧ 0 ≤ n →\n    ∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n      Leanify.Types.IsRingHom f →\n        (∃ ψ, ⇑ψ = f ∧ RingHom.IsStandardSmoothOfRelativeDimension ⌊n⌋₊ ψ) → ∃ ψ, ⇑ψ = f ∧ ψ.IsStandardSmooth",
+   "∀ (n : ℝ),\n  isInt n ∧ 0 ≤ n →\n    ∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n      IsRingHom f →\n        (∃ ψ, ⇑ψ = f ∧ RingHom.IsStandardSmoothOfRelativeDimension ⌊n⌋₊ ψ) → ∃ ψ, ⇑ψ = f ∧ ψ.IsStandardSmooth",
    "justification": "GapDeviceX5.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -511,7 +511,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{NormNoninc}(z)\\Rightarrow (\\forall s\\in X,\\ \\lVert z(s)\\rVert\\le \\lVert s\\rVert)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{NormNoninc}(z),\\ \\forall s\\in X,\\ \\lVert z(s)\\rVert\\le \\lVert s\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -533,7 +533,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathbb{R},\\ \\operatorname{AbsoluteValue.IsEquiv}(y)(z)\\Rightarrow \\operatorname{AbsoluteValue.IsEquiv}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{AbsoluteValue.IsEquiv}(y)(z),\\ \\operatorname{AbsoluteValue.IsEquiv}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -555,7 +555,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\operatorname{AbsoluteValue.IsNontrivial}(y)\\Rightarrow (\\exists z\\in X,\\ \\neg (z=0)\\land \\neg (y(z)=1)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{AbsoluteValue.IsNontrivial}(y),\\ \\exists z\\in X,\\ \\neg (z=0)\\land \\neg (y(z)=1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -577,7 +577,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\operatorname{Linear}(z)\\Rightarrow \\operatorname{IsSemisimple}(z)\\Rightarrow \\operatorname{IsSemisimple}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Linear}(z),\\ \\operatorname{IsSemisimple}(z)\\Rightarrow \\operatorname{IsSemisimple}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -600,7 +600,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\operatorname{Linear}(z)\\Rightarrow \\operatorname{IsFinitelySemisimple}(z)\\Rightarrow \\operatorname{IsFinitelySemisimple}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Linear}(z),\\ \\operatorname{IsFinitelySemisimple}(z)\\Rightarrow \\operatorname{IsFinitelySemisimple}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -618,19 +618,19 @@
    "status": "companion",
    "sentence": 19,
    "satisfiable":
-   "∃ K inst V inst_1 inst_2 z,\n  IsLinearMap K z ∧\n    ∃ s t a, (∀ (b : V), b ∈ a ↔ b ∈ Leanify.Types.XAt z (fun ψ => ↑(ψ.maxGenEigenspace s)) ∅) ∧ z t = s • t",
+   "∃ K inst V inst_1 inst_2 z,\n  IsLinearMap K z ∧ ∃ s t a, (∀ (b : V), b ∈ a ↔ b ∈ XAt z (fun ψ => ↑(ψ.maxGenEigenspace s)) ∅) ∧ z t = s • t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\operatorname{Linear}(z)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ (\\forall p\\in Y,\\ a(p)\\Leftrightarrow \\operatorname{maxGenEigenspace}(z)(s)(p))\\Rightarrow z(t)=s\\,t\\Rightarrow a(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Linear}(z),\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in Y,\\ a(b)\\Leftrightarrow \\operatorname{maxGenEigenspace}(z)(s)(b)),\\ z(t)=s\\,t\\Rightarrow a(t)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX5.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (T : V → V),\n  IsLinearMap K T →\n    ∀ (c : K) (v : V) (p : Set V),\n      (∀ (q : V), q ∈ p ↔ q ∈ Leanify.Types.XAt T (fun ψ => ↑(ψ.maxGenEigenspace c)) ∅) → T v = c • v → v ∈ p",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] (T : V → V),\n  IsLinearMap K T →\n    ∀ (c : K) (v : V) (p : Set V),\n      (∀ (q : V), q ∈ p ↔ q ∈ XAt T (fun ψ => ↑(ψ.maxGenEigenspace c)) ∅) → T v = c • v → v ∈ p",
    "justification": "GapDeviceX5.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -645,7 +645,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{quadraticChar}(y)\\Rightarrow y=0\\Rightarrow z=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{quadraticChar}(y),\\ y=0\\Rightarrow z=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -667,7 +667,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommMonoidWithZero}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Valuation}(z)\\Rightarrow \\operatorname{Valuation.IsNontrivial}(z)\\Rightarrow (\\exists s\\in X,\\ \\neg (z(s)=0)\\land \\neg (z(s)=1))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommMonoidWithZero}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Valuation}(z),\\ \\operatorname{Valuation.IsNontrivial}(z)\\Rightarrow (\\exists s\\in X,\\ \\neg (z(s)=0)\\land \\neg (z(s)=1))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -690,7 +690,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommMonoidWithZero}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Valuation}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\operatorname{Valuation}(s)\\Rightarrow \\operatorname{Valuation.IsEquiv}(z)(s)\\Rightarrow \\operatorname{Valuation.IsEquiv}(s)(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommMonoidWithZero}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Valuation}(z),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{Valuation}(s),\\ \\operatorname{Valuation.IsEquiv}(z)(s)\\Rightarrow \\operatorname{Valuation.IsEquiv}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -712,7 +712,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Valuation}(z)\\Rightarrow \\operatorname{Valuation.RankOne}(z)\\Rightarrow \\operatorname{Valuation.IsNontrivial}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Valuation}(z),\\ \\operatorname{Valuation.RankOne}(z)\\Rightarrow \\operatorname{Valuation.IsNontrivial}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -734,7 +734,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Valuation}(z)\\Rightarrow \\operatorname{Valuation.IsRankOneDiscrete}(z)\\Rightarrow \\operatorname{Valuation.IsRankOneDiscrete}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Valuation}(z),\\ \\operatorname{Valuation.IsRankOneDiscrete}(z)\\Rightarrow \\operatorname{Valuation.IsRankOneDiscrete}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -756,14 +756,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{ValuedOver}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in X,\\ s=\\operatorname{Valued.v}(z)\\Rightarrow z=0\\Rightarrow s=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{ValuedOver}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{Valued.v}(z),\\ z=0\\Rightarrow s=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceX5.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : LinearOrderedCommGroupWithZero G] (R : Type) [inst_1 : Ring R]\n  [inst_2 : Leanify.Types.ValuedOver G R] (x : R) (a : G), a = Valued.v x → x = 0 → a = 0",
+   "∀ (G : Type) [inst : LinearOrderedCommGroupWithZero G] (R : Type) [inst_1 : Ring R] [inst_2 : ValuedOver G R] (x : R)\n  (a : G), a = Valued.v x → x = 0 → a = 0",
    "justification": "GapDeviceX5.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,

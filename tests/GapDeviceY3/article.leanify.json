@@ -354,7 +354,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapDeviceY3",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceY3.Proofs",
  "definitions": [],
  "claims":
@@ -367,7 +367,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to Y\\to \\mathrm{Prop},\\ \\forall t\\in X\\to Y,\\ \\forall a\\in Y\\to X,\\ (\\forall p\\in Y,\\ a(p)=\\operatorname{RelIso.symm}(t)(z)(s)(p))\\Rightarrow (\\forall b\\in Y,\\ \\operatorname{YIsRelIsoOf}(z)(s)(t)\\Rightarrow t(a(b))=b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to Y\\to \\mathrm{Prop},\\ \\forall t\\in X\\to Y,\\ \\forall a\\text{ with }a=\\operatorname{RelIso.symm}(t)(z)(s),\\ \\forall b\\in Y,\\ \\operatorname{YIsRelIsoOf}(z)(s)(t)\\Rightarrow t(a(b))=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -390,7 +390,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{StarRing}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{YIsStarAlgEquivOf}(s)\\Rightarrow (\\forall t\\in Z\\to Y,\\ (\\forall b\\in Z,\\ t(b)=\\operatorname{StarAlgEquiv.symm}(s)(b))\\Rightarrow (\\forall a\\in Y,\\ t(s(a))=a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{StarRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{StarRing}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsStarAlgEquivOf}(s),\\ \\forall t\\text{ with }t=\\operatorname{StarAlgEquiv.symm}(s),\\ \\forall a\\in Y,\\ t(s(a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -413,7 +413,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{YIsUniformEquivOf}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{UniformEquiv.symm}(z)(a))\\Rightarrow (\\forall t\\in Y,\\ z(s(t))=t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{YIsUniformEquivOf}(z),\\ \\forall s\\text{ with }s=\\operatorname{UniformEquiv.symm}(z),\\ \\forall t\\in Y,\\ z(s(t))=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -436,7 +436,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Z)\\land \\operatorname{LieAlgebra}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{YIsLieEquivOf}(s)\\Rightarrow (\\forall t\\in Z\\to Y,\\ (\\forall b\\in Z,\\ t(b)=\\operatorname{LieEquiv.symm}(s)(b))\\Rightarrow (\\forall a\\in Y,\\ t(s(a))=a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Z)\\land \\operatorname{LieAlgebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsLieEquivOf}(s),\\ \\forall t\\text{ with }t=\\operatorname{LieEquiv.symm}(s),\\ \\forall a\\in Y,\\ t(s(a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -459,7 +459,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{YIsDilationEquivOf}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{DilationEquiv.symm}(z)(a))\\Rightarrow (\\forall t\\in Y,\\ z(s(t))=t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{YIsDilationEquivOf}(z),\\ \\forall s\\text{ with }s=\\operatorname{DilationEquiv.symm}(z),\\ \\forall t\\in Y,\\ z(s(t))=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -482,7 +482,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{IsStrictOrderedRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{YIsOrderRingIsoOf}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{OrderRingIso.symm}(z)(a))\\Rightarrow (\\forall t\\in X,\\ s(z(t))=t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{IsStrictOrderedRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{YIsOrderRingIsoOf}(z),\\ \\forall s\\text{ with }s=\\operatorname{OrderRingIso.symm}(z),\\ \\forall t\\in X,\\ s(z(t))=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -505,7 +505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{YIsAffineEquivOf}(s)\\Rightarrow (\\forall t\\in Z\\to Y,\\ (\\forall b\\in Z,\\ t(b)=\\operatorname{AffineEquiv.symm}(s)(b))\\Rightarrow (\\forall a\\in Z,\\ s(t(a))=a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsAffineEquivOf}(s),\\ \\forall t\\text{ with }t=\\operatorname{AffineEquiv.symm}(s),\\ \\forall a\\in Z,\\ s(t(a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -528,7 +528,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{YIsContinuousAffineEquivOf}(s)\\Rightarrow (\\forall t\\in Z\\to Y,\\ (\\forall b\\in Z,\\ t(b)=\\operatorname{ContinuousAffineEquiv.symm}(s)(b))\\Rightarrow \\operatorname{Continuous}(t)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsContinuousAffineEquivOf}(s),\\ \\forall t\\text{ with }t=\\operatorname{ContinuousAffineEquiv.symm}(s),\\ \\operatorname{Continuous}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -546,19 +546,19 @@
    "status": "companion",
    "sentence": 26,
    "satisfiable":
-   "∃ K inst V inst_1 inst_2,\n  ∃ (_ : Module.Finite K V),\n    ∃ z,\n      Leanify.Types.IsSubspace K z ∧\n        ∃ s,\n          (∀ (t : V),\n              s t = (if h : ∃ K_1, ↑K_1 = z ∧ K_1.HasOrthogonalProjection then ⇑h.choose.reflection else id) t) ∧\n            ∃ t, t ∈ z",
+   "∃ K inst V inst_1 inst_2,\n  ∃ (_ : Module.Finite K V),\n    ∃ z,\n      IsSubspace K z ∧\n        ∃ s,\n          (∀ (t : V),\n              s t = (if h : ∃ K_1, ↑K_1 = z ∧ K_1.HasOrthogonalProjection then ⇑h.choose.reflection else id) t) ∧\n            ∃ t, t ∈ z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Subspace}(z)\\Rightarrow (\\forall s\\in Y\\to Y,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{Submodule.reflection}(z)(a))\\Rightarrow (\\forall t\\in Y,\\ z(t)\\Rightarrow s(t)=t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{InnerProductSpace}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subspace}(z),\\ \\forall s\\text{ with }s=\\operatorname{Submodule.reflection}(z),\\ \\forall t\\in Y\\text{ with }z(t),\\ s(t)=t",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceY3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : RCLike K] (V : Type) [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace K V]\n  [Module.Finite K V] (U : Set V),\n  Leanify.Types.IsSubspace K U →\n    ∀ (s : V → V),\n      (∀ (p : V), s p = (if h : ∃ K_1, ↑K_1 = U ∧ K_1.HasOrthogonalProjection then ⇑h.choose.reflection else id) p) →\n        ∀ x ∈ U, s x = x",
+   "∀ (K : Type) [inst : RCLike K] (V : Type) [inst_1 : NormedAddCommGroup V] [inst_2 : InnerProductSpace K V]\n  [Module.Finite K V] (U : Set V),\n  IsSubspace K U →\n    ∀ (s : V → V),\n      (∀ (p : V), s p = (if h : ∃ K_1, ↑K_1 = U ∧ K_1.HasOrthogonalProjection then ⇑h.choose.reflection else id) p) →\n        ∀ x ∈ U, s x = x",
    "justification": "GapDeviceY3.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,

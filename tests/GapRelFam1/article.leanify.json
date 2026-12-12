@@ -874,7 +874,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapRelFam1",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapRelFam1.Proofs",
  "definitions": [],
  "claims":
@@ -928,7 +928,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{BiTotal}(z)\\Rightarrow \\operatorname{LeftTotal}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{BiTotal}(z),\\ \\operatorname{LeftTotal}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -949,7 +949,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ \\operatorname{LeftUnique}(z)\\land z(s,a)\\land z(t,a)\\Rightarrow s=t",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }\\operatorname{LeftUnique}(z)\\land z(s,a)\\land z(t,a),\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -971,7 +971,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\operatorname{RightUnique}(z)\\land z(s,t)\\land z(s,a)\\Rightarrow t=a",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }\\operatorname{RightUnique}(z)\\land z(s,t)\\land z(s,a),\\ t=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -993,7 +993,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{BiUnique}(z)\\Rightarrow \\operatorname{LeftUnique}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{BiUnique}(z),\\ \\operatorname{LeftUnique}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1014,7 +1014,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ (\\forall b\\in Y,\\ t(b)\\Leftrightarrow \\operatorname{upperPolar}(z)(s)(b))\\Rightarrow (\\forall a\\in X,\\ s(a)\\Rightarrow (\\forall b\\in Y,\\ t(b)\\Rightarrow z(a,b)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{upperPolar}(z)(s)(a)),\\ \\forall a\\in X\\text{ with }s(a),\\ \\forall b\\in Y\\text{ with }t(b),\\ z(a,b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1036,7 +1036,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathrm{Prop},\\ (\\forall b\\in X,\\ t(b)\\Leftrightarrow \\operatorname{lowerPolar}(z)(s)(b))\\Rightarrow (\\forall a\\in X,\\ t(a)\\Rightarrow t(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ t(a)\\Leftrightarrow \\operatorname{lowerPolar}(z)(s)(a)),\\ \\forall a\\in X\\text{ with }t(a),\\ t(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1058,7 +1058,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsExtent}(z)(s)\\Rightarrow \\operatorname{IsExtent}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsExtent}(z)(s),\\ \\operatorname{IsExtent}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1079,7 +1079,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{IsIntent}(z)(s)\\Rightarrow \\operatorname{IsIntent}(z)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsIntent}(z)(s),\\ \\operatorname{IsIntent}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1100,7 +1100,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{Semicontinuous}(z)\\Rightarrow \\operatorname{Semicontinuous}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Semicontinuous}(z),\\ \\operatorname{Semicontinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1122,7 +1122,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ \\operatorname{SemicontinuousAt}(z)(s)\\Rightarrow \\operatorname{SemicontinuousAt}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\text{ with }\\operatorname{SemicontinuousAt}(z)(s),\\ \\operatorname{SemicontinuousAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1144,7 +1144,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{SemicontinuousOn}(z)(s)\\Rightarrow \\operatorname{SemicontinuousOn}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{SemicontinuousOn}(z)(s),\\ \\operatorname{SemicontinuousOn}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1166,7 +1166,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{SemicontinuousWithinAt}(z)(s)(t)\\Rightarrow \\operatorname{SemicontinuousWithinAt}(z)(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{SemicontinuousWithinAt}(z)(s)(t),\\ \\operatorname{SemicontinuousWithinAt}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1209,14 +1209,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\operatorname{Bijective}(y)\\Rightarrow (\\forall z\\in X,\\ \\operatorname{SameCycle}(y)(z)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\text{ with }\\operatorname{Bijective}(y),\\ \\forall z\\in X,\\ \\operatorname{SameCycle}(y)(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRelFam1.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (X : Type) (f : X → X), Function.Bijective f → ∀ (x : X), (Leanify.Types.permOf f).SameCycle x x",
+   "lean": "∀ (X : Type) (f : X → X), Function.Bijective f → ∀ (x : X), (permOf f).SameCycle x x",
    "justification": "GapRelFam1.Proofs.proof15",
    "index": 15,
    "hypothesesOf": 15,
@@ -1227,19 +1226,19 @@
    "status": "companion",
    "sentence": 61,
    "satisfiable":
-   "∃ X y, Function.Bijective y ∧ ∃ z, Function.Bijective z ∧ (Leanify.Types.permOf y).Disjoint (Leanify.Types.permOf z)",
+   "∃ X y, Function.Bijective y ∧ ∃ z, Function.Bijective z ∧ (permOf y).Disjoint (permOf z)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\operatorname{Bijective}(y)\\Rightarrow (\\forall z\\in X\\to X,\\ \\operatorname{Bijective}(z)\\Rightarrow \\operatorname{Disjoint}(y)(z)\\Rightarrow \\operatorname{Disjoint}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\text{ with }\\operatorname{Bijective}(y),\\ \\forall z\\in X\\to X\\text{ with }\\operatorname{Bijective}(z),\\ \\operatorname{Disjoint}(y)(z)\\Rightarrow \\operatorname{Disjoint}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRelFam1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) (f : X → X),\n  Function.Bijective f →\n    ∀ (g : X → X),\n      Function.Bijective g →\n        (Leanify.Types.permOf f).Disjoint (Leanify.Types.permOf g) →\n          (Leanify.Types.permOf g).Disjoint (Leanify.Types.permOf f)",
+   "∀ (X : Type) (f : X → X),\n  Function.Bijective f →\n    ∀ (g : X → X), Function.Bijective g → (permOf f).Disjoint (permOf g) → (permOf g).Disjoint (permOf f)",
    "justification": "GapRelFam1.Proofs.proof16",
    "index": 16,
    "hypothesesOf": 16,
@@ -1249,19 +1248,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 64,
-   "satisfiable": "∃ X y, Function.Bijective y ∧ ∃ z, (Leanify.Types.permOf y).IsCycleOn z",
+   "satisfiable": "∃ X y, Function.Bijective y ∧ ∃ z, (permOf y).IsCycleOn z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\operatorname{Bijective}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsCycleOn}(y)(z)\\Rightarrow \\operatorname{IsCycleOn}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\text{ with }\\operatorname{Bijective}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCycleOn}(y)(z),\\ \\operatorname{IsCycleOn}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRelFam1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) (f : X → X),\n  Function.Bijective f → ∀ (A : Set X), (Leanify.Types.permOf f).IsCycleOn A → (Leanify.Types.permOf f).IsCycleOn A",
+   "∀ (X : Type) (f : X → X), Function.Bijective f → ∀ (A : Set X), (permOf f).IsCycleOn A → (permOf f).IsCycleOn A",
    "justification": "GapRelFam1.Proofs.proof17",
    "index": 17,
    "hypothesesOf": 17,
@@ -1271,20 +1270,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 66,
-   "satisfiable":
-   "∃ X, ∃ (inst : Finite X), ∃ y, Function.Bijective y ∧ (Leanify.Types.permOf y).IsThreeCycle",
+   "satisfiable": "∃ X, ∃ (inst : Finite X), ∃ y, Function.Bijective y ∧ (permOf y).IsThreeCycle",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Bijective}(y)\\Rightarrow \\operatorname{IsThreeCycle}(y)\\Rightarrow \\operatorname{IsThreeCycle}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Bijective}(y),\\ \\operatorname{IsThreeCycle}(y)\\Rightarrow \\operatorname{IsThreeCycle}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRelFam1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : Finite X] (f : X → X),\n  Function.Bijective f → (Leanify.Types.permOf f).IsThreeCycle → (Leanify.Types.permOf f).IsThreeCycle",
+   "∀ (X : Type) [inst : Finite X] (f : X → X), Function.Bijective f → (permOf f).IsThreeCycle → (permOf f).IsThreeCycle",
    "justification": "GapRelFam1.Proofs.proof18",
    "index": 18,
    "hypothesesOf": 18,

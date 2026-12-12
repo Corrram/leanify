@@ -1,4 +1,4 @@
-tests/PreambleFields/article.tex:11:33: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{T2Space}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Compact}(y)\Rightarrow \operatorname{Closed}(y))
+tests/PreambleFields/article.tex:11:33: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{T2Space}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{Compact}(y),\ \operatorname{Closed}(y)
 tests/PreambleFields/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

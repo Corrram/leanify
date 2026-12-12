@@ -627,7 +627,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapGraphTheory",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapGraphTheory.Proofs",
  "definitions": [],
  "claims":
@@ -639,7 +639,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{Adj}(y)(z)(s)\\Rightarrow \\operatorname{supp}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{Adj}(y)(z)(s),\\ \\operatorname{supp}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -687,7 +687,7 @@
    "note": "",
    "module": "GapGraphTheory.Proofs",
    "meaningful": "True",
-   "lean": "∀ (V : Type) (G : SimpleGraph V), Leanify.Types.emptyGraphOf.IsContained G",
+   "lean": "∀ (V : Type) (G : SimpleGraph V), emptyGraphOf.IsContained G",
    "justification": "GapGraphTheory.Proofs.proof2",
    "index": 2,
    "hypothesesOf": null,
@@ -702,14 +702,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\lessdot z\\Rightarrow \\operatorname{supp}(\\operatorname{Hasse}(X))(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\lessdot z,\\ \\operatorname{supp}(\\operatorname{Hasse}(X))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapGraphTheory.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (X : Type) [inst : PartialOrder X] (a b : X), a ⋖ b → a ∈ Leanify.Types.hasseOf.support",
+   "lean": "∀ (X : Type) [inst : PartialOrder X] (a b : X), a ⋖ b → a ∈ hasseOf.support",
    "justification": "GapGraphTheory.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -724,7 +723,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y(s)\\land \\neg (z\\,s=z)\\Rightarrow \\operatorname{supp}(\\operatorname{Cay}(y))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y(s)\\land \\neg (z\\,s=z),\\ \\operatorname{supp}(\\operatorname{Cay}(y))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -746,7 +745,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y(s)\\land \\neg (z+s=z)\\Rightarrow \\operatorname{supp}(\\operatorname{Cay}^{+}(y))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y(s)\\land \\neg (z+s=z),\\ \\operatorname{supp}(\\operatorname{Cay}^{+}(y))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -768,7 +767,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y(s)\\land \\neg (s=0)\\Rightarrow \\operatorname{supp}(\\operatorname{Circ}(y))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y(s)\\land \\neg (s=0),\\ \\operatorname{supp}(\\operatorname{Circ}(y))(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -790,7 +789,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{Symm}(L(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{Symm}(L(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -812,7 +811,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{Symm}(D(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{Symm}(D(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -834,7 +833,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{AdjMatrix}(A(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{AdjMatrix}(A(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -856,7 +855,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{CompleteBetween}(y)(z)(s)\\Rightarrow \\operatorname{CompleteBetween}(y)(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CompleteBetween}(y)(z)(s),\\ \\operatorname{CompleteBetween}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -943,7 +942,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\operatorname{LocallyLinear}(y)\\Rightarrow \\operatorname{EdgeDisjointTriangles}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X)\\text{ with }\\operatorname{LocallyLinear}(y),\\ \\operatorname{EdgeDisjointTriangles}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -964,7 +963,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(Y),\\ \\operatorname{EdgeConnected}(z)(x)\\Rightarrow \\operatorname{Preconnected}(z))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{SimpleGraph}(Y)\\text{ with }\\operatorname{EdgeConnected}(z)(x),\\ \\operatorname{Preconnected}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -986,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 1\\le z\\Rightarrow (\\forall s\\in X,\\ \\operatorname{EdgeReachable}(y)(z)(s)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 1\\le z,\\ \\forall s\\in X,\\ \\operatorname{EdgeReachable}(y)(z)(s)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1035,7 +1034,7 @@
    "note": "",
    "module": "GapGraphTheory.Proofs",
    "meaningful": "True",
-   "lean": "∀ (V : Type) (v : V), v ∈ Leanify.Types.completeGraphOf.center",
+   "lean": "∀ (V : Type) (v : V), v ∈ completeGraphOf.center",
    "justification": "GapGraphTheory.Proofs.proof18",
    "index": 18,
    "hypothesesOf": null,
@@ -1050,7 +1049,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\operatorname{Adj}(s)(z(t))(z(a))\\Rightarrow \\operatorname{supp}(\\operatorname{comap}(z)(s))(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{SimpleGraph}(Y),\\ \\forall t\\in X,\\ \\forall a\\in X\\text{ with }\\operatorname{Adj}(s)(z(t))(z(a)),\\ \\operatorname{supp}(\\operatorname{comap}(z)(s))(t)",
    "rank": 0,
    "premises": [],
    "note": "",

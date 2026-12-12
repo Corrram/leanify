@@ -813,7 +813,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "GapLattices",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapLattices.Proofs",
  "definitions": [],
  "claims":
@@ -825,7 +825,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedHeytingAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedHeytingAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -846,7 +846,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedCoheytingAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y\\vee z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedCoheytingAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y\\vee z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -867,7 +867,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BiheytingAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{BiheytingAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -888,7 +888,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteBooleanAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteBooleanAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -909,7 +909,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Order.Coframe}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y\\vee z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Order.Coframe}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y\\vee z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -930,7 +930,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteDistribLattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\wedge (z\\vee s)=(y\\wedge z)\\vee (y\\wedge s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteDistribLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\wedge (z\\vee s)=(y\\wedge z)\\vee (y\\wedge s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -952,7 +952,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompletelyDistribLattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompletelyDistribLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -973,7 +973,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteAtomicBooleanAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ z\\le y\\vee z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteAtomicBooleanAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ z\\le y\\vee z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -994,7 +994,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteSemilatticeSup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\land z\\le y\\Rightarrow y=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteSemilatticeSup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z\\land z\\le y,\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1015,7 +1015,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteSemilatticeInf}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow (\\forall s\\in X,\\ z\\le s\\Rightarrow y\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteSemilatticeInf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ \\forall s\\in X\\text{ with }z\\le s,\\ y\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1037,14 +1037,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow (\\forall y\\in X,\\ \\bot(X)\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow \\forall y\\in X,\\ \\bot(X)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapLattices.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (X : Type) [inst : ConditionallyCompleteLinearOrderBot X] (a : X), Leanify.Types.botOf ≤ a",
+   "lean": "∀ (X : Type) [inst : ConditionallyCompleteLinearOrderBot X] (a : X), botOf ≤ a",
    "justification": "GapLattices.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -1059,7 +1058,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompletePartialOrderSup}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompletePartialOrderSup}(X)\\Rightarrow \\forall y\\in X,\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1080,7 +1079,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompletePartialOrderInf}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompletePartialOrderInf}(X)\\Rightarrow \\forall y\\in X,\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1101,7 +1100,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompletePartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\land z\\le y\\Rightarrow y=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompletePartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z\\land z\\le y,\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1123,13 +1122,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompletePartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\bot(X)\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompletePartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\bot(X)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapLattices.Proofs",
    "meaningful": "True",
-   "lean": "∀ (X : Type) [inst : CompletePartialOrder X] (a : X), Leanify.Types.botOf ≤ a",
+   "lean": "∀ (X : Type) [inst : CompletePartialOrder X] (a : X), botOf ≤ a",
    "justification": "GapLattices.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,
@@ -1144,7 +1143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompletePartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\land z\\le y\\Rightarrow y=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompletePartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z\\land z\\le y,\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1165,7 +1164,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ChainCompletePartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\land z\\le y\\Rightarrow y=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ChainCompletePartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z\\land z\\le y,\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1186,7 +1185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{BoundedOrder}(X)\\land \\operatorname{ComplementedLattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Complemented}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{BoundedOrder}(X)\\land \\operatorname{ComplementedLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Complemented}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1208,7 +1207,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{BoundedOrder}(X)\\land \\operatorname{ComplementedLattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Complemented}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{BoundedOrder}(X)\\land \\operatorname{ComplementedLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Complemented}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1230,7 +1229,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsCompactlyGenerated}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsCompactlyGenerated}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1335,7 +1334,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{SupPrime}(y)\\Rightarrow \\operatorname{SupIrred}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{SupPrime}(y),\\ \\operatorname{SupIrred}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1356,7 +1355,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{SupPrime}(y)\\Rightarrow \\operatorname{SupIrred}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{SupPrime}(y),\\ \\operatorname{SupIrred}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1377,7 +1376,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{InfPrime}(y)\\Rightarrow \\operatorname{InfIrred}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{InfPrime}(y),\\ \\operatorname{InfIrred}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1398,7 +1397,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{InfPrime}(y)\\Rightarrow \\operatorname{InfIrred}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{InfPrime}(y),\\ \\operatorname{InfIrred}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1419,7 +1418,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Sublattice}(y)\\Rightarrow \\operatorname{SupClosed}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Sublattice}(y),\\ \\operatorname{SupClosed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1440,7 +1439,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Sublattice}(y)\\Rightarrow \\operatorname{InfClosed}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Sublattice}(y),\\ \\operatorname{InfClosed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

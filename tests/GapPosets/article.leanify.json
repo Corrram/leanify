@@ -879,7 +879,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapPosets",
- "leanify": "0.11.1",
+ "leanify": "0.11.2",
  "justifications": "GapPosets.Proofs",
  "definitions": [],
  "claims":
@@ -891,7 +891,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CircularPreorder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{btw}(y)(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CircularPreorder}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{btw}(y)(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -912,7 +912,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CircularPartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{sbtw}(y)(z)(s)\\Rightarrow \\operatorname{btw}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CircularPartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{sbtw}(y)(z)(s),\\ \\operatorname{btw}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -933,7 +933,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CircularOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{cIcc}(y)(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CircularOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{cIcc}(y)(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -954,7 +954,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CircularOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{cIoo}(y)(z)(s)\\Rightarrow \\operatorname{cIcc}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CircularOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{cIoo}(y)(z)(s),\\ \\operatorname{cIcc}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -975,7 +975,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{JordanHolderLattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{JordanHolderLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -996,7 +996,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{FiniteDimensionalOrder}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{FiniteDimensionalOrder}(X)\\Rightarrow \\forall y\\in X,\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1017,7 +1017,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{InfiniteDimensionalOrder}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{InfiniteDimensionalOrder}(X)\\Rightarrow \\forall y\\in X,\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1038,7 +1038,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{KrullDimLE}(0)\\Rightarrow (\\forall y\\in X,\\ y\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\land \\operatorname{KrullDimLE}(0)\\Rightarrow \\forall y\\in X,\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1059,7 +1059,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{CompactElement}(y)\\Rightarrow y\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{CompactElement}(y),\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1080,7 +1080,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CoheytingAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\partial(y)\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CoheytingAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\partial(y)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1101,7 +1101,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CoheytingAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\partial(y)\\le \\operatorname{hnot}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CoheytingAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\partial(y)\\le \\operatorname{hnot}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1122,7 +1122,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{HeytingAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le (z\\Rightarrow y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{HeytingAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le (z\\Rightarrow y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1143,7 +1143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{HeytingAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (y\\Leftrightarrow z)=(z\\Leftrightarrow y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{HeytingAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (y\\Leftrightarrow z)=(z\\Leftrightarrow y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1164,7 +1164,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Club}(y)\\Rightarrow \\operatorname{Cofinal}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Club}(y),\\ \\operatorname{Cofinal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1185,7 +1185,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Club}(y)\\Rightarrow \\operatorname{DirSupClosed}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Club}(y),\\ \\operatorname{DirSupClosed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1206,7 +1206,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ y(t)\\Rightarrow z(t))\\Rightarrow \\operatorname{Stationary}(y)\\Rightarrow \\operatorname{Stationary}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\operatorname{Stationary}(y)\\Rightarrow \\operatorname{Stationary}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1228,7 +1228,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{DirSupClosed}(y)\\land \\operatorname{DirSupClosed}(z)\\Rightarrow \\operatorname{DirSupClosed}((s\\in X\\mapsto y(s)\\land z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{DirSupClosed}(y)\\land \\operatorname{DirSupClosed}(z),\\ \\operatorname{DirSupClosed}((s\\mapsto y(s)\\land z(s)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1250,7 +1250,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{DirSupInacc}(y)\\land \\operatorname{DirSupInacc}(z)\\Rightarrow \\operatorname{DirSupInacc}((s\\in X\\mapsto y(s)\\lor z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{DirSupInacc}(y)\\land \\operatorname{DirSupInacc}(z),\\ \\operatorname{DirSupInacc}((s\\mapsto y(s)\\lor z(s)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1272,7 +1272,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{CountableSupClosed}(y)\\land \\operatorname{CountableSupClosed}(z)\\Rightarrow \\operatorname{CountableSupClosed}((s\\in X\\mapsto y(s)\\land z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CountableSupClosed}(y)\\land \\operatorname{CountableSupClosed}(z),\\ \\operatorname{CountableSupClosed}((s\\mapsto y(s)\\land z(s)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1294,7 +1294,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{CountableInfClosed}(y)\\land \\operatorname{CountableInfClosed}(z)\\Rightarrow \\operatorname{CountableInfClosed}((s\\in X\\mapsto y(s)\\land z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{CountableInfClosed}(y)\\land \\operatorname{CountableInfClosed}(z),\\ \\operatorname{CountableInfClosed}((s\\mapsto y(s)\\land z(s)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1316,7 +1316,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{SupIndep}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{SupIndep}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{SupIndep}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{SupIndep}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1338,7 +1338,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{OrderBot}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Intersecting}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{Intersecting}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\land \\operatorname{OrderBot}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Intersecting}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{Intersecting}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1360,7 +1360,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{StrongAntichain}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{StrongAntichain}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrongAntichain}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{StrongAntichain}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1382,7 +1382,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{CofinalFor}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{CofinalFor}(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1403,7 +1403,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall s\\in X,\\ y(s)\\Rightarrow z(s))\\Rightarrow \\operatorname{CoinitialFor}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\operatorname{CoinitialFor}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1425,7 +1425,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{RelLowerSet}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{RelLowerSet}(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1446,7 +1446,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{RelUpperSet}(y)(z)\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{RelUpperSet}(y)(z),\\ \\forall s\\in X\\text{ with }y(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1468,7 +1468,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ y(z)\\Rightarrow \\operatorname{ordConnectedComponent}(y)(z)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{ordConnectedComponent}(y)(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1490,7 +1490,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{NormalFunction}(z)\\Rightarrow \\operatorname{StrictMono}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{NormalFunction}(z),\\ \\operatorname{StrictMono}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1512,7 +1512,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{\\omega ScottContinuous}(z)\\Rightarrow \\operatorname{Monotone}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{\\omega ScottContinuous}(z),\\ \\operatorname{Monotone}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1534,7 +1534,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\operatorname{OrderRightAdjoint}(z)(s)\\Rightarrow \\operatorname{Monotone}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X\\text{ with }\\operatorname{OrderRightAdjoint}(z)(s),\\ \\operatorname{Monotone}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
