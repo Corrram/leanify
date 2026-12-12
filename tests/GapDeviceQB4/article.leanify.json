@@ -263,7 +263,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceQB4",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceQB4.Proofs",
  "definitions": [],
  "claims":
@@ -275,14 +275,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{nonZeroSMulDivisors}(1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{nonZeroSMulDivisors}(1)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M],\n  1 ∈ Leanify.Types.QBNonZeroSMulDivisorsOf",
+   "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M], 1 ∈ QBNonZeroSMulDivisorsOf",
    "justification": "GapDeviceQB4.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -297,14 +297,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsSubmonoid}(z)\\Rightarrow \\operatorname{invSubmonoid}(z)(1)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(z),\\ \\operatorname{invSubmonoid}(z)(1)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (s : Set R),\n  (∃ K, ↑K = s) → 1 ∈ IsLocalization.invSubmonoid (Leanify.Types.ZSubOf s (Submonoid.closure s)) A",
+   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (s : Set R),\n  (∃ K, ↑K = s) → 1 ∈ IsLocalization.invSubmonoid (ZSubOf s (Submonoid.closure s)) A",
    "justification": "GapDeviceQB4.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -319,14 +319,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsSubmonoid}(z)\\Rightarrow (\\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{IsSubmonoid}(s)\\Rightarrow \\operatorname{localizationLocalizationSubmodule}(z)(s)(1))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(s),\\ \\operatorname{localizationLocalizationSubmodule}(z)(s)(1)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (s : Set R),\n  (∃ K, ↑K = s) →\n    ∀ (N : Set A),\n      (∃ K, ↑K = N) →\n        1 ∈\n          IsLocalization.localizationLocalizationSubmodule (Leanify.Types.ZSubOf s (Submonoid.closure s))\n            (Leanify.Types.ZSubOf N (Submonoid.closure N))",
+   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (s : Set R),\n  (∃ K, ↑K = s) →\n    ∀ (N : Set A),\n      (∃ K, ↑K = N) →\n        1 ∈\n          IsLocalization.localizationLocalizationSubmodule (ZSubOf s (Submonoid.closure s))\n            (ZSubOf N (Submonoid.closure N))",
    "justification": "GapDeviceQB4.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -341,7 +341,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{IsAugmentation}(z)\\Rightarrow \\operatorname{IsAugmentation}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsAugmentation}(z),\\ \\operatorname{IsAugmentation}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -359,19 +359,19 @@
    "status": "companion",
    "sentence": 9,
    "satisfiable":
-   "∃ R inst M inst_1 inst_2 z s,\n  (fun n => s ↑n) ∈ AdicCompletion.AdicCauchySequence.submodule (Leanify.Types.ZSubOf (↑z) (Ideal.span ↑z)) M",
+   "∃ R inst M inst_1 inst_2 z s,\n  (fun n => s ↑n) ∈ AdicCompletion.AdicCauchySequence.submodule (ZSubOf (↑z) (Ideal.span ↑z)) M",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(t\\in X\\mapsto \\top)}(z)\\Rightarrow (\\forall s\\in \\mathbb{R}\\to Y,\\ \\operatorname{submodule}(s)(z)\\Rightarrow \\operatorname{submodule}(s)(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\forall s\\in \\mathbb{R}\\to Y\\text{ with }\\operatorname{submodule}(s)(z),\\ \\operatorname{submodule}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQB4.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (I : Ideal R) (x : ℝ → M),\n  (fun n => x ↑n) ∈ AdicCompletion.AdicCauchySequence.submodule (Leanify.Types.ZSubOf (↑I) (Ideal.span ↑I)) M →\n    (fun n => x ↑n) ∈ AdicCompletion.AdicCauchySequence.submodule (Leanify.Types.ZSubOf (↑I) (Ideal.span ↑I)) M",
+   "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (I : Ideal R) (x : ℝ → M),\n  (fun n => x ↑n) ∈ AdicCompletion.AdicCauchySequence.submodule (ZSubOf (↑I) (Ideal.span ↑I)) M →\n    (fun n => x ↑n) ∈ AdicCompletion.AdicCauchySequence.submodule (ZSubOf (↑I) (Ideal.span ↑I)) M",
    "justification": "GapDeviceQB4.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -386,7 +386,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\operatorname{IsExceptional}(z)\\Rightarrow \\operatorname{IsExceptional}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{IsExceptional}(z),\\ \\operatorname{IsExceptional}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -408,7 +408,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsHeckeTriple}(y)(z)(s)\\Rightarrow \\operatorname{IsHeckeTriple}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsHeckeTriple}(y)(z)(s),\\ \\operatorname{IsHeckeTriple}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -430,7 +430,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{elemental}(z)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{elemental}(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -452,7 +452,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{elemental}(z)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{Ring}(Y)\\land \\operatorname{IsTopologicalRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{elemental}(z)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -470,20 +470,20 @@
    "status": "companion",
    "sentence": 19,
    "satisfiable":
-   "∃ R inst A inst_1 inst_2 z, Leanify.Types.IsSubalgebra R z ∧ ∃ s, (∃ K, ↑K = s) ∧ ∀ t ∈ s, t ∈ z",
+   "∃ R inst A inst_1 inst_2 z, IsSubalgebra R z ∧ ∃ s, (∃ K, ↑K = s) ∧ ∀ t ∈ s, t ∈ z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\operatorname{Subalgebra}(z)\\Rightarrow (\\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{IsSubmonoid}(s)\\land (\\forall b\\in Y,\\ s(b)\\Rightarrow z(b))\\Rightarrow \\operatorname{saturation}(z)(s)(1))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subalgebra}(z),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(s)\\land (\\forall a\\in Y\\text{ with }s(a),\\ z(a)),\\ \\operatorname{saturation}(z)(s)(1)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQB4.Proofs",
    "meaningful":
-   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (z : Set A),\n  Leanify.Types.IsSubalgebra R z →\n    ∀ (s : Set A), ((∃ K, ↑K = s) ∧ ∀ t ∈ s, t ∈ z) → ∃ K N, ↑K = z ∧ ↑N = s ∧ N ≤ K.toSubmonoid",
+   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (z : Set A),\n  IsSubalgebra R z → ∀ (s : Set A), ((∃ K, ↑K = s) ∧ ∀ t ∈ s, t ∈ z) → ∃ K N, ↑K = z ∧ ↑N = s ∧ N ≤ K.toSubmonoid",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (B : Set A),\n  Leanify.Types.IsSubalgebra R B →\n    ∀ (t : Set A),\n      ((∃ K, ↑K = t) ∧ ∀ b ∈ t, b ∈ B) →\n        1 ∈ if h : ∃ K N, ↑K = B ∧ ↑N = t ∧ N ≤ K.toSubmonoid then ↑(h.choose.saturation ⋯.choose ⋯) else ∅",
+   "∀ (R : Type) [inst : CommRing R] (A : Type) [inst_1 : CommRing A] [inst_2 : Algebra R A] (B : Set A),\n  IsSubalgebra R B →\n    ∀ (t : Set A),\n      ((∃ K, ↑K = t) ∧ ∀ b ∈ t, b ∈ B) →\n        1 ∈ if h : ∃ K N, ↑K = B ∧ ↑N = t ∧ N ≤ K.toSubmonoid then ↑(h.choose.saturation ⋯.choose ⋯) else ∅",
    "justification": "GapDeviceQB4.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,

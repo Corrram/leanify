@@ -406,7 +406,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapCoveredTypes1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredTypes1.Proofs",
  "definitions": [],
  "claims":
@@ -418,7 +418,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow (\\forall s\\in Z,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\operatorname{vadd}(t+a)(s)=\\operatorname{vadd}(t)(\\operatorname{vadd}(a)(s)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ \\operatorname{vadd}(t+a)(s)=\\operatorname{vadd}(t)(\\operatorname{vadd}(a)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -440,7 +440,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z\\le s\\Rightarrow y+z\\le y+s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\le s,\\ y+z\\le y+s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -457,19 +457,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 6,
-   "satisfiable": "∃ G inst R inst_1, Nonempty (Leanify.Types.RingActionOf G R)",
+   "satisfiable": "∃ G inst R inst_1, Nonempty (RingActionOf G R)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{RingActionOf}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{RingActionOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCoveredTypes1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : Group G] (R : Type) [inst_1 : CommRing R] [Leanify.Types.RingActionOf G R] (r : R), r + 0 = r",
+   "∀ (G : Type) [inst : Group G] (R : Type) [inst_1 : CommRing R] [RingActionOf G R] (r : R), r + 0 = r",
    "justification": "GapCoveredTypes1.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -484,7 +484,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow (\\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in Y,\\ a=\\operatorname{vsub}(s)(t)\\Rightarrow \\operatorname{vadd}(a)(t)=s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(Y)(Z)\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{vsub}(s)(t),\\ \\operatorname{vadd}(a)(t)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -506,7 +506,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z\\le s\\Rightarrow z+y\\le s+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\le s,\\ z+y\\le s+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -529,7 +529,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{CanonicallyOrderedAdd}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow (\\exists s\\in X,\\ z=y+s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{CanonicallyOrderedAdd}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ \\exists s\\in X,\\ z=y+s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -551,7 +551,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z<s\\Rightarrow y+z<y+s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z<s,\\ y+z<y+s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -573,7 +573,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z<s\\Rightarrow z+y<s+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z<s,\\ z+y<s+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -595,7 +595,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z<s\\Rightarrow y\\,z<y\\,s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z<s,\\ y\\,z<y\\,s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -617,7 +617,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z\\le y+s\\Rightarrow z\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z\\le y+s,\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -639,7 +639,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z<s\\Rightarrow z\\,y<s\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z<s,\\ z\\,y<s\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -661,7 +661,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{StarOrderedRing}(X)\\Rightarrow (\\forall y\\in X,\\ 0\\le y\\land \\operatorname{Unit}(y)\\Rightarrow \\operatorname{Unit}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{StarOrderedRing}(X)\\Rightarrow \\forall y\\in X\\text{ with }0\\le y\\land \\operatorname{Unit}(y),\\ \\operatorname{Unit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -683,7 +683,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z+y\\le s+y\\Rightarrow z\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z+y\\le s+y,\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -705,7 +705,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Central}(y)\\Rightarrow y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Central}(y)\\Rightarrow y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -727,7 +727,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{CanonicallyOrderedMul}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow (\\exists s\\in X,\\ z=y\\,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{CanonicallyOrderedMul}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ \\exists s\\in X,\\ z=y\\,s",
    "rank": 0,
    "premises": [],
    "note": "",

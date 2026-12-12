@@ -798,7 +798,7 @@
    "claims": [27]}],
  "notDefined": [],
  "namespace": "GapAnalysis",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapAnalysis.Proofs",
  "definitions": [],
  "claims":
@@ -810,7 +810,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{DiscreteTopology}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Discrete}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{DiscreteTopology}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Discrete}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -832,7 +832,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Irreducible}(y)\\Rightarrow \\operatorname{Preirreducible}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Irreducible}(y),\\ \\operatorname{Preirreducible}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -854,7 +854,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{TopologicalSpace.SeparableSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Separable}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{TopologicalSpace.SeparableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Separable}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -876,7 +876,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Compact}(y)\\Rightarrow \\operatorname{CountablyCompact}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ \\operatorname{CountablyCompact}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -898,7 +898,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Compact}(y)\\Rightarrow \\operatorname{SeqCompact}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ \\operatorname{SeqCompact}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -919,7 +919,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Rightarrow \\operatorname{Complete}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{Complete}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -941,7 +941,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}(y)\\Rightarrow \\operatorname{Retrocompact}(y)\\Rightarrow \\operatorname{Constructible}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\operatorname{Retrocompact}(y)\\Rightarrow \\operatorname{Constructible}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -963,7 +963,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Rightarrow \\operatorname{StableUnderSpecialization}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{StableUnderSpecialization}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -985,7 +985,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}(y)\\Rightarrow \\operatorname{StableUnderGeneralization}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\operatorname{StableUnderGeneralization}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1007,7 +1007,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Joined}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Joined}(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1028,7 +1028,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\operatorname{GenericPoint}(z)(y)\\Rightarrow \\operatorname{Closed}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }\\operatorname{GenericPoint}(z)(y),\\ \\operatorname{Closed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1050,7 +1050,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{pc}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{pc}(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1071,7 +1071,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ y(z)\\Rightarrow \\operatorname{nhdsKer}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{nhdsKer}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1092,7 +1092,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{atom}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{atom}(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1113,7 +1113,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ d_H(y)(y)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ d_H(y)(y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1134,7 +1134,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{ContinuousWithinAt}(z)(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{ContinuousWithinAt}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1156,7 +1156,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{OrderTopology}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow \\operatorname{LowerSemicontinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{OrderTopology}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\operatorname{LowerSemicontinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1178,7 +1178,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{OrderTopology}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow \\operatorname{UpperSemicontinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{LinearOrder}(Y)\\land \\operatorname{OrderTopology}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\operatorname{UpperSemicontinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1200,7 +1200,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{LocallyConstant}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{LocallyConstant}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1222,7 +1222,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{OpenQuotientMap}(z)\\Rightarrow \\operatorname{QuotientMap}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{OpenQuotientMap}(z),\\ \\operatorname{QuotientMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1244,7 +1244,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{CoveringMap}(z)\\Rightarrow \\operatorname{LocalHomeomorph}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{CoveringMap}(z),\\ \\operatorname{LocalHomeomorph}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1266,7 +1266,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{DenseInducing}(z)\\Rightarrow \\operatorname{DenseRange}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{DenseInducing}(z),\\ \\operatorname{DenseRange}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1288,7 +1288,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{DenseEmbedding}(z)\\Rightarrow \\operatorname{DenseInducing}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{DenseEmbedding}(z),\\ \\operatorname{DenseInducing}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1310,7 +1310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Coinducing}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Coinducing}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1332,7 +1332,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{LocallyLipschitz}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{LocallyLipschitz}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1354,7 +1354,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{SpectralMap}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{SpectralMap}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1376,7 +1376,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{ClosedMap}(z)\\Rightarrow \\operatorname{Specializing}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{ClosedMap}(z),\\ \\operatorname{Specializing}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1398,7 +1398,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{OpenEmbedding}(z)\\Rightarrow \\operatorname{Generalizing}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{OpenEmbedding}(z),\\ \\operatorname{Generalizing}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -237,7 +237,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapCoveredNumbersArithmeticCongruences1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredNumbersArithmeticCongruences1.Proofs",
  "definitions": [],
  "claims":
@@ -250,7 +250,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow x\\in \\mathbb{Z}\\land y\\in \\mathbb{Z}\\land z\\in \\mathbb{Z}\\land x-y\\in \\mathbb{Z}\\land (\\exists s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land x-y=z\\,s)\\Rightarrow x\\in \\mathbb{Z}\\land y\\in \\mathbb{Z}\\land z\\in \\mathbb{Z}\\land x-y\\in \\mathbb{Z}\\land (\\exists s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land x-y=z\\,s)))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ x\\in \\mathbb{Z}\\land y\\in \\mathbb{Z}\\land z\\in \\mathbb{Z}\\land x-y\\in \\mathbb{Z}\\land (\\exists s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land x-y=z\\,s)\\Rightarrow x\\in \\mathbb{Z}\\land y\\in \\mathbb{Z}\\land z\\in \\mathbb{Z}\\land x-y\\in \\mathbb{Z}\\land (\\exists s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land x-y=z\\,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -272,7 +272,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow \\lvert x-y\\rvert=\\lvert y-x\\rvert)",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\lvert x-y\\rvert=\\lvert y-x\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -293,7 +293,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow \\lfloor \\frac{x}{2}\\rfloor=\\lfloor \\frac{x}{2}\\rfloor",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\lfloor \\frac{x}{2}\\rfloor=\\lfloor \\frac{x}{2}\\rfloor",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -313,7 +313,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow x-1<x",
+   "reading": "\\forall x\\in \\mathbb{Z},\\ x-1<x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -333,7 +333,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading": "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow x<x+1",
+   "reading": "\\forall x\\in \\mathbb{Z},\\ x<x+1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -354,7 +354,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow \\lfloor \\frac{x}{2}\\rfloor\\le \\lfloor \\frac{x}{2}\\rfloor",
+   "\\forall x\\in \\mathbb{Z},\\ \\lfloor \\frac{x}{2}\\rfloor\\le \\lfloor \\frac{x}{2}\\rfloor",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -375,7 +375,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow \\operatorname{ldiff}(x,y)=\\operatorname{ldiff}(x,y))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\operatorname{ldiff}(x,y)=\\operatorname{ldiff}(x,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -383,7 +383,7 @@
    "meaningful":
    "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (x_2 : ℝ),\n      isInt x_2 ∧ 0 ≤ x_2 →\n        (isInt x_2 ∧ isInt x) ∧ isInt x_2 ∧ isInt x",
    "lean":
-   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (x_2 : ℝ),\n      isInt x_2 ∧ 0 ≤ x_2 → Leanify.Arithmetic.bitDiff x x_2 = Leanify.Arithmetic.bitDiff x x_2",
+   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x → ∀ (x_2 : ℝ), isInt x_2 ∧ 0 ≤ x_2 → bitDiff x x_2 = bitDiff x x_2",
    "justification": "GapCoveredNumbersArithmeticCongruences1.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 1,
@@ -398,7 +398,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow \\operatorname{gcdA}(x,y)=\\operatorname{gcdA}(x,y))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\operatorname{gcdA}(x,y)=\\operatorname{gcdA}(x,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -406,7 +406,7 @@
    "meaningful":
    "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (x_2 : ℝ),\n      isInt x_2 ∧ 0 ≤ x_2 →\n        ((isInt x_2 ∧ 0 ≤ x_2) ∧ isInt x ∧ 0 ≤ x) ∧\n          (isInt x_2 ∧ 0 ≤ x_2) ∧ isInt x ∧ 0 ≤ x",
    "lean":
-   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (x_2 : ℝ), isInt x_2 ∧ 0 ≤ x_2 → Leanify.Arithmetic.gcdA x x_2 = Leanify.Arithmetic.gcdA x x_2",
+   "∀ (x : ℝ), isInt x ∧ 0 ≤ x → ∀ (x_2 : ℝ), isInt x_2 ∧ 0 ≤ x_2 → gcdA x x_2 = gcdA x x_2",
    "justification": "GapCoveredNumbersArithmeticCongruences1.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 1,
@@ -421,7 +421,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0<y\\Rightarrow x-y\\,\\lfloor \\frac{x}{y}\\rfloor=x-y\\,\\lfloor \\frac{x}{y}\\rfloor)",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z}\\text{ with }0<y,\\ x-y\\,\\lfloor \\frac{x}{y}\\rfloor=x-y\\,\\lfloor \\frac{x}{y}\\rfloor",
    "rank": 0,
    "premises": [],
    "note": "",

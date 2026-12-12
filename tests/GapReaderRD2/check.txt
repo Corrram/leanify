@@ -1,5 +1,5 @@
-tests/GapReaderRD2/article.tex:14:56: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \forall t\in X,\ t=y\otimes z\land s=z\otimes y\Rightarrow t=y\otimes z)
-tests/GapReaderRD2/article.tex:18:55: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \forall t\in X,\ s=\gcd(y)(z)\land t=\operatorname{lcm}(y)(z)\Rightarrow s=\gcd(y)(z))
+tests/GapReaderRD2/article.tex:14:56: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \forall t\in X\text{ with }t=y\otimes z\land s=z\otimes y,\ t=y\otimes z
+tests/GapReaderRD2/article.tex:18:55: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \forall t\in X\text{ with }s=\gcd(y)(z)\land t=\operatorname{lcm}(y)(z),\ s=\gcd(y)(z)
 tests/GapReaderRD2/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)
   all: 4 compiled, 0 failed, 0 prose (of 4)

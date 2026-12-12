@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDeviceY14",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceY14.Proofs",
  "definitions": [],
  "claims":
@@ -42,7 +42,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{YMeasureAddHaarOf}((y\\in X\\mapsto \\top)))\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{YMeasureAddHaarOf}((y\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{YMeasureAddHaarOf}(y\\mapsto \\top))\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{YMeasureAddHaarOf}(y\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",

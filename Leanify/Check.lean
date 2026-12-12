@@ -13,7 +13,7 @@ namespace Leanify
 
 /-- The version of Leanify (of the Lean package and of `leanify.sty`). A reading is
 the reading of a version: reports and the PDF name it. -/
-def version : String := "0.11.0"
+def version : String := "0.11.2"
 
 /-- The text of a file. An article that is not UTF-8 (an older source in Latin-1) is read
 byte by byte, so that its formulas, which are ASCII, are read all the same. -/

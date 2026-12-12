@@ -497,7 +497,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapReopenedB1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapReopenedB1.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -506,7 +506,7 @@
    "sentence": 27,
    "name": "n0",
    "module": "GapReopenedB1.Proofs",
-   "lean": "Leanify.Types.WIntFibOf",
+   "lean": "WIntFibOf",
    "key": "\\@n0",
    "justification": "GapReopenedB1.Proofs.defined0",
    "index": 0}],
@@ -519,7 +519,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Compact}(y)\\Rightarrow \\operatorname{IsLindelof}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ \\operatorname{IsLindelof}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -540,7 +540,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Compact}(y)\\Rightarrow \\operatorname{IsSigmaCompact}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ \\operatorname{IsSigmaCompact}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -561,7 +561,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsSimplyConnected}(y)\\Rightarrow \\operatorname{PathConnected}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSimplyConnected}(y),\\ \\operatorname{PathConnected}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -583,7 +583,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsTotallySeparated}(y)\\Rightarrow \\operatorname{TotallyDisconnected}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsTotallySeparated}(y),\\ \\operatorname{TotallyDisconnected}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -605,7 +605,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{Topology.IsUpperSet}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{UpperSet}(y)\\Rightarrow \\operatorname{Open}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{Topology.IsUpperSet}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{UpperSet}(y),\\ \\operatorname{Open}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -627,7 +627,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{Topology.IsLowerSet}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{LowerSet}(y)\\Rightarrow \\operatorname{Open}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{Topology.IsLowerSet}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{LowerSet}(y),\\ \\operatorname{Open}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -649,7 +649,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow (\\forall s\\in Y\\to Z\\to X,\\ \\forall t\\in Z,\\ \\forall a\\in Y\\to X,\\ (\\forall p\\in Y,\\ a(p)=\\operatorname{col}(s)(t)(p))\\Rightarrow (\\forall b\\in Y,\\ a(b)=s(b,t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Z)\\land \\operatorname{DecidableEq}(Z)\\Rightarrow \\forall s\\in Y\\to Z\\to X,\\ \\forall t\\in Z,\\ \\forall a\\in Y\\to X\\text{ with }(\\forall b\\in Y,\\ a(b)=\\operatorname{col}(s)(t)(b)),\\ \\forall b\\in Y,\\ a(b)=s(b,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -671,14 +671,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to X,\\ (\\forall p\\in Y,\\ a(p)=\\operatorname{col}(z)(t)(p))\\Rightarrow a(s)={z}_{st}))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to X\\text{ with }(\\forall b\\in Y,\\ a(b)=\\operatorname{col}(z)(t)(b)),\\ a(s)={z}_{st}",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedB1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [CommRing R] (I : Type) [Fintype I] [DecidableEq I] (A : Leanify.Types.SqMatrix I R) (i j : I) (c : I → R),\n  (∀ (m : I), c m = Matrix.col A j m) → c i = A i j",
+   "∀ (R : Type) [CommRing R] (I : Type) [Fintype I] [DecidableEq I] (A : SqMatrix I R) (i j : I) (c : I → R),\n  (∀ (m : I), c m = Matrix.col A j m) → c i = A i j",
    "justification": "GapReopenedB1.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -694,7 +694,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to Y\\to \\mathrm{Prop},\\ (\\forall b\\in X,\\ \\forall p\\in Y,\\ t(b,p)\\Leftrightarrow \\operatorname{graphOn}(z)(s)(b)(p))\\Rightarrow (\\forall a\\in X,\\ s(a)\\Rightarrow t(a,z(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in X,\\ \\forall b\\in Y,\\ t(a,b)\\Leftrightarrow \\operatorname{graphOn}(z)(s)(a)(b)),\\ \\forall a\\in X\\text{ with }s(a),\\ t(a,z(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -712,19 +712,19 @@
    "status": "companion",
    "sentence": 26,
    "satisfiable":
-   "∃ X y z s α inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ a b, (∀ (p : α), p ∈ b ↔ (Leanify.Types.fstOf p, Leanify.Types.sndOf p) ∈ regionBetween y z s) ∧ a ∈ b",
+   "∃ X y z s α inst,\n  IsProductOf fstOf sndOf pairOf ∧ ∃ a b, (∀ (p : α), p ∈ b ↔ (fstOf p, sndOf p) ∈ regionBetween y z s) ∧ a ∈ b",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(T)\\land \\operatorname{Product}(\\pi_1(T,X,\\mathbb{R}))(\\pi_2(T,X,\\mathbb{R}))((#1,#2)(T,X,\\mathbb{R}))\\Rightarrow (\\forall a\\in T,\\ \\forall b\\in T\\to \\mathrm{Prop},\\ (\\forall q\\in T,\\ b(q)\\Leftrightarrow \\operatorname{regionBetween}(y)(z)(s)(q))\\Rightarrow b(a)\\Rightarrow s(\\pi_1(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(T)\\land \\operatorname{Product}(\\pi_1(T,X,\\mathbb{R}))(\\pi_2(T,X,\\mathbb{R}))((#1,#2)(T,X,\\mathbb{R}))\\Rightarrow \\forall a\\in T,\\ \\forall b\\in T\\to \\mathrm{Prop}\\text{ with }(\\forall p\\in T,\\ b(p)\\Leftrightarrow \\operatorname{regionBetween}(y)(z)(s)(p)),\\ b(a)\\Rightarrow s(\\pi_1(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedB1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) (f g : X → ℝ) (A : Set X) (p : X × ℝ) (S : Set (X × ℝ)),\n  (∀ (v8 : X × ℝ), v8 ∈ S ↔ (Leanify.Types.fstOf v8, Leanify.Types.sndOf v8) ∈ regionBetween f g A) → p ∈ S → p.1 ∈ A",
+   "∀ (X : Type) (f g : X → ℝ) (A : Set X) (p : X × ℝ) (S : Set (X × ℝ)),\n  (∀ (v8 : X × ℝ), v8 ∈ S ↔ (fstOf v8, sndOf v8) ∈ regionBetween f g A) → p ∈ S → p.1 ∈ A",
    "justification": "GapReopenedB1.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,
@@ -738,8 +738,7 @@
    "role": "statement",
    "rests": [],
    "refuted": false,
-   "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow \\@n0(x+2)=\\@n0(x)+\\@n0(x+1)",
+   "reading": "\\forall x\\in \\mathbb{Z},\\ \\@n0(x+2)=\\@n0(x)+\\@n0(x+1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -761,7 +760,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=\\operatorname{Int.gcdA}(x)(y)\\Rightarrow (\\forall s\\in \\mathbb{R},\\ s=\\operatorname{Int.gcdB}(x)(y)\\Rightarrow x\\,z+y\\,s\\in \\mathbb{Z}\\land x\\in \\mathbb{Z}\\land (\\exists t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land x=(x\\,z+y\\,s)\\,t))))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{Int.gcdA}(x)(y),\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{Int.gcdB}(x)(y),\\ x\\,z+y\\,s\\in \\mathbb{Z}\\land x\\in \\mathbb{Z}\\land (\\exists t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land x=(x\\,z+y\\,s)\\,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -783,7 +782,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Height.AdmissibleAbsValues}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{mulHeight_1}(y)\\Rightarrow 1\\le z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Height.AdmissibleAbsValues}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{mulHeight_1}(y),\\ 1\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -805,7 +804,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Height.AdmissibleAbsValues}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{logHeight_1}(y)\\Rightarrow 0\\le z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Height.AdmissibleAbsValues}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{logHeight_1}(y),\\ 0\\le z",
    "rank": 0,
    "premises": [],
    "note": "",

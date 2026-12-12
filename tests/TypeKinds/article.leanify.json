@@ -1732,7 +1732,7 @@
    "claims": [64]}],
  "notDefined": [],
  "namespace": "TypeKinds",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "TypeKinds.Proofs",
  "definitions": [],
  "claims":
@@ -2087,7 +2087,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsCyclic}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{IsCyclic}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2471,7 +2471,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ (\\forall s\\in X,\\ y(s)=s^{-1})\\Rightarrow \\operatorname{Continuous}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=z^{-1}),\\ \\operatorname{Continuous}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2584,7 +2584,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert\\le \\lVert y\\rVert\\,\\lVert z\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert\\le \\lVert y\\rVert\\,\\lVert z\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2606,7 +2606,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(Y)\\land \\operatorname{NormedAlgebra}(X)(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ \\lVert z\\,s\\rVert\\le \\lVert z\\rVert\\,\\lVert s\\rVert))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(Y)\\land \\operatorname{NormedAlgebra}(X)(Y)\\land \\operatorname{CompleteSpace}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\lVert z\\,s\\rVert\\le \\lVert z\\rVert\\,\\lVert s\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2629,14 +2629,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow (\\forall y\\in X,\\ \\lVert y^{*}\\,y\\rVert={\\lVert y\\rVert}^{2})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\lVert y^{*}\\,y\\rVert={\\lVert y\\rVert}^{2}",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeKinds.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] [inst_3 : StarRing A] [CStarRing A]\n  [StarModule ℂ A] (a : A), ‖star a * a‖ = ‖a‖ ^ 2",
+   "∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] [inst_3 : StarRing A] [CStarRing A]\n  [StarModule ℂ A] (a : A), ‖Star.star a * a‖ = ‖a‖ ^ 2",
    "justification": "TypeKinds.Proofs.proof41",
    "index": 41,
    "hypothesesOf": 41,
@@ -2651,14 +2651,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (y\\,z)^{*}=z^{*}\\,y^{*})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (y\\,z)^{*}=z^{*}\\,y^{*}",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeKinds.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] [inst_3 : StarRing A] [CStarRing A]\n  [StarModule ℂ A] (a b : A), star (a * b) = star b * star a",
+   "∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] [inst_3 : StarRing A] [CStarRing A]\n  [StarModule ℂ A] (a b : A), Star.star (a * b) = Star.star b * Star.star a",
    "justification": "TypeKinds.Proofs.proof42",
    "index": 42,
    "hypothesesOf": 41,
@@ -2673,14 +2673,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow (\\forall y\\in X,\\ (y^{*})^{*}=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X,\\ (y^{*})^{*}=y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeKinds.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] [inst_3 : StarRing A] [CStarRing A]\n  [StarModule ℂ A] (a : A), star (star a) = a",
+   "∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] [inst_3 : StarRing A] [CStarRing A]\n  [StarModule ℂ A] (a : A), Star.star (Star.star a) = a",
    "justification": "TypeKinds.Proofs.proof43",
    "index": 43,
    "hypothesesOf": 41,
@@ -2717,7 +2717,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ [z,z]=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ [z,z]=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2739,7 +2739,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ [z,s]=-[s,z]))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ [z,s]=-[s,z]",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2761,7 +2761,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land (\\forall z\\in Y,\\ \\forall s\\in Y,\\ [z,s]=0)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ [z,s]=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land (\\forall z\\in Y,\\ \\forall s\\in Y,\\ [z,s]=0)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ [z,s]=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2783,7 +2783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ [y,z]=0)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ [y,z]=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ [y,z]=0)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ [y,z]=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2804,7 +2804,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\vee z=z\\vee y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\vee z=z\\vee y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2825,7 +2825,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z=z\\wedge y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z=z\\wedge y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2887,7 +2887,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Measurable}(y)\\Rightarrow \\operatorname{Measurable}((z\\in X\\mapsto \\neg y(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\operatorname{Measurable}((z\\mapsto \\neg y(z)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2909,7 +2909,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Measurable}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Measurable}(z)\\Rightarrow \\operatorname{Measurable}((s\\in X\\mapsto y(s)\\lor z(s)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Measurable}(z),\\ \\operatorname{Measurable}((s\\mapsto y(s)\\lor z(s)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2931,7 +2931,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Free}(X)(Y)\\Rightarrow \\operatorname{Module.Projective}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Free}(X)(Y)\\Rightarrow \\operatorname{Module.Projective}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2953,7 +2953,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Projective}(X)(Y)\\Rightarrow \\operatorname{Module.Flat}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Projective}(X)(Y)\\Rightarrow \\operatorname{Module.Flat}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -3017,7 +3017,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow y\\vee z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ y\\vee z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -3038,7 +3038,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\wedge (z\\vee s)=(y\\wedge z)\\vee (y\\wedge s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DistribLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\wedge (z\\vee s)=(y\\wedge z)\\vee (y\\wedge s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -3059,7 +3059,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y\\vee z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Lattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y\\vee z",
    "rank": 0,
    "premises": [],
    "note": "",

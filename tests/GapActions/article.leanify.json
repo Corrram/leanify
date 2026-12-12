@@ -914,7 +914,7 @@
    "claims": [26]}],
  "notDefined": [],
  "namespace": "GapActions",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapActions.Proofs",
  "definitions": [],
  "claims":
@@ -927,7 +927,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Shelf}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ t=z\\triangleleft s\\Rightarrow (\\forall a\\in X,\\ a=y\\triangleleft z\\Rightarrow (\\forall b\\in X,\\ b=y\\triangleleft s\\Rightarrow y\\triangleleft t=a\\triangleleft b)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Shelf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=z\\triangleleft s,\\ \\forall a\\in X\\text{ with }a=y\\triangleleft z,\\ \\forall b\\in X\\text{ with }b=y\\triangleleft s,\\ y\\triangleleft t=a\\triangleleft b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -949,7 +949,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft y\\triangleleft^{-1} z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft y\\triangleleft^{-1} z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -970,7 +970,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Quandle}(X)\\Rightarrow (\\forall y\\in X,\\ y\\triangleleft y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Quandle}(X)\\Rightarrow \\forall y\\in X,\\ y\\triangleleft y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -986,19 +986,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 8,
-   "satisfiable": "∃ R inst, Leanify.Types.IsInvolutoryRack",
+   "satisfiable": "∃ R inst, IsInvolutoryRack",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\land \\operatorname{Involutory}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft y\\triangleleft z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Rack}(X)\\land \\operatorname{Involutory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\triangleleft y\\triangleleft z=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapActions.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Rack R], Leanify.Types.IsInvolutoryRack → ∀ (x y : R), Shelf.act x (Shelf.act x y) = y",
+   "∀ (R : Type) [inst : Rack R], IsInvolutoryRack → ∀ (x y : R), Shelf.act x (Shelf.act x y) = y",
    "justification": "GapActions.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -1013,7 +1013,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow \\operatorname{Nonempty}(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Torsor}(X)(Y)\\Rightarrow \\operatorname{Nonempty}(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1034,7 +1034,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1055,7 +1055,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1077,7 +1077,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Injective}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Injective}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1099,7 +1099,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.FinitePresentation}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ 0+z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.FinitePresentation}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ 0+z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1121,7 +1121,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.IsStablyFree}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z-z=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.IsStablyFree}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z-z=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1143,7 +1143,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsCentral}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z\\,1=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{Algebra.IsCentral}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z\\,1=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1165,7 +1165,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsAzumaya}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ 1\\,z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsAzumaya}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ 1\\,z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1187,7 +1187,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.IsSimple}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ [z,z]=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.IsSimple}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ [z,z]=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1209,7 +1209,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.IsKilling}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ [z,z]=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.IsKilling}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ [z,z]=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1231,7 +1231,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.HasCentralRadical}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ [z,z]=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.HasCentralRadical}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ [z,z]=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1253,7 +1253,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.HasTrivialRadical}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ [z,s]=-[s,z]))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieRing}(Y)\\land \\operatorname{LieAlgebra}(X)(Y)\\land \\operatorname{LieAlgebra.HasTrivialRadical}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ [z,s]=-[s,z]",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1275,7 +1275,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{FaithfulSMul}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ z^{-1}\\,(z\\,s)=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{FaithfulSMul}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ z^{-1}\\,(z\\,s)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1297,7 +1297,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{MulAction.IsPretransitive}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ \\exists t\\in X,\\ t\\,z=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{MulAction.IsPretransitive}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\exists t\\in X,\\ t\\,z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1319,7 +1319,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ y=0\\Rightarrow \\operatorname{AddUnit}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=0,\\ \\operatorname{AddUnit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1340,7 +1340,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{LeftRegular}(y)\\land \\operatorname{RightRegular}(y)\\Rightarrow \\operatorname{Regular}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{LeftRegular}(y)\\land \\operatorname{RightRegular}(y),\\ \\operatorname{Regular}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1362,7 +1362,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{AddLeftRegular}(y)\\land \\operatorname{AddRightRegular}(y)\\Rightarrow \\operatorname{AddRegular}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{AddLeftRegular}(y)\\land \\operatorname{AddRightRegular}(y),\\ \\operatorname{AddRegular}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1384,7 +1384,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Central}(y)\\Rightarrow y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Central}(y)\\Rightarrow y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1405,7 +1405,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{AddCentral}(y)\\Rightarrow y+z=z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{AddCentral}(y)\\Rightarrow y+z=z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1426,7 +1426,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Unit}(y)\\Rightarrow \\operatorname{Primal}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Unit}(y),\\ \\operatorname{Primal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1447,7 +1447,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ y(t)\\Rightarrow z(t))\\Rightarrow (\\forall s\\in X,\\ \\operatorname{C}(z)(s)\\Rightarrow \\operatorname{C}(y)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\forall s\\in X\\text{ with }\\operatorname{C}(z)(s),\\ \\operatorname{C}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1464,19 +1464,18 @@
   {"step": "",
    "status": "companion",
    "sentence": 67,
-   "satisfiable": "∃ M inst y z, z ∈ Leanify.Types.addCenterOf",
+   "satisfiable": "∃ M inst y z, z ∈ addCenterOf",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ Z^{+}(z)\\Rightarrow \\operatorname{C}^{+}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in Z^{+},\\ \\operatorname{C}^{+}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapActions.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (M : Type) [inst : AddMonoid M] (t : Set M), ∀ c ∈ Leanify.Types.addCenterOf, c ∈ t.addCentralizer",
+   "lean": "∀ (M : Type) [inst : AddMonoid M] (t : Set M), ∀ c ∈ addCenterOf, c ∈ t.addCentralizer",
    "justification": "GapActions.Proofs.proof25",
    "index": 25,
    "hypothesesOf": 25,
@@ -1486,19 +1485,18 @@
   {"step": "",
    "status": "companion",
    "sentence": 69,
-   "satisfiable": "∃ G inst, Leanify.Types.NormalizerConditionOf",
+   "satisfiable": "∃ G inst, NormalizerConditionOf",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{NormalizerCondition}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{NormalizerCondition}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapActions.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (G : Type) [inst : Group G], Leanify.Types.NormalizerConditionOf → ∀ (a : G), a * 1 = a",
+   "lean": "∀ (G : Type) [inst : Group G], NormalizerConditionOf → ∀ (a : G), a * 1 = a",
    "justification": "GapActions.Proofs.proof26",
    "index": 26,
    "hypothesesOf": 26,

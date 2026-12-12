@@ -1,5 +1,5 @@
-tests/GapReopenedB4/article.tex:15:161: info: claim 0: \forall x\in \operatorname{WLevelOneFormAt}(\mathbb{R}),\ \forall y\in \mathbb{C},\ \forall z\in \mathbb{R},\ z=\operatorname{weight}(x)\Rightarrow (\forall s\in \mathbb{C},\ s=\operatorname{Λ}(x)(y)\Rightarrow z\le 0\Rightarrow s=0)
-tests/GapReopenedB4/article.tex:19:168: info: claim 1: \forall x\in \operatorname{WLevelOneFormAt}(\mathbb{R}),\ \forall y\in \mathbb{C},\ \forall z\in \mathbb{R},\ z=\operatorname{weight}(x)\Rightarrow (\forall s\in \mathbb{C},\ s=\operatorname{L}(x)(y)\Rightarrow z\le 0\Rightarrow s=0)
+tests/GapReopenedB4/article.tex:15:161: info: claim 0: \forall x\in \operatorname{WLevelOneFormAt}(\mathbb{R}),\ \forall y\in \mathbb{C},\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{weight}(x),\ \forall s\in \mathbb{C}\text{ with }s=\operatorname{Λ}(x)(y),\ z\le 0\Rightarrow s=0
+tests/GapReopenedB4/article.tex:19:168: info: claim 1: \forall x\in \operatorname{WLevelOneFormAt}(\mathbb{R}),\ \forall y\in \mathbb{C},\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{weight}(x),\ \forall s\in \mathbb{C}\text{ with }s=\operatorname{L}(x)(y),\ z\le 0\Rightarrow s=0
 tests/GapReopenedB4/article.tex: 0 definitions, 2 claims
   results: 6 compiled, 0 failed, 0 prose (of 6)
   all: 6 compiled, 0 failed, 0 prose (of 6)

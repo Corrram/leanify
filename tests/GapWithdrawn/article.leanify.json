@@ -1361,7 +1361,7 @@
    "claims": [31]}],
  "notDefined": [],
  "namespace": "GapWithdrawn",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapWithdrawn.Proofs",
  "definitions": [],
  "claims":
@@ -1373,7 +1373,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ \\operatorname{IsSMulRegular}(z)((a\\in Y\\mapsto \\top))\\land z\\,s=z\\,t\\Rightarrow s=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }\\operatorname{IsSMulRegular}(z)(a\\mapsto \\top)\\land z\\,s=z\\,t,\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1395,7 +1395,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\operatorname{IsSMulRegular}(z)((s\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{IsSMulRegular}(z)((s\\in Y\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{IsSMulRegular}(z)(s\\mapsto \\top),\\ \\operatorname{IsSMulRegular}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1417,7 +1417,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\operatorname{IsTorsionBy}(z)((t\\in Y\\mapsto \\top))\\Rightarrow z\\,s=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\operatorname{IsTorsionBy}(z)(t\\mapsto \\top)\\Rightarrow z\\,s=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1439,7 +1439,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsTorsionBySet}(z)((s\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{IsTorsionBySet}(z)((s\\in Y\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsTorsionBySet}(z)(s\\mapsto \\top),\\ \\operatorname{IsTorsionBySet}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1461,7 +1461,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\operatorname{IsVAddRegular}(z)((s\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{IsVAddRegular}(z)((s\\in Y\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{IsVAddRegular}(z)(s\\mapsto \\top),\\ \\operatorname{IsVAddRegular}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1483,7 +1483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\operatorname{IsLprojection}(z)((s\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{IsLprojection}(z)((s\\in Y\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{IsLprojection}(z)(s\\mapsto \\top),\\ \\operatorname{IsLprojection}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1505,7 +1505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\operatorname{IsMprojection}(z)((s\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{IsMprojection}(z)((s\\in Y\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{IsMprojection}(z)(s\\mapsto \\top),\\ \\operatorname{IsMprojection}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1527,7 +1527,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in \\operatorname{Polynomial}(X),\\ \\operatorname{IsSplittingField}(z)((s\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{IsSplittingField}(z)((s\\in Y\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{Polynomial}(X)\\text{ with }\\operatorname{IsSplittingField}(z)(s\\mapsto \\top),\\ \\operatorname{IsSplittingField}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1549,7 +1549,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\operatorname{Away}(z)\\Rightarrow \\operatorname{Away}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\text{ with }\\operatorname{Away}(z),\\ \\operatorname{Away}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1572,7 +1572,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ s=\\operatorname{invSelf}(z)\\Rightarrow s=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }s=\\operatorname{invSelf}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1595,7 +1595,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\Rightarrow (\\forall t\\in Y,\\ t=(q\\in \\mathbb{R}\\mapsto \\operatorname{selfZPow}(z)(q))(s)\\Rightarrow t=t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in \\mathbb{Z},\\ \\forall t\\in Y\\text{ with }t=(p\\mapsto \\operatorname{selfZPow}(z)(p))(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1617,7 +1617,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in Y,\\ \\operatorname{IsEvenlyCovered}(z)(s)\\Rightarrow \\operatorname{IsEvenlyCovered}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\text{ with }\\operatorname{IsEvenlyCovered}(z)(s),\\ \\operatorname{IsEvenlyCovered}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1639,7 +1639,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\operatorname{IsHomeomorphicTrivialFiberBundle}(s)\\Rightarrow \\operatorname{IsHomeomorphicTrivialFiberBundle}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y\\text{ with }\\operatorname{IsHomeomorphicTrivialFiberBundle}(s),\\ \\operatorname{IsHomeomorphicTrivialFiberBundle}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1661,7 +1661,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y,\\ z(s)\\Rightarrow \\operatorname{Supports}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{Supports}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1683,7 +1683,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Z,\\ \\operatorname{Supports}(s)(t)\\Rightarrow \\operatorname{Supports}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Z\\text{ with }\\operatorname{Supports}(s)(t),\\ \\operatorname{Supports}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1705,7 +1705,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y,\\ z(s)\\Rightarrow \\operatorname{Supports}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in Y\\text{ with }z(s),\\ \\operatorname{Supports}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1727,7 +1727,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Z,\\ \\operatorname{Supports}(s)(t)\\Rightarrow \\operatorname{Supports}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Z)\\Rightarrow \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall t\\in Z\\text{ with }\\operatorname{Supports}(s)(t),\\ \\operatorname{Supports}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1749,7 +1749,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to Y\\to \\mathrm{Prop},\\ \\forall t\\in X\\to Y,\\ \\operatorname{Fibration}(z)(s)(t)\\Rightarrow \\operatorname{Fibration}(z)(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to Y\\to \\mathrm{Prop},\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{Fibration}(z)(s)(t),\\ \\operatorname{Fibration}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1771,7 +1771,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Countable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\operatorname{CountableOrCountablyGenerated}((z\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Countable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\operatorname{CountableOrCountablyGenerated}(z\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1793,7 +1793,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{IsMulIndecomposable}(z)(s)(t)\\Rightarrow s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{IsMulIndecomposable}(z)(s)(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1815,7 +1815,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{IsAddIndecomposable}(z)(s)(t)\\Rightarrow s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{IsAddIndecomposable}(z)(s)(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1838,7 +1838,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\operatorname{IsTrivialRelation}(s)(t)\\Rightarrow \\operatorname{IsTrivialRelation}(s)(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z\\text{ with }\\operatorname{IsTrivialRelation}(s)(t),\\ \\operatorname{IsTrivialRelation}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1860,7 +1860,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\operatorname{mulSingle}(s)(z(s))(s)=z(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\operatorname{mulSingle}(s)(z(s))(s)=z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1881,7 +1881,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{OneOneReducible}(z)(s)\\Rightarrow \\operatorname{ManyOneReducible}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{OneOneReducible}(z)(s),\\ \\operatorname{ManyOneReducible}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1903,7 +1903,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{ManyOneReducible}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{ManyOneReducible}(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1924,7 +1924,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{ManyOneEquiv}(y)(z)\\Rightarrow \\operatorname{ManyOneReducible}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{ManyOneEquiv}(y)(z),\\ \\operatorname{ManyOneReducible}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1946,7 +1946,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{OneOneEquiv}(z)(s)\\Rightarrow \\operatorname{OneOneReducible}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Primcodable}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{OneOneEquiv}(z)(s),\\ \\operatorname{OneOneReducible}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1969,7 +1969,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Y\\to \\mathrm{Prop},\\ (\\forall p\\in X,\\ \\forall q\\in Y,\\ a(p,q)\\Leftrightarrow \\operatorname{prod}(s)(t)(p)(q))\\Rightarrow (\\forall b\\in X,\\ \\forall p\\in Y,\\ s(b)\\land t(p)\\Rightarrow a(b,p))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ \\forall p\\in Y,\\ a(b,p)\\Leftrightarrow \\operatorname{prod}(s)(t)(b)(p)),\\ \\forall b\\in X,\\ \\forall p\\in Y\\text{ with }s(b)\\land t(p),\\ a(b,p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1991,7 +1991,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ \\forall b\\in X,\\ s(a,b)\\Leftrightarrow \\operatorname{prod}(y)(z)(a)(b))\\Rightarrow (\\forall t\\in X,\\ \\forall a\\in X,\\ s(t,a)\\Leftrightarrow s(t,a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ \\forall a\\in X,\\ s(t,a)\\Leftrightarrow \\operatorname{prod}(y)(z)(t)(a)),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ s(t,a)\\Leftrightarrow s(t,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2014,7 +2014,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.HasPoints}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X,\\ t=\\operatorname{mkPoint}(z)(s)\\Rightarrow t=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.HasPoints}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in Y,\\ \\forall t\\in X\\text{ with }t=\\operatorname{mkPoint}(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2037,7 +2037,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.HasLines}(X)(Y)\\land \\operatorname{Nonempty}(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ t=\\operatorname{mkLine}(z)(s)\\Rightarrow t=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.HasLines}(X)(Y)\\land \\operatorname{Nonempty}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{mkLine}(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2059,7 +2059,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\deg(\\operatorname{linePolynomial}(y)(z)(s))\\le 1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\deg(\\operatorname{linePolynomial}(y)(z)(s))\\le 1",
    "rank": 0,
    "premises": [],
    "note": "",

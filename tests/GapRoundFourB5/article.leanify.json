@@ -380,7 +380,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapRoundFourB5",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapRoundFourB5.Proofs",
  "definitions": [],
  "claims":
@@ -392,7 +392,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C},\\ z=L(x)(y)\\Rightarrow z=z",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C}\\text{ with }z=L(x)(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -413,7 +413,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 1\\le z\\Rightarrow (\\forall s\\in \\mathbb{C},\\ s=\\operatorname{term}(x)(y)(z)\\Rightarrow s=s)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 1\\le z,\\ \\forall s\\in \\mathbb{C}\\text{ with }s=\\operatorname{term}(x)(y)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -435,7 +435,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{C},\\ y=\\delta(x)\\Rightarrow y=y)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{C}\\text{ with }y=\\delta(x),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -456,7 +456,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 1\\le z\\Rightarrow (\\forall s\\in \\mathbb{C},\\ s=\\operatorname{logMul}(x)(z)\\Rightarrow s=s)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 1\\le z,\\ \\forall s\\in \\mathbb{C}\\text{ with }s=\\operatorname{logMul}(x)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -478,7 +478,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\operatorname{LSeriesSummable}(x)(y)\\Rightarrow \\operatorname{LSeriesSummable}(x)(y)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall y\\in \\mathbb{C}\\text{ with }\\operatorname{LSeriesSummable}(x)(y),\\ \\operatorname{LSeriesSummable}(x)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -500,7 +500,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall z\\in \\mathbb{C},\\ \\operatorname{LSeriesHasSum}(y)(z)(x)\\Rightarrow \\operatorname{LSeriesSummable}(y)(z)",
+   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{C},\\ \\forall z\\in \\mathbb{C}\\text{ with }\\operatorname{LSeriesHasSum}(y)(z)(x),\\ \\operatorname{LSeriesSummable}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -522,7 +522,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ y=\\eta(x)\\Rightarrow y=y",
+   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{C}\\text{ with }y=\\eta(x),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -543,7 +543,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C},\\ \\forall s\\in \\mathbb{C},\\ \\forall t\\in \\mathbb{C},\\ t=\\operatorname{regularizedGaussHGFun}(x)(y)(z)(s)\\Rightarrow t=t",
+   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{C},\\ \\forall z\\in \\mathbb{C},\\ \\forall s\\in \\mathbb{C},\\ \\forall t\\in \\mathbb{C}\\text{ with }t=\\operatorname{regularizedGaussHGFun}(x)(y)(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -564,7 +564,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in \\mathbb{C}\\to X,\\ \\forall z\\in \\mathbb{C},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in X,\\ t=\\operatorname{circleAverage}(y)(z)(s)\\Rightarrow t=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\mathbb{C}\\to X,\\ \\forall z\\in \\mathbb{C},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in X\\text{ with }t=\\operatorname{circleAverage}(y)(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -586,7 +586,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{R},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in \\mathbb{C}\\to Z,\\ \\operatorname{CircleIntegrable}(s)(x)(y)\\Rightarrow \\operatorname{CircleIntegrable}(s)(x)(y))",
+   "\\forall x\\in \\mathbb{C},\\ \\forall y\\in \\mathbb{R},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in \\mathbb{C}\\to Z\\text{ with }\\operatorname{CircleIntegrable}(s)(x)(y),\\ \\operatorname{CircleIntegrable}(s)(x)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -608,7 +608,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{C})(X)\\Rightarrow (\\forall y\\in \\mathbb{C}\\to X,\\ \\forall z\\in \\mathbb{C},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in X,\\ t=\\oint(y)(z)(s)\\Rightarrow t=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in \\mathbb{C}\\to X,\\ \\forall z\\in \\mathbb{C},\\ \\forall s\\in \\mathbb{R},\\ \\forall t\\in X\\text{ with }t=\\oint(y)(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.11.0"
+version = "0.11.2"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]
@@ -325,6 +325,12 @@ globs = ["Assumed.+"]
 name = "Steps"
 srcDir = "tests"
 globs = ["Steps.+"]
+
+[[lean_lib]]
+# Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.
+name = "Scopes"
+srcDir = "tests"
+globs = ["Scopes.+"]
 
 [[lean_lib]]
 # The endings of sentences: a definition or a binder after `where`, and a consequence in the

@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceZ10",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceZ10.Proofs",
  "definitions": [],
  "claims":
@@ -483,14 +483,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsAddSubmonoid}(y)\\Rightarrow \\operatorname{AddSubmonoidleftNeg}(y)(0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsAddSubmonoid}(y),\\ \\operatorname{AddSubmonoidleftNeg}(y)(0)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceZ10.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (M : Type) [inst : AddMonoid M] (y : Set M),\n  (∃ K, ↑K = y) → 0 ∈ (Leanify.Types.ZSubOf y (AddSubmonoid.closure y)).leftNeg",
+   "∀ (M : Type) [inst : AddMonoid M] (y : Set M), (∃ K, ↑K = y) → 0 ∈ (ZSubOf y (AddSubmonoid.closure y)).leftNeg",
    "justification": "GapDeviceZ10.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -505,7 +505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsSubmonoid}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\operatorname{Submonoid.IsLocalizationMap}(z)(s)\\Rightarrow \\operatorname{Submonoid.IsLocalizationMap}(z)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(z),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{Submonoid.IsLocalizationMap}(z)(s),\\ \\operatorname{Submonoid.IsLocalizationMap}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -527,7 +527,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsAddSubmonoid}(y)\\Rightarrow \\operatorname{AddOreSet}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsAddSubmonoid}(y),\\ \\operatorname{AddOreSet}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -549,7 +549,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsZLattice}(y)\\Rightarrow \\operatorname{IsZLattice}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsZLattice}(y),\\ \\operatorname{IsZLattice}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -578,7 +578,7 @@
    "module": "GapDeviceZ10.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] [inst_1 : ValuativeRel R], 1 ∈ Leanify.Types.ZValuativePosSubmonoidOf",
+   "∀ (R : Type) [inst : CommRing R] [inst_1 : ValuativeRel R], 1 ∈ ZValuativePosSubmonoidOf",
    "justification": "GapDeviceZ10.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -593,7 +593,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow (\\forall z\\in \\operatorname{SqMatrix}(Y)(X),\\ \\operatorname{Matrix.unitaryGroup}(z)\\Rightarrow \\operatorname{Matrix.unitaryGroup}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{StarRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Fintype}(Y)\\land \\operatorname{DecidableEq}(Y)\\Rightarrow \\forall z\\in \\operatorname{SqMatrix}(Y)(X)\\text{ with }\\operatorname{Matrix.unitaryGroup}(z),\\ \\operatorname{Matrix.unitaryGroup}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -615,7 +615,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(z)\\Rightarrow \\operatorname{MeasureTheory.Measure.FiniteAtFilter}(y)(z)\\Rightarrow \\operatorname{MeasureTheory.Measure.FiniteAtFilter}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(z),\\ \\operatorname{MeasureTheory.Measure.FiniteAtFilter}(y)(z)\\Rightarrow \\operatorname{MeasureTheory.Measure.FiniteAtFilter}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -638,7 +638,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(s)\\Rightarrow (\\forall t\\in X\\to Y\\to \\mathrm{Prop},\\ \\operatorname{MeasureTheory.AECover}(z)(s)(t)\\Rightarrow \\operatorname{MeasureTheory.AECover}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(s),\\ \\forall t\\in X\\to Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{MeasureTheory.AECover}(z)(s)(t),\\ \\operatorname{MeasureTheory.AECover}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -661,7 +661,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(z)\\Rightarrow (\\forall s\\in X\\to \\mathbb{R},\\ \\operatorname{MeasureTheory.IntegrableAtFilter}(y)(z)(s)\\Rightarrow \\operatorname{MeasureTheory.IntegrableAtFilter}(y)(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(z),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{MeasureTheory.IntegrableAtFilter}(y)(z)(s),\\ \\operatorname{MeasureTheory.IntegrableAtFilter}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -684,7 +684,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(z)\\Rightarrow (\\forall s\\in X\\to \\mathbb{R},\\ \\operatorname{StronglyMeasurableAtFilter}(y)(z)(s)\\Rightarrow \\operatorname{StronglyMeasurableAtFilter}(y)(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(z),\\ \\forall s\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{StronglyMeasurableAtFilter}(y)(z)(s),\\ \\operatorname{StronglyMeasurableAtFilter}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -707,7 +707,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(s)\\Rightarrow (\\forall t\\in X\\to Y\\to \\mathbb{R},\\ \\forall a\\in Y\\to \\mathbb{R},\\ \\operatorname{MeasureTheory.TendstoInMeasure}(z)(s)(t)(a)\\Rightarrow \\operatorname{MeasureTheory.TendstoInMeasure}(z)(s)(t)(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(s),\\ \\forall t\\in X\\to Y\\to \\mathbb{R},\\ \\forall a\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{MeasureTheory.TendstoInMeasure}(z)(s)(t)(a),\\ \\operatorname{MeasureTheory.TendstoInMeasure}(z)(s)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -729,7 +729,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(t\\in X\\mapsto \\top)}(z)\\Rightarrow \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{IsHausdorff}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{IsHausdorff}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -751,7 +751,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(t\\in X\\mapsto \\top)}(z)\\Rightarrow \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{IsPrecomplete}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsAdicComplete}(z)\\Rightarrow \\operatorname{IsPrecomplete}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -774,7 +774,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{PrimeIdeal}_{(a\\in X\\mapsto \\top)}(z)\\land \\operatorname{IsLocalization.AtPrime}(z)\\Rightarrow z(0)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{t\\mapsto \\top}(z)\\land \\operatorname{IsLocalization.AtPrime}(z),\\ z(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -796,7 +796,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(t\\in X\\mapsto \\top)}(z)\\Rightarrow \\operatorname{IsAssociatedPrime}(z)\\Rightarrow \\operatorname{IdealIsPrimeAs}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{s\\mapsto \\top}(z),\\ \\operatorname{IsAssociatedPrime}(z)\\Rightarrow \\operatorname{IdealIsPrimeAs}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -818,7 +818,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{PrimeIdeal}_{(s\\in X\\mapsto \\top)}(y)\\Rightarrow \\operatorname{IdealIsPrimeAs}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PrimeIdeal}_{z\\mapsto \\top}(y),\\ \\operatorname{IdealIsPrimeAs}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -846,7 +846,7 @@
    "module": "GapDeviceZ10.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (M : Type) [inst : AddCommMonoid M] [inst_1 : PartialOrder M] [inst_2 : IsOrderedAddMonoid M],\n  0 ∈ Leanify.Types.ZAddSubmonoidNonnegOf",
+   "∀ (M : Type) [inst : AddCommMonoid M] [inst_1 : PartialOrder M] [inst_2 : IsOrderedAddMonoid M],\n  0 ∈ ZAddSubmonoidNonnegOf",
    "justification": "GapDeviceZ10.Proofs.proof16",
    "index": 16,
    "hypothesesOf": 16,
@@ -861,7 +861,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X\\to \\mathrm{Prop},\\ \\operatorname{RingSubgroupsBasis}(z)\\Rightarrow \\operatorname{RingSubgroupsBasis}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{RingSubgroupsBasis}(z),\\ \\operatorname{RingSubgroupsBasis}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

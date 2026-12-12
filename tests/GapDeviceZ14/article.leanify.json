@@ -185,7 +185,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDeviceZ14",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceZ14.Proofs",
  "definitions": [],
  "claims":
@@ -197,7 +197,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 1\\le y\\Rightarrow \\operatorname{rootsOfUnity}(y)(1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\operatorname{rootsOfUnity}(y)(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -219,7 +219,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in \\mathbb{R},\\ 0\\le s\\Rightarrow \\operatorname{AntilipschitzWith}(s)(z)\\Rightarrow \\operatorname{Injective}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\mathbb{R}\\text{ with }0\\le s,\\ \\operatorname{AntilipschitzWith}(s)(z)\\Rightarrow \\operatorname{Injective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -241,7 +241,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in \\mathbb{R},\\ 0\\le s\\Rightarrow \\operatorname{MemHolder}(s)(z)\\Rightarrow \\operatorname{MemHolder}(s)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\mathbb{R}\\text{ with }0\\le s,\\ \\operatorname{MemHolder}(s)(z)\\Rightarrow \\operatorname{MemHolder}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -264,7 +264,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in \\mathbb{R},\\ 0\\le s\\Rightarrow (\\forall t\\in \\mathbb{R},\\ 0\\le t\\Rightarrow (\\forall a\\in X\\to \\mathrm{Prop},\\ \\operatorname{HolderOnWith}(s)(t)(z)(a)\\Rightarrow \\operatorname{HolderOnWith}(s)(t)(z)(a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\mathbb{R}\\text{ with }0\\le s,\\ \\forall t\\in \\mathbb{R}\\text{ with }0\\le t,\\ \\forall a\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HolderOnWith}(s)(t)(z)(a),\\ \\operatorname{HolderOnWith}(s)(t)(z)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -286,7 +286,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in \\mathbb{R},\\ 0\\le s\\Rightarrow (\\forall t\\in \\mathbb{R},\\ t=\\operatorname{nnHolderNorm}(s)(z)\\Rightarrow 0\\le t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\mathbb{R}\\text{ with }0\\le s,\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{nnHolderNorm}(s)(z),\\ 0\\le t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -308,7 +308,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ 0\\le s\\Rightarrow \\operatorname{ProbabilityTheory.HasSubgaussianMGF}(s)(y)(z)\\Rightarrow \\operatorname{ProbabilityTheory.HasSubgaussianMGF}(s)(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }0\\le s,\\ \\operatorname{ProbabilityTheory.HasSubgaussianMGF}(s)(y)(z)\\Rightarrow \\operatorname{ProbabilityTheory.HasSubgaussianMGF}(s)(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -330,7 +330,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=\\operatorname{NNReal.agm}(x)(y)\\Rightarrow 0\\le z))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{NNReal.agm}(x)(y),\\ 0\\le z",
    "rank": 0,
    "premises": [],
    "note": "",

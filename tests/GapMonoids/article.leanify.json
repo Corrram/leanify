@@ -840,7 +840,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapMonoids",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapMonoids.Proofs",
  "definitions": [],
  "claims":
@@ -852,7 +852,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMagma}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMagma}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -873,7 +873,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMagma}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMagma}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -894,7 +894,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionCommMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (y\\,z)^{-1}=y^{-1}\\,z^{-1})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionCommMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (y\\,z)^{-1}=y^{-1}\\,z^{-1}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -915,7 +915,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SubtractionCommMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ -(y+z)=-y-z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SubtractionCommMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ -(y+z)=-y-z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -936,7 +936,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LeftCancelSemigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z=y\\,s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LeftCancelSemigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z=y\\,s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -957,7 +957,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RightCancelSemigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z\\,y=s\\,y\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RightCancelSemigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\,y=s\\,y,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -978,7 +978,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddLeftCancelSemigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z=y+s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddLeftCancelSemigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z=y+s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -999,7 +999,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddRightCancelSemigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z+y=s+y\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddRightCancelSemigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z+y=s+y,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1020,7 +1020,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddLeftCancelMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z=y+s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddLeftCancelMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z=y+s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1041,7 +1041,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCancelCommMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z+y=s+y\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCancelCommMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z+y=s+y,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1062,7 +1062,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SemigroupWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,0=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SemigroupWithZero}(X)\\Rightarrow \\forall y\\in X,\\ y\\,0=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1083,7 +1083,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\land \\operatorname{IsCancelMulZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z=y\\,s\\Rightarrow z=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\land \\operatorname{IsCancelMulZero}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z=y\\,s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1105,7 +1105,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{IsCancelMulZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ z\\,y=s\\,y\\Rightarrow z=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{IsCancelMulZero}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\,y=s\\,y,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1127,7 +1127,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\land \\operatorname{IsLeftCancelMulZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z=y\\,s\\Rightarrow z=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\land \\operatorname{IsLeftCancelMulZero}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z=y\\,s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1149,7 +1149,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\land \\operatorname{IsRightCancelMulZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ z\\,y=s\\,y\\Rightarrow z=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\land \\operatorname{IsRightCancelMulZero}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\,y=s\\,y,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1171,7 +1171,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\land \\operatorname{IsMulCommutative}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\land \\operatorname{IsMulCommutative}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1192,7 +1192,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\land \\operatorname{IsAddCommutative}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\land \\operatorname{IsAddCommutative}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1213,7 +1213,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\land \\operatorname{IsAddTorsionFree}(X)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\land \\operatorname{IsAddTorsionFree}(X)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1234,7 +1234,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsAddTorsionFree}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsAddTorsionFree}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1255,7 +1255,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsAddCyclic}(X)\\Rightarrow (\\forall y\\in X,\\ y-y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{IsAddCyclic}(X)\\Rightarrow \\forall y\\in X,\\ y-y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1276,7 +1276,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{IsCancelAdd}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z=y+s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{IsCancelAdd}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z=y+s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1298,7 +1298,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{IsLeftCancelAdd}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z=y+s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{IsLeftCancelAdd}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z=y+s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1320,7 +1320,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{IsRightCancelAdd}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z+y=s+y\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{IsRightCancelAdd}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z+y=s+y,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1342,7 +1342,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{CanonicallyOrderedMul}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y\\,z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedMonoid}(X)\\land \\operatorname{CanonicallyOrderedMul}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y\\,z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1364,7 +1364,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z\\le y\\,s\\Rightarrow z\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedCancelMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z\\le y\\,s,\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1386,7 +1386,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedAddCommMonoidWithTop}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\lor z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedAddCommMonoidWithTop}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\lor z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1407,7 +1407,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedAddCommGroupWithTop}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedAddCommGroupWithTop}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1428,7 +1428,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{UniqueProds}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{UniqueProds}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1449,7 +1449,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{UniqueSums}(X)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{UniqueSums}(X)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1470,7 +1470,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{TwoUniqueProds}(X)\\Rightarrow (\\forall y\\in X,\\ 1\\,y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{TwoUniqueProds}(X)\\Rightarrow \\forall y\\in X,\\ 1\\,y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1491,7 +1491,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{TwoUniqueSums}(X)\\Rightarrow (\\forall y\\in X,\\ 0+y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{TwoUniqueSums}(X)\\Rightarrow \\forall y\\in X,\\ 0+y=y",
    "rank": 0,
    "premises": [],
    "note": "",

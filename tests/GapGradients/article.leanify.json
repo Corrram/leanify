@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGradients",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapGradients.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{HasGradientAt}(y)(z)(s)\\Rightarrow \\nabla(y)(s)=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{HasGradientAt}(y)(z)(s),\\ \\nabla(y)(s)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -167,7 +167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{HasGradientAt}(y)(z)(s)\\Rightarrow \\operatorname{HasGradientWithinAt}(y)(z)(t)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{HasGradientAt}(y)(z)(s)\\Rightarrow \\operatorname{HasGradientWithinAt}(y)(z)(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -190,7 +190,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ t=\\nabla(y)(s)(z)\\Rightarrow t=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{CompleteSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }t=\\nabla(y)(s)(z),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",

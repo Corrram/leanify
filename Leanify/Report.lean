@@ -327,7 +327,16 @@ def writeReport (ns jn : Name) (rel : String) (d : Doc) (claims : Array ClaimInf
   let cTex := V.constNames.map Codes.toString
   let short (str : String) : String :=
     ((str.replace (toString ns ++ ".") "").replace "Leanify.Prelude." "").replace "↑unitInterval" "I"
-  let ppConst (n : Name) : CommandElabM String := liftTermElabM do
+  -- (the namespaces of the fields' meanings are open: `couplingExpectation`, not
+  -- `Leanify.UnitSquare.couplingExpectation`; a name is shortened only where the short name
+  -- names nothing else)
+  let fieldNs : List Name := (V.constLean.filterMap fun c =>
+    match (Codes.toString c).toName.components with
+    | `Leanify :: n :: _ :: _ => some (`Leanify ++ n)
+    | _ => none).eraseDups
+  let ppConst (n : Name) : CommandElabM String :=
+    withScope (fun sc => { sc with openDecls := sc.openDecls ++ fieldNs.map (OpenDecl.simple · []) }) <|
+    liftTermElabM do
     match (← getEnv).find? n with
     | some (.defnInfo v) => pure (short (toString (← ppExpr v.value)))
     | _ => pure ""

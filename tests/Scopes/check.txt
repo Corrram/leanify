@@ -1,0 +1,30 @@
+tests/Scopes/article.tex:12:53: info: claim 0: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0\le y\land x(y)=1,\ 0\le x(y)
+tests/Scopes/article.tex:12:106: info: claim 1: \forall x\in \mathbb{R}\to \mathbb{R},\ 0<x(2)
+tests/Scopes/article.tex:16:32: info: claim 2: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 1\le y\land y\le x,\ y\le x
+tests/Scopes/article.tex:16:91: info: claim 3: \forall x\in \mathbb{Z}\text{ with }0<x,\ 1\le x
+tests/Scopes/article.tex:20:53: info: claim 4: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0\le y\land x(y)=1,\ 0\le x(y)
+tests/Scopes/article.tex:20:106: info: claim 5: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0\le y\land x(y)=1,\ x(y)\le 1
+tests/Scopes/article.tex:24:76: info: claim 6: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }0\le y,\ \forall z\in \mathbb{R}\text{ with }0<z\land x(z)=0,\ x(0)=0\Rightarrow 0\le y
+tests/Scopes/article.tex:28:90: info: claim 7: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{continuous}(y)\text{ on }\{s:\top\}\land y=x,\ (\forall z\in \mathbb{R},\ x(z)\le 1)\Rightarrow y(0)\le 1
+tests/Scopes/article.tex:32:58: info: claim 8: \forall x\in \mathbb{R},\ \exists y\in \mathbb{R},\ 0<y\land (\forall z\in \mathbb{R}\text{ with }z\le x,\ z\le y)
+tests/Scopes/article.tex:38:87: info: claim 9: \forall x\in \mathbb{R}\to \mathbb{R},\ \forall y\in \mathbb{Z}\text{ with }0<y,\ x(1)=0\Leftrightarrow x(0)=2\land (\forall z\in \mathbb{R}\text{ with }z\in \mathbb{Z}\land 2\le z\land z\le y,\ x(z)=1)
+tests/Scopes/article.tex:42:61: info: claim 10: \forall x\in \mathbb{R},\ \forall y\in \mathbb{Z}\text{ with }0<y,\ x=0\Leftrightarrow 1\le y\land (\forall z\in \mathbb{R}\text{ with }z\in \mathbb{Z}\land 1\le z\land z\le y,\ z\,x=0)
+tests/Scopes/article.tex:46:34: info: claim 11: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R},\ 0<x\,y\Leftrightarrow (\neg (x=0)\land \neg (y=0))\land 0\le x\,y
+tests/Scopes/article.tex:50:27: info: claim 12: \forall x\in \mathbb{R},\ {x}^{2}=1\Leftrightarrow (x\le 1\land -1\le x)\land \lvert x\rvert=1
+tests/Scopes/article.tex:56:62: info: claim 13: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{strictly\ decreasing}(x)\text{ on }\{y:\top\},\ x(1)<x(0)
+tests/Scopes/article.tex:60:95: info: claim 14: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x<y,\ \forall z\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{C^1}(z)\text{ on }\{s:x\le s\land s\le y\},\ z(x)=z(x)
+tests/Scopes/article.tex:64:1: warning: `twice differentiable` is said of a function on the whole line, and this function has a smaller domain: Leanify does not read it on the domain. Bind the function on $\mathbb{R}$, or state the property on the domain in a formula: sentence not checked
+tests/Scopes/article.tex:64:88: warning: f is not defined: sentence not checked
+tests/Scopes/article.tex:68:63: info: claim 15: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }x\in \mathcal{D}^{2},\ x(0)=x(0)
+tests/Scopes/article.tex:74:119: info: claim 16: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ 0\le x(y)\land x(y)\le 1),\ 0\le x(5)
+tests/Scopes/article.tex:78:110: info: claim 17: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R}\text{ with }0\le y\land y\le 1,\ 0\le x(y)\land x(y)\le 1),\ x(0)\le 1
+tests/Scopes/article.tex:82:117: info: claim 18: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }x(0)=1,\ (\forall y\in \mathbb{R},\ x(y)\le 1)\Rightarrow x(5)\le 1
+tests/Scopes/article.tex:86:1: info: claim 19: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land 0\le y,\ 0\le x+y
+tests/Scopes/article.tex:90:1: info: claim 20: \forall x\in \mathbb{R}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }0<y,\ 0<x\,y
+tests/Scopes/article.tex:94:1: info: claim 21: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 1\le x,\ \forall y\in \mathbb{R},\ 0\le {y}^{2\,x}
+tests/Scopes/article.tex:98:27: info: claim 22: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }{y}^{2}<x,\ 0<x
+tests/Scopes/article.tex:98:87: info: claim 23: \forall x\in \mathbb{R},\ \forall y\in \mathbb{R}\text{ with }x<y,\ 0<y-x
+tests/Scopes/article.tex: 0 definitions, 24 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 47 compiled, 2 failed, 0 prose (of 49)
+  all: 48 compiled, 2 failed, 0 prose (of 50)

@@ -130,9 +130,11 @@ The same source gives the two readable outputs:
   certificate first. `\leanifyreadings` prints the formal reading of every
   definition and statement, so that a reader of the PDF sees what Lean was asked
   to prove;
-* the web reader, `node reader/build.mjs article.tex`, which renders the
+* the web reader, `lake exe leanify reader article.tex`, which renders the
   article from its source with the status of every sentence and, for each
-  claim, its formal reading, Lean statement, premises and justification.
+  claim, its formal reading, Lean statement, premises and justification, and
+  writes beside it the Lean version of the article and a guide to checking the
+  certificate oneself.
 
 The examples are short papers in the usual style, each certified by CI:
 
@@ -177,7 +179,7 @@ The examples are short papers in the usual style, each certified by CI:
 | `Leanify/Meta.lean`, `Readable.lean`, `Certify.lean` | The commands `#leanify_article`, `#leanify_semantics`, `#leanify_certify` |
 | `Leanify/Check.lean`, `LeanifyCli.lean` | The command line `lake exe leanify`: `check` (the native checker, with the files the article inputs), `certify` (from an article to its certificate), `audit` (the kernel evaluates the compiler), `init` (the Lean files of an article, and its project), `prepare` (the pin), `flatten` (the article and its inputs as one file), `tex` (what `leanify.sty` runs) |
 | `examples/`, `tests/` | The example articles of the documentation, and the test articles (a refuted theorem, notions in the running text), certified in CI |
-| `reader/` | The web reader: the article rendered from its source with the status of every sentence |
+| `reader/` | The web reader: the article rendered from its source with the status of every sentence, its Lean version, and the guide to checking the certificate |
 | `tex/leanify.sty` | The check on every compile (with shell escape), the certificate with `certify`, and margin marks with `status` |
 | `docs/`, `mkdocs.yml` | The documentation site, https://corrram.github.io/leanify/ |
 | `scripts/leanify_diagnostics.py` | Findings from the certificate report, for editors and CI |

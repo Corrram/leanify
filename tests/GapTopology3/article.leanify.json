@@ -826,7 +826,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "GapTopology3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapTopology3.Proofs",
  "definitions": [],
  "claims":
@@ -838,7 +838,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{LowerSemicontinuousAt}(z)(t)\\Rightarrow \\operatorname{LowerSemicontinuousWithinAt}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{LowerSemicontinuousAt}(z)(t),\\ \\operatorname{LowerSemicontinuousWithinAt}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -860,7 +860,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{UpperSemicontinuousAt}(z)(t)\\Rightarrow \\operatorname{UpperSemicontinuousWithinAt}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{UpperSemicontinuousAt}(z)(t),\\ \\operatorname{UpperSemicontinuousWithinAt}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -882,7 +882,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow \\operatorname{RightContinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\operatorname{RightContinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -904,7 +904,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow \\operatorname{LeftContinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\operatorname{LeftContinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -926,7 +926,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Cadlag}(z)\\Rightarrow \\operatorname{RightContinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Cadlag}(z),\\ \\operatorname{RightContinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -948,7 +948,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Caglad}(z)\\Rightarrow \\operatorname{LeftContinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Caglad}(z),\\ \\operatorname{LeftContinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -970,7 +970,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow \\operatorname{SeqContinuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\operatorname{SeqContinuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -992,7 +992,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{LocallyLipschitz}(z)\\Rightarrow \\operatorname{LocallyLipschitzOn}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{LocallyLipschitz}(z)\\Rightarrow \\operatorname{LocallyLipschitzOn}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1014,7 +1014,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{CompactMulSupport}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\operatorname{CompactMulSupport}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1036,7 +1036,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Closed}(\\operatorname{mulTSupport}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\operatorname{Closed}(\\operatorname{mulTSupport}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1058,7 +1058,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{LocalExtr}(z)(t)\\Rightarrow \\operatorname{LocalExtrOn}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{LocalExtr}(z)(t),\\ \\operatorname{LocalExtrOn}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1080,7 +1080,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X,\\ \\operatorname{LocalMaxOn}(z)(s)(a)\\land (\\forall b\\in X,\\ t(b)\\Rightarrow s(b))\\Rightarrow \\operatorname{LocalMaxOn}(z)(t)(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X\\text{ with }\\operatorname{LocalMaxOn}(z)(s)(a)\\land (\\forall b\\in X\\text{ with }t(b),\\ s(b)),\\ \\operatorname{LocalMaxOn}(z)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1102,7 +1102,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X,\\ \\operatorname{LocalMinOn}(z)(s)(a)\\land (\\forall b\\in X,\\ t(b)\\Rightarrow s(b))\\Rightarrow \\operatorname{LocalMinOn}(z)(t)(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X\\text{ with }\\operatorname{LocalMinOn}(z)(s)(a)\\land (\\forall b\\in X\\text{ with }t(b),\\ s(b)),\\ \\operatorname{LocalMinOn}(z)(t)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1124,7 +1124,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{LocalMaxOn}(z)(s)(t)\\Rightarrow \\operatorname{LocalExtrOn}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{LocalMaxOn}(z)(s)(t),\\ \\operatorname{LocalExtrOn}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1146,7 +1146,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ConditionallyCompleteLinearOrder}(Y)\\land \\operatorname{OrderTopology}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Monotone}(z)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{leftLim}(z)(s)\\le z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ConditionallyCompleteLinearOrder}(Y)\\land \\operatorname{OrderTopology}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Monotone}(z),\\ \\forall s\\in X,\\ \\operatorname{leftLim}(z)(s)\\le z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1168,7 +1168,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ConditionallyCompleteLinearOrder}(Y)\\land \\operatorname{OrderTopology}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Monotone}(z)\\Rightarrow (\\forall s\\in X,\\ z(s)\\le \\operatorname{rightLim}(z)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\land \\operatorname{ConditionallyCompleteLinearOrder}(Y)\\land \\operatorname{OrderTopology}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Monotone}(z),\\ \\forall s\\in X,\\ z(s)\\le \\operatorname{rightLim}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1190,7 +1190,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{LocallyBoundedVariationOn}(z)(s)\\land (\\forall a\\in X,\\ t(a)\\Rightarrow s(a))\\Rightarrow \\operatorname{LocallyBoundedVariationOn}(z)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{LocallyBoundedVariationOn}(z)(s)\\land (\\forall a\\in X\\text{ with }t(a),\\ s(a)),\\ \\operatorname{LocallyBoundedVariationOn}(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1212,7 +1212,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{variationOnFromTo}(z)(s)(t)(t)=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{variationOnFromTo}(z)(s)(t)(t)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1234,7 +1234,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{FiniteSupport}(z)\\Rightarrow \\operatorname{LocallyFiniteSupport}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{FiniteSupport}(z),\\ \\operatorname{LocallyFiniteSupport}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1256,7 +1256,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Constructible}(y)\\Rightarrow \\operatorname{LocallyConstructible}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Constructible}(y),\\ \\operatorname{LocallyConstructible}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1278,7 +1278,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PolishSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Rightarrow \\operatorname{Clopenable}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PolishSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{Clopenable}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1300,7 +1300,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\operatorname{perfectKernel}(y)(z)\\Rightarrow y(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }\\operatorname{perfectKernel}(y)(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1322,7 +1322,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Rightarrow \\operatorname{Closed}(\\operatorname{perfectKernel}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{Closed}(\\operatorname{perfectKernel}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1344,7 +1344,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{HereditarilyLindelof}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{HereditarilyLindelof}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HereditarilyLindelof}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{HereditarilyLindelof}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1366,7 +1366,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{ScottOpen}(y)\\Rightarrow \\operatorname{UpperSet}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{ScottOpen}(y),\\ \\operatorname{UpperSet}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1388,7 +1388,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ 0\\le \\operatorname{infsep}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ 0\\le \\operatorname{infsep}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1409,7 +1409,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{Absorbs}(y)(s)\\land (\\forall t\\in X,\\ y(t)\\Rightarrow z(t))\\Rightarrow \\operatorname{Absorbs}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Absorbs}(y)(s)\\land (\\forall t\\in X\\text{ with }y(t),\\ z(t)),\\ \\operatorname{Absorbs}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1431,7 +1431,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Rightarrow (\\forall z\\in X,\\ \\operatorname{LocallyClosedAt}(y)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\forall z\\in X,\\ \\operatorname{LocallyClosedAt}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1453,7 +1453,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{HasSeparatingCover}(y)(z)\\land (\\forall t\\in X,\\ s(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{HasSeparatingCover}(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HasSeparatingCover}(y)(z)\\land (\\forall t\\in X\\text{ with }s(t),\\ y(t)),\\ \\operatorname{HasSeparatingCover}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1475,7 +1475,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{OrderGenerating}(y)\\land (\\forall s\\in X,\\ y(s)\\Rightarrow z(s))\\Rightarrow \\operatorname{OrderGenerating}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{OrderGenerating}(y)\\land (\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\operatorname{OrderGenerating}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

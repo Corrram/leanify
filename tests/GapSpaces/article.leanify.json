@@ -867,7 +867,7 @@
    "claims": [31]}],
  "notDefined": [],
  "namespace": "GapSpaces",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapSpaces.Proofs",
  "definitions": [],
  "claims":
@@ -1120,7 +1120,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{ClosedIciTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Closed}([y, \\infty)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{ClosedIciTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Closed}([y, \\infty))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1142,7 +1142,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{ClosedIicTopology}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Closed}((-\\infty, y]))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{ClosedIicTopology}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Closed}((-\\infty, y])",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1400,7 +1400,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSingletonClass}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Measurable}((z\\in X\\mapsto z=y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{MeasurableSingletonClass}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Measurable}((z\\mapsto z=y))",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -302,7 +302,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapFamilies2",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapFamilies2.Proofs",
  "definitions": [],
  "claims":
@@ -314,7 +314,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow (\\forall s\\in X\\to Z,\\ \\operatorname{AlgebraicIndependent}(s)\\Rightarrow \\operatorname{AlgebraicIndependent}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{AlgebraicIndependent}(s),\\ \\operatorname{AlgebraicIndependent}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -336,7 +336,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow (\\forall s\\in X\\to Z,\\ \\operatorname{IsTranscendenceBasis}(s)\\Rightarrow \\operatorname{AlgebraicIndependent}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{IsTranscendenceBasis}(s),\\ \\operatorname{AlgebraicIndependent}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -358,7 +358,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\operatorname{OrthogonalIdempotents}(z)\\Rightarrow z(s)\\,z(s)=z(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\operatorname{OrthogonalIdempotents}(z)\\Rightarrow z(s)\\,z(s)=z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -380,7 +380,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{CompleteOrthogonalIdempotents}(z)\\Rightarrow \\operatorname{OrthogonalIdempotents}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{CompleteOrthogonalIdempotents}(z),\\ \\operatorname{OrthogonalIdempotents}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -402,7 +402,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{ConvexIndependent}(z)\\land z(s)=z(t)\\Rightarrow s=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{ConvexIndependent}(z)\\land z(s)=z(t),\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -424,7 +424,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{MinimalFor}(z)(s)(t)\\Rightarrow s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{MinimalFor}(z)(s)(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -446,7 +446,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ \\operatorname{MaximalFor}(z)(s)(t)\\Rightarrow s(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }\\operatorname{MaximalFor}(z)(s)(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",

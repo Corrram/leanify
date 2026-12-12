@@ -614,7 +614,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceY1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceY1.Proofs",
  "definitions": [],
  "claims":
@@ -626,7 +626,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{StrictMono}(z)\\Rightarrow \\operatorname{Surjective}(z)\\Rightarrow \\operatorname{YIsOrderIsoOf}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{StrictMono}(z),\\ \\operatorname{Surjective}(z)\\Rightarrow \\operatorname{YIsOrderIsoOf}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -648,7 +648,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{StrictMono}(z)\\Rightarrow \\operatorname{YIsOrderEmbeddingOf}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{StrictMono}(z),\\ \\operatorname{YIsOrderEmbeddingOf}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -670,7 +670,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{YIsMeasurableEquivOf}(z)\\Rightarrow \\operatorname{MeasurableEmbedding}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{YIsMeasurableEquivOf}(z),\\ \\operatorname{MeasurableEmbedding}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -687,19 +687,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 7,
-   "satisfiable": "∃ G inst H inst_1 z, Leanify.Types.IsGroupHom z ∧ Function.Bijective z",
+   "satisfiable": "∃ G inst H inst_1 z, IsGroupHom z ∧ Function.Bijective z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{GroupHom}(z)\\land \\operatorname{Bijective}(z)\\Rightarrow \\operatorname{YIsMulEquivOf}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{GroupHom}(z)\\land \\operatorname{Bijective}(z),\\ \\operatorname{YIsMulEquivOf}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceY1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : Group G] (H : Type) [inst_1 : Group H] (f : G → H),\n  Leanify.Types.IsGroupHom f ∧ Function.Bijective f → ∃ e, ⇑e = f",
+   "∀ (G : Type) [inst : Group G] (H : Type) [inst_1 : Group H] (f : G → H),\n  IsGroupHom f ∧ Function.Bijective f → ∃ e, ⇑e = f",
    "justification": "GapDeviceY1.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -714,7 +714,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{YIsAddEquivOf}(z)\\Rightarrow \\operatorname{Injective}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{YIsAddEquivOf}(z),\\ \\operatorname{Injective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -736,7 +736,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{YIsLinearEquivOf}(s)\\Rightarrow \\operatorname{Linear}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsLinearEquivOf}(s),\\ \\operatorname{Linear}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -758,7 +758,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{YIsContinuousLinearEquivOf}(s)\\Rightarrow \\operatorname{Continuous}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsContinuousLinearEquivOf}(s),\\ \\operatorname{Continuous}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -781,7 +781,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{YIsLinearEquivOf}(s)\\Rightarrow (\\forall t\\in Z\\to Y,\\ (\\forall b\\in Z,\\ t(b)=\\operatorname{LinearEquiv.symm}(s)(b))\\Rightarrow (\\forall a\\in Z,\\ s(t(a))=a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsLinearEquivOf}(s),\\ \\forall t\\text{ with }t=\\operatorname{LinearEquiv.symm}(s),\\ \\forall a\\in Z,\\ s(t(a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -804,7 +804,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{YIsContinuousLinearEquivOf}(s)\\Rightarrow (\\forall t\\in Z\\to Y,\\ (\\forall b\\in Z,\\ t(b)=\\operatorname{ContinuousLinearEquiv.symm}(s)(b))\\Rightarrow \\operatorname{Continuous}(t)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{YIsContinuousLinearEquivOf}(s),\\ \\forall t\\text{ with }t=\\operatorname{ContinuousLinearEquiv.symm}(s),\\ \\operatorname{Continuous}(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -822,19 +822,19 @@
    "status": "companion",
    "sentence": 22,
    "satisfiable":
-   "∃ K inst A inst_1 inst_2 B inst_3 inst_4 s,\n  (Leanify.Types.IsAlgHom s ∧ Function.Bijective s) ∧\n    ∃ t, ∀ (a : B), t a = (if h : ∃ e, ⇑e = s then ⇑(Classical.choose h).symm else 0) a",
+   "∃ K inst A inst_1 inst_2 B inst_3 inst_4 s,\n  (IsAlgHom s ∧ Function.Bijective s) ∧\n    ∃ t, ∀ (a : B), t a = (if h : ∃ e, ⇑e = s then ⇑(Classical.choose h).symm else 0) a",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\operatorname{AlgHom}(s)\\land \\operatorname{Bijective}(s)\\Rightarrow (\\forall t\\in Z\\to Y,\\ (\\forall b\\in Z,\\ t(b)=\\operatorname{AlgEquiv.symm}(s)(b))\\Rightarrow (\\forall a\\in Y,\\ t(s(a))=a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Ring}(Z)\\land \\operatorname{Algebra}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z\\text{ with }\\operatorname{AlgHom}(s)\\land \\operatorname{Bijective}(s),\\ \\forall t\\text{ with }t=\\operatorname{AlgEquiv.symm}(s),\\ \\forall a\\in Y,\\ t(s(a))=a",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceY1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] (A : Type) [inst_1 : Ring A] [inst_2 : Algebra K A] (B : Type) [inst_3 : Ring B]\n  [inst_4 : Algebra K B] (f : A → B),\n  Leanify.Types.IsAlgHom f ∧ Function.Bijective f →\n    ∀ (g : B → A),\n      (∀ (q : B), g q = (if h : ∃ e, ⇑e = f then ⇑(Classical.choose h).symm else 0) q) → ∀ (x : A), g (f x) = x",
+   "∀ (K : Type) [inst : Field K] (A : Type) [inst_1 : Ring A] [inst_2 : Algebra K A] (B : Type) [inst_3 : Ring B]\n  [inst_4 : Algebra K B] (f : A → B),\n  IsAlgHom f ∧ Function.Bijective f →\n    ∀ (g : B → A),\n      (∀ (q : B), g q = (if h : ∃ e, ⇑e = f then ⇑(Classical.choose h).symm else 0) q) → ∀ (x : A), g (f x) = x",
    "justification": "GapDeviceY1.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,
@@ -845,19 +845,19 @@
    "status": "companion",
    "sentence": 25,
    "satisfiable":
-   "∃ R inst S inst_1 z,\n  (Leanify.Types.IsRingHom z ∧ Function.Bijective z) ∧\n    ∃ s, ∀ (t : S), s t = (if h : ∃ e, ⇑e = z then ⇑(Classical.choose h).symm else 0) t",
+   "∃ R inst S inst_1 z,\n  (IsRingHom z ∧ Function.Bijective z) ∧\n    ∃ s, ∀ (t : S), s t = (if h : ∃ e, ⇑e = z then ⇑(Classical.choose h).symm else 0) t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{RingHom}(z)\\land \\operatorname{Bijective}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{RingEquiv.symm}(z)(a))\\Rightarrow (\\forall t\\in X,\\ s(z(t))=t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z)\\land \\operatorname{Bijective}(z),\\ \\forall s\\text{ with }s=\\operatorname{RingEquiv.symm}(z),\\ \\forall t\\in X,\\ s(z(t))=t",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceY1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (S : Type) [inst_1 : Ring S] (f : R → S),\n  Leanify.Types.IsRingHom f ∧ Function.Bijective f →\n    ∀ (g : S → R),\n      (∀ (a : S), g a = (if h : ∃ e, ⇑e = f then ⇑(Classical.choose h).symm else 0) a) → ∀ (x : R), g (f x) = x",
+   "∀ (R : Type) [inst : Ring R] (S : Type) [inst_1 : Ring S] (f : R → S),\n  IsRingHom f ∧ Function.Bijective f →\n    ∀ (g : S → R),\n      (∀ (a : S), g a = (if h : ∃ e, ⇑e = f then ⇑(Classical.choose h).symm else 0) a) → ∀ (x : R), g (f x) = x",
    "justification": "GapDeviceY1.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -873,7 +873,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{YIsAddEquivOf}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{AddEquiv.symm}(z)(a))\\Rightarrow (\\forall t\\in Y,\\ z(s(t))=t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{YIsAddEquivOf}(z),\\ \\forall s\\text{ with }s=\\operatorname{AddEquiv.symm}(z),\\ \\forall t\\in Y,\\ z(s(t))=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -896,7 +896,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{YIsMulEquivOf}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{MulEquiv.symm}(z)(a))\\Rightarrow (\\forall t\\in X,\\ s(z(t))=t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{YIsMulEquivOf}(z),\\ \\forall s\\text{ with }s=\\operatorname{MulEquiv.symm}(z),\\ \\forall t\\in X,\\ s(z(t))=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -919,7 +919,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Homeomorph}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{Homeomorph.symm}(z)(a))\\Rightarrow \\operatorname{Continuous}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Homeomorph}(z),\\ \\forall s\\text{ with }s=\\operatorname{Homeomorph.symm}(z),\\ \\operatorname{Continuous}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -942,7 +942,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{YIsMeasurableEquivOf}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{MeasurableEquiv.symm}(z)(a))\\Rightarrow \\operatorname{Measurable}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{YIsMeasurableEquivOf}(z),\\ \\forall s\\text{ with }s=\\operatorname{MeasurableEquiv.symm}(z),\\ \\operatorname{Measurable}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -965,7 +965,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Isometry}(z)\\land \\operatorname{Bijective}(z)\\Rightarrow (\\forall s\\in Y\\to X,\\ (\\forall a\\in Y,\\ s(a)=\\operatorname{IsometryEquiv.symm}(z)(a))\\Rightarrow \\operatorname{Isometry}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Isometry}(z)\\land \\operatorname{Bijective}(z),\\ \\forall s\\text{ with }s=\\operatorname{IsometryEquiv.symm}(z),\\ \\operatorname{Isometry}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -988,7 +988,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{ExpChar}(x)\\land \\operatorname{PerfectRing}(x)\\Rightarrow (\\forall z\\in Y\\to Y,\\ (\\forall t\\in Y,\\ z(t)=\\operatorname{frobeniusEquiv}((a\\in Y\\mapsto \\top))(x)(t))\\Rightarrow \\operatorname{Bijective}(z)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{ExpChar}(x)\\land \\operatorname{PerfectRing}(x)\\Rightarrow \\forall z\\text{ with }z=\\operatorname{frobeniusEquiv}(t\\mapsto \\top)(x),\\ \\operatorname{Bijective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1011,7 +1011,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{ExpChar}(x)\\land \\operatorname{PerfectRing}(x)\\Rightarrow (\\forall s\\in Z\\to Z,\\ (\\forall a\\in Z,\\ s(a)=\\operatorname{iterateFrobeniusEquiv}((b\\in Z\\mapsto \\top))(x)(y)(a))\\Rightarrow \\operatorname{Bijective}(s))))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{ExpChar}(x)\\land \\operatorname{PerfectRing}(x)\\Rightarrow \\forall s\\text{ with }s=\\operatorname{iterateFrobeniusEquiv}(a\\mapsto \\top)(x)(y),\\ \\operatorname{Bijective}(s)",
    "rank": 0,
    "premises": [],
    "note": "",

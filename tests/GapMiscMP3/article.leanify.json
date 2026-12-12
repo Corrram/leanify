@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMiscMP3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapMiscMP3.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{C})(X)\\Rightarrow (\\forall y\\in \\mathbb{C}\\to X,\\ \\forall z\\in \\operatorname{WithTop}(X),\\ \\forall s\\in \\mathbb{R},\\ \\operatorname{MeromorphicOn}(y)\\Rightarrow \\operatorname{ValueDistribution.characteristic}(y)(z)(s)=\\operatorname{ValueDistribution.proximity}(y)(z)(s)+\\operatorname{ValueDistribution.logCounting}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in \\mathbb{C}\\to X,\\ \\forall z\\in \\operatorname{WithTop}(X),\\ \\forall s\\in \\mathbb{R},\\ \\operatorname{MeromorphicOn}(y)\\Rightarrow \\operatorname{ValueDistribution.characteristic}(y)(z)(s)=\\operatorname{ValueDistribution.proximity}(y)(z)(s)+\\operatorname{ValueDistribution.logCounting}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

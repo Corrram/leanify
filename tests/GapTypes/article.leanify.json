@@ -1112,7 +1112,7 @@
    "claims": [42]}],
  "notDefined": [],
  "namespace": "GapTypes",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapTypes.Proofs",
  "definitions": [],
  "claims":
@@ -1315,7 +1315,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1336,7 +1336,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommSemiring}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1357,7 +1357,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semifield}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semifield}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1378,7 +1378,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedCommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedCommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1420,7 +1420,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1441,7 +1441,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLinearOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{BddAbove}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLinearOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{BddAbove}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1462,7 +1462,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SemilatticeSup}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SemilatticeSup}(X)\\Rightarrow \\forall y\\in X,\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1483,7 +1483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SemilatticeInf}(X)\\Rightarrow (\\forall y\\in X,\\ y\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SemilatticeInf}(X)\\Rightarrow \\forall y\\in X,\\ y\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1525,7 +1525,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{GCDMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{lcm}(y)(0)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoidWithZero}(X)\\land \\operatorname{GCDMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{lcm}(y)(0)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1546,7 +1546,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{PathConnected}(y)\\Rightarrow (\\exists s\\in X,\\ y(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{PathConnected}(y),\\ \\exists s\\in X,\\ y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1567,7 +1567,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}(y)\\Rightarrow \\operatorname{G_\\delta}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\operatorname{G_\\delta}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1588,7 +1588,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Meagre}(y)\\land (\\forall s\\in X,\\ z(s)\\Rightarrow y(s))\\Rightarrow \\operatorname{Meagre}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Meagre}(y)\\land (\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{Meagre}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1610,7 +1610,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Irreducible}(y)\\Rightarrow (\\exists s\\in X,\\ y(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Irreducible}(y),\\ \\exists s\\in X,\\ y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1631,7 +1631,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{TotallyDisconnectedSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{TotallyDisconnected}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{TotallyDisconnectedSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{TotallyDisconnected}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1653,7 +1653,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Closed}(\\operatorname{cc}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Closed}(\\operatorname{cc}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1675,7 +1675,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{SelfAdjoint}(y)\\Rightarrow \\operatorname{StarNormal}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{SelfAdjoint}(y),\\ \\operatorname{StarNormal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1697,14 +1697,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{SelfAdjoint}(y)\\Rightarrow \\operatorname{SelfAdjoint}(y^{*}))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedRing}(X)\\land \\operatorname{NormedAlgebra}(\\mathbb{C})(X)\\land \\operatorname{CompleteSpace}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{CStarRing}(X)\\land \\operatorname{StarModule}(\\mathbb{C})(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{SelfAdjoint}(y),\\ \\operatorname{SelfAdjoint}(y^{*})",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapTypes.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] [inst_3 : StarRing A] [CStarRing A]\n  [StarModule ℂ A] (a : A), IsSelfAdjoint a → IsSelfAdjoint (star a)",
+   "∀ (A : Type) [inst : NormedRing A] [inst_1 : NormedAlgebra ℂ A] [CompleteSpace A] [inst_3 : StarRing A] [CStarRing A]\n  [StarModule ℂ A] (a : A), IsSelfAdjoint a → IsSelfAdjoint (Star.star a)",
    "justification": "GapTypes.Proofs.proof27",
    "index": 27,
    "hypothesesOf": 26,
@@ -1719,7 +1719,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{OpenEmbedding}(z)\\Rightarrow \\operatorname{OpenMap}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{OpenEmbedding}(z),\\ \\operatorname{OpenMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1741,7 +1741,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{ClosedEmbedding}(z)\\Rightarrow \\operatorname{ClosedMap}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{ClosedEmbedding}(z),\\ \\operatorname{ClosedMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1763,7 +1763,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{QuotientMap}(z)\\Rightarrow \\operatorname{Surjective}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{QuotientMap}(z),\\ \\operatorname{Surjective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1785,7 +1785,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{ProperMap}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{ProperMap}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1807,7 +1807,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{ProperMap}(z)\\Rightarrow \\operatorname{ClosedMap}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{ProperMap}(z),\\ \\operatorname{ClosedMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1829,7 +1829,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow \\operatorname{ProperMap}(z)\\Rightarrow \\operatorname{ClosedMap}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\operatorname{ProperMap}(z)\\Rightarrow \\operatorname{ClosedMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1851,7 +1851,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{LocalHomeomorph}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{LocalHomeomorph}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1873,7 +1873,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{LocalHomeomorph}(z)\\Rightarrow \\operatorname{OpenMap}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{LocalHomeomorph}(z),\\ \\operatorname{OpenMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1895,7 +1895,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{IsNoetherian}(X)(Y)\\Rightarrow \\operatorname{IsNoetherian}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{IsNoetherian}(X)(Y)\\Rightarrow \\operatorname{IsNoetherian}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1917,7 +1917,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{IsArtinian}(X)(Y)\\Rightarrow \\operatorname{IsArtinian}(X)(Y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\operatorname{IsArtinian}(X)(Y)\\Rightarrow \\operatorname{IsArtinian}(X)(Y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1980,7 +1980,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}(y)\\Rightarrow \\operatorname{Measurable}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\operatorname{Measurable}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2022,7 +2022,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{IsMax}(y)\\Rightarrow \\operatorname{IsMax}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{IsMax}(y),\\ \\operatorname{IsMax}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

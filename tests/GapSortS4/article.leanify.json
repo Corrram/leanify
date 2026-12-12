@@ -588,7 +588,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS4",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapSortS4.Proofs",
  "definitions": [],
  "claims":
@@ -601,7 +601,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 1\\le y\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{Multiset}(X),\\ t=\\operatorname{Polynomial.nthRoots}(y)(z)\\Rightarrow (\\operatorname{mem}(t)(s)\\Leftrightarrow {s}^{y}=z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{Multiset}(X)\\text{ with }t=\\operatorname{Polynomial.nthRoots}(y)(z),\\ \\operatorname{mem}(t)(s)\\Leftrightarrow {s}^{y}=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -624,7 +624,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in \\operatorname{Multiset}(X),\\ z=\\operatorname{Multiset.join}(\\operatorname{Multiset.powerset}(y))\\Rightarrow z=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in \\operatorname{Multiset}(X)\\text{ with }z=\\operatorname{Multiset.join}(\\operatorname{Multiset.powerset}(y)),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -645,7 +645,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{Multiset.countPerms}(y)\\Rightarrow 0\\le z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{Multiset.countPerms}(y),\\ 0\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -667,7 +667,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{List}(\\mathbb{R}),\\ (\\forall z\\in \\mathbb{R},\\ \\operatorname{mem}(x)(z)\\Rightarrow z\\in \\mathbb{N})\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in \\operatorname{List}(\\mathbb{R}),\\ (\\forall a\\in \\mathbb{R},\\ \\operatorname{mem}(s)(a)\\Rightarrow a\\in \\mathbb{N})\\Rightarrow (\\forall t\\in \\mathbb{R},\\ t=\\operatorname{Nat.ofDigits}(x)(y)\\Rightarrow s=\\operatorname{cons}(x)(z)\\Rightarrow \\operatorname{Nat.ofDigits}(s)(y)=z+y\\,t))))",
+   "\\forall x\\in \\operatorname{List}(\\mathbb{R})\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{mem}(x)(y),\\ y\\in \\mathbb{N}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in \\operatorname{List}(\\mathbb{R})\\text{ with }(\\forall t\\in \\mathbb{R}\\text{ with }\\operatorname{mem}(s)(t),\\ t\\in \\mathbb{N}),\\ \\forall t\\in \\mathbb{R}\\text{ with }t=\\operatorname{Nat.ofDigits}(x)(y),\\ s=\\operatorname{cons}(x)(z)\\Rightarrow \\operatorname{Nat.ofDigits}(s)(y)=z+y\\,t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -689,7 +689,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow x\\le y\\Rightarrow \\operatorname{length}(\\operatorname{List.Ico}(x)(y))=y-x)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ x\\le y\\Rightarrow \\operatorname{length}(\\operatorname{List.Ico}(x)(y))=y-x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -732,7 +732,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\operatorname{List}(\\mathbb{R}),\\ (\\forall s\\in \\mathbb{R},\\ \\operatorname{mem}(y)(s)\\Rightarrow s\\in \\mathbb{N})\\Rightarrow y=\\operatorname{Nat.zeckendorf}(x)\\Rightarrow \\operatorname{List.IsZeckendorfRep}(y))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\operatorname{List}(\\mathbb{R})\\text{ with }(\\forall z\\in \\mathbb{R}\\text{ with }\\operatorname{mem}(y)(z),\\ z\\in \\mathbb{N}),\\ y=\\operatorname{Nat.zeckendorf}(x)\\Rightarrow \\operatorname{List.IsZeckendorfRep}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -755,7 +755,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\operatorname{List}(\\mathbb{R}),\\ (\\forall s\\in \\mathbb{R},\\ \\operatorname{mem}(y)(s)\\Rightarrow s\\in \\mathbb{N})\\Rightarrow \\operatorname{SimplexCategoryGenRel.IsAdmissible}(x)(y)\\Rightarrow \\operatorname{SimplexCategoryGenRel.IsAdmissible}(x)(y))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\operatorname{List}(\\mathbb{R})\\text{ with }(\\forall z\\in \\mathbb{R}\\text{ with }\\operatorname{mem}(y)(z),\\ z\\in \\mathbb{N}),\\ \\operatorname{SimplexCategoryGenRel.IsAdmissible}(x)(y)\\Rightarrow \\operatorname{SimplexCategoryGenRel.IsAdmissible}(x)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -777,7 +777,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow \\operatorname{card}(\\operatorname{Multiset.range}(x))=x",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\operatorname{card}(\\operatorname{Multiset.range}(x))=x",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -800,7 +800,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{Multiset}(\\mathbb{R}),\\ (\\forall z\\in \\mathbb{R},\\ \\operatorname{mem}(x)(z)\\Rightarrow z\\in \\mathbb{N})\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\operatorname{Multiset.multinomial}(x)\\Rightarrow 1\\le y)",
+   "\\forall x\\in \\operatorname{Multiset}(\\mathbb{R})\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{mem}(x)(y),\\ y\\in \\mathbb{N}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{Multiset.multinomial}(x),\\ 1\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -822,7 +822,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\operatorname{Multiset}(\\mathbb{R}),\\ (\\forall z\\in \\mathbb{R},\\ \\operatorname{mem}(x)(z)\\Rightarrow z\\in \\mathbb{N})\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\operatorname{Multiset.bell}(x)\\Rightarrow 0\\le y)",
+   "\\forall x\\in \\operatorname{Multiset}(\\mathbb{R})\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }\\operatorname{mem}(x)(y),\\ y\\in \\mathbb{N}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{Multiset.bell}(x),\\ 0\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -845,7 +845,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 0\\le s\\Rightarrow (\\forall t\\in X,\\ t=\\operatorname{PowerSeries.coeff}(s)(y)\\Rightarrow (\\forall a\\in X,\\ a=\\operatorname{PowerSeries.coeff}(s)(z)\\Rightarrow \\operatorname{PowerSeries.coeff}(s)(y+z)=t+a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in \\operatorname{PowerSeries}(X),\\ \\forall s\\in \\mathbb{R}\\text{ with }s\\in \\mathbb{Z}\\land 0\\le s,\\ \\forall t\\in X\\text{ with }t=\\operatorname{PowerSeries.coeff}(s)(y),\\ \\forall a\\in X\\text{ with }a=\\operatorname{PowerSeries.coeff}(s)(z),\\ \\operatorname{PowerSeries.coeff}(s)(y+z)=t+a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -867,7 +867,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X,\\ z=\\operatorname{PowerSeries.constantCoeff}(y)\\Rightarrow z=\\operatorname{PowerSeries.coeff}(0)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{PowerSeries}(X),\\ \\forall z\\in X\\text{ with }z=\\operatorname{PowerSeries.constantCoeff}(y),\\ z=\\operatorname{PowerSeries.coeff}(0)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -889,7 +889,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow y=1\\Rightarrow \\operatorname{PowerSeries.coeff}(y)(\\operatorname{PowerSeries.X}((z\\in X\\mapsto \\top)))=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ y=1\\Rightarrow \\operatorname{PowerSeries.coeff}(y)(\\operatorname{PowerSeries.X}(z\\mapsto \\top))=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -911,7 +911,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.C}(y))=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.C}(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -933,7 +933,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow \\operatorname{PowerSeries.coeff}(z)(\\operatorname{Polynomial.toPowerSeries}(y))=\\operatorname{coeff}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Polynomial}(X),\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{PowerSeries.coeff}(z)(\\operatorname{Polynomial.toPowerSeries}(y))=\\operatorname{coeff}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -955,7 +955,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow (\\forall s\\in \\operatorname{PowerSeries}(Z),\\ y<x\\Rightarrow \\operatorname{coeff}(y)(\\operatorname{PowerSeries.trunc}(s)(x))=\\operatorname{PowerSeries.coeff}(y)(s))))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\Rightarrow \\forall s\\in \\operatorname{PowerSeries}(Z),\\ y<x\\Rightarrow \\operatorname{coeff}(y)(\\operatorname{PowerSeries.trunc}(s)(x))=\\operatorname{PowerSeries.coeff}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -977,7 +977,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow \\operatorname{PowerSeries.coeff}(z)(\\operatorname{PowerSeries.mk}(y))=y(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{PowerSeries.coeff}(z)(\\operatorname{PowerSeries.mk}(y))=y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -999,7 +999,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in \\operatorname{PowerSeries}(Y),\\ x=1\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.derivative}(z))=\\operatorname{PowerSeries.coeff}(x)(z)))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in \\operatorname{PowerSeries}(Y),\\ x=1\\Rightarrow \\operatorname{PowerSeries.constantCoeff}(\\operatorname{PowerSeries.derivative}(z))=\\operatorname{PowerSeries.coeff}(x)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
