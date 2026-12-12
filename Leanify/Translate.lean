@@ -932,8 +932,9 @@ where
   with a theorem of the model (`Vocab.constBuilt`, `MNtensor_built`) that says it of `M ⊗[R] N`.
   The statement is written for `M ⊗[R] N`: its classes are Mathlib's instances, and the
   hypothesis, which is the theorem, is left out; so are the statements of the roles `tensor
-  algebra` and `tensor base change` (`MNalgTensor_built`, `MNbaseChange_built`), where the type
-  is also an algebra or a module over the first factor (Mathlib's instances on `A ⊗[R] B`). -/
+  algebra`, `tensor base change` and `tensor tower` (`MNalgTensor_built`, `MNbaseChange_built`,
+  `TNtowerTensor_built`), where the type is also an algebra or a module over the first factor or
+  over an algebra that acts on it (Mathlib's instances on `A ⊗[R] B`, `TensorProduct.leftModule`). -/
   builtTensor (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
     let .imp cl body := b | return none
     let ps := parts cl
@@ -966,7 +967,7 @@ where
           -- (`Doc.newTensor`): what a theorem of the model says of Mathlib's type, left out)
           let role := C.vocab.constIncl.getD i []
           let th := C.vocab.constBuilt.getD i []
-          if n' == n && (role == w!"tensor algebra" || role == w!"tensor base change") && !th.isEmpty then
+          if n' == n && (role == w!"tensor algebra" || role == w!"tensor base change" || role == w!"tensor tower") && !th.isEmpty then
             let thm' ← leanConst "the theorem of a built type" th
             let (ms', _, stmt') ← forallMetaTelescope (← inferType thm')
             unless ← isDefEq (← term { C' with names := [] } ls' h) stmt' do return none

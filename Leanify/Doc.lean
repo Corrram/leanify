@@ -3955,6 +3955,18 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
             if !V.givesClass ((← Elab.classesOf m) ++ (← Elab.propsOf m)) (V.classAt need s) then
               fail E.finding (w!"`" ++ name a ++ w!"` is over a type with the structure `" ++
                 (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName s) ++ w!" was bound without")
+      -- (a property over two other types, `par 2` before `par 1`: what it asks of the first is
+      -- over the second, `a module $M$ over $A$ and over $R$ with compatible scalars` asks that
+      -- `A` be an algebra over `R`, Mathlib `IsScalarTower R A M`; in the other order it is
+      -- refused, with the order to write)
+      if isProp a then
+        if let some (_, [Ty.tvar mw, Ty.tvar m, _]) := a.conApp then
+          for need in ((V.tycons[c]?).map (·.argNeeds)).getD [] do
+            let needTy := (V.classAt need (.tvar m)).instPars [.par 0, .tvar mw]
+            if !V.givesClass ((← Elab.classesOf m) ++ (← Elab.propsOf m)) needTy then
+              fail E.finding (w!"`" ++ name a ++ w!"` asks that " ++ (← Elab.tyName (.tvar m)) ++ w!" have the structure `" ++
+                (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"` over " ++ (← Elab.tyName (.tvar mw)) ++
+                w!", which it was bound without: the first type after `over` is the algebra, the second its ring (… over $A$ and over $R$, after `let $A$ be an algebra over $R$`)")
   let k ← Elab.bindType v (kept.filter (!isProp ·)) (kept.filter isProp)
   let at_ : List Ty := kept.map (Ty.instPars [.tvar k])
   -- (a type over another: the notation between the two, `av` of a scalar and a vector, is
@@ -6730,8 +6742,32 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
         V.givesClass around (x.instPars [.par 0, tr, tm, tn])
   -- (the classes of the tensor product: those of the roles, without one that another gives,
   -- so that the type has one addition: a ring, not a ring and an additive group)
+  -- (and the role `tensor tower`: `M ⊗_R N` of a module `M` over `R` and over an algebra `A`
+  -- over `R` whose binder states that the scalars are compatible, a property of `M` over the
+  -- two (`a module $M$ over $A$ and over $R$ with compatible scalars`, Mathlib `IsScalarTower R
+  -- A M`), is a module over `A`: where one such `A` is stated and the classes that the role
+  -- needs of the five types are the article's, the type has the classes that it gives `T`)
+  let propsM : List Ty ← match tm with
+    | .tvar km => Elab.propsOf km
+    | _ => pure []
+  let towerRole : Option Nat := V.constIncl.findIdx? (· == w!"tensor tower")
+  let towerAs : List Ty := (propsM.filterMap fun p => match p.conApp with
+    | some (_, [r', a, m']) => if r' == tr && m' == tm && a != tr && a.bound then some a else none
+    | _ => none).eraseDups
+  let tower : Option (Nat × Ty) := match towerRole, towerAs with
+    | some c, [ta] =>
+      -- (of the second factor only what the tensor product asks: the ring itself is a module
+      -- over itself, `M ⊗_R R`, as in `Elab.tensorFactorsOk`)
+      if (((V.constNeeds.lookup c).getD []).filter fun x => !x.hasParAt 0 && !(tn == tr && x.hasParAt 3)).all fun x =>
+          V.givesClass (around ++ V.classesAt classes ta ++ propsM) (x.instPars [.par 0, tr, tm, tn, ta]) then
+        some (c, ta) else none
+    | _, _ => none
+  let onTower : List Ty := match tower with
+    | some (c, ta) => (((V.constNeeds.lookup c).getD []).filter fun x =>
+        x.hasParAt 0 && (x.conApp.map (·.1)) != some tc).map (Ty.instPars [.par 0, tr, tm, tn, ta])
+    | none => []
   let all := (ns.filter fun c => c.hasParAt 0 && (c.conApp.map (·.1)) != some tc).map
-    (Ty.instPars [.par 0, tr, tm, tn]) ++ extra.flatMap onT
+    (Ty.instPars [.par 0, tr, tm, tn]) ++ extra.flatMap onT ++ onTower
   let all := all.eraseDups
   let own : List Ty := all.filter fun x => !V.givesClass (all.filter (· != x)) x
   let cls : Ty := .tapp (.tapp (.tapp (.tapp (.tcon tc) tr) tm) tn) (.par 0)
@@ -6746,6 +6782,9 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
   Elab.ensureTensorEntries k
   let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [T])
   let stmt := extra.foldl (fun acc c => Tm.and acc (.constAt c [T, tr, tm, tn])) (.constAt cT [T, tr, tm, tn])
+  let stmt := match tower with
+    | some (c, ta) => Tm.and stmt (.constAt c [T, tr, tm, tn, ta])
+    | none => stmt
   pure (some ⟨name, .kind k, some (.lam (.kind k) .tt (says.foldr Tm.and stmt))⟩)
 
 /-- The binders of the tensor products that the formulas `ms` write and that the binders `known`

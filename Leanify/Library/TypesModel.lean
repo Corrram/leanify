@@ -7603,6 +7603,16 @@ noncomputable abbrev KTCoverEntropyOf {α : Type} [UniformSpace α] (T : α → 
 noncomputable abbrev KTCoverEntropyInfOf {α : Type} [UniformSpace α] (T : α → α) (F : Set α) : EReal := Dynamics.coverEntropyInf T F
 noncomputable abbrev KTRealLinGrowthSupOf (u : ℝ → ℝ) : EReal := LinearGrowth.linearGrowthSup (fun n : ℕ => ((u n : ℝ) : EReal))
 noncomputable abbrev KTRealLinGrowthInfOf (u : ℝ → ℝ) : EReal := LinearGrowth.linearGrowthInf (fun n : ℕ => ((u n : ℝ) : EReal))
+/-- The tensor product `T` of a module `M` over `R` and over an algebra `A` over `R` with compatible scalars
+(`IsScalarTower R A M`) and a module `N` over `R` is a module over `A`: its map to `M ⊗[R] N` is `A`-linear (Mathlib
+`TensorProduct.leftModule`, `a (m ⊗ n) = (a m) ⊗ n`, the module of `TensorProduct.AlgebraTensorModule`). -/
+abbrev TNIsTowerTensorOf {T R M N A : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    [Ring A] [Algebra R A] [Module A M] [IsScalarTower R A M] [AddCommGroup T] [Module R T] [Module A T]
+    [MNTensorOf R M N T] : Prop :=
+  ∀ (a : A) (t : T), MNTensorOf.toTP (R := R) (M := M) (N := N) (a • t) = a • MNTensorOf.toTP (R := R) (M := M) (N := N) t
+theorem TNtowerTensor_built {R M N A : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
+    [Ring A] [Algebra R A] [Module A M] [IsScalarTower R A M] :
+    TNIsTowerTensorOf (T := TensorProduct R M N) (R := R) (M := M) (N := N) (A := A) := fun _ _ => rfl
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

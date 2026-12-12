@@ -4350,6 +4350,7 @@ example : ∀ {α : Type} [(UniformSpace α)], ((α → α) → ((α → Prop) �
 example : ∀ {α : Type} [(UniformSpace α)], ((α → α) → ((α → Prop) → (EReal))) := @Leanify.Types.KTCoverEntropyInfOf
 example : ((ℝ → ℝ) → (EReal)) := Leanify.Types.KTRealLinGrowthSupOf
 example : ((ℝ → ℝ) → (EReal)) := Leanify.Types.KTRealLinGrowthInfOf
+example : ∀ {α : Type} {β : Type} {γ : Type} {α3 : Type} {α4 : Type} [(CommRing β)] [(AddCommGroup γ)] [((Module β) γ)] [(AddCommGroup α3)] [((Module β) α3)] [(Ring α4)] [((Algebra β) α4)] [((Module α4) γ)] [(((IsScalarTower β) α4) γ)] [(AddCommGroup α)] [((Module β) α)] [((Module α4) α)] [((((Leanify.Types.MNTensorOf β) γ) α3) α)], Prop := @Leanify.Types.TNIsTowerTensorOf
 example {α : Type}  : Type _ := Mul α
 example {α : Type}  : Type _ := One α
 example {α : Type} [One α] : α := 1
@@ -6408,6 +6409,8 @@ example {α : Type} [Leanify.Types.SmallCategory α] [CategoryTheory.MonoidalCat
 example {α : Type} [Leanify.Types.SmallCategory α] [CategoryTheory.MonoidalCategory α] : Type _ := Leanify.Types.VYRightDualStructuresOf α
 example {α : Type} [Leanify.Types.SmallCategory α] [CategoryTheory.MonoidalCategory α] : Type _ := Leanify.Types.VYExactPairingsOf α
 example {α : Type} [Leanify.Types.SmallCategory α] : Type _ := Leanify.Types.VYStructureMorphismsOf α
+example {α : Type} {β : Type} {γ : Type}  [Ring β] [CommRing γ] [Algebra γ β] [AddCommGroup α] [Module β α] [Module γ α] : Prop := IsScalarTower γ β α
+example {α : Type} {β : Type} {γ : Type}  [Ring β] [CommRing γ] [Algebra γ β] [AddCommGroup α] [Module β α] [Module γ α] [IsScalarTower γ β α] : True := trivial
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
 example : (RCLike ℝ) := inferInstance
@@ -6447,6 +6450,7 @@ example := @Leanify.Types.oyover_built
 example := @Leanify.Types.oyunder_built
 example := @Leanify.Types.oxarrow_built
 example := @Leanify.Types.oxsub_built
+example := @Leanify.Types.TNtowerTensor_built
 
 /-! ## `orthogonalpolynomials` -/
 

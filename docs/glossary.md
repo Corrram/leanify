@@ -3646,6 +3646,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | with bijective power map of exponent $x$ | of a commutative ring and a number `p`: `x ↦ x ^ p` is bijective (Mathlib `PerfectRing`) |
 | without solutions of the fermat equation of exponent $x$ | of a ring and a number `n`: `a ^ n + b ^ n ≠ c ^ n` for all nonzero `a`, `b`, `c` (Mathlib `FermatLastTheoremWith`) |
 | with only trivial solutions of the fermat equation of exponent $x$ | of a commutative ring and a number `n`: every solution of `a ^ n + b ^ n = c ^ n` with nonzero terms is a multiple of a solution in units (Mathlib `FermatLastTheoremWith'`) |
+| with compatible scalars | of a module over an algebra `A` over a commutative ring `R` and over `R` (`a module $M$ over $A$ and over $R$ with compatible scalars`: the algebra first, then its ring): the scalars of `R` act through `A`, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
 
 The reading binds a type by itself with the words below (no article can write a word with `@`):
 
@@ -4080,6 +4081,7 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.VYIsStableUnderComonoidOf` |  |
 | indexed | `Leanify.Types.VYLeftAdjointMateOf` |  |
 | indexed | `Leanify.Types.VYRightAdjointMateOf` |  |
+| tensor tower | `Leanify.Types.TNIsTowerTensorOf` | `Leanify.Types.TNtowerTensor_built` |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -8683,6 +8685,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | right dual structure | `Leanify.Types.VYRightDualStructuresOf` |  |  |
 | exact pairing | `Leanify.Types.VYExactPairingsOf` |  |  |
 | structure morphism | `Leanify.Types.VYStructureMorphismsOf` |  |  |
+| compatible scalars | `IsScalarTower` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

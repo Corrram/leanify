@@ -3466,6 +3466,12 @@ name = "GapSortKT5"
 srcDir = "tests"
 globs = ["GapSortKT5.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Modules with compatible scalars and their tensor products, batch TN.
+name = "GapTensorTN1"
+srcDir = "tests"
+globs = ["GapTensorTN1.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

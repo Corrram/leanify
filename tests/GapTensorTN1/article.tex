@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): A module over an algebra and over its ring with compatible scalars (a scalar tower), and the tensor product of such a module with a module over the ring as a module over the algebra (batch TN, 2026-12-10): the actions, the maps that are linear over the algebra.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Modules with compatible scalars and their tensor products, batch TN}
+
+\begin{lemma}\label{tntower}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars. Let $r\in R$, let $a\in A$ and let $m\in M$. Then $(ra)m=r(am)$.
+\end{lemma}
+
+\begin{lemma}\label{tntowerone}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars. Let $r\in R$, let $m\in M$ and let $e\in A$ with $e=1$. Then $rm=(re)m$.
+\end{lemma}
+
+\begin{lemma}\label{tncompat}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars. Then $M$ is compatible through $A$.
+\end{lemma}
+
+\begin{lemma}\label{tnmk}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars and let $N$ be a module over $R$. Let $a\in A$, let $m\in M$ and let $n\in N$. Then $a(m\otimes n)=(am)\otimes n$.
+\end{lemma}
+
+\begin{lemma}\label{tnsmuladd}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars and let $N$ be a module over $R$. Let $a\in A$ and let $s,t\in M\otimes_R N$. Then $a(s+t)=as+at$.
+\end{lemma}
+
+\begin{lemma}\label{tnsmulcomp}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars and let $N$ be a module over $R$. Let $r\in R$, let $a\in A$ and let $t\in M\otimes_R N$. Then $(ra)t=r(at)$.
+\end{lemma}
+
+\begin{lemma}\label{tnltensor}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars and let $N$ be a module over $R$. Let $Q$ be a module over $R$, let $g\colon N\to Q$ be a linear map, let $h\colon M\otimes_R N\to M\otimes_R Q$ be a map, let $a\in A$ and let $t\in M\otimes_R N$. If $h$ equals the left tensoring of $g$, then $h(at)=a\,h(t)$.
+\end{lemma}
+
+\begin{lemma}\label{tnrtensor}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars and let $N$ be a module over $R$. Let $P$ be a module over $A$ and over $R$ with compatible scalars, let $f\colon M\to P$ be a map, let $h\colon M\otimes_R N\to P\otimes_R N$ be a map, let $a\in A$ and let $t\in M\otimes_R N$. Suppose that $f(bm+p)=bf(m)+f(p)$ for every $b\in A$ and all $m,p\in M$. If $h$ equals the right tensoring of $f$, then $h(at)=a\,h(t)$.
+\end{lemma}
+
+\begin{lemma}\label{tnmap}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars and let $N$ be a module over $R$. Let $P$ be a module over $A$ and over $R$ with compatible scalars, let $Q$ be a module over $R$, let $f\colon M\to P$ and $g\colon N\to Q$ be maps, let $h\colon M\otimes_R N\to P\otimes_R Q$ be a map, let $a\in A$ and let $t\in M\otimes_R N$. Suppose that $g$ is linear and that $f(bm+p)=bf(m)+f(p)$ for every $b\in A$ and all $m,p\in M$. If $h$ equals the tensor product of the maps $f$ and $g$, then $h(at)=a\,h(t)$.
+\end{lemma}
+
+\begin{lemma}\label{tncongr}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars and let $N$ be a module over $R$. Let $P$ be a module over $A$ and over $R$ with compatible scalars, let $Q$ be a module over $R$, let $f\colon M\to P$ and $g\colon N\to Q$ be maps, let $h\colon M\otimes_R N\to P\otimes_R Q$ be a map. Suppose that $g$ is linear and that $f(bm+p)=bf(m)+f(p)$ for every $b\in A$ and all $m,p\in M$. Suppose that $f$ and $g$ are bijective. If $h$ equals the tensor product of the maps $f$ and $g$, then $h$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{tnrid}
+Let $R$ be a commutative ring, let $A$ be an algebra over $R$, let $M$ be a module over $A$ and over $R$ with compatible scalars. Let $a\in A$ and let $t\in M\otimes_R R$. Let $s$ be the right unit contraction of $t$. Then the right unit contraction of $at$ equals $as$.
+\end{lemma}
+
+\begin{lemma}\label{tnfield}
+Let $K$ be a field, let $L$ be an algebra over $K$, let $V$ be a vector space over $L$ and over $K$ with compatible scalars and let $W$ be a vector space over $K$. Let $x\in L$, let $v\in V$ and let $w\in W$. Then $x(v\otimes w)=(xv)\otimes w$.
+\end{lemma}
+
+\end{document}

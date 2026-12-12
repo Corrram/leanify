@@ -5378,7 +5378,8 @@ def classes : List TyCon := [
   { name := w!"left dual structure", lean := w!"Leanify.Types.VYLeftDualStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 184
   { name := w!"right dual structure", lean := w!"Leanify.Types.VYRightDualStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 185
   { name := w!"exact pairing", lean := w!"Leanify.Types.VYExactPairingsOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 186
-  { name := w!"structure morphism", lean := w!"Leanify.Types.VYStructureMorphismsOf", needs := [SegA4.K0 + 3] }  -- K0 + 187
+  { name := w!"structure morphism", lean := w!"Leanify.Types.VYStructureMorphismsOf", needs := [SegA4.K0 + 3] },  -- K0 + 187
+  { name := w!"compatible scalars", lean := w!"IsScalarTower", args := [.par 2, .par 1], needs := [35], argNeeds := [37], prop := true }  -- K0 + 188
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7997,7 +7998,8 @@ def table28 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ P) ⟶ SP ⟶ (.base 3), w!"\\operatorname{coverEntropy}", w!"Leanify.Types.KTCoverEntropyOf", [cls 144]),  -- C0 + 2571
   ((P ⟶ P) ⟶ SP ⟶ (.base 3), w!"\\operatorname{coverEntropyInf}", w!"Leanify.Types.KTCoverEntropyInfOf", [cls 144]),  -- C0 + 2572
   ((.real ⟶ .real) ⟶ (.base 3), w!"\\operatorname{linearGrowthSup}", w!"Leanify.Types.KTRealLinGrowthSupOf", []),  -- C0 + 2573
-  ((.real ⟶ .real) ⟶ (.base 3), w!"\\operatorname{linearGrowthInf}", w!"Leanify.Types.KTRealLinGrowthInfOf", [])]  -- C0 + 2574
+  ((.real ⟶ .real) ⟶ (.base 3), w!"\\operatorname{linearGrowthInf}", w!"Leanify.Types.KTRealLinGrowthInfOf", []),  -- C0 + 2574
+  (.prop, w!"\\operatorname{IsTowerTensor}", w!"Leanify.Types.TNIsTowerTensorOf", [cls 11 Q, cls 24 (.par 2), clsOver 35 Q (.par 2), cls 24 (.par 3), clsOver 35 Q (.par 3), cls 10 (.par 4), clsOver 37 Q (.par 4), clsOver 35 (.par 4) (.par 2), (.tapp (.tapp (.tapp (.tcon (K0 + 188)) (Q)) (.par 4)) (.par 2)), cls 24 P, clsOver 35 Q P, clsOver 35 (.par 4) P, (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))])]  -- C0 + 2575
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8415,7 +8417,8 @@ def roles : List (Nat × Codes) := [
   (C0 + 2476, w!"guard"),
   (C0 + 2477, w!"guard2"),
   (C0 + 2478, w!"guard"),
-  (C0 + 2479, w!"guard2")
+  (C0 + 2479, w!"guard2"),
+  (C0 + 2575, w!"tensor tower")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
@@ -8430,7 +8433,8 @@ def builtThms : List (Nat × Codes) := [
   (C0 + 2412, w!"Leanify.Types.oyover_built"),
   (C0 + 2413, w!"Leanify.Types.oyunder_built"),
   (C0 + 2433, w!"Leanify.Types.oxarrow_built"),
-  (C0 + 2434, w!"Leanify.Types.oxsub_built")
+  (C0 + 2434, w!"Leanify.Types.oxsub_built"),
+  (C0 + 2575, w!"Leanify.Types.TNtowerTensor_built")
 ]
 def kindsQN11 : List Noun := [
   kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
@@ -8556,6 +8560,10 @@ def kinds : List Noun := [
   kindOver phrase!"charted space" phrase!"charted spaces" [cls 13, clsOver (K0 + 0) Q] "over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`)",
   kind phrase!"quiver" phrase!"quivers" [K0 + 1] "a type of vertices with a type of arrows between every two (Mathlib `Quiver`)"
 ] ++ kindsQN11 ++ kindsQN31
+def kindModsTN11 : List Modifier := [
+  { phrase := phrase!"with compatible scalars", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (clsOver 35 (.par 2))) (.inst (.tapp (.tapp (.tapp (.tcon (K0 + 188)) (.par 2)) (.par 1)) (P)))),
+    doc := "of a module over an algebra `A` over a commutative ring `R` and over `R` (`a module $M$ over $A$ and over $R$ with compatible scalars`: the algebra first, then its ring): the scalars of `R` act through `A`, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`)" }]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
   kindRel phrase!"equivalent as a category to $v$" (C0 + 1012) "of two categories: there is an equivalence of categories between them, functors both ways whose composites are isomorphic to the identities (Mathlib `Nonempty (C ≌ D)`)",
@@ -8722,7 +8730,7 @@ def kindMods : List Modifier := [
     "of a ring and a number `n`: `a ^ n + b ^ n ≠ c ^ n` for all nonzero `a`, `b`, `c` (Mathlib `FermatLastTheoremWith`)",
   kindNum phrase!"with only trivial solutions of the Fermat equation of exponent $v$" (.app (.constAt (C0 + 5) [P]) (.loc 1))
     "of a commutative ring and a number `n`: every solution of `a ^ n + b ^ n = c ^ n` with nonzero terms is a multiple of a solution in units (Mathlib `FermatLastTheoremWith'`)"
-]
+] ++ kindModsTN11
 def nounsZ1 : List Noun := [
   { sing := phrase!"filter", plural := phrase!"filters", ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 750) a,
