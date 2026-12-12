@@ -7574,6 +7574,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | lower linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the lower limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthInf` in `EReal`) |
 | upper topological entropy of $a$ on $b$ | (α → α) → (α → Prop) → $[-\infty,\infty]$ | of a map `T` of a uniform space to itself and a set `F`: the topological entropy of `T` restricted to `F`, the supremum over the entourages of the upper exponential growth rate of the least size of a dynamical cover of `F` (Mathlib `Dynamics.coverEntropy`) |
 | lower topological entropy of $a$ on $b$ | (α → α) → (α → Prop) → $[-\infty,\infty]$ | of a map `T` of a uniform space to itself and a set `F`: the same with the lower exponential growth rate (Mathlib `Dynamics.coverEntropyInf`) |
+| reassociation of $a$ | α → β | of an element of the tensor product `(M ⊗ N) ⊗ P` of three modules over a commutative ring: its image in `M ⊗ (N ⊗ P)` under the linear isomorphism with `(m ⊗ n) ⊗ p ↦ m ⊗ (n ⊗ p)` (Mathlib `TensorProduct.assoc`); of an element of `M ⊗ (N ⊗ P)`, its image in `(M ⊗ N) ⊗ P` under the inverse |
+| reassociation of $a$ | β → α | of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `(M ⊗ N) ⊗ P` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ (m ⊗ n) ⊗ p` (Mathlib `(TensorProduct.assoc R M N P).symm`) |
+| left factor exchange of $a$ | α → β | of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `N ⊗ (M ⊗ P)` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ n ⊗ (m ⊗ p)` (Mathlib `TensorProduct.leftComm`) |
+| right factor exchange of $a$ | α → β | of an element of the tensor product `(M ⊗ N) ⊗ P` of three modules over a commutative ring: its image in `(M ⊗ P) ⊗ N` under the linear isomorphism with `(m ⊗ n) ⊗ p ↦ (m ⊗ p) ⊗ n` (Mathlib `TensorProduct.rightComm`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |

@@ -1436,6 +1436,37 @@ def ensureTensorEntries (k : Nat) : M Unit := do
     [[X, Y, r, mx, nx], [X, Y, r, mx, nx, my], [X, Y, r, mx, nx, ny], [X, Y, r, mx, nx, my, ny]]
   let tuples : List (List Ty) := [[T, r, m, n]] ++ others.flatMap fun (j, m', n') =>
     two T (.tvar j) m n m' n' ++ (if j == k then [] else two (.tvar j) T m' n' m n)
+  -- (tensor products of three modules: `X` a tensor product with the factors `M`, `N`, `P` in this
+  -- order, one of its two factors a tensor product `A` over the same ring (`(M ⊗ N) ⊗ P`, `A = M ⊗ N`,
+  -- or `M ⊗ (N ⊗ P)`, `A = N ⊗ P`), and a tensor product `Y` with a factor `B` that is a tensor
+  -- product over the same ring, at `[X, Y, R, M, N, P, A, B]`, with `k` as `X` or as `Y`: the entries
+  -- about three factors (`TensorProduct.assoc`, `leftComm`, `rightComm`) are read where their classes
+  -- fit)
+  let shapes (mx nx : Ty) : M (List (List Ty)) := do
+    let mut out : List (List Ty) := []
+    if let .tvar a := mx then
+      if let some (r', m', n') ← tensorOf a then
+        if r' == r then out := out ++ [[m', n', nx, mx]]
+    if let .tvar a := nx then
+      if let some (r', n', p') ← tensorOf a then
+        if r' == r then out := out ++ [[mx, n', p', nx]]
+    pure out
+  let inner (my ny : Ty) : M (List Ty) := do
+    let mut out : List Ty := []
+    for f in [my, ny] do
+      if let .tvar a := f then
+        if let some (r', _, _) ← tensorOf a then
+          if r' == r then out := out ++ [f]
+    pure out
+  let mut three : List (List Ty) := []
+  for (j, m', n') in others do
+    let pairs : List ((Nat × Ty × Ty) × (Nat × Ty × Ty)) :=
+      if j == k then [((k, m, n), (k, m, n))] else [((k, m, n), (j, m', n')), ((j, m', n'), (k, m, n))]
+    for ((x, mx, nx), (y, my, ny)) in pairs do
+      for sh in ← shapes mx nx do
+        for bb in ← inner my ny do
+          three := three ++ [[Ty.tvar x, Ty.tvar y, r] ++ sh ++ [bb]]
+  let tuples := tuples ++ three
   let st ← get
   let classes := st.tyVars.map (·.2)
   set { st with vocab := st.vocab.tensorsAt classes tc tuples.eraseDups }

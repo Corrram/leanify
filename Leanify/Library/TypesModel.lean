@@ -7613,6 +7613,23 @@ abbrev TNIsTowerTensorOf {T R M N A : Type} [CommRing R] [AddCommGroup M] [Modul
 theorem TNtowerTensor_built {R M N A : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N]
     [Ring A] [Algebra R A] [Module A M] [IsScalarTower R A M] :
     TNIsTowerTensorOf (T := TensorProduct R M N) (R := R) (M := M) (N := N) (A := A) := fun _ _ => rfl
+/-- The reassociation `(M ⊗ N) ⊗ P ≃ M ⊗ (N ⊗ P)`, `(m ⊗ n) ⊗ p ↦ m ⊗ (n ⊗ p)` (Mathlib `TensorProduct.assoc R M N P`), between
+the tensor products `X` of `A = M ⊗ N` and `P` and `Y` of `M` and `B = N ⊗ P`. -/
+noncomputable abbrev TNassocOf {X Y R M N P A B : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R M N A] [MNTensorOf R A P X] [MNTensorOf R N P B] [MNTensorOf R M B Y] (x : X) : Y :=
+  MNTensorOf.ofTP (R := R) (M := M) (N := B) (TensorProduct.map LinearMap.id (MNTensorOf.ofTP (R := R) (M := N) (N := P) (T := B))
+    (TensorProduct.assoc R M N P (TensorProduct.map (MNTensorOf.toTP (R := R) (M := M) (N := N) (T := A)) LinearMap.id (MNTensorOf.toTP (R := R) (M := A) (N := P) x))))
+/-- The inverse reassociation `M ⊗ (N ⊗ P) ≃ (M ⊗ N) ⊗ P`, `m ⊗ (n ⊗ p) ↦ (m ⊗ n) ⊗ p` (Mathlib `(TensorProduct.assoc R M N P).symm`). -/
+noncomputable abbrev TNassocInvOf {X Y R M N P A B : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R M N A] [MNTensorOf R A P X] [MNTensorOf R N P B] [MNTensorOf R M B Y] (y : Y) : X :=
+  MNTensorOf.ofTP (R := R) (M := A) (N := P) (TensorProduct.map (MNTensorOf.ofTP (R := R) (M := M) (N := N) (T := A)) LinearMap.id
+    ((TensorProduct.assoc R M N P).symm (TensorProduct.map LinearMap.id (MNTensorOf.toTP (R := R) (M := N) (N := P) (T := B)) (MNTensorOf.toTP (R := R) (M := M) (N := B) y))))
+/-- The left factor exchange `M ⊗ (N ⊗ P) ≃ N ⊗ (M ⊗ P)`, `m ⊗ (n ⊗ p) ↦ n ⊗ (m ⊗ p)` (Mathlib `TensorProduct.leftComm R M N P`). -/
+noncomputable abbrev TNleftCommOf {X Y R M N P A B : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R N P A] [MNTensorOf R M A X] [MNTensorOf R M P B] [MNTensorOf R N B Y] (x : X) : Y :=
+  MNTensorOf.ofTP (R := R) (M := N) (N := B) (TensorProduct.map LinearMap.id (MNTensorOf.ofTP (R := R) (M := M) (N := P) (T := B))
+    (TensorProduct.leftComm R M N P (TensorProduct.map LinearMap.id (MNTensorOf.toTP (R := R) (M := N) (N := P) (T := A)) (MNTensorOf.toTP (R := R) (M := M) (N := A) x))))
+/-- The right factor exchange `(M ⊗ N) ⊗ P ≃ (M ⊗ P) ⊗ N`, `(m ⊗ n) ⊗ p ↦ (m ⊗ p) ⊗ n` (Mathlib `TensorProduct.rightComm R M N P`). -/
+noncomputable abbrev TNrightCommOf {X Y R M N P A B : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup P] [Module R P] [AddCommGroup A] [Module R A] [AddCommGroup B] [Module R B] [AddCommGroup X] [Module R X] [AddCommGroup Y] [Module R Y] [MNTensorOf R M N A] [MNTensorOf R A P X] [MNTensorOf R M P B] [MNTensorOf R B N Y] (x : X) : Y :=
+  MNTensorOf.ofTP (R := R) (M := B) (N := N) (TensorProduct.map (MNTensorOf.ofTP (R := R) (M := M) (N := P) (T := B)) LinearMap.id
+    (TensorProduct.rightComm R M N P (TensorProduct.map (MNTensorOf.toTP (R := R) (M := M) (N := N) (T := A)) LinearMap.id (MNTensorOf.toTP (R := R) (M := A) (N := P) x))))
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
