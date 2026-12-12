@@ -1,34 +1,34 @@
-tests/GapStructures/article.tex:18:65: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{ConditionallyCompleteLattice}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\wedge z\le y)
-tests/GapStructures/article.tex:22:55: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedDivisionRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \lVert y\,z\rVert=\lVert y\rVert\,\lVert z\rVert)
-tests/GapStructures/article.tex:26:57: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNormedRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \lVert y\,z\rVert\le \lVert y\rVert\,\lVert z\rVert)
-tests/GapStructures/article.tex:30:58: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SeminormedAddGroup}(X)\Rightarrow (\forall y\in X,\ \lVert -y\rVert=\lVert y\rVert)
-tests/GapStructures/article.tex:34:61: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{EMetricSpace}(X)\Rightarrow (\forall y\in X\to \mathrm{Prop},\ \operatorname{Closed}(\operatorname{cl}(y)))
-tests/GapStructures/article.tex:38:48: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{MulZeroClass}(X)\Rightarrow (\forall y\in X,\ 0\,y=0)
-tests/GapStructures/article.tex:42:55: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{MulZeroOneClass}(X)\Rightarrow (\forall y\in X,\ y\,1=y)
-tests/GapStructures/article.tex:46:64: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{DivisionSemiring}(X)\Rightarrow (\forall y\in X,\ \neg (y=0)\Rightarrow y\,y^{-1}=1)
-tests/GapStructures/article.tex:50:56: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y+z+s=y+(z+s))
-tests/GapStructures/article.tex:54:66: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{AddCommSemigroup}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y+z=z+y)
-tests/GapStructures/article.tex:58:50: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{DivisionMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ (y\,z)^{-1}=z^{-1}\,y^{-1})
-tests/GapStructures/article.tex:62:51: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{SubtractionMonoid}(X)\Rightarrow (\forall y\in X,\ --y=y)
-tests/GapStructures/article.tex:66:62: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{GeneralizedBooleanAlgebra}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\wedge z\le y)
-tests/GapStructures/article.tex:70:40: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{Order.Frame}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le y\vee z)
-tests/GapStructures/article.tex:74:53: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{CoheytingAlgebra}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\wedge z\le z)
-tests/GapStructures/article.tex:78:91: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{OmegaCompletePartialOrder}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\land z\le y\Rightarrow y=z)
-tests/GapStructures/article.tex:82:58: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{AddMonoidWithOne}(X)\Rightarrow (\forall y\in X,\ y+0=y)
-tests/GapStructures/article.tex:86:57: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{AddGroupWithOne}(X)\Rightarrow (\forall y\in X,\ y-y=0)
-tests/GapStructures/article.tex:90:43: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\land \operatorname{FloorRing}(X)\Rightarrow (\forall y\in X,\ \lfloor y\rfloor\le \lceil y\rceil)
-tests/GapStructures/article.tex:94:43: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\land \operatorname{FloorRing}(X)\Rightarrow (\forall y\in X,\ 0\le \operatorname{fract}(y))
-tests/GapStructures/article.tex:98:47: info: claim 20: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedRing}(X)\land \operatorname{FloorSemiring}(X)\Rightarrow (\forall y\in X,\ y\,1=y)
-tests/GapStructures/article.tex:102:80: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{LinearOrderedCommMonoidWithZero}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)
-tests/GapStructures/article.tex:106:79: info: claim 22: \forall X\in \mathrm{Type},\ \operatorname{LinearOrderedCommGroupWithZero}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le z\lor z\le y)
-tests/GapStructures/article.tex:110:53: info: claim 23: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\land \operatorname{StarAddMonoid}(X)\Rightarrow (\forall y\in X,\ 0+y=y)
-tests/GapStructures/article.tex:114:50: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{StarOrderedRing}(X)\Rightarrow (\forall y\in X,\ 0\le y^{*}\,y)
-tests/GapStructures/article.tex:118:70: info: claim 25: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\land \operatorname{CanonicallyOrderedAdd}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\le y+z)
+tests/GapStructures/article.tex:18:65: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{ConditionallyCompleteLattice}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\wedge z\le y
+tests/GapStructures/article.tex:22:55: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedDivisionRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \lVert y\,z\rVert=\lVert y\rVert\,\lVert z\rVert
+tests/GapStructures/article.tex:26:57: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNormedRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \lVert y\,z\rVert\le \lVert y\rVert\,\lVert z\rVert
+tests/GapStructures/article.tex:30:58: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SeminormedAddGroup}(X)\Rightarrow \forall y\in X,\ \lVert -y\rVert=\lVert y\rVert
+tests/GapStructures/article.tex:34:61: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{EMetricSpace}(X)\Rightarrow \forall y\in X\to \mathrm{Prop},\ \operatorname{Closed}(\operatorname{cl}(y))
+tests/GapStructures/article.tex:38:48: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{MulZeroClass}(X)\Rightarrow \forall y\in X,\ 0\,y=0
+tests/GapStructures/article.tex:42:55: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{MulZeroOneClass}(X)\Rightarrow \forall y\in X,\ y\,1=y
+tests/GapStructures/article.tex:46:64: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{DivisionSemiring}(X)\Rightarrow \forall y\in X\text{ with }\neg (y=0),\ y\,y^{-1}=1
+tests/GapStructures/article.tex:50:56: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y+z+s=y+(z+s)
+tests/GapStructures/article.tex:54:66: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{AddCommSemigroup}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y+z=z+y
+tests/GapStructures/article.tex:58:50: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{DivisionMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ (y\,z)^{-1}=z^{-1}\,y^{-1}
+tests/GapStructures/article.tex:62:51: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{SubtractionMonoid}(X)\Rightarrow \forall y\in X,\ --y=y
+tests/GapStructures/article.tex:66:62: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{GeneralizedBooleanAlgebra}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\wedge z\le y
+tests/GapStructures/article.tex:70:40: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{Order.Frame}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\le y\vee z
+tests/GapStructures/article.tex:74:53: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{CoheytingAlgebra}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\wedge z\le z
+tests/GapStructures/article.tex:78:91: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{OmegaCompletePartialOrder}(X)\Rightarrow \forall y\in X,\ \forall z\in X\text{ with }y\le z\land z\le y,\ y=z
+tests/GapStructures/article.tex:82:58: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{AddMonoidWithOne}(X)\Rightarrow \forall y\in X,\ y+0=y
+tests/GapStructures/article.tex:86:57: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{AddGroupWithOne}(X)\Rightarrow \forall y\in X,\ y-y=0
+tests/GapStructures/article.tex:90:43: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\land \operatorname{FloorRing}(X)\Rightarrow \forall y\in X,\ \lfloor y\rfloor\le \lceil y\rceil
+tests/GapStructures/article.tex:94:43: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\land \operatorname{FloorRing}(X)\Rightarrow \forall y\in X,\ 0\le \operatorname{fract}(y)
+tests/GapStructures/article.tex:98:47: info: claim 20: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedRing}(X)\land \operatorname{FloorSemiring}(X)\Rightarrow \forall y\in X,\ y\,1=y
+tests/GapStructures/article.tex:102:80: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{LinearOrderedCommMonoidWithZero}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z=z\,y
+tests/GapStructures/article.tex:106:79: info: claim 22: \forall X\in \mathrm{Type},\ \operatorname{LinearOrderedCommGroupWithZero}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\le z\lor z\le y
+tests/GapStructures/article.tex:110:53: info: claim 23: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\land \operatorname{StarAddMonoid}(X)\Rightarrow \forall y\in X,\ 0+y=y
+tests/GapStructures/article.tex:114:50: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{StarOrderedRing}(X)\Rightarrow \forall y\in X,\ 0\le y^{*}\,y
+tests/GapStructures/article.tex:118:70: info: claim 25: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\land \operatorname{CanonicallyOrderedAdd}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\le y+z
 tests/GapStructures/article.tex:122:43: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{T2Space}(X)\Rightarrow \operatorname{R1Space}(X)
 tests/GapStructures/article.tex:126:44: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{TopologicalSpace.MetrizableSpace}(X)\Rightarrow \operatorname{TopologicalSpace.PseudoMetrizableSpace}(X)
-tests/GapStructures/article.tex:130:84: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{CompactIccSpace}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \operatorname{Compact}([y, z]))
-tests/GapStructures/article.tex:134:82: info: claim 29: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\land \operatorname{Coalgebra}(X)(Y)\Rightarrow (\forall z\in Y,\ z+0=z))
-tests/GapStructures/article.tex:138:82: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Bialgebra}(X)(Y)\Rightarrow (\forall z\in Y,\ z\,1=z))
+tests/GapStructures/article.tex:130:84: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{CompactIccSpace}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \operatorname{Compact}([y, z])
+tests/GapStructures/article.tex:134:82: info: claim 29: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\land \operatorname{Coalgebra}(X)(Y)\Rightarrow \forall z\in Y,\ z+0=z
+tests/GapStructures/article.tex:138:82: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Bialgebra}(X)(Y)\Rightarrow \forall z\in Y,\ z\,1=z
 tests/GapStructures/article.tex: 0 definitions, 31 claims
   results: 64 compiled, 0 failed, 0 prose (of 64)
   all: 64 compiled, 0 failed, 0 prose (of 64)

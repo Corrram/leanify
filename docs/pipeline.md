@@ -184,6 +184,14 @@ with the status of every sentence:
 Selecting a marker shows the sentence's formal reading, its Lean statement, its
 definedness condition, its premises and its justification.
 
+`reader/pages.mjs` writes the pages of an article into one folder, and
+`leanify reader` (`reader/build.mjs`) is the command for it: the reader, the
+Lean version (`reader/lean-version.mjs`: every definition and claim as Lean
+states it, under the headings of the article) and the guide to checking the
+certificate on one's own machine (`reader/verify-guide.mjs`). All three are
+generated from the article, its report and its Lean files; none of their text
+is written for one article.
+
 ## Trust boundary
 
 The kernel checks the compilation of the file, the identity of the readable

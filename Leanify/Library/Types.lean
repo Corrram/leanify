@@ -5378,7 +5378,10 @@ def classes : List TyCon := [
   { name := w!"left dual structure", lean := w!"Leanify.Types.VYLeftDualStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 184
   { name := w!"right dual structure", lean := w!"Leanify.Types.VYRightDualStructuresOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 185
   { name := w!"exact pairing", lean := w!"Leanify.Types.VYExactPairingsOf", needs := [SegA4.K0 + 3, SegA4.K0 + 7] },  -- K0 + 186
-  { name := w!"structure morphism", lean := w!"Leanify.Types.VYStructureMorphismsOf", needs := [SegA4.K0 + 3] }  -- K0 + 187
+  { name := w!"structure morphism", lean := w!"Leanify.Types.VYStructureMorphismsOf", needs := [SegA4.K0 + 3] },  -- K0 + 187
+  { name := w!"compatible scalars", lean := w!"IsScalarTower", args := [.par 2, .par 1], needs := [35], argNeeds := [37], prop := true },  -- K0 + 188
+  { name := w!"type with a point adjoined", lean := w!"Option" },  -- K0 + 189
+  { name := w!"chain complex", lean := w!"Leanify.Types.HCChainComplexOf", needs := [SegA4.K0 + 3, SegA4.K0 + 5] }  -- K0 + 190
 ]
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
@@ -7997,8 +8000,191 @@ def table28 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ P) ⟶ SP ⟶ (.base 3), w!"\\operatorname{coverEntropy}", w!"Leanify.Types.KTCoverEntropyOf", [cls 144]),  -- C0 + 2571
   ((P ⟶ P) ⟶ SP ⟶ (.base 3), w!"\\operatorname{coverEntropyInf}", w!"Leanify.Types.KTCoverEntropyInfOf", [cls 144]),  -- C0 + 2572
   ((.real ⟶ .real) ⟶ (.base 3), w!"\\operatorname{linearGrowthSup}", w!"Leanify.Types.KTRealLinGrowthSupOf", []),  -- C0 + 2573
-  ((.real ⟶ .real) ⟶ (.base 3), w!"\\operatorname{linearGrowthInf}", w!"Leanify.Types.KTRealLinGrowthInfOf", [])]  -- C0 + 2574
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28
+  ((.real ⟶ .real) ⟶ (.base 3), w!"\\operatorname{linearGrowthInf}", w!"Leanify.Types.KTRealLinGrowthInfOf", []),  -- C0 + 2574
+  (.prop, w!"\\operatorname{IsTowerTensor}", w!"Leanify.Types.TNIsTowerTensorOf", [cls 11 Q, cls 24 (.par 2), clsOver 35 Q (.par 2), cls 24 (.par 3), clsOver 35 Q (.par 3), cls 10 (.par 4), clsOver 37 Q (.par 4), clsOver 35 (.par 4) (.par 2), (.tapp (.tapp (.tapp (.tcon (K0 + 188)) (Q)) (.par 4)) (.par 2)), cls 24 P, clsOver 35 Q P, clsOver 35 (.par 4) P, (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (Q)) (.par 2)) (.par 3)) (P))]),  -- C0 + 2575
+  (P ⟶ Q, w!"\\operatorname{assoc}", w!"Leanify.Types.TNassocOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 6)) (.par 5)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 7)) (Q))]),  -- C0 + 2576
+  (Q ⟶ P, w!"\\operatorname{assocInv}", w!"Leanify.Types.TNassocInvOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 6)) (.par 5)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 7)) (Q))]),  -- C0 + 2577
+  (P ⟶ Q, w!"\\operatorname{leftComm}", w!"Leanify.Types.TNleftCommOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 5)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 6)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 4)) (.par 7)) (Q))]),  -- C0 + 2578
+  (P ⟶ Q, w!"\\operatorname{rightComm}", w!"Leanify.Types.TNrightCommOf", [cls 11 (.par 2), cls 24 (.par 3), clsOver 35 (.par 2) (.par 3), cls 24 (.par 4), clsOver 35 (.par 2) (.par 4), cls 24 (.par 5), clsOver 35 (.par 2) (.par 5), cls 24 (.par 6), clsOver 35 (.par 2) (.par 6), cls 24 (.par 7), clsOver 35 (.par 2) (.par 7), cls 24 (P), clsOver 35 (.par 2) (P), cls 24 (Q), clsOver 35 (.par 2) (Q), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 4)) (.par 6)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 6)) (.par 5)) (P)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 3)) (.par 5)) (.par 7)), (.tapp (.tapp (.tapp (.tapp (.tcon (K0 + 160)) (.par 2)) (.par 7)) (.par 4)) (Q))]),  -- C0 + 2579
+  (.real ⟶ SP ⟶ .prop, w!"\\operatorname{decodeDefined}", w!"Leanify.Types.OPDecodeDefinedOf", [cls (SegA2.K0 + 1)]),  -- C0 + 2580
+  (.real ⟶ SP ⟶ P, w!"\\operatorname{decode}", w!"Leanify.Types.OPDecodeOf", [cls (SegA2.K0 + 1), cls 20]),  -- C0 + 2581
+  (.real ⟶ SP ⟶ .prop, w!"\\operatorname{decode₂Defined}", w!"Leanify.Types.OPDecode2DefinedOf", [cls (SegA2.K0 + 1)]),  -- C0 + 2582
+  (.real ⟶ SP ⟶ P, w!"\\operatorname{decode₂}", w!"Leanify.Types.OPDecode2Of", [cls (SegA2.K0 + 1), cls 20]),  -- C0 + 2583
+  ((cls (K0 + 148) (P)) ⟶ .prop, w!"\\operatorname{ListNonempty}", w!"Leanify.Types.OPListNonemptyOf", []),  -- C0 + 2584
+  ((cls (K0 + 148) (P)) ⟶ PQ ⟶ P, w!"\\operatorname{List.argmax}", w!"Leanify.Types.OPListMaxEntryOf", [cls 20, cls 32 Q]),  -- C0 + 2585
+  ((cls (K0 + 148) (P)) ⟶ PQ ⟶ P, w!"\\operatorname{List.argmin}", w!"Leanify.Types.OPListMinEntryOf", [cls 20, cls 32 Q]),  -- C0 + 2586
+  (.real ⟶ .prop, w!"\\operatorname{minSqFacDefined}", w!"Leanify.Types.OPMinSqFacDefinedOf", []),  -- C0 + 2587
+  (.real ⟶ .real, w!"\\operatorname{minSqFac}", w!"Leanify.Types.OPMinSqFacOf", []),  -- C0 + 2588
+  (PQ ⟶ Q ⟶ .prop, w!"\\operatorname{partialInvDefined}", w!"Leanify.Types.OPPartialInvDefinedOf", []),  -- C0 + 2589
+  (PQ ⟶ Q ⟶ P, w!"\\operatorname{partialInv}", w!"Leanify.Types.OPPartialInvOf", [cls 20]),  -- C0 + 2590
+  ((cls (K0 + 149) (P)) ⟶ SP ⟶ .prop, w!"\\operatorname{findDefined}", w!"Leanify.Types.OPFindDefinedOf", []),  -- C0 + 2591
+  ((cls (K0 + 149) (P)) ⟶ SP ⟶ P, w!"\\operatorname{Multiset.find?}", w!"Leanify.Types.OPFindOf", [cls 20]),  -- C0 + 2592
+  (PQ ⟶ SQ ⟶ (Q ⟶ P) ⟶ .prop, w!"\\operatorname{IsPartialInv}", w!"Leanify.Types.OPIsPartialInvOf", [])]  -- C0 + 2593
+def table29 : List (Ty × Codes × Codes × List Ty) := [
+  ((cls (K0 + 149) (P)) ⟶ PQ ⟶ SP ⟶ (cls (K0 + 149) (Q)), w!"\\operatorname{Multiset.filterMap}", w!"Leanify.Types.OPFilterMapOf", []),  -- C0 + 2594
+  (P ⟶ (cls (K0 + 189) (P)), w!"\\operatorname{Option.some}", w!"Leanify.Types.OPOptionSomeOf", []),  -- C0 + 2595
+  (SP ⟶ (cls (K0 + 189) (P)), w!"\\operatorname{Option.none}", w!"Leanify.Types.OPOptionNoneOf", []),  -- C0 + 2596
+  ((cls (K0 + 189) (P)) ⟶ PQ ⟶ (cls (K0 + 189) (Q)), w!"\\operatorname{Option.map}", w!"Leanify.Types.OPOptionMapOf", []),  -- C0 + 2597
+  (cls (SegA4.K0 + 3) (cls (K0 + 151) (P)), w!"\\operatorname{CochainComplexCategory}", w!"Leanify.Types.HCCochainCat", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2598
+  (cls (SegA4.K0 + 5) (cls (K0 + 151) (P)), w!"\\operatorname{CochainComplexZeroMorphisms}", w!"Leanify.Types.HCCochainZero", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2599
+  (cls (SegA4.K0 + 3) (cls (K0 + 190) (P)), w!"\\operatorname{ChainComplexCategory}", w!"Leanify.Types.HCChainCat", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2600
+  (cls (SegA4.K0 + 5) (cls (K0 + 190) (P)), w!"\\operatorname{ChainComplexZeroMorphisms}", w!"Leanify.Types.HCChainZero", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2601
+  (cls (K0 + 190) (P) ⟶ .real ⟶ P, w!"\\operatorname{X}", w!"Leanify.Types.HCChainObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2602
+  (cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{d}", w!"Leanify.Types.HCChainDiffOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2603
+  (cls (K0 + 190) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{ExactAt}", w!"Leanify.Types.HCChainExactAtOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2604
+  (cls (K0 + 190) (P) ⟶ .prop, w!"\\operatorname{Acyclic}", w!"Leanify.Types.HCChainAcyclicOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2605
+  (cls (K0 + 151) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{HasHomology}", w!"Leanify.Types.HCCochainHasHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2606
+  (cls (K0 + 151) (P) ⟶ .real ⟶ P, w!"\\operatorname{homology}", w!"Leanify.Types.HCCochainHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2607
+  (cls (K0 + 151) (P) ⟶ .real ⟶ P, w!"\\operatorname{cycles}", w!"Leanify.Types.HCCochainCyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2608
+  (cls (K0 + 151) (P) ⟶ .real ⟶ P, w!"\\operatorname{opcycles}", w!"Leanify.Types.HCCochainOpcyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2609
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{homologyπ}", w!"Leanify.Types.HCCochainHomologyProjectionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2610
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{homologyι}", w!"Leanify.Types.HCCochainHomologyInclusionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2611
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{iCycles}", w!"Leanify.Types.HCCochainCyclesInclusionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2612
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{pOpcycles}", w!"Leanify.Types.HCCochainOpcyclesProjectionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2613
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{toCycles}", w!"Leanify.Types.HCCochainToCyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2614
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{fromOpcycles}", w!"Leanify.Types.HCCochainFromOpcyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2615
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{f}", w!"Leanify.Types.HCCochainComponentOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2616
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ .prop, w!"\\operatorname{HasHomology_2}", w!"Leanify.Types.HCCochainBothHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2617
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{homologyMap}", w!"Leanify.Types.HCCochainHomologyMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2618
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{cyclesMap}", w!"Leanify.Types.HCCochainCyclesMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2619
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{opcyclesMap}", w!"Leanify.Types.HCCochainOpcyclesMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2620
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ .prop, w!"\\operatorname{QuasiIsoAt}", w!"Leanify.Types.HCCochainQuasiIsoAtOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2621
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{QuasiIso}", w!"Leanify.Types.HCCochainQuasiIsoOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2622
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{Homotopic}", w!"Leanify.Types.HCCochainHomotopicOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2623
+  (P ⟶ .real ⟶ cls (K0 + 151) (P), w!"\\operatorname{single}", w!"Leanify.Types.HCCochainSingleOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2624
+  (cls (K0 + 190) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{HasHomology}", w!"Leanify.Types.HCChainHasHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2625
+  (cls (K0 + 190) (P) ⟶ .real ⟶ P, w!"\\operatorname{homology}", w!"Leanify.Types.HCChainHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2626
+  (cls (K0 + 190) (P) ⟶ .real ⟶ P, w!"\\operatorname{cycles}", w!"Leanify.Types.HCChainCyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2627
+  (cls (K0 + 190) (P) ⟶ .real ⟶ P, w!"\\operatorname{opcycles}", w!"Leanify.Types.HCChainOpcyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2628
+  (cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{homologyπ}", w!"Leanify.Types.HCChainHomologyProjectionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2629
+  (cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{homologyι}", w!"Leanify.Types.HCChainHomologyInclusionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2630
+  (cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{iCycles}", w!"Leanify.Types.HCChainCyclesInclusionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2631
+  (cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{pOpcycles}", w!"Leanify.Types.HCChainOpcyclesProjectionOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2632
+  (cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{toCycles}", w!"Leanify.Types.HCChainToCyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2633
+  (cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{fromOpcycles}", w!"Leanify.Types.HCChainFromOpcyclesOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2634
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{f}", w!"Leanify.Types.HCChainComponentOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2635
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ .prop, w!"\\operatorname{HasHomology_2}", w!"Leanify.Types.HCChainBothHomologyOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2636
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{homologyMap}", w!"Leanify.Types.HCChainHomologyMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2637
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{cyclesMap}", w!"Leanify.Types.HCChainCyclesMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2638
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{opcyclesMap}", w!"Leanify.Types.HCChainOpcyclesMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2639
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ .prop, w!"\\operatorname{QuasiIsoAt}", w!"Leanify.Types.HCChainQuasiIsoAtOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2640
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{QuasiIso}", w!"Leanify.Types.HCChainQuasiIsoOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2641
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{Homotopic}", w!"Leanify.Types.HCChainHomotopicOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2642
+  (P ⟶ .real ⟶ cls (K0 + 190) (P), w!"\\operatorname{single}", w!"Leanify.Types.HCChainSingleOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2643
+  (cls (K0 + 151) (P) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (K0 + 151) (Q), w!"\\operatorname{mapHomologicalComplex}", w!"Leanify.Types.HCCochainMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) P, cls (SegA4.K0 + 5) Q]),  -- C0 + 2644
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{HasHomotopyCofiber}", w!"Leanify.Types.HCCochainHasCofiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2645
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), w!"\\operatorname{homotopyCofiber}", w!"Leanify.Types.HCCochainCofiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2646
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{inr}", w!"Leanify.Types.HCCochainCofiberInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2647
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{homotopyEquivalences}", w!"Leanify.Types.HCCochainHomotopyEquivOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2648
+  (cls (K0 + 190) (P) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (K0 + 190) (Q), w!"\\operatorname{mapHomologicalComplex}", w!"Leanify.Types.HCChainMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) P, cls (SegA4.K0 + 5) Q]),  -- C0 + 2649
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{HasHomotopyCofiber}", w!"Leanify.Types.HCChainHasCofiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2650
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (K0 + 190) (P), w!"\\operatorname{homotopyCofiber}", w!"Leanify.Types.HCChainCofiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2651
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{inr}", w!"Leanify.Types.HCChainCofiberInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2652
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{homotopyEquivalences}", w!"Leanify.Types.HCChainHomotopyEquivOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2653
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), w!"\\operatorname{mappingCone}", w!"Leanify.Types.HCMappingConeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2654
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{inr}", w!"Leanify.Types.HCMappingConeInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2655
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (K0 + 151) (P), w!"\\operatorname{shift}", w!"Leanify.Types.HCShiftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2656
+  (cls (K0 + 151) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{IsStrictlyGE}", w!"Leanify.Types.HCStrictlyGEOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2657
+  (cls (K0 + 151) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{IsStrictlyLE}", w!"Leanify.Types.HCStrictlyLEOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2658
+  (cls (K0 + 151) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{IsGE}", w!"Leanify.Types.HCGEOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2659
+  (cls (K0 + 151) (P) ⟶ .real ⟶ .prop, w!"\\operatorname{IsLE}", w!"Leanify.Types.HCLEOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2660
+  (cls (K0 + 151) (P) ⟶ .prop, w!"\\operatorname{plus}", w!"Leanify.Types.HCPlusOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 5) (P)]),  -- C0 + 2661
+  ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{PreservesZeroMorphisms_2}", w!"Leanify.Types.HDBiZeroOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2662
+  (cls (K0 + 151) (Q) ⟶ cls (K0 + 151) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{HasMapBifunctor}", w!"Leanify.Types.HDCochainHasTotalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2663
+  (cls (K0 + 151) (Q) ⟶ cls (K0 + 151) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ cls (K0 + 151) ((.par 2)), w!"\\operatorname{mapBifunctor}", w!"Leanify.Types.HDCochainTotalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2664
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (Q)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{HasMapBifunctor_2}", w!"Leanify.Types.HDCochainHasTotalMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2665
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (Q)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) ((.par 2))), w!"\\operatorname{mapBifunctorMap}", w!"Leanify.Types.HDCochainTotalMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2666
+  (cls (K0 + 151) (Q) ⟶ cls (K0 + 151) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .real ⟶ .real ⟶ cls (SegA4.K0 + 4) ((.par 2)), w!"\\operatorname{ιMapBifunctor}", w!"Leanify.Types.HDCochainTotalIncOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2667
+  (cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P) ⟶ .prop, w!"\\operatorname{HasTensor}", w!"Leanify.Types.HDCochainHasTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2668
+  (cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P), w!"\\operatorname{tensorObj}", w!"Leanify.Types.HDCochainTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2669
+  (cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P) ⟶ .real ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{ιTensorObj}", w!"Leanify.Types.HDCochainTensorIncOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2670
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{HasTensor_2}", w!"Leanify.Types.HDCochainHasTensorMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2671
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{tensorHom}", w!"Leanify.Types.HDCochainTensorMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2672
+  (cls (K0 + 190) (Q) ⟶ cls (K0 + 190) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{HasMapBifunctor}", w!"Leanify.Types.HDChainHasTotalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2673
+  (cls (K0 + 190) (Q) ⟶ cls (K0 + 190) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ cls (K0 + 190) ((.par 2)), w!"\\operatorname{mapBifunctor}", w!"Leanify.Types.HDChainTotalOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2674
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (Q)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .prop, w!"\\operatorname{HasMapBifunctor_2}", w!"Leanify.Types.HDChainHasTotalMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2675
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (Q)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) ((.par 2))), w!"\\operatorname{mapBifunctorMap}", w!"Leanify.Types.HDChainTotalMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2676
+  (cls (K0 + 190) (Q) ⟶ cls (K0 + 190) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .real ⟶ .real ⟶ cls (SegA4.K0 + 4) ((.par 2)), w!"\\operatorname{ιMapBifunctor}", w!"Leanify.Types.HDChainTotalIncOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 3) ((.par 2)), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) ((.par 2))) (P), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 6) ((.par 2))]),  -- C0 + 2677
+  (cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P) ⟶ .prop, w!"\\operatorname{HasTensor}", w!"Leanify.Types.HDChainHasTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2678
+  (cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P), w!"\\operatorname{tensorObj}", w!"Leanify.Types.HDChainTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2679
+  (cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P) ⟶ .real ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{ιTensorObj}", w!"Leanify.Types.HDChainTensorIncOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2680
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{HasTensor_2}", w!"Leanify.Types.HDChainHasTensorMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2681
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{tensorHom}", w!"Leanify.Types.HDChainTensorMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 38) (P), cls (SegA4.K0 + 9) (P)]),  -- C0 + 2682
+  (cls (K0 + 151) (P) ⟶ .prop, w!"\\operatorname{HasCylinder}", w!"Leanify.Types.HDCochainHasCylinderOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2683
+  (cls (K0 + 151) (P) ⟶ .prop, w!"\\operatorname{HasPathObject}", w!"Leanify.Types.HDCochainHasPathObjectOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2684
+  (cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P), w!"\\operatorname{cylinder}", w!"Leanify.Types.HDCochainCylinderOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2685
+  (cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P), w!"\\operatorname{pathObject}", w!"Leanify.Types.HDCochainPathObjectOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2686
+  (cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{ι₀}", w!"Leanify.Types.HDCochainCylinderInlOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2687
+  (cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{ι₁}", w!"Leanify.Types.HDCochainCylinderInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2688
+  (cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{π}", w!"Leanify.Types.HDCochainCylinderProjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2689
+  (cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{π₀}", w!"Leanify.Types.HDCochainPathFstOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2690
+  (cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{π₁}", w!"Leanify.Types.HDCochainPathSndOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2691
+  (cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{ι}", w!"Leanify.Types.HDCochainPathIncOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2692
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .prop, w!"\\operatorname{HasHomotopyFiber}", w!"Leanify.Types.HDCochainHasFiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)])]  -- C0 + 2693
+def table30 : List (Ty × Codes × Codes × List Ty) := [
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), w!"\\operatorname{homotopyFiber}", w!"Leanify.Types.HDCochainFiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2694
+  (cls (K0 + 190) (P) ⟶ .prop, w!"\\operatorname{HasCylinder}", w!"Leanify.Types.HDChainHasCylinderOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2695
+  (cls (K0 + 190) (P) ⟶ .prop, w!"\\operatorname{HasPathObject}", w!"Leanify.Types.HDChainHasPathObjectOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2696
+  (cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P), w!"\\operatorname{cylinder}", w!"Leanify.Types.HDChainCylinderOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2697
+  (cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P), w!"\\operatorname{pathObject}", w!"Leanify.Types.HDChainPathObjectOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2698
+  (cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{ι₀}", w!"Leanify.Types.HDChainCylinderInlOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2699
+  (cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{ι₁}", w!"Leanify.Types.HDChainCylinderInrOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2700
+  (cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{π}", w!"Leanify.Types.HDChainCylinderProjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2701
+  (cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{π₀}", w!"Leanify.Types.HDChainPathFstOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2702
+  (cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{π₁}", w!"Leanify.Types.HDChainPathSndOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2703
+  (cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), w!"\\operatorname{ι}", w!"Leanify.Types.HDChainPathIncOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2704
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .prop, w!"\\operatorname{HasHomotopyFiber}", w!"Leanify.Types.HDChainHasFiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P)]),  -- C0 + 2705
+  (cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (K0 + 190) (P), w!"\\operatorname{homotopyFiber}", w!"Leanify.Types.HDChainFiberOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2706
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), w!"\\operatorname{mappingCocone}", w!"Leanify.Types.HDCoconeOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 6) (P), cls (SegA4.K0 + 22) (P)]),  -- C0 + 2707
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (K0 + 151) (P), w!"\\operatorname{truncGE}", w!"Leanify.Types.HDTruncGEOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2708
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (K0 + 151) (P), w!"\\operatorname{truncLE}", w!"Leanify.Types.HDTruncLEOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2709
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{πTruncGE}", w!"Leanify.Types.HDTruncGEProjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2710
+  (cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{ιTruncLE}", w!"Leanify.Types.HDTruncLEIncOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2711
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{truncGEMap}", w!"Leanify.Types.HDTruncGEMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2712
+  (cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), w!"\\operatorname{truncLEMap}", w!"Leanify.Types.HDTruncLEMapOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 8) (P)]),  -- C0 + 2713
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{PiLift}", w!"Leanify.Types.FMPiLiftOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 46) (Q)]),  -- C0 + 2714
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{SigmaDesc}", w!"Leanify.Types.FMSigmaDescOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 45) (Q)]),  -- C0 + 2715
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{BiproductLift}", w!"Leanify.Types.FMBiproductLiftOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls 21]),  -- C0 + 2716
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{BiproductDesc}", w!"Leanify.Types.FMBiproductDescOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls 21]),  -- C0 + 2717
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{PiMap}", w!"Leanify.Types.FMPiMapOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 46) (Q)]),  -- C0 + 2718
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{SigmaMap}", w!"Leanify.Types.FMSigmaMapOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 45) (Q)]),  -- C0 + 2719
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{BiproductMap}", w!"Leanify.Types.FMBiproductMapOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 5) (Q), cls (SegA4.K0 + 23) (Q), cls 21]),  -- C0 + 2720
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{HasWidePullback}", w!"Leanify.Types.FMHasWidePullbackOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2721
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{HasWidePushout}", w!"Leanify.Types.FMHasWidePushoutOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2722
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WidePullback}", w!"Leanify.Types.FMWidePullbackOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 80) (Q)]),  -- C0 + 2723
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WidePushout}", w!"Leanify.Types.FMWidePushoutOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 95) (Q)]),  -- C0 + 2724
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePullbackPi}", w!"Leanify.Types.FMWidePullbackPiOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 80) (Q)]),  -- C0 + 2725
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePushoutIota}", w!"Leanify.Types.FMWidePushoutIotaOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 95) (Q)]),  -- C0 + 2726
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePullbackBase}", w!"Leanify.Types.FMWidePullbackBaseOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 80) (Q)]),  -- C0 + 2727
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePushoutHead}", w!"Leanify.Types.FMWidePushoutHeadOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 95) (Q)]),  -- C0 + 2728
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePullbackLift}", w!"Leanify.Types.FMWidePullbackLiftOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 80) (Q)]),  -- C0 + 2729
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WidePushoutDesc}", w!"Leanify.Types.FMWidePushoutDescOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 95) (Q)]),  -- C0 + 2730
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{EffectiveEpiFamily}", w!"Leanify.Types.FMEffectiveEpiFamilyOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2731
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{HasWideEqualizer}", w!"Leanify.Types.FMHasWideEqualizerOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2732
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ .prop, w!"\\operatorname{HasWideCoequalizer}", w!"Leanify.Types.FMHasWideCoequalizerOf", [cls (SegA4.K0 + 3) (Q)]),  -- C0 + 2733
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WideEqualizer}", w!"Leanify.Types.FMWideEqualizerOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 103) (Q)]),  -- C0 + 2734
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WideCoequalizer}", w!"Leanify.Types.FMWideCoequalizerOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 106) (Q)]),  -- C0 + 2735
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WideEqualizerIota}", w!"Leanify.Types.FMWideEqualizerIotaOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 103) (Q)]),  -- C0 + 2736
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WideCoequalizerPi}", w!"Leanify.Types.FMWideCoequalizerPiOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 106) (Q)]),  -- C0 + 2737
+  (P ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOWhiskerLeftOf}", w!"Leanify.Types.MOWhiskerLeftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2738
+  (P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (P)), w!"\\operatorname{ihom}", w!"Leanify.Types.MOIhomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2739
+  (P ⟶ P ⟶ P, w!"\\operatorname{MOIhomObj}", w!"Leanify.Types.MOIhomObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2740
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOCurryOf}", w!"Leanify.Types.MOCurryOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2741
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOUncurryOf}", w!"Leanify.Types.MOUncurryOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2742
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOCurry1Of}", w!"Leanify.Types.MOCurry1Of", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2743
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOUncurry1Of}", w!"Leanify.Types.MOUncurry1Of", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2744
+  (P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOInternalIdOf}", w!"Leanify.Types.MOInternalIdOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2745
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOInternalCompOf}", w!"Leanify.Types.MOInternalCompOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2746
+  (P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOUnitIsoSelfOf}", w!"Leanify.Types.MOUnitIsoSelfOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2747
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOIhomCurryOf}", w!"Leanify.Types.MOIhomCurryOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2748
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOIhomUncurryOf}", w!"Leanify.Types.MOIhomUncurryOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2749
+  (P ⟶ P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOTensorMuOf}", w!"Leanify.Types.MOTensorMuOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 35) (P)]),  -- C0 + 2750
+  (P ⟶ P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOTensorDeltaOf}", w!"Leanify.Types.MOTensorDeltaOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 35) (P)]),  -- C0 + 2751
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{MOProdComparisonOf}", w!"Leanify.Types.MOProdComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 43) (P), cls (SegA4.K0 + 43) (Q)]),  -- C0 + 2752
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{MOTerminalComparisonOf}", w!"Leanify.Types.MOTerminalComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 43) (P), cls (SegA4.K0 + 43) (Q)]),  -- C0 + 2753
+  (SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), w!"\\operatorname{curriedTensor}", w!"Leanify.Types.MOCurriedTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) (Q)) (P)]),  -- C0 + 2754
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{tensor}", w!"Leanify.Types.MOTensorFunctorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) (Q)) (P)])]  -- C0 + 2755
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28 ++ table29 ++ table30
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -8353,7 +8539,117 @@ def indexed : List Nat := [
   C0 + 2502,
   C0 + 2503,
   C0 + 2504,
-  C0 + 2505
+  C0 + 2505,
+  C0 + 2603,
+  C0 + 2610,
+  C0 + 2611,
+  C0 + 2612,
+  C0 + 2613,
+  C0 + 2614,
+  C0 + 2615,
+  C0 + 2616,
+  C0 + 2617,
+  C0 + 2618,
+  C0 + 2619,
+  C0 + 2620,
+  C0 + 2621,
+  C0 + 2622,
+  C0 + 2623,
+  C0 + 2629,
+  C0 + 2630,
+  C0 + 2631,
+  C0 + 2632,
+  C0 + 2633,
+  C0 + 2634,
+  C0 + 2635,
+  C0 + 2636,
+  C0 + 2637,
+  C0 + 2638,
+  C0 + 2639,
+  C0 + 2640,
+  C0 + 2641,
+  C0 + 2642,
+  C0 + 2645,
+  C0 + 2646,
+  C0 + 2647,
+  C0 + 2648,
+  C0 + 2650,
+  C0 + 2651,
+  C0 + 2652,
+  C0 + 2653,
+  C0 + 2654,
+  C0 + 2655,
+  C0 + 2665,
+  C0 + 2666,
+  C0 + 2667,
+  C0 + 2670,
+  C0 + 2671,
+  C0 + 2672,
+  C0 + 2675,
+  C0 + 2676,
+  C0 + 2677,
+  C0 + 2680,
+  C0 + 2681,
+  C0 + 2682,
+  C0 + 2687,
+  C0 + 2688,
+  C0 + 2689,
+  C0 + 2690,
+  C0 + 2691,
+  C0 + 2692,
+  C0 + 2693,
+  C0 + 2694,
+  C0 + 2699,
+  C0 + 2700,
+  C0 + 2701,
+  C0 + 2702,
+  C0 + 2703,
+  C0 + 2704,
+  C0 + 2705,
+  C0 + 2706,
+  C0 + 2707,
+  C0 + 2710,
+  C0 + 2711,
+  C0 + 2712,
+  C0 + 2713,
+  C0 + 2714,
+  C0 + 2715,
+  C0 + 2716,
+  C0 + 2717,
+  C0 + 2718,
+  C0 + 2719,
+  C0 + 2720,
+  C0 + 2721,
+  C0 + 2722,
+  C0 + 2723,
+  C0 + 2724,
+  C0 + 2725,
+  C0 + 2726,
+  C0 + 2727,
+  C0 + 2728,
+  C0 + 2729,
+  C0 + 2730,
+  C0 + 2731,
+  C0 + 2732,
+  C0 + 2733,
+  C0 + 2734,
+  C0 + 2735,
+  C0 + 2736,
+  C0 + 2737,
+  C0 + 2738,
+  C0 + 2741,
+  C0 + 2742,
+  C0 + 2743,
+  C0 + 2744,
+  C0 + 2745,
+  C0 + 2746,
+  C0 + 2747,
+  C0 + 2748,
+  C0 + 2749,
+  C0 + 2750,
+  C0 + 2751,
+  C0 + 2752,
+  C0 + 2753
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -8415,7 +8711,12 @@ def roles : List (Nat × Codes) := [
   (C0 + 2476, w!"guard"),
   (C0 + 2477, w!"guard2"),
   (C0 + 2478, w!"guard"),
-  (C0 + 2479, w!"guard2")
+  (C0 + 2479, w!"guard2"),
+  (C0 + 2575, w!"tensor tower"),
+  (C0 + 2598, w!"built class"),
+  (C0 + 2599, w!"built class"),
+  (C0 + 2600, w!"built class"),
+  (C0 + 2601, w!"built class")
 ]
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
@@ -8430,7 +8731,8 @@ def builtThms : List (Nat × Codes) := [
   (C0 + 2412, w!"Leanify.Types.oyover_built"),
   (C0 + 2413, w!"Leanify.Types.oyunder_built"),
   (C0 + 2433, w!"Leanify.Types.oxarrow_built"),
-  (C0 + 2434, w!"Leanify.Types.oxsub_built")
+  (C0 + 2434, w!"Leanify.Types.oxsub_built"),
+  (C0 + 2575, w!"Leanify.Types.TNtowerTensor_built")
 ]
 def kindsQN11 : List Noun := [
   kindOf phrase!"Borel real normed space" phrase!"Borel real normed spaces" [cls 26, clsR 27, cls 85, cls 158] "a real normed space with the measurable structure of its Borel sets (Mathlib `NormedAddCommGroup E`, `NormedSpace ℝ E`, `MeasurableSpace E`, `BorelSpace E`)",
@@ -8556,6 +8858,10 @@ def kinds : List Noun := [
   kindOver phrase!"charted space" phrase!"charted spaces" [cls 13, clsOver (K0 + 0) Q] "over a topological space `H` of the article, the model space: a topological space with an atlas of charts into `H` (Mathlib `ChartedSpace H M`)",
   kind phrase!"quiver" phrase!"quivers" [K0 + 1] "a type of vertices with a type of arrows between every two (Mathlib `Quiver`)"
 ] ++ kindsQN11 ++ kindsQN31
+def kindModsTN11 : List Modifier := [
+  { phrase := phrase!"with compatible scalars", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (clsOver 35 (.par 2))) (.inst (.tapp (.tapp (.tapp (.tcon (K0 + 188)) (.par 2)) (.par 1)) (P)))),
+    doc := "of a module over an algebra `A` over a commutative ring `R` and over `R` (`a module $M$ over $A$ and over $R$ with compatible scalars`: the algebra first, then its ring): the scalars of `R` act through `A`, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`)" }]
 -- «SegA: modifiers of nouns of types»
 def kindMods : List Modifier := [
   kindRel phrase!"equivalent as a category to $v$" (C0 + 1012) "of two categories: there is an equivalence of categories between them, functors both ways whose composites are isomorphic to the identities (Mathlib `Nonempty (C ≌ D)`)",
@@ -8722,7 +9028,7 @@ def kindMods : List Modifier := [
     "of a ring and a number `n`: `a ^ n + b ^ n ≠ c ^ n` for all nonzero `a`, `b`, `c` (Mathlib `FermatLastTheoremWith`)",
   kindNum phrase!"with only trivial solutions of the Fermat equation of exponent $v$" (.app (.constAt (C0 + 5) [P]) (.loc 1))
     "of a commutative ring and a number `n`: every solution of `a ^ n + b ^ n = c ^ n` with nonzero terms is a multiple of a solution in units (Mathlib `FermatLastTheoremWith'`)"
-]
+] ++ kindModsTN11
 def nounsZ1 : List Noun := [
   { sing := phrase!"filter", plural := phrase!"filters", ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => k1 (C0 + 750) a,
@@ -8986,6 +9292,23 @@ def nounsVY21 : List Noun := [
 def nounsKT21 : List Noun := [
   { sing := phrase!"extended real number", plural := phrase!"extended real numbers", ty := (.base 3), pred := close (lamT (.base 3) (fun _ => tt) fun _ => tt),
     doc := "a real number, `∞` or `-∞` (Mathlib `EReal`); also `Let $x\\in[-\\infty,\\infty]$`; `positively infinite`, `negatively infinite` and `finite` say which" }]
+def nounsOP11 : List Noun := [
+  { sing := phrase!"optional element", plural := phrase!"optional elements", ty := (cls (K0 + 189) (P)), pred := close (lamT (cls (K0 + 189) (P)) (fun _ => tt) fun _ => tt), needsArg := true,
+    arg := some ([w!"of"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (cls (K0 + 189) (P)) (fun _ => tt) fun e => allT P fun x => imp (eq e (app (lift (.constAt (C0 + 2595) [P])) x)) (app a x)),
+    doc := "an element of a type `X` or one new point adjoined to it: `Let $a$ be an optional element of $X$` (Mathlib `Option X`, without an order; with the new point above or below every element it is a top-extended or bottom-extended element)" }]
+def nounsHC11 : List Noun := [
+  { sing := phrase!"chain complex", plural := phrase!"chain complexes", ty := cls (K0 + 190) (P), pred := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun _k => tt,
+    arg := some ([w!"in"], SP, close <| lamT (SP) (fun _ => tt) fun _c => lamT (cls (K0 + 190) (P)) (fun _ => tt) fun _k => tt),
+    needsArg := true,
+    doc := "in a category with zero morphisms: objects `K_n` for the natural numbers `n` and differentials `K_{n+1}\\to K_n`, two after one another zero: `Let $K$ be a chain complex in $C$.` (Mathlib `K : ChainComplex C ℕ`); its object and differential in degree `n` are `K.X n`, `K.d n (n-1)`" },
+  { sing := phrase!"quasi-isomorphism", plural := phrase!"quasi-isomorphisms", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2622) [P])) f,
+    doc := "a morphism `f : K ⟶ L` of cochain complexes whose complexes have the homology in every degree and which induces an isomorphism on it in every degree (Mathlib `QuasiIso f`)" },
+  { sing := phrase!"quasi-isomorphism", plural := phrase!"quasi-isomorphisms", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2641) [P])) f,
+    doc := "a morphism `f : K ⟶ L` of chain complexes whose complexes have the homology in every degree and which induces an isomorphism on it in every degree (Mathlib `QuasiIso f`)" },
+  { sing := phrase!"homotopy equivalence", plural := phrase!"homotopy equivalences", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2648) [P])) f,
+    doc := "a morphism `f : K ⟶ L` of cochain complexes of a preadditive category with a morphism `g : L ⟶ K` such that `g ∘ f` and `f ∘ g` are homotopic to the identities (Mathlib `HomologicalComplex.homotopyEquivalences C _ f`)" },
+  { sing := phrase!"homotopy equivalence", plural := phrase!"homotopy equivalences", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2653) [P])) f,
+    doc := "a morphism `f : K ⟶ L` of chain complexes of a preadditive category with a morphism `g : L ⟶ K` such that `g ∘ f` and `f ∘ g` are homotopic to the identities (Mathlib `HomologicalComplex.homotopyEquivalences C _ f`)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -9128,7 +9451,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21 ++ nounsKT21
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21 ++ nounsKT21 ++ nounsOP11 ++ nounsHC11
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -10829,10 +11152,99 @@ def modsKT21 : List Modifier := [
   { phrase := phrase!"finite", prenominal := false, ty := (.base 3),
     pred := close <| lamT (.base 3) (fun _ => tt) fun x => and (ne x (lift (.constAt (C0 + 2560) []))) (ne x (lift (.constAt (C0 + 2561) []))),
     doc := "of an extended real number: it is a real number, neither `∞` nor `-∞` (Mathlib `x ≠ ⊤ ∧ x ≠ ⊥` in `EReal`)" }]
+def modsOP11 : List Modifier := [
+  { phrase := phrase!"partial inverse of $v$ with domain $v$", prenominal := false, ty := (Q ⟶ P),
+    pred := close <| lamT PQ (fun _ => tt) fun f => lamT SQ (fun _ => tt) fun s => lamT (Q ⟶ P) (fun _ => tt) fun g => app2 (app (lift (.constAt (C0 + 2593) [P, Q])) f) s g,
+    doc := "of a map `g` of `Y` into `X`, a map `f` of `X` into `Y` and a set `D` of `Y`: `g` on `D` is a partial inverse of `f`, `y ∈ D` and `g(y) = x` exactly when `f(x) = y` (Mathlib `Function.IsPartialInv f g'`, with `g' y` the value `g(y)` for `y ∈ D` and none outside; the values of `g` outside `D` do not count)" }]
+def modsHC11 : List Modifier := [
+  { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 190) (P),
+    pred := close <| lamT (.real) (fun x1 => isNat x1) fun x1 => lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2604) [P])) x0) x1,
+    doc := "of a chain complex and a natural number `n`: the short complex of its differentials into and out of degree `n` is exact (Mathlib `K.ExactAt n`)" },
+  { phrase := phrase!"acyclic", prenominal := true, ty := cls (K0 + 190) (P),
+    pred := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2605) [P])) x0,
+    doc := "of a chain complex: exact in every degree (Mathlib `HomologicalComplex.Acyclic`)" },
+  { phrase := phrase!"admitting homology in degree $v$", prenominal := false, ty := cls (K0 + 151) (P),
+    pred := close <| lamT (.real) (fun x1 => isInt x1) fun x1 => lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2606) [P])) x0) x1,
+    doc := "of a cochain complex and an integer `n`: the short complex of its differentials into and out of degree `n` has a homology (Mathlib `K.HasHomology n`; every complex of an abelian category has it)" },
+  { phrase := phrase!"quasi-isomorphic in degree $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)),
+    pred := close <| lamT (.real) (fun x1 => isInt x1) fun x1 => lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2621) [P])) x0) x1,
+    doc := "of a morphism `f : K ⟶ L` of cochain complexes and an integer `n`: both have the homology in degree `n`, and the morphism that `f` induces on it is an isomorphism (Mathlib `QuasiIsoAt f n`)" },
+  { phrase := phrase!"homotopic to $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 2623) [P])) f) g,
+    doc := "of two morphisms `f g : K ⟶ L` of cochain complexes of a preadditive category: there is a homotopy from `f` to `g`, morphisms `h^n : K^n ⟶ L^{n-1}` with `f - g = dh + hd` (Mathlib `Nonempty (Homotopy f g)`)" },
+  { phrase := phrase!"admitting homology in degree $v$", prenominal := false, ty := cls (K0 + 190) (P),
+    pred := close <| lamT (.real) (fun x1 => isNat x1) fun x1 => lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2625) [P])) x0) x1,
+    doc := "of a chain complex and a natural number `n`: the short complex of its differentials into and out of degree `n` has a homology (Mathlib `K.HasHomology n`; every complex of an abelian category has it)" },
+  { phrase := phrase!"quasi-isomorphic in degree $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)),
+    pred := close <| lamT (.real) (fun x1 => isNat x1) fun x1 => lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2640) [P])) x0) x1,
+    doc := "of a morphism `f : K ⟶ L` of chain complexes and a natural number `n`: both have the homology in degree `n`, and the morphism that `f` induces on it is an isomorphism (Mathlib `QuasiIsoAt f n`)" },
+  { phrase := phrase!"homotopic to $v$", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun g => lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun f => app (app (lift (.constAt (C0 + 2642) [P])) f) g,
+    doc := "of two morphisms `f g : K ⟶ L` of chain complexes of a preadditive category: there is a homotopy from `f` to `g`, morphisms `h^n : K^n ⟶ L^{n-1}` with `f - g = dh + hd` (Mathlib `Nonempty (Homotopy f g)`)" },
+  { phrase := phrase!"admitting a homotopy cofiber", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0,
+    doc := "of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category: the biproducts `F^{n+1} ⊞ G^n` that its homotopy cofiber (mapping cone) is made of exist (Mathlib `HomologicalComplex.HasHomotopyCofiber f`)" },
+  { phrase := phrase!"admitting a homotopy cofiber", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2650) [P])) x0,
+    doc := "of a morphism `f : F ⟶ G` of chain complexes of a preadditive category: the biproducts `F^{n+1} ⊞ G^n` that its homotopy cofiber (mapping cone) is made of exist (Mathlib `HomologicalComplex.HasHomotopyCofiber f`)" },
+  { phrase := phrase!"concentrated in degrees at least $v$", prenominal := false, ty := cls (K0 + 151) (P),
+    pred := close <| lamT (.real) (fun x1 => isInt x1) fun x1 => lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2657) [P])) x0) x1,
+    doc := "of a cochain complex and an integer `n`: its objects in the degrees `i < n` are zero objects (Mathlib `K.IsStrictlyGE n`)" },
+  { phrase := phrase!"concentrated in degrees at most $v$", prenominal := false, ty := cls (K0 + 151) (P),
+    pred := close <| lamT (.real) (fun x1 => isInt x1) fun x1 => lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2658) [P])) x0) x1,
+    doc := "of a cochain complex and an integer `n`: its objects in the degrees `i > n` are zero objects (Mathlib `K.IsStrictlyLE n`)" },
+  { phrase := phrase!"exact in degrees below $v$", prenominal := false, ty := cls (K0 + 151) (P),
+    pred := close <| lamT (.real) (fun x1 => isInt x1) fun x1 => lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2659) [P])) x0) x1,
+    doc := "of a cochain complex and an integer `n`: it is exact in the degrees `i < n` (Mathlib `K.IsGE n`)" },
+  { phrase := phrase!"exact in degrees above $v$", prenominal := false, ty := cls (K0 + 151) (P),
+    pred := close <| lamT (.real) (fun x1 => isInt x1) fun x1 => lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (app (lift (.constAt (C0 + 2660) [P])) x0) x1,
+    doc := "of a cochain complex and an integer `n`: it is exact in the degrees `i > n` (Mathlib `K.IsLE n`)" },
+  { phrase := phrase!"bounded below", prenominal := true, ty := cls (K0 + 151) (P),
+    pred := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2661) [P])) x0,
+    doc := "of a cochain complex: its objects are zero objects in every degree below some integer (Mathlib `K ∈ CochainComplex.plus C`)" }]
+def modsHD21 : List Modifier := [
+  { phrase := phrase!"preserving zero morphisms in each variable", prenominal := false, ty := (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)),
+    pred := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2662) [P, Q, (.par 2)])) x0,
+    doc := "of a functor `F : C ⥤ Fun(C, D)` of two variables between categories with zero morphisms: `F` and every `F(X)` preserve zero morphisms (Mathlib `F.PreservesZeroMorphisms`, `(F.obj X).PreservesZeroMorphisms`)" }]
+def modsHD31 : List Modifier := [
+  { phrase := phrase!"admitting a cylinder", prenominal := false, ty := cls (K0 + 151) (P),
+    pred := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2683) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib `K.HasCylinder`; every complex of a category with binary biproducts has it)" },
+  { phrase := phrase!"admitting a path object", prenominal := false, ty := cls (K0 + 151) (P),
+    pred := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2684) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib `K.HasPathObject`; every complex of a category with binary biproducts has it)" },
+  { phrase := phrase!"admitting a homotopy fiber", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2693) [P])) x0,
+    doc := "of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category: the biproducts `G^i ⊞ F^j` that its homotopy fiber is made of exist (Mathlib `HomologicalComplex.HasHomotopyFiber f`)" },
+  { phrase := phrase!"admitting a cylinder", prenominal := false, ty := cls (K0 + 190) (P),
+    pred := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2695) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib `K.HasCylinder`; every complex of a category with binary biproducts has it)" },
+  { phrase := phrase!"admitting a path object", prenominal := false, ty := cls (K0 + 190) (P),
+    pred := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2696) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib `K.HasPathObject`; every complex of a category with binary biproducts has it)" },
+  { phrase := phrase!"admitting a homotopy fiber", prenominal := false, ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)),
+    pred := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2705) [P])) x0,
+    doc := "of a morphism `f : F ⟶ G` of chain complexes of a preadditive category: the biproducts `G^i ⊞ F^j` that its homotopy fiber is made of exist (Mathlib `HomologicalComplex.HasHomotopyFiber f`)" }]
+def modsFM11 : List Modifier := [
+  { phrase := phrase!"with a wide pullback", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2721) [P, Q])) f,
+    doc := "of a family of morphisms `f i : Y i → B` of a category with the same target: they have a wide pullback, a limit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWidePullback B Y f`)" },
+  { phrase := phrase!"with a wide pushout", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2722) [P, Q])) f,
+    doc := "of a family of morphisms `f i : B → Y i` of a category with the same source: they have a wide pushout, a colimit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWidePushout B Y f`)" },
+  { phrase := phrase!"effective epimorphic", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2731) [P, Q])) f,
+    doc := "of a family of morphisms `f i : Y i → B` of a category with the same target: every family of morphisms out of the `Y i` that agrees on pullbacks (on pairs of morphisms that the `f i` equalize) factors uniquely through `B` (Mathlib `CategoryTheory.EffectiveEpiFamily Y f`)" },
+  { phrase := phrase!"with a wide equalizer", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2732) [P, Q])) f,
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category: they have a wide equalizer, a limit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWideEqualizer f`)" },
+  { phrase := phrase!"with a wide coequalizer", prenominal := false, ty := (P ⟶ cls (SegA4.K0 + 4) (Q)),
+    pred := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2733) [P, Q])) f,
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category: they have a wide coequalizer, a colimit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWideCoequalizer f`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
-    pred := close <| lamT (.real) (fun _ => tt) fun n => lamT (cls (K0 + 151)) (fun _ => tt) fun k => app (app (lift (.constAt (C0 + 1544) [P])) k) n,
+    pred := close <| lamT (.real) (fun n => isInt n) fun n => lamT (cls (K0 + 151)) (fun _ => tt) fun k => app (app (lift (.constAt (C0 + 1544) [P])) k) n,
     doc := "of a cochain complex and an integer `n`: the short complex of its differentials into and out of degree `n` is exact (Mathlib `K.ExactAt n`)" },
   { phrase := phrase!"acyclic", prenominal := true, ty := cls (K0 + 151),
     pred := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => app (lift (.constAt (C0 + 1545) [P])) k,
@@ -11993,7 +12405,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21 ++ modsOP11 ++ modsHC11 ++ modsHD21 ++ modsHD31 ++ modsFM11
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -13955,6 +14367,333 @@ def notionsKT21 : List Notion := [
     doc := "of a map `T` of a uniform space to itself and a set `F`: the topological entropy of `T` restricted to `F`, the supremum over the entourages of the upper exponential growth rate of the least size of a dynamical cover of `F` (Mathlib `Dynamics.coverEntropy`)" },
   { name := phrase!"lower topological entropy of $v$ on $v$", ty := (P ⟶ P) ⟶ SP ⟶ (.base 3), value := .constAt (C0 + 2572) [P],
     doc := "of a map `T` of a uniform space to itself and a set `F`: the same with the lower exponential growth rate (Mathlib `Dynamics.coverEntropyInf`)" }]
+def notionsTN21 : List Notion := [
+  { name := phrase!"reassociation of $v$", ty := P ⟶ Q, value := .constAt (C0 + 2576) [P, Q, .par 2, .par 3, .par 4, .par 5, .par 6, .par 7],
+    doc := "of an element of the tensor product `(M ⊗ N) ⊗ P` of three modules over a commutative ring: its image in `M ⊗ (N ⊗ P)` under the linear isomorphism with `(m ⊗ n) ⊗ p ↦ m ⊗ (n ⊗ p)` (Mathlib `TensorProduct.assoc`); of an element of `M ⊗ (N ⊗ P)`, its image in `(M ⊗ N) ⊗ P` under the inverse" },
+  { name := phrase!"reassociation of $v$", ty := Q ⟶ P, value := .constAt (C0 + 2577) [P, Q, .par 2, .par 3, .par 4, .par 5, .par 6, .par 7],
+    doc := "of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `(M ⊗ N) ⊗ P` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ (m ⊗ n) ⊗ p` (Mathlib `(TensorProduct.assoc R M N P).symm`)" },
+  { name := phrase!"left factor exchange of $v$", ty := P ⟶ Q, value := .constAt (C0 + 2578) [P, Q, .par 2, .par 3, .par 4, .par 5, .par 6, .par 7],
+    doc := "of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `N ⊗ (M ⊗ P)` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ n ⊗ (m ⊗ p)` (Mathlib `TensorProduct.leftComm`)" },
+  { name := phrase!"right factor exchange of $v$", ty := P ⟶ Q, value := .constAt (C0 + 2579) [P, Q, .par 2, .par 3, .par 4, .par 5, .par 6, .par 7],
+    doc := "of an element of the tensor product `(M ⊗ N) ⊗ P` of three modules over a commutative ring: its image in `(M ⊗ P) ⊗ N` under the linear isomorphism with `(m ⊗ n) ⊗ p ↦ (m ⊗ p) ⊗ n` (Mathlib `TensorProduct.rightComm`)" }]
+def notionsOP11 : List Notion := [
+  { name := phrase!"partial decoding of $v$ in $v$", ty := .real ⟶ SP ⟶ P, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun s => app2 (lift (.constAt (C0 + 2580) [P])) n s) fun s => app2 (lift (.constAt (C0 + 2581) [P])) n s,
+    doms := [none, dom2 SP (fun n s => app2 (lift (.constAt (C0 + 2580) [P])) n s)],
+    doc := "of a natural number `n` and a nonempty encodable set: the element that the decoding of the set gives at `n`; defined where the decoding gives one, which it does at the code of every element, with that element (Mathlib `Encodable.decode n`, `Option.get`)" },
+  { name := phrase!"preimage of $v$ under the encoding of $v$", ty := .real ⟶ SP ⟶ P, value := close <| lamT .real (fun _ => tt) fun n => lamT SP (fun s => app2 (lift (.constAt (C0 + 2582) [P])) n s) fun s => app2 (lift (.constAt (C0 + 2583) [P])) n s,
+    doms := [none, dom2 SP (fun n s => app2 (lift (.constAt (C0 + 2582) [P])) n s)],
+    doc := "of a natural number `n` and a nonempty encodable set: the element whose code is `n`; defined where `n` is the code of an element (Mathlib `Encodable.decode₂ α n`, `Option.get`)" },
+  { name := phrase!"first entry of $v$ maximizing $v$", ty := (cls (K0 + 148) (P)) ⟶ PQ ⟶ P, value := close <| lamT (cls (K0 + 148) (P)) (fun l => app (lift (.constAt (C0 + 2584) [P])) l) fun l => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2585) [P, Q])) l f,
+    doms := [dom1 (cls (K0 + 148) (P)) (fun l => app (lift (.constAt (C0 + 2584) [P])) l), none],
+    doc := "of a nonempty list of elements of a nonempty set and a map `f` of the set into a preordered set: the first entry `a` of the list with no entry `b` with `f(a) < f(b)`, an entry at which `f` is largest when the order is total; defined for a nonempty list (Mathlib `List.argmax f l`, `Option.get`)" },
+  { name := phrase!"first entry of $v$ minimizing $v$", ty := (cls (K0 + 148) (P)) ⟶ PQ ⟶ P, value := close <| lamT (cls (K0 + 148) (P)) (fun l => app (lift (.constAt (C0 + 2584) [P])) l) fun l => lamT PQ (fun _ => tt) fun f => app2 (lift (.constAt (C0 + 2586) [P, Q])) l f,
+    doms := [dom1 (cls (K0 + 148) (P)) (fun l => app (lift (.constAt (C0 + 2584) [P])) l), none],
+    doc := "of a nonempty list of elements of a nonempty set and a map `f` of the set into a preordered set: the first entry `a` of the list with no entry `b` with `f(b) < f(a)`, an entry at which `f` is least when the order is total; defined for a nonempty list (Mathlib `List.argmin f l`, `Option.get`)" },
+  { name := phrase!"minimal square factor of $v$", ty := .real ⟶ .real, value := close <| lamT .real (fun n => app (lift (.constAt (C0 + 2587) [])) n) fun n => app (lift (.constAt (C0 + 2588) [])) n,
+    doms := [dom1 .real (fun n => app (lift (.constAt (C0 + 2587) [])) n)],
+    doc := "of a natural number that is not squarefree: the least prime `p` with `p^2` dividing it; defined where the number is not squarefree (Mathlib `Nat.minSqFac n`, `none` for a squarefree number)" },
+  { name := phrase!"partial inverse of $v$ at $v$", ty := PQ ⟶ Q ⟶ P, value := close <| lamT PQ (fun _ => tt) fun f => lamT Q (fun y => app2 (lift (.constAt (C0 + 2589) [P, Q])) f y) fun y => app2 (lift (.constAt (C0 + 2590) [P, Q])) f y,
+    doms := [none, dom2 Q (fun f y => app2 (lift (.constAt (C0 + 2589) [P, Q])) f y)],
+    doc := "of an injective map `f` of a nonempty set and an element `y` of its range: the element `x` with `f(x) = y`; defined for an injective map at the elements of its range (Mathlib `Function.partialInv f y`, `Option.get`)" },
+  { name := phrase!"unique element of $v$ in $v$", ty := (cls (K0 + 149) (P)) ⟶ SP ⟶ P, value := close <| lamT (cls (K0 + 149) (P)) (fun _ => tt) fun s => lamT SP (fun a => app2 (lift (.constAt (C0 + 2591) [P])) s a) fun a => app2 (lift (.constAt (C0 + 2592) [P])) s a,
+    doms := [none, dom2 SP (fun s a => app2 (lift (.constAt (C0 + 2591) [P])) s a)],
+    doc := "of a multiset and a set that have exactly one element in common: that element; defined where there is exactly one (Mathlib `Multiset.find? (· ∈ A) s`, `Option.get`)" },
+  { name := phrase!"partial image of $v$ under $v$ with domain $v$", ty := (cls (K0 + 149) (P)) ⟶ PQ ⟶ SP ⟶ (cls (K0 + 149) (Q)), value := .constAt (C0 + 2594) [P, Q],
+    doc := "of a multiset, a map `g` and a set `D`: the values `g(a)` at the elements `a` of the multiset that lie in `D`, with multiplicities (Mathlib `Multiset.filterMap g' s`, with `g' a` the value `g(a)` for `a ∈ D` and none outside; the values of `g` outside `D` do not count)" },
+  { name := phrase!"copy of $v$ with a point adjoined", ty := P ⟶ (cls (K0 + 189) (P)), value := .constAt (C0 + 2595) [P],
+    doc := "of an element `x` of `X`: `x` as an optional element of `X` (Mathlib `some x`; as a map, the embedding `Function.Embedding.some`)" },
+  { name := phrase!"adjoined point of $v$", ty := SP ⟶ (cls (K0 + 189) (P)), value := .constAt (C0 + 2596) [P],
+    doc := "of a type `X`, named as the set of all its elements: the new point of `X` with a point adjoined (Mathlib `none : Option X`)" },
+  { name := phrase!"optional image of $v$ under $v$", ty := (cls (K0 + 189) (P)) ⟶ PQ ⟶ (cls (K0 + 189) (Q)), value := .constAt (C0 + 2597) [P, Q],
+    doc := "of an optional element of `X` and a map `f` of `X` into `Y`: `f(x)` for the copy of an element `x`, and the adjoined point for the adjoined point (Mathlib `Option.map f`; of a bijection, `Equiv.optionCongr`)" }]
+def notionsHC11 : List Notion := [
+  { name := phrase!"object of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isNat x1) fun x1 => app (app (lift (.constAt (C0 + 2602) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isNat x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n`: the object of the complex in degree `n` (Mathlib `K.X n`)" },
+  { name := phrase!"differential of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (le (num 1) x1)) fun x1 => app (app (lift (.constAt (C0 + 2603) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (le (num 1) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n ≥ 1`: its morphism from the object in degree `n` to the object in degree `n-1` (Mathlib `K.d n (n-1)`)" },
+  { name := phrase!"homology of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2607) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the homology (Mathlib `K.homology n`); defined where it has the homology there" },
+  { name := phrase!"cycles of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2608) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the cycles (the kernel of the differential out of degree `n`) (Mathlib `K.cycles n`); defined where it has the homology there" },
+  { name := phrase!"opcycles of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2609) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the opcycles (the cokernel of the differential into degree `n`) (Mathlib `K.opcycles n`); defined where it has the homology there" },
+  { name := phrase!"homology projection of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2610) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the projection of the cycles onto the homology (Mathlib `K.homologyπ n`); defined where it has the homology there" },
+  { name := phrase!"homology inclusion of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2611) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the inclusion of the homology into the opcycles (Mathlib `K.homologyι n`); defined where it has the homology there" },
+  { name := phrase!"cycles inclusion of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2612) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the inclusion of the cycles into the object in degree `n` (Mathlib `K.iCycles n`); defined where it has the homology there" },
+  { name := phrase!"opcycles projection of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2613) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the projection of the object in degree `n` onto the opcycles (Mathlib `K.pOpcycles n`); defined where it has the homology there" },
+  { name := phrase!"differential into the cycles of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2614) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the morphism from the object in the previous degree to the cycles in degree `n` that the differential induces (Mathlib `K.toCycles (n - 1) n`); defined where it has the homology there" },
+  { name := phrase!"differential out of the opcycles of $v$ in degree $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2615) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2606) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the morphism from the opcycles in degree `n` to the object in the next degree that the differential induces (Mathlib `K.fromOpcycles n (n + 1)`); defined where it has the homology there" },
+  { name := phrase!"component of $v$ in degree $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2616) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of cochain complexes and an integer `n`: its morphism from the object of `K` in degree `n` to the object of `L` in degree `n` (Mathlib `f.f n`)" },
+  { name := phrase!"homology map of $v$ in degree $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2617) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2618) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2617) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of cochain complexes and an integer `n` where both have the homology in degree `n`: the morphism that `f` induces on the homology in degree `n` (Mathlib `homologyMap f n`); defined where both have the homology there" },
+  { name := phrase!"cycles map of $v$ in degree $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2617) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2619) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2617) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of cochain complexes and an integer `n` where both have the homology in degree `n`: the morphism that `f` induces on the cycles in degree `n` (Mathlib `cyclesMap f n`); defined where both have the homology there" },
+  { name := phrase!"opcycles map of $v$ in degree $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2617) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2620) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isInt x1) (app (app (lift (.constAt (C0 + 2617) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of cochain complexes and an integer `n` where both have the homology in degree `n`: the morphism that `f` induces on the opcycles in degree `n` (Mathlib `opcyclesMap f n`); defined where both have the homology there" },
+  { name := phrase!"single cochain complex of $v$ in degree $v$", ty := P ⟶ .real ⟶ cls (K0 + 151) (P), value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2624) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of an object `A` of a category with zero morphisms and a zero object and an integer `n`: the cochain complex with `A` in degree `n` and zero objects elsewhere (Mathlib `(HomologicalComplex.single C _ n).obj A`)" },
+  { name := phrase!"homology of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2626) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the homology (Mathlib `K.homology n`); defined where it has the homology there" },
+  { name := phrase!"cycles of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2627) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the cycles (the kernel of the differential out of degree `n`) (Mathlib `K.cycles n`); defined where it has the homology there" },
+  { name := phrase!"opcycles of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2628) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the opcycles (the cokernel of the differential into degree `n`) (Mathlib `K.opcycles n`); defined where it has the homology there" },
+  { name := phrase!"homology projection of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2629) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the projection of the cycles onto the homology (Mathlib `K.homologyπ n`); defined where it has the homology there" },
+  { name := phrase!"homology inclusion of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2630) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the inclusion of the homology into the opcycles (Mathlib `K.homologyι n`); defined where it has the homology there" },
+  { name := phrase!"cycles inclusion of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2631) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the inclusion of the cycles into the object in degree `n` (Mathlib `K.iCycles n`); defined where it has the homology there" },
+  { name := phrase!"opcycles projection of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2632) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the projection of the object in degree `n` onto the opcycles (Mathlib `K.pOpcycles n`); defined where it has the homology there" },
+  { name := phrase!"differential into the cycles of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2633) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the morphism from the object in the previous degree to the cycles in degree `n` that the differential induces (Mathlib `K.toCycles (n + 1) n`); defined where it has the homology there" },
+  { name := phrase!"differential out of the opcycles of $v$ in degree $v$", ty := cls (K0 + 190) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2634) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2625) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the morphism from the opcycles in degree `n` to the object in the next degree that the differential induces (Mathlib `K.fromOpcycles n (n - 1)`); defined where it has the homology there" },
+  { name := phrase!"component of $v$ in degree $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isNat x1) fun x1 => app (app (lift (.constAt (C0 + 2635) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isNat x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of chain complexes and a natural number `n`: its morphism from the object of `K` in degree `n` to the object of `L` in degree `n` (Mathlib `f.f n`)" },
+  { name := phrase!"homology map of $v$ in degree $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2636) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2637) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2636) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of chain complexes and a natural number `n` where both have the homology in degree `n`: the morphism that `f` induces on the homology in degree `n` (Mathlib `homologyMap f n`); defined where both have the homology there" },
+  { name := phrase!"cycles map of $v$ in degree $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2636) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2638) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2636) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of chain complexes and a natural number `n` where both have the homology in degree `n`: the morphism that `f` induces on the cycles in degree `n` (Mathlib `cyclesMap f n`); defined where both have the homology there" },
+  { name := phrase!"opcycles map of $v$ in degree $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2636) [P])) x0) x1)) fun x1 => app (app (lift (.constAt (C0 + 2639) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => and (isNat x1) (app (app (lift (.constAt (C0 + 2636) [P])) x0) x1)) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of chain complexes and a natural number `n` where both have the homology in degree `n`: the morphism that `f` induces on the opcycles in degree `n` (Mathlib `opcyclesMap f n`); defined where both have the homology there" },
+  { name := phrase!"single chain complex of $v$ in degree $v$", ty := P ⟶ .real ⟶ cls (K0 + 190) (P), value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isNat x1) fun x1 => app (app (lift (.constAt (C0 + 2643) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isNat x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of an object `A` of a category with zero morphisms and a zero object and a natural number `n`: the chain complex with `A` in degree `n` and zero objects elsewhere (Mathlib `(HomologicalComplex.single C _ n).obj A`)" },
+  { name := phrase!"image of $v$ under $v$", ty := cls (K0 + 151) (P) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (K0 + 151) (Q), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun x1 => app (lift (.constAt (C0 + 976) [P, Q])) x1) fun x1 => app (app (lift (.constAt (C0 + 2644) [P, Q])) x0) x1,
+    doms := [none, dom2 ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) fun _ x1 => app (lift (.constAt (C0 + 976) [P, Q])) x1],
+    doc := "of a cochain complex `K` in `C` and a functor `F : C ⥤ D` preserving zero morphisms: the cochain complex `F(K)`, with the objects `F(K_n)` and the differentials `F(d_n)` (Mathlib `(F.mapHomologicalComplex _).obj K`); defined where `F` preserves zero morphisms" },
+  { name := phrase!"homotopy cofiber of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2646) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0],
+    doc := "of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category that admits one: the complex with `F^{n+1} ⊞ G^n` in degree `n` (Mathlib `HomologicalComplex.homotopyCofiber f`); defined where `f` admits it" },
+  { name := phrase!"homotopy cofiber inclusion of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2647) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0],
+    doc := "of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category that admits a homotopy cofiber: the morphism from `G` into it (Mathlib `HomologicalComplex.homotopyCofiber.inr f`); defined where `f` admits it" },
+  { name := phrase!"image of $v$ under $v$", ty := cls (K0 + 190) (P) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (K0 + 190) (Q), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun x1 => app (lift (.constAt (C0 + 976) [P, Q])) x1) fun x1 => app (app (lift (.constAt (C0 + 2649) [P, Q])) x0) x1,
+    doms := [none, dom2 ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) fun _ x1 => app (lift (.constAt (C0 + 976) [P, Q])) x1],
+    doc := "of a chain complex `K` in `C` and a functor `F : C ⥤ D` preserving zero morphisms: the chain complex `F(K)`, with the objects `F(K_n)` and the differentials `F(d_n)` (Mathlib `(F.mapHomologicalComplex _).obj K`); defined where `F` preserves zero morphisms" },
+  { name := phrase!"homotopy cofiber of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (K0 + 190) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun x0 => app (lift (.constAt (C0 + 2650) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2651) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) fun x0 => app (lift (.constAt (C0 + 2650) [P])) x0],
+    doc := "of a morphism `f : F ⟶ G` of chain complexes of a preadditive category that admits one: the complex with `F^{n+1} ⊞ G^n` in degree `n` (Mathlib `HomologicalComplex.homotopyCofiber f`); defined where `f` admits it" },
+  { name := phrase!"homotopy cofiber inclusion of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun x0 => app (lift (.constAt (C0 + 2650) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2652) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) fun x0 => app (lift (.constAt (C0 + 2650) [P])) x0],
+    doc := "of a morphism `f : F ⟶ G` of chain complexes of a preadditive category that admits a homotopy cofiber: the morphism from `G` into it (Mathlib `HomologicalComplex.homotopyCofiber.inr f`); defined where `f` admits it" },
+  { name := phrase!"cone of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2654) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0],
+    doc := "of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category that admits a homotopy cofiber: the cochain complex with `F^{n+1} ⊞ G^n` in degree `n` (Mathlib `CochainComplex.mappingCone f`); defined where `f` admits it" },
+  { name := phrase!"cone inclusion of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0) fun x0 => app (lift (.constAt (C0 + 2655) [P])) x0,
+    doms := [dom1 (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) fun x0 => app (lift (.constAt (C0 + 2645) [P])) x0],
+    doc := "of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category that admits a homotopy cofiber: the morphism from `G` into its mapping cone (Mathlib `CochainComplex.mappingCone.inr f`); defined where `f` admits it" },
+  { name := phrase!"shift of $v$ by $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2656) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex `K` of a preadditive category and an integer `n`: the cochain complex `K[n]` with `K^{i+n}` in degree `i` and the differentials of `K` times `(-1)^n` (Mathlib `(CochainComplex.shiftFunctor C n).obj K`)" }]
+def notionsHD21 : List Notion := [
+  { name := phrase!"total complex of $v$ and $v$ under $v$", ty := cls (K0 + 151) (Q) ⟶ cls (K0 + 151) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ cls (K0 + 151) ((.par 2)), value := close <| lamT (cls (K0 + 151) (Q)) (fun _ => tt) fun x0 => lamT (cls (K0 + 151) (Q)) (fun _ => tt) fun x1 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun x2 => app (app (app (lift (.constAt (C0 + 2663) [P, Q, (.par 2)])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2664) [P, Q, (.par 2)])) x0) x1) x2,
+    doms := [none, none, (match close (lamR fun x0 => lamR fun x1 => lamR fun _ => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 2663) [P, Q, (.par 2)])) x0) x1) x2) with | .lam _ _ (.lam _ _ (.lam _ _ inner)) => some inner | _ => none)],
+    doc := "of two cochain complexes `K`, `L` of `C` and a functor `F : C ⥤ Fun(C, D)` of two variables where `K` admits a total complex with `L` under `F`: the cochain complex of `D` with the coproduct of the objects `F(K^p)(L^q)` with `p + q = n` in degree `n` (Mathlib `mapBifunctor K L F`); defined where it exists" },
+  { name := phrase!"total map of $v$ and $v$ under $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (Q)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) ((.par 2))), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (Q))) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (Q))) (fun _ => tt) fun x1 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun x2 => app (app (app (lift (.constAt (C0 + 2665) [P, Q, (.par 2)])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2666) [P, Q, (.par 2)])) x0) x1) x2,
+    doms := [none, none, (match close (lamR fun x0 => lamR fun x1 => lamR fun _ => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 2665) [P, Q, (.par 2)])) x0) x1) x2) with | .lam _ _ (.lam _ _ (.lam _ _ inner)) => some inner | _ => none)],
+    doc := "of two morphisms `f : K₁ ⟶ L₁`, `g : K₂ ⟶ L₂` of cochain complexes of `C` and a functor `F : C ⥤ Fun(C, D)` of two variables where `K₁` admits a total complex with `K₂` and `L₁` with `L₂` under `F`: the morphism of total complexes that `f` and `g` induce (Mathlib `mapBifunctorMap f g F`); defined where both total complexes exist" },
+  { name := phrase!"total inclusion of $v$ and $v$ under $v$ in degrees $v$ and $v$", ty := cls (K0 + 151) (Q) ⟶ cls (K0 + 151) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .real ⟶ .real ⟶ cls (SegA4.K0 + 4) ((.par 2)), value := close <| lamT (cls (K0 + 151) (Q)) (fun _ => tt) fun x0 => lamT (cls (K0 + 151) (Q)) (fun _ => tt) fun x1 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun _ => tt) fun x2 => lamT (.real) (fun x3 => isInt x3) fun x3 => lamT (.real) (fun x4 => and (isInt x4) (app (app (app (lift (.constAt (C0 + 2663) [P, Q, (.par 2)])) x0) x1) x2)) fun x4 => app (app (app (app (app (lift (.constAt (C0 + 2667) [P, Q, (.par 2)])) x0) x1) x2) x3) x4,
+    doms := [none, none, none, (match close (lamR fun _ => lamR fun _ => lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x3 => isInt x3) with | .lam _ _ (.lam _ _ (.lam _ _ (.lam _ _ inner))) => some inner | _ => none), (match close (lamR fun x0 => lamR fun x1 => lamR fun x2 => lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x4 => and (isInt x4) (app (app (app (lift (.constAt (C0 + 2663) [P, Q, (.par 2)])) x0) x1) x2)) with | .lam _ _ (.lam _ _ (.lam _ _ (.lam _ _ (.lam _ _ inner)))) => some inner | _ => none)],
+    doc := "of two cochain complexes `K`, `L` of `C`, a functor `F : C ⥤ Fun(C, D)` of two variables where `K` admits a total complex with `L` under `F`, and two degrees `p`, `q`: the inclusion of the summand `F(K^p)(L^q)` into the total complex in degree `p + q` (Mathlib `ιMapBifunctor K L F p q (p + q)`); defined where the total complex exists" },
+  { name := phrase!"tensor product of the cochain complexes $v$ and $v$", ty := cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (cls (K0 + 151) (P)) (fun x1 => app (app (lift (.constAt (C0 + 2668) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2669) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2668) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two cochain complexes `K`, `L` of a preadditive monoidal category with additive tensor product and a zero object that admit a tensor product: the cochain complex with the coproduct of the objects `K^p ⊗ L^q` with `p + q = n` in degree `n` (Mathlib `HomologicalComplex.tensorObj K L`); defined where it exists" },
+  { name := phrase!"tensor inclusion of $v$ and $v$ in degrees $v$ and $v$", ty := cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P) ⟶ .real ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x1 => lamT (.real) (fun x2 => isInt x2) fun x2 => lamT (.real) (fun x3 => and (isInt x3) (app (app (lift (.constAt (C0 + 2668) [P])) x0) x1)) fun x3 => app (app (app (app (lift (.constAt (C0 + 2670) [P])) x0) x1) x2) x3,
+    doms := [none, none, (match close (lamR fun _ => lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x2 => isInt x2) with | .lam _ _ (.lam _ _ (.lam _ _ inner)) => some inner | _ => none), (match close (lamR fun x0 => lamR fun x1 => lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x3 => and (isInt x3) (app (app (lift (.constAt (C0 + 2668) [P])) x0) x1)) with | .lam _ _ (.lam _ _ (.lam _ _ (.lam _ _ inner))) => some inner | _ => none)],
+    doc := "of two cochain complexes `K`, `L` of a preadditive monoidal category with additive tensor product and a zero object that admit a tensor product, and two degrees `p`, `q`: the inclusion of the summand `K^p ⊗ L^q` into the tensor product in degree `p + q` (Mathlib `HomologicalComplex.ιTensorObj K L p q (p + q)`); defined where the tensor product exists" },
+  { name := phrase!"tensor product of the chain maps $v$ and $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun x1 => app (app (lift (.constAt (C0 + 2671) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2672) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2671) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two morphisms `f : K₁ ⟶ L₁`, `g : K₂ ⟶ L₂` of cochain complexes of a preadditive monoidal category with additive tensor product and a zero object where `K₁` admits a tensor product with `K₂` and `L₁` with `L₂`: the morphism of tensor products that `f` and `g` induce (Mathlib `HomologicalComplex.tensorHom f g`); defined where both tensor products exist" },
+  { name := phrase!"total complex of $v$ and $v$ under $v$", ty := cls (K0 + 190) (Q) ⟶ cls (K0 + 190) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ cls (K0 + 190) ((.par 2)), value := close <| lamT (cls (K0 + 190) (Q)) (fun _ => tt) fun x0 => lamT (cls (K0 + 190) (Q)) (fun _ => tt) fun x1 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun x2 => app (app (app (lift (.constAt (C0 + 2673) [P, Q, (.par 2)])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2674) [P, Q, (.par 2)])) x0) x1) x2,
+    doms := [none, none, (match close (lamR fun x0 => lamR fun x1 => lamR fun _ => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 2673) [P, Q, (.par 2)])) x0) x1) x2) with | .lam _ _ (.lam _ _ (.lam _ _ inner)) => some inner | _ => none)],
+    doc := "of two chain complexes `K`, `L` of `C` and a functor `F : C ⥤ Fun(C, D)` of two variables where `K` admits a total complex with `L` under `F`: the chain complex of `D` with the coproduct of the objects `F(K^p)(L^q)` with `p + q = n` in degree `n` (Mathlib `mapBifunctor K L F`); defined where it exists" },
+  { name := phrase!"total map of $v$ and $v$ under $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (Q)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (Q)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) ((.par 2))), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (Q))) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (Q))) (fun _ => tt) fun x1 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun x2 => app (app (app (lift (.constAt (C0 + 2675) [P, Q, (.par 2)])) x0) x1) x2) fun x2 => app (app (app (lift (.constAt (C0 + 2676) [P, Q, (.par 2)])) x0) x1) x2,
+    doms := [none, none, (match close (lamR fun x0 => lamR fun x1 => lamR fun _ => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun _ => tt) fun x2 => app (app (app (lift (.constAt (C0 + 2675) [P, Q, (.par 2)])) x0) x1) x2) with | .lam _ _ (.lam _ _ (.lam _ _ inner)) => some inner | _ => none)],
+    doc := "of two morphisms `f : K₁ ⟶ L₁`, `g : K₂ ⟶ L₂` of chain complexes of `C` and a functor `F : C ⥤ Fun(C, D)` of two variables where `K₁` admits a total complex with `K₂` and `L₁` with `L₂` under `F`: the morphism of total complexes that `f` and `g` induce (Mathlib `mapBifunctorMap f g F`); defined where both total complexes exist" },
+  { name := phrase!"total inclusion of $v$ and $v$ under $v$ in degrees $v$ and $v$", ty := cls (K0 + 190) (Q) ⟶ cls (K0 + 190) (Q) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)) ⟶ .real ⟶ .real ⟶ cls (SegA4.K0 + 4) ((.par 2)), value := close <| lamT (cls (K0 + 190) (Q)) (fun _ => tt) fun x0 => lamT (cls (K0 + 190) (Q)) (fun _ => tt) fun x1 => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P))) (fun _ => tt) fun x2 => lamT (.real) (fun x3 => isNat x3) fun x3 => lamT (.real) (fun x4 => and (isNat x4) (app (app (app (lift (.constAt (C0 + 2673) [P, Q, (.par 2)])) x0) x1) x2)) fun x4 => app (app (app (app (app (lift (.constAt (C0 + 2677) [P, Q, (.par 2)])) x0) x1) x2) x3) x4,
+    doms := [none, none, none, (match close (lamR fun _ => lamR fun _ => lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x3 => isNat x3) with | .lam _ _ (.lam _ _ (.lam _ _ (.lam _ _ inner))) => some inner | _ => none), (match close (lamR fun x0 => lamR fun x1 => lamR fun x2 => lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x4 => and (isNat x4) (app (app (app (lift (.constAt (C0 + 2673) [P, Q, (.par 2)])) x0) x1) x2)) with | .lam _ _ (.lam _ _ (.lam _ _ (.lam _ _ (.lam _ _ inner)))) => some inner | _ => none)],
+    doc := "of two chain complexes `K`, `L` of `C`, a functor `F : C ⥤ Fun(C, D)` of two variables where `K` admits a total complex with `L` under `F`, and two degrees `p`, `q`: the inclusion of the summand `F(K^p)(L^q)` into the total complex in degree `p + q` (Mathlib `ιMapBifunctor K L F p q (p + q)`); defined where the total complex exists" },
+  { name := phrase!"tensor product of the chain complexes $v$ and $v$", ty := cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (cls (K0 + 190) (P)) (fun x1 => app (app (lift (.constAt (C0 + 2678) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2679) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2678) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two chain complexes `K`, `L` of a preadditive monoidal category with additive tensor product and a zero object that admit a tensor product: the chain complex with the coproduct of the objects `K^p ⊗ L^q` with `p + q = n` in degree `n` (Mathlib `HomologicalComplex.tensorObj K L`); defined where it exists" },
+  { name := phrase!"tensor inclusion of $v$ and $v$ in degrees $v$ and $v$", ty := cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P) ⟶ .real ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x1 => lamT (.real) (fun x2 => isNat x2) fun x2 => lamT (.real) (fun x3 => and (isNat x3) (app (app (lift (.constAt (C0 + 2678) [P])) x0) x1)) fun x3 => app (app (app (app (lift (.constAt (C0 + 2680) [P])) x0) x1) x2) x3,
+    doms := [none, none, (match close (lamR fun _ => lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x2 => isNat x2) with | .lam _ _ (.lam _ _ (.lam _ _ inner)) => some inner | _ => none), (match close (lamR fun x0 => lamR fun x1 => lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x3 => and (isNat x3) (app (app (lift (.constAt (C0 + 2678) [P])) x0) x1)) with | .lam _ _ (.lam _ _ (.lam _ _ (.lam _ _ inner))) => some inner | _ => none)],
+    doc := "of two chain complexes `K`, `L` of a preadditive monoidal category with additive tensor product and a zero object that admit a tensor product, and two degrees `p`, `q`: the inclusion of the summand `K^p ⊗ L^q` into the tensor product in degree `p + q` (Mathlib `HomologicalComplex.ιTensorObj K L p q (p + q)`); defined where the tensor product exists" },
+  { name := phrase!"tensor product of the chain maps $v$ and $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun x1 => app (app (lift (.constAt (C0 + 2681) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 2682) [P])) x0) x1,
+    doms := [none, (match close (lamR fun x0 => lamR fun _ => lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x1 => app (app (lift (.constAt (C0 + 2681) [P])) x0) x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of two morphisms `f : K₁ ⟶ L₁`, `g : K₂ ⟶ L₂` of chain complexes of a preadditive monoidal category with additive tensor product and a zero object where `K₁` admits a tensor product with `K₂` and `L₁` with `L₂`: the morphism of tensor products that `f` and `g` induce (Mathlib `HomologicalComplex.tensorHom f g`); defined where both tensor products exist" }]
+def notionsHD31 : List Notion := [
+  { name := phrase!"cylinder of $v$", ty := cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2685) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category with binary biproducts: the homotopy cofiber of `(𝟙, -𝟙) : K ⟶ K ⊞ K` (Mathlib `K.cylinder`)" },
+  { name := phrase!"path object of $v$", ty := cls (K0 + 151) (P) ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2686) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category with binary biproducts: the homotopy fiber of `(𝟙, -𝟙) : K ⊞ K ⟶ K` (Mathlib `K.pathObject`)" },
+  { name := phrase!"first cylinder inclusion of $v$", ty := cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2687) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category with binary biproducts: the first inclusion `K ⟶ K.cylinder` (Mathlib `HomologicalComplex.cylinder.ι₀ K`)" },
+  { name := phrase!"second cylinder inclusion of $v$", ty := cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2688) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category with binary biproducts: the second inclusion `K ⟶ K.cylinder` (Mathlib `HomologicalComplex.cylinder.ι₁ K`)" },
+  { name := phrase!"cylinder projection of $v$", ty := cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2689) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category with binary biproducts: the projection `K.cylinder ⟶ K`, a left inverse of both inclusions (Mathlib `HomologicalComplex.cylinder.π K`)" },
+  { name := phrase!"first path projection of $v$", ty := cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2690) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category with binary biproducts: the first projection `K.pathObject ⟶ K` (Mathlib `HomologicalComplex.pathObject.π₀ K`)" },
+  { name := phrase!"second path projection of $v$", ty := cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2691) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category with binary biproducts: the second projection `K.pathObject ⟶ K` (Mathlib `HomologicalComplex.pathObject.π₁ K`)" },
+  { name := phrase!"path inclusion of $v$", ty := cls (K0 + 151) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2692) [P])) x0,
+    doc := "of a cochain complex `K` of a preadditive category with binary biproducts: the inclusion `K ⟶ K.pathObject`, a right inverse of both projections (Mathlib `HomologicalComplex.pathObject.ι K`)" },
+  { name := phrase!"homotopy fiber of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2694) [P])) x0,
+    doc := "of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category with binary biproducts: the dual of its homotopy cofiber, with `G^(i-1) ⊞ F^i` in degree `i` (Mathlib `HomologicalComplex.homotopyFiber f`)" },
+  { name := phrase!"cylinder of $v$", ty := cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2697) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category with binary biproducts: the homotopy cofiber of `(𝟙, -𝟙) : K ⟶ K ⊞ K` (Mathlib `K.cylinder`)" },
+  { name := phrase!"path object of $v$", ty := cls (K0 + 190) (P) ⟶ cls (K0 + 190) (P), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2698) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category with binary biproducts: the homotopy fiber of `(𝟙, -𝟙) : K ⊞ K ⟶ K` (Mathlib `K.pathObject`)" },
+  { name := phrase!"first cylinder inclusion of $v$", ty := cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2699) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category with binary biproducts: the first inclusion `K ⟶ K.cylinder` (Mathlib `HomologicalComplex.cylinder.ι₀ K`)" },
+  { name := phrase!"second cylinder inclusion of $v$", ty := cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2700) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category with binary biproducts: the second inclusion `K ⟶ K.cylinder` (Mathlib `HomologicalComplex.cylinder.ι₁ K`)" },
+  { name := phrase!"cylinder projection of $v$", ty := cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2701) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category with binary biproducts: the projection `K.cylinder ⟶ K`, a left inverse of both inclusions (Mathlib `HomologicalComplex.cylinder.π K`)" },
+  { name := phrase!"first path projection of $v$", ty := cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2702) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category with binary biproducts: the first projection `K.pathObject ⟶ K` (Mathlib `HomologicalComplex.pathObject.π₀ K`)" },
+  { name := phrase!"second path projection of $v$", ty := cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2703) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category with binary biproducts: the second projection `K.pathObject ⟶ K` (Mathlib `HomologicalComplex.pathObject.π₁ K`)" },
+  { name := phrase!"path inclusion of $v$", ty := cls (K0 + 190) (P) ⟶ cls (SegA4.K0 + 4) (cls (K0 + 190) (P)), value := close <| lamT (cls (K0 + 190) (P)) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2704) [P])) x0,
+    doc := "of a chain complex `K` of a preadditive category with binary biproducts: the inclusion `K ⟶ K.pathObject`, a right inverse of both projections (Mathlib `HomologicalComplex.pathObject.ι K`)" },
+  { name := phrase!"homotopy fiber of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 190) (P)) ⟶ cls (K0 + 190) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 190) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2706) [P])) x0,
+    doc := "of a morphism `f : F ⟶ G` of chain complexes of a preadditive category with binary biproducts: the dual of its homotopy cofiber, with `G^(i-1) ⊞ F^i` in degree `i` (Mathlib `HomologicalComplex.homotopyFiber f`)" },
+  { name := phrase!"cocone of $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => app (lift (.constAt (C0 + 2707) [P])) x0,
+    doc := "of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category with binary biproducts: the shift of its mapping cone by `-1` (Mathlib `CochainComplex.mappingCocone f`)" },
+  { name := phrase!"truncation of $v$ in degrees at least $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2708) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex `K` of an abelian category and an integer `n`: the canonical truncation `τ≥n K`: zero below `n`, the opcycles in degree `n`, `K` above (Mathlib `K.truncGE n`)" },
+  { name := phrase!"truncation of $v$ in degrees at most $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (K0 + 151) (P), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2709) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex `K` of an abelian category and an integer `n`: the canonical truncation `τ≤n K`: `K` below `n`, the cycles in degree `n`, zero above (Mathlib `K.truncLE n`)" },
+  { name := phrase!"truncation projection of $v$ in degrees at least $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2710) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex `K` of an abelian category and an integer `n`: the morphism `K ⟶ τ≥n K` (Mathlib `K.πTruncGE n`)" },
+  { name := phrase!"truncation inclusion of $v$ in degrees at most $v$", ty := cls (K0 + 151) (P) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (K0 + 151) (P)) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2711) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a cochain complex `K` of an abelian category and an integer `n`: the morphism `τ≤n K ⟶ K` (Mathlib `K.ιTruncLE n`)" },
+  { name := phrase!"truncation map of $v$ in degrees at least $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2712) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of cochain complexes of an abelian category and an integer `n`: the morphism of truncations that `f` induces (Mathlib `CochainComplex.truncGEMap f n`)" },
+  { name := phrase!"truncation map of $v$ in degrees at most $v$", ty := cls (SegA4.K0 + 4) (cls (K0 + 151) (P)) ⟶ .real ⟶ cls (SegA4.K0 + 4) (cls (K0 + 151) (P)), value := close <| lamT (cls (SegA4.K0 + 4) (cls (K0 + 151) (P))) (fun _ => tt) fun x0 => lamT (.real) (fun x1 => isInt x1) fun x1 => app (app (lift (.constAt (C0 + 2713) [P])) x0) x1,
+    doms := [none, (match close (lamR fun _ => lamR fun _ => lamT (.real) (fun _ => tt) fun x1 => isInt x1) with | .lam _ _ (.lam _ _ inner) => some inner | _ => none)],
+    doc := "of a morphism `f : K ⟶ L` of cochain complexes of an abelian category and an integer `n`: the morphism of truncations that `f` induces (Mathlib `CochainComplex.truncLEMap f n`)" }]
+def notionsFM11 : List Notion := [
+  { name := phrase!"pairing of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2714) [P, Q],
+    doc := "of a family of morphisms `f i : X → Y i` of a category with products: the morphism from `X` into the product of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Pi.lift f`)" },
+  { name := phrase!"copairing of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2715) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → X` of a category with coproducts: the morphism from the coproduct of the `Y i` to `X` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Sigma.desc f`)" },
+  { name := phrase!"biproduct pairing of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2716) [P, Q],
+    doc := "of a family of morphisms `f i : X → Y i` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism from `X` into the biproduct of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.lift f`)" },
+  { name := phrase!"biproduct copairing of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2717) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → X` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism from the biproduct of the `Y i` to `X` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.desc f`)" },
+  { name := phrase!"product morphism of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2718) [P, Q],
+    doc := "of a family of morphisms `f i : X i → Y i` of a category with products: the morphism between the products of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Pi.map f`)" },
+  { name := phrase!"coproduct morphism of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2719) [P, Q],
+    doc := "of a family of morphisms `f i : X i → Y i` of a category with coproducts: the morphism between the coproducts of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Sigma.map f`)" },
+  { name := phrase!"biproduct morphism of the family $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2720) [P, Q],
+    doc := "of a family of morphisms `f i : X i → Y i` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism between the biproducts of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.map f`)" },
+  { name := phrase!"wide pullback of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, value := .constAt (C0 + 2723) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target: the limit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.widePullback B Y f`)" },
+  { name := phrase!"wide pushout of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, value := .constAt (C0 + 2724) [P, Q],
+    doc := "of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.widePushout B Y f`)" },
+  { name := phrase!"wide pullback projection of $v$ at $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2725) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target, and an index `j`: the projection of the wide pullback of the `f i` onto `Y j` (Mathlib `CategoryTheory.Limits.WidePullback.π f j`)" },
+  { name := phrase!"wide pushout inclusion of $v$ at $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2726) [P, Q],
+    doc := "of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source, and an index `j`: the inclusion of `Y j` into the wide pushout of the `f i` (Mathlib `CategoryTheory.Limits.WidePushout.ι f j`)" },
+  { name := phrase!"wide pullback base projection of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2727) [P, Q],
+    doc := "of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target: the morphism from the wide pullback of the `f i` to `B`, the composite of each projection with its `f i` (Mathlib `CategoryTheory.Limits.WidePullback.base f`)" },
+  { name := phrase!"wide pushout base inclusion of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2728) [P, Q],
+    doc := "of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source: the morphism from `B` to the wide pushout of the `f i`, the composite of each `f i` with its inclusion (Mathlib `CategoryTheory.Limits.WidePushout.head f`)" },
+  { name := phrase!"wide pullback lift of $v$ and $v$ along $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (Q)) (fun _ => tt) fun x1 => lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun x2 => allT P fun j => eq (app (app (lift (.constAt (SegA4.C0 + 41) [Q])) (app x2 j)) (app x0 j)) x1) fun x2 => app (app (app (lift (.constAt (C0 + 2729) [P, Q])) x0) x1) x2,
+    doms := [none, none, dom3 ((P ⟶ cls (SegA4.K0 + 4) (Q))) fun a0 a1 self => allT P fun j => eq (app (app (lift (.constAt (SegA4.C0 + 41) [Q])) (app self j)) (app a0 j)) a1],
+    doc := "of a family of morphisms `g i : W → Y i`, a morphism `h : W → B` and a family of morphisms `f i : Y i → B` of a category with wide pullbacks: the morphism from `W` into the wide pullback of the `f i` whose projections are the `g i` and whose base projection is `h` (Mathlib `CategoryTheory.Limits.WidePullback.lift h g w`); defined where `f i ∘ g i = h` for every index `i`" },
+  { name := phrase!"wide pushout descent of $v$ and $v$ along $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q) ⟶ (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun _ => tt) fun x0 => lamT (cls (SegA4.K0 + 4) (Q)) (fun _ => tt) fun x1 => lamT ((P ⟶ cls (SegA4.K0 + 4) (Q))) (fun x2 => allT P fun j => eq (app (app (lift (.constAt (SegA4.C0 + 41) [Q])) (app x0 j)) (app x2 j)) x1) fun x2 => app (app (app (lift (.constAt (C0 + 2730) [P, Q])) x0) x1) x2,
+    doms := [none, none, dom3 ((P ⟶ cls (SegA4.K0 + 4) (Q))) fun a0 a1 self => allT P fun j => eq (app (app (lift (.constAt (SegA4.C0 + 41) [Q])) (app a0 j)) (app self j)) a1],
+    doc := "of a family of morphisms `g i : Y i → W`, a morphism `h : B → W` and a family of morphisms `f i : B → Y i` of a category with wide pushouts: the morphism from the wide pushout of the `f i` to `W` whose composites with the inclusions are the `g i` and with the base inclusion is `h` (Mathlib `CategoryTheory.Limits.WidePushout.desc h g w`); defined where `g i ∘ f i = h` for every index `i`" },
+  { name := phrase!"wide equalizer of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, value := .constAt (C0 + 2734) [P, Q],
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the limit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideEqualizer f`)" },
+  { name := phrase!"wide coequalizer of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, value := .constAt (C0 + 2735) [P, Q],
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideCoequalizer f`)" },
+  { name := phrase!"wide equalizer inclusion of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2736) [P, Q],
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the morphism from their wide equalizer to `X` (Mathlib `CategoryTheory.Limits.wideEqualizer.ι f`)" },
+  { name := phrase!"wide coequalizer projection of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2737) [P, Q],
+    doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the morphism from `Y` to their wide coequalizer (Mathlib `CategoryTheory.Limits.wideCoequalizer.π f`)" }]
+def notionsMO11 : List Notion := [
+  { name := phrase!"internal hom functor of $v$", ty := P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (P)), value := close <| lamT (P) (fun _ => tt) fun a => app (lift (.constAt (C0 + 2739) [P])) a,
+    doc := "of an object `A` of a monoidal closed category `C`: the functor `C ⥤ C` that takes `X` to the internal hom `[A, X]`, right adjoint to `A ⊗ -` (Mathlib `CategoryTheory.ihom A`)" },
+  { name := phrase!"internal hom from $v$ to $v$", ty := P ⟶ P ⟶ P, value := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun x => app (app (lift (.constAt (C0 + 2740) [P])) a) x,
+    doc := "of two objects `A` and `X` of a monoidal closed category: the object `[A, X]` that the internal hom functor of `A` takes `X` to (Mathlib `(CategoryTheory.ihom A).obj X`)" },
+  { name := phrase!"currying of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2741) [P])) f,
+    doc := "of a morphism `f : A ⊗ Y ⟶ X` of a monoidal closed category: the morphism `Y ⟶ [A, X]` that corresponds to it by the adjunction of `A ⊗ -` and the internal hom (Mathlib `CategoryTheory.MonoidalClosed.curry f`; its source has to be a tensor product)" },
+  { name := phrase!"uncurrying of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2742) [P])) f,
+    doc := "of a morphism `g : Y ⟶ [A, X]` of a monoidal closed category: the morphism `A ⊗ Y ⟶ X` that corresponds to it by the adjunction of `A ⊗ -` and the internal hom (Mathlib `CategoryTheory.MonoidalClosed.uncurry g`; its target has to be an internal hom)" },
+  { name := phrase!"internal name of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2743) [P])) f,
+    doc := "of a morphism `f : X ⟶ Y` of a monoidal closed category: the morphism from the unit object to the internal hom `[X, Y]` that corresponds to it (Mathlib `CategoryTheory.MonoidalClosed.curry' f`)" },
+  { name := phrase!"morphism named by $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2744) [P])) f,
+    doc := "of a morphism `g` from the unit object to an internal hom `[X, Y]` of a monoidal closed category: the morphism `X ⟶ Y` whose internal name it is (Mathlib `CategoryTheory.MonoidalClosed.uncurry' g`; its source has to be the unit object and its target an internal hom)" },
+  { name := phrase!"internal identity of $v$", ty := P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2745) [P])) x,
+    doc := "of an object `X` of a monoidal closed category: the morphism from the unit object to `[X, X]`, the internal name of the identity of `X` (Mathlib `CategoryTheory.MonoidalClosed.id X`)" },
+  { name := phrase!"internal composition of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => lamT (P) (fun _ => tt) fun z => app (app (app (lift (.constAt (C0 + 2746) [P])) x) y) z,
+    doc := "of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[X, Y] ⊗ [Y, Z] ⟶ [X, Z]` (Mathlib `CategoryTheory.MonoidalClosed.comp X Y Z`)" },
+  { name := phrase!"unit evaluation of $v$", ty := P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2747) [P])) x,
+    doc := "of an object `X` of a monoidal closed category: the isomorphism from the internal hom `[𝟙, X]` out of the unit object to `X`, as its morphism (Mathlib `(CategoryTheory.MonoidalClosed.unitIsoSelf X).hom`)" },
+  { name := phrase!"internal currying of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => lamT (P) (fun _ => tt) fun z => app (app (app (lift (.constAt (C0 + 2748) [P])) x) y) z,
+    doc := "of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[X ⊗ Y, Z] ⟶ [Y, [X, Z]]`, an isomorphism (Mathlib `CategoryTheory.MonoidalClosed.ihomCurry X Y Z`)" },
+  { name := phrase!"internal uncurrying of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => lamT (P) (fun _ => tt) fun z => app (app (app (lift (.constAt (C0 + 2749) [P])) x) y) z,
+    doc := "of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[Y, [X, Z]] ⟶ [X ⊗ Y, Z]`, inverse to the internal currying (Mathlib `CategoryTheory.MonoidalClosed.ihomUncurry X Y Z`)" },
+  { name := phrase!"middle four interchange of $v$, $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun b => lamT (P) (fun _ => tt) fun c => lamT (P) (fun _ => tt) fun d => app (app (app (app (lift (.constAt (C0 + 2750) [P])) a) b) c) d,
+    doc := "of four objects `X₁`, `X₂`, `Y₁`, `Y₂` of a braided monoidal category: the morphism `(X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) ⟶ (X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂)` made of associators and the braiding of `X₂` and `Y₁` (Mathlib `CategoryTheory.MonoidalCategory.tensorμ`)" },
+  { name := phrase!"inverse middle four interchange of $v$, $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun b => lamT (P) (fun _ => tt) fun c => lamT (P) (fun _ => tt) fun d => app (app (app (app (lift (.constAt (C0 + 2751) [P])) a) b) c) d,
+    doc := "of four objects `X₁`, `X₂`, `Y₁`, `Y₂` of a braided monoidal category: the morphism `(X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂) ⟶ (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂)`, inverse to the middle four interchange (Mathlib `CategoryTheory.MonoidalCategory.tensorδ`)" },
+  { name := phrase!"tensor product comparison of $v$ and $v$ under $v$", ty := P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun x => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2752) [P, Q])) f) a) x,
+    doc := "of two objects `A`, `B` of a cartesian monoidal category and a functor `F` into another: the morphism `F(A ⊗ B) ⟶ F(A) ⊗ F(B)` whose components are the images of the projections (Mathlib `CategoryTheory.CartesianMonoidalCategory.prodComparison F A B`)" },
+  { name := phrase!"comparison of tensor units under $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2753) [P, Q])) f,
+    doc := "of a functor `F` between cartesian monoidal categories: the unique morphism from `F(𝟙)` to the unit object, a terminal object (Mathlib `CategoryTheory.CartesianMonoidalCategory.terminalComparison F`)" },
+  { name := phrase!"curried tensor functor of $v$", ty := SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), value := close <| lamT (SQ) (fun _ => tt) fun c => app (lift (.constAt (C0 + 2754) [P, Q])) c,
+    doc := "of a monoidal category `C`: the functor `C ⥤ Fun(C, C)` that takes `X` to the functor `Y ↦ X ⊗ Y`, the tensor product as a functor of two variables (Mathlib `CategoryTheory.MonoidalCategory.curriedTensor C`)" },
+  { name := phrase!"tensor functor on $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT (SP) (fun _ => tt) fun c => app (lift (.constAt (C0 + 2755) [P, Q])) c,
+    doc := "of a monoidal category `C`, named by the product category `C\\times C`: the functor `C × C ⥤ C` that takes `(X, Y)` to `X ⊗ Y` and `(f, g)` to `f ⊗ g` (Mathlib `CategoryTheory.MonoidalCategory.tensor C`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -13966,10 +14705,10 @@ def notions : List Notion := [
     doc := "of a functor `F\\colon J\\to C` into a category with limits and an object `j` of `J`: the morphism from the limit of `F` to `F(j)` (Mathlib `CategoryTheory.Limits.limit.π F j`)" },
   { name := phrase!"colimit inclusion of $v$ at $v$", ty := .tapp (.tapp (.tcon (K0 + 146)) (P)) (Q) ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) (fun _ => tt) fun f => lamT (P) (fun _ => tt) fun j => app (app (lift (.constAt (C0 + 1741) [P, Q])) f) j,
     doc := "of a functor `F\\colon J\\to C` into a category with colimits and an object `j` of `J`: the morphism from `F(j)` to the colimit of `F` (Mathlib `CategoryTheory.Limits.colimit.ι F j`)" },
-  { name := phrase!"object of $v$ in degree $v$", ty := cls (K0 + 151) ⟶ .real ⟶ P, value := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => lamT (.real) (fun _ => tt) fun n => app (app (lift (.constAt (C0 + 1542) [P])) k) n,
-    doc := "of a cochain complex and an integer `n`: the object of the complex in degree `n` (Mathlib `K.X n`)" },
-  { name := phrase!"differential of $v$ in degree $v$", ty := cls (K0 + 151) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => lamT (.real) (fun _ => tt) fun n => app (app (lift (.constAt (C0 + 1543) [P])) k) n,
-    doc := "of a cochain complex and an integer `n`: its morphism from the object in degree `n` to the object in degree `n+1` (Mathlib `K.d n (n+1)`)" },
+  { name := phrase!"object of $v$ in degree $v$", ty := cls (K0 + 151) ⟶ .real ⟶ P, doms := [none, dom2 (.real) fun _ n => isInt n], value := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => lamT (.real) (fun n => isInt n) fun n => app (app (lift (.constAt (C0 + 1542) [P])) k) n,
+    doc := "of a cochain complex and an integer `n`: the object of the complex in degree `n` (Mathlib `K.X n`); defined for an integer `n`" },
+  { name := phrase!"differential of $v$ in degree $v$", ty := cls (K0 + 151) ⟶ .real ⟶ cls (SegA4.K0 + 4) (P), doms := [none, dom2 (.real) fun _ n => isInt n], value := close <| lamT (cls (K0 + 151)) (fun _ => tt) fun k => lamT (.real) (fun n => isInt n) fun n => app (app (lift (.constAt (C0 + 1543) [P])) k) n,
+    doc := "of a cochain complex and an integer `n`: its morphism from the object in degree `n` to the object in degree `n+1` (Mathlib `K.d n (n+1)`); defined for an integer `n`" },
   { name := phrase!"absolute norm of $v$", ty := SP ⟶ .real, value := .constAt (C0 + 1364) [P],
     doc := "of an ideal `I` of an infinite Dedekind domain `S`: the number of elements of `S/I`, `0` where it is infinite (Mathlib `Ideal.absNorm`, of the ideal that the set generates)" },
   { name := phrase!"lagrange interpolation polynomial of $v$ with nodes $v$ over the finite set $v$", ty := PQ ⟶ PQ ⟶ SP ⟶ cls 180 Q, value := .constAt (C0 + 1366) [P, Q],
@@ -14906,9 +15645,13 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31 ++ notionsFM11 ++ notionsMO11
 -- «SegA: notations»
 def methods : List Method := [
+  { ty := P, op := .fn w!"\\otimes", const := SegA4.C0 + 50, doc := "`X\\otimes Y` of two objects of a monoidal category: their tensor product (Mathlib `X ⊗ Y`, `CategoryTheory.MonoidalCategoryStruct.tensorObj`)" },
+  { ty := P, op := .fn w!"\\otimes", const := C0 + 2738, doc := "`X\\otimes g` of an object and a morphism of a monoidal category: the left whiskering, the tensor product of the identity of `X` and `g` (Mathlib `X ◁ g`, `CategoryTheory.MonoidalCategoryStruct.whiskerLeft`)" },
+  { ty := cls (SegA4.K0 + 4) (P), op := .fn w!"\\otimes", const := C0 + 1409, doc := "`f\\otimes g` of two morphisms of a monoidal category: their tensor product, from the tensor product of the sources to that of the targets (Mathlib `f ⊗ₘ g`, `CategoryTheory.MonoidalCategoryStruct.tensorHom`)" },
+  { ty := cls (SegA4.K0 + 4) (P), op := .fn w!"\\otimes", const := C0 + 1408, doc := "`f\\otimes Y` of a morphism and an object of a monoidal category: the right whiskering, the tensor product of `f` and the identity of `Y` (Mathlib `f ▷ Y`, `CategoryTheory.MonoidalCategoryStruct.whiskerRight`)" },
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },
   { ty := P, op := .call, const := C0 + 2208, doc := "`X(g)` of an object of the category of the functors from `D` to `E` and a morphism of `D`: the morphism that the functor takes it to (Mathlib `X.map g`)" },
   { ty := cls (SegA4.K0 + 4) (P), op := .call, const := C0 + 2209, doc := "`\\alpha_d`, `\\alpha(d)` of a morphism of the category of the functors from `D` to `E` (a natural transformation) and an object of `D`: its component at the object (Mathlib `α.app d`)" },

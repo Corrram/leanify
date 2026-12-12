@@ -1,23 +1,23 @@
-tests/GapSortKS3/article.tex:15:89: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in \mathbb{N}_\infty,\ \operatorname{Finite}(y)\land z=\operatorname{encard}(y)\Rightarrow \neg (z=\infty)
-tests/GapSortKS3/article.tex:19:57: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ (\forall s\in X,\ y(s)\Rightarrow z(s))\Rightarrow \le(\operatorname{encard}(y))(\operatorname{encard}(z))
-tests/GapSortKS3/article.tex:23:36: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X,\ \operatorname{encard}((z\in X\mapsto z=y))=1
+tests/GapSortKS3/article.tex:15:89: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in \mathbb{N}_\infty\text{ with }\operatorname{Finite}(y)\land z=\operatorname{encard}(y),\ \neg (z=\infty)
+tests/GapSortKS3/article.tex:19:57: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X\text{ with }y(s),\ z(s)),\ \le(\operatorname{encard}(y))(\operatorname{encard}(z))
+tests/GapSortKS3/article.tex:23:36: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X,\ \operatorname{encard}(z\mapsto z=y)=1
 tests/GapSortKS3/article.tex:23:36: info: claim 2 is meaningful if: \forall X\in \mathrm{Type},\ \forall y\in X,\ 1\in \mathbb{N}
-tests/GapSortKS3/article.tex:27:40: info: claim 3: \forall x\in \mathbb{N}_\infty,\ x=3\Rightarrow \operatorname{toNat}(x)=3
+tests/GapSortKS3/article.tex:27:40: info: claim 3: \forall x\in \mathbb{N}_\infty\text{ with }x=3,\ \operatorname{toNat}(x)=3
 tests/GapSortKS3/article.tex:27:40: info: claim 3 is meaningful if: \forall x\in \mathbb{N}_\infty,\ 3\in \mathbb{N}\land (x=3\Rightarrow \neg (x=\infty))
-tests/GapSortKS3/article.tex:31:46: info: claim 4: \forall x\in \mathbb{N}_\infty,\ \forall y\in \mathbb{N}_\infty,\ y=\infty\Rightarrow \le(x)(y)
-tests/GapSortKS3/article.tex:35:51: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow (\forall y\in X,\ \operatorname{emultiplicity}(1)(y)=\infty)
-tests/GapSortKS3/article.tex:39:78: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in \operatorname{PowerSeries}(X),\ \neg (\operatorname{PowerSeries.constantCoeff}(y)=0)\Rightarrow \operatorname{order}(y)=0)
-tests/GapSortKS3/article.tex:39:78: info: claim 6 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in \operatorname{PowerSeries}(X),\ \neg (\operatorname{PowerSeries.constantCoeff}(y)=0)\Rightarrow 0\in \mathbb{N})
-tests/GapSortKS3/article.tex:43:54: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ (\forall z\in X,\ y\le z)\Rightarrow \operatorname{height}(y)=0)
-tests/GapSortKS3/article.tex:43:54: info: claim 7 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ (\forall z\in X,\ y\le z)\Rightarrow 0\in \mathbb{N})
-tests/GapSortKS3/article.tex:47:54: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ (\forall z\in X,\ z\le y)\Rightarrow \operatorname{coheight}(y)=0)
-tests/GapSortKS3/article.tex:47:54: info: claim 8 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow (\forall y\in X,\ (\forall z\in X,\ z\le y)\Rightarrow 0\in \mathbb{N})
+tests/GapSortKS3/article.tex:31:46: info: claim 4: \forall x\in \mathbb{N}_\infty,\ \forall y\in \mathbb{N}_\infty\text{ with }y=\infty,\ \le(x)(y)
+tests/GapSortKS3/article.tex:35:51: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \forall y\in X,\ \operatorname{emultiplicity}(1)(y)=\infty
+tests/GapSortKS3/article.tex:39:78: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{PowerSeries}(X)\text{ with }\neg (\operatorname{PowerSeries.constantCoeff}(y)=0),\ \operatorname{order}(y)=0
+tests/GapSortKS3/article.tex:39:78: info: claim 6 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{PowerSeries}(X)\text{ with }\neg (\operatorname{PowerSeries.constantCoeff}(y)=0),\ 0\in \mathbb{N}
+tests/GapSortKS3/article.tex:43:54: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X\text{ with }(\forall z\in X,\ y\le z),\ \operatorname{height}(y)=0
+tests/GapSortKS3/article.tex:43:54: info: claim 7 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X\text{ with }(\forall z\in X,\ y\le z),\ 0\in \mathbb{N}
+tests/GapSortKS3/article.tex:47:54: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X\text{ with }(\forall z\in X,\ z\le y),\ \operatorname{coheight}(y)=0
+tests/GapSortKS3/article.tex:47:54: info: claim 8 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in X\text{ with }(\forall z\in X,\ z\le y),\ 0\in \mathbb{N}
 tests/GapSortKS3/article.tex:51:70: info: claim 9: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ \forall z\in X,\ \operatorname{edist}(y)(z)(z)=0
 tests/GapSortKS3/article.tex:51:70: info: claim 9 is meaningful if: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ \forall z\in X,\ 0\in \mathbb{N}
 tests/GapSortKS3/article.tex:55:70: info: claim 10: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ \forall z\in X,\ \le(\operatorname{radius}(y))(\operatorname{eccent}(y)(z))
 tests/GapSortKS3/article.tex:59:56: info: claim 11: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ \le(3)(\operatorname{egirth}(y))
 tests/GapSortKS3/article.tex:59:56: info: claim 11 is meaningful if: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SimpleGraph}(X),\ 3\in \mathbb{N}
-tests/GapSortKS3/article.tex:63:76: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow (\forall y\in \operatorname{Polynomial}(X),\ \forall z\in \operatorname{Polynomial}(X),\ \le(\operatorname{trailingDegree}(y))(\operatorname{trailingDegree}(y\,z)))
+tests/GapSortKS3/article.tex:63:76: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{Polynomial}(X),\ \forall z\in \operatorname{Polynomial}(X),\ \le(\operatorname{trailingDegree}(y))(\operatorname{trailingDegree}(y\,z))
 tests/GapSortKS3/article.tex: 0 definitions, 13 claims
   results: 26 compiled, 0 failed, 0 prose (of 26)
   all: 26 compiled, 0 failed, 0 prose (of 26)

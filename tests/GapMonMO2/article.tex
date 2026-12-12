@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The tensor product of a monoidal category of the article as notation (full Mathlib support, batch MO, checkpoint 1): `X\otimes Y` of two objects, `f\otimes g` of two morphisms, and the whiskerings `X\otimes g`, `f\otimes Y`, also at the ends of a morphism (`f\colon X\otimes Y\to Z`). Then the rows of the ledger that need it: internal homs and currying in a monoidal closed category, the middle four interchange of a braided category, the comparison morphisms of a functor between cartesian monoidal categories, and the tensor product as a functor on `C\times C` and into `\mathrm{Fun}(C,\mathrm{Fun}(C,C))`.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Monoidal categories, batch MO (1)}
+
+\begin{lemma}\label{mocurryinj}
+Let $C$ be a monoidal closed category, let $A,X,Y\in C$ and let $f\colon A\otimes Y\to X$ and $g\colon A\otimes Y\to X$ be morphisms. If the currying of $f$ is equal to the currying of $g$, then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{mouncurrycurry}
+Let $C$ be a monoidal closed category, let $A,X,Y\in C$ and let $f\colon A\otimes Y\to X$ be a morphism. Then the uncurrying of the currying of $f$ is equal to $f$.
+\end{lemma}
+
+\begin{lemma}\label{mointernalname}
+Let $C$ be a monoidal closed category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then the morphism named by the internal name of $f$ is equal to $f$.
+\end{lemma}
+
+\begin{lemma}\label{mointernalid}
+Let $C$ be a monoidal closed category and let $X\in C$. Then the internal identity of $X$ is equal to the internal name of $\mathrm{id}_X$.
+\end{lemma}
+
+\begin{lemma}\label{mointernalcomp}
+Let $C$ be a monoidal closed category and let $X,Y,Z\in C$. Then the internal composition of $X$, $Y$ and $Z$ is equal to the internal composition of $X$, $Y$ and $Z$.
+\end{lemma}
+
+\begin{lemma}\label{mounitevaluation}
+Let $C$ be a monoidal closed category and let $X\in C$. Then the unit evaluation of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{mointernalhomfunctor}
+Let $C$ be a monoidal closed category, let $A,X\in C$ and let $H\colon C\to C$ be a functor. If $H$ is equal to the internal hom functor of $A$, then $H(X)$ is equal to the internal hom from $A$ to $X$.
+\end{lemma}
+
+\begin{lemma}\label{mointernalcurrying}
+Let $C$ be a monoidal closed category and let $X,Y,Z\in C$. Then the internal currying of $X$, $Y$ and $Z$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{mointernaluncurrying}
+Let $C$ be a monoidal closed category and let $X,Y,Z\in C$. Then the internal uncurrying of $X$, $Y$ and $Z$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{moprodcomparison}
+Let $C$ be a cartesian monoidal category, let $F\colon C\to C$ be a functor and let $A,B\in C$. If $F$ is equal to the identity functor of $C$, then the tensor product comparison of $A$ and $B$ under $F$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{moterminalcomparison}
+Let $C$ be a cartesian monoidal category and let $F\colon C\to C$ be a functor. If $F$ is equal to the identity functor of $C$, then the comparison of tensor units under $F$ is an isomorphism.
+\end{lemma}
+
+\end{document}

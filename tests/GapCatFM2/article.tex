@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent FM, checkpoint 1): families of morphisms of a category bound as Lean dependent functions (Let (f_i: X -> Y_i)_{i in I} be a family of morphisms), their products, coproducts and biproducts, wide pullbacks, pushouts, equalizers and coequalizers, effective epimorphic families.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Families of morphisms, batch FM}
+
+\begin{lemma}\label{fmweq}
+Let $C$ be a category with wide equalizers, let $X,Y\in C$ and let $I$ be a set. Let $(f_i\colon X\to Y)_{i\in I}$ be a family of morphisms. Let $S$ be the wide equalizer of $f$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{fmwcoeq}
+Let $C$ be a category with wide coequalizers, let $X,Y\in C$ and let $I$ be a set. Let $(f_i\colon X\to Y)_{i\in I}$ be a family of morphisms. Let $S$ be the wide coequalizer of $f$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{fmweqiota}
+Let $C$ be a category with wide equalizers, let $X,Y\in C$ and let $I$ be a nonempty set. Let $(f_i\colon X\to Y)_{i\in I}$ be a family of morphisms. Then the wide equalizer inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmwcoeqpi}
+Let $C$ be a category with wide coequalizers, let $X,Y\in C$ and let $I$ be a nonempty set. Let $(f_i\colon X\to Y)_{i\in I}$ be a family of morphisms. Then the wide coequalizer projection of $f$ is an epimorphism.
+\end{lemma}
+
+\end{document}

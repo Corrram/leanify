@@ -1,35 +1,118 @@
-/* Typography of a reader page built on its own by reader/build.mjs. A site that
-   embeds the reader (lean-verifications) brings its own article styles. */
-body.lm-compiled { font-family: "STIX Two Text", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
-  font-size: 17px; line-height: 1.6; }
-body.lm-compiled a { color: var(--lm-companion); text-decoration: none; }
-body.lm-compiled a:hover { text-decoration: underline; }
-.lm-bar, .lm-summary, .lm-inspector { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-.lm-bar { font-size: .92rem; }
-.lm-summary, .lm-inspector { font-size: .9rem; line-height: 1.5; }
-.lm-summary p { margin: .4rem 0; }
-.mirror-full-article { max-width: 44rem; }
-.article-title { margin: 1.5rem 0 1.2rem; }
-.article-title h1 { font-size: 1.9rem; line-height: 1.2; margin: 0 0 .4rem; }
-.article-title p { margin: .15rem 0; color: var(--lm-muted); }
-.article-contents { margin: .5rem 0 1.2rem; color: var(--lm-muted); font-size: .92rem; }
-.mirror-full-article h2 { font-size: 1.3rem; margin: 2rem 0 .6rem; }
-.article-paragraph p { margin: .6rem 0; }
-.article-result, .article-proof { margin: 1rem 0; }
-.article-result > h3, .article-proof > h4 { display: inline; font-size: 1rem; margin: 0 .35em 0 0; }
-.article-proof > h4 { font-weight: 400; font-style: italic; }
-.article-result > h3 + .article-paragraph, .article-result > h3 + .article-paragraph > p:first-child,
-.article-proof > h4 + .article-paragraph, .article-proof > h4 + .article-paragraph > p:first-child { display: inline; }
-.article-result:is([data-result-kind="theorem"], [data-result-kind="lemma"], [data-result-kind="corollary"],
-  [data-result-kind="proposition"]) .article-paragraph { font-style: italic; }
-.article-qed { float: right; color: var(--lm-muted); }
-.article-proof::after { content: ""; display: block; clear: both; }
-.article-bibliography { margin-top: 2rem; font-size: .92rem; }
+/* The page and the typography of the article, for a reader page built by reader/build.mjs.
+   Loaded before reader.css. A site that embeds the reader in pages of its own can bring
+   its own article styles in its place. The colours follow the system's scheme, as those
+   of reader.css do (whose variables `--lm-*` the dark values are). */
+:root {
+  --ar-ink: #172e3d; --ar-text: #202529; --ar-muted: #586973; --ar-line: #dce3e5; --ar-link: #175d80; --ar-link-hover: #093e5b;
+  --ar-code: #f0f4f5; --ar-pre: #f3f6f7; --ar-code-ink: inherit; --ar-head: #f4f7f8; --ar-cell: #4a5f6b; --ar-cell-line: #d9e1e6;
+  --ar-quote: #bdcbd1; --ar-dotted: #98aeb8; --ar-target: #fff9df; --ar-notice: #fff9e8; --ar-notice-ink: #55482f;
+  /* a link of the article has the colour of its text on a light page, and is tinted on a dark one */
+  --ar-article-link: inherit;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+    --ar-ink: var(--lm-fg); --ar-text: var(--lm-fg); --ar-muted: var(--lm-muted); --ar-line: var(--lm-line); --ar-link: #7db4e6; --ar-link-hover: #a9d0f2;
+    --ar-code: var(--lm-panel); --ar-pre: var(--lm-panel); --ar-code-ink: var(--lm-fg); --ar-head: var(--lm-panel); --ar-cell: var(--lm-fg); --ar-cell-line: var(--lm-line);
+    --ar-quote: var(--lm-line); --ar-dotted: var(--lm-line); --ar-target: #2a2718; --ar-notice: #2b2616; --ar-notice-ink: #e0d3ae;
+    --ar-article-link: var(--ar-link);
+  }
+  /* figures are drawn on white */
+  :root:not([data-theme="light"]) .mirror-full-article img { background: #fff; border-radius: 4px; }
+}
+
+/* the page */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 90px; }
+body { margin: 0; font: 16px/1.65 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; }
+a { color: var(--ar-link); text-underline-offset: 3px; }
+a:hover { color: var(--ar-link-hover); }
+button, input, select { font: inherit; }
+button, a, input, select, summary { touch-action: manipulation; }
+button { cursor: pointer; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 3px solid #d69e3c; outline-offset: 4px; }
+h1, h2, h3, p { margin-top: 0; }
+h1, h2 { font-family: Georgia, 'Times New Roman', serif; font-weight: 400; letter-spacing: -.045em; line-height: 1.12; }
+h1 { font-size: clamp(36px, 4.1vw, 58px); margin-bottom: 24px; }
+h2 { font-size: 33px; margin-bottom: 22px; }
+h3 { font-size: 18px; line-height: 1.45; font-weight: 600; }
+p { margin-bottom: 20px; }
+main { outline: none; }
+section { margin-top: 50px; }
+.katex-display { overflow-x: auto; overflow-y: hidden; padding: 15px 3px; }
+.katex { font-size: 1.07em; }
+code { font-family: Consolas, 'SFMono-Regular', monospace; font-size: .83em; word-break: break-word; background: var(--ar-code); color: var(--ar-code-ink); padding: 2px 5px; border-radius: 3px; }
+pre { background: var(--ar-pre); color: var(--ar-code-ink); border: 1px solid var(--ar-line); padding: 20px; border-radius: 3px; overflow: auto; line-height: 1.8; font-size: 14px; }
+pre code { padding: 0; background: none; word-break: normal; font-size: inherit; }
+table { border-collapse: collapse; width: 100%; margin: 25px 0; font-size: 14px; display: block; overflow: auto; }
+th { text-align: left; background: var(--ar-head); color: var(--ar-ink); font-weight: 600; }
+td, th { border-bottom: 1px solid var(--ar-line); padding: 13px 16px; vertical-align: top; }
+td { color: var(--ar-cell); }
+blockquote { margin: 20px 0; padding: 6px 20px; border-left: 3px solid var(--ar-quote); color: var(--ar-muted); }
+details { border: 1px solid var(--ar-line); border-radius: 3px; padding: 15px; }
+summary { cursor: pointer; font-size: 13px; font-weight: 600; }
+
+/* the article */
+.mirror-full-article { font: 18px/1.7 Georgia, 'Times New Roman', serif; color: var(--ar-text); }
+.article-title { text-align: center; margin: 42px 0 30px; }
+.article-title h1 { font-size: 36px; line-height: 1.25; letter-spacing: -.025em; }
+.article-author { font-size: 21px; margin: 18px 0 12px; }
+.article-title > p:last-child { font: 13px/1.5 system-ui; }
+.article-affiliation { text-align: center; font-size: 14px; margin-bottom: 26px; }
+.article-abstract { font-size: 16px; margin: 32px 20px; }
+.mirror-full-article h2 { font-size: 28px; letter-spacing: -.015em; margin: 48px 0 23px; }
+.mirror-full-article h3 { font: 600 20px/1.4 Georgia, serif; margin: 34px 0 20px; }
+.article-contents { font: 14px/1.6 system-ui; border: 1px solid var(--ar-line); padding: 12px 18px; border-radius: 4px; color: var(--ar-muted); margin-bottom: 24px; }
+.article-contents summary { cursor: pointer; color: var(--ar-ink); }
+.article-contents ol { padding: 12px 22px 0; }
+.article-contents .level-3 { margin-left: 20px; }
+.article-result { margin: 30px 0; }
+.article-result h3 { font-size: 18px; margin-bottom: 10px; }
+/* the statement of a result is in italics; a remark is upright, as in the manuscript */
+.article-result:not(:has(> h3:first-child:empty)) > .article-paragraph { font-style: italic; }
+.mirror-full-article .article-result[data-result-kind="remark"] > .article-paragraph > p { font-style: normal; }
+.article-proof { margin: 20px 0 36px; }
+.article-proof > h4 { font: italic 18px/1.5 Georgia, serif; margin: 0 0 8px; }
+.article-qed { display: block; text-align: right; }
+.article-paragraph > p { margin-bottom: 15px; text-align: justify; }
+.article-equation { position: relative; margin: 22px 0; min-width: 0; }
+.article-math { max-width: 100%; overflow-x: auto; padding: 0 34px 0 0; }
+.article-math .katex-display { margin: .6em 0; }
+.equation-number { position: absolute; top: 9px; right: 0; font-size: 16px; }
+.mirror-full-article .katex { font-size: 1.04em; }
+.mirror-full-article a { color: var(--ar-article-link); text-decoration: none; }
+.mirror-full-article a:hover { text-decoration: underline; color: var(--ar-link); }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .mirror-full-article a:hover { color: var(--ar-link-hover); } }
+.mirror-full-article .katex a { border-bottom: 1px dotted var(--ar-dotted); }
+.mirror-full-article figure { margin: 32px 0 40px; }
+.mirror-full-article figure img { display: block; width: 100%; height: auto; }
+.mirror-full-article figcaption { font-size: 15px; line-height: 1.5; text-align: justify; }
+.article-table table { border-collapse: collapse; margin: auto; }
+.article-table td { padding: .4rem .9rem; border-bottom: 1px solid var(--ar-cell-line); }
+.article-list { padding-left: 30px; }
+.article-list.alpha { list-style-type: lower-alpha; }
+.article-list.question { list-style-type: none; counter-reset: question; }
+.article-list.question > li { counter-increment: question; position: relative; }
+.article-list.question > li:before { content: '(Q' counter(question) ')'; position: absolute; left: -44px; }
+.article-bibliography { font-size: 15px; line-height: 1.5; }
+.article-bibliography li { margin: 10px 0; }
 .article-bibliography:has(ol:empty) { display: none; }
-.article-abstract { margin: 1.4rem 1.6rem 1.8rem; font-size: .95rem; }
-.mirror-full-article .article-abstract > h2 { text-align: center; font-size: 1rem; margin: 0 0 .3rem; }
-.article-equation { position: relative; margin: .9rem 0; min-width: 0; }
-.article-math { max-width: 100%; overflow-x: auto; padding-right: 2.6rem; }
-.article-math .katex-display { margin: .5em 0; }
-.equation-number { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }
-@media (max-width: 650px) { .article-abstract { margin-inline: 0; } .article-math { padding-right: 2rem; } }
+/* the place a link of the article leads to (a result is marked by reader.css) */
+.mirror-full-article :target { background: var(--ar-target); outline: 4px solid var(--ar-target); scroll-margin-top: 100px; }
+.article-reference-notice { font: 13px/1.6 system-ui, sans-serif; border-left: 3px solid #b49042; background: var(--ar-notice); padding: 12px 16px; margin: 20px 0; color: var(--ar-notice-ink); }
+.article-reference-notice code { overflow-wrap: anywhere; }
+@media (max-width: 650px) {
+  .mirror-full-article { font-size: 16px; }
+  .article-title h1 { font-size: 29px; }
+  .article-abstract { margin-inline: 0; }
+  .article-paragraph > p { text-align: left; }
+  .article-math { padding-right: 22px; }
+  .equation-number { font-size: 12px; }
+}
+@media (max-width: 640px) { section { margin-top: 36px; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print {
+  .lm-bar, .lm-rail, .lm-inspector, .lm-legend, .article-contents { display: none; }
+  .mirror-full-article { font-size: 11pt; }
+  .article-result, .article-equation, figure { break-inside: avoid; }
+}

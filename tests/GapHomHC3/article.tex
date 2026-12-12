@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about cochain and chain complexes of a category (`Let $K$ be a cochain complex in $C$.`, `Let $K$ be a chain complex in $C$.`) and their morphisms (`Let $f\colon K\to L$ be a morphism.`, chain maps): the homology, cycles and opcycles in a degree where the complex has the homology there, their morphisms and the maps that a chain map induces, quasi-isomorphisms, homotopies and homotopy equivalences, single complexes, a functor applied to a complex, homotopy cofibers and mapping cones, shifts, and bounds of cochain complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Complexes as categories of the article (batch HC)}
+
+\begin{lemma}\label{homotopyequiv}
+Let $C$ be a preadditive category, let $K$ and $L$ be cochain complexes in $C$ and let $f\colon K\to L$ be a morphism. If $f$ is an isomorphism, then $f$ is a homotopy equivalence.
+\end{lemma}
+
+\begin{lemma}\label{mapcomplex}
+Let $C$ and $D$ be categories with zero morphisms, let $F\colon C\to D$ be a functor preserving zero morphisms, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If the object of $K$ in degree $n$ is a zero object, then the image of $K$ under $F$ is exact in degree $n$.
+\end{lemma}
+
+\begin{lemma}\label{shift}
+Let $C$ be a preadditive category, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If the object of $K$ in degree $n$ is a zero object, then the shift of $K$ by $n$ is exact in degree $0$.
+\end{lemma}
+
+\begin{lemma}\label{strictlyge}
+Let $C$ be a category with zero morphisms, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If $K$ is concentrated in degrees at least $n$, then $K$ is exact in degrees below $n$.
+\end{lemma}
+
+\begin{lemma}\label{strictlygeplus}
+Let $C$ be a category with zero morphisms, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If $K$ is concentrated in degrees at least $n$, then $K$ is bounded below.
+\end{lemma}
+
+\begin{lemma}\label{strictlyle}
+Let $C$ be a category with zero morphisms, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If $K$ is concentrated in degrees at most $n$, then $K$ is exact in degrees above $n$.
+\end{lemma}
+
+\end{document}

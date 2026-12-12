@@ -645,7 +645,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
     -- (a variable of an indexed sort, `∀ f, IsHom f X Y → …`: bound at the type that its
     -- guard names, `∀ f : X ⟶ Y, …`)
     if let .imp p q := b then
-      if let some (T, others) ← guardType C ls p then
+      if let some (T, others) ← (do if let some r ← guardType C ls p then pure (some r) else famGuardType C ls p) then
         return ← withVar (C.varName ls.length) T fun v => do
           let body ← if others.isEmpty then term C (v :: ls) q else term C (v :: ls) (.imp (Elab.conjAll others) q)
           mkForallFVars #[v] body
@@ -657,7 +657,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
       mkAppM ``Exists #[body]
   | .ex ty b => do
     if let some e ← structVar C ls ty b false then return e
-    if let some (T, others) ← guardType C ls b then
+    if let some (T, others) ← (do if let some r ← guardType C ls b then pure (some r) else famGuardType C ls b) then
       return ← withVar (C.varName ls.length) T fun v => do
         let body ← mkLambdaFVars #[v] (← term C (v :: ls) (Elab.conjAll others))
         mkAppM ``Exists #[body]
@@ -932,8 +932,9 @@ where
   with a theorem of the model (`Vocab.constBuilt`, `MNtensor_built`) that says it of `M ⊗[R] N`.
   The statement is written for `M ⊗[R] N`: its classes are Mathlib's instances, and the
   hypothesis, which is the theorem, is left out; so are the statements of the roles `tensor
-  algebra` and `tensor base change` (`MNalgTensor_built`, `MNbaseChange_built`), where the type
-  is also an algebra or a module over the first factor (Mathlib's instances on `A ⊗[R] B`). -/
+  algebra`, `tensor base change` and `tensor tower` (`MNalgTensor_built`, `MNbaseChange_built`,
+  `TNtowerTensor_built`), where the type is also an algebra or a module over the first factor or
+  over an algebra that acts on it (Mathlib's instances on `A ⊗[R] B`, `TensorProduct.leftModule`). -/
   builtTensor (C : Ctx) (ls : List Expr) (n : Nat) (b : Tm) : TermElabM (Option Expr) := do
     let .imp cl body := b | return none
     let ps := parts cl
@@ -966,7 +967,7 @@ where
           -- (`Doc.newTensor`): what a theorem of the model says of Mathlib's type, left out)
           let role := C.vocab.constIncl.getD i []
           let th := C.vocab.constBuilt.getD i []
-          if n' == n && (role == w!"tensor algebra" || role == w!"tensor base change") && !th.isEmpty then
+          if n' == n && (role == w!"tensor algebra" || role == w!"tensor base change" || role == w!"tensor tower") && !th.isEmpty then
             let thm' ← leanConst "the theorem of a built type" th
             let (ms', _, stmt') ← forallMetaTelescope (← inferType thm')
             unless ← isDefEq (← term { C' with names := [] } ls' h) stmt' do return none
@@ -1279,6 +1280,32 @@ where
     let T ← applyArg (← applyArg fam (← term C ls x)) (← term C ls y)
     let T ← whnfR T
     pure (some (T, ps.filter (fun t => t != g1 && t != g2)))
+  -- A family of morphisms of an indexed sort, `∀ f, (∀ i, IsHom (f i) X (Y i)) → …` (a hypothesis
+  -- on the variable `loc 0` that holds, under a binder of the indices, the two guards of the
+  -- family at the index, with ends that may name the index but not the family): the Lean type
+  -- that they name for the variable, `(i : I) → (X ⟶ Y i)`, and the other hypotheses.
+  famGuardType (C : Ctx) (ls : List Expr) (p : Tm) : TermElabM (Option (Expr × List Tm)) := do
+    let ps := parts p
+    let isGuard (role : Codes) (t : Tm) : Option (Nat × List Ty × Tm) := match t with
+      | .app (.app (.constAt i tys) (.app (.loc 1) (.loc 0))) a =>
+        let a' := Tm.subst (.num 0) 1 a
+        if C.vocab.constIncl.getD i [] == role && Tm.shift 1 1 a' == a then some (i, tys, a') else none
+      | _ => none
+    let fam (t : Tm) : Option (Ty × Nat × List Ty × Tm × Tm) := match t with
+      | .all ity b =>
+        let qs := parts b
+        match qs.findSome? (isGuard w!"guard"), qs.findSome? (isGuard w!"guard2") with
+        | some (i, tys, x), some (_, _, y) => if qs.length == 2 then some (ity, i, tys, x, y) else none
+        | _, _ => none
+      | _ => none
+    let some g := ps.find? (fun t => (fam t).isSome) | return none
+    let some (ity, i, tys, x, y) := fam g | return none
+    let c ← leanConst s!"the sort of its constant {i}" (C.vocab.constLean.getD i [])
+    let hom ← atTypes m!"{c}" c (← tys.mapM fun t => tyExpr C t)
+    let T ← withLocalDeclD `i (← tyExpr C ity) fun iv => do
+      let T ← applyArg (← applyArg hom (← term C (iv :: ls) x)) (← term C (iv :: ls) y)
+      mkForallFVars #[iv] (← whnfR T)
+    pure (some (T, ps.filter (fun t => t != g)))
   structVar (C : Ctx) (ls : List Expr) (ty : Ty) (b : Tm) (all : Bool) : TermElabM (Option Expr) := do
     -- (a set, or a relation: `Equivalence r` is a `Setoid`)
     match ty with

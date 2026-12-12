@@ -274,7 +274,16 @@ def modelsFile : List String :=
           -- (of a class that names two other types, `SlashAction γ β α`: what it asks of the other
           -- types is said of the second as well, and a class over another type that it asks,
           -- `TypeFamilyOf β γ`, is said of the second over the first)
-          (if n < 2 then "" else if n == 2 then
+          (if n < 2 then "" else if n == 2 && c.prop then
+            -- (a property over two other types, `IsScalarTower γ β α`: what it asks of the first is
+            -- over the second, `Algebra γ β` with what that needs, as `Doc.kindPhrase?` reads it)
+            " ".intercalate (c.argNeeds.filterMap fun g => (V.tycons[g]?).map fun x =>
+              if x.args == [.par 1] then
+                " ".intercalate ((x.needs.filterMap fun h => (V.tycons[h]?).map fun z => "[" ++ Codes.toString z.lean ++ " β]") ++
+                  (x.argNeeds.filterMap fun h => (V.tycons[h]?).map fun z => "[" ++ Codes.toString z.lean ++ " γ]") ++
+                  ["[" ++ Codes.toString x.lean ++ " γ β]"])
+              else "[" ++ Codes.toString x.lean ++ " β]") ++ " "
+          else if n == 2 then
             " ".intercalate (c.argNeeds.filterMap fun g => (V.tycons[g]?).map fun x =>
               if x.args == [.par 1] then "[" ++ Codes.toString x.lean ++ " β γ]" else "[" ++ Codes.toString x.lean ++ " γ]") ++ " "
           -- (of a class that names three or more, the ring and two modules of `MNTensorOf β γ α3 α`:
@@ -302,6 +311,12 @@ def modelsFile : List String :=
       let needAt (x : TyCon) : String :=
         if x.args.any Ty.hasPar && !c.args.isEmpty && !(c.args.any Ty.hasPar) then at_ { x with args := c.args } else at_ x
       let needs := other ++ " ".intercalate (all.map fun g => "[" ++ ((V.tycons[g]?).map needAt).getD "" ++ "]")
+      -- (a property over two other types needs its structures over another type over the second
+      -- too, `Module γ α` beside `Module β α`)
+      let needs := if c.prop && (c.args.map parCount).foldl max 2 - 1 == 2 then
+          needs ++ " " ++ " ".intercalate (c.needs.filterMap fun g => (V.tycons[g]?).bind fun x =>
+            if x.args == [.par 1] then some ("[" ++ Codes.toString x.lean ++ " γ α]") else none)
+        else needs
       [if c.prop then "example {α : Type} " ++ needs ++ " : Prop := " ++ L
        -- (a structure whose fields are types, a category with its morphisms, is in `Type 1`)
        else "example {α : Type} " ++ needs ++ " : Type _ := " ++ L] ++

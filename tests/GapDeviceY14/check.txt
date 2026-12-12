@@ -1,4 +1,4 @@
-tests/GapDeviceY14/article.tex:15:64: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{AddCommGroup}(X)\land \operatorname{IsTopologicalAddGroup}(X)\land \operatorname{MeasurableSpace}(X)\land \operatorname{BorelSpace}(X)\land \operatorname{LocallyCompactSpace}(X)\Rightarrow \operatorname{YSFiniteOf}(\operatorname{YMeasureAddHaarOf}((y\in X\mapsto \top)))\Rightarrow \operatorname{YSFiniteOf}(\operatorname{YMeasureAddHaarOf}((y\in X\mapsto \top)))
+tests/GapDeviceY14/article.tex:15:64: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{AddCommGroup}(X)\land \operatorname{IsTopologicalAddGroup}(X)\land \operatorname{MeasurableSpace}(X)\land \operatorname{BorelSpace}(X)\land \operatorname{LocallyCompactSpace}(X)\Rightarrow \operatorname{YSFiniteOf}(\operatorname{YMeasureAddHaarOf}(y\mapsto \top))\Rightarrow \operatorname{YSFiniteOf}(\operatorname{YMeasureAddHaarOf}(y\mapsto \top))
 tests/GapDeviceY14/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

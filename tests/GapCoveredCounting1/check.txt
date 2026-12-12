@@ -1,5 +1,5 @@
-tests/GapCoveredCounting1/article.tex:15:42: info: claim 0: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0\le y\Rightarrow 0<\operatorname{Mult}(y,x)\Rightarrow 0<\operatorname{Mult}(y,x))
-tests/GapCoveredCounting1/article.tex:15:42: info: claim 0 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 0\le y\Rightarrow ((x\in \mathbb{Z}\land 0\le x)\land y\in \mathbb{Z}\land 0\le y)\land (0<\operatorname{Mult}(y,x)\Rightarrow (x\in \mathbb{Z}\land 0\le x)\land y\in \mathbb{Z}\land 0\le y))
+tests/GapCoveredCounting1/article.tex:15:42: info: claim 0: \forall x\in \mathbb{Z}\text{ with }0\le x,\ \forall y\in \mathbb{Z}\text{ with }0\le y,\ 0<\operatorname{Mult}(y,x)\Rightarrow 0<\operatorname{Mult}(y,x)
+tests/GapCoveredCounting1/article.tex:15:42: info: claim 0 is meaningful if: \forall x\in \mathbb{Z}\text{ with }0\le x,\ \forall y\in \mathbb{Z}\text{ with }0\le y,\ ((x\in \mathbb{Z}\land 0\le x)\land y\in \mathbb{Z}\land 0\le y)\land (0<\operatorname{Mult}(y,x)\Rightarrow (x\in \mathbb{Z}\land 0\le x)\land y\in \mathbb{Z}\land 0\le y)
 tests/GapCoveredCounting1/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

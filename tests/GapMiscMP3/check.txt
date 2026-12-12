@@ -1,4 +1,4 @@
-tests/GapMiscMP3/article.tex:15:142: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{C})(X)\Rightarrow (\forall y\in \mathbb{C}\to X,\ \forall z\in \operatorname{WithTop}(X),\ \forall s\in \mathbb{R},\ \operatorname{MeromorphicOn}(y)\Rightarrow \operatorname{ValueDistribution.characteristic}(y)(z)(s)=\operatorname{ValueDistribution.proximity}(y)(z)(s)+\operatorname{ValueDistribution.logCounting}(y)(z)(s))
+tests/GapMiscMP3/article.tex:15:142: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{C})(X)\Rightarrow \forall y\in \mathbb{C}\to X,\ \forall z\in \operatorname{WithTop}(X),\ \forall s\in \mathbb{R},\ \operatorname{MeromorphicOn}(y)\Rightarrow \operatorname{ValueDistribution.characteristic}(y)(z)(s)=\operatorname{ValueDistribution.proximity}(y)(z)(s)+\operatorname{ValueDistribution.logCounting}(y)(z)(s)
 tests/GapMiscMP3/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

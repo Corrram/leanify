@@ -1,0 +1,101 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb}
+\usepackage[vocab={realfunctions,calculus}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Where a binder and a hypothesis end}
+
+Throughout, $C$ denotes a positive constant that depends only on $D$.
+
+\begin{lemma}\label{binder-ends}
+Let $h\colon\mathbb{R}\to\mathbb{R}$ be a function. For every $y\ge0$ with $h(y)=1$, we have $h(y)\ge0$. Moreover, $h(2)>0$.
+\end{lemma}
+
+\begin{lemma}\label{binder-ends-numbers}
+Let $n$ be a positive integer. For every integer $k$ with $1\le k\le n$ we have $k\le n$. Also $n\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{binder-named-later}
+Let $h\colon\mathbb{R}\to\mathbb{R}$ be a function. For every $y\ge0$ with $h(y)=1$, we have $h(y)\ge0$. Moreover, $h(y)\le1$.
+\end{lemma}
+
+\begin{lemma}\label{hypothesis-in-condition}
+Let $h\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $h(0)=0$. Then for all $s\ge0$ and $t>0$ with $h(t)=0$, we have $s\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{hypothesis-in-noun}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\le1$ for all $x$. For every continuous function $g\colon\mathbb{R}\to\mathbb{R}$ with $g(x)=f(x)$ for all $x$, we have $g(0)\le1$.
+\end{lemma}
+
+\begin{lemma}\label{constant-after}
+Let $D$ be a real number. Let $x$ be real with $x\le D$. Then $x\le C$.
+\end{lemma}
+
+\section{Equivalences}
+
+\begin{lemma}\label{iff-trailing}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function and let $n$ be a positive integer. Then $f(1)=0$ if and only if $f(0)=2$ and $f(i)=1$ for every integer $i$ with $2\le i\le n$.
+\end{lemma}
+
+\begin{lemma}\label{iff-trailing-numbers}
+Let $x$ be a real number and let $n$ be a positive integer. Then $x=0$ if and only if $n\ge1$ and $kx=0$ for every integer $k$ with $1\le k\le n$.
+\end{lemma}
+
+\begin{lemma}\label{iff-list}
+Let $a$ and $b$ be real numbers. Then $ab>0$ if and only if $a\ne0$, $b\ne0$, and $ab\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{iff-list-interval}
+Let $x$ be a real number. Then $x^2=1$ if and only if $x\le1$, $x\ge-1$, and $|x|=1$.
+\end{lemma}
+
+\section{Functions on a domain}
+
+\begin{lemma}\label{strict}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be strictly decreasing. Then $f(1)<f(0)$.
+\end{lemma}
+
+\begin{lemma}\label{domain-kept}
+Let $a<b$ be real numbers and let $f\colon[a,b]\to\mathbb{R}$ be continuously differentiable. Then $f(a)=f(a)$.
+\end{lemma}
+
+\begin{lemma}\label{domain-refused}
+Let $a<b$ be real numbers and let $f\colon[a,b]\to\mathbb{R}$ be twice differentiable. Then $f(a)=f(a)$.
+\end{lemma}
+
+\begin{lemma}\label{whole-line}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be twice differentiable. Then $f(0)=f(0)$.
+\end{lemma}
+
+\section{Binders found by rewriting articles}
+
+\begin{lemma}\label{hyp-trailing-both}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(b)\ge0$ and $f(b)\le1$ for every real number $b$. Then $f(5)\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{hyp-trailing-interval}
+Let $g\colon[0,1]\to\mathbb{R}$ be a function. Suppose that $g(t)\ge0$ and $g(t)\le1$ for every $t\in[0,1]$. Then $g(0)\le1$.
+\end{lemma}
+
+\begin{lemma}\label{hyp-trailing-last}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(0)=1$ and $f(b)\le1$ for every real number $b$. Then $f(5)\le1$.
+\end{lemma}
+
+\begin{lemma}\label{two-integers}
+For all integers $m\ge0$ and $n\ge0$ we have $m+n\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{two-reals}
+For all real numbers $s>0$ and $t>0$ we have $st>0$.
+\end{lemma}
+
+\begin{lemma}\label{integer-and-member}
+For all integers $n\ge1$ and $x\in\mathbb{R}$ we have $x^{2n}\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{opened-not-kept}
+Let $a$ be a real number. Then for every real number $y$ with $y^2<a$, we have $a>0$. Moreover, for every real number $z$ with $z>a$, we have $z-a>0$.
+\end{lemma}
+
+\end{document}

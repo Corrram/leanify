@@ -1,17 +1,17 @@
-tests/GapQuivers/article.tex:15:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\land \operatorname{ChartedSpace}(X)(Y)\Rightarrow (\forall z\in Y,\ z=z))
-tests/GapQuivers/article.tex:19:39: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapQuivers/article.tex:23:44: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{ThinQuiver}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapQuivers/article.tex:27:52: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.HasReverse}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapQuivers/article.tex:31:63: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.HasInvolutiveReverse}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapQuivers/article.tex:35:52: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.Arborescence}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapQuivers/article.tex:39:58: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{StronglyConnectedQuiver}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapQuivers/article.tex:43:67: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{SStronglyConnectedQuiver}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapQuivers/article.tex:47:39: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow (\forall y\in X,\ \operatorname{Reachable}(y)(y))
-tests/GapQuivers/article.tex:51:39: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow (\forall y\in X,\ \operatorname{RootedConnected}(y)\Rightarrow \operatorname{RootedConnected}(y))
-tests/GapQuivers/article.tex:55:80: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.Arborescence}(X)\Rightarrow (\forall y\in X,\ y=\operatorname{root}((s\in X\mapsto \top))\Rightarrow y=y)
-tests/GapQuivers/article.tex:59:117: info: claim 11: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{PerfectRing}(x)\Rightarrow (\forall z\in Y,\ z=z))
-tests/GapQuivers/article.tex:63:121: info: claim 12: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{FermatLastTheoremWith}(x)\Rightarrow (\forall z\in Y,\ z=z))
-tests/GapQuivers/article.tex:67:143: info: claim 13: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0\le x\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{FermatLastTheoremWith}(x)\Rightarrow (\forall z\in Y,\ z=z))
+tests/GapQuivers/article.tex:15:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\land \operatorname{ChartedSpace}(X)(Y)\Rightarrow \forall z\in Y,\ z=z
+tests/GapQuivers/article.tex:19:39: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapQuivers/article.tex:23:44: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{ThinQuiver}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapQuivers/article.tex:27:52: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.HasReverse}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapQuivers/article.tex:31:63: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.HasInvolutiveReverse}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapQuivers/article.tex:35:52: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.Arborescence}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapQuivers/article.tex:39:58: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{StronglyConnectedQuiver}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapQuivers/article.tex:43:67: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{SStronglyConnectedQuiver}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapQuivers/article.tex:47:39: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in X,\ \operatorname{Reachable}(y)(y)
+tests/GapQuivers/article.tex:51:39: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in X\text{ with }\operatorname{RootedConnected}(y),\ \operatorname{RootedConnected}(y)
+tests/GapQuivers/article.tex:55:80: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.Arborescence}(X)\Rightarrow \forall y\in X\text{ with }y=\operatorname{root}(z\mapsto \top),\ y=y
+tests/GapQuivers/article.tex:59:117: info: claim 11: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{PerfectRing}(x)\Rightarrow \forall z\in Y,\ z=z
+tests/GapQuivers/article.tex:63:121: info: claim 12: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{FermatLastTheoremWith}(x)\Rightarrow \forall z\in Y,\ z=z
+tests/GapQuivers/article.tex:67:143: info: claim 13: \forall x\in \mathbb{R}\text{ with }x\in \mathbb{Z}\land 0\le x,\ \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{FermatLastTheoremWith}(x)\Rightarrow \forall z\in Y,\ z=z
 tests/GapQuivers/article.tex: 0 definitions, 14 claims
   results: 33 compiled, 0 failed, 0 prose (of 33)
   all: 33 compiled, 0 failed, 0 prose (of 33)

@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Category theory rows of the ledger (full Mathlib support, agent FM, checkpoint 1): families of morphisms of a category bound as Lean dependent functions (Let (f_i: X -> Y_i)_{i in I} be a family of morphisms), their products, coproducts and biproducts, wide pullbacks, pushouts, equalizers and coequalizers, effective epimorphic families.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Families of morphisms, batch FM}
+
+\begin{lemma}\label{fmpilift}
+Let $C$ be a category with products, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X\to Y_i)_{i\in I}$ be a family of morphisms. If $f(j)$ is a monomorphism, then the pairing of the family $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmsigmadesc}
+Let $C$ be a category with coproducts, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. If $f(j)$ is an epimorphism, then the copairing of the family $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmbiprodlift}
+Let $C$ be a category with zero morphisms with finite biproducts, let $X\in C$, let $I$ be a finite set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X\to Y_i)_{i\in I}$ be a family of morphisms. If $f(j)$ is a monomorphism, then the biproduct pairing of the family $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmbiproddesc}
+Let $C$ be a category with zero morphisms with finite biproducts, let $X\in C$, let $I$ be a finite set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. If $f(j)$ is an epimorphism, then the biproduct copairing of the family $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmpimap}
+Let $C$ be a category with products and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X_i\to Y_i)_{i\in I}$ be a family of morphisms. If for every $i\in I$, $f(i)$ is an isomorphism, then the product morphism of the family $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmsigmamap}
+Let $C$ be a category with coproducts and let $I$ be a set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X_i\to Y_i)_{i\in I}$ be a family of morphisms. If for every $i\in I$, $f(i)$ is an isomorphism, then the coproduct morphism of the family $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmbiproductmap}
+Let $C$ be a category with zero morphisms with finite biproducts and let $I$ be a finite set. Let $(X_i)_{i\in I}$ be a family of elements of $C$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X_i\to Y_i)_{i\in I}$ be a family of morphisms. If for every $i\in I$, $f(i)$ is an isomorphism, then the biproduct morphism of the family $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmhaswpb}
+Let $C$ be a category with wide pullbacks, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. Then $f$ is with a wide pullback.
+\end{lemma}
+
+\begin{lemma}\label{fmhaswpo}
+Let $C$ be a category with wide pushouts, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X\to Y_i)_{i\in I}$ be a family of morphisms. Then $f$ is with a wide pushout.
+\end{lemma}
+
+\begin{lemma}\label{fmwpb}
+Let $C$ be a category with wide pullbacks, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. Let $S$ be the wide pullback of $f$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{fmwpo}
+Let $C$ be a category with wide pushouts, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X\to Y_i)_{i\in I}$ be a family of morphisms. Let $S$ be the wide pushout of $f$. Then $\mathrm{id}_S\circ\mathrm{id}_S=\mathrm{id}_S$.
+\end{lemma}
+
+\begin{lemma}\label{fmwpbpi}
+Let $C$ be a category with wide pullbacks, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. If the wide pullback projection of $f$ at $j$ is an isomorphism, then the wide pullback projection of $f$ at $j$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmwpoiota}
+Let $C$ be a category with wide pushouts, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X\to Y_i)_{i\in I}$ be a family of morphisms. If the wide pushout inclusion of $f$ at $j$ is an isomorphism, then the wide pushout inclusion of $f$ at $j$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmwpbbase}
+Let $C$ be a category with wide pullbacks, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. If the wide pullback base projection of $f$ is an isomorphism, then the wide pullback base projection of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmwpohead}
+Let $C$ be a category with wide pushouts, let $X\in C$, let $I$ be a set and let $j\in I$. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon X\to Y_i)_{i\in I}$ be a family of morphisms. If the wide pushout base inclusion of $f$ is an isomorphism, then the wide pushout base inclusion of $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmwpblift}
+Let $C$ be a category with wide pullbacks, let $B,W\in C$ and let $I$ be a set. Let $(Y_i)_{i\in I}$ be a family of elements of $C$, let $(f_i\colon Y_i\to B)_{i\in I}$ be a family of morphisms and let $(g_i\colon W\to Y_i)_{i\in I}$ be a family of morphisms. Let $h\colon W\to B$ be a morphism. If $h$ is a monomorphism and $f(i)\circ g(i)=h$ for every $i\in I$, then the wide pullback lift of $g$ and $h$ along $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmwpodesc}
+Let $C$ be a category with wide pushouts, let $B,W\in C$ and let $I$ be a set. Let $(Y_i)_{i\in I}$ be a family of elements of $C$, let $(f_i\colon B\to Y_i)_{i\in I}$ be a family of morphisms and let $(g_i\colon Y_i\to W)_{i\in I}$ be a family of morphisms. Let $h\colon B\to W$ be a morphism. If $h$ is an epimorphism and $g(i)\circ f(i)=h$ for every $i\in I$, then the wide pushout descent of $g$ and $h$ along $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{fmeffepi}
+Let $C$ be a category, let $B,Z\in C$ and let $I$ be a set. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(f_i\colon Y_i\to B)_{i\in I}$ be a family of morphisms. Let $g\colon B\to Z$ and $h\colon B\to Z$ be morphisms. If $f$ is effective epimorphic and $g\circ f(i)=h\circ f(i)$ for every $i\in I$, then $g=h$.
+\end{lemma}
+
+\begin{lemma}\label{fmhasweq}
+Let $C$ be a category with wide equalizers, let $X,Y\in C$ and let $I$ be a set. Let $(f_i\colon X\to Y)_{i\in I}$ be a family of morphisms. Then $f$ is with a wide equalizer.
+\end{lemma}
+
+\begin{lemma}\label{fmhaswcoeq}
+Let $C$ be a category with wide coequalizers, let $X,Y\in C$ and let $I$ be a set. Let $(f_i\colon X\to Y)_{i\in I}$ be a family of morphisms. Then $f$ is with a wide coequalizer.
+\end{lemma}
+
+\end{document}

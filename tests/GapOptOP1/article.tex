@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (wave 3 of full Mathlib support, 2026-12-10) that need `Option`: an `Option`-valued function read as a partial function (decoding, the first entry maximizing a map, the minimal square factor, the partial inverse of an injective map, the unique element of a multiset in a set), an `Option`-valued argument said as a map with a domain set (partial inverses, partial images of multisets), and optional elements of a type (Mathlib `Option X`).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Option: partial functions and optional elements, batch OP}
+
+\begin{lemma}\label{decode}
+Let $X$ be a nonempty encodable set, let $x\in X$ and let $n$ be the code of $x$. Then the partial decoding of $n$ in $X$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{decode2}
+Let $X$ be a nonempty encodable set, let $x\in X$ and let $n$ be the code of $x$. Then the preimage of $n$ under the encoding of $X$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{argmax}
+Let $X$ be a nonempty set, let $Y$ be a preordered set, let $f\colon X\to Y$ be a map, let $l$ be a list of elements of $X$ and let $x\in X$. If $x$ is an entry of $l$, then the first entry of $l$ maximizing $f$ is an entry of $l$.
+\end{lemma}
+
+\begin{lemma}\label{argmin}
+Let $X$ be a nonempty set, let $Y$ be a preordered set, let $f\colon X\to Y$ be a map, let $l$ be a list of elements of $X$ and let $x\in X$. If $x$ is an entry of $l$, then the first entry of $l$ minimizing $f$ is an entry of $l$.
+\end{lemma}
+
+\begin{lemma}\label{minsqfac}
+Let $n\in\mathbb{N}$. If $4$ divides $n$, then the minimal square factor of $n$ equals $2$.
+\end{lemma}
+
+\begin{lemma}\label{partialinv}
+Let $X$ be a nonempty set, let $Y$ be a set, let $f\colon X\to Y$ be an injective map and let $x\in X$. Then the partial inverse of $f$ at $f(x)$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{find}
+Let $X$ be a nonempty set, let $A\subseteq X$, let $s$ be a multiset of elements of $X$ and let $x\in A$. If the cardinality of $s$ equals $1$ and the multiplicity of $x$ in $s$ equals $1$, then the unique element of $s$ in $A$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{ispartialinv}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ and $g\colon Y\to X$ be maps, let $D\subseteq Y$ and let $x\in X$. If $g$ is a partial inverse of $f$ with domain $D$, then $f(x)$ lies in $D$.
+\end{lemma}
+
+\begin{lemma}\label{filtermap}
+Let $X$ and $Y$ be sets, let $g\colon X\to Y$ be a map, let $D\subseteq X$ and let $s$ be a multiset of elements of $X$. If $s$ equals the empty multiset on $X$, then the partial image of $s$ under $g$ with domain $D$ equals the empty multiset on $Y$.
+\end{lemma}
+
+\begin{lemma}\label{optionsome}
+Let $X$ be a set and let $x,y\in X$. If the copy of $x$ with a point adjoined equals the copy of $y$ with a point adjoined, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{optionnone}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $a$ be an optional element of $X$. If $a$ equals the adjoined point of $X$, then the optional image of $a$ under $f$ equals the adjoined point of $Y$.
+\end{lemma}
+
+\begin{lemma}\label{optionmap}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map, let $x\in X$ and let $a$ be an optional element of $X$. If $a$ equals the copy of $x$ with a point adjoined, then the optional image of $a$ under $f$ equals the copy of $f(x)$ with a point adjoined.
+\end{lemma}
+
+\end{document}

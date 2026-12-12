@@ -2404,6 +2404,7 @@ except a notion whose meanings take arguments of different types, which the type
 | lower exponential growth of $a$ | (ℝ → $[0,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` in `[0,∞]`: the lower limit of `log(u n)/n`, an extended real number (Mathlib `ExpGrowth.expGrowthInf`) |
 | upper linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the upper limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthSup` in `EReal`) |
 | lower linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the lower limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthInf` in `EReal`) |
+| minimal square factor of $a$ | ℝ → ℝ | of a natural number that is not squarefree: the least prime `p` with `p^2` dividing it; defined where the number is not squarefree (Mathlib `Nat.minSqFac n`, `none` for a squarefree number) |
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
@@ -3646,6 +3647,7 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | with bijective power map of exponent $x$ | of a commutative ring and a number `p`: `x ↦ x ^ p` is bijective (Mathlib `PerfectRing`) |
 | without solutions of the fermat equation of exponent $x$ | of a ring and a number `n`: `a ^ n + b ^ n ≠ c ^ n` for all nonzero `a`, `b`, `c` (Mathlib `FermatLastTheoremWith`) |
 | with only trivial solutions of the fermat equation of exponent $x$ | of a commutative ring and a number `n`: every solution of `a ^ n + b ^ n = c ^ n` with nonzero terms is a multiple of a solution in units (Mathlib `FermatLastTheoremWith'`) |
+| with compatible scalars | of a module over an algebra `A` over a commutative ring `R` and over `R` (`a module $M$ over $A$ and over $R$ with compatible scalars`: the algebra first, then its ring): the scalars of `R` act through `A`, `(r a) m = r (a m)` (Mathlib `IsScalarTower R A M`) |
 
 The reading binds a type by itself with the words below (no article can write a word with `@`):
 
@@ -4080,6 +4082,121 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.VYIsStableUnderComonoidOf` |  |
 | indexed | `Leanify.Types.VYLeftAdjointMateOf` |  |
 | indexed | `Leanify.Types.VYRightAdjointMateOf` |  |
+| tensor tower | `Leanify.Types.TNIsTowerTensorOf` | `Leanify.Types.TNtowerTensor_built` |
+| built class | `Leanify.Types.HCCochainCat` |  |
+| built class | `Leanify.Types.HCCochainZero` |  |
+| built class | `Leanify.Types.HCChainCat` |  |
+| built class | `Leanify.Types.HCChainZero` |  |
+| indexed | `Leanify.Types.HCChainDiffOf` |  |
+| indexed | `Leanify.Types.HCCochainHomologyProjectionOf` |  |
+| indexed | `Leanify.Types.HCCochainHomologyInclusionOf` |  |
+| indexed | `Leanify.Types.HCCochainCyclesInclusionOf` |  |
+| indexed | `Leanify.Types.HCCochainOpcyclesProjectionOf` |  |
+| indexed | `Leanify.Types.HCCochainToCyclesOf` |  |
+| indexed | `Leanify.Types.HCCochainFromOpcyclesOf` |  |
+| indexed | `Leanify.Types.HCCochainComponentOf` |  |
+| indexed | `Leanify.Types.HCCochainBothHomologyOf` |  |
+| indexed | `Leanify.Types.HCCochainHomologyMapOf` |  |
+| indexed | `Leanify.Types.HCCochainCyclesMapOf` |  |
+| indexed | `Leanify.Types.HCCochainOpcyclesMapOf` |  |
+| indexed | `Leanify.Types.HCCochainQuasiIsoAtOf` |  |
+| indexed | `Leanify.Types.HCCochainQuasiIsoOf` |  |
+| indexed | `Leanify.Types.HCCochainHomotopicOf` |  |
+| indexed | `Leanify.Types.HCChainHomologyProjectionOf` |  |
+| indexed | `Leanify.Types.HCChainHomologyInclusionOf` |  |
+| indexed | `Leanify.Types.HCChainCyclesInclusionOf` |  |
+| indexed | `Leanify.Types.HCChainOpcyclesProjectionOf` |  |
+| indexed | `Leanify.Types.HCChainToCyclesOf` |  |
+| indexed | `Leanify.Types.HCChainFromOpcyclesOf` |  |
+| indexed | `Leanify.Types.HCChainComponentOf` |  |
+| indexed | `Leanify.Types.HCChainBothHomologyOf` |  |
+| indexed | `Leanify.Types.HCChainHomologyMapOf` |  |
+| indexed | `Leanify.Types.HCChainCyclesMapOf` |  |
+| indexed | `Leanify.Types.HCChainOpcyclesMapOf` |  |
+| indexed | `Leanify.Types.HCChainQuasiIsoAtOf` |  |
+| indexed | `Leanify.Types.HCChainQuasiIsoOf` |  |
+| indexed | `Leanify.Types.HCChainHomotopicOf` |  |
+| indexed | `Leanify.Types.HCCochainHasCofiberOf` |  |
+| indexed | `Leanify.Types.HCCochainCofiberOf` |  |
+| indexed | `Leanify.Types.HCCochainCofiberInrOf` |  |
+| indexed | `Leanify.Types.HCCochainHomotopyEquivOf` |  |
+| indexed | `Leanify.Types.HCChainHasCofiberOf` |  |
+| indexed | `Leanify.Types.HCChainCofiberOf` |  |
+| indexed | `Leanify.Types.HCChainCofiberInrOf` |  |
+| indexed | `Leanify.Types.HCChainHomotopyEquivOf` |  |
+| indexed | `Leanify.Types.HCMappingConeOf` |  |
+| indexed | `Leanify.Types.HCMappingConeInrOf` |  |
+| indexed | `Leanify.Types.HDCochainHasTotalMapOf` |  |
+| indexed | `Leanify.Types.HDCochainTotalMapOf` |  |
+| indexed | `Leanify.Types.HDCochainTotalIncOf` |  |
+| indexed | `Leanify.Types.HDCochainTensorIncOf` |  |
+| indexed | `Leanify.Types.HDCochainHasTensorMapOf` |  |
+| indexed | `Leanify.Types.HDCochainTensorMapOf` |  |
+| indexed | `Leanify.Types.HDChainHasTotalMapOf` |  |
+| indexed | `Leanify.Types.HDChainTotalMapOf` |  |
+| indexed | `Leanify.Types.HDChainTotalIncOf` |  |
+| indexed | `Leanify.Types.HDChainTensorIncOf` |  |
+| indexed | `Leanify.Types.HDChainHasTensorMapOf` |  |
+| indexed | `Leanify.Types.HDChainTensorMapOf` |  |
+| indexed | `Leanify.Types.HDCochainCylinderInlOf` |  |
+| indexed | `Leanify.Types.HDCochainCylinderInrOf` |  |
+| indexed | `Leanify.Types.HDCochainCylinderProjOf` |  |
+| indexed | `Leanify.Types.HDCochainPathFstOf` |  |
+| indexed | `Leanify.Types.HDCochainPathSndOf` |  |
+| indexed | `Leanify.Types.HDCochainPathIncOf` |  |
+| indexed | `Leanify.Types.HDCochainHasFiberOf` |  |
+| indexed | `Leanify.Types.HDCochainFiberOf` |  |
+| indexed | `Leanify.Types.HDChainCylinderInlOf` |  |
+| indexed | `Leanify.Types.HDChainCylinderInrOf` |  |
+| indexed | `Leanify.Types.HDChainCylinderProjOf` |  |
+| indexed | `Leanify.Types.HDChainPathFstOf` |  |
+| indexed | `Leanify.Types.HDChainPathSndOf` |  |
+| indexed | `Leanify.Types.HDChainPathIncOf` |  |
+| indexed | `Leanify.Types.HDChainHasFiberOf` |  |
+| indexed | `Leanify.Types.HDChainFiberOf` |  |
+| indexed | `Leanify.Types.HDCoconeOf` |  |
+| indexed | `Leanify.Types.HDTruncGEProjOf` |  |
+| indexed | `Leanify.Types.HDTruncLEIncOf` |  |
+| indexed | `Leanify.Types.HDTruncGEMapOf` |  |
+| indexed | `Leanify.Types.HDTruncLEMapOf` |  |
+| indexed | `Leanify.Types.FMPiLiftOf` |  |
+| indexed | `Leanify.Types.FMSigmaDescOf` |  |
+| indexed | `Leanify.Types.FMBiproductLiftOf` |  |
+| indexed | `Leanify.Types.FMBiproductDescOf` |  |
+| indexed | `Leanify.Types.FMPiMapOf` |  |
+| indexed | `Leanify.Types.FMSigmaMapOf` |  |
+| indexed | `Leanify.Types.FMBiproductMapOf` |  |
+| indexed | `Leanify.Types.FMHasWidePullbackOf` |  |
+| indexed | `Leanify.Types.FMHasWidePushoutOf` |  |
+| indexed | `Leanify.Types.FMWidePullbackOf` |  |
+| indexed | `Leanify.Types.FMWidePushoutOf` |  |
+| indexed | `Leanify.Types.FMWidePullbackPiOf` |  |
+| indexed | `Leanify.Types.FMWidePushoutIotaOf` |  |
+| indexed | `Leanify.Types.FMWidePullbackBaseOf` |  |
+| indexed | `Leanify.Types.FMWidePushoutHeadOf` |  |
+| indexed | `Leanify.Types.FMWidePullbackLiftOf` |  |
+| indexed | `Leanify.Types.FMWidePushoutDescOf` |  |
+| indexed | `Leanify.Types.FMEffectiveEpiFamilyOf` |  |
+| indexed | `Leanify.Types.FMHasWideEqualizerOf` |  |
+| indexed | `Leanify.Types.FMHasWideCoequalizerOf` |  |
+| indexed | `Leanify.Types.FMWideEqualizerOf` |  |
+| indexed | `Leanify.Types.FMWideCoequalizerOf` |  |
+| indexed | `Leanify.Types.FMWideEqualizerIotaOf` |  |
+| indexed | `Leanify.Types.FMWideCoequalizerPiOf` |  |
+| indexed | `Leanify.Types.MOWhiskerLeftOf` |  |
+| indexed | `Leanify.Types.MOCurryOf` |  |
+| indexed | `Leanify.Types.MOUncurryOf` |  |
+| indexed | `Leanify.Types.MOCurry1Of` |  |
+| indexed | `Leanify.Types.MOUncurry1Of` |  |
+| indexed | `Leanify.Types.MOInternalIdOf` |  |
+| indexed | `Leanify.Types.MOInternalCompOf` |  |
+| indexed | `Leanify.Types.MOUnitIsoSelfOf` |  |
+| indexed | `Leanify.Types.MOIhomCurryOf` |  |
+| indexed | `Leanify.Types.MOIhomUncurryOf` |  |
+| indexed | `Leanify.Types.MOTensorMuOf` |  |
+| indexed | `Leanify.Types.MOTensorDeltaOf` |  |
+| indexed | `Leanify.Types.MOProdComparisonOf` |  |
+| indexed | `Leanify.Types.MOTerminalComparisonOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -4485,6 +4602,12 @@ maps `α → β`, between two such types (or from one into the numbers):
 | exact pairing | Leanify.Types.VYExactPairingsOf α | of two objects `X` and `Y` of a monoidal category, as data: a coevaluation `𝟙_ C ⟶ X ⊗ Y` and an evaluation `Y ⊗ X ⟶ 𝟙_ C` with the two triangle identities, `Y` right dual to `X`: `Let $e$ be an exact pairing of $X$ with $Y$.` (Mathlib `e : CategoryTheory.ExactPairing X Y`) |
 | structure morphism | Leanify.Types.VYStructureMorphismsOf α | of an object `X` over an object `S` of a category, as data: a morphism `X ⟶ S` that makes `X` an object over `S`: `Let $\sigma$ be a structure morphism of $X$ over $S$.` (Mathlib `σ : CategoryTheory.OverClass X S`) |
 | extended real number | $[-\infty,\infty]$ | a real number, `∞` or `-∞` (Mathlib `EReal`); also `Let $x\in[-\infty,\infty]$`; `positively infinite`, `negatively infinite` and `finite` say which |
+| optional element | Option α | an element of a type `X` or one new point adjoined to it: `Let $a$ be an optional element of $X$` (Mathlib `Option X`, without an order; with the new point above or below every element it is a top-extended or bottom-extended element) |
+| chain complex | Leanify.Types.HCChainComplexOf α | in a category with zero morphisms: objects `K_n` for the natural numbers `n` and differentials `K_{n+1}\to K_n`, two after one another zero: `Let $K$ be a chain complex in $C$.` (Mathlib `K : ChainComplex C ℕ`); its object and differential in degree `n` are `K.X n`, `K.d n (n-1)` |
+| quasi-isomorphism | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | a morphism `f : K ⟶ L` of cochain complexes whose complexes have the homology in every degree and which induces an isomorphism on it in every degree (Mathlib `QuasiIso f`) |
+| quasi-isomorphism | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | a morphism `f : K ⟶ L` of chain complexes whose complexes have the homology in every degree and which induces an isomorphism on it in every degree (Mathlib `QuasiIso f`) |
+| homotopy equivalence | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | a morphism `f : K ⟶ L` of cochain complexes of a preadditive category with a morphism `g : L ⟶ K` such that `g ∘ f` and `f ∘ g` are homotopic to the identities (Mathlib `HomologicalComplex.homotopyEquivalences C _ f`) |
+| homotopy equivalence | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | a morphism `f : K ⟶ L` of chain complexes of a preadditive category with a morphism `g : L ⟶ K` such that `g ∘ f` and `f ∘ g` are homotopic to the identities (Mathlib `HomologicalComplex.homotopyEquivalences C _ f`) |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -5854,6 +5977,34 @@ maps `α → β`, between two such types (or from one into the numbers):
 | positively infinite | $[-\infty,\infty]$ | of an extended real number: it is `∞` (Mathlib `x = ⊤` in `EReal`) |
 | negatively infinite | $[-\infty,\infty]$ | of an extended real number: it is `-∞` (Mathlib `x = ⊥` in `EReal`) |
 | finite | $[-\infty,\infty]$ | of an extended real number: it is a real number, neither `∞` nor `-∞` (Mathlib `x ≠ ⊤ ∧ x ≠ ⊥` in `EReal`) |
+| partial inverse of $x$ with domain $a$ | β → α | of a map `g` of `Y` into `X`, a map `f` of `X` into `Y` and a set `D` of `Y`: `g` on `D` is a partial inverse of `f`, `y ∈ D` and `g(y) = x` exactly when `f(x) = y` (Mathlib `Function.IsPartialInv f g'`, with `g' y` the value `g(y)` for `y ∈ D` and none outside; the values of `g` outside `D` do not count) |
+| exact in degree $x$ | Leanify.Types.HCChainComplexOf α | of a chain complex and a natural number `n`: the short complex of its differentials into and out of degree `n` is exact (Mathlib `K.ExactAt n`) |
+| acyclic | Leanify.Types.HCChainComplexOf α | of a chain complex: exact in every degree (Mathlib `HomologicalComplex.Acyclic`) |
+| admitting homology in degree $x$ | Leanify.Types.UCochainComplexOf α | of a cochain complex and an integer `n`: the short complex of its differentials into and out of degree `n` has a homology (Mathlib `K.HasHomology n`; every complex of an abelian category has it) |
+| quasi-isomorphic in degree $x$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : K ⟶ L` of cochain complexes and an integer `n`: both have the homology in degree `n`, and the morphism that `f` induces on it is an isomorphism (Mathlib `QuasiIsoAt f n`) |
+| homotopic to $x$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of two morphisms `f g : K ⟶ L` of cochain complexes of a preadditive category: there is a homotopy from `f` to `g`, morphisms `h^n : K^n ⟶ L^{n-1}` with `f - g = dh + hd` (Mathlib `Nonempty (Homotopy f g)`) |
+| admitting homology in degree $x$ | Leanify.Types.HCChainComplexOf α | of a chain complex and a natural number `n`: the short complex of its differentials into and out of degree `n` has a homology (Mathlib `K.HasHomology n`; every complex of an abelian category has it) |
+| quasi-isomorphic in degree $x$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a morphism `f : K ⟶ L` of chain complexes and a natural number `n`: both have the homology in degree `n`, and the morphism that `f` induces on it is an isomorphism (Mathlib `QuasiIsoAt f n`) |
+| homotopic to $x$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of two morphisms `f g : K ⟶ L` of chain complexes of a preadditive category: there is a homotopy from `f` to `g`, morphisms `h^n : K^n ⟶ L^{n-1}` with `f - g = dh + hd` (Mathlib `Nonempty (Homotopy f g)`) |
+| admitting a homotopy cofiber | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category: the biproducts `F^{n+1} ⊞ G^n` that its homotopy cofiber (mapping cone) is made of exist (Mathlib `HomologicalComplex.HasHomotopyCofiber f`) |
+| admitting a homotopy cofiber | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a morphism `f : F ⟶ G` of chain complexes of a preadditive category: the biproducts `F^{n+1} ⊞ G^n` that its homotopy cofiber (mapping cone) is made of exist (Mathlib `HomologicalComplex.HasHomotopyCofiber f`) |
+| concentrated in degrees at least $x$ | Leanify.Types.UCochainComplexOf α | of a cochain complex and an integer `n`: its objects in the degrees `i < n` are zero objects (Mathlib `K.IsStrictlyGE n`) |
+| concentrated in degrees at most $x$ | Leanify.Types.UCochainComplexOf α | of a cochain complex and an integer `n`: its objects in the degrees `i > n` are zero objects (Mathlib `K.IsStrictlyLE n`) |
+| exact in degrees below $x$ | Leanify.Types.UCochainComplexOf α | of a cochain complex and an integer `n`: it is exact in the degrees `i < n` (Mathlib `K.IsGE n`) |
+| exact in degrees above $x$ | Leanify.Types.UCochainComplexOf α | of a cochain complex and an integer `n`: it is exact in the degrees `i > n` (Mathlib `K.IsLE n`) |
+| bounded below | Leanify.Types.UCochainComplexOf α | of a cochain complex: its objects are zero objects in every degree below some integer (Mathlib `K ∈ CochainComplex.plus C`) |
+| preserving zero morphisms in each variable | Leanify.Types.UFunctorOf β α | of a functor `F : C ⥤ Fun(C, D)` of two variables between categories with zero morphisms: `F` and every `F(X)` preserve zero morphisms (Mathlib `F.PreservesZeroMorphisms`, `(F.obj X).PreservesZeroMorphisms`) |
+| admitting a cylinder | Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib `K.HasCylinder`; every complex of a category with binary biproducts has it) |
+| admitting a path object | Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib `K.HasPathObject`; every complex of a category with binary biproducts has it) |
+| admitting a homotopy fiber | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category: the biproducts `G^i ⊞ F^j` that its homotopy fiber is made of exist (Mathlib `HomologicalComplex.HasHomotopyFiber f`) |
+| admitting a cylinder | Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib `K.HasCylinder`; every complex of a category with binary biproducts has it) |
+| admitting a path object | Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category: the biproducts `K^i ⊞ K^i` exist and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib `K.HasPathObject`; every complex of a category with binary biproducts has it) |
+| admitting a homotopy fiber | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a morphism `f : F ⟶ G` of chain complexes of a preadditive category: the biproducts `G^i ⊞ F^j` that its homotopy fiber is made of exist (Mathlib `HomologicalComplex.HasHomotopyFiber f`) |
+| with a wide pullback | α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → B` of a category with the same target: they have a wide pullback, a limit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWidePullback B Y f`) |
+| with a wide pushout | α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : B → Y i` of a category with the same source: they have a wide pushout, a colimit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWidePushout B Y f`) |
+| effective epimorphic | α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → B` of a category with the same target: every family of morphisms out of the `Y i` that agrees on pullbacks (on pairs of morphisms that the `f i` equalize) factors uniquely through `B` (Mathlib `CategoryTheory.EffectiveEpiFamily Y f`) |
+| with a wide equalizer | α → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category: they have a wide equalizer, a limit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWideEqualizer f`) |
+| with a wide coequalizer | α → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category: they have a wide coequalizer, a colimit of the diagram of the `f i` (Mathlib `CategoryTheory.Limits.HasWideCoequalizer f`) |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -6231,8 +6382,8 @@ maps `α → β`, between two such types (or from one into the numbers):
 | colimit of $a$ | Leanify.Types.UFunctorOf α β → β | of a functor `F\colon J\to C` into a category with colimits: the point of the chosen colimit cocone of `F` (Mathlib `CategoryTheory.Limits.colimit F`) |
 | limit projection of $a$ at $b$ | Leanify.Types.UFunctorOf α β → α → Leanify.Types.ArrowsOf β | of a functor `F\colon J\to C` into a category with limits and an object `j` of `J`: the morphism from the limit of `F` to `F(j)` (Mathlib `CategoryTheory.Limits.limit.π F j`) |
 | colimit inclusion of $a$ at $b$ | Leanify.Types.UFunctorOf α β → α → Leanify.Types.ArrowsOf β | of a functor `F\colon J\to C` into a category with colimits and an object `j` of `J`: the morphism from `F(j)` to the colimit of `F` (Mathlib `CategoryTheory.Limits.colimit.ι F j`) |
-| object of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → α | of a cochain complex and an integer `n`: the object of the complex in degree `n` (Mathlib `K.X n`) |
-| differential of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a cochain complex and an integer `n`: its morphism from the object in degree `n` to the object in degree `n+1` (Mathlib `K.d n (n+1)`) |
+| object of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → α | of a cochain complex and an integer `n`: the object of the complex in degree `n` (Mathlib `K.X n`); defined for an integer `n` |
+| differential of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a cochain complex and an integer `n`: its morphism from the object in degree `n` to the object in degree `n+1` (Mathlib `K.d n (n+1)`); defined for an integer `n` |
 | absolute norm of $a$ | (α → Prop) → ℝ | of an ideal `I` of an infinite Dedekind domain `S`: the number of elements of `S/I`, `0` where it is infinite (Mathlib `Ideal.absNorm`, of the ideal that the set generates) |
 | lagrange interpolation polynomial of $a$ with nodes $b$ over the finite set $c$ | (α → β) → (α → β) → (α → Prop) → Polynomial β | of a map `r` of a set `I` into a field (the values), a map `v : I → F` (the nodes) and a finite subset `A` of `I`: the polynomial of degree less than the number of elements of `A` with value `r(i)` at `v(i)` for `i ∈ A` where `v` is injective on `A` (Mathlib `Lagrange.interpolate A v r`) |
 | sum of the iterated derivatives of $a$ | Polynomial α → Polynomial α | of a polynomial `p`: `p + p′ + p″ + ⋯`, a finite sum (Mathlib `Polynomial.sumIDeriv p`) |
@@ -7572,6 +7723,133 @@ maps `α → β`, between two such types (or from one into the numbers):
 | lower linear growth rate of $a$ | (ℝ → $[-\infty,\infty]$) → $[-\infty,\infty]$ | of a sequence `u` of extended real numbers: the lower limit of `u n / n`, an extended real number (Mathlib `LinearGrowth.linearGrowthInf` in `EReal`) |
 | upper topological entropy of $a$ on $b$ | (α → α) → (α → Prop) → $[-\infty,\infty]$ | of a map `T` of a uniform space to itself and a set `F`: the topological entropy of `T` restricted to `F`, the supremum over the entourages of the upper exponential growth rate of the least size of a dynamical cover of `F` (Mathlib `Dynamics.coverEntropy`) |
 | lower topological entropy of $a$ on $b$ | (α → α) → (α → Prop) → $[-\infty,\infty]$ | of a map `T` of a uniform space to itself and a set `F`: the same with the lower exponential growth rate (Mathlib `Dynamics.coverEntropyInf`) |
+| reassociation of $a$ | α → β | of an element of the tensor product `(M ⊗ N) ⊗ P` of three modules over a commutative ring: its image in `M ⊗ (N ⊗ P)` under the linear isomorphism with `(m ⊗ n) ⊗ p ↦ m ⊗ (n ⊗ p)` (Mathlib `TensorProduct.assoc`); of an element of `M ⊗ (N ⊗ P)`, its image in `(M ⊗ N) ⊗ P` under the inverse |
+| reassociation of $a$ | β → α | of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `(M ⊗ N) ⊗ P` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ (m ⊗ n) ⊗ p` (Mathlib `(TensorProduct.assoc R M N P).symm`) |
+| left factor exchange of $a$ | α → β | of an element of the tensor product `M ⊗ (N ⊗ P)` of three modules over a commutative ring: its image in `N ⊗ (M ⊗ P)` under the linear isomorphism with `m ⊗ (n ⊗ p) ↦ n ⊗ (m ⊗ p)` (Mathlib `TensorProduct.leftComm`) |
+| right factor exchange of $a$ | α → β | of an element of the tensor product `(M ⊗ N) ⊗ P` of three modules over a commutative ring: its image in `(M ⊗ P) ⊗ N` under the linear isomorphism with `(m ⊗ n) ⊗ p ↦ (m ⊗ p) ⊗ n` (Mathlib `TensorProduct.rightComm`) |
+| partial decoding of $a$ in $b$ | ℝ → (α → Prop) → α | of a natural number `n` and a nonempty encodable set: the element that the decoding of the set gives at `n`; defined where the decoding gives one, which it does at the code of every element, with that element (Mathlib `Encodable.decode n`, `Option.get`) |
+| preimage of $a$ under the encoding of $b$ | ℝ → (α → Prop) → α | of a natural number `n` and a nonempty encodable set: the element whose code is `n`; defined where `n` is the code of an element (Mathlib `Encodable.decode₂ α n`, `Option.get`) |
+| first entry of $a$ maximizing $b$ | List α → (α → β) → α | of a nonempty list of elements of a nonempty set and a map `f` of the set into a preordered set: the first entry `a` of the list with no entry `b` with `f(a) < f(b)`, an entry at which `f` is largest when the order is total; defined for a nonempty list (Mathlib `List.argmax f l`, `Option.get`) |
+| first entry of $a$ minimizing $b$ | List α → (α → β) → α | of a nonempty list of elements of a nonempty set and a map `f` of the set into a preordered set: the first entry `a` of the list with no entry `b` with `f(b) < f(a)`, an entry at which `f` is least when the order is total; defined for a nonempty list (Mathlib `List.argmin f l`, `Option.get`) |
+| minimal square factor of $a$ | ℝ → ℝ | of a natural number that is not squarefree: the least prime `p` with `p^2` dividing it; defined where the number is not squarefree (Mathlib `Nat.minSqFac n`, `none` for a squarefree number) |
+| partial inverse of $a$ at $b$ | (α → β) → β → α | of an injective map `f` of a nonempty set and an element `y` of its range: the element `x` with `f(x) = y`; defined for an injective map at the elements of its range (Mathlib `Function.partialInv f y`, `Option.get`) |
+| unique element of $a$ in $b$ | Multiset α → (α → Prop) → α | of a multiset and a set that have exactly one element in common: that element; defined where there is exactly one (Mathlib `Multiset.find? (· ∈ A) s`, `Option.get`) |
+| partial image of $a$ under $b$ with domain $c$ | Multiset α → (α → β) → (α → Prop) → Multiset β | of a multiset, a map `g` and a set `D`: the values `g(a)` at the elements `a` of the multiset that lie in `D`, with multiplicities (Mathlib `Multiset.filterMap g' s`, with `g' a` the value `g(a)` for `a ∈ D` and none outside; the values of `g` outside `D` do not count) |
+| copy of $a$ with a point adjoined | α → Option α | of an element `x` of `X`: `x` as an optional element of `X` (Mathlib `some x`; as a map, the embedding `Function.Embedding.some`) |
+| adjoined point of $a$ | (α → Prop) → Option α | of a type `X`, named as the set of all its elements: the new point of `X` with a point adjoined (Mathlib `none : Option X`) |
+| optional image of $a$ under $b$ | Option α → (α → β) → Option β | of an optional element of `X` and a map `f` of `X` into `Y`: `f(x)` for the copy of an element `x`, and the adjoined point for the adjoined point (Mathlib `Option.map f`; of a bijection, `Equiv.optionCongr`) |
+| object of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → α | of a chain complex and a natural number `n`: the object of the complex in degree `n` (Mathlib `K.X n`) |
+| differential of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a chain complex and a natural number `n ≥ 1`: its morphism from the object in degree `n` to the object in degree `n-1` (Mathlib `K.d n (n-1)`) |
+| homology of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the homology (Mathlib `K.homology n`); defined where it has the homology there |
+| cycles of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the cycles (the kernel of the differential out of degree `n`) (Mathlib `K.cycles n`); defined where it has the homology there |
+| opcycles of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the opcycles (the cokernel of the differential into degree `n`) (Mathlib `K.opcycles n`); defined where it has the homology there |
+| homology projection of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the projection of the cycles onto the homology (Mathlib `K.homologyπ n`); defined where it has the homology there |
+| homology inclusion of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the inclusion of the homology into the opcycles (Mathlib `K.homologyι n`); defined where it has the homology there |
+| cycles inclusion of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the inclusion of the cycles into the object in degree `n` (Mathlib `K.iCycles n`); defined where it has the homology there |
+| opcycles projection of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the projection of the object in degree `n` onto the opcycles (Mathlib `K.pOpcycles n`); defined where it has the homology there |
+| differential into the cycles of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the morphism from the object in the previous degree to the cycles in degree `n` that the differential induces (Mathlib `K.toCycles (n - 1) n`); defined where it has the homology there |
+| differential out of the opcycles of $a$ in degree $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a cochain complex and an integer `n` where the complex has the homology in degree `n`: the morphism from the opcycles in degree `n` to the object in the next degree that the differential induces (Mathlib `K.fromOpcycles n (n + 1)`); defined where it has the homology there |
+| component of $a$ in degree $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a morphism `f : K ⟶ L` of cochain complexes and an integer `n`: its morphism from the object of `K` in degree `n` to the object of `L` in degree `n` (Mathlib `f.f n`) |
+| homology map of $a$ in degree $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a morphism `f : K ⟶ L` of cochain complexes and an integer `n` where both have the homology in degree `n`: the morphism that `f` induces on the homology in degree `n` (Mathlib `homologyMap f n`); defined where both have the homology there |
+| cycles map of $a$ in degree $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a morphism `f : K ⟶ L` of cochain complexes and an integer `n` where both have the homology in degree `n`: the morphism that `f` induces on the cycles in degree `n` (Mathlib `cyclesMap f n`); defined where both have the homology there |
+| opcycles map of $a$ in degree $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a morphism `f : K ⟶ L` of cochain complexes and an integer `n` where both have the homology in degree `n`: the morphism that `f` induces on the opcycles in degree `n` (Mathlib `opcyclesMap f n`); defined where both have the homology there |
+| single cochain complex of $a$ in degree $b$ | α → ℝ → Leanify.Types.UCochainComplexOf α | of an object `A` of a category with zero morphisms and a zero object and an integer `n`: the cochain complex with `A` in degree `n` and zero objects elsewhere (Mathlib `(HomologicalComplex.single C _ n).obj A`) |
+| homology of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the homology (Mathlib `K.homology n`); defined where it has the homology there |
+| cycles of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the cycles (the kernel of the differential out of degree `n`) (Mathlib `K.cycles n`); defined where it has the homology there |
+| opcycles of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the opcycles (the cokernel of the differential into degree `n`) (Mathlib `K.opcycles n`); defined where it has the homology there |
+| homology projection of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the projection of the cycles onto the homology (Mathlib `K.homologyπ n`); defined where it has the homology there |
+| homology inclusion of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the inclusion of the homology into the opcycles (Mathlib `K.homologyι n`); defined where it has the homology there |
+| cycles inclusion of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the inclusion of the cycles into the object in degree `n` (Mathlib `K.iCycles n`); defined where it has the homology there |
+| opcycles projection of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the projection of the object in degree `n` onto the opcycles (Mathlib `K.pOpcycles n`); defined where it has the homology there |
+| differential into the cycles of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the morphism from the object in the previous degree to the cycles in degree `n` that the differential induces (Mathlib `K.toCycles (n + 1) n`); defined where it has the homology there |
+| differential out of the opcycles of $a$ in degree $b$ | Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a chain complex and a natural number `n` where the complex has the homology in degree `n`: the morphism from the opcycles in degree `n` to the object in the next degree that the differential induces (Mathlib `K.fromOpcycles n (n - 1)`); defined where it has the homology there |
+| component of $a$ in degree $b$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a morphism `f : K ⟶ L` of chain complexes and a natural number `n`: its morphism from the object of `K` in degree `n` to the object of `L` in degree `n` (Mathlib `f.f n`) |
+| homology map of $a$ in degree $b$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a morphism `f : K ⟶ L` of chain complexes and a natural number `n` where both have the homology in degree `n`: the morphism that `f` induces on the homology in degree `n` (Mathlib `homologyMap f n`); defined where both have the homology there |
+| cycles map of $a$ in degree $b$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a morphism `f : K ⟶ L` of chain complexes and a natural number `n` where both have the homology in degree `n`: the morphism that `f` induces on the cycles in degree `n` (Mathlib `cyclesMap f n`); defined where both have the homology there |
+| opcycles map of $a$ in degree $b$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → ℝ → Leanify.Types.ArrowsOf α | of a morphism `f : K ⟶ L` of chain complexes and a natural number `n` where both have the homology in degree `n`: the morphism that `f` induces on the opcycles in degree `n` (Mathlib `opcyclesMap f n`); defined where both have the homology there |
+| single chain complex of $a$ in degree $b$ | α → ℝ → Leanify.Types.HCChainComplexOf α | of an object `A` of a category with zero morphisms and a zero object and a natural number `n`: the chain complex with `A` in degree `n` and zero objects elsewhere (Mathlib `(HomologicalComplex.single C _ n).obj A`) |
+| image of $a$ under $b$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.UFunctorOf α β → Leanify.Types.UCochainComplexOf β | of a cochain complex `K` in `C` and a functor `F : C ⥤ D` preserving zero morphisms: the cochain complex `F(K)`, with the objects `F(K_n)` and the differentials `F(d_n)` (Mathlib `(F.mapHomologicalComplex _).obj K`); defined where `F` preserves zero morphisms |
+| homotopy cofiber of $a$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α | of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category that admits one: the complex with `F^{n+1} ⊞ G^n` in degree `n` (Mathlib `HomologicalComplex.homotopyCofiber f`); defined where `f` admits it |
+| homotopy cofiber inclusion of $a$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category that admits a homotopy cofiber: the morphism from `G` into it (Mathlib `HomologicalComplex.homotopyCofiber.inr f`); defined where `f` admits it |
+| image of $a$ under $b$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.UFunctorOf α β → Leanify.Types.HCChainComplexOf β | of a chain complex `K` in `C` and a functor `F : C ⥤ D` preserving zero morphisms: the chain complex `F(K)`, with the objects `F(K_n)` and the differentials `F(d_n)` (Mathlib `(F.mapHomologicalComplex _).obj K`); defined where `F` preserves zero morphisms |
+| homotopy cofiber of $a$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → Leanify.Types.HCChainComplexOf α | of a morphism `f : F ⟶ G` of chain complexes of a preadditive category that admits one: the complex with `F^{n+1} ⊞ G^n` in degree `n` (Mathlib `HomologicalComplex.homotopyCofiber f`); defined where `f` admits it |
+| homotopy cofiber inclusion of $a$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a morphism `f : F ⟶ G` of chain complexes of a preadditive category that admits a homotopy cofiber: the morphism from `G` into it (Mathlib `HomologicalComplex.homotopyCofiber.inr f`); defined where `f` admits it |
+| cone of $a$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α | of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category that admits a homotopy cofiber: the cochain complex with `F^{n+1} ⊞ G^n` in degree `n` (Mathlib `CochainComplex.mappingCone f`); defined where `f` admits it |
+| cone inclusion of $a$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category that admits a homotopy cofiber: the morphism from `G` into its mapping cone (Mathlib `CochainComplex.mappingCone.inr f`); defined where `f` admits it |
+| shift of $a$ by $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category and an integer `n`: the cochain complex `K[n]` with `K^{i+n}` in degree `i` and the differentials of `K` times `(-1)^n` (Mathlib `(CochainComplex.shiftFunctor C n).obj K`) |
+| total complex of $a$ and $b$ under $c$ | Leanify.Types.UCochainComplexOf β → Leanify.Types.UCochainComplexOf β → Leanify.Types.UFunctorOf β α → Leanify.Types.UCochainComplexOf γ | of two cochain complexes `K`, `L` of `C` and a functor `F : C ⥤ Fun(C, D)` of two variables where `K` admits a total complex with `L` under `F`: the cochain complex of `D` with the coproduct of the objects `F(K^p)(L^q)` with `p + q = n` in degree `n` (Mathlib `mapBifunctor K L F`); defined where it exists |
+| total map of $a$ and $b$ under $c$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf β → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf β → Leanify.Types.UFunctorOf β α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf γ | of two morphisms `f : K₁ ⟶ L₁`, `g : K₂ ⟶ L₂` of cochain complexes of `C` and a functor `F : C ⥤ Fun(C, D)` of two variables where `K₁` admits a total complex with `K₂` and `L₁` with `L₂` under `F`: the morphism of total complexes that `f` and `g` induce (Mathlib `mapBifunctorMap f g F`); defined where both total complexes exist |
+| total inclusion of $a$ and $b$ under $c$ in degrees $d$ and $e$ | Leanify.Types.UCochainComplexOf β → Leanify.Types.UCochainComplexOf β → Leanify.Types.UFunctorOf β α → ℝ → ℝ → Leanify.Types.ArrowsOf γ | of two cochain complexes `K`, `L` of `C`, a functor `F : C ⥤ Fun(C, D)` of two variables where `K` admits a total complex with `L` under `F`, and two degrees `p`, `q`: the inclusion of the summand `F(K^p)(L^q)` into the total complex in degree `p + q` (Mathlib `ιMapBifunctor K L F p q (p + q)`); defined where the total complex exists |
+| tensor product of the cochain complexes $a$ and $b$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α | of two cochain complexes `K`, `L` of a preadditive monoidal category with additive tensor product and a zero object that admit a tensor product: the cochain complex with the coproduct of the objects `K^p ⊗ L^q` with `p + q = n` in degree `n` (Mathlib `HomologicalComplex.tensorObj K L`); defined where it exists |
+| tensor inclusion of $a$ and $b$ in degrees $c$ and $d$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α → ℝ → ℝ → Leanify.Types.ArrowsOf α | of two cochain complexes `K`, `L` of a preadditive monoidal category with additive tensor product and a zero object that admit a tensor product, and two degrees `p`, `q`: the inclusion of the summand `K^p ⊗ L^q` into the tensor product in degree `p + q` (Mathlib `HomologicalComplex.ιTensorObj K L p q (p + q)`); defined where the tensor product exists |
+| tensor product of the chain maps $a$ and $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of two morphisms `f : K₁ ⟶ L₁`, `g : K₂ ⟶ L₂` of cochain complexes of a preadditive monoidal category with additive tensor product and a zero object where `K₁` admits a tensor product with `K₂` and `L₁` with `L₂`: the morphism of tensor products that `f` and `g` induce (Mathlib `HomologicalComplex.tensorHom f g`); defined where both tensor products exist |
+| total complex of $a$ and $b$ under $c$ | Leanify.Types.HCChainComplexOf β → Leanify.Types.HCChainComplexOf β → Leanify.Types.UFunctorOf β α → Leanify.Types.HCChainComplexOf γ | of two chain complexes `K`, `L` of `C` and a functor `F : C ⥤ Fun(C, D)` of two variables where `K` admits a total complex with `L` under `F`: the chain complex of `D` with the coproduct of the objects `F(K^p)(L^q)` with `p + q = n` in degree `n` (Mathlib `mapBifunctor K L F`); defined where it exists |
+| total map of $a$ and $b$ under $c$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf β → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf β → Leanify.Types.UFunctorOf β α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf γ | of two morphisms `f : K₁ ⟶ L₁`, `g : K₂ ⟶ L₂` of chain complexes of `C` and a functor `F : C ⥤ Fun(C, D)` of two variables where `K₁` admits a total complex with `K₂` and `L₁` with `L₂` under `F`: the morphism of total complexes that `f` and `g` induce (Mathlib `mapBifunctorMap f g F`); defined where both total complexes exist |
+| total inclusion of $a$ and $b$ under $c$ in degrees $d$ and $e$ | Leanify.Types.HCChainComplexOf β → Leanify.Types.HCChainComplexOf β → Leanify.Types.UFunctorOf β α → ℝ → ℝ → Leanify.Types.ArrowsOf γ | of two chain complexes `K`, `L` of `C`, a functor `F : C ⥤ Fun(C, D)` of two variables where `K` admits a total complex with `L` under `F`, and two degrees `p`, `q`: the inclusion of the summand `F(K^p)(L^q)` into the total complex in degree `p + q` (Mathlib `ιMapBifunctor K L F p q (p + q)`); defined where the total complex exists |
+| tensor product of the chain complexes $a$ and $b$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.HCChainComplexOf α → Leanify.Types.HCChainComplexOf α | of two chain complexes `K`, `L` of a preadditive monoidal category with additive tensor product and a zero object that admit a tensor product: the chain complex with the coproduct of the objects `K^p ⊗ L^q` with `p + q = n` in degree `n` (Mathlib `HomologicalComplex.tensorObj K L`); defined where it exists |
+| tensor inclusion of $a$ and $b$ in degrees $c$ and $d$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.HCChainComplexOf α → ℝ → ℝ → Leanify.Types.ArrowsOf α | of two chain complexes `K`, `L` of a preadditive monoidal category with additive tensor product and a zero object that admit a tensor product, and two degrees `p`, `q`: the inclusion of the summand `K^p ⊗ L^q` into the tensor product in degree `p + q` (Mathlib `HomologicalComplex.ιTensorObj K L p q (p + q)`); defined where the tensor product exists |
+| tensor product of the chain maps $a$ and $b$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of two morphisms `f : K₁ ⟶ L₁`, `g : K₂ ⟶ L₂` of chain complexes of a preadditive monoidal category with additive tensor product and a zero object where `K₁` admits a tensor product with `K₂` and `L₁` with `L₂`: the morphism of tensor products that `f` and `g` induce (Mathlib `HomologicalComplex.tensorHom f g`); defined where both tensor products exist |
+| cylinder of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category with binary biproducts: the homotopy cofiber of `(𝟙, -𝟙) : K ⟶ K ⊞ K` (Mathlib `K.cylinder`) |
+| path object of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category with binary biproducts: the homotopy fiber of `(𝟙, -𝟙) : K ⊞ K ⟶ K` (Mathlib `K.pathObject`) |
+| first cylinder inclusion of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category with binary biproducts: the first inclusion `K ⟶ K.cylinder` (Mathlib `HomologicalComplex.cylinder.ι₀ K`) |
+| second cylinder inclusion of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category with binary biproducts: the second inclusion `K ⟶ K.cylinder` (Mathlib `HomologicalComplex.cylinder.ι₁ K`) |
+| cylinder projection of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category with binary biproducts: the projection `K.cylinder ⟶ K`, a left inverse of both inclusions (Mathlib `HomologicalComplex.cylinder.π K`) |
+| first path projection of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category with binary biproducts: the first projection `K.pathObject ⟶ K` (Mathlib `HomologicalComplex.pathObject.π₀ K`) |
+| second path projection of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category with binary biproducts: the second projection `K.pathObject ⟶ K` (Mathlib `HomologicalComplex.pathObject.π₁ K`) |
+| path inclusion of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of a preadditive category with binary biproducts: the inclusion `K ⟶ K.pathObject`, a right inverse of both projections (Mathlib `HomologicalComplex.pathObject.ι K`) |
+| homotopy fiber of $a$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α | of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category with binary biproducts: the dual of its homotopy cofiber, with `G^(i-1) ⊞ F^i` in degree `i` (Mathlib `HomologicalComplex.homotopyFiber f`) |
+| cylinder of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category with binary biproducts: the homotopy cofiber of `(𝟙, -𝟙) : K ⟶ K ⊞ K` (Mathlib `K.cylinder`) |
+| path object of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category with binary biproducts: the homotopy fiber of `(𝟙, -𝟙) : K ⊞ K ⟶ K` (Mathlib `K.pathObject`) |
+| first cylinder inclusion of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category with binary biproducts: the first inclusion `K ⟶ K.cylinder` (Mathlib `HomologicalComplex.cylinder.ι₀ K`) |
+| second cylinder inclusion of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category with binary biproducts: the second inclusion `K ⟶ K.cylinder` (Mathlib `HomologicalComplex.cylinder.ι₁ K`) |
+| cylinder projection of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category with binary biproducts: the projection `K.cylinder ⟶ K`, a left inverse of both inclusions (Mathlib `HomologicalComplex.cylinder.π K`) |
+| first path projection of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category with binary biproducts: the first projection `K.pathObject ⟶ K` (Mathlib `HomologicalComplex.pathObject.π₀ K`) |
+| second path projection of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category with binary biproducts: the second projection `K.pathObject ⟶ K` (Mathlib `HomologicalComplex.pathObject.π₁ K`) |
+| path inclusion of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α | of a chain complex `K` of a preadditive category with binary biproducts: the inclusion `K ⟶ K.pathObject`, a right inverse of both projections (Mathlib `HomologicalComplex.pathObject.ι K`) |
+| homotopy fiber of $a$ | Leanify.Types.ArrowsOf Leanify.Types.HCChainComplexOf α → Leanify.Types.HCChainComplexOf α | of a morphism `f : F ⟶ G` of chain complexes of a preadditive category with binary biproducts: the dual of its homotopy cofiber, with `G^(i-1) ⊞ F^i` in degree `i` (Mathlib `HomologicalComplex.homotopyFiber f`) |
+| cocone of $a$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → Leanify.Types.UCochainComplexOf α | of a morphism `f : F ⟶ G` of cochain complexes of a preadditive category with binary biproducts: the shift of its mapping cone by `-1` (Mathlib `CochainComplex.mappingCocone f`) |
+| truncation of $a$ in degrees at least $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of an abelian category and an integer `n`: the canonical truncation `τ≥n K`: zero below `n`, the opcycles in degree `n`, `K` above (Mathlib `K.truncGE n`) |
+| truncation of $a$ in degrees at most $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of an abelian category and an integer `n`: the canonical truncation `τ≤n K`: `K` below `n`, the cycles in degree `n`, zero above (Mathlib `K.truncLE n`) |
+| truncation projection of $a$ in degrees at least $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of an abelian category and an integer `n`: the morphism `K ⟶ τ≥n K` (Mathlib `K.πTruncGE n`) |
+| truncation inclusion of $a$ in degrees at most $b$ | Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a cochain complex `K` of an abelian category and an integer `n`: the morphism `τ≤n K ⟶ K` (Mathlib `K.ιTruncLE n`) |
+| truncation map of $a$ in degrees at least $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : K ⟶ L` of cochain complexes of an abelian category and an integer `n`: the morphism of truncations that `f` induces (Mathlib `CochainComplex.truncGEMap f n`) |
+| truncation map of $a$ in degrees at most $b$ | Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α → ℝ → Leanify.Types.ArrowsOf Leanify.Types.UCochainComplexOf α | of a morphism `f : K ⟶ L` of cochain complexes of an abelian category and an integer `n`: the morphism of truncations that `f` induces (Mathlib `CochainComplex.truncLEMap f n`) |
+| pairing of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X → Y i` of a category with products: the morphism from `X` into the product of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Pi.lift f`) |
+| copairing of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → X` of a category with coproducts: the morphism from the coproduct of the `Y i` to `X` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Sigma.desc f`) |
+| biproduct pairing of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X → Y i` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism from `X` into the biproduct of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.lift f`) |
+| biproduct copairing of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → X` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism from the biproduct of the `Y i` to `X` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.desc f`) |
+| product morphism of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X i → Y i` of a category with products: the morphism between the products of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Pi.map f`) |
+| coproduct morphism of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X i → Y i` of a category with coproducts: the morphism between the coproducts of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.Sigma.map f`) |
+| biproduct morphism of the family $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : X i → Y i` of a category with zero morphisms and finite biproducts, over a finite set of indices: the morphism between the biproducts of the `X i` and of the `Y i` whose components are the `f i` (Mathlib `CategoryTheory.Limits.biproduct.map f`) |
+| wide pullback of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target: the limit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.widePullback B Y f`) |
+| wide pushout of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.widePushout B Y f`) |
+| wide pullback projection of $a$ at $b$ | (α → Leanify.Types.ArrowsOf β) → α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target, and an index `j`: the projection of the wide pullback of the `f i` onto `Y j` (Mathlib `CategoryTheory.Limits.WidePullback.π f j`) |
+| wide pushout inclusion of $a$ at $b$ | (α → Leanify.Types.ArrowsOf β) → α → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source, and an index `j`: the inclusion of `Y j` into the wide pushout of the `f i` (Mathlib `CategoryTheory.Limits.WidePushout.ι f j`) |
+| wide pullback base projection of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : Y i → B` of a category with wide pullbacks with the same target: the morphism from the wide pullback of the `f i` to `B`, the composite of each projection with its `f i` (Mathlib `CategoryTheory.Limits.WidePullback.base f`) |
+| wide pushout base inclusion of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `f i : B → Y i` of a category with wide pushouts with the same source: the morphism from `B` to the wide pushout of the `f i`, the composite of each `f i` with its inclusion (Mathlib `CategoryTheory.Limits.WidePushout.head f`) |
+| wide pullback lift of $a$ and $b$ along $c$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β → (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `g i : W → Y i`, a morphism `h : W → B` and a family of morphisms `f i : Y i → B` of a category with wide pullbacks: the morphism from `W` into the wide pullback of the `f i` whose projections are the `g i` and whose base projection is `h` (Mathlib `CategoryTheory.Limits.WidePullback.lift h g w`); defined where `f i ∘ g i = h` for every index `i` |
+| wide pushout descent of $a$ and $b$ along $c$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β → (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of morphisms `g i : Y i → W`, a morphism `h : B → W` and a family of morphisms `f i : B → Y i` of a category with wide pushouts: the morphism from the wide pushout of the `f i` to `W` whose composites with the inclusions are the `g i` and with the base inclusion is `h` (Mathlib `CategoryTheory.Limits.WidePushout.desc h g w`); defined where `g i ∘ f i = h` for every index `i` |
+| wide equalizer of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the limit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideEqualizer f`) |
+| wide coequalizer of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideCoequalizer f`) |
+| wide equalizer inclusion of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the morphism from their wide equalizer to `X` (Mathlib `CategoryTheory.Limits.wideEqualizer.ι f`) |
+| wide coequalizer projection of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the morphism from `Y` to their wide coequalizer (Mathlib `CategoryTheory.Limits.wideCoequalizer.π f`) |
+| internal hom functor of $a$ | α → Leanify.Types.UFunctorOf α α | of an object `A` of a monoidal closed category `C`: the functor `C ⥤ C` that takes `X` to the internal hom `[A, X]`, right adjoint to `A ⊗ -` (Mathlib `CategoryTheory.ihom A`) |
+| internal hom from $a$ to $b$ | α → α → α | of two objects `A` and `X` of a monoidal closed category: the object `[A, X]` that the internal hom functor of `A` takes `X` to (Mathlib `(CategoryTheory.ihom A).obj X`) |
+| currying of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism `f : A ⊗ Y ⟶ X` of a monoidal closed category: the morphism `Y ⟶ [A, X]` that corresponds to it by the adjunction of `A ⊗ -` and the internal hom (Mathlib `CategoryTheory.MonoidalClosed.curry f`; its source has to be a tensor product) |
+| uncurrying of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism `g : Y ⟶ [A, X]` of a monoidal closed category: the morphism `A ⊗ Y ⟶ X` that corresponds to it by the adjunction of `A ⊗ -` and the internal hom (Mathlib `CategoryTheory.MonoidalClosed.uncurry g`; its target has to be an internal hom) |
+| internal name of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` of a monoidal closed category: the morphism from the unit object to the internal hom `[X, Y]` that corresponds to it (Mathlib `CategoryTheory.MonoidalClosed.curry' f`) |
+| morphism named by $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism `g` from the unit object to an internal hom `[X, Y]` of a monoidal closed category: the morphism `X ⟶ Y` whose internal name it is (Mathlib `CategoryTheory.MonoidalClosed.uncurry' g`; its source has to be the unit object and its target an internal hom) |
+| internal identity of $a$ | α → Leanify.Types.ArrowsOf α | of an object `X` of a monoidal closed category: the morphism from the unit object to `[X, X]`, the internal name of the identity of `X` (Mathlib `CategoryTheory.MonoidalClosed.id X`) |
+| internal composition of $a$, $b$ and $c$ | α → α → α → Leanify.Types.ArrowsOf α | of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[X, Y] ⊗ [Y, Z] ⟶ [X, Z]` (Mathlib `CategoryTheory.MonoidalClosed.comp X Y Z`) |
+| unit evaluation of $a$ | α → Leanify.Types.ArrowsOf α | of an object `X` of a monoidal closed category: the isomorphism from the internal hom `[𝟙, X]` out of the unit object to `X`, as its morphism (Mathlib `(CategoryTheory.MonoidalClosed.unitIsoSelf X).hom`) |
+| internal currying of $a$, $b$ and $c$ | α → α → α → Leanify.Types.ArrowsOf α | of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[X ⊗ Y, Z] ⟶ [Y, [X, Z]]`, an isomorphism (Mathlib `CategoryTheory.MonoidalClosed.ihomCurry X Y Z`) |
+| internal uncurrying of $a$, $b$ and $c$ | α → α → α → Leanify.Types.ArrowsOf α | of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[Y, [X, Z]] ⟶ [X ⊗ Y, Z]`, inverse to the internal currying (Mathlib `CategoryTheory.MonoidalClosed.ihomUncurry X Y Z`) |
+| middle four interchange of $a$, $b$, $c$ and $d$ | α → α → α → α → Leanify.Types.ArrowsOf α | of four objects `X₁`, `X₂`, `Y₁`, `Y₂` of a braided monoidal category: the morphism `(X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) ⟶ (X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂)` made of associators and the braiding of `X₂` and `Y₁` (Mathlib `CategoryTheory.MonoidalCategory.tensorμ`) |
+| inverse middle four interchange of $a$, $b$, $c$ and $d$ | α → α → α → α → Leanify.Types.ArrowsOf α | of four objects `X₁`, `X₂`, `Y₁`, `Y₂` of a braided monoidal category: the morphism `(X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂) ⟶ (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂)`, inverse to the middle four interchange (Mathlib `CategoryTheory.MonoidalCategory.tensorδ`) |
+| tensor product comparison of $a$ and $b$ under $c$ | α → α → Leanify.Types.UFunctorOf α β → Leanify.Types.ArrowsOf β | of two objects `A`, `B` of a cartesian monoidal category and a functor `F` into another: the morphism `F(A ⊗ B) ⟶ F(A) ⊗ F(B)` whose components are the images of the projections (Mathlib `CategoryTheory.CartesianMonoidalCategory.prodComparison F A B`) |
+| comparison of tensor units under $a$ | Leanify.Types.UFunctorOf α β → Leanify.Types.ArrowsOf β | of a functor `F` between cartesian monoidal categories: the unique morphism from `F(𝟙)` to the unit object, a terminal object (Mathlib `CategoryTheory.CartesianMonoidalCategory.terminalComparison F`) |
+| curried tensor functor of $a$ | (β → Prop) → Leanify.Types.UFunctorOf β α | of a monoidal category `C`: the functor `C ⥤ Fun(C, C)` that takes `X` to the functor `Y ↦ X ⊗ Y`, the tensor product as a functor of two variables (Mathlib `CategoryTheory.MonoidalCategory.curriedTensor C`) |
+| tensor functor on $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of a monoidal category `C`, named by the product category `C\times C`: the functor `C × C ⥤ C` that takes `(X, Y)` to `X ⊗ Y` and `(f, g)` to `f ⊗ g` (Mathlib `CategoryTheory.MonoidalCategory.tensor C`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -7637,6 +7915,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
 | $\circ$ | Leanify.Types.ArrowsOf α | `g\circ f` of morphisms of a category: first `f`, then `g` (Mathlib `f ≫ g`) |
 | $\operatorname{@dvd}$ | α | `a\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`) |
+| $\otimes$ | α | `X\otimes Y` of two objects of a monoidal category: their tensor product (Mathlib `X ⊗ Y`, `CategoryTheory.MonoidalCategoryStruct.tensorObj`) |
+| $\otimes$ | α | `X\otimes g` of an object and a morphism of a monoidal category: the left whiskering, the tensor product of the identity of `X` and `g` (Mathlib `X ◁ g`, `CategoryTheory.MonoidalCategoryStruct.whiskerLeft`) |
+| $\otimes$ | Leanify.Types.ArrowsOf α | `f\otimes g` of two morphisms of a monoidal category: their tensor product, from the tensor product of the sources to that of the targets (Mathlib `f ⊗ₘ g`, `CategoryTheory.MonoidalCategoryStruct.tensorHom`) |
+| $\otimes$ | Leanify.Types.ArrowsOf α | `f\otimes Y` of a morphism and an object of a monoidal category: the right whiskering, the tensor product of `f` and the identity of `Y` (Mathlib `f ▷ Y`, `CategoryTheory.MonoidalCategoryStruct.whiskerRight`) |
 | $x(t)$ | α | `X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`) |
 | $x(t)$ | α | `X(g)` of an object of the category of the functors from `D` to `E` and a morphism of `D`: the morphism that the functor takes it to (Mathlib `X.map g`) |
 | $x(t)$ | Leanify.Types.ArrowsOf α | `\alpha_d`, `\alpha(d)` of a morphism of the category of the functors from `D` to `E` (a natural transformation) and an object of `D`: its component at the object (Mathlib `α.app d`) |
@@ -8683,6 +8965,9 @@ maps `α → β`, between two such types (or from one into the numbers):
 | right dual structure | `Leanify.Types.VYRightDualStructuresOf` |  |  |
 | exact pairing | `Leanify.Types.VYExactPairingsOf` |  |  |
 | structure morphism | `Leanify.Types.VYStructureMorphismsOf` |  |  |
+| compatible scalars | `IsScalarTower` |  |  |
+| type with a point adjoined | `Option` |  |  |
+| chain complex | `Leanify.Types.HCChainComplexOf` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

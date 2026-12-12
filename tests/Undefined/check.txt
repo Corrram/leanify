@@ -4,12 +4,12 @@ tests/Undefined/article.tex:24:1: info: names, without a definition, \Delta (Del
 tests/Undefined/article.tex:25:1: info: names, without a definition, d (d)
 tests/Undefined/article.tex:26:1: info: names, without a definition, L (L)
 tests/Undefined/article.tex:30:1: warning: "independence ratio" does not say what kind of object it is: the name of a quantity that the article does not define ends with a word for a number (the chromatic number of a graph $G$), with a noun of the article (the line graph of a graph $G$), or with a word that the preamble declares, as a noun (\usepackage[notions={ratio}]{leanify}) or as the name of a number (\usepackage[quantities={ratio}]{leanify}): sentence not checked
-tests/Undefined/article.tex:38:1: info: claim 0: \forall x\in \mathrm{Graph},\ \operatorname{finite}(x)\Rightarrow \omega(x)\le \chi(x)
-tests/Undefined/article.tex:42:1: info: claim 1: \forall x\in \mathrm{Graph},\ \operatorname{finite}(x)\Rightarrow \chi(x)\le \Delta(x)+1
-tests/Undefined/article.tex:50:38: info: claim 2: \forall x\in \mathrm{Graph},\ \operatorname{finite}(x)\land \operatorname{connected}(x)\Rightarrow \omega(x)\le \Delta(x)+1
-tests/Undefined/article.tex:53:1: info: claim 3: \forall x\in \mathrm{Graph},\ \operatorname{finite}(x)\land \operatorname{connected}(x)\Rightarrow \omega(x)\le \chi(x)
-tests/Undefined/article.tex:53:47: info: claim 4: \forall x\in \mathrm{Graph},\ \operatorname{finite}(x)\land \operatorname{connected}(x)\Rightarrow \chi(x)\le \Delta(x)+1
-tests/Undefined/article.tex:54:1: info: claim 5: \forall x\in \mathrm{Graph},\ \operatorname{finite}(x)\land \operatorname{connected}(x)\Rightarrow \omega(x)\le \Delta(x)+1
+tests/Undefined/article.tex:38:1: info: claim 0: \forall x\in \mathrm{Graph}\text{ with }\operatorname{finite}(x),\ \omega(x)\le \chi(x)
+tests/Undefined/article.tex:42:1: info: claim 1: \forall x\in \mathrm{Graph}\text{ with }\operatorname{finite}(x),\ \chi(x)\le \Delta(x)+1
+tests/Undefined/article.tex:50:38: info: claim 2: \forall x\in \mathrm{Graph}\text{ with }\operatorname{finite}(x)\land \operatorname{connected}(x),\ \omega(x)\le \Delta(x)+1
+tests/Undefined/article.tex:53:1: info: claim 3: \forall x\in \mathrm{Graph}\text{ with }\operatorname{finite}(x)\land \operatorname{connected}(x),\ \omega(x)\le \chi(x)
+tests/Undefined/article.tex:53:47: info: claim 4: \forall x\in \mathrm{Graph}\text{ with }\operatorname{finite}(x)\land \operatorname{connected}(x),\ \chi(x)\le \Delta(x)+1
+tests/Undefined/article.tex:54:1: info: claim 5: \forall x\in \mathrm{Graph}\text{ with }\operatorname{finite}(x)\land \operatorname{connected}(x),\ \omega(x)\le \Delta(x)+1
 tests/Undefined/article.tex:60:1: info: claim 6: \forall x\in \mathrm{Graph},\ \omega(L(x))-\omega(L(x))+\chi(L(x))\le \chi(L(x))
 tests/Undefined/article.tex:64:1: info: claim 7: \forall x\in \mathrm{Graph},\ \forall y\in \mathrm{Graph},\ d(x,y)<d(x,y)+1
 tests/Undefined/article.tex:73:1: warning: unknown noun: tree: the field graphs of the vocabulary has it (\usepackage[vocab=graphs]{leanify}): sentence not checked

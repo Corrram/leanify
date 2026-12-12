@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about cochain and chain complexes of a category (`Let $K$ be a cochain complex in $C$.`, `Let $K$ be a chain complex in $C$.`) and their morphisms (`Let $f\colon K\to L$ be a morphism.`, chain maps): the homology, cycles and opcycles in a degree where the complex has the homology there, their morphisms and the maps that a chain map induces, quasi-isomorphisms, homotopies and homotopy equivalences, single complexes, a functor applied to a complex, homotopy cofibers and mapping cones, shifts, and bounds of cochain complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Complexes as categories of the article (batch HC)}
+
+\begin{lemma}\label{chaincyclesinclusion}
+Let $C$ be an abelian category, let $K$ be a chain complex in $C$ and let $n\in\mathbb{N}$. Then the cycles inclusion of $K$ in degree $n$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainopcyclesprojection}
+Let $C$ be an abelian category, let $K$ be a chain complex in $C$ and let $n\in\mathbb{N}$. Then the opcycles projection of $K$ in degree $n$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{chaintocycles}
+Let $C$ be an abelian category, let $K$ be a chain complex in $C$ and let $n\in\mathbb{N}$. If the differential into the cycles of $K$ in degree $n$ is an isomorphism, then the differential into the cycles of $K$ in degree $n$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainfromopcycles}
+Let $C$ be an abelian category, let $K$ be a chain complex in $C$ and let $n\in\mathbb{N}$. If the differential out of the opcycles of $K$ in degree $n$ is an isomorphism, then the differential out of the opcycles of $K$ in degree $n$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainhomologyzero}
+Let $C$ be a category with zero morphisms, let $K$ be a chain complex in $C$ and let $n\in\mathbb{N}$. If $K$ is admitting homology in degree $n$ and $K$ is exact in degree $n$, then the homology of $K$ in degree $n$ is a zero object.
+\end{lemma}
+
+\begin{lemma}\label{chaincomponent}
+Let $C$ be a category with zero morphisms, let $K$ and $L$ be chain complexes in $C$, let $f\colon K\to L$ be a morphism and let $n\in\mathbb{N}$. If $f$ is an isomorphism, then the component of $f$ in degree $n$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainhomologymap}
+Let $C$ be a abelian category, let $K$ and $L$ be chain complexes in $C$, let $f\colon K\to L$ be a morphism and let $n\in\mathbb{N}$. If $f$ is an isomorphism, then the homology map of $f$ in degree $n$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chaincyclesmap}
+Let $C$ be a abelian category, let $K$ and $L$ be chain complexes in $C$, let $f\colon K\to L$ be a morphism and let $n\in\mathbb{N}$. If $f$ is an isomorphism, then the cycles map of $f$ in degree $n$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainopcyclesmap}
+Let $C$ be a abelian category, let $K$ and $L$ be chain complexes in $C$, let $f\colon K\to L$ be a morphism and let $n\in\mathbb{N}$. If $f$ is an isomorphism, then the opcycles map of $f$ in degree $n$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainquasiiso}
+Let $C$ be a abelian category, let $K$ and $L$ be chain complexes in $C$, let $f\colon K\to L$ be a morphism and let $n\in\mathbb{N}$. If $f$ is an isomorphism, then $f$ is quasi-isomorphic in degree $n$.
+\end{lemma}
+
+\begin{lemma}\label{chainquasiiso2}
+Let $C$ be an abelian category, let $K$ and $L$ be chain complexes in $C$, let $f\colon K\to L$ be a morphism and let $n\in\mathbb{N}$. If $f$ is a quasi-isomorphism, then $f$ is quasi-isomorphic in degree $n$.
+\end{lemma}
+
+\begin{lemma}\label{homotopicsymm}
+Let $C$ be a preadditive category, let $K$ and $L$ be cochain complexes in $C$ and let $f\colon K\to L$ and $g\colon K\to L$ be morphisms. If $f$ is homotopic to $g$, then $g$ is homotopic to $f$.
+\end{lemma}
+
+\begin{lemma}\label{homotopicrefl}
+Let $C$ be a preadditive category, let $K$ and $L$ be cochain complexes in $C$ and let $f\colon K\to L$ be a morphism. Then $f$ is homotopic to $f$.
+\end{lemma}
+
+\begin{lemma}\label{singleobj}
+Let $C$ be a category with zero morphisms with zero object, let $A\in C$ and let $n\in\mathbb{Z}$. If $A$ is a zero object of $C$, then the single cochain complex of $A$ in degree $n$ is acyclic.
+\end{lemma}
+
+\begin{lemma}\label{cofiber}
+Let $C$ be a preadditive category with binary biproducts, let $K$ and $L$ be cochain complexes in $C$ and let $f\colon K\to L$ be a morphism. Then $f$ is admitting a homotopy cofiber.
+\end{lemma}
+
+\begin{lemma}\label{coneacyclic}
+Let $C$ be a preadditive category with binary biproducts, let $K$ and $L$ be cochain complexes in $C$ and let $f\colon K\to L$ be a morphism. If the cone of $f$ is acyclic, then the cone of $f$ is acyclic.
+\end{lemma}
+
+\begin{lemma}\label{coneinr}
+Let $C$ be a preadditive category with binary biproducts, let $K$ and $L$ be cochain complexes in $C$ and let $f\colon K\to L$ be a morphism. If the cone inclusion of $f$ is an isomorphism, then the cone inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cofiberinr}
+Let $C$ be a preadditive category with binary biproducts, let $K$ and $L$ be cochain complexes in $C$ and let $f\colon K\to L$ be a morphism. If the homotopy cofiber inclusion of $f$ is an isomorphism, then the homotopy cofiber inclusion of $f$ is a monomorphism.
+\end{lemma}
+
+\end{document}

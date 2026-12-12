@@ -1,10 +1,10 @@
 tests/GapSpecial4/article.tex:15:37: info: claim 0: \forall x\in \mathbb{C},\ \forall y\in \mathbb{C},\ \theta(-x,y)=\theta(x,y)
-tests/GapSpecial4/article.tex:19:92: info: claim 1: \forall x\in \mathbb{C},\ \forall y\in \mathbb{C},\ \forall z\in \mathbb{C},\ z=\theta'(x,y)\Rightarrow \theta'(-x,y)=-z
+tests/GapSpecial4/article.tex:19:92: info: claim 1: \forall x\in \mathbb{C},\ \forall y\in \mathbb{C},\ \forall z\in \mathbb{C}\text{ with }z=\theta'(x,y),\ \theta'(-x,y)=-z
 tests/GapSpecial4/article.tex:23:37: info: claim 2: \forall x\in \mathbb{C},\ \forall y\in \mathbb{C},\ \mathrm{B}(y,x)=\mathrm{B}(x,y)
 tests/GapSpecial4/article.tex:27:30: info: claim 3: \forall x\in \mathbb{C},\ \Gamma_{\le 0}(x)=0
-tests/GapSpecial4/article.tex:31:64: info: claim 4: \forall x\in \mathbb{C},\ \operatorname{NotInteger}(x)\Rightarrow \neg (x=0)
+tests/GapSpecial4/article.tex:31:64: info: claim 4: \forall x\in \mathbb{C}\text{ with }\operatorname{NotInteger}(x),\ \neg (x=0)
 tests/GapSpecial4/article.tex:35:42: info: claim 5: \forall x\in \mathbb{C},\ \forall y\in \mathbb{C},\ \forall z\in \mathbb{C},\ \operatorname{hyp}(x)(y)(z)(0)=1
-tests/GapSpecial4/article.tex:39:31: info: claim 6: \forall x\in \mathbb{R},\ x\le 0\Rightarrow \operatorname{expNegInvGlue}(x)=0
+tests/GapSpecial4/article.tex:39:31: info: claim 6: \forall x\in \mathbb{R}\text{ with }x\le 0,\ \operatorname{expNegInvGlue}(x)=0
 tests/GapSpecial4/article.tex:43:27: info: claim 7: \forall x\in \mathbb{R},\ \operatorname{sqrtTwoAddSeries}(x,0)=x
 tests/GapSpecial4/article.tex:43:27: info: claim 7 is meaningful if: \forall x\in \mathbb{R},\ 0\in \mathbb{Z}\land 0\le 0
 tests/GapSpecial4/article.tex: 0 definitions, 8 claims

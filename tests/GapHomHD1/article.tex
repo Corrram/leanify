@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about a functor of two variables applied to two complexes (`Let $F\colon C\to\mathrm{Fun}(C,D)$ be a functor.`): the condition that the total complex exists, the total complex, the inclusion of a summand and the morphism that two chain maps induce, and the same for the tensor product of two complexes of a monoidal preadditive category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Total complexes and tensor products of complexes (batch HD)}
+
+\begin{lemma}\label{cochaintotalzero}
+Let $C$ be a category with zero morphisms, let $D$ be a preadditive category with countable coproducts with zero object, let $F\colon C\to\mathrm{Fun}(C,D)$ be a functor preserving zero morphisms in each variable, let $K$ and $L$ be cochain complexes in $C$ and let $p,q\in\mathbb{Z}$. If the object of $K$ in degree $p$ is a zero object, then the total inclusion of $K$ and $L$ under $F$ in degrees $p$ and $q$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cochaintotalmap}
+Let $C$ be a category with zero morphisms, let $D$ be a preadditive category with countable coproducts, let $F\colon C\to\mathrm{Fun}(C,D)$ be a functor preserving zero morphisms in each variable, let $K$, $L$, $M$ and $N$ be cochain complexes in $C$, let $E$ be a cochain complex in $D$ and let $f\colon K\to L$ and $g\colon M\to N$ be morphisms. If the total map of $f$ and $g$ under $F$ is an isomorphism, then the total map of $f$ and $g$ under $F$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cochaintensorzero}
+Let $C$ be a preadditive monoidal category with additive tensor product with zero object with countable coproducts, let $K$ and $L$ be cochain complexes in $C$ and let $p,q\in\mathbb{Z}$. If the object of $K$ in degree $p$ is a zero object, then the tensor inclusion of $K$ and $L$ in degrees $p$ and $q$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cochaintensoriso}
+Let $C$ be a preadditive monoidal category with additive tensor product with zero object with countable coproducts, let $K$ and $L$ be cochain complexes in $C$ and let $p,q\in\mathbb{Z}$. If the tensor product of the cochain complexes $K$ and $L$ is acyclic, then the tensor product of the cochain complexes $K$ and $L$ is exact in degree $p$.
+\end{lemma}
+
+\begin{lemma}\label{chaintotalzero}
+Let $C$ be a category with zero morphisms, let $D$ be a preadditive category with countable coproducts with zero object, let $F\colon C\to\mathrm{Fun}(C,D)$ be a functor preserving zero morphisms in each variable, let $K$ and $L$ be chain complexes in $C$ and let $p,q\in\mathbb{N}$. If the object of $K$ in degree $p$ is a zero object, then the total inclusion of $K$ and $L$ under $F$ in degrees $p$ and $q$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chaintotalmap}
+Let $C$ be a category with zero morphisms, let $D$ be a preadditive category with countable coproducts, let $F\colon C\to\mathrm{Fun}(C,D)$ be a functor preserving zero morphisms in each variable, let $K$, $L$, $M$ and $N$ be chain complexes in $C$, let $E$ be a chain complex in $D$ and let $f\colon K\to L$ and $g\colon M\to N$ be morphisms. If the total map of $f$ and $g$ under $F$ is an isomorphism, then the total map of $f$ and $g$ under $F$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chaintensorzero}
+Let $C$ be a preadditive monoidal category with additive tensor product with zero object with countable coproducts, let $K$ and $L$ be chain complexes in $C$ and let $p,q\in\mathbb{N}$. If the object of $K$ in degree $p$ is a zero object, then the tensor inclusion of $K$ and $L$ in degrees $p$ and $q$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chaintensoriso}
+Let $C$ be a preadditive monoidal category with additive tensor product with zero object with countable coproducts, let $K$ and $L$ be chain complexes in $C$ and let $p,q\in\mathbb{N}$. If the tensor product of the chain complexes $K$ and $L$ is acyclic, then the tensor product of the chain complexes $K$ and $L$ is exact in degree $p$.
+\end{lemma}
+
+\end{document}

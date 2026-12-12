@@ -33,6 +33,10 @@ import Leanify.Library.Fields
   `COMPILED.lean`. Run it before `lake build` (`leanify certify` does both).
 * `leanify audit ARTICLE.tex` has Lean's kernel evaluate the compiler on the article
   (minutes): the compilation is then checked by the kernel alone.
+* `leanify reader ARTICLE.tex [--out DIR] [--home URL] […]` writes the web pages of a
+  certified article from its report: the article with the status of every sentence, its
+  Lean version, and the guide to checking the certificate (`reader/build.mjs`, which
+  says what the options are; it runs with Node.js).
 
 `FIELDS` are the fields of the vocabulary the article uses, separated by commas
 (`numbers,analysis`; `docs/vocabulary.md` lists them); the core vocabulary is
@@ -51,6 +55,7 @@ def usage : String :=
   "       leanify init ARTICLE.tex [--name NAME] [--vocab FIELD,FIELD,…] [--leanify REV|PATH]\n" ++
   "       leanify prepare ARTICLE.tex --lean COMPILED.lean\n" ++
   "       leanify audit ARTICLE.tex\n" ++
+  "       leanify reader ARTICLE.tex [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
   "without --vocab an article is read with every field (--vocab math); --vocab core is the core vocabulary alone"
 
 def optArg (opts : List String) (flag : String) : Option String :=
@@ -912,6 +917,36 @@ partial def exprHash64 : Lean.Expr → UInt64
   | .lit (.strVal t) => mixHash 11 (hash t)
   | e => mixHash 13 e.hash
 
+/-- `leanify reader`: the web pages of a certified article, written by `reader/build.mjs`
+with Node.js. The reader is in the checkout of Leanify that this checker was built in
+(or in the one that `LEANIFY_HOME` names); KaTeX, the one package it needs, is installed
+there on the first run. -/
+def readerCommand (path : System.FilePath) (opts : List String) : IO UInt32 := do
+  let app ← try some <$> (do IO.FS.realPath (← IO.appPath)) catch _ => pure none
+  let built := app.bind fun a => a.parent.bind (·.parent) |>.bind (·.parent) |>.bind (·.parent)
+  let home := ((← IO.getEnv "LEANIFY_HOME").map System.FilePath.mk).orElse fun _ => built
+  match home with
+  | none =>
+    IO.eprintln "leanify reader: the reader is part of a checkout of Leanify; name one with LEANIFY_HOME"
+    pure 1
+  | some root =>
+    let script := root / "reader" / "build.mjs"
+    if !(← script.pathExists) then
+      IO.eprintln s!"leanify reader: {script} not found. The reader is part of a checkout of Leanify; name one with LEANIFY_HOME"
+      return 1
+    let inTerminal (cmd : String) (args : Array String) : IO UInt32 := do
+      -- (on Windows npm is a batch file, which the shell runs)
+      let (cmd, args) := if System.Platform.isWindows && cmd == "npm" then ("cmd", #["/c", cmd] ++ args) else (cmd, args)
+      try
+        let child ← IO.Process.spawn { cmd, args }
+        child.wait
+      catch e => IO.eprintln s!"{cmd} could not be run: {e}"; pure 1
+    if !(← (root / "node_modules" / "katex").pathExists) then
+      IO.println s!"$ npm ci --ignore-scripts --prefix {root}   (KaTeX, once)"
+      let code ← inTerminal "npm" #["ci", "--ignore-scripts", "--prefix", root.toString]
+      if code != 0 then return code
+    inTerminal "node" (#[script.toString, path.toString] ++ opts.toArray)
+
 def main (args : List String) : IO UInt32 := do
   match args with
   | "check" :: path :: opts =>
@@ -941,6 +976,7 @@ def main (args : List String) : IO UInt32 := do
   | "tex" :: path :: opts => texCommand path opts
   | "certify" :: path :: opts => certifyCommand path opts
   | "audit" :: path :: opts => auditCommand path opts
+  | "reader" :: path :: opts => readerCommand path opts
   | "vocab-hash" :: lists =>
     -- (for the keys of the audits, `audit_keys` of scripts/ci.sh: a hash of the vocabulary
     -- `Fields.select` of each list of fields, `core` for none. The audit of an article reads

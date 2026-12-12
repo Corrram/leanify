@@ -15,9 +15,9 @@ theorem proof0 : obligation0 := ⟨True.intro, by
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; intro C _ _ K n _ h; exact HomologicalComplex.ExactAt.of_isZero h⟩
 
-theorem proof2 : obligation2 := ⟨True.intro, by
+theorem proof2 : obligation2 := ⟨by unfold meaningful2; intro C _ _ y z hz; exact ⟨hz, fun _ => hz⟩, by
   unfold claim2; intro C _ _ K n _ h; exact h.mono _⟩
-theorem proof3 : obligation3 := ⟨True.intro, by
+theorem proof3 : obligation3 := ⟨by unfold meaningful3; intro C _ _ y z hz; exact ⟨(by obtain ⟨k, hk⟩ := hz; exact ⟨k + 1, by push_cast; rw [hk]⟩), fun _ => hz⟩, by
   unfold claim3; intro C _ _ K n _ h; exact h.epi _⟩
 
 end GapCatU8.Proofs

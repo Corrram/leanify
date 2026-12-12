@@ -18,7 +18,7 @@ tests/TypeSubs/findings.tex:95:1: warning: "isometry" needs the structure `metri
 tests/TypeSubs/findings.tex:101:64: warning: an operation symbol next to another one, or in a sum, does not say which is applied first: write parentheses, $(x\star y)\star z$ or $x\star(y\star z)$: sentence not checked
 tests/TypeSubs/findings.tex:108:38: warning: $\star$ is the operation that a sentence binds with it (Let $\star$ be a binary operation on $X$.) or that the article defines (For $x,y\in X$ let $x\star y=…$.), and here it is neither: sentence not checked
 tests/TypeSubs/findings.tex:112:38: warning: $\preceq$ is the relation that a sentence binds with it (Let $\preceq$ be a relation on $X$.) or that the article defines (Define a relation $\preceq$ on $X$ by …), and here it is neither: sentence not checked
-tests/TypeSubs/findings.tex:119:98: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X,\ z(s)=z(s)
+tests/TypeSubs/findings.tex:119:98: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ z=z
 tests/TypeSubs/findings.tex:123:53: warning: $\preceq$ is the relation that a sentence binds with it (Let $\preceq$ be a relation on $X$.) or that the article defines (Define a relation $\preceq$ on $X$ by …), and here it is neither: sentence not checked
 tests/TypeSubs/findings.tex:130:90: warning: $\star$ is the notation of $G$, and here it stands after a term that is no element of it: sentence not checked
 tests/TypeSubs/findings.tex:137:54: info: defines \operatorname{good} (good)

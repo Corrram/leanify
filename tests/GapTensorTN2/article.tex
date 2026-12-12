@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Tensor products of three modules over a commutative ring (batch TN, 2026-12-10): the reassociation of (M ⊗ N) ⊗ P and M ⊗ (N ⊗ P) both ways, the left and the right factor exchange, of modules, algebras and vector spaces.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products of three modules, batch TN}
+
+\begin{lemma}\label{tnassoc}
+Let $R$ be a commutative ring and let $M$, $N$ and $P$ be modules over $R$. Let $m\in M$, let $n\in N$ and let $p\in P$. Let $s\in M\otimes_R(N\otimes_R P)$. Then the reassociation of $(m\otimes n)\otimes p$ equals $m\otimes(n\otimes p)$.
+\end{lemma}
+
+\begin{lemma}\label{tnassocinv}
+Let $R$ be a commutative ring and let $M$, $N$ and $P$ be modules over $R$. Let $m\in M$, let $n\in N$ and let $p\in P$. Let $t\in(M\otimes_R N)\otimes_R P$. Then the reassociation of $m\otimes(n\otimes p)$ equals $(m\otimes n)\otimes p$.
+\end{lemma}
+
+\begin{lemma}\label{tnassocback}
+Let $R$ be a commutative ring and let $M$, $N$ and $P$ be modules over $R$. Let $t\in(M\otimes_R N)\otimes_R P$ and let $s\in M\otimes_R(N\otimes_R P)$. Then the reassociation of the reassociation of $t$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{tnassocadd}
+Let $R$ be a commutative ring and let $M$, $N$ and $P$ be modules over $R$. Let $t,u\in(M\otimes_R N)\otimes_R P$ and let $s\in M\otimes_R(N\otimes_R P)$. Let $a$ be the reassociation of $t$ and let $c$ be the reassociation of $u$. Then the reassociation of $t+u$ equals $a+c$.
+\end{lemma}
+
+\begin{lemma}\label{tnleftcomm}
+Let $R$ be a commutative ring and let $M$, $N$ and $P$ be modules over $R$. Let $m\in M$, let $n\in N$ and let $p\in P$. Let $s\in N\otimes_R(M\otimes_R P)$. Then the left factor exchange of $m\otimes(n\otimes p)$ equals $n\otimes(m\otimes p)$.
+\end{lemma}
+
+\begin{lemma}\label{tnrightcomm}
+Let $R$ be a commutative ring and let $M$, $N$ and $P$ be modules over $R$. Let $m\in M$, let $n\in N$ and let $p\in P$. Let $s\in(M\otimes_R P)\otimes_R N$. Then the right factor exchange of $(m\otimes n)\otimes p$ equals $(m\otimes p)\otimes n$.
+\end{lemma}
+
+\begin{lemma}\label{tnassocalg}
+Let $R$ be a commutative ring and let $A$, $B$ and $C$ be algebras over $R$. Let $a\in A$, let $b\in B$, let $c\in C$ and let $s\in A\otimes_R(B\otimes_R C)$. Then the reassociation of $(a\otimes b)\otimes c$ equals $a\otimes(b\otimes c)$.
+\end{lemma}
+
+\begin{lemma}\label{tnassocvs}
+Let $K$ be a field and let $U$, $V$ and $W$ be vector spaces over $K$. Let $u\in U$, let $v\in V$, let $w\in W$ and let $s\in U\otimes_K(V\otimes_K W)$. Then the reassociation of $(u\otimes v)\otimes w$ equals $u\otimes(v\otimes w)$.
+\end{lemma}
+
+\end{document}

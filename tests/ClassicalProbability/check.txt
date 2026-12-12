@@ -21,10 +21,10 @@ tests/ClassicalProbability/article.tex:28:1: info: claim 6: \@n4(1,1)=\frac{2}{\
 tests/ClassicalProbability/article.tex:28:1: info: claim 6 is meaningful if: (1\le 1\land 0<1)\land \neg (\pi=0)
 tests/ClassicalProbability/article.tex:28:1: info: claim 7: \@n6(3,1)=\frac{1}{2}
 tests/ClassicalProbability/article.tex:28:1: info: claim 7 is meaningful if: (((1\in \mathbb{Z}\land 1\le 1)\land 1<3)\land 3\in \mathbb{Z}\land 1\le 3)\land \neg (2=0)
-tests/ClassicalProbability/article.tex:34:1: info: claim 8: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow \@n1(x)=x\,\sum_{y=1}^{x}\frac{1}{y}
-tests/ClassicalProbability/article.tex:34:1: info: claim 8 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (x\in \mathbb{Z}\land 1\le x)\land (1\in \mathbb{Z}\land x\in \mathbb{Z})\land (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land 1\le y\land y\le x\Rightarrow \neg (y=0))
-tests/ClassicalProbability/article.tex:34:95: info: claim 9: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ (y\in \mathbb{Z}\land 0<y)\land y<x\Rightarrow \@n2(x,y)=\frac{x-y}{x+y})
-tests/ClassicalProbability/article.tex:34:95: info: claim 9 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\land 0<x\Rightarrow (\forall y\in \mathbb{R},\ (y\in \mathbb{Z}\land 0<y)\land y<x\Rightarrow (((y\in \mathbb{Z}\land 0\le y)\land y<x)\land x\in \mathbb{Z}\land 1\le x)\land \neg (x+y=0))
+tests/ClassicalProbability/article.tex:34:1: info: claim 8: \forall x\in \mathbb{Z}\text{ with }0<x,\ \@n1(x)=x\,\sum_{y=1}^{x}\frac{1}{y}
+tests/ClassicalProbability/article.tex:34:1: info: claim 8 is meaningful if: \forall x\in \mathbb{Z}\text{ with }0<x,\ (x\in \mathbb{Z}\land 1\le x)\land (1\in \mathbb{Z}\land x\in \mathbb{Z})\land (\forall y\in \mathbb{Z}\text{ with }1\le y\land y\le x,\ \neg (y=0))
+tests/ClassicalProbability/article.tex:34:95: info: claim 9: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land y<x,\ \@n2(x,y)=\frac{x-y}{x+y}
+tests/ClassicalProbability/article.tex:34:95: info: claim 9 is meaningful if: \forall x\in \mathbb{Z}\text{ with }0<x,\ \forall y\in \mathbb{R}\text{ with }(y\in \mathbb{Z}\land 0<y)\land y<x,\ (((y\in \mathbb{Z}\land 0\le y)\land y<x)\land x\in \mathbb{Z}\land 1\le x)\land \neg (x+y=0)
 tests/ClassicalProbability/article.tex:38:1: info: claim 10: \@n5(3)=1
 tests/ClassicalProbability/article.tex:38:1: info: claim 10 is meaningful if: 3\in \mathbb{Z}\land 1\le 3
 tests/ClassicalProbability/article.tex:38:1: info: claim 11: \@n5(5)=2

@@ -1,28 +1,28 @@
-tests/GapDomains/article.tex:16:49: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow (\forall y\in X,\ \gcd(y)(0)=y)
-tests/GapDomains/article.tex:20:49: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow (\forall y\in X,\ \operatorname{lcm}(y)(0)=0)
-tests/GapDomains/article.tex:24:63: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow (\forall y\in X,\ \neg (y=0)\Rightarrow y / y=1)
-tests/GapDomains/article.tex:28:49: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow (\forall y\in X,\ y \bmod y=0)
-tests/GapDomains/article.tex:32:53: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{MonoidWithZero}(X)\land \operatorname{NormalizationMonoid}(X)\Rightarrow (\forall y\in X,\ \operatorname{normalize}(\operatorname{normalize}(y))=\operatorname{normalize}(y))
-tests/GapDomains/article.tex:36:64: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveNeg}(X)\Rightarrow (\forall y\in X,\ --y=y)
-tests/GapDomains/article.tex:40:65: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveInv}(X)\Rightarrow (\forall y\in X,\ (y^{-1})^{-1}=y)
-tests/GapDomains/article.tex:44:68: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{HasDistribNeg}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ -y\,z=-(y\,z))
-tests/GapDomains/article.tex:48:56: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{CommMonoidWithZero}(X)\land \operatorname{NormalizedGCDMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \gcd(y)(z)=\gcd(z)(y))
-tests/GapDomains/article.tex:52:60: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{CommMonoidWithZero}(X)\land \operatorname{StrongNormalizationMonoid}(X)\Rightarrow (\forall y\in X,\ y\,1=y)
-tests/GapDomains/article.tex:56:63: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{CommMonoidWithZero}(X)\land \operatorname{StrongNormalizedGCDMonoid}(X)\Rightarrow (\forall y\in X,\ y\,1=y)
-tests/GapDomains/article.tex:60:74: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{LeftCancelMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,z=y\,s\Rightarrow z=s)
-tests/GapDomains/article.tex:64:75: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{RightCancelMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ z\,y=s\,y\Rightarrow z=s)
-tests/GapDomains/article.tex:68:81: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{CancelCommMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,z=y\,s\Rightarrow z=s)
-tests/GapDomains/article.tex:72:86: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{AddRightCancelMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ z+y=s+y\Rightarrow z=s)
-tests/GapDomains/article.tex:76:80: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{AddCancelMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y+z=y+s\Rightarrow z=s)
-tests/GapDomains/article.tex:80:69: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{IsDedekindFiniteMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=1\Rightarrow z\,y=1)
-tests/GapDomains/article.tex:84:79: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\land \operatorname{IsDedekindFiniteAddMonoid}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y+z=0\Rightarrow z+y=0)
-tests/GapDomains/article.tex:88:88: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\land \operatorname{MulArchimedean}(X)\Rightarrow (\forall y\in X,\ y\,1=y)
-tests/GapDomains/article.tex:92:51: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{IsFormallyReal}(X)\Rightarrow (\forall y\in X,\ y+0=y)
-tests/GapDomains/article.tex:96:77: info: claim 20: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{MixedCharZero}(5)\Rightarrow (\forall y\in X,\ y+0=y)
-tests/GapDomains/article.tex:100:90: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{LieRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{LieRingModule}(X)(Y)\land \operatorname{LieModule.IsNilpotent}(X)(Y)\Rightarrow (\forall z\in Y,\ z+0=z))
-tests/GapDomains/article.tex:104:88: info: claim 22: \forall X\in \mathrm{Type},\ \operatorname{LieRing}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{LieRingModule}(X)(Y)\land \operatorname{LieModule.IsTrivial}(X)(Y)\Rightarrow (\forall z\in Y,\ z+0=z))
-tests/GapDomains/article.tex:108:102: info: claim 23: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddAction}(X)(Y)\land \operatorname{AddAction.IsPretransitive}(X)(Y)\Rightarrow (\forall z\in Y,\ z=z))
-tests/GapDomains/article.tex:112:100: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{AddAction}(X)(Y)\land \operatorname{FaithfulVAdd}(X)(Y)\Rightarrow (\forall z\in Y,\ z=z))
+tests/GapDomains/article.tex:16:49: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow \forall y\in X,\ \gcd(y)(0)=y
+tests/GapDomains/article.tex:20:49: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow \forall y\in X,\ \operatorname{lcm}(y)(0)=0
+tests/GapDomains/article.tex:24:63: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow \forall y\in X\text{ with }\neg (y=0),\ y / y=1
+tests/GapDomains/article.tex:28:49: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{EuclideanDomain}(X)\Rightarrow \forall y\in X,\ y \bmod y=0
+tests/GapDomains/article.tex:32:53: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{MonoidWithZero}(X)\land \operatorname{NormalizationMonoid}(X)\Rightarrow \forall y\in X,\ \operatorname{normalize}(\operatorname{normalize}(y))=\operatorname{normalize}(y)
+tests/GapDomains/article.tex:36:64: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveNeg}(X)\Rightarrow \forall y\in X,\ --y=y
+tests/GapDomains/article.tex:40:65: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveInv}(X)\Rightarrow \forall y\in X,\ (y^{-1})^{-1}=y
+tests/GapDomains/article.tex:44:68: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{HasDistribNeg}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ -y\,z=-(y\,z)
+tests/GapDomains/article.tex:48:56: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{CommMonoidWithZero}(X)\land \operatorname{NormalizedGCDMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \gcd(y)(z)=\gcd(z)(y)
+tests/GapDomains/article.tex:52:60: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{CommMonoidWithZero}(X)\land \operatorname{StrongNormalizationMonoid}(X)\Rightarrow \forall y\in X,\ y\,1=y
+tests/GapDomains/article.tex:56:63: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{CommMonoidWithZero}(X)\land \operatorname{StrongNormalizedGCDMonoid}(X)\Rightarrow \forall y\in X,\ y\,1=y
+tests/GapDomains/article.tex:60:74: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{LeftCancelMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X\text{ with }y\,z=y\,s,\ z=s
+tests/GapDomains/article.tex:64:75: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{RightCancelMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X\text{ with }z\,y=s\,y,\ z=s
+tests/GapDomains/article.tex:68:81: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{CancelCommMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X\text{ with }y\,z=y\,s,\ z=s
+tests/GapDomains/article.tex:72:86: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{AddRightCancelMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X\text{ with }z+y=s+y,\ z=s
+tests/GapDomains/article.tex:76:80: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{AddCancelMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X\text{ with }y+z=y+s,\ z=s
+tests/GapDomains/article.tex:80:69: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{IsDedekindFiniteMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X\text{ with }y\,z=1,\ z\,y=1
+tests/GapDomains/article.tex:84:79: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\land \operatorname{IsDedekindFiniteAddMonoid}(X)\Rightarrow \forall y\in X,\ \forall z\in X\text{ with }y+z=0,\ z+y=0
+tests/GapDomains/article.tex:88:88: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\land \operatorname{MulArchimedean}(X)\Rightarrow \forall y\in X,\ y\,1=y
+tests/GapDomains/article.tex:92:51: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{IsFormallyReal}(X)\Rightarrow \forall y\in X,\ y+0=y
+tests/GapDomains/article.tex:96:77: info: claim 20: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{MixedCharZero}(5)\Rightarrow \forall y\in X,\ y+0=y
+tests/GapDomains/article.tex:100:90: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{LieRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{LieRingModule}(X)(Y)\land \operatorname{LieModule.IsNilpotent}(X)(Y)\Rightarrow \forall z\in Y,\ z+0=z
+tests/GapDomains/article.tex:104:88: info: claim 22: \forall X\in \mathrm{Type},\ \operatorname{LieRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{LieRingModule}(X)(Y)\land \operatorname{LieModule.IsTrivial}(X)(Y)\Rightarrow \forall z\in Y,\ z+0=z
+tests/GapDomains/article.tex:108:102: info: claim 23: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddAction}(X)(Y)\land \operatorname{AddAction.IsPretransitive}(X)(Y)\Rightarrow \forall z\in Y,\ z=z
+tests/GapDomains/article.tex:112:100: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddAction}(X)(Y)\land \operatorname{FaithfulVAdd}(X)(Y)\Rightarrow \forall z\in Y,\ z=z
 tests/GapDomains/article.tex: 0 definitions, 25 claims
   results: 54 compiled, 0 failed, 0 prose (of 54)
   all: 54 compiled, 0 failed, 0 prose (of 54)

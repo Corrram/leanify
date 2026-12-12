@@ -1,0 +1,86 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger about the cylinder and the path object of a complex of a preadditive category with binary biproducts and their maps, the homotopy fiber of a chain map and the mapping cocone, and the truncations of a cochain complex of an abelian category in degrees at least or at most an integer, with their projection, inclusion and the maps that a chain map induces.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cylinders, path objects, homotopy fibers and truncations of complexes (batch HD)}
+
+\begin{lemma}\label{cochaincylinder}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a cochain complex in $C$. Then $K$ is admitting a cylinder.
+\end{lemma}
+
+\begin{lemma}\label{cochainpathobj}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a cochain complex in $C$. Then $K$ is admitting a path object.
+\end{lemma}
+
+\begin{lemma}\label{cochaincylinl}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a cochain complex in $C$. Then the first cylinder inclusion of $K$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cochaincylproj}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a cochain complex in $C$. Then the cylinder projection of $K$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{cochaincylinr}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a cochain complex in $C$. Then the second cylinder inclusion of $K$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cochainpath}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a cochain complex in $C$. Then the path inclusion of $K$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cochainpathfst}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a cochain complex in $C$. Then the first path projection of $K$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{cochainfiber}
+Let $C$ be a preadditive category with binary biproducts, let $K$ and $L$ be cochain complexes in $C$ and let $f\colon K\to L$ be a morphism. Then $f$ is admitting a homotopy fiber.
+\end{lemma}
+
+\begin{lemma}\label{chaincylinder}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a chain complex in $C$. Then $K$ is admitting a cylinder.
+\end{lemma}
+
+\begin{lemma}\label{chainpathobj}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a chain complex in $C$. Then $K$ is admitting a path object.
+\end{lemma}
+
+\begin{lemma}\label{chaincylinl}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a chain complex in $C$. Then the first cylinder inclusion of $K$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chaincylproj}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a chain complex in $C$. Then the cylinder projection of $K$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{chaincylinr}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a chain complex in $C$. Then the second cylinder inclusion of $K$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainpath}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a chain complex in $C$. Then the path inclusion of $K$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainpathfst}
+Let $C$ be a preadditive category with binary biproducts and let $K$ be a chain complex in $C$. Then the first path projection of $K$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{chainfiber}
+Let $C$ be a preadditive category with binary biproducts, let $K$ and $L$ be chain complexes in $C$ and let $f\colon K\to L$ be a morphism. Then $f$ is admitting a homotopy fiber.
+\end{lemma}
+
+\begin{lemma}\label{truncge}
+Let $C$ be an abelian category, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If $K$ is concentrated in degrees at least $n$, then the truncation projection of $K$ in degrees at least $n$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{truncle}
+Let $C$ be an abelian category, let $K$ be a cochain complex in $C$ and let $n\in\mathbb{Z}$. If $K$ is concentrated in degrees at most $n$, then the truncation inclusion of $K$ in degrees at most $n$ is an isomorphism.
+\end{lemma}
+
+\end{document}

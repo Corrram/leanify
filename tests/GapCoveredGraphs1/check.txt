@@ -1,4 +1,4 @@
-tests/GapCoveredGraphs1/article.tex:15:28: info: claim 0: \forall x\in \mathrm{Graph},\ \operatorname{Bipartite}(x)\Rightarrow \operatorname{Bipartite}(x)
+tests/GapCoveredGraphs1/article.tex:15:28: info: claim 0: \forall x\in \mathrm{Graph}\text{ with }\operatorname{Bipartite}(x),\ \operatorname{Bipartite}(x)
 tests/GapCoveredGraphs1/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

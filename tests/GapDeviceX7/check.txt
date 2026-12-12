@@ -1,5 +1,5 @@
-tests/GapDeviceX7/article.tex:15:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow (\forall z\in \operatorname{UFunctorOf}(X)(Y),\ \forall s\in Y,\ \operatorname{IsVanKampenColimit}(z)(s)\Rightarrow \operatorname{IsUniversalColimit}(z)(s)))
-tests/GapDeviceX7/article.tex:19:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow (\forall z\in \operatorname{UFunctorOf}(X)(Y),\ \forall s\in Y,\ \operatorname{IsUniversalColimit}(z)(s)\Rightarrow \operatorname{IsColimitPoint}(z)(s)))
+tests/GapDeviceX7/article.tex:15:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in \operatorname{UFunctorOf}(X)(Y),\ \forall s\in Y\text{ with }\operatorname{IsVanKampenColimit}(z)(s),\ \operatorname{IsUniversalColimit}(z)(s)
+tests/GapDeviceX7/article.tex:19:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in \operatorname{UFunctorOf}(X)(Y),\ \forall s\in Y\text{ with }\operatorname{IsUniversalColimit}(z)(s),\ \operatorname{IsColimitPoint}(z)(s)
 tests/GapDeviceX7/article.tex: 0 definitions, 2 claims
   results: 4 compiled, 0 failed, 0 prose (of 4)
   all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -33,6 +33,10 @@ endgroup() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::endgroup::"; fi; }
 fail() { echo "FAILED: $1" >&2; exit 1; }
 # The articles are independent of one another: JOBS of them at a time (JOBS=1: one by one).
 JOBS=${JOBS:-$(nproc 2>/dev/null || echo 2)}
+# On Windows, more than about twenty Lean processes at a time fail to read their imports
+# (`failed to read file … .olean`, or Lean exits with code 3221226505): each holds Mathlib
+# in memory of its own. Lake starts one for every thread, so the threads are limited there.
+if [ -z "${LEAN_NUM_THREADS:-}" ] && [ -n "${WINDIR:-}" ] && [ "$JOBS" -gt 20 ]; then export LEAN_NUM_THREADS=20; fi
 # `throttle` before each background job keeps at most JOBS of them running.
 throttle() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; done; }
 
@@ -93,7 +97,7 @@ sample() {
       print $3 }'
 }
 
-libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify") print $0; lib=0}' lakefile.toml; }
+libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify" && $0 != "LeanifyNative") print $0; lib=0}' lakefile.toml; }
 articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$(dirname "$f")/article.tex"; done; }
 # The articles from the costliest audit to the cheapest (`costs`): the parts of the audit
 # (`shard`) then take about the same time, and the long audits start first.
@@ -207,7 +211,13 @@ build_sample() {
   awk -v n="$n" '/^Gap/ { i++; if (i % n == 1) print; next } { print }'
 }
 
+# The two libraries of the checker list their modules in `lakefile.toml` (the modules that
+# import no Mathlib are compiled to native code, which Lean loads to build an article):
+# `scripts/lake_libs.py` writes the lists, and a list that is not current fails here.
+checker_libs() { "$PYTHON" scripts/lake_libs.py || fail "the libraries of the checker in lakefile.toml are not current"; }
+
 build() {
+  checker_libs
   group "Build the checker, the glossary and the certificates of the articles"
   # shellcheck disable=SC2046
   lake build leanify glossary $(libraries | build_sample)
@@ -220,6 +230,7 @@ build() {
 # branch) only. A change of the reader that leaves every expected output as it is changes
 # no certificate's statements; the full run (`all`) still builds them all.
 quick() {
+  checker_libs
   group "Build the checker and the glossary"
   lake build leanify glossary
   endgroup
@@ -500,7 +511,8 @@ case "${1:-all}" in
   reader) reader;;
   clean) clean;;
   quick) quick;;
-  update) UPDATE=1 checks;;
+  # (with the checker of the sources as they are: an older one writes its own readings)
+  update) checker_libs; lake build leanify glossary; UPDATE=1 checks;;
   all) build; checks; proofs; audit; reader; clean;;
   *) echo "usage: bash scripts/ci.sh [build|quick|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
 esac

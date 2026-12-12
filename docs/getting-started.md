@@ -226,13 +226,13 @@ are what Lean will prove, so read them:
 ```
 lake exe leanify check Note/article.tex --claims
 Note/article.tex:42:1: info: defines f (f)
-Note/article.tex:48:1: info: claim 0: \forall x\in \mathbb{R},\ 0<x\Rightarrow f(x)-2=\frac{{(x-1)}^{2}}{x}
-Note/article.tex:53:1: info: claim 1: \forall x\in \mathbb{R},\ 0<x\Rightarrow f(x)-2=x+\frac{1}{x}-2\land x+\frac{1}{x}-2=\frac{{x}^{2}-2\,x+1}{x}\land \frac{{x}^{2}-2\,x+1}{x}=\frac{{(x-1)}^{2}}{x}
-Note/article.tex:64:1: info: claim 2: \forall x\in \mathbb{R},\ 0<x\Rightarrow 2<f(x)
-Note/article.tex:69:1: info: claim 3: \forall x\in \mathbb{R},\ 0<x\Rightarrow 0\le \frac{{(x-1)}^{2}}{x}
-Note/article.tex:70:1: info: claim 4: \forall x\in \mathbb{R},\ 0<x\Rightarrow f(x)-2=\frac{{(x-1)}^{2}}{x}\land 0\le \frac{{(x-1)}^{2}}{x}
-Note/article.tex:77:1: info: claim 5: \forall x\in \mathbb{R},\ 0<x\Rightarrow f(1)\le f(x)
-Note/article.tex:81:1: info: claim 6: \forall x\in \mathbb{R},\ 0<x\Rightarrow f(1)=2\land 2\le f(x)
+Note/article.tex:48:1: info: claim 0: \forall x\in \mathbb{R}\text{ with }0<x,\ f(x)-2=\frac{{(x-1)}^{2}}{x}
+Note/article.tex:53:1: info: claim 1: \begin{array}{l}\forall x\in \mathbb{R}\text{ with }0<x,\\\quad f(x)-2=x+\frac{1}{x}-2\land\\\quad x+\frac{1}{x}-2=\frac{{x}^{2}-2\,x+1}{x}\land\\\quad \frac{{x}^{2}-2\,x+1}{x}=\frac{{(x-1)}^{2}}{x}\end{array}
+Note/article.tex:64:1: info: claim 2: \forall x\in \mathbb{R}\text{ with }0<x,\ 2<f(x)
+Note/article.tex:69:1: info: claim 3: \forall x\in \mathbb{R}\text{ with }0<x,\ 0\le \frac{{(x-1)}^{2}}{x}
+Note/article.tex:70:1: info: claim 4: \forall x\in \mathbb{R}\text{ with }0<x,\ f(x)-2=\frac{{(x-1)}^{2}}{x}\land 0\le \frac{{(x-1)}^{2}}{x}
+Note/article.tex:77:1: info: claim 5: \forall x\in \mathbb{R}\text{ with }0<x,\ f(1)\le f(x)
+Note/article.tex:81:1: info: claim 6: \forall x\in \mathbb{R}\text{ with }0<x,\ f(1)=2\land 2\le f(x)
 ```
 
 Every sentence of the results and proofs now has a reading. `--prose` also
@@ -277,7 +277,7 @@ Each stub states the claim, where it comes from and what it rests on:
 
 ```lean
 /-- Claim 2, statement (theorem at line 64; premises: claim 3, claim 4, claim 0):
-`\forall x\in \mathbb{R},\ 0<x\Rightarrow 2<f(x)` -/
+`\forall x\in \mathbb{R}\text{ with }0<x,\ 2<f(x)` -/
 theorem proof2 : obligation2 := by
   intro_premises
   refine ⟨by unfold meaningful2; definedness [], ?_⟩
@@ -461,11 +461,14 @@ follows from what it cites, and each result from its proof.
   premises and justification:
 
   ```sh
-  npm ci --prefix .lake/packages/leanify
-  node .lake/packages/leanify/reader/build.mjs Note/article.tex
+  lake exe leanify reader Note/article.tex
   ```
 
-  This writes `Note/article-reader/index.html`.
+  This writes `Note/article-reader/index.html`, and beside it the Lean version
+  of the article (`lean/`: every definition and claim as Lean states it) and,
+  for an article in a repository on GitHub, a guide to checking the certificate
+  oneself (`verify/`). It needs Node.js
+  ([the options](reference.md#the-web-reader)).
 
   ![The web reader of the refuted draft: the theorem is marked false, with its reading and the refutation](images/demo-reader-refuted.png)
 

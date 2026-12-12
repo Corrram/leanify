@@ -76,6 +76,9 @@ theme:
 extra_css:
   - stylesheets/extra.css
 
+extra_javascript:
+  - javascripts/copy-prompt.js
+
 hooks:
   - scripts/docs_hooks.py
 

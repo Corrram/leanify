@@ -14,7 +14,7 @@ const isVerified = status => status === 'text' || status === 'companion';
 
 export const statusText = {
   text: 'Derived from its citations',
-  companion: 'Checked by the companion development',
+  companion: 'Proved in Lean, as read from the text',
   definition: 'Definition, well defined',
   notion: 'A quantity that the article uses and does not define',
   binder: 'Binds a variable',
@@ -81,6 +81,19 @@ export function sentenceStatus(report, s) {
 /** Sentences that get a marker: everything compiled or failed, and prose inside
     results and proofs (so that uncompiled mathematics stays visible). */
 const marked = (report, s) => s.outcome !== 'prose' || s.environment !== 'text';
+
+/**
+ * A heading followed by its `\label` on the same line can leave the label's backslash as a
+ * one-character sentence of the proof before it. It is no sentence: the report is read with
+ * it as running text, which gets no marker (a marker would cut `\label` from its argument).
+ */
+export function withoutStrayLabels(report, source) {
+  const points = [...source.replace(/\r\n/g, '\n')];
+  const stray = s => s.outcome === 'prose' && s.environment !== 'text' && s.stop - s.start === 1 &&
+    points[s.start] === '\\' && points.slice(s.start + 1, s.start + 7).join('') === 'label{';
+  return report.sentences.some(stray)
+    ? {...report, sentences: report.sentences.map(s => stray(s) ? {...s, environment: 'text'} : s)} : report;
+}
 
 // UTF-16 index of each code point offset (the report counts code points).
 function utf16Index(source) {
@@ -157,14 +170,23 @@ export function markSentences(source, report) {
   return out;
 }
 
-function renderReading(tex) {
+export function renderReading(tex) {
   // inline mode, so that long readings wrap after relations and operators
-  return katex.renderToString(tex, {displayMode: false, throwOnError: false, strict: 'ignore',
+  // (a reading can leave a superscript without its argument, `\gamma^_{x}`: shown as an empty one)
+  return katex.renderToString(String(tex).replace(/\^(?=_|\s|\)|$)/g, '^{}'), {displayMode: false, throwOnError: false, strict: 'ignore',
     macros: {'\\CC': '\\mathcal{C}'}, output: 'htmlAndMathml'});
 }
 
 /** Operators written around their argument (`C^\top`, `\widehat C`) display with a placeholder. */
 const symbolTex = s => s.startsWith('^') ? '(\\cdot)' + s : s === '\\widehat' ? '\\widehat{\\cdot}' : s;
+/** The symbol of a definition, as the inspector and the Lean version show it. */
+export const renderSymbol = symbol => renderReading(symbolTex(symbol));
+
+/** The name in the bar: with `home` (an address, or `{href, title}`) it leads back to a page of yours. */
+export function brandHTML(home = '') {
+  const to = typeof home === 'string' ? {href: home} : home ?? {};
+  return to.href ? `<a class="lm-brand" href="${escape(to.href)}"${to.title ? ` title="${escape(to.title)}"` : ''}>Leanify</a>` : '<span class="lm-brand">Leanify</span>';
+}
 
 /** Inspector data for every marked sentence. */
 export function inspectorData(report, {declarationURL = () => null} = {}) {
@@ -188,7 +210,7 @@ export function inspectorData(report, {declarationURL = () => null} = {}) {
       }),
       definitions: (s.definitions ?? []).map(i => {
         const d = report.definitions[i];
-        return {index: i, name: d.name, symbol: katex.renderToString(symbolTex(d.symbol || d.name), {throwOnError: false}),
+        return {index: i, name: d.name, symbol: renderSymbol(d.symbol || d.name),
           lean: d.lean, wellDefined: d.wellDefined, justification: d.justification,
           justificationURL: declarationURL(d.justification, d.module)};
       }),
@@ -253,6 +275,7 @@ export function blankMarks(source, {wrappers = [], dropped = [], switches = []} 
 /** The reading column: the compiled source, with sentence markers. */
 export function renderCompiledArticle({source, bibliography = '', report, config = {}, figureURL = x => x, sourceURL = '', sourceDate = ''}) {
   validateReport(report, source);
+  report = withoutStrayLabels(report, source);
   // (the report is of the source as it is; what is shown has the article's marking macros blanked)
   const shown = blankMarks(source, config.marks);
   const article = parseArticle(markSentences(shown, report), bibliography, {referenceChoices: config.referenceChoices ?? {}});
@@ -272,10 +295,34 @@ export function renderCompiledArticle({source, bibliography = '', report, config
   return html;
 }
 
-/** A complete reader page. `assets` gives the stylesheet and script URLs. */
+/** What the summary says of the page, when the caller does not say it: `sourceName` is the
+    file as a reader knows it, `guide` the address of the guide to checking the certificate. */
+export function introText({sourceName = 'the article', guide = ''} = {}) {
+  return `This page renders <code>${escape(sourceName)}</code>, the text that the Lean kernel compiles. ` +
+    'Each marker reports what the certificate checked for its sentence: ' +
+    'a blue sentence is proved in Lean exactly as Leanify reads it, by a Lean proof that need not retrace the printed one; ' +
+    'a green sentence is, beyond that, derived in Lean from exactly the results the text cites for it. ' +
+    'Every theorem, lemma, proposition and corollary has a <strong>Lean</strong> button beside its heading: it shows the statement as Lean reads it, and the Lean proof.' +
+    (guide ? ` To have Lean check all of this on your own machine, see <a href="${escape(guide)}">Check it yourself</a>.` : '');
+}
+
+/**
+ * A complete reader page. `assets` gives the stylesheet and script URLs.
+ *
+ * The bar keeps to what a reader comes for: `links` (`{href, label}`) are the other views
+ * of the article, and `home` (an address, or `{href, title}`) makes the name in the bar the
+ * way back to a page of yours. `more` (`{href, label}`) are the further files of the article:
+ * they stand in one line of the summary. `leanSource` is the address under which the Lean
+ * files of the proofs are found (`https://github.com/…/blob/<commit>/`): the place of a
+ * proof then links to its line. `intro` replaces the first paragraph of the summary
+ * (`introText`, from `sourceName` and `guide`).
+ */
 export function renderCompiledReader({title, source, bibliography, report, config, figureURL, sourceURL, sourceDate,
-    assets, links = [], declarationURL, intro = ''}) {
+    assets, links = [], declarationURL, home = '', more = [], leanSource = '', sourceName, guide = '', intro = introText({sourceName, guide})}) {
+  report = withoutStrayLabels(report, source);
   const body = renderCompiledArticle({source, bibliography, report, config, figureURL, sourceURL, sourceDate});
+  const site = JSON.stringify({source: leanSource}).replaceAll('<', '\\u003c');
+  const brand = brandHTML(home);
   const data = JSON.stringify(inspectorData(report, {declarationURL})).replaceAll('<', '\\u003c');
   const c = coverage(report);
   const n = (k, word) => `${k} ${word}${k === 1 ? '' : 's'}`;
@@ -299,15 +346,15 @@ export function renderCompiledReader({title, source, bibliography, report, confi
 ${assets.icon ? `<link rel="icon" href="${escape(assets.icon)}" type="image/svg+xml">` : ''}${assets.styles.map(href => `<link rel="stylesheet" href="${escape(href)}">`).join('')}
 ${assets.proofs ? `<script defer src="${escape(assets.proofs)}"></script>` : ''}<script defer src="${escape(assets.script)}"></script></head>
 <body class="lm-compiled"><a class="lm-skip" href="#lm-article">Skip to article</a>
-<header class="lm-bar"><span class="lm-brand">Leanify</span><span class="lm-title">${escape(title)}</span>
+<header class="lm-bar">${brand}<span class="lm-title">${escape(title)}</span>
 <nav class="lm-links">${links.map(l => `<a href="${escape(l.href)}">${escape(l.label)}</a>`).join('')}</nav></header>
 <div class="lm-layout"><main id="lm-article" tabindex="-1">
 <section class="lm-summary" id="lm-summary"><p class="lm-kicker">Single source · compiled by the Lean kernel</p>
 <p>${intro}</p>
-<p>${n(c.sentences, 'sentence')}. ${c.compiled} compiled into ${n(c.claims, 'claim')} and ${n(c.definitions, 'definition')}. Of the claims, <strong>${c.text} ${c.text === 1 ? 'is' : 'are'} derived from the results they cite</strong>, ${c.companion} ${c.companion === 1 ? 'is' : 'are'} checked by the companion Lean development, ${c.quoted ? `${c.quoted} ${c.quoted === 1 ? 'is' : 'are'} quoted from the literature and assumed (${c.resting} of the verified claims rest on ${c.quoted === 1 ? 'it' : 'them'}), ` : ''}${c.refuted ? `<strong>${c.refuted} ${c.refuted === 1 ? 'is' : 'are'} false as stated</strong>, ` : ''}and ${c.unverified} ${c.unverified === 1 ? 'is' : 'are'} unverified. ${c.after ? `${c.after} of the verified claims ${c.after === 1 ? 'follows' : 'follow'} a sentence of ${c.after === 1 ? 'its' : 'their'} result or proof that is not read, and ${c.after === 1 ? 'is' : 'are'} verified as read. ` : ''}${n(c.failed, 'sentence')} failed to compile, and ${n(c.proseMath, 'sentence')} in results and proofs ${c.proseMath === 1 ? 'is' : 'are'} prose the grammar does not read yet.</p>
+<p>${n(c.sentences, 'sentence')}. ${c.compiled} compiled into ${n(c.claims, 'claim')} and ${n(c.definitions, 'definition')}. Of the claims, <strong>${c.text} ${c.text === 1 ? 'is' : 'are'} derived from the results they cite</strong>, ${c.companion} ${c.companion === 1 ? 'is proved in Lean as it is read' : 'are proved in Lean as they are read'}, ${c.quoted ? `${c.quoted} ${c.quoted === 1 ? 'is' : 'are'} quoted from the literature and assumed (${c.resting} of the verified claims rest on ${c.quoted === 1 ? 'it' : 'them'}), ` : ''}${c.refuted ? `<strong>${c.refuted} ${c.refuted === 1 ? 'is' : 'are'} false as stated</strong>, ` : ''}and ${c.unverified} ${c.unverified === 1 ? 'is' : 'are'} unverified. ${c.after ? `${c.after} of the verified claims ${c.after === 1 ? 'follows' : 'follow'} a sentence of ${c.after === 1 ? 'its' : 'their'} result or proof that is not read, and ${c.after === 1 ? 'is' : 'are'} verified as read. ` : ''}${n(c.failed, 'sentence')} failed to compile, and ${n(c.proseMath, 'sentence')} in results and proofs ${c.proseMath === 1 ? 'is' : 'are'} prose the grammar does not read yet.</p>
 ${proved.length ? `<p class="lm-proved">Results whose proof is compiled sentence by sentence: ${proved.join(' · ')}</p>` : ''}
-<fieldset class="lm-legend">${legend}</fieldset></section>
+${more.length ? `<p class="lm-small lm-more">Further files: ${more.map(l => `<a href="${escape(l.href)}">${escape(l.label)}</a>`).join(' · ')}</p>` : ''}<fieldset class="lm-legend">${legend}</fieldset></section>
 ${body}</main>
-<aside class="lm-inspector" aria-label="Sentence inspector" aria-live="polite"><div class="lm-inspector-empty"><p>Select a marker <span class="lm-dot lm-text" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it.</p></div></aside></div>
-<script id="lm-data" type="application/json">${data}</script></body></html>`;
+<aside class="lm-inspector" aria-label="Sentence inspector" aria-live="polite"><div class="lm-inspector-empty"><p>Select a marker <span class="lm-dot lm-text" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p></div></aside></div>
+<script id="lm-site" type="application/json">${site}</script><script id="lm-data" type="application/json">${data}</script></body></html>`;
 }

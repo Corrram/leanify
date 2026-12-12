@@ -1,5 +1,5 @@
-tests/GapReopenedA4/article.tex:15:79: info: claim 0: \forall x\in \mathbb{R},\ x\in \mathbb{N}\Rightarrow (\forall y\in \mathrm{Perm},\ y=\operatorname{rot}_{x}\Rightarrow \deg(y)=x)
-tests/GapReopenedA4/article.tex:15:79: info: claim 0 is meaningful if: \forall x\in \mathbb{R},\ x\in \mathbb{N}\Rightarrow (\forall y\in \mathrm{Perm},\ x\in \mathbb{Z}\land 0\le x)
+tests/GapReopenedA4/article.tex:15:79: info: claim 0: \forall x\in \mathbb{N},\ \forall y\in \mathrm{Perm}\text{ with }y=\operatorname{rot}_{x},\ \deg(y)=x
+tests/GapReopenedA4/article.tex:15:79: info: claim 0 is meaningful if: \forall x\in \mathbb{N},\ \forall y\in \mathrm{Perm},\ x\in \mathbb{Z}\land 0\le x
 tests/GapReopenedA4/article.tex: 0 definitions, 1 claims
   results: 2 compiled, 0 failed, 0 prose (of 2)
   all: 2 compiled, 0 failed, 0 prose (of 2)

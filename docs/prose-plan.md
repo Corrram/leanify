@@ -276,6 +276,16 @@ after. Most of what is left is not wording:
      bounded by `c`;
    * `$f:[A,B]\to\mathbb{R}$ twice continuously differentiable` is read as `C²` on all of
      `ℝ`.
+
+   Fixed on 2026-12-11 (`tests/Scopes`): the binder that opens a claim is one of a later
+   sentence only where that sentence names its variable; a hypothesis reaches a claim whose
+   binder condition names its variables; a trailing phrase after the second side binds the
+   last statements that name its object; a list with commas and `and` after `if and only if`
+   is the second side; a generic constant between two binders no longer shifts what the later
+   domain refers to, and `Let $x$ be real with …` binds a real number, not a `real function`;
+   a word of a field about functions on the whole line, said of a function on an interval,
+   is refused with a warning. The reports print `strictly decreasing` and `strictly
+   increasing` in full.
 2. **Vocabulary: half of all sentences, and most of the opaque ones.** Almost every term is of
    one article: p-adic orders and overorders, L-functions of elliptic curves, Glauber
    dynamics, point processes, Paley–Wiener spaces. Fields that several articles need:

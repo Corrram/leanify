@@ -1,34 +1,34 @@
-tests/GapRings/article.tex:18:53: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{IdemSemiring}(X)\Rightarrow (\forall y\in X,\ y+y=y)
-tests/GapRings/article.tex:22:67: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{IdemCommSemiring}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)
-tests/GapRings/article.tex:26:47: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{KleeneAlgebra}(X)\Rightarrow (\forall y\in X,\ y+y=y)
-tests/GapRings/article.tex:30:45: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\land \operatorname{CompleteLattice}(X)\land \operatorname{IsQuantale}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,z\,s=y\,(z\,s))
-tests/GapRings/article.tex:34:55: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\land \operatorname{CompleteLattice}(X)\land \operatorname{IsAddQuantale}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y+z+s=y+(z+s))
-tests/GapRings/article.tex:38:82: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNonAssocCommSemiring}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)
-tests/GapRings/article.tex:42:68: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCommSemiring}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,z\,s=y\,(z\,s))
-tests/GapRings/article.tex:46:69: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{NonAssocCommSemiring}(X)\Rightarrow (\forall y\in X,\ 1\,y=y)
-tests/GapRings/article.tex:50:80: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNonAssocCommRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,(z-s)=y\,z-y\,s)
-tests/GapRings/article.tex:54:62: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCommRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)
-tests/GapRings/article.tex:58:65: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{NonAssocCommRing}(X)\Rightarrow (\forall y\in X,\ y\,1=y)
-tests/GapRings/article.tex:62:54: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{LeftPreLieRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \operatorname{associator}(y)(z)(s)=\operatorname{associator}(z)(y)(s))
-tests/GapRings/article.tex:66:55: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{RightPreLieRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \operatorname{associator}(y)(z)(s)=\operatorname{associator}(y)(s)(z))
-tests/GapRings/article.tex:70:56: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{LieAdmissibleRing}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,(z+s)=y\,z+y\,s)
-tests/GapRings/article.tex:74:46: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNonAssocRing}(X)\land \operatorname{IsJordan}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z\,y=y\,(z\,y))
-tests/GapRings/article.tex:78:58: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNonAssocCommRing}(X)\land \operatorname{IsCommJordan}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ y\,z=z\,y)
-tests/GapRings/article.tex:82:46: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{IsSemireal}(X)\Rightarrow (\forall y\in X,\ \neg (1+y\,y=0))
-tests/GapRings/article.tex:86:58: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{Star}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapRings/article.tex:90:70: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveStar}(X)\Rightarrow (\forall y\in X,\ y=y)
-tests/GapRings/article.tex:94:51: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\land \operatorname{StarMul}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,z\,s=y\,(z\,s))
-tests/GapRings/article.tex:98:62: info: claim 20: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{StarMul}(X)\land \operatorname{TrivialStar}(X)\Rightarrow (\forall y\in X,\ y\,1=y)
-tests/GapRings/article.tex:102:37: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall y\in X,\ \operatorname{SumSq}(y\,y))
-tests/GapRings/article.tex:106:37: info: claim 22: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall y\in X,\ \neg (y=0)\Rightarrow \operatorname{SumNonzeroSq}(y\,y))
-tests/GapRings/article.tex:110:37: info: claim 23: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall y\in X,\ \operatorname{Quasiregular}(y)\Rightarrow \operatorname{Quasiregular}(y))
-tests/GapRings/article.tex:114:84: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow (\forall z\in Y,\ \forall s\in X,\ \sigma(z)(s)\Rightarrow \operatorname{quasispectrum}(z)(s)))
-tests/GapRings/article.tex:118:84: info: claim 25: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow (\forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow (\forall z\in Y,\ \forall s\in X,\ \rho(z)(s)\Rightarrow \neg \sigma(z)(s)))
-tests/GapRings/article.tex:122:57: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall y\in \operatorname{Polynomial}(X),\ \operatorname{lc}(\operatorname{rev}(y))=\operatorname{tc}(y))
-tests/GapRings/article.tex:126:67: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\Rightarrow (\forall y\in \operatorname{Polynomial}(X),\ 0\le \operatorname{V}(y))
-tests/GapRings/article.tex:130:41: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow (\forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \operatorname{discrim}(y)(z)(s)={z}^{2}-4\,y\,s)
+tests/GapRings/article.tex:18:53: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{IdemSemiring}(X)\Rightarrow \forall y\in X,\ y+y=y
+tests/GapRings/article.tex:22:67: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{IdemCommSemiring}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z=z\,y
+tests/GapRings/article.tex:26:47: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{KleeneAlgebra}(X)\Rightarrow \forall y\in X,\ y+y=y
+tests/GapRings/article.tex:30:45: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\land \operatorname{CompleteLattice}(X)\land \operatorname{IsQuantale}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,z\,s=y\,(z\,s)
+tests/GapRings/article.tex:34:55: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\land \operatorname{CompleteLattice}(X)\land \operatorname{IsAddQuantale}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y+z+s=y+(z+s)
+tests/GapRings/article.tex:38:82: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNonAssocCommSemiring}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z=z\,y
+tests/GapRings/article.tex:42:68: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCommSemiring}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,z\,s=y\,(z\,s)
+tests/GapRings/article.tex:46:69: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{NonAssocCommSemiring}(X)\Rightarrow \forall y\in X,\ 1\,y=y
+tests/GapRings/article.tex:50:80: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNonAssocCommRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,(z-s)=y\,z-y\,s
+tests/GapRings/article.tex:54:62: info: claim 9: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCommRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z=z\,y
+tests/GapRings/article.tex:58:65: info: claim 10: \forall X\in \mathrm{Type},\ \operatorname{NonAssocCommRing}(X)\Rightarrow \forall y\in X,\ y\,1=y
+tests/GapRings/article.tex:62:54: info: claim 11: \forall X\in \mathrm{Type},\ \operatorname{LeftPreLieRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \operatorname{associator}(y)(z)=\operatorname{associator}(z)(y)
+tests/GapRings/article.tex:66:55: info: claim 12: \forall X\in \mathrm{Type},\ \operatorname{RightPreLieRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \operatorname{associator}(y)(z)(s)=\operatorname{associator}(y)(s)(z)
+tests/GapRings/article.tex:70:56: info: claim 13: \forall X\in \mathrm{Type},\ \operatorname{LieAdmissibleRing}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,(z+s)=y\,z+y\,s
+tests/GapRings/article.tex:74:46: info: claim 14: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNonAssocRing}(X)\land \operatorname{IsJordan}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z\,y=y\,(z\,y)
+tests/GapRings/article.tex:78:58: info: claim 15: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalNonAssocCommRing}(X)\land \operatorname{IsCommJordan}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ y\,z=z\,y
+tests/GapRings/article.tex:82:46: info: claim 16: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{IsSemireal}(X)\Rightarrow \forall y\in X,\ \neg (1+y\,y=0)
+tests/GapRings/article.tex:86:58: info: claim 17: \forall X\in \mathrm{Type},\ \operatorname{Star}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapRings/article.tex:90:70: info: claim 18: \forall X\in \mathrm{Type},\ \operatorname{InvolutiveStar}(X)\Rightarrow \forall y\in X,\ y=y
+tests/GapRings/article.tex:94:51: info: claim 19: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\land \operatorname{StarMul}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ y\,z\,s=y\,(z\,s)
+tests/GapRings/article.tex:98:62: info: claim 20: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\land \operatorname{StarMul}(X)\land \operatorname{TrivialStar}(X)\Rightarrow \forall y\in X,\ y\,1=y
+tests/GapRings/article.tex:102:37: info: claim 21: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in X,\ \operatorname{SumSq}(y\,y)
+tests/GapRings/article.tex:106:37: info: claim 22: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in X\text{ with }\neg (y=0),\ \operatorname{SumNonzeroSq}(y\,y)
+tests/GapRings/article.tex:110:37: info: claim 23: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in X\text{ with }\operatorname{Quasiregular}(y),\ \operatorname{Quasiregular}(y)
+tests/GapRings/article.tex:114:84: info: claim 24: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in Y,\ \forall s\in X\text{ with }\sigma(z)(s),\ \operatorname{quasispectrum}(z)(s)
+tests/GapRings/article.tex:118:84: info: claim 25: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in Y,\ \forall s\in X\text{ with }\rho(z)(s),\ \neg \sigma(z)(s)
+tests/GapRings/article.tex:122:57: info: claim 26: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{Polynomial}(X),\ \operatorname{lc}(\operatorname{rev}(y))=\operatorname{tc}(y)
+tests/GapRings/article.tex:126:67: info: claim 27: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\Rightarrow \forall y\in \operatorname{Polynomial}(X),\ 0\le \operatorname{V}(y)
+tests/GapRings/article.tex:130:41: info: claim 28: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in X,\ \operatorname{discrim}(y)(z)(s)={z}^{2}-4\,y\,s
 tests/GapRings/article.tex:134:44: info: claim 29: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{CharZero}(X)\Rightarrow \operatorname{expchar}(X)=1
-tests/GapRings/article.tex:138:72: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{ExpChar}(1)\Rightarrow (\forall y\in X,\ y\,1=y)
+tests/GapRings/article.tex:138:72: info: claim 30: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{ExpChar}(1)\Rightarrow \forall y\in X,\ y\,1=y
 tests/GapRings/article.tex: 0 definitions, 31 claims
   results: 63 compiled, 0 failed, 0 prose (of 63)
   all: 63 compiled, 0 failed, 0 prose (of 63)

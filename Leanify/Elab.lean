@@ -310,6 +310,10 @@ structure St where
   lastMaps : List (Codes × MT) := []
   /-- Binders of the current result that later sentences of the result inherit. -/
   envBinders : List BindInfo := []
+  /-- The binders of `envBinders` that a claim opened (`For every $y\ge0$ with $h(y)=1$, …`):
+  a later sentence has them only where it names their variable, not because their condition
+  is about a variable that it names. -/
+  openBinders : List BindInfo := []
   /-- The hypotheses of the current result or proof, in order: every later claim of
   their scope is made under them. -/
   envHyps : List Hyp := []
@@ -1185,6 +1189,24 @@ def ensureBuiltSort (t : Ty) : M Unit := do
     if cls.isEmpty then return
     set { st with genericAt := st.genericAt ++ [t], vocab := V.instancesAt t cls }
     return
+  -- (a sort of one type of the article, the cochain complexes in a category `C`: the classes that
+  -- the vocabulary's `built class` constants give it, each where `C` has the classes that the
+  -- constant needs; the entries of one type are read at the sort with them, once)
+  if let .tapp (.tcon k) (.tvar c) := t then
+    let st ← get
+    if st.genericAt.contains t then return
+    let V := st.vocab
+    let have_ : List Ty := ((st.tyVars[c]?).map (·.2)).getD []
+    let cls : List Ty := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+      match V.consts.getD i .prop with
+      | .tapp cl (.tapp (.tcon k') (.par 0)) =>
+        if k' == k && ((V.constNeeds.lookup i).getD []).all (fun x => V.givesClass have_ (x.instPars [.tvar c])) then
+          some (.tapp cl t)
+        else none
+      | _ => none
+    if cls.isEmpty then return
+    set { st with genericAt := st.genericAt ++ [t], vocab := V.instancesAt t cls }
+    return
   let .tapp (.tapp (.tcon k) a) b := t | return
   let (.tvar _, .tvar _) := (a, b) | return
   if (← builtComposition k).isNone then return
@@ -1432,6 +1454,37 @@ def ensureTensorEntries (k : Nat) : M Unit := do
     [[X, Y, r, mx, nx], [X, Y, r, mx, nx, my], [X, Y, r, mx, nx, ny], [X, Y, r, mx, nx, my, ny]]
   let tuples : List (List Ty) := [[T, r, m, n]] ++ others.flatMap fun (j, m', n') =>
     two T (.tvar j) m n m' n' ++ (if j == k then [] else two (.tvar j) T m' n' m n)
+  -- (tensor products of three modules: `X` a tensor product with the factors `M`, `N`, `P` in this
+  -- order, one of its two factors a tensor product `A` over the same ring (`(M ⊗ N) ⊗ P`, `A = M ⊗ N`,
+  -- or `M ⊗ (N ⊗ P)`, `A = N ⊗ P`), and a tensor product `Y` with a factor `B` that is a tensor
+  -- product over the same ring, at `[X, Y, R, M, N, P, A, B]`, with `k` as `X` or as `Y`: the entries
+  -- about three factors (`TensorProduct.assoc`, `leftComm`, `rightComm`) are read where their classes
+  -- fit)
+  let shapes (mx nx : Ty) : M (List (List Ty)) := do
+    let mut out : List (List Ty) := []
+    if let .tvar a := mx then
+      if let some (r', m', n') ← tensorOf a then
+        if r' == r then out := out ++ [[m', n', nx, mx]]
+    if let .tvar a := nx then
+      if let some (r', n', p') ← tensorOf a then
+        if r' == r then out := out ++ [[mx, n', p', nx]]
+    pure out
+  let inner (my ny : Ty) : M (List Ty) := do
+    let mut out : List Ty := []
+    for f in [my, ny] do
+      if let .tvar a := f then
+        if let some (r', _, _) ← tensorOf a then
+          if r' == r then out := out ++ [f]
+    pure out
+  let mut three : List (List Ty) := []
+  for (j, m', n') in others do
+    let pairs : List ((Nat × Ty × Ty) × (Nat × Ty × Ty)) :=
+      if j == k then [((k, m, n), (k, m, n))] else [((k, m, n), (j, m', n')), ((j, m', n'), (k, m, n))]
+    for ((x, mx, nx), (y, my, ny)) in pairs do
+      for sh in ← shapes mx nx do
+        for bb in ← inner my ny do
+          three := three ++ [[Ty.tvar x, Ty.tvar y, r] ++ sh ++ [bb]]
+  let tuples := tuples ++ three
   let st ← get
   let classes := st.tyVars.map (·.2)
   set { st with vocab := st.vocab.tensorsAt classes tc tuples.eraseDups }
@@ -3965,6 +4018,29 @@ def tensorTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF)
   if r.isNone then set st0
   pure r
 
+/-- `$X\otimes Y$`, `$f\otimes g$`, `$X\otimes g$`, `$f\otimes Y$` of objects and morphisms of a
+category with a tensor product (a monoidal category), read by `T`: the method `\otimes` of the
+vocabulary at the type of the first factor whose constant takes the type of the second (the tensor
+product of two objects, of two morphisms, the whiskerings). `none` for any other formula, where the
+article defines `\otimes`, or where no such method takes the two factors: the reading then goes on as
+before (`tensorTerm` reads the tensor products of modules first). -/
+def monoidalTensorTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  let .app (.id h) [x, y] := m | return none
+  if h != w!"\\otimes" then return none
+  if (lookupLocal sc h).isSome || (← lookupGlob h).isSome then return none
+  let st0 ← get
+  let r ← tryCatch (do
+      let (a, ta) ← T sc pf x
+      let (b, tb) ← T sc pf y
+      let ms ← methodsOf ta (.fn h)
+      match ms.find? (fun (_, cty) => match cty with
+          | .fn u (.fn v _) => u == ta && v == tb
+          | _ => false) with
+      | some (c, cty) => pure (some (Tm.app (.app c a) b, resultTy 2 cty))
+      | none => pure none) fun _ => pure none
+  if r.isNone then set st0
+  pure r
+
 /-- The constants of a product category by their roles in the vocabulary (`Vocab.constIncl`):
 the two components of a morphism (`hom first`, `hom second`), the pair of two morphisms
 (`hom pair`), the product of two functors (`functor prod`) and the pair of two functors with one
@@ -4100,6 +4176,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let some r ← productTerm (term f) sc pf m0 then return r
     -- (a tensor product of two modules, a pure tensor)
     if let some r ← tensorTerm (term f) sc pf m0 then return r
+    -- (the tensor product of objects and morphisms of a monoidal category, the whiskerings)
+    if let some r ← monoidalTensorTerm (term f) sc pf m0 then return r
     -- (the disjoint union of a family of subsets, `$\bigsqcup_{i\in I}A_i$`, where the scope
     -- has bound it, `Doc.newSigma`: all of it)
     if let some (a, i) := sigmaParts m0 then

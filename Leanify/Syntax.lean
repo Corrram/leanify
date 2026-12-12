@@ -213,6 +213,14 @@ def hasParAt (j : Nat) : Ty → Bool
   | .tapp f a => hasParAt j f || hasParAt j a
   | _ => false
 
+/-- The parameters of the type, added to `acc` (each once): `t.hasParAt j` is
+`(parsInto acc t).contains j` for `j` not in `acc`. -/
+def parsInto : List Nat → Ty → List Nat
+  | acc, .par j => if acc.contains j then acc else j :: acc
+  | acc, .fn a b => parsInto (parsInto acc a) b
+  | acc, .tapp f a => parsInto (parsInto acc f) a
+  | acc, _ => acc
+
 /-- The types that the parameters of `pat` are where `pat` is the type `t` (`par 0 ⟶ prop`
 at `X ⟶ prop`: the parameter `0` is `X`), added to `acc`; `none` if it is not that type. -/
 def parsAt : Ty → Ty → List (Nat × Ty) → Option (List (Nat × Ty))
@@ -568,6 +576,22 @@ def insts : Tm → List Ty
   | .cases p v r => insts p ++ insts v ++ insts r
   | .all _ b | .ex _ b | .the _ b => insts b
   | _ => []
+
+/-- The parameters of the types inside the term (those that `anyTy` looks at), added to `acc`
+(each once): `t.anyTy p` is `(parsInto [] t).any` of `p` at the parameters, for a `p` that
+depends only on them (`Ty.hasParAt`, and `Ty.hasPar` after `Ty.instPars`). -/
+def parsInto : List Nat → Tm → List Nat
+  | acc, .constAt _ tys => tys.foldl Ty.parsInto acc
+  | acc, .globAt _ σ => σ.foldl (fun a e => Ty.parsInto a e.2) acc
+  | acc, .inst c | acc, .numAt _ c | acc, .undef c => Ty.parsInto acc c
+  | acc, .app g x => parsInto (parsInto acc g) x
+  | acc, .lam t d b => parsInto (parsInto (Ty.parsInto acc t) d) b
+  | acc, .add x y | acc, .sub x y | acc, .mul x y | acc, .div x y | acc, .eq x y | acc, .lt x y | acc, .le x y
+  | acc, .and x y | acc, .or x y | acc, .imp x y | acc, .iff x y | acc, .guard x y => parsInto (parsInto acc x) y
+  | acc, .neg x | acc, .abs x | acc, .powNat x _ | acc, .not x => parsInto acc x
+  | acc, .cases c v r => parsInto (parsInto (parsInto acc c) v) r
+  | acc, .all t b | acc, .ex t b | acc, .the t b => parsInto (Ty.parsInto acc t) b
+  | acc, _ => acc
 
 /-- Whether a type inside the term (a binder annotation, a type of a constant) is as `p` says. -/
 def anyTy (p : Ty → Bool) : Tm → Bool
