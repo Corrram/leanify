@@ -109,6 +109,7 @@ summary { cursor: pointer; font-size: 13px; font-weight: 600; }
   .article-math { padding-right: 22px; }
   .equation-number { font-size: 12px; }
 }
+@media (max-width: 640px) { section { margin-top: 36px; } }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 @media print {
   .lm-bar, .lm-rail, .lm-inspector, .lm-legend, .article-contents { display: none; }
