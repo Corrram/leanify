@@ -1,9 +1,10 @@
 // The Lean version of a certified article: every definition and every claim that
 // Leanify reads, as Lean states it, in the order of the article, each with the place of
-// its proof. It is made from the certificate's report (`<article>.leanify.json`), so it
-// shows exactly what was certified. It is a listing to read, as Lean prints the
-// statements; the files that Lean checks are those beside the article.
-import {brandHTML, renderReading, renderSymbol} from './reader.mjs';
+// its proof. It is one Lean text, made from the certificate's report
+// (`<article>.leanify.json`), so it shows exactly what was certified: a file to download,
+// and the same file as a page, with line numbers and links. It is a listing to read, as
+// Lean prints the statements; the files that Lean checks are those beside the article.
+import {brandHTML} from './reader.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const short = name => String(name ?? '').split('.').pop();
@@ -99,11 +100,19 @@ const verified = {text: 'proved, derived from the claims it cites', companion: '
   unverified: 'not verified', refuted: 'false as stated, refuted'};
 const where = item => item.argument ? `${item.argument.file}, line ${item.argument.line} (${item.argument.name})` : item.entry;
 
-/** The Lean version as one text, in Lean's syntax, for reading and for download. `folder` is
-    the folder of the article's Lean files as a reader finds it, `sourceURL` its address. */
-export function leanText(report, sections, {title, folder = '', sourceURL = ''}) {
+/**
+ * The lines of the Lean version, each as text and as HTML. The HTML of a line has the same
+ * text, with a class for what it is and its links: `reader` is the address of the reader
+ * page, `source` the address under which the Lean files are found.
+ */
+function leanLines(report, sections, {title, folder = '', sourceURL = '', reader = '', source = ''}) {
   const claims = report.claims.length, proved = report.claims.filter(c => c.status === 'text' || c.status === 'companion').length;
-  const out = [`/-
+  const lines = [];
+  const plain = (text, cls) => { for (const l of text.split('\n')) lines.push({text: l, html: cls && l ? `<span class="${cls}">${esc(l)}</span>` : esc(l)}); };
+  // a line made of pieces: a piece is text, or `[text, html]`
+  const pieces = (...parts) => ({text: parts.map(p => Array.isArray(p) ? p[0] : p).join(''), html: parts.map(p => Array.isArray(p) ? p[1] : esc(p)).join('')});
+  const a = (href, text) => href ? [text, `<a href="${esc(href)}"${/^https?:/.test(href) ? ' rel="noopener"' : ''}>${esc(text)}</a>`] : text;
+  plain(`/-
 ${title}
 
 The Lean version of the article: its ${report.definitions.length} definitions and the ${claims} claims that Leanify ${report.leanify}
@@ -113,63 +122,71 @@ article. ${proved} of the ${claims} claims are proved; the axioms of the certifi
 This file is a listing for reading: the statements are printed by Lean, and the proofs are
 named, not repeated. The files that Lean checks are ${folder ? `in ${folder}` : 'those beside the article'}${sourceURL ? `\n(${sourceURL})` : ''}:
 \`claimK\` below is \`${report.namespace}.claimK\` there, and \`Certified.lean\` proves all of them.
--/`];
+-/`, 'lv-c');
+  const definitions = new Map(report.definitions.map((d, k) => [d.name, k]));
+  const names = new Set(definitions.keys());
+  const place = item => {
+    if (!item.argument) return [item.entry];
+    const p = item.argument;
+    return [a(source && source + p.file + '#L' + p.line, `${p.file}, line ${p.line}`), ` (${p.name})`];
+  };
   for (const section of sections) {
-    out.push(`\n/-! ## ${section.title}${section.label ? ` (${section.label})` : ''} -/`);
+    plain('');
+    const head = pieces('/-! ## ', a(section.label && reader + '#article-' + section.label.replace(/[^A-Za-z0-9]+/g, '-'), section.title), section.label ? ` (${section.label})` : '', ' -/');
+    lines.push({text: head.text, html: `<span class="lv-h" id="lv-${section.id}">${head.html}</span>`});
     for (const item of section.items) {
-      const head = item.kind === 'definition' ? `Definition ${item.index} (line ${item.line}). Well defined: ${where(item)}`
-        : `Claim ${item.index}, ${item.role} (line ${item.line}): ${verified[item.status]}${item.premises.length ? `, from claim${item.premises.length > 1 ? 's' : ''} ${item.premises.join(', ')}` : ''}. ${item.status === 'refuted' ? 'Refutation' : 'Proof'}: ${where(item)}`;
-      out.push(`\n/-- ${head} -/\n${item.code}`);
+      plain('');
+      const line = a(reader + '#sentence-' + (item.sentence + 1), `line ${item.line}`);
+      const doc = item.kind === 'definition' ? pieces(`/-- Definition ${item.index} (`, line, '). Well defined: ', ...place(item), ' -/')
+        : pieces(`/-- Claim ${item.index}, ${item.role} (`, line, '): ',
+            item.status === 'refuted' || item.status === 'unverified' ? [verified[item.status], `<span class="lv-${item.status}">${esc(verified[item.status])}</span>`] : verified[item.status],
+            ...(item.premises.length ? [`, from claim${item.premises.length > 1 ? 's' : ''} `, ...item.premises.flatMap((k, n) => [...(n ? [', '] : []), a('#claim-' + k, String(k))])] : []),
+            `. ${item.status === 'refuted' ? 'Refutation' : 'Proof'}: `, ...place(item), ' -/');
+      lines.push({text: doc.text, html: `<span class="lv-c" id="${item.kind}-${item.index}">${doc.html}</span>`});
+      const [first, ...body] = item.code.split('\n');
+      const m = /^(theorem|def) (\S+)( :=?)$/.exec(first);
+      lines.push({text: first, html: m ? `<span class="lv-k">${m[1]}</span> <span class="lv-n">${esc(m[2])}</span>${esc(m[3])}` : `<span class="lv-c">${esc(first)}</span>`});
+      if (!body.length) continue;
+      // the definitions of the article that a statement uses lead to them
+      const own = item.kind === 'definition' ? item.name : null;
+      const linked = linkDefinitions(body.join('\n'), names, name => name === own ? esc(name) : `<a class="lm-def" href="#definition-${definitions.get(name)}">${esc(name)}</a>`).split('\n');
+      body.forEach((text, k) => lines.push({text, html: linked[k]}));
     }
   }
-  return out.join('\n') + '\n';
+  return lines;
+}
+
+/** The Lean version as one text, in Lean's syntax, for reading and for download. `folder` is
+    the folder of the article's Lean files as a reader finds it, `sourceURL` its address. */
+export function leanText(report, sections, {title, folder = '', sourceURL = ''}) {
+  return leanLines(report, sections, {title, folder, sourceURL}).map(l => l.text).join('\n') + '\n';
 }
 
 /**
- * The Lean version as a page beside the reader. `reader` is the address of the reader page,
- * `download` that of the listing as one file, `sourceName` the article as a reader knows it
- * and `folder` the folder of its Lean files. With `leanSource` (the address under which the
- * Lean files are found, as for the reader) the place of a proof links to its line.
+ * The Lean version as a page beside the reader: the text of `leanText`, shown as the file
+ * it is, with a number at every line (`#L12` is line 12). `reader` is the address of the
+ * reader page, `download` that of the file, `sourceName` the article as a reader knows it
+ * and `folder` the folder of its Lean files, `sourceURL` its address. With `leanSource`
+ * (the address under which the Lean files are found, as for the reader) the place of a
+ * proof links to its line. A line of a statement links to its sentence in the article, a
+ * definition that a statement uses to its line here.
  */
-export function renderLeanVersion(report, sections, {title, sourceName = 'the article', folder = '', assets, links = [], reader, home = '', leanSource: source = '', download,
-    reading = renderReading, symbol = renderSymbol}) {
+export function renderLeanVersion(report, sections, {title, sourceName = 'the article', folder = '', sourceURL = '', assets, links = [], reader, home = '', leanSource: source = '', download}) {
   const n = (k, word) => `${k} ${word}${k === 1 ? '' : 's'}`;
-  const place = p => source ? `<a href="${esc(source + p.file + '#L' + p.line)}" rel="noopener">${esc(p.file.split('/').pop())}, line ${p.line}</a>` : `${esc(p.file)}, line ${p.line}`;
-  const proofLine = item => {
-    const word = item.kind === 'definition' ? 'Well defined' : item.status === 'refuted' ? 'Refuted' : item.status === 'quoted' ? 'Assumed' : 'Proved';
-    if (!item.argument) return item.entry ? `<p class="lm-small">${word}: <code>${esc(item.entry)}</code></p>` : '';
-    const record = item.record && item.argument.name !== short(item.entry) ? ` · certificate entry <code>${esc(short(item.entry))}</code>, ${place(item.record)}` : '';
-    return `<p class="lm-small">${word} by <code>${esc(item.argument.name)}</code>, ${place(item.argument)}${record}</p>`;
-  };
-  // the definitions of the article that a statement uses lead to them
-  const definitions = new Map(report.definitions.map((d, i) => [d.name, i]));
-  const names = new Set(definitions.keys());
-  const linked = item => {
-    const own = item.kind === 'definition' ? item.name : null;
-    const [head, ...body] = item.code.split('\n');
-    return esc(head) + (body.length ? '\n' + linkDefinitions(body.join('\n'), names, name => name === own ? esc(name) : `<a class="lm-def" href="#definition-${definitions.get(name)}">${esc(name)}</a>`) : '');
-  };
-  const itemHTML = item => `<article class="lv-item" id="${item.kind}-${item.index}">
-    <p class="lm-kicker">${item.kind === 'definition' ? `Definition of ${symbol(item.symbol)}` : `Claim ${item.index} · ${esc(item.role)}`} ·
-      <a href="${esc(reader)}#sentence-${item.sentence + 1}">sentence ${item.sentence + 1}, line ${item.line}</a>${item.kind === 'claim' ? ` <span class="lm-pill lm-${item.status}"><span class="lm-dot lm-${item.status}" aria-hidden="true"></span>${esc(capital(verified[item.status]))}</span>` : ''}</p>
-    ${item.kind === 'claim' ? `<div class="lm-reading">${reading(item.reading)}</div>` : ''}
-    <pre class="lm-code"><code>${linked(item)}</code></pre>
-    ${item.kind === 'claim' && item.premises.length ? `<p class="lm-small">From ${item.premises.map(j => `<a href="#claim-${j}">claim ${j}</a>`).join(', ')}.</p>` : ''}
-    ${proofLine(item)}</article>`;
+  const lines = leanLines(report, sections, {title, folder, sourceURL, reader, source});
   const results = sections.filter(section => section.kind === 'result');
-  const proved = report.claims.filter(c => c.status === 'text' || c.status === 'companion').length;
+  const fileName = String(download ?? '').split(/[\\/]/).pop().replace(/[?#].*$/, '') || 'article.lean';
+  const files = sourceURL || (source && folder ? source.replace('/blob/', '/tree/') + folder : '');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)} · Lean version · Leanify</title>
 ${assets.icon ? `<link rel="icon" href="${esc(assets.icon)}" type="image/svg+xml">` : ''}${assets.styles.map(href => `<link rel="stylesheet" href="${esc(href)}">`).join('')}</head>
-<body class="lm-compiled lv-page"><a class="lm-skip" href="#lv-main">Skip to the Lean version</a>
+<body class="lm-compiled lv-page lv-file-page"><a class="lm-skip" href="#lv-main">Skip to the Lean version</a>
 <header class="lm-bar">${brandHTML(home)}<span class="lm-title">${esc(title)}: Lean version</span>
 <nav class="lm-links">${links.map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</nav></header>
 <main id="lv-main" class="lv-main" tabindex="-1">
-<section class="lm-summary"><p class="lm-kicker">The article as Lean states it</p>
-<p>Every definition and every claim that Leanify reads from <code>${esc(sourceName)}</code>, in the order of the article: ${n(report.definitions.length, 'definition')} and ${n(report.claims.length, 'claim')}, of which ${proved} ${proved === 1 ? 'is' : 'are'} proved. No statement is written by hand. Each one is printed by Lean, and names the Lean proof that the kernel checks.</p>
-<p class="lm-small">What Leanify does not read (most sentences of the printed proofs and of the remarks) makes no claim and is not here. <a href="${esc(download)}">Download as one file</a> (a listing to read; the files that Lean checks are ${source && folder ? `in the <a href="${esc(source.replace('/blob/', '/tree/') + folder)}" rel="noopener">repository</a>` : 'those beside the article'}).</p>
-${results.length ? `<details class="lm-results" open><summary>Results <span class="lm-count">${results.length}</span></summary><ul>${results.map(section => `<li><a href="#lv-${section.id}">${section.html ?? esc(section.title)}</a><span class="lm-small">${n(section.items.filter(i => i.kind === 'claim').length, 'claim')}</span></li>`).join('')}</ul></details>` : ''}</section>
-${sections.map(section => `<section class="lv-section lv-${section.kind}" id="lv-${section.id}"><h2>${section.html ?? esc(section.title)}${section.label ? ` <a class="lv-back" href="${esc(reader)}#article-${esc(section.label.replace(/[^A-Za-z0-9]+/g, '-'))}">in the article</a>` : ''}</h2>
-${section.items.map(itemHTML).join('\n')}</section>`).join('\n')}
+<div class="lv-file-head"><p class="lm-kicker">The article as Lean states it</p>
+<p><code class="lv-file-name">${esc(fileName)}</code> <span class="lm-small">${n(lines.length, 'line')}, printed from the certificate of <code>${esc(sourceName)}</code> · <a href="${esc(download)}" download>Download</a>${files ? ` · <a href="${esc(files)}" rel="noopener">The files that Lean checks</a>` : ''}</span></p>
+${results.length ? `<details class="lm-results"><summary>Results <span class="lm-count">${results.length}</span></summary><ul>${results.map(section => `<li><a href="#lv-${section.id}">${section.html ?? esc(section.title)}</a><span class="lm-small">${n(section.items.filter(item => item.kind === 'claim').length, 'claim')}</span></li>`).join('')}</ul></details>` : ''}</div>
+<pre class="lv-file"><code>${lines.map((l, k) => `<span class="lv-l" id="L${k + 1}">${l.html}\n</span>`).join('')}</code></pre>
 </main></body></html>`;
 }

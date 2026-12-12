@@ -689,7 +689,7 @@ its report and of the figures it includes:
 | Page | What it shows |
 | --- | --- |
 | `index.html` | The reader: the article rendered from its source, with the status of every sentence, an index of its results that stays at hand, and an inspector. |
-| `lean/index.html` | The Lean version: every definition and claim of the article as Lean states it, under the headings of the article, and as one file `lean/ARTICLE.lean` to download. |
+| `lean/index.html` | The Lean version: one Lean text with every definition and claim of the article as Lean states it, shown as the file it is, with line numbers and links to the sentences and to the proofs. `lean/ARTICLE.lean` is the same file to download. |
 | `verify/index.html` | The guide to checking the certificate on one's own machine: the commands to clone the repository at the commit, build the certificate and compare its report with the published one. |
 
 The reader refuses a report whose pin does not match the article. `--home`

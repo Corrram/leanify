@@ -60,19 +60,31 @@ test('names of definitions are linked, bound variables and longer names are not'
   assert.equal(linkDefinitions('fun e => e + Phi e', names, link), 'fun e =&gt; e + [Phi] e');
 });
 
-test('the page links each statement to its sentence, its definitions and its proof', () => {
-  const html = renderLeanVersion(report, leanSections(report, {headings, proofs}), {title: 'T', sourceName: 'Papers/P/Source/article.tex', folder: 'Papers/P/Source',
+test('the page is the file, line by line, with links to the sentence, the definitions and the proof', () => {
+  const file = {title: 'T', folder: 'Papers/P/Source', sourceURL: 'https://example.org/tree/abc/Papers/P/Source'};
+  const sections = leanSections(report, {headings, proofs});
+  const html = renderLeanVersion(report, sections, {...file, sourceName: 'Papers/P/Source/article.tex',
     assets: {styles: []}, links: [], reader: '/r/', home: {href: '/all/', title: 'All articles'}, leanSource: 'https://example.org/blob/abc/', download: '/r/lean/article.lean'});
   assert.match(html, /<a class="lm-brand" href="\/all\/" title="All articles">Leanify<\/a>/);
-  assert.match(html, /reads from <code>Papers\/P\/Source\/article\.tex<\/code>/);
-  assert.match(html, /href="https:\/\/example\.org\/tree\/abc\/Papers\/P\/Source"/);
-  assert.match(html, /id="claim-0"/);
-  assert.match(html, /href="\/r\/#sentence-3"/);
+  // the text of the page's listing is the text of the file
+  const shown = /<pre class="lv-file"><code>(.*)<\/code><\/pre>/s.exec(html)[1].replace(/<[^>]+>/g, '')
+    .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
+  const text = leanText(report, sections, file);
+  assert.equal(shown, text);
+  assert.equal((html.match(/<span class="lv-l" id="L\d+">/g) ?? []).length, text.split('\n').length - 1);
+  assert.match(html, /<code class="lv-file-name">article\.lean<\/code>/);
+  assert.match(html, /printed from the certificate of <code>Papers\/P\/Source\/article\.tex<\/code>/);
+  assert.match(html, /<a href="\/r\/lean\/article\.lean" download>Download<\/a> · <a href="https:\/\/example\.org\/tree\/abc\/Papers\/P\/Source" rel="noopener">The files that Lean checks<\/a>/);
+  // a statement: its anchor, its sentence, the definitions it uses, the line of its proof
+  assert.match(html, /<span class="lv-c" id="claim-0">\/-- Claim 0, statement \(<a href="\/r\/#sentence-3">line 8<\/a>\): proved\. Proof: <a href="https:\/\/example\.org\/blob\/abc\/Papers\/P\/Source\/Bridge\.lean#L9" rel="noopener">Papers\/P\/Source\/Bridge\.lean, line 9<\/a> \(claim0\) -\/<\/span>/);
+  assert.match(html, /<span class="lv-k">theorem<\/span> <span class="lv-n">claim0<\/span> :/);
   assert.match(html, /x &lt; <a class="lm-def" href="#definition-0">Phi<\/a> x/);
-  assert.match(html, /Proved by <code>claim0<\/code>, <a href="https:\/\/example\.org\/blob\/abc\/Papers\/P\/Source\/Bridge\.lean#L9"/);
-  assert.match(html, /href="\/r\/#article-thm-main"/);
+  assert.match(html, /from claim <a href="#claim-0">0<\/a>\./);
+  assert.match(html, /<span class="lv-h" id="lv-\d+">\/-! ## <a href="\/r\/#article-thm-main">Theorem 1\.1 \(Main\)<\/a> \(thm:main\) -\/<\/span>/);
+  assert.match(html, /<details class="lm-results"><summary>Results <span class="lm-count">1<\/span>/);
   // a definition does not link to itself
-  assert.doesNotMatch(html, /def <a/);
+  assert.match(html, /id="definition-0"/);
+  assert.doesNotMatch(html, /<span class="lv-n"><a/);
 });
 
 test('the heading of a result is read from the rendered page, a formula as its source', () => {

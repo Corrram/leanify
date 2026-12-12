@@ -179,11 +179,12 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
     const sections = leanSections(report, {proofs, headings: resultHeadings(html, report)});
     const leanFolder = files.length ? path.dirname(path.resolve(files[0])) : dir;
     const folderShown = top ? from(top, leanFolder) : '';
+    // (the page shows the file: both are made from the same title, folder and address)
+    const leanFile = {title: shortTitle, folder: folderShown, sourceURL: leanSource && folderShown ? leanSource.replace('/blob/', '/tree/') + folderShown : ''};
     fs.writeFileSync(path.join(out, 'lean', 'index.html'), renderLeanVersion(report, sections, {
-      title: shortTitle, sourceName, folder: folderShown, reader: address('', 'lean/'), home: homeAt('lean/'), leanSource,
+      ...leanFile, sourceName, reader: address('', 'lean/'), home: homeAt('lean/'), leanSource,
       download: address(`lean/${stem}.lean`, 'lean/'), assets: assets('lean/'), links: bar('lean/')}));
-    fs.writeFileSync(path.join(out, 'lean', stem + '.lean'), leanText(report, sections, {title: shortTitle, folder: folderShown,
-      sourceURL: leanSource && folderShown ? leanSource.replace('/blob/', '/tree/') + folderShown : ''}));
+    fs.writeFileSync(path.join(out, 'lean', stem + '.lean'), leanText(report, sections, leanFile));
 
     // The reader's guide: how to have Lean check the certificate on one's own machine.
     if (guide) {

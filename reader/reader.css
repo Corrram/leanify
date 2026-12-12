@@ -175,14 +175,25 @@ body.lm-compiled .mirror-full-article .article-result:target { background: none;
 
 /* the Lean version of an article (`lean/`, beside the reader) */
 .lv-main { max-width: 980px; margin: 0 auto; padding: 0 16px 64px; }
-.lv-section > h2 { font: 650 1.25rem/1.3 system-ui, sans-serif; color: var(--lm-fg); margin: 40px 0 4px; padding-top: 12px; border-top: 2px solid var(--lm-line); scroll-margin-top: 70px; }
-.lv-section:is(.lv-text, .lv-proof) > h2 { font-size: 1rem; color: var(--lm-muted); border-top-width: 1px; }
-.lv-back { font: 400 .8rem system-ui, sans-serif; margin-left: .6em; }
-.lv-item { margin: 16px 0 22px; scroll-margin-top: 70px; }
-.lv-item:target { outline: 2px solid var(--lm-companion); outline-offset: 8px; border-radius: 4px; }
-.lv-item .lm-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
-.lv-item .lm-reading { margin: 4px 0; }
-.lv-item pre.lm-code, .lv-main pre.lm-code { white-space: pre-wrap; font-size: .85rem; line-height: 1.5; border: 1px solid var(--lm-line); border-radius: 6px; padding: 10px 12px; margin: 6px 0; background: var(--lm-panel); color: var(--lm-fg); }
+/* the Lean version: one Lean text, shown as the file it is */
+.lv-file-page .lv-main { max-width: 1180px; }
+.lv-file-head { margin: 18px 0 10px; }
+.lv-file-head p { margin: 2px 0 6px; }
+.lv-file-name { font-weight: 650; }
+pre.lv-file { margin: 0; padding: 10px 0; border: 1px solid var(--lm-line); border-radius: 6px; background: var(--lm-panel); color: var(--lm-fg); font-size: .84rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; counter-reset: lv-line; }
+pre.lv-file code { display: block; padding: 0; background: none; font-size: inherit; }
+.lv-l { display: block; position: relative; padding: 0 14px 0 4.6em; scroll-margin-top: 70px; }
+.lv-l::before { counter-increment: lv-line; content: counter(lv-line); position: absolute; left: 0; width: 3.6em; text-align: right; color: var(--lm-muted); opacity: .75; user-select: none; }
+.lv-l [id] { scroll-margin-top: 70px; }
+.lv-l:target, .lv-l:has(:target) { background: color-mix(in srgb, var(--lm-companion) 13%, transparent); }
+.lv-c { color: var(--lm-muted); }
+.lv-h { font-weight: 650; }
+.lv-k { color: var(--lm-definition); }
+.lv-n { font-weight: 650; }
+.lv-refuted { color: var(--lm-refuted); font-weight: 650; }
+.lv-unverified { color: var(--lm-unverified); font-weight: 650; }
+.lv-file a { text-decoration-color: color-mix(in srgb, currentColor 35%, transparent); }
+.lv-main pre.lm-code { white-space: pre-wrap; font-size: .85rem; line-height: 1.5; border: 1px solid var(--lm-line); border-radius: 6px; padding: 10px 12px; margin: 6px 0; background: var(--lm-panel); color: var(--lm-fg); }
 .lv-page .lm-results li a { text-decoration: none; }
 .lv-page .lm-results li a:hover { text-decoration: underline; }
 
