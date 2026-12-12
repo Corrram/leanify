@@ -803,6 +803,11 @@ def tyNeedsMissing (V : Vocab) (ts : List Ty) (fits : Ty → Bool) : Ty → List
   | .fn a b => tyNeedsMissing V ts fits a ++ tyNeedsMissing V ts fits b
   | _ => []
 
+/-- The parameters of the types `tys` and of the types inside the terms `tms` (`Ty.parsInto`,
+`Tm.parsInto`), each once. -/
+def parsOf (tys : List Ty) (tms : List Tm) : List Nat :=
+  tms.foldl Tm.parsInto (tys.foldl Ty.parsInto [])
+
 /-- The vocabulary with its entries written for the types `ts` read at these types, whose
 structures are `cls`: each entry with as many type parameters (the last of them occurs in
 it) whose constants find the classes they need, and whose types find the classes that their
@@ -821,10 +826,22 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
   -- that it needs is stated by a binder or a hypothesis of the sentence, and is asked where
   -- the claim is made, `Elab.addClaim`)
   let fits (c : Ty) : Bool := V.givesClass cls c || V.isPropClass c
+  -- (an entry is checked on its own types and terms, before they are read at `ts`: what it
+  -- needs is found from its parameters and its constants, which are the same at every call,
+  -- so that the kernel computes them once in a step, `parsOf`, and not again at every type.
+  -- `ok` is `uses tys tms`, no parameter left in `tys.map it` and `tms.map im`, every class
+  -- that `V.needsIn nt (im t)` names fits, and, of the entries that pass the test of the
+  -- parameters, the types read at `ts` find the classes of their constructors,
+  -- `tyNeedsMissing`.)
+  let bad (j : Nat) : Bool := (ts.getD j (.par j)).hasPar
+  let needsOk (t : Tm) : Bool :=
+    (t.constsAt.all fun (i, tys) => let tys' := tys.map it; (cn i).all fun c => fits (c.instPars tys')) &&
+    t.globsAt.all fun (i, σ) => let σ' := σ.map fun (n, u) => (n, it u)
+      ((V.globNeeds.lookup i).getD []).all fun c => fits (c.substTvars σ')
   let ok (tys : List Ty) (tms : List Tm) : Bool :=
-    uses tys tms && !tys.any (fun t => (it t).hasPar) && !tms.any (fun t => (im t).anyTy Ty.hasPar) &&
-      tys.all (fun t => (V.tyNeedsMissing ts fits (it t)).isEmpty) &&
-      tms.all fun t => (V.needsIn nt (im t)).all fits
+    let ps := parsOf tys tms
+    ps.contains top && !ps.any bad &&
+      tys.all (fun t => (V.tyNeedsMissing ts fits (it t)).isEmpty) && tms.all needsOk
   let needsConst (i : Nat) : Bool :=
     (cn i).all fun c => fits (c.instPars ts)
   -- (a method is of the types of its constant and of the classes that the constant needs:

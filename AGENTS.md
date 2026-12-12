@@ -305,6 +305,17 @@ Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
   10 to 30 s. `tests/GapScalars` peaks at 18.7 GB and `tests/GapCatU7` at 12 GB (they were
   stopped at 40 GB before both changes), most of it in the step that binds the types.
   Look for such linear lookups on the compile path first.
+* Within a step the kernel reduces an expression once (it caches what it reduces, by the
+  expression). The step that binds the types calls `instancesFor` about a dozen times (each
+  type, each map, `pairsAt`), and each call looked at every generic entry read at its types,
+  about 8 s a call. `instancesFor` now checks an entry on its own terms (`Vocab.parsOf`,
+  `Tm.constsAt`, `Tm.globsAt`, which are the same in every call) and reads at the types only
+  the entries that pass: a call after the first costs less than a second. So compute what does
+  not depend on the call apart from what does.
+  The first call costs more than before (each term is traversed whole): `tests/GapScalars`
+  (three types, five maps) now takes 180 s for its steps and peaks at 14.4 GB (chunk 0: 87 s,
+  from 117 s and 18.7 GB); `tests/GapCatU7` (fewer calls) is as before, 66 s and 12.6 GB.
+  The rest of chunk 0 is the first call, the literal of the entries read, and the sentences.
 * So an article of the field `types` stays small (see `mathlib-gap/README.md`), and the key
   of an audit (`audit_keys` of `scripts/ci.sh`) has the vocabulary as a value: a change of
   one field audits the articles that read it again, and no others.
