@@ -140,7 +140,8 @@ the diagnostics and the margin of the PDF mark it false.
     ---
 
     A web page of the article with a marker at every sentence: its status,
-    formal reading, Lean statement, premises and justification.
+    formal reading, Lean statement, premises and justification. With it, the
+    article as Lean states it and a guide to checking the certificate oneself.
     [Try it](demo.md).
 
 </div>

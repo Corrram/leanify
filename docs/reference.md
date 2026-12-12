@@ -650,17 +650,67 @@ article without it.
 ## The web reader
 
 ```sh
-npm ci --prefix .lake/packages/leanify
-node .lake/packages/leanify/reader/build.mjs ARTICLE.tex \
+lake exe leanify reader ARTICLE.tex \
     [--out DIR] [--title TITLE] [--bbl FILE.bbl] [--date YYYY-MM-DD] [--home URL] \
-    [--proofs FILE.lean,FILE.lean | --no-proofs] [--strict]
+    [--proofs FILE.lean,FILE.lean | --no-proofs] \
+    [--repository URL] [--commit SHA] [--no-guide] [--strict]
 ```
 
-Writes `DIR/index.html` (default `article-reader/` next to the article) with its
-stylesheet, script and fonts, a copy of the article and of its report. The page
-renders the article from its source, with the status of every sentence. It
-refuses a report whose pin does not match the article. `--home` adds a link
-back to a page of yours.
+The pages are written with Node.js by `reader/build.mjs` of Leanify, which the
+command runs (it installs KaTeX, the one package the reader needs, the first
+time). Without Lean at hand, as on a server that only publishes the pages, run
+the script itself with the same options:
+
+```sh
+npm ci --prefix .lake/packages/leanify
+node .lake/packages/leanify/reader/build.mjs ARTICLE.tex
+```
+
+Three pages are written into `DIR` (default `article-reader/` next to the
+article), with their stylesheets, script and fonts, a copy of the article, of
+its report and of the figures it includes:
+
+| Page | What it shows |
+| --- | --- |
+| `index.html` | The reader: the article rendered from its source, with the status of every sentence, an index of its results that stays at hand, and an inspector. |
+| `lean/index.html` | The Lean version: every definition and claim of the article as Lean states it, under the headings of the article, and as one file `lean/ARTICLE.lean` to download. |
+| `verify/index.html` | The guide to checking the certificate on one's own machine: the commands to clone the repository at the commit, build the certificate and compare its report with the published one. |
+
+The reader refuses a report whose pin does not match the article. `--home`
+makes the name in the bar of the pages a link back to a page of yours.
+
+The guide, and the links from a proof to its lines, need to know where the
+article is published. That is the Git repository the article lies in (its
+remote `origin` on GitHub, and its commit if the folder of the article has no
+change that is not committed), or `--repository` and `--commit`. Without an
+address the guide is not written; `--no-guide` leaves it out.
+
+Settings that stay with the article are read from `reader.json` beside it:
+
+```json
+{
+  "title": "On the squares of real numbers",
+  "sourceURL": "https://arxiv.org/abs/0000.00000",
+  "sourceDate": "2026-01-01",
+  "development": ["../Bounds"]
+}
+```
+
+`title` is the title of the pages (default: the `\title` of the article),
+`sourceURL` the address the pages name as the source, `sourceDate` the day that
+`\today` stands for, and `development` the folders of further Lean files, from
+the folder of the article, that the proofs of the article hand over to: their
+declarations are shown where a proof uses them. `marks` names marking macros of
+the article's own, which the reader does not show: `wrappers` keep their
+argument (`\rev{…}`, the colour of a revision), `dropped` go with their argument
+(a margin note), and `switches` go (`\revon`); for example
+`{"wrappers": ["rev"]}`.
+
+A site that publishes several articles calls `writeReaderPages` of
+`reader/pages.mjs` with its own addresses for the pages and the assets, and
+serves one copy of the stylesheets and the script (`copyReaderAssets`); each
+page then links them with the digest of their contents, so that a browser never
+shows a new page with an old stylesheet.
 
 The inspector of a sentence shows, for each of its claims, the formal reading,
 the Lean statement and the Lean proof: the declaration that justifies the claim,
@@ -695,8 +745,8 @@ jobs:
 
 It builds the certificate, prints the status of the article on the summary page
 of the run, fails if a claim is refuted or (unless `require-verified: false`)
-not verified, and keeps the report, the status file and the web reader as the
-artifact `leanify`. With `commit-status: true` (and `permissions: contents:
+not verified, and keeps the report, the status file and the web reader (with
+the Lean version and the guide) as the artifact `leanify`. With `commit-status: true` (and `permissions: contents:
 write` for the job) it commits the report and the status file back to the
 branch.
 
