@@ -177,7 +177,7 @@
       (c.after ?? []).length ? `Follows ${c.after.length === 1 ? 'a sentence' : c.after.length + ' sentences'} of its result or proof that Leanify does not read (line${new Set(c.after.map(a => a.line)).size > 1 ? 's' : ''} ${[...new Set(c.after.map(a => a.line))].join(', ')}): this reading has the hypotheses of the sentences that are read. It may lack one, or keep one that has ended.` : '',
     ].filter(Boolean);
     const how = c.premises.length
-      ? `<p class="lm-small">Derived in Lean from ${plural(c.premises.length, 'premise')}${c.cites.length ? ' (the text cites ' + c.cites.map(esc).join(', ') + ')' : ''}, and from nothing else of the article:</p><ul class="lm-premises">${c.premises.map(premise).join('')}</ul>`
+      ? `<p class="lm-small">Lean proves this from ${plural(c.premises.length, 'earlier statement')} of the article${c.cites.length ? ' (the text cites ' + c.cites.map(esc).join(', ') + ')' : ''}, each proved itself, and from nothing else of the article:</p><ul class="lm-premises">${c.premises.map(premise).join('')}</ul>`
       : c.status === 'companion' ? '<p class="lm-small">Lean proves this statement exactly as Leanify reads it from the text. The proof below is a Lean proof of its own, from the article’s Lean development: it does not retrace the printed proof sentence by sentence.</p>' : '';
     const step = c.step === 'standard' ? '<p class="lm-small">Leanify’s standard tactic closes this step.</p>'
       : c.step === 'argument' ? '<p class="lm-small">The standard tactic does not close this step: its proof is a longer Lean argument.</p>' : '';
@@ -401,6 +401,20 @@
     }
     const result = e.target.closest('[data-result]');
     if (result) { selectResult(result.dataset.result, !result.classList.contains('lm-result-open')); return; }
+    // the arrows of a status in the summary: the sentence of that status before or after the one shown
+    const step = e.target.closest('.lm-go');
+    if (step) {
+      const keys = [...document.querySelectorAll(`button.lm-dot.lm-${step.dataset.step}[data-sentence]`)].map(dot => Number(dot.dataset.sentence));
+      if (!keys.length) return;
+      const shown = location.hash.match(/^#sentence-(\d+)$/);
+      const at = shown ? Number(shown[1]) - 1 : step.dataset.dir === '1' ? -1 : Infinity;
+      const next = step.dataset.dir === '1' ? keys.find(k => k > at) ?? keys[0] : keys.findLast(k => k < at) ?? keys.at(-1);
+      // (a status whose markers are hidden is shown again)
+      const box = boxes.find(x => x.dataset.filter === step.dataset.step);
+      if (box && !box.checked) { box.checked = true; apply(box); sync(); }
+      select(String(next), true);
+      return;
+    }
     const b = e.target.closest('.lm-dot[data-sentence], .lm-jump[data-sentence]');
     if (b) { select(b.dataset.sentence, b.classList.contains('lm-jump')); return; }
     const tab = e.target.closest('.lm-tab');

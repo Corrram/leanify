@@ -173,8 +173,8 @@ for the certificate, and it is reported for every statement.
 `reader/reader.mjs` renders the article from its source (`reader/article.mjs`)
 with the status of every sentence:
 
-* derived from its citations;
-* checked by a companion development;
+* proved in Lean, step by step as in the article (derived from its citations);
+* proved in Lean, as read from the text (by a companion development);
 * definition, well defined;
 * compiled, not yet verified;
 * false as stated, refuted in Lean;

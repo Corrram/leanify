@@ -3,7 +3,7 @@
 // cover. Every command and every number on the page is that of the article: they come
 // from its report and from the commit that is published.
 import {createHash} from 'node:crypto';
-import {brandHTML} from './reader.mjs';
+import {brandHTML, guideName} from './reader.mjs';
 
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
 const n = (k, word, many = word + 's') => `${k} ${k === 1 ? word : many}`;
@@ -77,14 +77,14 @@ export function renderVerifyGuide(report, {title, articleName = String(report.ar
   ].filter(Boolean);
 
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${esc(title)} · Check it yourself · Leanify</title>
+<title>${esc(title)} · ${guideName} · Leanify</title>
 ${assets.icon ? `<link rel="icon" href="${esc(assets.icon)}" type="image/svg+xml">` : ''}${assets.styles.map(href => `<link rel="stylesheet" href="${esc(href)}">`).join('')}</head>
 <body class="lm-compiled lv-page vg-page"><a class="lm-skip" href="#vg-main">Skip to the guide</a>
-<header class="lm-bar">${brandHTML(home)}<span class="lm-title">${esc(title)}: check it yourself</span>
+<header class="lm-bar">${brandHTML(home)}<span class="lm-title">${esc(title)}: verify it yourself</span>
 <nav class="lm-links">${links.map(l => `<a href="${esc(l.href)}">${esc(l.label)}</a>`).join('')}</nav></header>
 <main id="vg-main" class="lv-main vg-main" tabindex="-1">
 <section class="lm-summary"><p class="lm-kicker">Reader’s guide</p>
-<h1>Check the certificate yourself</h1>
+<h1>${guideName}</h1>
 <p>The <a href="${esc(reader)}">article page</a> says that Lean has proved ${proved} of the ${n(f.claims, 'claim')} read from <em>${esc(title)}</em>, and that ${f.defined} of its ${n(f.definitions, 'definition')} are well defined. You need not take that from this page. The article’s source and every Lean file are public, and two commands have Lean check them again on your machine. This page gives the commands, says what a success means, and what it does not cover.</p>
 <p class="lm-small">Published version: ${commit ? `commit <a href="${esc(repository)}/commit/${esc(commit)}" rel="noopener"><code>${esc(commit.slice(0, 7))}</code></a> · ` : ''}${toolchain ? `toolchain <code>${esc(toolchain)}</code> · ` : ''}Leanify ${esc(report.leanify)} · pin of the article <code>${esc(report.sourceHash)}</code></p></section>
 
