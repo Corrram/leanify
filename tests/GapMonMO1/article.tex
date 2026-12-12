@@ -1,0 +1,62 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The tensor product of a monoidal category of the article as notation (full Mathlib support, batch MO, checkpoint 1): `X\otimes Y` of two objects, `f\otimes g` of two morphisms, and the whiskerings `X\otimes g`, `f\otimes Y`, also at the ends of a morphism (`f\colon X\otimes Y\to Z`). Then the rows of the ledger that need it: internal homs and currying in a monoidal closed category, the middle four interchange of a braided category, the comparison morphisms of a functor between cartesian monoidal categories, and the tensor product as a functor on `C\times C` and into `\mathrm{Fun}(C,\mathrm{Fun}(C,C))`.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Monoidal categories, batch MO (1)}
+
+\begin{lemma}\label{motensorend}
+Let $C$ be a monoidal category, let $X,Y,Z\in C$ and let $f\colon X\otimes Y\to Z$ be an isomorphism. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{motensorhomiso}
+Let $C$ be a monoidal category, let $X,Y,Z,W\in C$ and let $f\colon X\to Y$ and $g\colon Z\to W$ be morphisms. If $f$ is an isomorphism and $g$ is an isomorphism, then $f\otimes g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{mowhiskerleftiso}
+Let $C$ be a monoidal category, let $X,Y,Z\in C$ and let $g\colon Y\to Z$ be an isomorphism. Then $X\otimes g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{mowhiskerrightiso}
+Let $C$ be a monoidal category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ be an isomorphism. Then $f\otimes Z$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{moidtensor}
+Let $C$ be a monoidal category, let $X,Y,Z\in C$ and let $g\colon Y\to Z$ be a morphism. Then $\mathrm{id}_X\otimes g=X\otimes g$.
+\end{lemma}
+
+\begin{lemma}\label{motensorid}
+Let $C$ be a monoidal category, let $X,Y,Z\in C$ and let $f\colon X\to Y$ be a morphism. Then $f\otimes\mathrm{id}_Z=f\otimes Z$.
+\end{lemma}
+
+\begin{lemma}\label{motensorcomp}
+Let $C$ be a monoidal category, let $A,B,D,X,Y,Z\in C$, let $f\colon A\to B$ and $g\colon B\to D$ be morphisms and let $h\colon X\to Y$ and $k\colon Y\to Z$ be morphisms. Then $(g\circ f)\otimes(k\circ h)=(g\otimes k)\circ(f\otimes h)$.
+\end{lemma}
+
+\begin{lemma}\label{moassociatorend}
+Let $C$ be a monoidal category, let $X,Y,Z\in C$ and let $a\colon (X\otimes Y)\otimes Z\to X\otimes(Y\otimes Z)$ be a morphism. If $a$ is equal to the monoidal associator of $X$, $Y$ and $Z$, then $a$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{mocurrytensorfunctor}
+Let $C$ be a monoidal category, let $F\colon C\to\mathrm{Fun}(C,C)$ be a functor and let $X,Y\in C$. If $F$ is equal to the curried tensor functor of $C$, then $F(X)(Y)=X\otimes Y$.
+\end{lemma}
+
+\begin{lemma}\label{motensorfunctor}
+Let $C$ be a monoidal category, let $T\colon C\times C\to C$ be a functor and let $X,Y\in C$. If $T$ is equal to the tensor functor on $C\times C$, then $T((X,Y))=X\otimes Y$.
+\end{lemma}
+
+\begin{lemma}\label{motensormu}
+Let $C$ be a braided monoidal category and let $A,B,X,Y\in C$. Then the middle four interchange of $A$, $B$, $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{motensordelta}
+Let $C$ be a braided monoidal category and let $A,B,X,Y\in C$. Then the inverse middle four interchange of $A$, $B$, $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\end{document}

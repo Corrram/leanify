@@ -5531,7 +5531,12 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
     | .id n => some n
     | .cmd n => if Math.greekNames.contains n then some (92 :: n) else none
     | _ => none
-  let sigAt : Option (Nat × MTok × MTok × MTok) := (List.range np.length).findSome? fun k =>
+  -- (not of a family of morphisms, `… indexed by $i\in I$`, which the family reads below)
+  let family : Bool := (List.range np.length).any fun j =>
+    match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk), (np[j + 2]? : Option Chunk) with
+    | some (.w a), some (.w b), some (.m [.id _, .cmd c, _]) => a == w!"indexed" && b == w!"by" && c == w!"in"
+    | _, _, _ => false
+  let sigAt : Option (Nat × MTok × List MTok × List MTok) := (List.range np.length).findSome? fun k =>
     match (np[k]? : Option Chunk) with
     | some (.m [ft, c, xt, a, yt]) =>
       match tokName ft, tokName xt, tokName yt with
@@ -5553,13 +5558,29 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         let isSortObj (n : Codes) : Bool :=
           ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && guarded b.ty) ||
           (match Elab.lookupLocal outer n with | some (_, t) => guarded t | _ => false)
-        -- (not of a family of morphisms, `… indexed by $i\in I$`, which the family reads below)
-        let family := (List.range np.length).any fun j =>
-          match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk), (np[j + 2]? : Option Chunk) with
-          | some (.w a), some (.w b), some (.m [.id _, .cmd c, _]) => a == w!"indexed" && b == w!"by" && c == w!"in"
-          | _, _, _ => false
-        if colon && arrow && !family && ((isObj x && isObj y) || (isSortObj x && isSortObj y)) then some (k, ft, xt, yt) else none
+        if colon && arrow && !family && ((isObj x && isObj y) || (isSortObj x && isSortObj y)) then some (k, ft, [xt], [yt]) else none
       | _, _, _ => none
+    -- (ends written as tensor products of objects, `$f\colon X\otimes Y\to Z$`: formulas of
+    -- objects, `\otimes` and parentheses, of which one has `\otimes`; the guards take the
+    -- formulas, `Elab.monoidalTensorTerm` reads them; not of a family of morphisms either)
+    | some (.m (ft :: c :: rest)) =>
+      let colon := c == MTok.sym 58 || c == MTok.cmd w!"colon"
+      let isArrow (a : MTok) : Bool := a == MTok.cmd w!"to" || a == MTok.cmd w!"rightarrow"
+      match tokName ft, rest.findIdx? isArrow with
+      | some _, some i =>
+        let xs := rest.take i
+        let ys := rest.drop (i + 1)
+        let isObj (n : Codes) : Bool :=
+          ((st0.envBinders ++ st0.fixed.map (·.2)).any fun b => b.name == n && (match b.ty with | .tvar _ => true | _ => false)) ||
+          (match Elab.lookupLocal outer n with | some (_, .tvar _) => true | _ => false)
+        let tokOk (t : MTok) : Bool := match t with
+          | .id n => isObj n
+          | .cmd n => n == w!"otimes"
+          | .sym s => s == 40 || s == 41
+          | _ => false
+        if colon && !family && !xs.isEmpty && !ys.isEmpty && (xs ++ ys).contains (MTok.cmd w!"otimes") &&
+            !ys.any isArrow && (xs ++ ys).all tokOk then some (k, ft, xs, ys) else none
+      | _, _ => none
     | _ => none
   if let some (k, ft, xt, yt) := sigAt then
     let plain := np.take k ++ [Chunk.m [ft]] ++ np.drop (k + 1)
@@ -5584,7 +5605,7 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       else plain.map fun (c : Chunk) => match c with
         | .w w => if kinds.contains w then Chunk.w w!"morphism" else c
         | _ => c
-    let b ← nounPhrase1 (asMorphism ++ [Chunk.w w!"withsource", .m [xt], .w w!"withtarget", .m [yt]]) outer
+    let b ← nounPhrase1 (asMorphism ++ [Chunk.w w!"withsource", .m xt, .w w!"withtarget", .m yt]) outer
     if !special then return b
     -- (the noun of the morphism's own sort: of two categories, both have a noun `isomorphism`)
     modify fun st => { st with subjTyPreset := some b.ty }

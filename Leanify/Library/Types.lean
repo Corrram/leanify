@@ -8165,7 +8165,25 @@ def table30 : List (Ty × Codes × Codes × List Ty) := [
   ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WideEqualizer}", w!"Leanify.Types.FMWideEqualizerOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 103) (Q)]),  -- C0 + 2734
   ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ Q, w!"\\operatorname{WideCoequalizer}", w!"Leanify.Types.FMWideCoequalizerOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 106) (Q)]),  -- C0 + 2735
   ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WideEqualizerIota}", w!"Leanify.Types.FMWideEqualizerIotaOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 103) (Q)]),  -- C0 + 2736
-  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WideCoequalizerPi}", w!"Leanify.Types.FMWideCoequalizerPiOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 106) (Q)])]  -- C0 + 2737
+  ((P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{WideCoequalizerPi}", w!"Leanify.Types.FMWideCoequalizerPiOf", [cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 106) (Q)]),  -- C0 + 2737
+  (P ⟶ cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOWhiskerLeftOf}", w!"Leanify.Types.MOWhiskerLeftOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P)]),  -- C0 + 2738
+  (P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (P)), w!"\\operatorname{ihom}", w!"Leanify.Types.MOIhomOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2739
+  (P ⟶ P ⟶ P, w!"\\operatorname{MOIhomObj}", w!"Leanify.Types.MOIhomObjOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2740
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOCurryOf}", w!"Leanify.Types.MOCurryOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2741
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOUncurryOf}", w!"Leanify.Types.MOUncurryOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2742
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOCurry1Of}", w!"Leanify.Types.MOCurry1Of", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2743
+  (cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOUncurry1Of}", w!"Leanify.Types.MOUncurry1Of", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2744
+  (P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOInternalIdOf}", w!"Leanify.Types.MOInternalIdOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2745
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOInternalCompOf}", w!"Leanify.Types.MOInternalCompOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2746
+  (P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOUnitIsoSelfOf}", w!"Leanify.Types.MOUnitIsoSelfOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2747
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOIhomCurryOf}", w!"Leanify.Types.MOIhomCurryOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2748
+  (P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOIhomUncurryOf}", w!"Leanify.Types.MOIhomUncurryOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 37) (P)]),  -- C0 + 2749
+  (P ⟶ P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOTensorMuOf}", w!"Leanify.Types.MOTensorMuOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 35) (P)]),  -- C0 + 2750
+  (P ⟶ P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), w!"\\operatorname{MOTensorDeltaOf}", w!"Leanify.Types.MOTensorDeltaOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 7) (P), cls (SegA4.K0 + 35) (P)]),  -- C0 + 2751
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{MOProdComparisonOf}", w!"Leanify.Types.MOProdComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 43) (P), cls (SegA4.K0 + 43) (Q)]),  -- C0 + 2752
+  ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), w!"\\operatorname{MOTerminalComparisonOf}", w!"Leanify.Types.MOTerminalComparisonOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 43) (P), cls (SegA4.K0 + 43) (Q)]),  -- C0 + 2753
+  (SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), w!"\\operatorname{curriedTensor}", w!"Leanify.Types.MOCurriedTensorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 162)) (Q)) (Q)) (P)]),  -- C0 + 2754
+  (SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), w!"\\operatorname{tensor}", w!"Leanify.Types.MOTensorFunctorOf", [cls (SegA4.K0 + 3) (P), cls (SegA4.K0 + 3) (Q), cls (SegA4.K0 + 7) (Q), .tapp (.tapp (.tapp (.tcon (K0 + 163)) (Q)) (Q)) (P)])]  -- C0 + 2755
 def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28 ++ table29 ++ table30
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
@@ -8617,7 +8635,21 @@ def indexed : List Nat := [
   C0 + 2734,
   C0 + 2735,
   C0 + 2736,
-  C0 + 2737
+  C0 + 2737,
+  C0 + 2738,
+  C0 + 2741,
+  C0 + 2742,
+  C0 + 2743,
+  C0 + 2744,
+  C0 + 2745,
+  C0 + 2746,
+  C0 + 2747,
+  C0 + 2748,
+  C0 + 2749,
+  C0 + 2750,
+  C0 + 2751,
+  C0 + 2752,
+  C0 + 2753
 ]
 -- «SegA: product structures» the constants of the segment that say of the two projections of a
 -- product that a structure of it is the one from its factors (the role `product structure`,
@@ -14627,6 +14659,41 @@ def notionsFM11 : List Notion := [
     doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the morphism from their wide equalizer to `X` (Mathlib `CategoryTheory.Limits.wideEqualizer.ι f`)" },
   { name := phrase!"wide coequalizer projection of $v$", ty := (P ⟶ cls (SegA4.K0 + 4) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := .constAt (C0 + 2737) [P, Q],
     doc := "of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the morphism from `Y` to their wide coequalizer (Mathlib `CategoryTheory.Limits.wideCoequalizer.π f`)" }]
+def notionsMO11 : List Notion := [
+  { name := phrase!"internal hom functor of $v$", ty := P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (P)), value := close <| lamT (P) (fun _ => tt) fun a => app (lift (.constAt (C0 + 2739) [P])) a,
+    doc := "of an object `A` of a monoidal closed category `C`: the functor `C ⥤ C` that takes `X` to the internal hom `[A, X]`, right adjoint to `A ⊗ -` (Mathlib `CategoryTheory.ihom A`)" },
+  { name := phrase!"internal hom from $v$ to $v$", ty := P ⟶ P ⟶ P, value := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun x => app (app (lift (.constAt (C0 + 2740) [P])) a) x,
+    doc := "of two objects `A` and `X` of a monoidal closed category: the object `[A, X]` that the internal hom functor of `A` takes `X` to (Mathlib `(CategoryTheory.ihom A).obj X`)" },
+  { name := phrase!"currying of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2741) [P])) f,
+    doc := "of a morphism `f : A ⊗ Y ⟶ X` of a monoidal closed category: the morphism `Y ⟶ [A, X]` that corresponds to it by the adjunction of `A ⊗ -` and the internal hom (Mathlib `CategoryTheory.MonoidalClosed.curry f`; its source has to be a tensor product)" },
+  { name := phrase!"uncurrying of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2742) [P])) f,
+    doc := "of a morphism `g : Y ⟶ [A, X]` of a monoidal closed category: the morphism `A ⊗ Y ⟶ X` that corresponds to it by the adjunction of `A ⊗ -` and the internal hom (Mathlib `CategoryTheory.MonoidalClosed.uncurry g`; its target has to be an internal hom)" },
+  { name := phrase!"internal name of $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2743) [P])) f,
+    doc := "of a morphism `f : X ⟶ Y` of a monoidal closed category: the morphism from the unit object to the internal hom `[X, Y]` that corresponds to it (Mathlib `CategoryTheory.MonoidalClosed.curry' f`)" },
+  { name := phrase!"morphism named by $v$", ty := cls (SegA4.K0 + 4) (P) ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (cls (SegA4.K0 + 4) (P)) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2744) [P])) f,
+    doc := "of a morphism `g` from the unit object to an internal hom `[X, Y]` of a monoidal closed category: the morphism `X ⟶ Y` whose internal name it is (Mathlib `CategoryTheory.MonoidalClosed.uncurry' g`; its source has to be the unit object and its target an internal hom)" },
+  { name := phrase!"internal identity of $v$", ty := P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2745) [P])) x,
+    doc := "of an object `X` of a monoidal closed category: the morphism from the unit object to `[X, X]`, the internal name of the identity of `X` (Mathlib `CategoryTheory.MonoidalClosed.id X`)" },
+  { name := phrase!"internal composition of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => lamT (P) (fun _ => tt) fun z => app (app (app (lift (.constAt (C0 + 2746) [P])) x) y) z,
+    doc := "of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[X, Y] ⊗ [Y, Z] ⟶ [X, Z]` (Mathlib `CategoryTheory.MonoidalClosed.comp X Y Z`)" },
+  { name := phrase!"unit evaluation of $v$", ty := P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => app (lift (.constAt (C0 + 2747) [P])) x,
+    doc := "of an object `X` of a monoidal closed category: the isomorphism from the internal hom `[𝟙, X]` out of the unit object to `X`, as its morphism (Mathlib `(CategoryTheory.MonoidalClosed.unitIsoSelf X).hom`)" },
+  { name := phrase!"internal currying of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => lamT (P) (fun _ => tt) fun z => app (app (app (lift (.constAt (C0 + 2748) [P])) x) y) z,
+    doc := "of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[X ⊗ Y, Z] ⟶ [Y, [X, Z]]`, an isomorphism (Mathlib `CategoryTheory.MonoidalClosed.ihomCurry X Y Z`)" },
+  { name := phrase!"internal uncurrying of $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun x => lamT (P) (fun _ => tt) fun y => lamT (P) (fun _ => tt) fun z => app (app (app (lift (.constAt (C0 + 2749) [P])) x) y) z,
+    doc := "of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[Y, [X, Z]] ⟶ [X ⊗ Y, Z]`, inverse to the internal currying (Mathlib `CategoryTheory.MonoidalClosed.ihomUncurry X Y Z`)" },
+  { name := phrase!"middle four interchange of $v$, $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun b => lamT (P) (fun _ => tt) fun c => lamT (P) (fun _ => tt) fun d => app (app (app (app (lift (.constAt (C0 + 2750) [P])) a) b) c) d,
+    doc := "of four objects `X₁`, `X₂`, `Y₁`, `Y₂` of a braided monoidal category: the morphism `(X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) ⟶ (X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂)` made of associators and the braiding of `X₂` and `Y₁` (Mathlib `CategoryTheory.MonoidalCategory.tensorμ`)" },
+  { name := phrase!"inverse middle four interchange of $v$, $v$, $v$ and $v$", ty := P ⟶ P ⟶ P ⟶ P ⟶ cls (SegA4.K0 + 4) (P), value := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun b => lamT (P) (fun _ => tt) fun c => lamT (P) (fun _ => tt) fun d => app (app (app (app (lift (.constAt (C0 + 2751) [P])) a) b) c) d,
+    doc := "of four objects `X₁`, `X₂`, `Y₁`, `Y₂` of a braided monoidal category: the morphism `(X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂) ⟶ (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂)`, inverse to the middle four interchange (Mathlib `CategoryTheory.MonoidalCategory.tensorδ`)" },
+  { name := phrase!"tensor product comparison of $v$ and $v$ under $v$", ty := P ⟶ P ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT (P) (fun _ => tt) fun a => lamT (P) (fun _ => tt) fun x => lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun f => app (app (app (lift (.constAt (C0 + 2752) [P, Q])) f) a) x,
+    doc := "of two objects `A`, `B` of a cartesian monoidal category and a functor `F` into another: the morphism `F(A ⊗ B) ⟶ F(A) ⊗ F(B)` whose components are the images of the projections (Mathlib `CategoryTheory.CartesianMonoidalCategory.prodComparison F A B`)" },
+  { name := phrase!"comparison of tensor units under $v$", ty := (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)) ⟶ cls (SegA4.K0 + 4) (Q), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q))) (fun _ => tt) fun f => app (lift (.constAt (C0 + 2753) [P, Q])) f,
+    doc := "of a functor `F` between cartesian monoidal categories: the unique morphism from `F(𝟙)` to the unit object, a terminal object (Mathlib `CategoryTheory.CartesianMonoidalCategory.terminalComparison F`)" },
+  { name := phrase!"curried tensor functor of $v$", ty := SQ ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (Q)) (P)), value := close <| lamT (SQ) (fun _ => tt) fun c => app (lift (.constAt (C0 + 2754) [P, Q])) c,
+    doc := "of a monoidal category `C`: the functor `C ⥤ Fun(C, C)` that takes `X` to the functor `Y ↦ X ⊗ Y`, the tensor product as a functor of two variables (Mathlib `CategoryTheory.MonoidalCategory.curriedTensor C`)" },
+  { name := phrase!"tensor functor on $v$", ty := SP ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (P)) (Q)), value := close <| lamT (SP) (fun _ => tt) fun c => app (lift (.constAt (C0 + 2755) [P, Q])) c,
+    doc := "of a monoidal category `C`, named by the product category `C\\times C`: the functor `C × C ⥤ C` that takes `(X, Y)` to `X ⊗ Y` and `(f, g)` to `f ⊗ g` (Mathlib `CategoryTheory.MonoidalCategory.tensor C`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -15578,9 +15645,13 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31 ++ notionsFM11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31 ++ notionsFM11 ++ notionsMO11
 -- «SegA: notations»
 def methods : List Method := [
+  { ty := P, op := .fn w!"\\otimes", const := SegA4.C0 + 50, doc := "`X\\otimes Y` of two objects of a monoidal category: their tensor product (Mathlib `X ⊗ Y`, `CategoryTheory.MonoidalCategoryStruct.tensorObj`)" },
+  { ty := P, op := .fn w!"\\otimes", const := C0 + 2738, doc := "`X\\otimes g` of an object and a morphism of a monoidal category: the left whiskering, the tensor product of the identity of `X` and `g` (Mathlib `X ◁ g`, `CategoryTheory.MonoidalCategoryStruct.whiskerLeft`)" },
+  { ty := cls (SegA4.K0 + 4) (P), op := .fn w!"\\otimes", const := C0 + 1409, doc := "`f\\otimes g` of two morphisms of a monoidal category: their tensor product, from the tensor product of the sources to that of the targets (Mathlib `f ⊗ₘ g`, `CategoryTheory.MonoidalCategoryStruct.tensorHom`)" },
+  { ty := cls (SegA4.K0 + 4) (P), op := .fn w!"\\otimes", const := C0 + 1408, doc := "`f\\otimes Y` of a morphism and an object of a monoidal category: the right whiskering, the tensor product of `f` and the identity of `Y` (Mathlib `f ▷ Y`, `CategoryTheory.MonoidalCategoryStruct.whiskerRight`)" },
   { ty := P, op := .call, const := C0 + 2207, doc := "`X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`)" },
   { ty := P, op := .call, const := C0 + 2208, doc := "`X(g)` of an object of the category of the functors from `D` to `E` and a morphism of `D`: the morphism that the functor takes it to (Mathlib `X.map g`)" },
   { ty := cls (SegA4.K0 + 4) (P), op := .call, const := C0 + 2209, doc := "`\\alpha_d`, `\\alpha(d)` of a morphism of the category of the functors from `D` to `E` (a natural transformation) and an object of `D`: its component at the object (Mathlib `α.app d`)" },

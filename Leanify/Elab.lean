@@ -4018,6 +4018,29 @@ def tensorTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF)
   if r.isNone then set st0
   pure r
 
+/-- `$X\otimes Y$`, `$f\otimes g$`, `$X\otimes g$`, `$f\otimes Y$` of objects and morphisms of a
+category with a tensor product (a monoidal category), read by `T`: the method `\otimes` of the
+vocabulary at the type of the first factor whose constant takes the type of the second (the tensor
+product of two objects, of two morphisms, the whiskerings). `none` for any other formula, where the
+article defines `\otimes`, or where no such method takes the two factors: the reading then goes on as
+before (`tensorTerm` reads the tensor products of modules first). -/
+def monoidalTensorTerm (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  let .app (.id h) [x, y] := m | return none
+  if h != w!"\\otimes" then return none
+  if (lookupLocal sc h).isSome || (← lookupGlob h).isSome then return none
+  let st0 ← get
+  let r ← tryCatch (do
+      let (a, ta) ← T sc pf x
+      let (b, tb) ← T sc pf y
+      let ms ← methodsOf ta (.fn h)
+      match ms.find? (fun (_, cty) => match cty with
+          | .fn u (.fn v _) => u == ta && v == tb
+          | _ => false) with
+      | some (c, cty) => pure (some (Tm.app (.app c a) b, resultTy 2 cty))
+      | none => pure none) fun _ => pure none
+  if r.isNone then set st0
+  pure r
+
 /-- The constants of a product category by their roles in the vocabulary (`Vocab.constIncl`):
 the two components of a morphism (`hom first`, `hom second`), the pair of two morphisms
 (`hom pair`), the product of two functors (`functor prod`) and the pair of two functors with one
@@ -4153,6 +4176,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let some r ← productTerm (term f) sc pf m0 then return r
     -- (a tensor product of two modules, a pure tensor)
     if let some r ← tensorTerm (term f) sc pf m0 then return r
+    -- (the tensor product of objects and morphisms of a monoidal category, the whiskerings)
+    if let some r ← monoidalTensorTerm (term f) sc pf m0 then return r
     -- (the disjoint union of a family of subsets, `$\bigsqcup_{i\in I}A_i$`, where the scope
     -- has bound it, `Doc.newSigma`: all of it)
     if let some (a, i) := sigmaParts m0 then

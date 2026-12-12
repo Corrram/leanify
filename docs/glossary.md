@@ -4183,6 +4183,20 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.FMWideCoequalizerOf` |  |
 | indexed | `Leanify.Types.FMWideEqualizerIotaOf` |  |
 | indexed | `Leanify.Types.FMWideCoequalizerPiOf` |  |
+| indexed | `Leanify.Types.MOWhiskerLeftOf` |  |
+| indexed | `Leanify.Types.MOCurryOf` |  |
+| indexed | `Leanify.Types.MOUncurryOf` |  |
+| indexed | `Leanify.Types.MOCurry1Of` |  |
+| indexed | `Leanify.Types.MOUncurry1Of` |  |
+| indexed | `Leanify.Types.MOInternalIdOf` |  |
+| indexed | `Leanify.Types.MOInternalCompOf` |  |
+| indexed | `Leanify.Types.MOUnitIsoSelfOf` |  |
+| indexed | `Leanify.Types.MOIhomCurryOf` |  |
+| indexed | `Leanify.Types.MOIhomUncurryOf` |  |
+| indexed | `Leanify.Types.MOTensorMuOf` |  |
+| indexed | `Leanify.Types.MOTensorDeltaOf` |  |
+| indexed | `Leanify.Types.MOProdComparisonOf` |  |
+| indexed | `Leanify.Types.MOTerminalComparisonOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -7819,6 +7833,23 @@ maps `α → β`, between two such types (or from one into the numbers):
 | wide coequalizer of $a$ | (α → Leanify.Types.ArrowsOf β) → β | of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the colimit of the diagram of the `f i`, an object (Mathlib `CategoryTheory.Limits.wideCoequalizer f`) |
 | wide equalizer inclusion of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category with wide equalizers: the morphism from their wide equalizer to `X` (Mathlib `CategoryTheory.Limits.wideEqualizer.ι f`) |
 | wide coequalizer projection of $a$ | (α → Leanify.Types.ArrowsOf β) → Leanify.Types.ArrowsOf β | of a family of parallel morphisms `f i : X → Y` of a category with wide coequalizers: the morphism from `Y` to their wide coequalizer (Mathlib `CategoryTheory.Limits.wideCoequalizer.π f`) |
+| internal hom functor of $a$ | α → Leanify.Types.UFunctorOf α α | of an object `A` of a monoidal closed category `C`: the functor `C ⥤ C` that takes `X` to the internal hom `[A, X]`, right adjoint to `A ⊗ -` (Mathlib `CategoryTheory.ihom A`) |
+| internal hom from $a$ to $b$ | α → α → α | of two objects `A` and `X` of a monoidal closed category: the object `[A, X]` that the internal hom functor of `A` takes `X` to (Mathlib `(CategoryTheory.ihom A).obj X`) |
+| currying of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism `f : A ⊗ Y ⟶ X` of a monoidal closed category: the morphism `Y ⟶ [A, X]` that corresponds to it by the adjunction of `A ⊗ -` and the internal hom (Mathlib `CategoryTheory.MonoidalClosed.curry f`; its source has to be a tensor product) |
+| uncurrying of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism `g : Y ⟶ [A, X]` of a monoidal closed category: the morphism `A ⊗ Y ⟶ X` that corresponds to it by the adjunction of `A ⊗ -` and the internal hom (Mathlib `CategoryTheory.MonoidalClosed.uncurry g`; its target has to be an internal hom) |
+| internal name of $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism `f : X ⟶ Y` of a monoidal closed category: the morphism from the unit object to the internal hom `[X, Y]` that corresponds to it (Mathlib `CategoryTheory.MonoidalClosed.curry' f`) |
+| morphism named by $a$ | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α | of a morphism `g` from the unit object to an internal hom `[X, Y]` of a monoidal closed category: the morphism `X ⟶ Y` whose internal name it is (Mathlib `CategoryTheory.MonoidalClosed.uncurry' g`; its source has to be the unit object and its target an internal hom) |
+| internal identity of $a$ | α → Leanify.Types.ArrowsOf α | of an object `X` of a monoidal closed category: the morphism from the unit object to `[X, X]`, the internal name of the identity of `X` (Mathlib `CategoryTheory.MonoidalClosed.id X`) |
+| internal composition of $a$, $b$ and $c$ | α → α → α → Leanify.Types.ArrowsOf α | of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[X, Y] ⊗ [Y, Z] ⟶ [X, Z]` (Mathlib `CategoryTheory.MonoidalClosed.comp X Y Z`) |
+| unit evaluation of $a$ | α → Leanify.Types.ArrowsOf α | of an object `X` of a monoidal closed category: the isomorphism from the internal hom `[𝟙, X]` out of the unit object to `X`, as its morphism (Mathlib `(CategoryTheory.MonoidalClosed.unitIsoSelf X).hom`) |
+| internal currying of $a$, $b$ and $c$ | α → α → α → Leanify.Types.ArrowsOf α | of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[X ⊗ Y, Z] ⟶ [Y, [X, Z]]`, an isomorphism (Mathlib `CategoryTheory.MonoidalClosed.ihomCurry X Y Z`) |
+| internal uncurrying of $a$, $b$ and $c$ | α → α → α → Leanify.Types.ArrowsOf α | of three objects `X`, `Y`, `Z` of a monoidal closed category: the morphism `[Y, [X, Z]] ⟶ [X ⊗ Y, Z]`, inverse to the internal currying (Mathlib `CategoryTheory.MonoidalClosed.ihomUncurry X Y Z`) |
+| middle four interchange of $a$, $b$, $c$ and $d$ | α → α → α → α → Leanify.Types.ArrowsOf α | of four objects `X₁`, `X₂`, `Y₁`, `Y₂` of a braided monoidal category: the morphism `(X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂) ⟶ (X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂)` made of associators and the braiding of `X₂` and `Y₁` (Mathlib `CategoryTheory.MonoidalCategory.tensorμ`) |
+| inverse middle four interchange of $a$, $b$, $c$ and $d$ | α → α → α → α → Leanify.Types.ArrowsOf α | of four objects `X₁`, `X₂`, `Y₁`, `Y₂` of a braided monoidal category: the morphism `(X₁ ⊗ Y₁) ⊗ (X₂ ⊗ Y₂) ⟶ (X₁ ⊗ X₂) ⊗ (Y₁ ⊗ Y₂)`, inverse to the middle four interchange (Mathlib `CategoryTheory.MonoidalCategory.tensorδ`) |
+| tensor product comparison of $a$ and $b$ under $c$ | α → α → Leanify.Types.UFunctorOf α β → Leanify.Types.ArrowsOf β | of two objects `A`, `B` of a cartesian monoidal category and a functor `F` into another: the morphism `F(A ⊗ B) ⟶ F(A) ⊗ F(B)` whose components are the images of the projections (Mathlib `CategoryTheory.CartesianMonoidalCategory.prodComparison F A B`) |
+| comparison of tensor units under $a$ | Leanify.Types.UFunctorOf α β → Leanify.Types.ArrowsOf β | of a functor `F` between cartesian monoidal categories: the unique morphism from `F(𝟙)` to the unit object, a terminal object (Mathlib `CategoryTheory.CartesianMonoidalCategory.terminalComparison F`) |
+| curried tensor functor of $a$ | (β → Prop) → Leanify.Types.UFunctorOf β α | of a monoidal category `C`: the functor `C ⥤ Fun(C, C)` that takes `X` to the functor `Y ↦ X ⊗ Y`, the tensor product as a functor of two variables (Mathlib `CategoryTheory.MonoidalCategory.curriedTensor C`) |
+| tensor functor on $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of a monoidal category `C`, named by the product category `C\times C`: the functor `C × C ⥤ C` that takes `(X, Y)` to `X ⊗ Y` and `(f, g)` to `f ⊗ g` (Mathlib `CategoryTheory.MonoidalCategory.tensor C`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -7884,6 +7915,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | $\operatorname{d}$ | α | `d(x,y)`, the distance of a metric space (Mathlib `dist x y`) |
 | $\circ$ | Leanify.Types.ArrowsOf α | `g\circ f` of morphisms of a category: first `f`, then `g` (Mathlib `f ≫ g`) |
 | $\operatorname{@dvd}$ | α | `a\mid b` in a monoid: `b = a c` for some `c` (Mathlib `Dvd.dvd`) |
+| $\otimes$ | α | `X\otimes Y` of two objects of a monoidal category: their tensor product (Mathlib `X ⊗ Y`, `CategoryTheory.MonoidalCategoryStruct.tensorObj`) |
+| $\otimes$ | α | `X\otimes g` of an object and a morphism of a monoidal category: the left whiskering, the tensor product of the identity of `X` and `g` (Mathlib `X ◁ g`, `CategoryTheory.MonoidalCategoryStruct.whiskerLeft`) |
+| $\otimes$ | Leanify.Types.ArrowsOf α | `f\otimes g` of two morphisms of a monoidal category: their tensor product, from the tensor product of the sources to that of the targets (Mathlib `f ⊗ₘ g`, `CategoryTheory.MonoidalCategoryStruct.tensorHom`) |
+| $\otimes$ | Leanify.Types.ArrowsOf α | `f\otimes Y` of a morphism and an object of a monoidal category: the right whiskering, the tensor product of `f` and the identity of `Y` (Mathlib `f ▷ Y`, `CategoryTheory.MonoidalCategoryStruct.whiskerRight`) |
 | $x(t)$ | α | `X(d)` of an object of the category of the functors from `D` to `E` and an object of `D`: the object that the functor takes it to (Mathlib `X.obj d`) |
 | $x(t)$ | α | `X(g)` of an object of the category of the functors from `D` to `E` and a morphism of `D`: the morphism that the functor takes it to (Mathlib `X.map g`) |
 | $x(t)$ | Leanify.Types.ArrowsOf α | `\alpha_d`, `\alpha(d)` of a morphism of the category of the functors from `D` to `E` (a natural transformation) and an object of `D`: its component at the object (Mathlib `α.app d`) |
