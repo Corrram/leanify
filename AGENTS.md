@@ -342,6 +342,13 @@ and the kernel's work is done later):
 * Still to do: the tree `needsTree` as a part of the vocabulary that is checked once, and
   the entries about pairs read only for types that a sentence can use together.
 
+Measured with the compile path as native code (December 2026): the audit of `tests/Scopes`
+takes 36 s (200 s when the compiler was interpreted: the literals of every stage are computed
+by the evaluator, and only the comparisons are the kernel's). `tests/Default` (every field)
+peaks at 14.9 GB since the vocabulary is checked once as a literal (5.4 GB before): it does
+not fit a runner with 15 GB, and its cost is in `tests/audit-costs.txt`, so the sample of a
+pull request leaves it to the full audit.
+
 CI plans the audits by their measured costs (`tests/audit-costs.txt`, the artifact
 `audit-costs-K` of each audit job), stops an audit that needs more than its share of the
 runner's memory with a message (`audit_one` of `scripts/ci.sh`), and leaves out of the sample
