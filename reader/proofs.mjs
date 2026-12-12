@@ -24,8 +24,10 @@ export function declarations(text, file = '') {
 }
 
 /** The Lean files next to an article that hold its proofs: `Proofs.lean` of the
-    namespace and the files beside it, without the generated ones. */
-export function proofFiles(texPath, namespace) {
+    namespace and the files beside it, without the generated ones. `development` are
+    further folders (the Lean development that the proofs hand over to): their Lean files
+    follow, and a name that an earlier file declares stays that file's. */
+export function proofFiles(texPath, namespace, {development = []} = {}) {
   const dir = path.dirname(path.resolve(texPath));
   const found = [];
   const walk = (d, depth) => {
@@ -34,7 +36,7 @@ export function proofFiles(texPath, namespace) {
       if (e.name === '.lake' || e.name === 'node_modules' || e.name.startsWith('.')) continue;
       const p = path.join(d, e.name);
       if (e.isDirectory()) walk(p, depth + 1);
-      else if (e.name === 'Proofs.lean' && (!namespace || path.basename(d) === namespace)) found.push(p);
+      else if (e.name === 'Proofs.lean' && (!namespace || d === dir || path.basename(d) === String(namespace).split('.').pop())) found.push(p);
     }
   };
   walk(dir, 0);
@@ -42,15 +44,20 @@ export function proofFiles(texPath, namespace) {
   found.sort((a, b) => a.length - b.length);
   const home = path.dirname(found[0]);
   const generated = new Set(['Compiled.lean', 'Article.lean', 'Certified.lean']);
-  return fs.readdirSync(home).filter(f => f.endsWith('.lean') && !generated.has(f)).sort().map(f => path.join(home, f));
+  const lean = (folder, keep = () => true) => fs.readdirSync(folder).filter(f => f.endsWith('.lean') && keep(f)).sort().map(f => path.join(folder, f));
+  return [...lean(home, f => !generated.has(f)), ...development.flatMap(folder => lean(path.resolve(dir, folder)))];
 }
 
 /** `{name: {code, file, line, uses}}` for the declarations that justify a claim or a
-    definition of the report, and for what they use among the given files. */
-export function proofsOf(report, files) {
+    definition of the report, and for what they use among the given files. The first file
+    that declares a name gives it. A file is named by its base name, or, with `root` (the
+    folder of the repository), by its path below it: a reader that knows where the
+    repository is published links there. */
+export function proofsOf(report, files, {root = ''} = {}) {
   const index = new Map();
+  const named = f => root ? path.relative(root, f).split(path.sep).join('/') : path.basename(f);
   for (const f of files) {
-    for (const d of declarations(fs.readFileSync(f, 'utf8'), path.basename(f))) if (!index.has(d.name)) index.set(d.name, d);
+    for (const d of declarations(fs.readFileSync(f, 'utf8'), named(f))) if (!index.has(d.name)) index.set(d.name, d);
   }
   const out = {};
   const visit = name => {

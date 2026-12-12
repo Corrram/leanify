@@ -523,7 +523,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapGeometry3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapGeometry3.Proofs",
  "definitions": [],
  "claims":
@@ -535,7 +535,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Cospherical}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{Cospherical}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Cospherical}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{Cospherical}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -557,7 +557,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Cospherical}((z\\in X\\mapsto z=y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Cospherical}((z\\mapsto z=y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -579,7 +579,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Concyclic}(y)\\Rightarrow \\operatorname{Cospherical}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Concyclic}(y),\\ \\operatorname{Cospherical}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -601,7 +601,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Concyclic}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{Concyclic}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Concyclic}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{Concyclic}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -623,7 +623,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Concyclic}((z\\in X\\mapsto z=y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{Concyclic}((z\\mapsto z=y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -645,7 +645,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{Sbtw}(y)(z)(s)\\Rightarrow \\operatorname{Wbtw}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{Sbtw}(y)(z)(s),\\ \\operatorname{Wbtw}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -667,7 +667,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{Wbtw}(y)(z)(s)\\Rightarrow \\operatorname{Wbtw}(s)(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{Wbtw}(y)(z)(s),\\ \\operatorname{Wbtw}(s)(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -689,7 +689,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{Sbtw}(y)(z)(s)\\Rightarrow \\operatorname{Sbtw}(s)(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{Sbtw}(y)(z)(s),\\ \\operatorname{Sbtw}(s)(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -711,7 +711,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Wbtw}(y)(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Wbtw}(y)(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -733,7 +733,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{Sbtw}(y)(z)(s)\\Rightarrow \\neg (z=y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{Sbtw}(y)(z)(s),\\ \\neg (z=y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -755,7 +755,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{affineSegment}(y)(z)=\\operatorname{affineSegment}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{affineSegment}(y)(z)=\\operatorname{affineSegment}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -777,7 +777,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ (a\\in \\mathbb{R}\\mapsto \\operatorname{inversion}(y)(a)(y))(z)=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ (a\\mapsto \\operatorname{inversion}(y)(a)(y))(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -799,7 +799,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (a\\in \\mathbb{R}\\mapsto \\operatorname{inversion}(y)(a)(z))(0)=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (a\\mapsto \\operatorname{inversion}(y)(a)(z))(0)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -821,7 +821,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{tangentCone}((z\\in X\\mapsto \\top))(y)=(z\\in X\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{tangentCone}(z\\mapsto \\top)(y)=(z\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -843,7 +843,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{posTangentCone}((z\\in X\\mapsto \\top))(y)=(z\\in X\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{posTangentCone}(z\\mapsto \\top)(y)=(z\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -865,7 +865,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Conformal}(z)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{ConformalAt}(z)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Conformal}(z),\\ \\forall s\\in X,\\ \\operatorname{ConformalAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -887,7 +887,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to X,\\ (\\forall z\\in X,\\ y(z)=z)\\Rightarrow \\operatorname{Conformal}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=z),\\ \\operatorname{Conformal}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -909,7 +909,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{TemperateGrowth}(z)\\Rightarrow \\operatorname{Continuous}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{TemperateGrowth}(z),\\ \\operatorname{Continuous}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -931,7 +931,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DiffeologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{DiffeologicalSpace}(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in X\\to Y,\\ (\\forall t\\in X,\\ s(t)=z)\\Rightarrow \\operatorname{DSmooth}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DiffeologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{DiffeologicalSpace}(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\to Y\\text{ with }(\\forall t\\in X,\\ s(t)=z),\\ \\operatorname{DSmooth}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -953,7 +953,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DiffeologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ (\\forall z\\in X,\\ y(z)=z)\\Rightarrow \\operatorname{DSmooth}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DiffeologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }(\\forall z\\in X,\\ y(z)=z),\\ \\operatorname{DSmooth}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

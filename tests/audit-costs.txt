@@ -4,3 +4,5 @@
 # them, and leaves out of the sample of a pull request the audits that need more memory than
 # the runner has for one. An article without a line is estimated (`costs` of scripts/ci.sh).
 tests/GapOrder/article.tex 3023 28365
+tests/Default/article.tex 84 14876
+tests/Scopes/article.tex 36 1461

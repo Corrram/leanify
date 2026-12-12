@@ -26,7 +26,7 @@ loads): a finding in such a file is reported at that file and line.
 | a definition without a reading whose symbols later sentences use | warning |
 | a proof with sentences that are not read (prose, or a construction of proofs the grammar does not have), of a result whose statement is read: `the proof of thm:bound is not read completely (Leanify cannot read 1 of its 4 sentences): thm:bound can be checked, but it is not derived from this proof` | info |
 | with `--claims`: every definition and the formal reading of every claim, and for a claim that follows a sentence of its result or proof which is not read: `claim 4 follows a sentence that Leanify does not read (line 33): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended`. The summary counts these claims | info |
-| with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R},\ \neg(x=0)\Rightarrow\neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
+| with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R}\text{ with }\neg(x=0),\ \neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
 | with `--prose`: every sentence of a proof, a remark, an example or a conjecture without a reading, a proof sentence whose construction is not supported, and every definition of the running text without a reading | info |
 
 An undefined symbol is reported once. If the sentence that defines it was not
@@ -427,7 +427,7 @@ other, and the script prints its formal reading next to the edit:
 draft.tex:77: corollary
   - The function $f$ attains its minimum on $(0,\infty)$ at $1$.
   + For every $x\in(0,\infty)$, $f(1)\le f(x)$.
-    reads as: \forall x\in \mathbb{R},\ 0<x\Rightarrow f(1)\le f(x)
+    reads as: \forall x\in \mathbb{R}\text{ with }0<x,\ f(1)\le f(x)
 ```
 
 Whether the new sentence still says what you meant is yours to judge. The script
@@ -531,7 +531,7 @@ python .lake/packages/leanify/scripts/leanify_status.py ARTICLE.tex [--all] [--l
 Where the article stands, in the words of its author, not of Lean:
 
 ```
-article.tex: read by Leanify 0.11.0
+article.tex: read by Leanify 0.11.2
 
 What Leanify reads
   50 sentences: 10 read as mathematics, 0 with a finding, 40 running text
@@ -580,6 +580,22 @@ vocabulary and the conventions the grammar applies where the text states no
 domain. Put it in an appendix: a reader of the PDF can then compare each
 statement with its reading, without Lean. It prints from
 `\jobname.leanify.tex`, like the margin marks.
+
+A reading writes out what the statement quantifies over, in a few fixed forms
+(`Leanify/Render.lean`; they change how a reading looks, never what Lean is asked
+to prove):
+
+* a hypothesis of a bound variable is part of its binder: `\forall x\in \mathcal{C},\ …`
+  for `∀x, \mathcal{C}(x) ⇒ …` (a class with a symbol, also `\mathbb{Z}` and `\mathbb{N}`),
+  `\forall x\in \mathbb{Z}\text{ with }0<x,\ …` for a class and more,
+  `\forall x\in \mathbb{R}\text{ with }0<x,\ …` otherwise. A type of functions is left out where the hypothesis says which
+  function the variable is: `\forall y\text{ with }y=\operatorname{coupling}(x),\ …`;
+* an equality of functions at every point, `∀s, y(s)=f(s)`, is written `y=f`;
+* a function on the whole of its type is written without the type, and one of
+  several variables at once: `(z,s)\mapsto z\,s`. The arguments of a definition keep
+  their types;
+* a conclusion that is a long conjunction of equations has one equation to a line,
+  after the binders and hypotheses (`\begin{array}{l}`).
 
 | Option | Effect |
 | --- | --- |
@@ -650,17 +666,67 @@ article without it.
 ## The web reader
 
 ```sh
-npm ci --prefix .lake/packages/leanify
-node .lake/packages/leanify/reader/build.mjs ARTICLE.tex \
+lake exe leanify reader ARTICLE.tex \
     [--out DIR] [--title TITLE] [--bbl FILE.bbl] [--date YYYY-MM-DD] [--home URL] \
-    [--proofs FILE.lean,FILE.lean | --no-proofs] [--strict]
+    [--proofs FILE.lean,FILE.lean | --no-proofs] \
+    [--repository URL] [--commit SHA] [--no-guide] [--strict]
 ```
 
-Writes `DIR/index.html` (default `article-reader/` next to the article) with its
-stylesheet, script and fonts, a copy of the article and of its report. The page
-renders the article from its source, with the status of every sentence. It
-refuses a report whose pin does not match the article. `--home` adds a link
-back to a page of yours.
+The pages are written with Node.js by `reader/build.mjs` of Leanify, which the
+command runs (it installs KaTeX, the one package the reader needs, the first
+time). Without Lean at hand, as on a server that only publishes the pages, run
+the script itself with the same options:
+
+```sh
+npm ci --prefix .lake/packages/leanify
+node .lake/packages/leanify/reader/build.mjs ARTICLE.tex
+```
+
+Three pages are written into `DIR` (default `article-reader/` next to the
+article), with their stylesheets, script and fonts, a copy of the article, of
+its report and of the figures it includes:
+
+| Page | What it shows |
+| --- | --- |
+| `index.html` | The reader: the article rendered from its source, with the status of every sentence, an index of its results that stays at hand, and an inspector. |
+| `lean/index.html` | The Lean version: one Lean text with every definition and claim of the article as Lean states it, shown as the file it is, with line numbers and links to the sentences and to the proofs. `lean/ARTICLE.lean` is the same file to download. |
+| `verify/index.html` | The guide to checking the certificate on one's own machine: the commands to clone the repository at the commit, build the certificate and compare its report with the published one. |
+
+The reader refuses a report whose pin does not match the article. `--home`
+makes the name in the bar of the pages a link back to a page of yours.
+
+The guide, and the links from a proof to its lines, need to know where the
+article is published. That is the Git repository the article lies in (its
+remote `origin` on GitHub, and its commit if the folder of the article has no
+change that is not committed), or `--repository` and `--commit`. Without an
+address the guide is not written; `--no-guide` leaves it out.
+
+Settings that stay with the article are read from `reader.json` beside it:
+
+```json
+{
+  "title": "On the squares of real numbers",
+  "sourceURL": "https://arxiv.org/abs/0000.00000",
+  "sourceDate": "2026-01-01",
+  "development": ["../Bounds"]
+}
+```
+
+`title` is the title of the pages (default: the `\title` of the article),
+`sourceURL` the address the pages name as the source, `sourceDate` the day that
+`\today` stands for, and `development` the folders of further Lean files, from
+the folder of the article, that the proofs of the article hand over to: their
+declarations are shown where a proof uses them. `marks` names marking macros of
+the article's own, which the reader does not show: `wrappers` keep their
+argument (`\rev{…}`, the colour of a revision), `dropped` go with their argument
+(a margin note), and `switches` go (`\revon`); for example
+`{"wrappers": ["rev"]}`.
+
+A site that publishes several articles calls `writeReaderPages` of
+`reader/pages.mjs` with its own addresses for the pages and the assets, and
+serves one copy of the stylesheets and the script (`copyReaderAssets`); each
+page then links them with the digest of their contents, so that a browser never
+shows a new page with an old stylesheet.
 
 The inspector of a sentence shows, for each of its claims, the formal reading,
 the Lean statement and the Lean proof: the declaration that justifies the claim,
@@ -695,8 +761,8 @@ jobs:
 
 It builds the certificate, prints the status of the article on the summary page
 of the run, fails if a claim is refuted or (unless `require-verified: false`)
-not verified, and keeps the report, the status file and the web reader as the
-artifact `leanify`. With `commit-status: true` (and `permissions: contents:
+not verified, and keeps the report, the status file and the web reader (with
+the Lean version and the guide) as the artifact `leanify`. With `commit-status: true` (and `permissions: contents:
 write` for the job) it commits the report and the status file back to the
 branch.
 

@@ -614,7 +614,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapRoundFourB3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapRoundFourB3.Proofs",
  "definitions": [],
  "claims":
@@ -626,7 +626,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\operatorname{ruzsaSzemerediNumberNat}(x)\\Rightarrow 0\\le y)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{ruzsaSzemerediNumberNat}(x),\\ 0\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -647,7 +647,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\operatorname{fastGrowing\\varepsilon_0}(x)\\Rightarrow 0\\le y)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{fastGrowing\\varepsilon_0}(x),\\ 0\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -668,7 +668,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=\\operatorname{multichoose}(x)(y)\\Rightarrow z=z))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{multichoose}(x)(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -690,7 +690,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ (\\forall z\\in \\mathbb{R},\\ x(z)\\Rightarrow z\\in \\mathbb{N})\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\operatorname{setGcd}(x)\\Rightarrow 0\\le y)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }x(y),\\ y\\in \\mathbb{N}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{setGcd}(x),\\ 0\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -712,7 +712,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ (\\forall z\\in \\mathbb{R},\\ x(z)\\Rightarrow z\\in \\mathbb{N})\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow \\operatorname{FrobeniusNumber}(y)(x)\\Rightarrow \\operatorname{FrobeniusNumber}(y)(x))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }x(y),\\ y\\in \\mathbb{N}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\operatorname{FrobeniusNumber}(y)(x)\\Rightarrow \\operatorname{FrobeniusNumber}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -734,7 +734,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\Rightarrow \\operatorname{PythagoreanTriple}(x)(y)(z)\\Rightarrow \\operatorname{PythagoreanTriple}(y)(x)(z)))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z},\\ \\operatorname{PythagoreanTriple}(x)(y)(z)\\Rightarrow \\operatorname{PythagoreanTriple}(y)(x)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -756,7 +756,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\Rightarrow \\operatorname{Fermat42}(x)(y)(z)\\Rightarrow \\operatorname{Fermat42}(x)(y)(z)))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z},\\ \\operatorname{Fermat42}(x)(y)(z)\\Rightarrow \\operatorname{Fermat42}(x)(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -778,7 +778,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\Rightarrow \\operatorname{Minimal}(x)(y)(z)\\Rightarrow \\operatorname{Fermat42}(x)(y)(z)))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z},\\ \\operatorname{Minimal}(x)(y)(z)\\Rightarrow \\operatorname{Fermat42}(x)(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -801,7 +801,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\Rightarrow \\operatorname{divisorsAntidiagonal}(x)(y)(z)\\Rightarrow \\operatorname{divisorsAntidiagonal}(x)(y)(z)))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z},\\ \\operatorname{divisorsAntidiagonal}(x)(y)(z)\\Rightarrow \\operatorname{divisorsAntidiagonal}(x)(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -824,7 +824,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\Rightarrow \\operatorname{divisorsAntidiag}(x)(y)(z)\\Rightarrow \\operatorname{divisorsAntidiag}(x)(y)(z)))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z},\\ \\operatorname{divisorsAntidiag}(x)(y)(z)\\Rightarrow \\operatorname{divisorsAntidiag}(x)(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -842,19 +842,19 @@
    "status": "companion",
    "sentence": 22,
    "satisfiable":
-   "∃ x,\n  (∀ y ∈ x, isNat y) ∧\n    ∃ y, (isInt y ∧ 1 ≤ y) ∧ ∃ k, ↑k = y ∧ k ∈ Nat.factoredNumbers (Leanify.Types.finsetOf {p | ↑p ∈ x})",
+   "∃ x,\n  (∀ y ∈ x, isNat y) ∧\n    ∃ y, (isInt y ∧ 1 ≤ y) ∧ ∃ k, ↑k = y ∧ k ∈ Nat.factoredNumbers (finsetOf {p | ↑p ∈ x})",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop},\\ (\\forall z\\in \\mathbb{R},\\ x(z)\\Rightarrow z\\in \\mathbb{N})\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 1\\le y\\Rightarrow \\operatorname{factoredNumbers}(y)(x)\\Rightarrow \\operatorname{factoredNumbers}(y)(x))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathrm{Prop}\\text{ with }(\\forall y\\in \\mathbb{R}\\text{ with }x(y),\\ y\\in \\mathbb{N}),\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\operatorname{factoredNumbers}(y)(x)\\Rightarrow \\operatorname{factoredNumbers}(y)(x)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRoundFourB3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (s : Set ℝ),\n  (∀ t ∈ s, isNat t) →\n    ∀ (m : ℝ),\n      isInt m ∧ 1 ≤ m →\n        (∃ k, ↑k = m ∧ k ∈ Nat.factoredNumbers (Leanify.Types.finsetOf {p | ↑p ∈ s})) →\n          ∃ k, ↑k = m ∧ k ∈ Nat.factoredNumbers (Leanify.Types.finsetOf {p | ↑p ∈ s})",
+   "∀ (s : Set ℝ),\n  (∀ t ∈ s, isNat t) →\n    ∀ (m : ℝ),\n      isInt m ∧ 1 ≤ m →\n        (∃ k, ↑k = m ∧ k ∈ Nat.factoredNumbers (finsetOf {p | ↑p ∈ s})) →\n          ∃ k, ↑k = m ∧ k ∈ Nat.factoredNumbers (finsetOf {p | ↑p ∈ s})",
    "justification": "GapRoundFourB3.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -869,7 +869,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\operatorname{IsStrongDvdSequence}(x)\\Rightarrow \\operatorname{IsStrongDvdSequence}(x)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }\\operatorname{IsStrongDvdSequence}(x),\\ \\operatorname{IsStrongDvdSequence}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -891,7 +891,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 3\\le x\\Rightarrow \\operatorname{FermatLastTheoremFor}(x)\\Rightarrow \\operatorname{FermatLastTheoremFor}(x)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 3\\le x,\\ \\operatorname{FermatLastTheoremFor}(x)\\Rightarrow \\operatorname{FermatLastTheoremFor}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -912,7 +912,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 2\\le x\\Rightarrow \\operatorname{LucasLehmerTest}(x)\\Rightarrow \\operatorname{LucasLehmerTest}(x)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 2\\le x,\\ \\operatorname{LucasLehmerTest}(x)\\Rightarrow \\operatorname{LucasLehmerTest}(x)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -934,7 +934,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in X,\\ s=\\operatorname{num}(z)\\Rightarrow s=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\land \\operatorname{Algebra}(X)(Y)\\land \\operatorname{IsFractionRing}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in X\\text{ with }s=\\operatorname{num}(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -956,7 +956,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ \\forall z\\in X,\\ z=\\operatorname{ofReal}(y)((t\\in X\\mapsto \\top))\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{RCLike}(X)\\Rightarrow \\forall y\\in \\mathbb{R},\\ \\forall z\\in X\\text{ with }z=\\operatorname{ofReal}(y)(s\\mapsto \\top),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -977,14 +977,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{RatModuleOf}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ z=\\exp(y)\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{RatModuleOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\exp(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRoundFourB3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (A : Type) [inst : Ring A] [inst_1 : Leanify.Types.RatModuleOf A] (a y : A), y = IsNilpotent.exp a → y = y",
+   "∀ (A : Type) [inst : Ring A] [inst_1 : RatModuleOf A] (a y : A), y = IsNilpotent.exp a → y = y",
    "justification": "GapRoundFourB3.Proofs.proof16",
    "index": 16,
    "hypothesesOf": 16,
@@ -1000,7 +1000,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\land \\operatorname{TopologicalSpace}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{ContinuousSMul}(\\mathbb{R})(X)\\land \\operatorname{T2Space}(X)\\land \\operatorname{Module.Finite}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{dist}(y)(z)\\Rightarrow 0\\le s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\land \\operatorname{TopologicalSpace}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{ContinuousSMul}(\\mathbb{R})(X)\\land \\operatorname{T2Space}(X)\\land \\operatorname{Module.Finite}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{dist}(y)(z),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1023,7 +1023,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\land \\operatorname{TopologicalSpace}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{ContinuousSMul}(\\mathbb{R})(X)\\land \\operatorname{T2Space}(X)\\land \\operatorname{Module.Finite}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{ball}(y)(z)(a))\\Rightarrow (\\forall t\\in X,\\ s(t)\\Rightarrow s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\land \\operatorname{TopologicalSpace}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{ContinuousSMul}(\\mathbb{R})(X)\\land \\operatorname{T2Space}(X)\\land \\operatorname{Module.Finite}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{ball}(y)(z)(t)),\\ \\forall t\\in X\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1046,7 +1046,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\land \\operatorname{TopologicalSpace}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{ContinuousSMul}(\\mathbb{R})(X)\\land \\operatorname{T2Space}(X)\\land \\operatorname{Module.Finite}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{closedBall}(y)(z)(a))\\Rightarrow (\\forall t\\in X,\\ s(t)\\Rightarrow s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{Module}(\\mathbb{R})(X)\\land \\operatorname{TopologicalSpace}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{ContinuousSMul}(\\mathbb{R})(X)\\land \\operatorname{T2Space}(X)\\land \\operatorname{Module.Finite}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{closedBall}(y)(z)(t)),\\ \\forall t\\in X\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapReaderRD2",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapReaderRD2.Proofs",
  "definitions": [],
  "claims":
@@ -68,14 +68,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ t=y\\otimes z\\land s=z\\otimes y\\Rightarrow t=y\\otimes z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.MonoidalCategory}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }t=y\\otimes z\\land s=z\\otimes y,\\ t=y\\otimes z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReaderRD2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : Leanify.Types.SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (X Y V W : C),\n  W = CategoryTheory.MonoidalCategoryStruct.tensorObj X Y ∧ V = CategoryTheory.MonoidalCategoryStruct.tensorObj Y X →\n    W = CategoryTheory.MonoidalCategoryStruct.tensorObj X Y",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.MonoidalCategory C] (X Y V W : C),\n  W = CategoryTheory.MonoidalCategoryStruct.tensorObj X Y ∧ V = CategoryTheory.MonoidalCategoryStruct.tensorObj Y X →\n    W = CategoryTheory.MonoidalCategoryStruct.tensorObj X Y",
    "justification": "GapReaderRD2.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -90,7 +90,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ s=\\gcd(y)(z)\\land t=\\operatorname{lcm}(y)(z)\\Rightarrow s=\\gcd(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }s=\\gcd(y)(z)\\land t=\\operatorname{lcm}(y)(z),\\ s=\\gcd(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

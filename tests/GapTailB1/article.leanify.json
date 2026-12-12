@@ -536,14 +536,14 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapTailB1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapTailB1.Proofs",
  "definitions": [],
  "claims":
  [{"step": "",
    "status": "companion",
    "sentence": 1,
-   "satisfiable": "∃ K inst, Leanify.Types.FieldFGOf K",
+   "satisfiable": "∃ K inst, FieldFGOf K",
    "role": "statement",
    "rests": [],
    "refuted": false,
@@ -554,7 +554,7 @@
    "note": "",
    "module": "GapTailB1.Proofs",
    "meaningful": "True",
-   "lean": "∀ (K : Type) [inst : Field K] [Leanify.Types.FieldFGOf K], Leanify.Types.FieldFGOf K",
+   "lean": "∀ (K : Type) [inst : Field K] [FieldFGOf K], FieldFGOf K",
    "justification": "GapTailB1.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -569,7 +569,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{IsLeftCancelVAdd}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{IsLeftCancelVAdd}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -591,7 +591,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{IsCancelVAdd}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddAction}(X)(Y)\\land \\operatorname{IsCancelVAdd}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -613,7 +613,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SemigroupAction}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SemigroupAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -634,7 +634,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddSemigroupAction}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddSemigroupAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -656,7 +656,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\land \\operatorname{AddDistribAddAction}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(Y)\\land \\operatorname{AddDistribAddAction}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -679,7 +679,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{IsOrderedVAdd}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\land \\operatorname{AddAction}(X)(Y)\\land \\operatorname{IsOrderedVAdd}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -701,7 +701,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Lattice}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{IsOrderedCancelSMul}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Lattice}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\land \\operatorname{MulAction}(X)(Y)\\land \\operatorname{IsOrderedCancelSMul}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -718,20 +718,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 25,
-   "satisfiable":
-   "∃ G inst, ∃ (_ : Finite G), ∃ R inst_2, Nonempty (Leanify.Types.RingActionOf G R)",
+   "satisfiable": "∃ G inst, ∃ (_ : Finite G), ∃ R inst_2, Nonempty (RingActionOf G R)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{RingActionOf}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{Monic}(\\operatorname{prodXSubSMul}(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{RingActionOf}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{Monic}(\\operatorname{prodXSubSMul}(z))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapTailB1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (R : Type) [inst_2 : CommRing R]\n  [inst_3 : Leanify.Types.RingActionOf G R] (x : R), (prodXSubSMul G R x).Monic",
+   "∀ (G : Type) [inst : Group G] [inst_1 : Finite G] (R : Type) [inst_2 : CommRing R] [inst_3 : RingActionOf G R] (x : R),\n  (prodXSubSMul G R x).Monic",
    "justification": "GapTailB1.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -746,7 +745,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -767,7 +766,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.Nondegenerate}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.Nondegenerate}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -789,7 +788,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{pointCount}(z)\\Rightarrow 0\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{pointCount}(z),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -811,7 +810,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{lineCount}(z)((a\\in Y\\mapsto \\top))\\Rightarrow 0\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Nonempty}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{lineCount}(z)(t\\mapsto \\top),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -834,7 +833,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.ProjectivePlane}(X)(Y)\\land \\operatorname{Nonempty}(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ t=\\operatorname{mkLine}(z)(s)\\Rightarrow t=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Membership}(X)(Y)\\land \\operatorname{Configuration.ProjectivePlane}(X)(Y)\\land \\operatorname{Nonempty}(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{mkLine}(z)(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",

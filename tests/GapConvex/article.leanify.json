@@ -640,7 +640,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapConvex",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapConvex.Proofs",
  "definitions": [],
  "claims":
@@ -652,7 +652,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{QuasiSeparated}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{QuasiSeparated}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{QuasiSeparated}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{QuasiSeparated}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -674,7 +674,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Preperfect}(y)\\Rightarrow \\operatorname{Preperfect}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Preperfect}(y),\\ \\operatorname{Preperfect}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -696,7 +696,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{SeparatedNhds}(y)(z)\\Rightarrow \\operatorname{SeparatedNhds}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{SeparatedNhds}(y)(z),\\ \\operatorname{SeparatedNhds}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -718,7 +718,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Rightarrow \\operatorname{SeqClosed}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{SeqClosed}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -739,7 +739,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{seqcl}(y)(t))\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{seqcl}(y)(s)),\\ \\forall s\\in X\\text{ with }y(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -761,7 +761,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{MetricSeparated}(y)(z)\\Rightarrow \\operatorname{MetricSeparated}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{MetricSeparated}(y)(z),\\ \\operatorname{MetricSeparated}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -783,7 +783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{coborder}(y)(t))\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{coborder}(y)(s)),\\ \\forall s\\in X\\text{ with }y(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -805,7 +805,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{ic}(y)(t))\\Rightarrow z(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{ic}(y)(s)),\\ z(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -827,7 +827,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{JoinedIn}(y)(z)(s)\\Rightarrow \\operatorname{JoinedIn}(y)(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{JoinedIn}(y)(z)(s),\\ \\operatorname{JoinedIn}(y)(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -849,7 +849,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ y(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{pc}(y)(z)(a))\\Rightarrow s(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\text{ with }y(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{pc}(y)(z)(t)),\\ s(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -871,7 +871,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow (\\forall y\\in X,\\ y=0\\Rightarrow \\operatorname{TopologicallyNilpotent}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Ring}(X)\\land \\operatorname{IsTopologicalRing}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=0,\\ \\operatorname{TopologicallyNilpotent}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -893,7 +893,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Continuous}(z)\\land \\operatorname{OpenMap}(z)\\Rightarrow \\operatorname{StrictMap}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Continuous}(z)\\land \\operatorname{OpenMap}(z),\\ \\operatorname{StrictMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -915,7 +915,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{Injective}(z)\\Rightarrow \\operatorname{SeparatedMap}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\text{ with }\\operatorname{Injective}(z),\\ \\operatorname{SeparatedMap}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -937,7 +937,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{Injective}(z)\\Rightarrow \\operatorname{LocallyInjective}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\text{ with }\\operatorname{Injective}(z),\\ \\operatorname{LocallyInjective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -959,7 +959,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{LowerSemicontinuous}(z)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{LowerSemicontinuousAt}(z)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{LowerSemicontinuous}(z),\\ \\forall s\\in X,\\ \\operatorname{LowerSemicontinuousAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -981,7 +981,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{UpperSemicontinuous}(z)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{UpperSemicontinuousAt}(z)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{UpperSemicontinuous}(z),\\ \\forall s\\in X,\\ \\operatorname{UpperSemicontinuousAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1003,7 +1003,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ (\\forall s\\in X,\\ y(s)\\Leftrightarrow \\operatorname{GenericPoint}(s)((a\\in X\\mapsto \\top)))\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow y(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ y(z)\\Leftrightarrow \\operatorname{GenericPoint}(z)(t\\mapsto \\top)),\\ \\forall z\\in X\\text{ with }y(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1025,7 +1025,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}(y)\\Rightarrow \\operatorname{BaireMeasurable}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\operatorname{BaireMeasurable}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1041,19 +1041,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 40,
-   "satisfiable": "∃ E inst inst_1 y, Leanify.Types.IsConvexSet y ∧ ∃ z, z ∈ y",
+   "satisfiable": "∃ E inst inst_1 y, IsConvexSet y ∧ ∃ z, z ∈ y",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Convex}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow \\operatorname{StarConvex}(z)(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Convex}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{StarConvex}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapConvex.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (A : Set E),\n  Leanify.Types.IsConvexSet A → ∀ x ∈ A, StarConvex ℝ x A",
+   "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (A : Set E),\n  IsConvexSet A → ∀ x ∈ A, StarConvex ℝ x A",
    "justification": "GapConvex.Proofs.proof18",
    "index": 18,
    "hypothesesOf": 18,
@@ -1068,14 +1068,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{StrictConvex}(y)\\Rightarrow \\operatorname{Convex}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{StrictConvex}(y),\\ \\operatorname{Convex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapConvex.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (A : Set E),\n  StrictConvex ℝ A → Leanify.Types.IsConvexSet A",
+   "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : NormedSpace ℝ E] (A : Set E), StrictConvex ℝ A → IsConvexSet A",
    "justification": "GapConvex.Proofs.proof19",
    "index": 19,
    "hypothesesOf": 19,
@@ -1090,7 +1090,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Balanced}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Balanced}(z)\\Rightarrow \\operatorname{Balanced}((s\\in X\\mapsto y(s)\\land z(s)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Balanced}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Balanced}(z),\\ \\operatorname{Balanced}((s\\mapsto y(s)\\land z(s)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1112,7 +1112,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Absorbent}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ y(t)\\Rightarrow z(t))\\Rightarrow \\operatorname{Absorbent}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Absorbent}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ z(s)),\\ \\operatorname{Absorbent}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1134,7 +1134,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ 0\\le \\operatorname{gauge}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X,\\ 0\\le \\operatorname{gauge}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -549,7 +549,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapMiscMP2",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapMiscMP2.Proofs",
  "definitions": [],
  "claims":
@@ -561,7 +561,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X),\\ a=\\operatorname{X}(t)((b\\in X\\mapsto \\top))\\Rightarrow \\operatorname{MvPolynomial.rename}(a)(s)=\\operatorname{X}(s(t))((b\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to Z,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }a=\\operatorname{X}(t)(b\\mapsto \\top),\\ \\operatorname{MvPolynomial.rename}(a)(s)=\\operatorname{X}(s(t))(b\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -583,7 +583,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to Z,\\ \\operatorname{Injective}(s)\\Rightarrow (\\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X),\\ a=\\operatorname{MvPolynomial.rename}(t)(s)\\Rightarrow \\operatorname{MvPolynomial.killCompl}(a)(s)=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Y\\to Z\\text{ with }\\operatorname{Injective}(s),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X)\\text{ with }a=\\operatorname{MvPolynomial.rename}(t)(s),\\ \\operatorname{MvPolynomial.killCompl}(a)(s)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -606,7 +606,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X),\\ a=\\operatorname{X}(t)((b\\in X\\mapsto \\top))\\Rightarrow \\operatorname{MvPolynomial.aeval}(a)(s)=s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Z,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X)\\text{ with }a=\\operatorname{X}(t)(b\\mapsto \\top),\\ \\operatorname{MvPolynomial.aeval}(a)(s)=s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -623,20 +623,20 @@
   {"step": "",
    "status": "companion",
    "sentence": 7,
-   "satisfiable": "∃ R inst S inst_1 z, Leanify.Types.IsRingHom z ∧ ∃ X t a, a = MvPolynomial.C t",
+   "satisfiable": "∃ R inst S inst_1 z, IsRingHom z ∧ ∃ X t a, a = MvPolynomial.C t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{RingHom}(z)\\Rightarrow (\\forall S\\in \\mathrm{Type},\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{MvPolynomial}(S)(X),\\ a=\\operatorname{C}(t)((b\\in S\\mapsto \\top))\\Rightarrow \\operatorname{MvPolynomial.map}(a)(z)=\\operatorname{C}(z(t))((b\\in S\\mapsto \\top)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in X,\\ \\forall a\\in \\operatorname{MvPolynomial}(S)(X)\\text{ with }a=\\operatorname{C}(t)(b\\mapsto \\top),\\ \\operatorname{MvPolynomial.map}(a)(z)=\\operatorname{C}(z(t))(b\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapMiscMP2.Proofs",
    "meaningful":
-   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (z : R → S),\n  Leanify.Types.IsRingHom z →\n    ∀ (X : Type) (t : R) (a : MvPolynomial X R), a = MvPolynomial.C t → Leanify.Types.IsRingHom z",
+   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (z : R → S),\n  IsRingHom z → ∀ (X : Type) (t : R) (a : MvPolynomial X R), a = MvPolynomial.C t → IsRingHom z",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n  Leanify.Types.IsRingHom f →\n    ∀ (X : Type) (a : R) (p : MvPolynomial X R),\n      p = MvPolynomial.C a → Leanify.Types.XAt f (fun ψ => (MvPolynomial.map ψ) p) 0 = MvPolynomial.C (f a)",
+   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n  IsRingHom f →\n    ∀ (X : Type) (a : R) (p : MvPolynomial X R),\n      p = MvPolynomial.C a → XAt f (fun ψ => (MvPolynomial.map ψ) p) 0 = MvPolynomial.C (f a)",
    "justification": "GapMiscMP2.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -646,21 +646,20 @@
   {"step": "",
    "status": "companion",
    "sentence": 9,
-   "satisfiable":
-   "∃ R inst S inst_1 z, Leanify.Types.IsRingHom z ∧ ∃ X t a b, b = MvPolynomial.X a",
+   "satisfiable": "∃ R inst S inst_1 z, IsRingHom z ∧ ∃ X t a b, b = MvPolynomial.X a",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{RingHom}(z)\\Rightarrow (\\forall S\\in \\mathrm{Type},\\ \\forall t\\in S\\to Y,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{MvPolynomial}(S)(X),\\ b=\\operatorname{X}(a)((p\\in X\\mapsto \\top))\\Rightarrow (w\\in S\\to Y\\mapsto \\operatorname{MvPolynomial.eval₂}(b)(z)(w))(t)=t(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall S\\in \\mathrm{Type},\\ \\forall t\\in S\\to Y,\\ \\forall a\\in S,\\ \\forall b\\in \\operatorname{MvPolynomial}(S)(X)\\text{ with }b=\\operatorname{X}(a)(p\\mapsto \\top),\\ (w\\mapsto \\operatorname{MvPolynomial.eval₂}(b)(z)(w))(t)=t(a)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapMiscMP2.Proofs",
    "meaningful":
-   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (z : R → S),\n  Leanify.Types.IsRingHom z →\n    ∀ (X : Type) (t : X → S) (a : X) (b : MvPolynomial X R), b = MvPolynomial.X a → Leanify.Types.IsRingHom z",
+   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (z : R → S),\n  IsRingHom z → ∀ (X : Type) (t : X → S) (a : X) (b : MvPolynomial X R), b = MvPolynomial.X a → IsRingHom z",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n  Leanify.Types.IsRingHom f →\n    ∀ (X : Type) (x : X → S) (i : X) (p : MvPolynomial X R),\n      p = MvPolynomial.X i → Leanify.Types.XAt f (fun ψ => MvPolynomial.eval₂ ψ x p) 0 = x i",
+   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n  IsRingHom f →\n    ∀ (X : Type) (x : X → S) (i : X) (p : MvPolynomial X R),\n      p = MvPolynomial.X i → XAt f (fun ψ => MvPolynomial.eval₂ ψ x p) 0 = x i",
    "justification": "GapMiscMP2.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -675,7 +674,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X),\\ \\operatorname{MvPolynomial.IsWeightedHomogeneous}(t)(s)(\\operatorname{MvPolynomial.weightedHomogeneousComponent}(t)(s)(a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X),\\ \\operatorname{MvPolynomial.IsWeightedHomogeneous}(t)(s)(\\operatorname{MvPolynomial.weightedHomogeneousComponent}(t)(s)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -697,7 +696,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X),\\ \\operatorname{MvPolynomial.IsWeightedHomogeneous}(t)(s)(a)\\Rightarrow \\operatorname{MvPolynomial.weightedHomogeneousSubmodule}(t)(s)((b\\in X\\mapsto \\top))(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in Z\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in \\operatorname{MvPolynomial}(Z)(X)\\text{ with }\\operatorname{MvPolynomial.IsWeightedHomogeneous}(t)(s)(a),\\ \\operatorname{MvPolynomial.weightedHomogeneousSubmodule}(t)(s)((b\\mapsto \\top))(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -720,7 +719,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\Rightarrow \\operatorname{meromorphicOrderAt}(t)(s)(z)\\Rightarrow \\operatorname{meromorphicOrderAt}(z)(s)=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in \\mathbb{Z},\\ \\operatorname{meromorphicOrderAt}(t)(s)(z)\\Rightarrow \\operatorname{meromorphicOrderAt}(z)(s)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -743,7 +742,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\operatorname{meromorphicOrderAt}(s)(z)\\Rightarrow \\operatorname{MeromorphicAt}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\text{ with }\\operatorname{meromorphicOrderAt}(s)(z),\\ \\operatorname{MeromorphicAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -765,7 +764,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y,\\ \\forall b\\in X,\\ t(a)=b\\Rightarrow \\operatorname{MeasureTheory.stoppedValue}(s)(t)(a)=s(b,a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y,\\ \\forall b\\in X\\text{ with }t(a)=b,\\ \\operatorname{MeasureTheory.stoppedValue}(s)(t)(a)=s(b,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -787,7 +786,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y,\\ \\forall b\\in X,\\ b\\le t(a)\\Rightarrow \\operatorname{MeasureTheory.stoppedProcess}(s)(t)(b)(a)=s(b,a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y,\\ \\forall b\\in X\\text{ with }b\\le t(a),\\ \\operatorname{MeasureTheory.stoppedProcess}(s)(t)(b)(a)=s(b,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -809,7 +808,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ t(s(a,b))\\Rightarrow \\operatorname{MeasureTheory.hittingAfter}(s)(t)(a)(b)=\\operatorname{WithTop.some}(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ \\forall a\\in X,\\ \\forall b\\in Y\\text{ with }t(s(a,b)),\\ \\operatorname{MeasureTheory.hittingAfter}(s)(t)(a)(b)=\\operatorname{WithTop.some}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -831,7 +830,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z,\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ t\\le s(a,b)\\Rightarrow \\operatorname{MeasureTheory.leastGE}(s)(t)(b)\\le \\operatorname{WithTop.some}(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrderBot}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z,\\ \\forall a\\in X,\\ \\forall b\\in Y\\text{ with }t\\le s(a,b),\\ \\operatorname{MeasureTheory.leastGE}(s)(t)(b)\\le \\operatorname{WithTop.some}(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -874,7 +873,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ z=\\operatorname{OpenPartialHomeomorph.univUnitBall}(y)\\Rightarrow \\lVert z\\rVert<1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{OpenPartialHomeomorph.univUnitBall}(y),\\ \\lVert z\\rVert<1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -896,7 +895,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow 0\\le \\operatorname{IsDiscreteValuationRing.toWithBotNat}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{IsDiscreteValuationRing}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ 0\\le \\operatorname{IsDiscreteValuationRing.toWithBotNat}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -920,7 +919,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{Sym2}(X),\\ \\forall s\\in \\operatorname{Sym2}(X),\\ \\operatorname{SimpleGraph.lineGraph}(s)(y)(z)\\Rightarrow \\operatorname{SimpleGraph.edgeSet}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{Sym2}(X),\\ \\forall s\\in \\operatorname{Sym2}(X)\\text{ with }\\operatorname{SimpleGraph.lineGraph}(s)(y)(z),\\ \\operatorname{SimpleGraph.edgeSet}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

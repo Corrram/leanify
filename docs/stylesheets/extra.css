@@ -24,6 +24,14 @@
 .pr-hero h1 { font-size: 2.4rem; font-weight: 700; margin-bottom: .4rem; letter-spacing: -.01em; color: var(--md-default-fg-color); }
 .pr-hero .pr-lead { font-size: 1.15rem; line-height: 1.55; max-width: 44rem; color: var(--md-default-fg-color--light); }
 .pr-hero .md-button { margin: .4rem .4rem .2rem 0; }
+/* The line for an agent, with the button that copies it */
+.pr-prompt { display: flex; align-items: stretch; max-width: 44rem; margin: 1.1rem 0 .45rem; border: 1px solid var(--md-default-fg-color--lighter); border-radius: .3rem; overflow: hidden; background: var(--md-code-bg-color); }
+.md-typeset .pr-prompt code { flex: 1; min-width: 0; display: block; padding: .7rem .9rem; background: none; box-shadow: none; border-radius: 0; font-size: .74rem; line-height: 1.55; white-space: normal; overflow-wrap: anywhere; color: var(--md-default-fg-color); }
+.md-typeset .pr-prompt button { flex: none; min-width: 10.6rem; padding: .6rem 1.1rem; font: 700 .76rem var(--md-text-font-family); color: #fff; background: var(--md-primary-fg-color); cursor: pointer; transition: background-color .15s; }
+.md-typeset .pr-prompt button:hover, .md-typeset .pr-prompt button:focus-visible { background: var(--md-primary-fg-color--light); }
+.md-typeset .pr-prompt button:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: -4px; }
+.pr-hero .pr-prompt-note { margin: 0; font-size: .72rem; color: var(--md-default-fg-color--light); }
+@media (max-width: 600px) { .pr-prompt { flex-direction: column; } }
 .pr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
 .pr-pair > div > p:first-child { margin: 0 0 .3rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--md-default-fg-color--light); }
 @media (max-width: 760px) { .pr-pair { grid-template-columns: 1fr; } }

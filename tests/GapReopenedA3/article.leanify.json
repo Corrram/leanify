@@ -211,7 +211,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapReopenedA3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapReopenedA3.Proofs",
  "definitions": [],
  "claims":
@@ -223,7 +223,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ 2\\cdot y=y+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ 2\\cdot y=y+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -244,7 +244,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow z+1\\cdot y=z\\cdot y+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ z+1\\cdot y=z\\cdot y+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -267,7 +267,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Y)\\Rightarrow (\\forall z\\in Y,\\ -x\\cdot z=-x\\cdot z))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Y)\\Rightarrow \\forall z\\in Y,\\ -x\\cdot z=-x\\cdot z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -288,7 +288,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow (\\forall z\\in Y,\\ {z}^{-x}=({z}^{x})^{-1}))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall z\\in Y,\\ {z}^{-x}=({z}^{x})^{-1}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -310,7 +310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow (\\forall s\\in Z,\\ {s}^{x+y}={s}^{x}\\,{s}^{y})))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Group}(Z)\\Rightarrow \\forall s\\in Z,\\ {s}^{x+y}={s}^{x}\\,{s}^{y}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -328,20 +328,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 15,
-   "satisfiable":
-   "∃ G inst inst_1, ∃ (_ : Leanify.Types.IsOrderedCommGroupOf G), ∃ y z, z = y⁺ᵐ ∧ ∃ s, s = y⁻ᵐ",
+   "satisfiable": "∃ G inst inst_1, ∃ (_ : IsOrderedCommGroupOf G), ∃ y z, z = y⁺ᵐ ∧ ∃ s, s = y⁻ᵐ",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{Lattice}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ z=y^{+}\\Rightarrow (\\forall s\\in X,\\ s=y^{-}\\Rightarrow z\\,s^{-1}=y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\land \\operatorname{Lattice}(X)\\land \\operatorname{IsOrderedCommGroupOf}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=y^{+},\\ \\forall s\\in X\\text{ with }s=y^{-},\\ z\\,s^{-1}=y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapReopenedA3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : CommGroup G] [inst_1 : Lattice G] [Leanify.Types.IsOrderedCommGroupOf G] (a b : G),\n  b = a⁺ᵐ → ∀ (c : G), c = a⁻ᵐ → b * c⁻¹ = a",
+   "∀ (G : Type) [inst : CommGroup G] [inst_1 : Lattice G] [IsOrderedCommGroupOf G] (a b : G),\n  b = a⁺ᵐ → ∀ (c : G), c = a⁻ᵐ → b * c⁻¹ = a",
    "justification": "GapReopenedA3.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,

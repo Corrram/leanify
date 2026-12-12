@@ -575,7 +575,7 @@
    "claims": [21]}],
  "notDefined": [],
  "namespace": "GapSets3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapSets3.Proofs",
  "definitions": [],
  "claims":
@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{IsConst}(z)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in X,\\ z(s)=z(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsConst}(z),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z(s)=z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -608,7 +608,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Unique}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{IsConst}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Unique}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{IsConst}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -629,7 +629,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{Injective}(z)\\Rightarrow \\operatorname{FiniteToOne}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y\\text{ with }\\operatorname{Injective}(z),\\ \\operatorname{FiniteToOne}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -650,7 +650,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{FiniteToOne}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\operatorname{FiniteToOne}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -671,7 +671,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Northcott}(z)\\Rightarrow (\\forall s\\in Y,\\ \\operatorname{Finite}((t\\in X\\mapsto z(t)\\le s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Northcott}(z),\\ \\forall s\\in Y,\\ \\operatorname{Finite}((t\\mapsto z(t)\\le s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -693,7 +693,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{LeftInvOn}(s)(z)(t)\\Rightarrow \\operatorname{InjOn}(z)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{LeftInvOn}(s)(z)(t),\\ \\operatorname{InjOn}(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -715,7 +715,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\operatorname{RightInvOn}(s)(z)(t)\\Rightarrow \\operatorname{LeftInvOn}(z)(s)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{RightInvOn}(s)(z)(t),\\ \\operatorname{LeftInvOn}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -737,7 +737,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\operatorname{RightInvOn}(s)(z)(t)\\land (\\forall b\\in Y,\\ a(b)\\Rightarrow t(b))\\Rightarrow \\operatorname{RightInvOn}(s)(z)(a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{RightInvOn}(s)(z)(t)\\land (\\forall b\\in Y\\text{ with }a(b),\\ t(b)),\\ \\operatorname{RightInvOn}(s)(z)(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -759,7 +759,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\operatorname{InvOn}(s)(z)(t)(a)\\Rightarrow \\operatorname{InvOn}(z)(s)(a)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{InvOn}(s)(z)(t)(a),\\ \\operatorname{InvOn}(z)(s)(a)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -781,7 +781,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\operatorname{InvOn}(s)(z)(t)(a)\\Rightarrow \\operatorname{LeftInvOn}(s)(z)(t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in Y\\to X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{InvOn}(s)(z)(t)(a),\\ \\operatorname{LeftInvOn}(s)(z)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -803,7 +803,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ (\\forall b\\in Y,\\ t(b)\\Leftrightarrow \\operatorname{kernImage}(z)(s)(b))\\Rightarrow (\\forall a\\in X,\\ z^{-1}(t)(a)\\Rightarrow s(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{kernImage}(z)(s)(a)),\\ \\forall a\\in X\\text{ with }z^{-1}(t)(a),\\ s(a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -825,7 +825,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ (\\forall a\\in X,\\ s(a)\\Rightarrow z(t)\\le z(a))\\Rightarrow \\operatorname{IsExtrOn}(z)(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }(\\forall a\\in X\\text{ with }s(a),\\ z(t)\\le z(a)),\\ \\operatorname{IsExtrOn}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -847,7 +847,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ (\\forall a\\in X,\\ s(a)\\Rightarrow z(a)\\le z(t))\\Rightarrow \\operatorname{IsExtrOn}(z)(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }(\\forall a\\in X\\text{ with }s(a),\\ z(a)\\le z(t)),\\ \\operatorname{IsExtrOn}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -869,7 +869,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ z(t,a)\\Leftrightarrow \\operatorname{Join}(y)(t)(a))\\Rightarrow (\\forall t\\in X,\\ \\forall a\\in X,\\ z(t,a)\\Rightarrow z(a,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ z(s,t)\\Leftrightarrow \\operatorname{Join}(y)(s)(t)),\\ \\forall t\\in X,\\ \\forall a\\in X\\text{ with }z(t,a),\\ z(a,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -891,7 +891,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall s\\in X,\\ y(s,s))\\Rightarrow (\\forall s\\in X,\\ \\operatorname{Join}(y)(s,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ y(z,z)),\\ \\forall s\\in X,\\ \\operatorname{Join}(y)(s,s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -912,7 +912,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Y\\to \\mathrm{Prop},\\ (\\forall b\\in Y,\\ \\forall p\\in Y,\\ t(b,p)\\Leftrightarrow \\operatorname{CoeqRel}(z)(s)(b)(p))\\Rightarrow (\\forall a\\in X,\\ t(z(a),s(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\to Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ \\forall b\\in Y,\\ t(a,b)\\Leftrightarrow \\operatorname{CoeqRel}(z)(s)(a)(b)),\\ \\forall a\\in X,\\ t(z(a),s(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -934,7 +934,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Encodable}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{encode}(y)=\\operatorname{encode}(z)\\Rightarrow y=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Encodable}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{encode}(y)=\\operatorname{encode}(z),\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -956,7 +956,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Denumerable}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow \\operatorname{encode}(\\operatorname{ofNat}(y))=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Denumerable}(X)\\Rightarrow \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\operatorname{encode}(\\operatorname{ofNat}(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -978,7 +978,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to X,\\ (\\forall a\\in X,\\ s(a)=\\operatorname{swap}(y)(z)(a))\\Rightarrow s(y)=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\text{ with }s=\\operatorname{swap}(y)(z),\\ s(y)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -999,7 +999,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to X,\\ (\\forall a\\in X,\\ s(a)=\\operatorname{swap}(y)(z)(a))\\Rightarrow s(z)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\text{ with }s=\\operatorname{swap}(y)(z),\\ s(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1020,7 +1020,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Y,\\ (\\forall p\\in X,\\ a(p)=(k\\in X\\to Y\\mapsto \\operatorname{piecewise}(t)(z)(k))(s)(p))\\Rightarrow (\\forall b\\in X,\\ t(b)\\Rightarrow a(b)=z(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Y\\text{ with }(\\forall b\\in X,\\ a(b)=(w\\mapsto \\operatorname{piecewise}(t)(z)(w))(s)(b)),\\ \\forall b\\in X\\text{ with }t(b),\\ a(b)=z(b)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1042,7 +1042,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Y,\\ (\\forall p\\in X,\\ a(p)=(k\\in X\\to Y\\mapsto \\operatorname{piecewise}(t)(z)(k))(s)(p))\\Rightarrow (\\forall b\\in X,\\ \\neg t(b)\\Rightarrow a(b)=s(b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Y\\text{ with }(\\forall b\\in X,\\ a(b)=(w\\mapsto \\operatorname{piecewise}(t)(z)(w))(s)(b)),\\ \\forall b\\in X\\text{ with }\\neg t(b),\\ a(b)=s(b)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -126,7 +126,8 @@ These hold for every change. A feature that cannot meet them is not added.
 
 9. **The compiler is a Lean function that the kernel can evaluate.**
    `compileArticle` is a total Lean function. `#leanify_article` runs it with
-   Lean's evaluator (a second per article) and records the source and the result;
+   Lean's evaluator (as native code, the library `LeanifyNative`: seconds per article)
+   and records the source and the result;
    everything that is proved is proved from that result by the kernel. `leanify
    audit ARTICLE.tex` (`set_option leanify.kernel true`) has the kernel evaluate
    the compiler itself, stage by stage by `Eq.refl`, and confirm the document the
@@ -214,6 +215,7 @@ These hold for every change. A feature that cannot meet them is not added.
 | `Leanify/Syntax.lean`, `Denote.lean` | the core language and its Mathlib meaning |
 | `Leanify/Vocab.lean`, `Library/` | vocabulary fields (data), the core vocabulary (`Library/Core.lean`), the Lean meanings of the fields' constants, the field registry. A notion's argument domains go both in `doms` and in its value's `lamT` (`Build.dom1/2/3`), so that a definition made from it is well defined and each use asks for them. `Fields.bundles` is a tree: `math`, its realms (`Fields.realms`) and their areas; every field is in a realm, and a bundle may not contain two fields that give a phrase different meanings, except a notion whose meanings take arguments of different types (`Fields.resolvedByType`; `theMeaningBy` picks by the arguments, a `We write` definition by a noun before its letter), a modifier whose meanings take variables of different types (`dense in $v$` of a set and of a topology), and a noun whose meanings have different complements, one of them none (`vector space over $K$` and `vector space`, `vector in $V$` and `vector`: `Fields.collisions`) (`lake exe glossary --bundles`, `tests/bundles.py`). `Build.dom4` for a domain about three arguments before |
 | `Leanify/Meta.lean`, `Readable.lean`, `Certify.lean` | the commands `#leanify_article` (with the kernel audit), `#leanify_semantics`, `#leanify_certify` |
+| `lakefile.toml`, `scripts/lake_libs.py` | the checker is two libraries. `LeanifyNative` has the modules that import no Mathlib (the compiler, the vocabulary, the reports): Lake compiles them to native code, and Lean loads it to build an article. `Leanify` has the modules that import Mathlib. Lake tells the modules of a library by their names, so both list theirs: after a new module, or a new import of Mathlib, run `python scripts/lake_libs.py --write` (`ci.sh` checks the lists). Keep Mathlib out of the compile path: a module that imports it is interpreted again |
 | `Leanify/Check.lean`, `LeanifyCli.lean` | `lake exe leanify check/certify/audit/init/prepare/flatten/tex`; `Leanify.version` |
 | `Leanify/Tactic.lean`, `Integers.lean` | `intro_premises`, `definedness`, `leanify_values`, `leanify_counter`, and `leanify_step`, the measure of a standard step (a change of it changes the reports) |
 | `scripts/` | `ci.sh` (the checks of the repository, which CI runs), `leanify_suggest.py`, `leanify_prove.py` (a hook proposes, the checker or Lean decides; counterexamples by `leanify_counter`), `leanify_hook.py` (a model behind a hook), `leanify_auto.py` (certify, prove, certify, status), `leanify_status.py` (what is left, for the author), `leanify_diagnostics.py` |
@@ -254,6 +256,25 @@ And when:
   workflow refuses a tag with another name;
 * the Lean statements of the articles that do not use what changed are the same as
   before (rule 12).
+
+### What the build costs
+
+Measured in December 2026 on 32 threads (Windows), all 330 articles after a change of the
+compiler:
+
+* When Lean interpreted the compiler, the build took 51 hours of processor time (4 h 20 min
+  with 12 processes). Of the 200 s of a `Compiled.lean` of the field `types`, 194 s were
+  interpretation, 80 s of them the vocabulary, which every file of an article builds again.
+  Elaboration and the kernel took less than a second. The checker read the same article in 9 s.
+* With the compile path as native code (`LeanifyNative`), the same build takes 11 hours of
+  processor time, 23 minutes with 32 processes. `GapCatOY1`, the slowest article, went from
+  1320 s to 137 s. Every report came out as it was.
+* What is left is spread evenly: `Article.lean`, `Proofs.lean` and `Certified.lean` take
+  about 30 s each, much of it the import of Mathlib and the elaboration of the statements.
+* A Lean process that imports Mathlib holds 3 GB. On Windows more than about twenty at a time
+  fail to read their imports; `ci.sh` limits the threads there (`LEAN_NUM_THREADS`).
+* Work with `bash scripts/ci.sh quick` (the checker, the readings, the changed articles) and
+  run the whole build once, at the end. `bash scripts/ci.sh update` builds the checker first.
 
 ### What the audit costs
 
@@ -320,6 +341,13 @@ and the kernel's work is done later):
   from that literal: a step that binds no type takes about half the time.
 * Still to do: the tree `needsTree` as a part of the vocabulary that is checked once, and
   the entries about pairs read only for types that a sentence can use together.
+
+Measured with the compile path as native code (December 2026): the audit of `tests/Scopes`
+takes 36 s (200 s when the compiler was interpreted: the literals of every stage are computed
+by the evaluator, and only the comparisons are the kernel's). `tests/Default` (every field)
+peaks at 14.9 GB since the vocabulary is checked once as a literal (5.4 GB before): it does
+not fit a runner with 15 GB, and its cost is in `tests/audit-costs.txt`, so the sample of a
+pull request leaves it to the full audit.
 
 CI plans the audits by their measured costs (`tests/audit-costs.txt`, the artifact
 `audit-costs-K` of each audit job), stops an audit that needs more than its share of the

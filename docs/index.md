@@ -14,7 +14,15 @@ check the rest.</p>
 
 [Quick start](quickstart.md){ .md-button .md-button--primary }
 [See the live demo](demo.md){ .md-button }
-[For AI agents](agents.md){ .md-button }
+
+<div class="pr-prompt">
+<code>Read https://corrram.github.io/leanify/agents/ and follow it to make article.tex fully verified with Leanify.</code>
+<button type="button">Copy for your agent</button>
+</div>
+
+Paste this line into your AI agent, in the folder of your article.
+[What the agent does, and what it may not do](agents.md).
+{ .pr-prompt-note }
 
 </div>
 
@@ -25,12 +33,8 @@ the article, by a fixed grammar, so the paper you submit is the thing that is ch
 
 ## Point your agent at your article
 
-Give an AI agent one line, and it takes the article through the steps below, to a
-certificate in which every result is derived:
-
-```text
-Read https://corrram.github.io/leanify/agents/ and follow it to make article.tex fully verified with Leanify.
-```
+With the line above, an AI agent takes the article through the steps below, to a
+certificate in which every result is derived.
 
 The [protocol for agents](agents.md) says what to run, when each step is done, and
 what an agent may not do: change the mathematics, repair a false theorem without you,
@@ -140,7 +144,8 @@ the diagnostics and the margin of the PDF mark it false.
     ---
 
     A web page of the article with a marker at every sentence: its status,
-    formal reading, Lean statement, premises and justification.
+    formal reading, Lean statement, premises and justification. With it, the
+    article as Lean states it and a guide to checking the certificate oneself.
     [Try it](demo.md).
 
 </div>

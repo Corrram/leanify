@@ -263,7 +263,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "TupleNouns",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "TupleNouns.Proofs",
  "definitions": [],
  "claims":
@@ -275,7 +275,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Continuous}(y)\\Rightarrow \\operatorname{Continuous}((z\\in X\\mapsto y(y(z)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Continuous}(y),\\ \\operatorname{Continuous}((z\\mapsto y(y(z))))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -297,7 +297,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Continuous}(y)\\Rightarrow \\operatorname{Continuous}((z\\in X\\mapsto y(y(z)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Continuous}(y),\\ \\operatorname{Continuous}((z\\mapsto y(y(z))))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -319,14 +319,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Continuous}(y)\\Rightarrow (\\forall z\\in X,\\ d(y(z),y(z))=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\land \\operatorname{CompactSpace}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Continuous}(y),\\ \\forall z\\in X,\\ d(y(z),y(z))=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TupleNouns.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (Y : Type) [inst : MetricSpace Y] [CompactSpace Y] (S : Y → Y), Continuous S → ∀ (y : Y), dist (S y) (S y) = 0",
+   "∀ (Y : Type) [inst : MetricSpace Y] [CompactSpace Y] (S : Y → Y), Continuous S → ∀ (y : Y), Dist.dist (S y) (S y) = 0",
    "justification": "TupleNouns.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 0,
@@ -341,13 +341,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X,\\ d(y,y)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ d(y,y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TupleNouns.Proofs",
    "meaningful": "True",
-   "lean": "∀ (Z : Type) [inst : MetricSpace Z] (z : Z), dist z z = 0",
+   "lean": "∀ (Z : Type) [inst : MetricSpace Z] (z : Z), Dist.dist z z = 0",
    "justification": "TupleNouns.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -362,7 +362,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{Continuous}((t\\in Y\\mapsto z(z(t)))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\forall s\\in X,\\ \\operatorname{Continuous}((t\\mapsto z(z(t))))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -384,7 +384,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\operatorname{Continuous}(z)\\Rightarrow (\\forall s\\in X,\\ s\\,s^{-1}=1)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in Y\\to Y\\text{ with }\\operatorname{Continuous}(z),\\ \\forall s\\in X,\\ s\\,s^{-1}=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -406,7 +406,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathbb{R},\\ (\\forall s\\in X,\\ 0\\le y(s))\\Rightarrow (\\forall z\\in X,\\ 0<y(z)+1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathbb{R}\\text{ with }(\\forall z\\in X,\\ 0\\le y(z)),\\ \\forall z\\in X,\\ 0<y(z)+1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -427,7 +427,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ [z,z]=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X,\\ [z,z]=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -448,7 +448,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\operatorname{Continuous}(y)\\Rightarrow \\operatorname{Continuous}((z\\in X\\mapsto y(y(z)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to X\\text{ with }\\operatorname{Continuous}(y),\\ \\operatorname{Continuous}((z\\mapsto y(y(z))))",
    "rank": 0,
    "premises": [],
    "note": "",

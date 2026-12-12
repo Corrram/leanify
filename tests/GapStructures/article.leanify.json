@@ -866,7 +866,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapStructures",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapStructures.Proofs",
  "definitions": [],
  "claims":
@@ -878,7 +878,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLattice}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLattice}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -899,7 +899,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedDivisionRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert=\\lVert y\\rVert\\,\\lVert z\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedDivisionRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert=\\lVert y\\rVert\\,\\lVert z\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -920,7 +920,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalNormedRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert\\le \\lVert y\\rVert\\,\\lVert z\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalNormedRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\lVert y\\,z\\rVert\\le \\lVert y\\rVert\\,\\lVert z\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -941,7 +941,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\lVert -y\\rVert=\\lVert y\\rVert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\lVert -y\\rVert=\\lVert y\\rVert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -962,7 +962,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EMetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EMetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -983,7 +983,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulZeroClass}(X)\\Rightarrow (\\forall y\\in X,\\ 0\\,y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulZeroClass}(X)\\Rightarrow \\forall y\\in X,\\ 0\\,y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1004,7 +1004,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulZeroOneClass}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MulZeroOneClass}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1025,7 +1025,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionSemiring}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow y\\,y^{-1}=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionSemiring}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ y\\,y^{-1}=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1046,7 +1046,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z+s=y+(z+s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z+s=y+(z+s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1067,7 +1067,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommSemigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommSemigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y+z=z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1088,7 +1088,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (y\\,z)^{-1}=z^{-1}\\,y^{-1})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{DivisionMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (y\\,z)^{-1}=z^{-1}\\,y^{-1}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1109,7 +1109,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SubtractionMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ --y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SubtractionMonoid}(X)\\Rightarrow \\forall y\\in X,\\ --y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1130,7 +1130,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedBooleanAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{GeneralizedBooleanAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1151,7 +1151,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Order.Frame}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y\\vee z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Order.Frame}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y\\vee z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1172,7 +1172,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CoheytingAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CoheytingAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\wedge z\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1193,7 +1193,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\land z\\le y\\Rightarrow y=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{OmegaCompletePartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z\\land z\\le y,\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1214,7 +1214,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoidWithOne}(X)\\Rightarrow (\\forall y\\in X,\\ y+0=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoidWithOne}(X)\\Rightarrow \\forall y\\in X,\\ y+0=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1235,7 +1235,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroupWithOne}(X)\\Rightarrow (\\forall y\\in X,\\ y-y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroupWithOne}(X)\\Rightarrow \\forall y\\in X,\\ y-y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1256,7 +1256,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\lfloor y\\rfloor\\le \\lceil y\\rceil)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\Rightarrow \\forall y\\in X,\\ \\lfloor y\\rfloor\\le \\lceil y\\rceil",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1278,7 +1278,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\Rightarrow (\\forall y\\in X,\\ 0\\le \\operatorname{fract}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{LinearOrder}(X)\\land \\operatorname{IsStrictOrderedRing}(X)\\land \\operatorname{FloorRing}(X)\\Rightarrow \\forall y\\in X,\\ 0\\le \\operatorname{fract}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1300,7 +1300,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{FloorSemiring}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semiring}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedRing}(X)\\land \\operatorname{FloorSemiring}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1322,7 +1322,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommMonoidWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommMonoidWithZero}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1343,7 +1343,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\lor z\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrderedCommGroupWithZero}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\lor z\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1364,7 +1364,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\land \\operatorname{StarAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ 0+y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\land \\operatorname{StarAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ 0+y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1385,14 +1385,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{StarOrderedRing}(X)\\Rightarrow (\\forall y\\in X,\\ 0\\le y^{*}\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{StarOrderedRing}(X)\\Rightarrow \\forall y\\in X,\\ 0\\le y^{*}\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapStructures.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] [inst_1 : StarRing R] [inst_2 : PartialOrder R] [StarOrderedRing R] (a : R), 0 ≤ star a * a",
+   "∀ (R : Type) [inst : Ring R] [inst_1 : StarRing R] [inst_2 : PartialOrder R] [StarOrderedRing R] (a : R),\n  0 ≤ Star.star a * a",
    "justification": "GapStructures.Proofs.proof24",
    "index": 24,
    "hypothesesOf": 24,
@@ -1407,7 +1407,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{CanonicallyOrderedAdd}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y+z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{IsOrderedAddMonoid}(X)\\land \\operatorname{CanonicallyOrderedAdd}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\le y+z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1472,7 +1472,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{CompactIccSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Compact}([y, z]))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{CompactIccSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Compact}([y, z])",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1494,7 +1494,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z+0=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Coalgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z+0=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1516,7 +1516,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ z\\,1=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\land \\operatorname{Bialgebra}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ z\\,1=z",
    "rank": 0,
    "premises": [],
    "note": "",

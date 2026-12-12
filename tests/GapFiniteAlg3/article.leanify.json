@@ -965,7 +965,7 @@
    "claims": [21]}],
  "notDefined": [],
  "namespace": "GapFiniteAlg3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapFiniteAlg3.Proofs",
  "definitions": [],
  "claims":
@@ -978,7 +978,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Z,\\ b=\\operatorname{extend}(t)(s)(a)\\Rightarrow b=b)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{Nonempty}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{extend}(t)(s)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -995,19 +995,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 6,
-   "satisfiable": "∃ L inst M inst_1 inst_2 z, z = Leanify.Types.lieNilpotencyLengthOf M L",
+   "satisfiable": "∃ L inst M inst_1 inst_2 z, z = lieNilpotencyLengthOf M L",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z=\\operatorname{nilpotencyLength}(Y,X)\\Rightarrow z=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LieRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{LieRingModule}(X)(Y)\\Rightarrow \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{nilpotencyLength}(Y,X),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFiniteAlg3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (L : Type) [inst : LieRing L] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : LieRingModule L M] (n : ℝ),\n  n = Leanify.Types.lieNilpotencyLengthOf M L → n = n",
+   "∀ (L : Type) [inst : LieRing L] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : LieRingModule L M] (n : ℝ),\n  n = lieNilpotencyLengthOf M L → n = n",
    "justification": "GapFiniteAlg3.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -1022,7 +1022,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z=\\operatorname{quadraticCharFun}(y)\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MonoidWithZero}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z=\\operatorname{quadraticCharFun}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1045,7 +1045,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ 0<y\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddGroup}(Z)\\Rightarrow (\\forall s\\in Z\\to \\mathrm{Prop},\\ (\\forall a\\in Z,\\ s(a)\\Leftrightarrow \\operatorname{approxAddOrderOf}(x)(y)(a))\\Rightarrow (\\forall t\\in Z,\\ s(t)\\Rightarrow s(t)))))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddGroup}(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Z,\\ s(t)\\Leftrightarrow \\operatorname{approxAddOrderOf}(x)(y)(t)),\\ \\forall t\\in Z\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1068,7 +1068,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ 0<y\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{SeminormedGroup}(Z)\\Rightarrow (\\forall s\\in Z\\to \\mathrm{Prop},\\ (\\forall a\\in Z,\\ s(a)\\Leftrightarrow \\operatorname{approxOrderOf}(x)(y)(a))\\Rightarrow (\\forall t\\in Z,\\ s(t)\\Rightarrow s(t)))))",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }0<y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{SeminormedGroup}(Z)\\Rightarrow \\forall s\\in Z\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Z,\\ s(t)\\Leftrightarrow \\operatorname{approxOrderOf}(x)(y)(t)),\\ \\forall t\\in Z\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1091,7 +1091,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddGroup}(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall s\\in \\mathbb{R},\\ \\neg s\\in \\mathbb{N}\\Rightarrow y(s)=0)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{addWellApproximable}(y)(t))\\Rightarrow (\\forall s\\in X,\\ z(s)\\Rightarrow z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddGroup}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall z\\in \\mathbb{R}\\text{ with }\\neg z\\in \\mathbb{N},\\ y(z)=0),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{addWellApproximable}(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1114,7 +1114,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedGroup}(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall s\\in \\mathbb{R},\\ \\neg s\\in \\mathbb{N}\\Rightarrow y(s)=0)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Leftrightarrow \\operatorname{wellApproximable}(y)(t))\\Rightarrow (\\forall s\\in X,\\ z(s)\\Rightarrow z(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedGroup}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall z\\in \\mathbb{R}\\text{ with }\\neg z\\in \\mathbb{N},\\ y(z)=0),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ z(s)\\Leftrightarrow \\operatorname{wellApproximable}(y)(s)),\\ \\forall s\\in X\\text{ with }z(s),\\ z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1131,20 +1131,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 25,
-   "satisfiable":
-   "∃ K inst, ∃ (inst_1 : NumberField K), ∃ y, y = Leanify.Types.dedekindZetaResidueOf K",
+   "satisfiable": "∃ K inst, ∃ (inst_1 : NumberField K), ∃ y, y = dedekindZetaResidueOf K",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\operatorname{dedekindZeta_residue}(X)\\Rightarrow y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{dedekindZeta_residue}(X),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFiniteAlg3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] (r : ℝ), r = Leanify.Types.dedekindZetaResidueOf K → r = r",
+   "∀ (K : Type) [inst : Field K] [inst_1 : NumberField K] (r : ℝ), r = dedekindZetaResidueOf K → r = r",
    "justification": "GapFiniteAlg3.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -1154,19 +1153,18 @@
   {"step": "",
    "status": "companion",
    "sentence": 27,
-   "satisfiable": "∃ K inst, ∃ (_ : NumberField K), ∃ y, y = Leanify.Types.indexRealUnitsOf K",
+   "satisfiable": "∃ K inst, ∃ (_ : NumberField K), ∃ y, y = indexRealUnitsOf K",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y=\\operatorname{indexRealUnits}(X)\\Rightarrow y=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y=\\operatorname{indexRealUnits}(X),\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapFiniteAlg3.Proofs",
    "meaningful": "True",
-   "lean":
-   "∀ (K : Type) [inst : Field K] [NumberField K] (r : ℝ), r = Leanify.Types.indexRealUnitsOf K → r = r",
+   "lean": "∀ (K : Type) [inst : Field K] [NumberField K] (r : ℝ), r = indexRealUnitsOf K → r = r",
    "justification": "GapFiniteAlg3.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -1181,7 +1179,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ z=\\operatorname{log}(y)\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{log}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1202,7 +1200,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ z=\\operatorname{abs}(y)\\Rightarrow z=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }z=\\operatorname{abs}(y),\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1223,7 +1221,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X,\\ s=\\operatorname{rpow}(y)(z)\\Rightarrow s=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CStarAlgebra}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ \\forall s\\in X\\text{ with }s=\\operatorname{rpow}(y)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1244,7 +1242,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y,\\ a=\\operatorname{lieBracket}(z)(s)(t)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{lieBracket}(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1266,7 +1264,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\forall b\\in Y,\\ b=\\operatorname{lieBracketWithin}(z)(s)(a)(t)\\Rightarrow b=b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\forall a\\in Y\\to \\mathrm{Prop},\\ \\forall b\\in Y\\text{ with }b=\\operatorname{lieBracketWithin}(z)(s)(a)(t),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1289,7 +1287,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y,\\ b=(k\\in Y\\mapsto \\operatorname{pullback}(s)(t)(k))(a)\\Rightarrow b=b)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\text{ with }b=(w\\mapsto \\operatorname{pullback}(s)(t)(w))(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1312,7 +1310,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow (\\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\to \\mathrm{Prop},\\ \\forall p\\in Y,\\ p=(m\\in Y\\to \\mathrm{Prop}\\mapsto (v_{1}\\in Y\\mapsto \\operatorname{pullbackWithin}(s)(t)(m)(v_{1})))(b)(a)\\Rightarrow p=p)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NontriviallyNormedField}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(X)(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(X)(Z)\\Rightarrow \\forall s\\in Y\\to Z,\\ \\forall t\\in Z\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Y\\to \\mathrm{Prop},\\ \\forall p\\in Y\\text{ with }p=((k,m)\\mapsto \\operatorname{pullbackWithin}(s)(t)(k)(m))(b)(a),\\ p=p",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1335,7 +1333,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{HarmonicAt}(z)(s)\\Rightarrow \\operatorname{HarmonicAt}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\operatorname{HarmonicAt}(z)(s)\\Rightarrow \\operatorname{HarmonicAt}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1358,7 +1356,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{HarmonicOnNhd}(z)(s)\\Rightarrow \\operatorname{HarmonicOnNhd}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HarmonicOnNhd}(z)(s),\\ \\operatorname{HarmonicOnNhd}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1381,7 +1379,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{HarmonicContOnCl}(z)(s)\\Rightarrow \\operatorname{HarmonicContOnCl}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HarmonicContOnCl}(z)(s),\\ \\operatorname{HarmonicContOnCl}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1404,7 +1402,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y,\\ a=\\operatorname{laplacianWithin}(z)(t)(s)\\Rightarrow a=a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X\\to \\mathrm{Prop},\\ \\forall a\\in Y\\text{ with }a=\\operatorname{laplacianWithin}(z)(t)(s),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1427,7 +1425,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in X,\\ s=\\operatorname{gramSchmidt}(y)(z)\\Rightarrow s=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in X\\text{ with }s=\\operatorname{gramSchmidt}(y)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1450,7 +1448,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in X,\\ s=\\operatorname{gramSchmidtNormed}(y)(z)\\Rightarrow s=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in X\\text{ with }s=\\operatorname{gramSchmidtNormed}(y)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",

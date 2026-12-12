@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapMiscMP1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapMiscMP1.Proofs",
  "definitions": [],
  "claims":
@@ -483,7 +483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{C}(z)((t\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{MvPolynomial.constantCoeff}(s)=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(t\\mapsto \\top),\\ \\operatorname{MvPolynomial.constantCoeff}(s)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -505,7 +505,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{N}\\Rightarrow (\\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ t=\\operatorname{C}(z)((a\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{MvPolynomial.expand}(t)(s)=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{N},\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }t=\\operatorname{C}(z)(a\\mapsto \\top),\\ \\operatorname{MvPolynomial.expand}(t)(s)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -528,7 +528,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\Rightarrow (\\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{IsHomogeneous}(z)(\\operatorname{MvPolynomial.homogeneousComponent}(z)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\mathbb{N},\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{IsHomogeneous}(z)(\\operatorname{MvPolynomial.homogeneousComponent}(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -552,7 +552,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\Rightarrow (\\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{MvPolynomial.esymm}(z)((t\\in Y\\mapsto \\top))((t\\in X\\mapsto \\top))\\Rightarrow \\operatorname{IsSymmetric}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall z\\in \\mathbb{N},\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{MvPolynomial.esymm}(z)((t\\mapsto \\top))((t\\mapsto \\top)),\\ \\operatorname{IsSymmetric}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -576,7 +576,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\Rightarrow (\\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{MvPolynomial.psum}(z)((t\\in Y\\mapsto \\top))((t\\in X\\mapsto \\top))\\Rightarrow \\operatorname{IsSymmetric}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall z\\in \\mathbb{N},\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{MvPolynomial.psum}(z)((t\\mapsto \\top))((t\\mapsto \\top)),\\ \\operatorname{IsSymmetric}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -600,7 +600,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\Rightarrow (\\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{MvPolynomial.hsymm}(z)((t\\in Y\\mapsto \\top))((t\\in X\\mapsto \\top))\\Rightarrow \\operatorname{IsSymmetric}(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall z\\in \\mathbb{N},\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{MvPolynomial.hsymm}(z)((t\\mapsto \\top))((t\\mapsto \\top)),\\ \\operatorname{IsSymmetric}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -623,7 +623,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{IsSymmetric}(z)\\Rightarrow \\operatorname{MvPolynomial.symmetricSubalgebra}((s\\in Y\\mapsto \\top))((s\\in X\\mapsto \\top))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }\\operatorname{IsSymmetric}(z),\\ \\operatorname{MvPolynomial.symmetricSubalgebra}(s\\mapsto \\top)(s\\mapsto \\top)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -645,7 +645,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{X}(z)((t\\in X\\mapsto \\top))\\Rightarrow \\operatorname{MvPolynomial.idealOfVars}((t\\in Y\\mapsto \\top))((t\\in X\\mapsto \\top))(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{X}(z)(t\\mapsto \\top),\\ \\operatorname{MvPolynomial.idealOfVars}(t\\mapsto \\top)(t\\mapsto \\top)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -667,7 +667,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\Rightarrow (\\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{IsHomogeneous}(z)(s)\\Rightarrow \\operatorname{MvPolynomial.homogeneousSubmodule}(z)((t\\in Y\\mapsto \\top))((t\\in X\\mapsto \\top))(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\mathbb{N},\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }\\operatorname{IsHomogeneous}(z)(s),\\ \\operatorname{MvPolynomial.homogeneousSubmodule}(z)((t\\mapsto \\top))((t\\mapsto \\top))(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -690,7 +690,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\Rightarrow (\\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{totalDegree}(s)\\le z\\Rightarrow \\operatorname{MvPolynomial.restrictTotalDegree}(z)((t\\in Y\\mapsto \\top))((t\\in X\\mapsto \\top))(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\mathbb{N},\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }\\operatorname{totalDegree}(s)\\le z,\\ \\operatorname{MvPolynomial.restrictTotalDegree}(z)((t\\mapsto \\top))((t\\mapsto \\top))(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -713,7 +713,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\Rightarrow (\\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{MvPolynomial.restrictDegree}(z)((t\\in Y\\mapsto \\top))((t\\in X\\mapsto \\top))(s)\\Rightarrow (\\forall t\\in Y,\\ \\operatorname{degreeOf}(s)(t)\\le z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\mathbb{N},\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }\\operatorname{MvPolynomial.restrictDegree}(z)((t\\mapsto \\top))((t\\mapsto \\top))(s),\\ \\forall t\\in Y,\\ \\operatorname{degreeOf}(s)(t)\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -736,7 +736,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{Multiset}(Y),\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{degrees}(s)=z\\Rightarrow \\operatorname{MvPolynomial.degreesLE}(z)((t\\in X\\mapsto \\top))(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{Multiset}(Y),\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }\\operatorname{degrees}(s)=z,\\ \\operatorname{MvPolynomial.degreesLE}(z)(t\\mapsto \\top)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -753,19 +753,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 25,
-   "satisfiable": "∃ R inst X z s, ∀ (t : Leanify.Types.KNMultiIndex X), t ∈ s ↔ t ∈ z.support",
+   "satisfiable": "∃ R inst X z s, ∀ (t : KNMultiIndex X), t ∈ s ↔ t ∈ z.support",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y)\\to \\mathrm{Prop},\\ (\\forall a\\in \\operatorname{KNMultiIndex}(Y),\\ s(a)\\Leftrightarrow \\operatorname{support}(z)(a))\\Rightarrow \\operatorname{MvPolynomial.restrictSupport}(s)((t\\in X\\mapsto \\top))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y)\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in \\operatorname{KNMultiIndex}(Y),\\ s(t)\\Leftrightarrow \\operatorname{support}(z)(t)),\\ \\operatorname{MvPolynomial.restrictSupport}(s)(t\\mapsto \\top)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapMiscMP1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (p : MvPolynomial X R) (S : Set (Leanify.Types.KNMultiIndex X)),\n  (∀ (w : Leanify.Types.KNMultiIndex X), w ∈ S ↔ w ∈ p.support) → p ∈ MvPolynomial.restrictSupport R S",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (p : MvPolynomial X R) (S : Set (KNMultiIndex X)),\n  (∀ (w : KNMultiIndex X), w ∈ S ↔ w ∈ p.support) → p ∈ MvPolynomial.restrictSupport R S",
    "justification": "GapMiscMP1.Proofs.proof12",
    "index": 12,
    "hypothesesOf": 12,
@@ -780,7 +780,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X)\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to X,\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ z(t)\\Rightarrow \\operatorname{MvPolynomial.zeroLocus}(z)(s)\\Rightarrow \\operatorname{eval}(t)(s)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X)\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to X,\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }z(t),\\ \\operatorname{MvPolynomial.zeroLocus}(z)(s)\\Rightarrow \\operatorname{eval}(t)(s)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -802,7 +802,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in (Y\\to X)\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to X,\\ z(s)\\Rightarrow (\\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\operatorname{MvPolynomial.vanishingIdeal}(z)(t)\\Rightarrow \\operatorname{eval}(t)(s)=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in (Y\\to X)\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to X\\text{ with }z(s),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }\\operatorname{MvPolynomial.vanishingIdeal}(z)(t),\\ \\operatorname{eval}(t)(s)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -825,7 +825,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow (\\forall z\\in Y\\to X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X),\\ s=\\operatorname{MvPolynomial.indicator}(z)\\Rightarrow \\operatorname{eval}(s)(z)=1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }s=\\operatorname{MvPolynomial.indicator}(z),\\ \\operatorname{eval}(s)(z)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -847,7 +847,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X),\\ a=\\operatorname{Polynomial.toMvPolynomial}(z)(s)\\Rightarrow \\operatorname{eval}(a)(t)=\\operatorname{ev}(z)(t(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{Polynomial}(X),\\ \\forall s\\in Y,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }a=\\operatorname{Polynomial.toMvPolynomial}(z)(s),\\ \\operatorname{eval}(a)(t)=\\operatorname{ev}(z)(t(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -869,7 +869,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{N}\\Rightarrow (\\forall z\\in \\operatorname{Polynomial}(X),\\ \\deg(z)\\le y\\Rightarrow \\operatorname{Polynomial.degreeLE}(y)((s\\in X\\mapsto \\top))(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\mathbb{N},\\ \\forall z\\in \\operatorname{Polynomial}(X)\\text{ with }\\deg(z)\\le y,\\ \\operatorname{Polynomial.degreeLE}(y)((s\\mapsto \\top))(z)",
    "rank": 0,
    "premises": [],
    "note": "",

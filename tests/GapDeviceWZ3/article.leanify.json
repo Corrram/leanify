@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceWZ3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceWZ3.Proofs",
  "definitions": [],
  "claims":
@@ -484,14 +484,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{Polynomial}(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\mathbb{R},\\ b\\in \\mathbb{Z}\\land 0\\le b\\Rightarrow \\operatorname{DenomsClearable}(s)(t)(a)(b)(z)\\Rightarrow \\operatorname{RingHom}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{Polynomial}(X),\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in \\mathbb{R}\\text{ with }b\\in \\mathbb{Z}\\land 0\\le b,\\ \\operatorname{DenomsClearable}(s)(t)(a)(b)(z)\\Rightarrow \\operatorname{RingHom}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceWZ3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (K : Type) [inst_1 : CommRing K] (i : R → K) (p : Polynomial R) (a b : R) (v7 : ℝ),\n  isInt v7 ∧ 0 ≤ v7 → (∃ ψ, ⇑ψ = i ∧ DenomsClearable a b ⌊v7⌋₊ p ψ) → Leanify.Types.IsRingHom i",
+   "∀ (R : Type) [inst : CommRing R] (K : Type) [inst_1 : CommRing K] (i : R → K) (p : Polynomial R) (a b : R) (v7 : ℝ),\n  isInt v7 ∧ 0 ≤ v7 → (∃ ψ, ⇑ψ = i ∧ DenomsClearable a b ⌊v7⌋₊ p ψ) → IsRingHom i",
    "justification": "GapDeviceWZ3.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -507,7 +507,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\operatorname{IsFinitePlace}(y)\\Rightarrow y(0)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\land \\operatorname{NumberField}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{IsFinitePlace}(y),\\ y(0)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -529,7 +529,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\operatorname{IsInfinitePlace}(y)\\Rightarrow y(1)=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{IsInfinitePlace}(y),\\ y(1)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -551,7 +551,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to X,\\ (\\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{N}\\Rightarrow y(z)=y(0))\\Rightarrow \\operatorname{MonotonicSequenceLimit}(y)=y(0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\text{ with }(\\forall z\\in \\mathbb{N},\\ y(z)=y(0)),\\ \\operatorname{MonotonicSequenceLimit}(y)=y(0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -574,7 +574,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in \\mathbb{R}\\to X,\\ \\operatorname{EventuallyConstSeq}(y)\\Rightarrow 0\\le \\operatorname{MonotonicSequenceLimitIndex}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\to X\\text{ with }\\operatorname{EventuallyConstSeq}(y),\\ 0\\le \\operatorname{MonotonicSequenceLimitIndex}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -597,7 +597,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land 0\\le a\\Rightarrow \\operatorname{HasGenEigenvector}(t)(s)(a)(z)\\Rightarrow \\operatorname{HasGenEigenvalue}(s)(a)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\operatorname{HasGenEigenvector}(t)(s)(a)(z)\\Rightarrow \\operatorname{HasGenEigenvalue}(s)(a)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -619,7 +619,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{R},\\ a\\in \\mathbb{Z}\\land 0\\le a\\Rightarrow \\operatorname{HasGenEigenvector}(t)(s)(a)(z)\\Rightarrow \\neg (t=0)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in Y,\\ \\forall a\\in \\mathbb{R}\\text{ with }a\\in \\mathbb{Z}\\land 0\\le a,\\ \\operatorname{HasGenEigenvector}(t)(s)(a)(z)\\Rightarrow \\neg (t=0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -641,14 +641,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y,\\ \\forall s\\in X,\\ \\operatorname{Linear}(z)\\Rightarrow 0\\le \\operatorname{MaxGenEigenspaceIndex}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y,\\ \\forall s\\in X,\\ \\operatorname{Linear}(z)\\Rightarrow 0\\le \\operatorname{MaxGenEigenspaceIndex}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceWZ3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (f : M → M) (c : R),\n  IsLinearMap R f → 0 ≤ Leanify.Types.XAt f (fun ψ => ↑(ψ.maxGenEigenspaceIndex c)) 0",
+   "∀ (R : Type) [inst : CommRing R] (M : Type) [inst_1 : AddCommGroup M] [inst_2 : Module R M] (f : M → M) (c : R),\n  IsLinearMap R f → 0 ≤ XAt f (fun ψ => ↑(ψ.maxGenEigenspaceIndex c)) 0",
    "justification": "GapDeviceWZ3.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -663,14 +663,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathbb{R},\\ \\forall t\\in Y\\to \\mathbb{R},\\ \\operatorname{RingHomIsBoundedWrt}(s)(t)(z)\\Rightarrow \\operatorname{RingHom}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Ring}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathbb{R},\\ \\forall t\\in Y\\to \\mathbb{R}\\text{ with }\\operatorname{RingHomIsBoundedWrt}(s)(t)(z),\\ \\operatorname{RingHom}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceWZ3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : Ring R] (S : Type) [inst_1 : Ring S] (f : R → S) (p : R → ℝ) (q : S → ℝ),\n  (∃ ψ, ⇑ψ = f ∧ RingHom.IsBoundedWrt p q ψ) → Leanify.Types.IsRingHom f",
+   "∀ (R : Type) [inst : Ring R] (S : Type) [inst_1 : Ring S] (f : R → S) (p : R → ℝ) (q : S → ℝ),\n  (∃ ψ, ⇑ψ = f ∧ RingHom.IsBoundedWrt p q ψ) → IsRingHom f",
    "justification": "GapDeviceWZ3.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -685,14 +685,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{IsNormedAddGroupHom}(z)\\Rightarrow 0\\le \\operatorname{NormedAddGroupHomOpNorm}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SeminormedAddCommGroup}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{IsNormedAddGroupHom}(z),\\ 0\\le \\operatorname{NormedAddGroupHomOpNorm}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceWZ3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (M : Type) [inst : SeminormedAddCommGroup M] (N : Type) [inst_1 : SeminormedAddCommGroup N] (f : M → N),\n  (∃ ψ, ⇑ψ = f) → 0 ≤ Leanify.Types.XAt f (fun ψ => ψ.opNorm) 0",
+   "∀ (M : Type) [inst : SeminormedAddCommGroup M] (N : Type) [inst_1 : SeminormedAddCommGroup N] (f : M → N),\n  (∃ ψ, ⇑ψ = f) → 0 ≤ XAt f (fun ψ => ψ.opNorm) 0",
    "justification": "GapDeviceWZ3.Proofs.proof9",
    "index": 9,
    "hypothesesOf": 9,
@@ -707,7 +707,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y,\\ \\operatorname{IsSelfAdjoint}(z)(s)\\Rightarrow \\operatorname{IsPairSelfAdjoint}(z)(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y\\text{ with }\\operatorname{IsSelfAdjoint}(z)(s),\\ \\operatorname{IsPairSelfAdjoint}(z)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -729,7 +729,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y,\\ \\operatorname{IsSkewAdjoint}(z)(s)\\Rightarrow \\operatorname{IsSkewAdjoint}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y\\text{ with }\\operatorname{IsSkewAdjoint}(z)(s),\\ \\operatorname{IsSkewAdjoint}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -752,7 +752,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y\\to X,\\ \\operatorname{BilinFormEquivalent}(s)(z)\\Rightarrow \\operatorname{BilinFormEquivalent}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y\\to X\\text{ with }\\operatorname{BilinFormEquivalent}(s)(z),\\ \\operatorname{BilinFormEquivalent}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -775,7 +775,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow (\\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\operatorname{PairNondegenerate}(z)\\land \\operatorname{Linear}(s)\\Rightarrow (p\\in Y\\,[\\operatorname{PairNondegenerate}(z)\\land \\operatorname{Linear}(s)]\\mapsto \\operatorname{LeftAdjointOfNondegenerate}(s)(z)(p))(t)=(p\\in Y\\,[\\operatorname{PairNondegenerate}(z)\\land \\operatorname{Linear}(s)]\\mapsto \\operatorname{LeftAdjointOfNondegenerate}(s)(z)(p))(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{Module.Finite}(X)(Y)\\Rightarrow \\forall z\\in Y\\to Y\\to X,\\ \\forall s\\in Y\\to Y,\\ \\forall t\\in Y,\\ \\operatorname{PairNondegenerate}(z)\\land \\operatorname{Linear}(s)\\Rightarrow (p\\in Y\\,[\\operatorname{PairNondegenerate}(z)\\land \\operatorname{Linear}(s)]\\mapsto \\operatorname{LeftAdjointOfNondegenerate}(s)(z)(p))(t)=(p\\in Y\\,[\\operatorname{PairNondegenerate}(z)\\land \\operatorname{Linear}(s)]\\mapsto \\operatorname{LeftAdjointOfNondegenerate}(s)(z)(p))(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -783,7 +783,7 @@
    "meaningful":
    "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] [Module.Finite K V]\n  (z : V → V → K) (s : V → V) (t : V),\n  (∃ β, (fun u w => (β u) w) = z ∧ β.Nondegenerate) ∧ IsLinearMap K s →\n    ((∃ β, (fun u w => (β u) w) = z ∧ β.Nondegenerate) ∧ IsLinearMap K s) ∧\n      (∃ β, (fun u w => (β u) w) = z ∧ β.Nondegenerate) ∧ IsLinearMap K s",
    "lean":
-   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] [inst_3 : Module.Finite K V]\n  (B : V → V → K) (f : V → V) (x : V),\n  (∃ β, (fun u w => (β u) w) = B ∧ β.Nondegenerate) ∧ IsLinearMap K f →\n    (if h : ∃ β, (fun u w => (β u) w) = B ∧ β.Nondegenerate then\n        Leanify.Types.XAt f (fun φ => (h.choose.leftAdjointOfNondegenerate ⋯ φ) x) 0\n      else 0) =\n      if h : ∃ β, (fun u w => (β u) w) = B ∧ β.Nondegenerate then\n        Leanify.Types.XAt f (fun φ => (h.choose.leftAdjointOfNondegenerate ⋯ φ) x) 0\n      else 0",
+   "∀ (K : Type) [inst : Field K] (V : Type) [inst_1 : AddCommGroup V] [inst_2 : Module K V] [inst_3 : Module.Finite K V]\n  (B : V → V → K) (f : V → V) (x : V),\n  (∃ β, (fun u w => (β u) w) = B ∧ β.Nondegenerate) ∧ IsLinearMap K f →\n    (if h : ∃ β, (fun u w => (β u) w) = B ∧ β.Nondegenerate then\n        XAt f (fun φ => (h.choose.leftAdjointOfNondegenerate ⋯ φ) x) 0\n      else 0) =\n      if h : ∃ β, (fun u w => (β u) w) = B ∧ β.Nondegenerate then\n        XAt f (fun φ => (h.choose.leftAdjointOfNondegenerate ⋯ φ) x) 0\n      else 0",
    "justification": "GapDeviceWZ3.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 13,
@@ -798,7 +798,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\forall z\\in X,\\ \\operatorname{Monotone}(y)\\land z\\le y(z)\\Rightarrow \\operatorname{OrderHomNextFixed}(y)(z)=\\operatorname{OrderHomNextFixed}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\to X,\\ \\forall z\\in X\\text{ with }\\operatorname{Monotone}(y)\\land z\\le y(z),\\ \\operatorname{OrderHomNextFixed}(y)(z)=\\operatorname{OrderHomNextFixed}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -821,7 +821,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in X\\to X,\\ \\forall z\\in X,\\ \\operatorname{Monotone}(y)\\land y(z)\\le z\\Rightarrow \\operatorname{OrderHomPrevFixed}(y)(z)=\\operatorname{OrderHomPrevFixed}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in X\\to X,\\ \\forall z\\in X\\text{ with }\\operatorname{Monotone}(y)\\land y(z)\\le z,\\ \\operatorname{OrderHomPrevFixed}(y)(z)=\\operatorname{OrderHomPrevFixed}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -845,7 +845,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in \\mathbb{R},\\ 0\\le z\\land z\\le 1\\Rightarrow \\operatorname{continuous}(x)\\text{ on }\\{s:0\\le s\\land s\\le 1\\}\\Rightarrow \\operatorname{BernsteinApproximation}(y)(x)(z)=\\operatorname{BernsteinApproximation}(y)(x)(z))",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in \\mathbb{R}\\text{ with }0\\le z\\land z\\le 1,\\ \\operatorname{continuous}(x)\\text{ on }\\{s:0\\le s\\land s\\le 1\\}\\Rightarrow \\operatorname{BernsteinApproximation}(y)(x)(z)=\\operatorname{BernsteinApproximation}(y)(x)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -869,7 +869,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall z\\in \\mathbb{R},\\ \\operatorname{PosConvolvable}(y)(z)(x)\\Rightarrow (a\\in \\mathbb{R}\\,[\\operatorname{PosConvolvable}(y)(a)(x)]\\mapsto \\operatorname{PosConvolution}(x)(y)(a))(z)=(a\\in \\mathbb{R}\\,[\\operatorname{PosConvolvable}(y)(a)(x)]\\mapsto \\operatorname{PosConvolution}(x)(y)(a))(z)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall y\\in \\mathbb{R}\\to \\mathbb{R},\\ \\forall z\\in \\mathbb{R}\\text{ with }\\operatorname{PosConvolvable}(y)(z)(x),\\ (a\\in \\mathbb{R}\\,[\\operatorname{PosConvolvable}(y)(a)(x)]\\mapsto \\operatorname{PosConvolution}(x)(y)(a))(z)=(a\\in \\mathbb{R}\\,[\\operatorname{PosConvolvable}(y)(a)(x)]\\mapsto \\operatorname{PosConvolution}(x)(y)(a))(z)",
    "rank": 0,
    "premises": [],
    "note": "",

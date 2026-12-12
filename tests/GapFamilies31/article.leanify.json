@@ -692,7 +692,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapFamilies31",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapFamilies31.Proofs",
  "definitions": [],
  "claims":
@@ -704,7 +704,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{SummableUniformly}(s)\\Rightarrow \\operatorname{SummableUniformly}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{SummableUniformly}(s),\\ \\operatorname{SummableUniformly}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -726,7 +726,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{SummableLocallyUniformly}(s)\\Rightarrow \\operatorname{SummableLocallyUniformly}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{SummableLocallyUniformly}(s),\\ \\operatorname{SummableLocallyUniformly}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -748,7 +748,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{MultipliableUniformly}(s)\\Rightarrow \\operatorname{MultipliableUniformly}(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{MultipliableUniformly}(s),\\ \\operatorname{MultipliableUniformly}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -770,7 +770,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow (\\forall s\\in X\\to Y\\to Z,\\ \\operatorname{MultipliableLocallyUniformly}(s)\\Rightarrow \\operatorname{MultipliableLocallyUniformly}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedField}(Z)\\Rightarrow \\forall s\\in X\\to Y\\to Z\\text{ with }\\operatorname{MultipliableLocallyUniformly}(s),\\ \\operatorname{MultipliableLocallyUniformly}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -792,7 +792,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ \\operatorname{IsCompactOpenCovered}(s)(t)\\Rightarrow \\operatorname{IsCompactOpenCovered}(s)(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsCompactOpenCovered}(s)(t),\\ \\operatorname{IsCompactOpenCovered}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -814,7 +814,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ \\forall q\\in X,\\ q=\\operatorname{hittingBtwn}(s)(t)(a)(b)(p)\\Rightarrow q=q)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{ConditionallyCompleteLinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Y\\to Z,\\ \\forall t\\in Z\\to \\mathrm{Prop},\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ \\forall q\\in X\\text{ with }q=\\operatorname{hittingBtwn}(s)(t)(a)(b)(p),\\ q=q",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -836,7 +836,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedCommRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{HasEval}(z)\\Rightarrow \\operatorname{HasEval}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedCommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{HasEval}(z),\\ \\operatorname{HasEval}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -858,7 +858,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{NonTorsionWeight}(z)\\Rightarrow \\operatorname{NonTorsionWeight}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{NonTorsionWeight}(z),\\ \\operatorname{NonTorsionWeight}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -880,7 +880,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow (\\forall s\\in X\\to Z,\\ \\operatorname{Maximal}(s)\\Rightarrow \\operatorname{LinearIndependent}(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Field}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Z)\\land \\operatorname{Module}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z\\text{ with }\\operatorname{Maximal}(s),\\ \\operatorname{LinearIndependent}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -902,7 +902,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow (\\forall s\\in X\\to Z,\\ \\forall t\\in Y,\\ t=\\operatorname{discr}(s)\\Rightarrow t=t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z,\\ \\forall t\\in Y\\text{ with }t=\\operatorname{discr}(s),\\ t=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -925,7 +925,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow (\\forall s\\in X\\to Z,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in Y,\\ b=\\operatorname{traceMatrix}(s)(t)(a)\\Rightarrow b=b)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Z)\\land \\operatorname{Algebra}(Y)(Z)\\Rightarrow \\forall s\\in X\\to Z,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in Y\\text{ with }b=\\operatorname{traceMatrix}(s)(t)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -948,7 +948,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y,\\ \\operatorname{Lex}(z)(s)\\Rightarrow \\operatorname{Lex}(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{Lex}(z)(s),\\ \\operatorname{Lex}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -971,7 +971,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Z,\\ b=\\operatorname{mapDomain}(s)(t)(a)\\Rightarrow b=b)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\forall a\\in Y,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{mapDomain}(s)(t)(a),\\ b=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -993,7 +993,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ a=\\operatorname{shift}(z)(s)(t)\\Rightarrow a=a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddMonoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{shift}(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1015,7 +1015,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ a=\\operatorname{mulShift}(z)(s)(t)\\Rightarrow a=a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in Y\\text{ with }a=\\operatorname{mulShift}(z)(s)(t),\\ a=a",
    "rank": 0,
    "premises": [],
    "note": "",

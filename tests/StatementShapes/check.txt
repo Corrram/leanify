@@ -1,17 +1,17 @@
 tests/StatementShapes/article.tex:19:27: info: claim 0: \forall x\in \mathbb{R},\ 0\le x\Leftrightarrow \lvert x\rvert=x
-tests/StatementShapes/article.tex:23:24: info: claim 1: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\Rightarrow (1\le x\Leftrightarrow 0<x)
-tests/StatementShapes/article.tex:23:24: info: claim 2: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\Rightarrow (0<x\Leftrightarrow 0\le x-1)
-tests/StatementShapes/article.tex:29:38: info: claim 3: \forall x\in \mathbb{R},\ 1<x\Rightarrow 1<{x}^{2}
-tests/StatementShapes/article.tex:29:38: info: claim 4: \forall x\in \mathbb{R},\ 1<x\Rightarrow x<{x}^{3}
-tests/StatementShapes/article.tex:33:41: info: claim 5: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land x<y\Rightarrow x+1\le y)
-tests/StatementShapes/article.tex:33:41: info: claim 6: \forall x\in \mathbb{R},\ x\in \mathbb{Z}\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{Z}\land x<y\Rightarrow 1\le y-x)
-tests/StatementShapes/article.tex:41:106: info: claim 7: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall z\in \mathbb{R},\ {z}^{2}\le x(z))\Rightarrow 1\le x(1)
-tests/StatementShapes/article.tex:45:87: info: claim 8: \forall x\in \mathbb{R}\to \mathbb{R},\ \operatorname{continuous}(x)\text{ on }\{s:\top\}\land x(0)=1\Rightarrow x(0)+x(0)=2
-tests/StatementShapes/article.tex:54:1: info: claim 9: \operatorname{bounded}((x\in \mathbb{R}\mapsto \begin{cases}\frac{1}{x+1}&x\in \mathbb{N}\\0&\text{otherwise}\end{cases}))\text{ on }\{x:x\in \mathbb{N}\}
-tests/StatementShapes/article.tex:58:1: info: claim 10: \operatorname{nonincreasing}((x\in \mathbb{R}\mapsto \begin{cases}\frac{1}{{2}^{x}}&x\in \mathbb{N}\\0&\text{otherwise}\end{cases}))\text{ on }\{x:x\in \mathbb{N}\}
-tests/StatementShapes/article.tex:64:90: info: claim 11: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ \neg (s\in \mathbb{Z}\land 0\le s)\Rightarrow x(s)=0)\land (\forall s\in \mathbb{R},\ s\in \mathbb{N}\Rightarrow 1\le x(s))\Rightarrow (\forall y\in \mathbb{R},\ y\in \mathbb{N}\Rightarrow x(y)\le {x(y)}^{2})
-tests/StatementShapes/article.tex:70:92: info: claim 12: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ \neg (s\in \mathbb{Z}\land 0\le s)\Rightarrow x(s)=0)\land (\operatorname{nondecreasing}(x)\text{ on }\{t:t\in \mathbb{N}\}\lor \operatorname{nonincreasing}(x)\text{ on }\{t:t\in \mathbb{N}\})\Rightarrow \operatorname{nondecreasing}(x)\text{ on }\{y:y\in \mathbb{N}\}\lor \operatorname{nonincreasing}(x)\text{ on }\{y:y\in \mathbb{N}\}
-tests/StatementShapes/article.tex:74:72: info: claim 13: \forall x\in \mathbb{R}\to \mathbb{R},\ (\forall s\in \mathbb{R},\ \neg (s\in \mathbb{Z}\land 0\le s)\Rightarrow x(s)=0)\land (\forall s\in \mathbb{R},\ s\in \mathbb{N}\Rightarrow s\le x(s))\Rightarrow (\forall y\in \mathbb{R},\ \top\Rightarrow (\exists z\in \mathbb{R},\ (z\in \mathbb{N}\land z\in \mathbb{N})\land y\le z))\land (\forall y\in \mathbb{R},\ \exists z\in \mathbb{R},\ \top\land (\forall s\in \mathbb{R},\ (s\in \mathbb{N}\land s\in \mathbb{N})\land z\le s\Rightarrow y<x(s)))
+tests/StatementShapes/article.tex:23:24: info: claim 1: \forall x\in \mathbb{Z},\ 1\le x\Leftrightarrow 0<x
+tests/StatementShapes/article.tex:23:24: info: claim 2: \forall x\in \mathbb{Z},\ 0<x\Leftrightarrow 0\le x-1
+tests/StatementShapes/article.tex:29:38: info: claim 3: \forall x\in \mathbb{R}\text{ with }1<x,\ 1<{x}^{2}
+tests/StatementShapes/article.tex:29:38: info: claim 4: \forall x\in \mathbb{R}\text{ with }1<x,\ x<{x}^{3}
+tests/StatementShapes/article.tex:33:41: info: claim 5: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land x<y,\ x+1\le y
+tests/StatementShapes/article.tex:33:41: info: claim 6: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{R}\text{ with }y\in \mathbb{Z}\land x<y,\ 1\le y-x
+tests/StatementShapes/article.tex:41:106: info: claim 7: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall y\in \mathbb{R},\ {y}^{2}\le x(y)),\ 1\le x(1)
+tests/StatementShapes/article.tex:45:87: info: claim 8: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }\operatorname{continuous}(x)\text{ on }\{z:\top\}\land x(0)=1,\ x(0)+x(0)=2
+tests/StatementShapes/article.tex:54:1: info: claim 9: \operatorname{bounded}((x\mapsto \begin{cases}\frac{1}{x+1}&x\in \mathbb{N}\\0&\text{otherwise}\end{cases}))\text{ on }\{x:x\in \mathbb{N}\}
+tests/StatementShapes/article.tex:58:1: info: claim 10: \operatorname{nonincreasing}((x\mapsto \begin{cases}\frac{1}{{2}^{x}}&x\in \mathbb{N}\\0&\text{otherwise}\end{cases}))\text{ on }\{x:x\in \mathbb{N}\}
+tests/StatementShapes/article.tex:64:90: info: claim 11: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }\neg (z\in \mathbb{Z}\land 0\le z),\ x(z)=0)\land (\forall z\in \mathbb{N},\ 1\le x(z)),\ \forall y\in \mathbb{N},\ x(y)\le {x(y)}^{2}
+tests/StatementShapes/article.tex:70:92: info: claim 12: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }\neg (z\in \mathbb{Z}\land 0\le z),\ x(z)=0)\land (\operatorname{nondecreasing}(x)\text{ on }\{s:s\in \mathbb{N}\}\lor \operatorname{nonincreasing}(x)\text{ on }\{s:s\in \mathbb{N}\}),\ \operatorname{nondecreasing}(x)\text{ on }\{y:y\in \mathbb{N}\}\lor \operatorname{nonincreasing}(x)\text{ on }\{y:y\in \mathbb{N}\}
+tests/StatementShapes/article.tex:74:72: info: claim 13: \forall x\in \mathbb{R}\to \mathbb{R}\text{ with }(\forall z\in \mathbb{R}\text{ with }\neg (z\in \mathbb{Z}\land 0\le z),\ x(z)=0)\land (\forall z\in \mathbb{N},\ z\le x(z)),\ (\forall y\in \mathbb{R},\ \top\Rightarrow (\exists z\in \mathbb{R},\ (z\in \mathbb{N}\land z\in \mathbb{N})\land y\le z))\land (\forall y\in \mathbb{R},\ \exists z\in \mathbb{R},\ \top\land (\forall s\in \mathbb{N}\text{ with }s\in \mathbb{N}\land z\le s,\ y<x(s)))
 tests/StatementShapes/article.tex: 0 definitions, 14 claims
   results: 20 compiled, 0 failed, 0 prose (of 20)
   all: 20 compiled, 0 failed, 0 prose (of 20)

@@ -640,7 +640,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapSortS3.Proofs",
  "definitions": [],
  "claims":
@@ -652,7 +652,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{card}(\\operatorname{Multiset.zero}((y\\in X\\mapsto \\top)))=0",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{card}(\\operatorname{Multiset.zero}(y\\mapsto \\top))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -694,7 +694,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{Multiset.count}(z)(y)\\Rightarrow (\\operatorname{mem}(y)(z)\\Leftrightarrow 0<s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{Multiset.count}(z)(y),\\ \\operatorname{mem}(y)(z)\\Leftrightarrow 0<s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -716,7 +716,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{card}(y)\\Rightarrow \\operatorname{card}(\\operatorname{Multiset.cons}(y)(z))=s+1",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{card}(y),\\ \\operatorname{card}(\\operatorname{Multiset.cons}(y)(z))=s+1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -737,7 +737,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{Multiset.count}(z)(y)\\Rightarrow \\operatorname{Multiset.Nodup}(y)\\Rightarrow s\\le 1",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{Multiset.count}(z)(y),\\ \\operatorname{Multiset.Nodup}(y)\\Rightarrow s\\le 1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -760,7 +760,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\land \\operatorname{NormalizationMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ y=1\\Rightarrow \\operatorname{card}(\\operatorname{normalizedFactors}(y))=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\land \\operatorname{NormalizationMonoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=1,\\ \\operatorname{card}(\\operatorname{normalizedFactors}(y))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -803,7 +803,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in \\operatorname{Multiset}(X),\\ z=\\operatorname{Multiset.dedup}(y)\\Rightarrow \\operatorname{Multiset.Nodup}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in \\operatorname{Multiset}(X)\\text{ with }z=\\operatorname{Multiset.dedup}(y),\\ \\operatorname{Multiset.Nodup}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -824,7 +824,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow \\operatorname{card}(\\operatorname{Multiset.replicate}(z)(y))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\operatorname{card}(\\operatorname{Multiset.replicate}(z)(y))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -845,7 +845,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ y=0\\Rightarrow \\operatorname{card}(\\operatorname{UniqueFactorizationMonoid.factors}(y))=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{IsDomain}(X)\\land \\operatorname{UniqueFactorizationMonoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=0,\\ \\operatorname{card}(\\operatorname{UniqueFactorizationMonoid.factors}(y))=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -867,7 +867,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R},\\ s=\\operatorname{Multiset.countP}(z)(y)\\Rightarrow s\\le \\operatorname{card}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\text{ with }s=\\operatorname{Multiset.countP}(z)(y),\\ s\\le \\operatorname{card}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -889,7 +889,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{Multiset}(X),\\ s=\\operatorname{Multiset.ndinsert}(z)(y)\\Rightarrow \\operatorname{mem}(s)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{Multiset}(X)\\text{ with }s=\\operatorname{Multiset.ndinsert}(z)(y),\\ \\operatorname{mem}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -953,7 +953,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ z=\\operatorname{Multiset.esymm}(y)(0)\\Rightarrow z=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X\\text{ with }z=\\operatorname{Multiset.esymm}(y)(0),\\ z=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -974,7 +974,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{NormalizedGCDMonoid}(X)\\Rightarrow (\\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ z=\\operatorname{Multiset.gcd}(y)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{mem}(y)(s)\\Rightarrow z\\mid s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{NormalizedGCDMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X\\text{ with }z=\\operatorname{Multiset.gcd}(y),\\ \\forall s\\in X\\text{ with }\\operatorname{mem}(y)(s),\\ z\\mid s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -996,7 +996,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{NormalizedGCDMonoid}(X)\\Rightarrow (\\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ z=\\operatorname{Multiset.lcm}(y)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{mem}(y)(s)\\Rightarrow s\\mid z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\land \\operatorname{NormalizedGCDMonoid}(X)\\Rightarrow \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X\\text{ with }z=\\operatorname{Multiset.lcm}(y),\\ \\forall s\\in X\\text{ with }\\operatorname{mem}(y)(s),\\ s\\mid z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1018,7 +1018,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ z=\\operatorname{Multiset.sup}(y)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{mem}(y)(s)\\Rightarrow s\\le z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X\\text{ with }z=\\operatorname{Multiset.sup}(y),\\ \\forall s\\in X\\text{ with }\\operatorname{mem}(y)(s),\\ s\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1040,7 +1040,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow (\\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X,\\ z=\\operatorname{Multiset.inf}(y)\\Rightarrow (\\forall s\\in X,\\ \\operatorname{mem}(y)(s)\\Rightarrow z\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CompleteLattice}(X)\\Rightarrow \\forall y\\in \\operatorname{Multiset}(X),\\ \\forall z\\in X\\text{ with }z=\\operatorname{Multiset.inf}(y),\\ \\forall s\\in X\\text{ with }\\operatorname{mem}(y)(s),\\ z\\le s",
    "rank": 0,
    "premises": [],
    "note": "",

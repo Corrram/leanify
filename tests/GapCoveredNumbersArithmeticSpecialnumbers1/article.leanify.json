@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCoveredNumbersArithmeticSpecialnumbers1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredNumbersArithmeticSpecialnumbers1.Proofs",
  "definitions": [],
  "claims":
@@ -145,7 +145,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y={2}^{{2}^{x}}+1\\Rightarrow y=y)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y={2}^{{2}^{x}}+1,\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -166,7 +166,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 1\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y={2}^{x}-1\\Rightarrow y=y)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 1\\le x,\\ \\forall y\\in \\mathbb{R}\\text{ with }y={2}^{x}-1,\\ y=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -210,7 +210,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow \\neg (\\exists z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x=z\\,z)\\Rightarrow \\neg (\\exists z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x=z\\,z)",
+   "\\forall x\\in \\mathbb{R}\\text{ with }x\\in \\mathbb{Z}\\land 0\\le x,\\ \\neg (\\exists z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x=z\\,z)\\Rightarrow \\neg (\\exists z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x=z\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -233,7 +233,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\Rightarrow y\\in \\mathbb{Z}\\land x\\in \\mathbb{Z}\\land (\\exists z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x=y\\,z)\\Rightarrow y\\in \\mathbb{Z}\\land x\\in \\mathbb{Z}\\land (\\exists z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x=y\\,z))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall y\\in \\mathbb{Z},\\ y\\in \\mathbb{Z}\\land x\\in \\mathbb{Z}\\land (\\exists z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x=y\\,z)\\Rightarrow y\\in \\mathbb{Z}\\land x\\in \\mathbb{Z}\\land (\\exists z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land x=y\\,z)",
    "rank": 0,
    "premises": [],
    "note": "",

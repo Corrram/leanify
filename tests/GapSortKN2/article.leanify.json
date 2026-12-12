@@ -445,7 +445,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapSortKN2",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapSortKN2.Proofs",
  "definitions": [],
  "claims":
@@ -457,7 +457,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\operatorname{SimpleGraph.edgeSet}(y)(\\operatorname{Sym2.mk}(z)(s))\\Rightarrow \\neg (z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }\\operatorname{SimpleGraph.edgeSet}(y)(\\operatorname{Sym2.mk}(z)(s)),\\ \\neg (z=s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -478,7 +478,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{Sym2}(X)\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{Sym2}(X),\\ \\operatorname{SimpleGraph.edgeSet}(\\operatorname{SimpleGraph.deleteEdges}(y)(z))(s)\\Rightarrow \\operatorname{SimpleGraph.edgeSet}(y)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{Sym2}(X)\\to \\mathrm{Prop},\\ \\forall s\\in \\operatorname{Sym2}(X)\\text{ with }\\operatorname{SimpleGraph.edgeSet}(\\operatorname{SimpleGraph.deleteEdges}(y)(z))(s),\\ \\operatorname{SimpleGraph.edgeSet}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -500,7 +500,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{Sym2}(X),\\ \\operatorname{SimpleGraph.incidenceSet}(z)(y)(s)\\Rightarrow \\operatorname{SimpleGraph.edgeSet}(y)(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{Sym2}(X)\\text{ with }\\operatorname{SimpleGraph.incidenceSet}(z)(y)(s),\\ \\operatorname{SimpleGraph.edgeSet}(y)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -521,7 +521,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Sym2}(X)\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{Sym2}(X),\\ \\operatorname{SimpleGraph.edgeSet}(\\operatorname{SimpleGraph.fromEdgeSet}(y))(z)\\Rightarrow y(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{Sym2}(X)\\to \\mathrm{Prop},\\ \\forall z\\in \\operatorname{Sym2}(X)\\text{ with }\\operatorname{SimpleGraph.edgeSet}(\\operatorname{SimpleGraph.fromEdgeSet}(y))(z),\\ y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -542,7 +542,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{Sym2}(X),\\ \\operatorname{SimpleGraph.IsBridge}(z)(y)\\Rightarrow \\neg \\operatorname{Sym2.IsDiag}(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{SimpleGraph}(X),\\ \\forall z\\in \\operatorname{Sym2}(X)\\text{ with }\\operatorname{SimpleGraph.IsBridge}(z)(y),\\ \\neg \\operatorname{Sym2.IsDiag}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -563,7 +563,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\le z\\Rightarrow \\operatorname{WithTop.some}(y)\\le \\operatorname{WithTop.some}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\le z,\\ \\operatorname{WithTop.some}(y)\\le \\operatorname{WithTop.some}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -584,7 +584,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{WithTop.some}(y)<\\operatorname{WithTop.top}((z\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{WithTop.some}(y)<\\operatorname{WithTop.top}(z\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -605,7 +605,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y<z\\Rightarrow \\operatorname{WithBot.some}(y)<\\operatorname{WithBot.some}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y<z,\\ \\operatorname{WithBot.some}(y)<\\operatorname{WithBot.some}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -626,7 +626,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in \\operatorname{WithBot}(X),\\ \\operatorname{WithBot.bottom}((z\\in X\\mapsto \\top))\\le y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in \\operatorname{WithBot}(X),\\ \\operatorname{WithBot.bottom}(z\\mapsto \\top)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -647,7 +647,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{WithTop}(X),\\ s=\\operatorname{WithTop.some}(y)\\Rightarrow \\operatorname{WithTop.untopD}(s)(z)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{WithTop}(X)\\text{ with }s=\\operatorname{WithTop.some}(y),\\ \\operatorname{WithTop.untopD}(s)(z)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -668,7 +668,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in \\operatorname{WithBot}(X),\\ z=\\operatorname{WithBot.bottom}((s\\in X\\mapsto \\top))\\Rightarrow \\operatorname{WithBot.unbotD}(z)(y)=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in \\operatorname{WithBot}(X)\\text{ with }z=\\operatorname{WithBot.bottom}(s\\mapsto \\top),\\ \\operatorname{WithBot.unbotD}(z)(y)=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -689,7 +689,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{WithTop}(X),\\ t=\\operatorname{WithTop.some}(s)\\Rightarrow \\operatorname{WithTop.map}(t)(z)=\\operatorname{WithTop.some}(z(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{WithTop}(X)\\text{ with }t=\\operatorname{WithTop.some}(s),\\ \\operatorname{WithTop.map}(t)(z)=\\operatorname{WithTop.some}(z(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -710,7 +710,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{WithBot}(X),\\ s=\\operatorname{WithBot.bottom}((t\\in X\\mapsto \\top))\\Rightarrow \\operatorname{WithBot.map}(s)(z)=\\operatorname{WithBot.bottom}((t\\in Y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in \\operatorname{WithBot}(X)\\text{ with }s=\\operatorname{WithBot.bottom}(t\\mapsto \\top),\\ \\operatorname{WithBot.map}(s)(z)=\\operatorname{WithBot.bottom}(t\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -731,7 +731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow \\operatorname{WithBot.some}(z)\\le \\operatorname{Finset.max}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{WithBot.some}(z)\\le \\operatorname{Finset.max}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -753,7 +753,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow (\\forall z\\in X,\\ y(z)\\Rightarrow \\operatorname{Finset.min}(y)\\le \\operatorname{WithTop.some}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\forall z\\in X\\text{ with }y(z),\\ \\operatorname{Finset.min}(y)\\le \\operatorname{WithTop.some}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -775,7 +775,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\operatorname{mem}(y)(z)\\Rightarrow \\operatorname{WithBot.some}(z)\\le \\operatorname{List.maximum}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{mem}(y)(z),\\ \\operatorname{WithBot.some}(z)\\le \\operatorname{List.maximum}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -796,7 +796,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow (\\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X,\\ \\operatorname{mem}(y)(z)\\Rightarrow \\operatorname{List.minimum}(y)\\le \\operatorname{WithTop.some}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{LinearOrder}(X)\\Rightarrow \\forall y\\in \\operatorname{List}(X),\\ \\forall z\\in X\\text{ with }\\operatorname{mem}(y)(z),\\ \\operatorname{List.minimum}(y)\\le \\operatorname{WithTop.some}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

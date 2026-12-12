@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCoveredRealfunctions1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredRealfunctions1.Proofs",
  "definitions": [],
  "claims":
@@ -88,7 +88,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0<x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow \\cos(\\frac{y\\,\\pi}{x})=\\cos(\\frac{y\\,\\pi}{x}))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0<x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ \\cos(\\frac{y\\,\\pi}{x})=\\cos(\\frac{y\\,\\pi}{x})",
    "rank": 0,
    "premises": [],
    "note": "",

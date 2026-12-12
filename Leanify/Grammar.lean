@@ -2939,6 +2939,27 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
         (List.range upTo.length).any fun i => (kw [w!"if", w!"and", w!"only", w!"if"] (upTo.drop i)).isSome
       -- (`$φ$ iff $ψ$ and $χ$ iff $ω$`: two equivalences, as before)
       let (q, r2) ← if iffAhead r2 then formula r1 else some (q, r2)
+      -- (`$a>0$ if and only if $b>0$, $c>0$, and $d>0$`: a list of statements, with commas and
+      -- `and` before the last, is the second side)
+      let isStmt (m : MT) : Bool := match m with
+        | .chain _ (_ :: _) | .lor _ _ | .land _ _ | .lnot _ | .quant _ _ _ _ => true
+        | _ => false
+      let lastItem (acc : MT) (r3 : List Chunk) : Option (MT × List Chunk) := do
+        let (m2, r4) ← formula r3
+        if isStmt m2 then some (.land acc m2, r4) else none
+      let rec items : Nat → MT → List Chunk → Option (MT × List Chunk)
+        | 0, _, _ => none
+        | g + 1, acc, r => do
+          let (m, r') ← formula r
+          if !isStmt m then none
+          let acc := MT.land acc m
+          match punct 44 r' with
+          | some r'' => match kw [w!"and"] r'' with
+            | some r3 => lastItem acc r3
+            | none => items g acc r''
+          | none => (kw [w!"and"] r') >>= lastItem acc
+      let (q, r2) := if iffAhead r2 || !isStmt q then (q, r2) else
+        ((punct 44 r2 >>= items 8 q).getD (q, r2))
       -- (a clause in words after `and` or `or`, `… and $y$ is positive`: read with the clauses
       -- of the second side, by `clause0`)
       if !iffAhead r2 && ((kw [w!"and"] r2).isSome || (kw [w!"or"] r2).isSome) then none
@@ -2950,6 +2971,31 @@ def clause1 (cs : List Chunk) (strictAdj : Bool := false) : Option (Clause × Li
       let vs := trailingVars r2
       if vs.isEmpty || vs.any named then some (Clause.iff p q, r2)
       else
+        -- (`… if and only if $f(0)=2$ and $f(i)=1$ for every integer $i$ with …`: the words bind
+        -- the last formulas of the second side that name their object, not one before them
+        -- that does not)
+        let rec landList : Nat → MT → List MT
+          | 0, m => [m]
+          | g + 1, .land a b => landList g a ++ [b]
+          | _, m => [m]
+        let rec splitAnd : List Chunk → List Chunk → List (List Chunk)
+          | [], acc => [acc.reverse]
+          | c :: cs', acc => match c with
+            | .w w => if w == w!"and" then acc.reverse :: splitAnd cs' [] else splitAnd cs' (c :: acc)
+            | _ => splitAnd cs' (c :: acc)
+        let qs := landList 8 q
+        let spans := splitAnd (r1.take (r1.length - r2.length)) []
+        let namesV (cs' : List Chunk) : Bool := cs'.any fun c => match c with
+          | .m ts | .d ts _ => vs.any fun v => ts.contains (.id v)
+          | _ => false
+        let k := spans.length - (spans.reverse.takeWhile namesV).length
+        let joinL (ms : List MT) : MT := match ms with
+          | m :: more => more.foldl MT.land m
+          | [] => q
+        if qs.length == spans.length && 0 < k && k < qs.length then
+          let (q', r3) := everyNPAfter (.fact (joinL (qs.drop k))) r2
+          some (Clause.iffC (.fact p) (.both [.fact (joinL (qs.take k)), q']), r3)
+        else
         let (q', r3) := everyNPAfter (.fact q) r2
         some (Clause.iffC (.fact p) q', r3)) with
   | some res => some res
@@ -4358,7 +4404,27 @@ def clause0 (cs : List Chunk) : Option (Clause × List Chunk) :=
       | .m ts | .d ts _ => ts.contains (.id v)
       | _ => false
     let vs := trailingVars r2
-    let (q, r2) := if vs.isEmpty || vs.any named then (q, r2) else everyNPAfter q r2
+    -- (`… if and only if $f(0)=2$ and $f(i)=1$ for every integer $i$ with $2\le i\le n$`: the
+    -- phrase binds the last clauses of the second side that name its object, not a clause
+    -- before them that does not, as after a clause of its own)
+    let rec splitAnd : List Chunk → List Chunk → List (List Chunk)
+      | [], acc => [acc.reverse]
+      | c :: cs', acc => match c with
+        | .w w => if w == w!"and" then acc.reverse :: splitAnd cs' [] else splitAnd cs' (c :: acc)
+        | _ => splitAnd cs' (c :: acc)
+    let conjs : List (List Chunk) := splitAnd (rest.take (rest.length - r2.length)) []
+    let namesV (cs' : List Chunk) : Bool := cs'.any fun c => match c with
+      | .m ts | .d ts _ => vs.any fun v => ts.contains (.id v)
+      | _ => false
+    let k := conjs.length - (conjs.reverse.takeWhile namesV).length
+    let (q, r2) := if vs.isEmpty || vs.any named then (q, r2) else
+      match q with
+      | .both qs =>
+        if qs.length == conjs.length && 0 < k && k < qs.length then
+          let (q2, r3) := everyNPAfter (match qs.drop k with | [q1] => q1 | qs' => .both qs') r2
+          (Clause.both (qs.take k ++ [q2]), r3)
+        else everyNPAfter q r2
+      | _ => everyNPAfter q r2
     -- (`$x\le y$ or $y\le x$ for all $x,y\in A$`: the binder that the last formula ends with
     -- binds a letter of the first side too, so it is the binder of both)
     match lastScope 8 q with
@@ -7094,22 +7160,47 @@ def lettersSent (cs : List Chunk) : Option Sent := do
 
 /-- `CLAUSE [and CLAUSE]`, `CLAUSE, and that CLAUSE`: the hypotheses of an assumption or
 of the heading of a case. -/
-def hypClauses : Nat → List Chunk → List Clause → Option (List Clause × List Chunk)
-  | 0, _, _ => none
-  | f + 1, cs, acc => do
+def hypClauses : Nat → List Chunk → List Clause → List (List Chunk) → Option (List Clause × List Chunk)
+  | 0, _, _, _ => none
+  | f + 1, cs, acc, spans => do
     -- (a clause that stops inside the hypothesis is no reading of it: then the hypothesis
     -- with its binders first, or an existence)
     let goesOn (r : List Chunk) : Bool := clauseEnd r || (match r with | .w w :: _ => w == w!"and" || w == w!"for" | _ => false)
     -- (each reading is made once: the kernel audit evaluates this without sharing)
-    let (h, r) ← match clause cs <|> everyIsClause cs with
+    let (h0, r0) ← match clause cs <|> everyIsClause cs with
       | some x => if goesOn x.2 then some x else (quantHyp cs <|> thereIs cs <|> some x)
       | none => quantHyp cs <|> thereIs cs
     -- (`Suppose that $f(n)=0$ for all integers $n$.`: the binders after the clause, as after a
     -- claim)
-    let (h, r) := everyNPAfter h r
+    let (h, r) := everyNPAfter h0 r0
+    -- (`Suppose that $f(b)\ge0$ and $f(b)\le1$ for every real number $b$.`: the phrase binds the
+    -- last clauses before it that name its object, as after a claim, not the last one alone,
+    -- which would leave the `b` of the first a variable of its own)
+    let phrase := r0.take (r0.length - r.length)
+    let vs : List Codes := match phrase.find? (fun c => match c with | .m _ => true | _ => false) with
+      | some (.m ts) => (ts.takeWhile fun t => match t with | .id _ | .sym 44 => true | _ => false).filterMap
+          fun t => match t with | .id v => some v | _ => none
+      | _ => []
+    let namesOf (ws : List Codes) (sp : List Chunk) : Bool := sp.any fun c => match c with
+      | .m ts | .d ts _ => ws.any fun v => ts.contains (.id v)
+      | _ => false
+    let run := (spans.takeWhile (namesOf vs)).length
+    -- (`… and $g(t)\le1$ for every $t\in[0,1]$`: the clause has taken the binder, a formula)
+    let scopedB := if !phrase.isEmpty then none else lastScope 8 h
+    let runS := match scopedB with
+      | some (bvs, _, _) => (spans.takeWhile (namesOf bvs)).length
+      | none => 0
+    let (h, acc, spans) :=
+      if !phrase.isEmpty && !vs.isEmpty && run > 0 then
+        ((everyNPAfter (Clause.both ((acc.take run).reverse ++ [h0])) r0).1, acc.drop run, spans.drop run)
+      else match scopedB with
+        | some (bvs, d, h1) =>
+          if runS == 0 then (h, acc, spans) else
+          (Clause.under (.every bvs d) (Clause.both ((acc.take runS).reverse ++ [h1])), acc.drop runS, spans.drop runS)
+        | none => (h, acc, spans)
     let more (r : List Chunk) : Option (List Chunk) := kw [w!"and", w!"that"] r <|> kw [w!"and"] r
     match more r <|> (punct 44 r >>= more) with
-    | some r' => hypClauses f r' (h :: acc)
+    | some r' => hypClauses f r' (h :: acc) (cs.take (cs.length - r.length) :: spans)
     | none => some ((h :: acc).reverse, r)
 
 /-- Words that add a hypothesis to those made before. -/
@@ -7199,7 +7290,7 @@ def supposeSent (cs : List Chunk) : Option Sent := do
   if let some (b, rest) := sigForm then
     if isEnd rest then return .suppose [] additive caseLike contra (some (.many [b]))
     let r' ← kw [w!"and"] rest
-    let (hs, r1) ← hypClauses 4 r' []
+    let (hs, r1) ← hypClauses 4 r' [] []
     if isEnd r1 then return .suppose hs additive caseLike contra (some (.many [b])) else none
   let asBinder := asBinder <|> (plural <|> singular).map Bind.hyp
   -- `Suppose that $f\colon\mathbb{R}\to\mathbb{R}$ is a continuous function with $f(0)=1$.`:
@@ -7219,7 +7310,7 @@ def supposeSent (cs : List Chunk) : Option Sent := do
     | .many [_] => none
     | _ => some (.suppose [] additive caseLike contra (some b))
   if sigFirst then if let some s := asLet () then return s
-  match hypClauses 4 r [] with
+  match hypClauses 4 r [] [] with
   | some (hs, r1) => if isEnd r1 then some (.suppose hs additive caseLike contra asBinder) else asLet ()
   | none => asLet ()
 
@@ -7285,7 +7376,7 @@ def caseHeading (cs : List Chunk) : Option Sent := do
       | .p 58 :: r' => r'
       | r' => r'
     | none => cs
-  let (hs, r1) ← hypClauses 4 r []
+  let (hs, r1) ← hypClauses 4 r [] []
   if isEnd r1 then some (.caseOf hs) else none
 
 /-- `We distinguish|consider [the following] two cases[.:]`, `There are three cases.`, `We
