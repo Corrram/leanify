@@ -1189,6 +1189,24 @@ def ensureBuiltSort (t : Ty) : M Unit := do
     if cls.isEmpty then return
     set { st with genericAt := st.genericAt ++ [t], vocab := V.instancesAt t cls }
     return
+  -- (a sort of one type of the article, the cochain complexes in a category `C`: the classes that
+  -- the vocabulary's `built class` constants give it, each where `C` has the classes that the
+  -- constant needs; the entries of one type are read at the sort with them, once)
+  if let .tapp (.tcon k) (.tvar c) := t then
+    let st ← get
+    if st.genericAt.contains t then return
+    let V := st.vocab
+    let have_ : List Ty := ((st.tyVars[c]?).map (·.2)).getD []
+    let cls : List Ty := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+      match V.consts.getD i .prop with
+      | .tapp cl (.tapp (.tcon k') (.par 0)) =>
+        if k' == k && ((V.constNeeds.lookup i).getD []).all (fun x => V.givesClass have_ (x.instPars [.tvar c])) then
+          some (.tapp cl t)
+        else none
+      | _ => none
+    if cls.isEmpty then return
+    set { st with genericAt := st.genericAt ++ [t], vocab := V.instancesAt t cls }
+    return
   let .tapp (.tapp (.tcon k) a) b := t | return
   let (.tvar _, .tvar _) := (a, b) | return
   if (← builtComposition k).isNone then return

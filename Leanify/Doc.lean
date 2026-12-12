@@ -4496,6 +4496,9 @@ def nounPhrase1Core (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         match ← theMeaningBy (fun (nvr : Noun × Option (List MTok) × List Chunk) => (nvr.1.ty, nvr.1.pred, nvr.2.1))
             (·.1.field) fitsArg r0 (cands.map fun ((n, v), r) => ((n, v, r), r)) (rethrow := true) with
         | some ((n, v, _), r) =>
+          -- (a noun of a sort of one type of the article, `cochain complex in $C$`: the entries
+          -- of one type at the sort where a built class makes it a category, `Elab.ensureBuiltSort`)
+          if let .tapp (.tcon _) (.tvar _) := n.ty then Elab.ensureBuiltSort n.ty
           -- `a homomorphism $\varphi\colon G\to H$`: a noun of maps, with its signature
           let sigVar : Option (List MTok × List Chunk) := match v, r with
             | none, .m ts :: r' => if (Math.parseSig ts).isSome then some (ts, r') else none
@@ -5430,6 +5433,8 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
         let ty? : Option Ty := ((st.envBinders ++ st.fixed.map (·.2)).find? (·.name == n)).map (·.ty) <|>
           (Elab.lookupLocal outer n).map (·.2)
         if let some (.tcon k) := ty? then Elab.ensureBuiltSort (.tcon k)
+        -- (and of a sort of one type of the article, cochain complexes in `C`)
+        if let some t@(.tapp (.tcon _) (.tvar _)) := ty? then Elab.ensureBuiltSort t
   let st0 ← get
   -- `Let $p,q\colon R\to X$ be morphisms`: the grammar gives each letter its signature after
   -- the words and `map`, as for `be continuous`; where the words end with a plural noun of the

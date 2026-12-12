@@ -3484,6 +3484,42 @@ name = "GapOptOP1"
 srcDir = "tests"
 globs = ["GapOptOP1.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Complexes as categories of the article (batch HC).
+name = "GapHomHC1"
+srcDir = "tests"
+globs = ["GapHomHC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Complexes as categories of the article (batch HC).
+name = "GapHomHC2"
+srcDir = "tests"
+globs = ["GapHomHC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Complexes as categories of the article (batch HC).
+name = "GapHomHC3"
+srcDir = "tests"
+globs = ["GapHomHC3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Total complexes and tensor products of complexes (batch HD).
+name = "GapHomHD1"
+srcDir = "tests"
+globs = ["GapHomHD1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cylinders, path objects, homotopy fibers and truncations of complexes (batch HD).
+name = "GapHomHD2"
+srcDir = "tests"
+globs = ["GapHomHD2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cylinders, path objects, homotopy fibers and truncations of complexes (batch HD).
+name = "GapHomHD3"
+srcDir = "tests"
+globs = ["GapHomHD3.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

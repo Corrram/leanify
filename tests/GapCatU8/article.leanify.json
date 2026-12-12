@@ -168,7 +168,8 @@
    "premises": [],
    "note": "",
    "module": "GapCatU8.Proofs",
-   "meaningful": "True",
+   "meaningful":
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y : UCochainComplexOf C)\n  (z : ℝ),\n  isInt z → isInt z ∧ (CategoryTheory.Limits.IsZero (y.X ⌊z⌋) → isInt z)",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C)\n  (n : ℝ), isInt n → CategoryTheory.Limits.IsZero (K.X ⌊n⌋) → CategoryTheory.Mono (K.d ⌊n⌋ ⌊n + 1⌋)",
    "justification": "GapCatU8.Proofs.proof2",
@@ -190,7 +191,8 @@
    "premises": [],
    "note": "",
    "module": "GapCatU8.Proofs",
-   "meaningful": "True",
+   "meaningful":
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (y : UCochainComplexOf C)\n  (z : ℝ),\n  isInt z →\n    isInt (z + 1) ∧ (CategoryTheory.Limits.IsZero (y.X ⌊z + 1⌋) → isInt z)",
    "lean":
    "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C)\n  (n : ℝ), isInt n → CategoryTheory.Limits.IsZero (K.X ⌊n + 1⌋) → CategoryTheory.Epi (K.d ⌊n⌋ ⌊n + 1⌋)",
    "justification": "GapCatU8.Proofs.proof3",

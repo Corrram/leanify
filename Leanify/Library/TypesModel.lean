@@ -615,6 +615,20 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.Homology.HomotopyFiber
+import Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone
+import Mathlib.Algebra.Homology.Bifunctor
+import Mathlib.Algebra.Homology.BifunctorShift
+import Mathlib.Algebra.Homology.Monoidal
+import Mathlib.Algebra.Homology.QuasiIso
+import Mathlib.Algebra.Homology.Homotopy
+import Mathlib.Algebra.Homology.Single
+import Mathlib.Algebra.Homology.HomotopyCofiber
+import Mathlib.Algebra.Homology.HomotopyCategory.MappingCone
+import Mathlib.Algebra.Homology.HomotopyCategory.Shift
+import Mathlib.Algebra.Homology.Embedding.CochainComplex
+import Mathlib.Algebra.Homology.CochainComplexPlus
+import Mathlib.Algebra.Homology.Additive
 import Mathlib.Data.EReal.Basic
 import Mathlib.Data.EReal.Inv
 import Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog
@@ -7649,6 +7663,340 @@ noncomputable abbrev OPFilterMapOf {α β : Type} (s : Multiset α) (g : α → 
 noncomputable abbrev OPOptionSomeOf {α : Type} (x : α) : Option α := some x
 noncomputable abbrev OPOptionNoneOf {α : Type} (_ : Set α) : Option α := none
 noncomputable abbrev OPOptionMapOf {α β : Type} (a : Option α) (f : α → β) : Option β := a.map f
+/-- (batch HC) The chain complexes of a category with zero morphisms, indexed by the natural numbers (Mathlib
+`ChainComplex C ℕ`, `HomologicalComplex C (ComplexShape.down ℕ)`): the sort that `Let $K$ be a chain complex in $C$.` binds. -/
+abbrev HCChainComplexOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Type :=
+  HomologicalComplex C (ComplexShape.down ℕ)
+/-- (batch HC) The cochain complexes of a category with zero morphisms make a small category (Mathlib's: its morphisms are
+the chain maps): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
+instance HCCochainCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (UCochainComplexOf C) where
+  toCategory := inferInstanceAs (CategoryTheory.Category (HomologicalComplex C (ComplexShape.up ℤ)))
+/-- (batch HC) The zero morphisms of the category of cochain complexes (Mathlib's). -/
+instance HCCochainZero (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : CategoryTheory.Limits.HasZeroMorphisms (UCochainComplexOf C) :=
+  inferInstanceAs (CategoryTheory.Limits.HasZeroMorphisms (HomologicalComplex C (ComplexShape.up ℤ)))
+/-- (batch HC) The chain complexes of a category with zero morphisms make a small category (Mathlib's: its morphisms are
+the chain maps): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
+instance HCChainCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (HCChainComplexOf C) where
+  toCategory := inferInstanceAs (CategoryTheory.Category (HomologicalComplex C (ComplexShape.down ℕ)))
+/-- (batch HC) The zero morphisms of the category of chain complexes (Mathlib's). -/
+instance HCChainZero (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : CategoryTheory.Limits.HasZeroMorphisms (HCChainComplexOf C) :=
+  inferInstanceAs (CategoryTheory.Limits.HasZeroMorphisms (HomologicalComplex C (ComplexShape.down ℕ)))
+noncomputable abbrev HCChainObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C := K.X ⌊n⌋₊
+noncomputable abbrev HCChainDiffOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : K.X ⌊n⌋₊ ⟶ K.X (⌊n⌋₊ - 1) := K.d ⌊n⌋₊ (⌊n⌋₊ - 1)
+abbrev HCChainExactAtOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : Prop := K.ExactAt ⌊n⌋₊
+abbrev HCChainAcyclicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) : Prop := K.Acyclic
+abbrev HCCochainHasHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.HasHomology ⌊n⌋
+/-- (batch HC) The chosen homology object of a cochain complex in degree `n` where it has the homology there (Mathlib
+`K.homology n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HCCochainHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.homology ⌊n⌋) (fun _ => K.X ⌊n⌋)
+theorem HCCochainHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : UCochainComplexOf C} {n : ℝ} (h : HCCochainHasHomologyOf K n) :
+    (haveI := h; K.homology ⌊n⌋) = HCCochainHomologyObj K n := by
+  unfold HCCochainHomologyObj; rw [dite_eq_left h]
+noncomputable abbrev HCCochainHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C := HCCochainHomologyObj K n
+/-- (batch HC) The chosen cycles object of a cochain complex in degree `n` where it has the homology there (Mathlib
+`K.cycles n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HCCochainCyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.cycles ⌊n⌋) (fun _ => K.X ⌊n⌋)
+theorem HCCochainCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : UCochainComplexOf C} {n : ℝ} (h : HCCochainHasHomologyOf K n) :
+    (haveI := h; K.cycles ⌊n⌋) = HCCochainCyclesObj K n := by
+  unfold HCCochainCyclesObj; rw [dite_eq_left h]
+noncomputable abbrev HCCochainCyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C := HCCochainCyclesObj K n
+/-- (batch HC) The chosen opcycles object of a cochain complex in degree `n` where it has the homology there (Mathlib
+`K.opcycles n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HCCochainOpcyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.opcycles ⌊n⌋) (fun _ => K.X ⌊n⌋)
+theorem HCCochainOpcyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : UCochainComplexOf C} {n : ℝ} (h : HCCochainHasHomologyOf K n) :
+    (haveI := h; K.opcycles ⌊n⌋) = HCCochainOpcyclesObj K n := by
+  unfold HCCochainOpcyclesObj; rw [dite_eq_left h]
+noncomputable abbrev HCCochainOpcyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C := HCCochainOpcyclesObj K n
+open CategoryTheory in
+noncomputable abbrev HCCochainHomologyProjectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : HCCochainCyclesObj K n ⟶ HCCochainHomologyObj K n :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCCochainCyclesObj_eq h).symm ≫ K.homologyπ ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainHomologyObj_eq h)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCCochainHomologyInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : HCCochainHomologyObj K n ⟶ HCCochainOpcyclesObj K n :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCCochainHomologyObj_eq h).symm ≫ K.homologyι ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainOpcyclesObj_eq h)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCCochainCyclesInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : HCCochainCyclesObj K n ⟶ K.X ⌊n⌋ :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCCochainCyclesObj_eq h).symm ≫ K.iCycles ⌊n⌋) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCCochainOpcyclesProjectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : K.X ⌊n⌋ ⟶ HCCochainOpcyclesObj K n :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.pOpcycles ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainOpcyclesObj_eq h)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCCochainToCyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : K.X (⌊n⌋ - 1) ⟶ HCCochainCyclesObj K n :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.toCycles (⌊n⌋ - 1) ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainCyclesObj_eq h)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCCochainFromOpcyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : HCCochainOpcyclesObj K n ⟶ K.X (⌊n⌋ + 1) :=
+  @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCCochainOpcyclesObj_eq h).symm ≫ K.fromOpcycles ⌊n⌋ (⌊n⌋ + 1)) (fun _ => 0)
+noncomputable abbrev HCCochainComponentOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.X ⌊n⌋ ⟶ L.X ⌊n⌋ := f.f ⌊n⌋
+abbrev HCCochainBothHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (_ : K ⟶ L) (n : ℝ) : Prop := K.HasHomology ⌊n⌋ ∧ L.HasHomology ⌊n⌋
+open CategoryTheory in
+noncomputable abbrev HCCochainHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCCochainHomologyObj K n ⟶ HCCochainHomologyObj L n :=
+  @dite _ (HCCochainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCCochainHomologyObj_eq h.1).symm ≫ HomologicalComplex.homologyMap f ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainHomologyObj_eq h.2)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCCochainCyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCCochainCyclesObj K n ⟶ HCCochainCyclesObj L n :=
+  @dite _ (HCCochainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCCochainCyclesObj_eq h.1).symm ≫ HomologicalComplex.cyclesMap f ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainCyclesObj_eq h.2)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCCochainOpcyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCCochainOpcyclesObj K n ⟶ HCCochainOpcyclesObj L n :=
+  @dite _ (HCCochainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCCochainOpcyclesObj_eq h.1).symm ≫ HomologicalComplex.opcyclesMap f ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainOpcyclesObj_eq h.2)) (fun _ => 0)
+abbrev HCCochainQuasiIsoAtOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : Prop :=
+  ∃ (_ : K.HasHomology ⌊n⌋) (_ : L.HasHomology ⌊n⌋), QuasiIsoAt f ⌊n⌋
+abbrev HCCochainQuasiIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) : Prop :=
+  ∃ (_ : ∀ i, K.HasHomology i) (_ : ∀ i, L.HasHomology i), QuasiIso f
+abbrev HCCochainHomotopicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f g : K ⟶ L) : Prop := Nonempty (Homotopy f g)
+noncomputable abbrev HCCochainSingleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (A : C) (n : ℝ) : UCochainComplexOf C :=
+  (HomologicalComplex.single C (ComplexShape.up ℤ) ⌊n⌋).obj A
+abbrev HCChainHasHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : Prop := K.HasHomology ⌊n⌋₊
+/-- (batch HC) The chosen homology object of a chain complex in degree `n` where it has the homology there (Mathlib
+`K.homology n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HCChainHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.homology ⌊n⌋₊) (fun _ => K.X ⌊n⌋₊)
+theorem HCChainHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : HCChainComplexOf C} {n : ℝ} (h : HCChainHasHomologyOf K n) :
+    (haveI := h; K.homology ⌊n⌋₊) = HCChainHomologyObj K n := by
+  unfold HCChainHomologyObj; rw [dite_eq_left h]
+noncomputable abbrev HCChainHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C := HCChainHomologyObj K n
+/-- (batch HC) The chosen cycles object of a chain complex in degree `n` where it has the homology there (Mathlib
+`K.cycles n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HCChainCyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.cycles ⌊n⌋₊) (fun _ => K.X ⌊n⌋₊)
+theorem HCChainCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : HCChainComplexOf C} {n : ℝ} (h : HCChainHasHomologyOf K n) :
+    (haveI := h; K.cycles ⌊n⌋₊) = HCChainCyclesObj K n := by
+  unfold HCChainCyclesObj; rw [dite_eq_left h]
+noncomputable abbrev HCChainCyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C := HCChainCyclesObj K n
+/-- (batch HC) The chosen opcycles object of a chain complex in degree `n` where it has the homology there (Mathlib
+`K.opcycles n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HCChainOpcyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.opcycles ⌊n⌋₊) (fun _ => K.X ⌊n⌋₊)
+theorem HCChainOpcyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : HCChainComplexOf C} {n : ℝ} (h : HCChainHasHomologyOf K n) :
+    (haveI := h; K.opcycles ⌊n⌋₊) = HCChainOpcyclesObj K n := by
+  unfold HCChainOpcyclesObj; rw [dite_eq_left h]
+noncomputable abbrev HCChainOpcyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C := HCChainOpcyclesObj K n
+open CategoryTheory in
+noncomputable abbrev HCChainHomologyProjectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : HCChainCyclesObj K n ⟶ HCChainHomologyObj K n :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCChainCyclesObj_eq h).symm ≫ K.homologyπ ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainHomologyObj_eq h)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCChainHomologyInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : HCChainHomologyObj K n ⟶ HCChainOpcyclesObj K n :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCChainHomologyObj_eq h).symm ≫ K.homologyι ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainOpcyclesObj_eq h)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCChainCyclesInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : HCChainCyclesObj K n ⟶ K.X ⌊n⌋₊ :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCChainCyclesObj_eq h).symm ≫ K.iCycles ⌊n⌋₊) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCChainOpcyclesProjectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : K.X ⌊n⌋₊ ⟶ HCChainOpcyclesObj K n :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.pOpcycles ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainOpcyclesObj_eq h)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCChainToCyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : K.X (⌊n⌋₊ + 1) ⟶ HCChainCyclesObj K n :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.toCycles (⌊n⌋₊ + 1) ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainCyclesObj_eq h)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCChainFromOpcyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : HCChainOpcyclesObj K n ⟶ K.X (⌊n⌋₊ - 1) :=
+  @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCChainOpcyclesObj_eq h).symm ≫ K.fromOpcycles ⌊n⌋₊ (⌊n⌋₊ - 1)) (fun _ => 0)
+noncomputable abbrev HCChainComponentOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.X ⌊n⌋₊ ⟶ L.X ⌊n⌋₊ := f.f ⌊n⌋₊
+abbrev HCChainBothHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (_ : K ⟶ L) (n : ℝ) : Prop := K.HasHomology ⌊n⌋₊ ∧ L.HasHomology ⌊n⌋₊
+open CategoryTheory in
+noncomputable abbrev HCChainHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCChainHomologyObj K n ⟶ HCChainHomologyObj L n :=
+  @dite _ (HCChainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCChainHomologyObj_eq h.1).symm ≫ HomologicalComplex.homologyMap f ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainHomologyObj_eq h.2)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCChainCyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCChainCyclesObj K n ⟶ HCChainCyclesObj L n :=
+  @dite _ (HCChainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCChainCyclesObj_eq h.1).symm ≫ HomologicalComplex.cyclesMap f ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainCyclesObj_eq h.2)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HCChainOpcyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCChainOpcyclesObj K n ⟶ HCChainOpcyclesObj L n :=
+  @dite _ (HCChainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCChainOpcyclesObj_eq h.1).symm ≫ HomologicalComplex.opcyclesMap f ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainOpcyclesObj_eq h.2)) (fun _ => 0)
+abbrev HCChainQuasiIsoAtOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : Prop :=
+  ∃ (_ : K.HasHomology ⌊n⌋₊) (_ : L.HasHomology ⌊n⌋₊), QuasiIsoAt f ⌊n⌋₊
+abbrev HCChainQuasiIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) : Prop :=
+  ∃ (_ : ∀ i, K.HasHomology i) (_ : ∀ i, L.HasHomology i), QuasiIso f
+abbrev HCChainHomotopicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : HCChainComplexOf C} (f g : K ⟶ L) : Prop := Nonempty (Homotopy f g)
+noncomputable abbrev HCChainSingleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (A : C) (n : ℝ) : HCChainComplexOf C :=
+  (HomologicalComplex.single C (ComplexShape.down ℕ) ⌊n⌋₊).obj A
+/-- (batch HC) The cochain complex `F(K)` of a functor `F` preserving zero morphisms, degreewise (Mathlib
+`(F.mapHomologicalComplex _).obj K`); where `F` does not preserve zero morphisms, the objects `F(K^n)` with zero
+differentials: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HCCochainMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (K : UCochainComplexOf C) (F : UFunctorOf C D) : UCochainComplexOf D :=
+  @dite _ (F.PreservesZeroMorphisms) (Classical.propDecidable _) (fun h => (F.mapHomologicalComplex _).obj K) (fun _ => { X := fun i => F.obj (K.X i), d := fun _ _ => 0, shape := fun _ _ _ => rfl, d_comp_d' := fun _ _ _ _ _ => by simp })
+abbrev HCCochainHasCofiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyCofiber f
+/-- (batch HC) The homotopy cofiber of a morphism of cochain complexes where it exists (Mathlib `homotopyCofiber f`), else the
+target: never the meaning of a use. -/
+noncomputable def HCCochainCofiberObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C :=
+  @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.homotopyCofiber f) (fun _ => G)
+theorem HCCochainCofiberObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} {f : F ⟶ G} (h : HCCochainHasCofiberOf f) :
+    (haveI := h; HomologicalComplex.homotopyCofiber f) = HCCochainCofiberObj f := by
+  unfold HCCochainCofiberObj; rw [dite_eq_left h]
+noncomputable abbrev HCCochainCofiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C := HCCochainCofiberObj f
+open CategoryTheory in
+noncomputable abbrev HCCochainCofiberInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : G ⟶ HCCochainCofiberObj f :=
+  @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.homotopyCofiber.inr f ≫ CategoryTheory.eqToHom (HCCochainCofiberObj_eq h)) (fun _ => 0)
+abbrev HCCochainHomotopyEquivOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f : K ⟶ L) : Prop := HomologicalComplex.homotopyEquivalences C _ f
+/-- (batch HC) The chain complex `F(K)` of a functor `F` preserving zero morphisms, degreewise (Mathlib
+`(F.mapHomologicalComplex _).obj K`); where `F` does not preserve zero morphisms, the objects `F(K^n)` with zero
+differentials: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HCChainMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (K : HCChainComplexOf C) (F : UFunctorOf C D) : HCChainComplexOf D :=
+  @dite _ (F.PreservesZeroMorphisms) (Classical.propDecidable _) (fun h => (F.mapHomologicalComplex _).obj K) (fun _ => { X := fun i => F.obj (K.X i), d := fun _ _ => 0, shape := fun _ _ _ => rfl, d_comp_d' := fun _ _ _ _ _ => by simp })
+abbrev HCChainHasCofiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyCofiber f
+/-- (batch HC) The homotopy cofiber of a morphism of chain complexes where it exists (Mathlib `homotopyCofiber f`), else the
+target: never the meaning of a use. -/
+noncomputable def HCChainCofiberObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : HCChainComplexOf C :=
+  @dite _ (HCChainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.homotopyCofiber f) (fun _ => G)
+theorem HCChainCofiberObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} {f : F ⟶ G} (h : HCChainHasCofiberOf f) :
+    (haveI := h; HomologicalComplex.homotopyCofiber f) = HCChainCofiberObj f := by
+  unfold HCChainCofiberObj; rw [dite_eq_left h]
+noncomputable abbrev HCChainCofiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : HCChainComplexOf C := HCChainCofiberObj f
+open CategoryTheory in
+noncomputable abbrev HCChainCofiberInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : G ⟶ HCChainCofiberObj f :=
+  @dite _ (HCChainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.homotopyCofiber.inr f ≫ CategoryTheory.eqToHom (HCChainCofiberObj_eq h)) (fun _ => 0)
+abbrev HCChainHomotopyEquivOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : HCChainComplexOf C} (f : K ⟶ L) : Prop := HomologicalComplex.homotopyEquivalences C _ f
+noncomputable def HCMappingConeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C :=
+  @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; CochainComplex.mappingCone f) (fun _ => G)
+theorem HCMappingCone_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} {f : F ⟶ G} (h : HCCochainHasCofiberOf f) :
+    (haveI := h; CochainComplex.mappingCone f) = HCMappingConeOf f := by
+  unfold HCMappingConeOf; rw [dite_eq_left h]
+open CategoryTheory in
+noncomputable abbrev HCMappingConeInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : G ⟶ HCMappingConeOf f :=
+  @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; CochainComplex.mappingCone.inr f ≫ CategoryTheory.eqToHom (HCMappingCone_eq h)) (fun _ => 0)
+noncomputable abbrev HCShiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := (CochainComplex.shiftFunctor C ⌊n⌋).obj K
+abbrev HCStrictlyGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsStrictlyGE ⌊n⌋
+abbrev HCStrictlyLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsStrictlyLE ⌊n⌋
+abbrev HCGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsGE ⌊n⌋
+abbrev HCLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsLE ⌊n⌋
+abbrev HCPlusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) : Prop := CochainComplex.plus C K
+/-- (batch HD) The functor of two variables `C ⥤ C ⥤ D` of a functor `F : C ⥤ O` into a category
+`O = Fun(C, D)` of functors (Mathlib's bifunctors are functors into `C ⥤ D`). -/
+abbrev HDBifOf (C D : Type) {O : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O]
+    (F : UFunctorOf C O) : CategoryTheory.Functor C (UFunctorOf C D) :=
+  CategoryTheory.Functor.comp F (VZFunctorCatOf.toFun (D := C) (E := D))
+/-- (batch HD) A functor of two variables `F : C ⥤ C ⥤ D` preserves zero morphisms in each variable (the instances that
+Mathlib asks of a bifunctor applied to complexes). -/
+abbrev HDBiZeroOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (F : UFunctorOf C O) : Prop :=
+  (HDBifOf C D F).PreservesZeroMorphisms ∧ ∀ X, ((HDBifOf C D F).obj X).PreservesZeroMorphisms
+/-- (batch HD) Two cochain complexes `K`, `L` of `C` and a bifunctor `F : C ⥤ C ⥤ D` (`D` preadditive): `F` preserves zero
+morphisms in each variable and the coproducts that the total complex of `F(K, L)` is made of exist (Mathlib
+`HasMapBifunctor K L F`). -/
+abbrev HDCochainHasTotalOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (K L : UCochainComplexOf C) (F : UFunctorOf C O) : Prop :=
+  ∃ (_ : (HDBifOf C D F).PreservesZeroMorphisms) (_ : ∀ X, ((HDBifOf C D F).obj X).PreservesZeroMorphisms), CochainComplex.HasMapBifunctor K L (HDBifOf C D F)
+/-- (batch HD) The total complex of `F(K, L)` where it exists (Mathlib `mapBifunctor K L F`), else the
+objects `F(K^n)(L^n)` with zero differentials: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HDCochainTotalObj {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (K L : UCochainComplexOf C) (F : UFunctorOf C O) : UCochainComplexOf D :=
+  @dite _ (HDCochainHasTotalOf (D := D) K L F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; CochainComplex.mapBifunctor K L (HDBifOf C D F)) (fun _ => { X := fun i => ((HDBifOf C D F).obj (K.X i)).obj (L.X i), d := fun _ _ => 0, shape := fun _ _ _ => rfl, d_comp_d' := fun _ _ _ _ _ => by simp })
+theorem HDCochainTotalObj_eq {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] {K L : UCochainComplexOf C} {F : UFunctorOf C O} (h : HDCochainHasTotalOf (D := D) K L F) :
+    (haveI := h.1; haveI := h.2.1; haveI := h.2.2; CochainComplex.mapBifunctor K L (HDBifOf C D F)) = HDCochainTotalObj (D := D) K L F := by
+  unfold HDCochainTotalObj; rw [dite_eq_left h]
+noncomputable abbrev HDCochainTotalOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (K L : UCochainComplexOf C) (F : UFunctorOf C O) : UCochainComplexOf D := HDCochainTotalObj (D := D) K L F
+abbrev HDCochainHasTotalMapOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] {K₁ L₁ K₂ L₂ : UCochainComplexOf C} (_ : K₁ ⟶ L₁) (_ : K₂ ⟶ L₂) (F : UFunctorOf C O) : Prop :=
+  HDCochainHasTotalOf (D := D) K₁ K₂ F ∧ HDCochainHasTotalOf (D := D) L₁ L₂ F
+open CategoryTheory in
+noncomputable abbrev HDCochainTotalMapOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] {K₁ L₁ K₂ L₂ : UCochainComplexOf C} (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) (F : UFunctorOf C O) :
+    HDCochainTotalObj (D := D) K₁ K₂ F ⟶ HDCochainTotalObj (D := D) L₁ L₂ F :=
+  @dite _ (HDCochainHasTotalMapOf (D := D) f g F) (Classical.propDecidable _) (fun h => haveI := h.1.1; haveI := h.1.2.1; haveI := h.1.2.2; haveI := h.2.2.2; eqToHom (HDCochainTotalObj_eq h.1).symm ≫ HomologicalComplex.mapBifunctorMap f g (HDBifOf C D F) (ComplexShape.up ℤ) ≫ eqToHom (HDCochainTotalObj_eq h.2)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HDCochainTotalIncOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (K L : UCochainComplexOf C) (F : UFunctorOf C O) (p q : ℝ) :
+    ((HDBifOf C D F).obj (K.X ⌊p⌋)).obj (L.X ⌊q⌋) ⟶ (HDCochainTotalObj (D := D) K L F).X (⌊p⌋ + ⌊q⌋) :=
+  @dite _ (HDCochainHasTotalOf (D := D) K L F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; CochainComplex.ιMapBifunctor K L (HDBifOf C D F) ⌊p⌋ ⌊q⌋ (⌊p⌋ + ⌊q⌋) rfl ≫ eqToHom (congrArg (fun M : UCochainComplexOf D => M.X (⌊p⌋ + ⌊q⌋)) (HDCochainTotalObj_eq h))) (fun _ => 0)
+/-- (batch HD) Two cochain complexes of a monoidal preadditive category have a tensor product: the coproducts of the objects
+`K^p ⊗ L^q` with `p + q = n` exist (Mathlib `HomologicalComplex.HasTensor K L`). -/
+abbrev HDCochainHasTensorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) : Prop := HomologicalComplex.HasTensor K L
+/-- (batch HD) The tensor product of two cochain complexes where it exists (Mathlib `HomologicalComplex.tensorObj K L`), else
+`K`: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HDCochainTensorObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) : UCochainComplexOf C :=
+  @dite _ (HDCochainHasTensorOf K L) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.tensorObj K L) (fun _ => K)
+theorem HDCochainTensorObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K L : UCochainComplexOf C} (h : HDCochainHasTensorOf K L) :
+    (haveI := h; HomologicalComplex.tensorObj K L) = HDCochainTensorObj K L := by
+  unfold HDCochainTensorObj; rw [dite_eq_left h]
+noncomputable abbrev HDCochainTensorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) : UCochainComplexOf C := HDCochainTensorObj K L
+open CategoryTheory MonoidalCategory in
+noncomputable abbrev HDCochainTensorIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) (p q : ℝ) :
+    K.X ⌊p⌋ ⊗ L.X ⌊q⌋ ⟶ (HDCochainTensorObj K L).X (⌊p⌋ + ⌊q⌋) :=
+  @dite _ (HDCochainHasTensorOf K L) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.ιTensorObj K L ⌊p⌋ ⌊q⌋ (⌊p⌋ + ⌊q⌋) rfl ≫ eqToHom (congrArg (fun M : UCochainComplexOf C => M.X (⌊p⌋ + ⌊q⌋)) (HDCochainTensorObj_eq h))) (fun _ => 0)
+abbrev HDCochainHasTensorMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : UCochainComplexOf C} (_ : K₁ ⟶ L₁) (_ : K₂ ⟶ L₂) : Prop :=
+  HDCochainHasTensorOf K₁ K₂ ∧ HDCochainHasTensorOf L₁ L₂
+open CategoryTheory in
+noncomputable abbrev HDCochainTensorMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : UCochainComplexOf C} (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) :
+    HDCochainTensorObj K₁ K₂ ⟶ HDCochainTensorObj L₁ L₂ :=
+  @dite _ (HDCochainHasTensorMapOf f g) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; eqToHom (HDCochainTensorObj_eq h.1).symm ≫ HomologicalComplex.tensorHom f g ≫ eqToHom (HDCochainTensorObj_eq h.2)) (fun _ => 0)
+/-- (batch HD) Two chain complexes `K`, `L` of `C` and a bifunctor `F : C ⥤ C ⥤ D` (`D` preadditive): `F` preserves zero
+morphisms in each variable and the coproducts that the total complex of `F(K, L)` is made of exist (Mathlib
+`HasMapBifunctor K L F`). -/
+abbrev HDChainHasTotalOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (K L : HCChainComplexOf C) (F : UFunctorOf C O) : Prop :=
+  ∃ (_ : (HDBifOf C D F).PreservesZeroMorphisms) (_ : ∀ X, ((HDBifOf C D F).obj X).PreservesZeroMorphisms), HomologicalComplex.HasMapBifunctor K L (HDBifOf C D F) (ComplexShape.down ℕ)
+/-- (batch HD) The total complex of `F(K, L)` where it exists (Mathlib `mapBifunctor K L F`), else the
+objects `F(K^n)(L^n)` with zero differentials: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HDChainTotalObj {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (K L : HCChainComplexOf C) (F : UFunctorOf C O) : HCChainComplexOf D :=
+  @dite _ (HDChainHasTotalOf (D := D) K L F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; HomologicalComplex.mapBifunctor K L (HDBifOf C D F) (ComplexShape.down ℕ)) (fun _ => { X := fun i => ((HDBifOf C D F).obj (K.X i)).obj (L.X i), d := fun _ _ => 0, shape := fun _ _ _ => rfl, d_comp_d' := fun _ _ _ _ _ => by simp })
+theorem HDChainTotalObj_eq {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] {K L : HCChainComplexOf C} {F : UFunctorOf C O} (h : HDChainHasTotalOf (D := D) K L F) :
+    (haveI := h.1; haveI := h.2.1; haveI := h.2.2; HomologicalComplex.mapBifunctor K L (HDBifOf C D F) (ComplexShape.down ℕ)) = HDChainTotalObj (D := D) K L F := by
+  unfold HDChainTotalObj; rw [dite_eq_left h]
+noncomputable abbrev HDChainTotalOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (K L : HCChainComplexOf C) (F : UFunctorOf C O) : HCChainComplexOf D := HDChainTotalObj (D := D) K L F
+abbrev HDChainHasTotalMapOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] {K₁ L₁ K₂ L₂ : HCChainComplexOf C} (_ : K₁ ⟶ L₁) (_ : K₂ ⟶ L₂) (F : UFunctorOf C O) : Prop :=
+  HDChainHasTotalOf (D := D) K₁ K₂ F ∧ HDChainHasTotalOf (D := D) L₁ L₂ F
+open CategoryTheory in
+noncomputable abbrev HDChainTotalMapOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] {K₁ L₁ K₂ L₂ : HCChainComplexOf C} (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) (F : UFunctorOf C O) :
+    HDChainTotalObj (D := D) K₁ K₂ F ⟶ HDChainTotalObj (D := D) L₁ L₂ F :=
+  @dite _ (HDChainHasTotalMapOf (D := D) f g F) (Classical.propDecidable _) (fun h => haveI := h.1.1; haveI := h.1.2.1; haveI := h.1.2.2; haveI := h.2.2.2; eqToHom (HDChainTotalObj_eq h.1).symm ≫ HomologicalComplex.mapBifunctorMap f g (HDBifOf C D F) (ComplexShape.down ℕ) ≫ eqToHom (HDChainTotalObj_eq h.2)) (fun _ => 0)
+open CategoryTheory in
+noncomputable abbrev HDChainTotalIncOf {O C D : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Preadditive D] (K L : HCChainComplexOf C) (F : UFunctorOf C O) (p q : ℝ) :
+    ((HDBifOf C D F).obj (K.X ⌊p⌋₊)).obj (L.X ⌊q⌋₊) ⟶ (HDChainTotalObj (D := D) K L F).X (⌊p⌋₊ + ⌊q⌋₊) :=
+  @dite _ (HDChainHasTotalOf (D := D) K L F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; HomologicalComplex.ιMapBifunctor K L (HDBifOf C D F) (ComplexShape.down ℕ) ⌊p⌋₊ ⌊q⌋₊ (⌊p⌋₊ + ⌊q⌋₊) rfl ≫ eqToHom (congrArg (fun M : HCChainComplexOf D => M.X (⌊p⌋₊ + ⌊q⌋₊)) (HDChainTotalObj_eq h))) (fun _ => 0)
+/-- (batch HD) Two chain complexes of a monoidal preadditive category have a tensor product: the coproducts of the objects
+`K^p ⊗ L^q` with `p + q = n` exist (Mathlib `HomologicalComplex.HasTensor K L`). -/
+abbrev HDChainHasTensorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) : Prop := HomologicalComplex.HasTensor K L
+/-- (batch HD) The tensor product of two chain complexes where it exists (Mathlib `HomologicalComplex.tensorObj K L`), else
+`K`: never the meaning of a use, each of which asks the condition. -/
+noncomputable def HDChainTensorObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) : HCChainComplexOf C :=
+  @dite _ (HDChainHasTensorOf K L) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.tensorObj K L) (fun _ => K)
+theorem HDChainTensorObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K L : HCChainComplexOf C} (h : HDChainHasTensorOf K L) :
+    (haveI := h; HomologicalComplex.tensorObj K L) = HDChainTensorObj K L := by
+  unfold HDChainTensorObj; rw [dite_eq_left h]
+noncomputable abbrev HDChainTensorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) : HCChainComplexOf C := HDChainTensorObj K L
+open CategoryTheory MonoidalCategory in
+noncomputable abbrev HDChainTensorIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) (p q : ℝ) :
+    K.X ⌊p⌋₊ ⊗ L.X ⌊q⌋₊ ⟶ (HDChainTensorObj K L).X (⌊p⌋₊ + ⌊q⌋₊) :=
+  @dite _ (HDChainHasTensorOf K L) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.ιTensorObj K L ⌊p⌋₊ ⌊q⌋₊ (⌊p⌋₊ + ⌊q⌋₊) rfl ≫ eqToHom (congrArg (fun M : HCChainComplexOf C => M.X (⌊p⌋₊ + ⌊q⌋₊)) (HDChainTensorObj_eq h))) (fun _ => 0)
+abbrev HDChainHasTensorMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : HCChainComplexOf C} (_ : K₁ ⟶ L₁) (_ : K₂ ⟶ L₂) : Prop :=
+  HDChainHasTensorOf K₁ K₂ ∧ HDChainHasTensorOf L₁ L₂
+open CategoryTheory in
+noncomputable abbrev HDChainTensorMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : HCChainComplexOf C} (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) :
+    HDChainTensorObj K₁ K₂ ⟶ HDChainTensorObj L₁ L₂ :=
+  @dite _ (HDChainHasTensorMapOf f g) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; eqToHom (HDChainTensorObj_eq h.1).symm ≫ HomologicalComplex.tensorHom f g ≫ eqToHom (HDChainTensorObj_eq h.2)) (fun _ => 0)
+/-- (batch HD) A cochain complex of a preadditive category has the biproducts `K^i ⊞ K^i` and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib
+`K.HasCylinder`). -/
+abbrev HDCochainHasCylinderOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) : Prop :=
+  ∃ _ : ∀ i, CategoryTheory.Limits.HasBinaryBiproduct (K.X i) (K.X i), HomologicalComplex.HasCylinder K
+/-- (batch HD) A cochain complex of a preadditive category has the biproducts `K^i ⊞ K^i` and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib
+`K.HasPathObject`). -/
+abbrev HDCochainHasPathObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) : Prop :=
+  ∃ _ : ∀ i, CategoryTheory.Limits.HasBinaryBiproduct (K.X i) (K.X i), HomologicalComplex.HasPathObject K
+noncomputable abbrev HDCochainCylinderOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : UCochainComplexOf C := HomologicalComplex.cylinder K
+noncomputable abbrev HDCochainPathObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : UCochainComplexOf C := HomologicalComplex.pathObject K
+noncomputable abbrev HDCochainCylinderInlOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₀ K
+noncomputable abbrev HDCochainCylinderInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₁ K
+noncomputable abbrev HDCochainCylinderProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.cylinder ⟶ K := HomologicalComplex.cylinder.π K
+noncomputable abbrev HDCochainPathFstOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₀ K
+noncomputable abbrev HDCochainPathSndOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₁ K
+noncomputable abbrev HDCochainPathIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.pathObject := HomologicalComplex.pathObject.ι K
+abbrev HDCochainHasFiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyFiber f
+noncomputable abbrev HDCochainFiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C := HomologicalComplex.homotopyFiber f
+/-- (batch HD) A chain complex of a preadditive category has the biproducts `K^i ⊞ K^i` and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib
+`K.HasCylinder`). -/
+abbrev HDChainHasCylinderOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : HCChainComplexOf C) : Prop :=
+  ∃ _ : ∀ i, CategoryTheory.Limits.HasBinaryBiproduct (K.X i) (K.X i), HomologicalComplex.HasCylinder K
+/-- (batch HD) A chain complex of a preadditive category has the biproducts `K^i ⊞ K^i` and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib
+`K.HasPathObject`). -/
+abbrev HDChainHasPathObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : HCChainComplexOf C) : Prop :=
+  ∃ _ : ∀ i, CategoryTheory.Limits.HasBinaryBiproduct (K.X i) (K.X i), HomologicalComplex.HasPathObject K
+noncomputable abbrev HDChainCylinderOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : HCChainComplexOf C := HomologicalComplex.cylinder K
+noncomputable abbrev HDChainPathObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : HCChainComplexOf C := HomologicalComplex.pathObject K
+noncomputable abbrev HDChainCylinderInlOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₀ K
+noncomputable abbrev HDChainCylinderInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₁ K
+noncomputable abbrev HDChainCylinderProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.cylinder ⟶ K := HomologicalComplex.cylinder.π K
+noncomputable abbrev HDChainPathFstOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₀ K
+noncomputable abbrev HDChainPathSndOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₁ K
+noncomputable abbrev HDChainPathIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.pathObject := HomologicalComplex.pathObject.ι K
+abbrev HDChainHasFiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyFiber f
+noncomputable abbrev HDChainFiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : HCChainComplexOf C} (f : F ⟶ G) : HCChainComplexOf C := HomologicalComplex.homotopyFiber f
+noncomputable abbrev HDCoconeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C := CochainComplex.mappingCocone f
+noncomputable abbrev HDTruncGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := K.truncGE ⌊n⌋
+noncomputable abbrev HDTruncLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := K.truncLE ⌊n⌋
+noncomputable abbrev HDTruncGEProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : K ⟶ K.truncGE ⌊n⌋ := K.πTruncGE ⌊n⌋
+noncomputable abbrev HDTruncLEIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : K.truncLE ⌊n⌋ ⟶ K := K.ιTruncLE ⌊n⌋
+noncomputable abbrev HDTruncGEMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.truncGE ⌊n⌋ ⟶ L.truncGE ⌊n⌋ := CochainComplex.truncGEMap f ⌊n⌋
+noncomputable abbrev HDTruncLEMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.truncLE ⌊n⌋ ⟶ L.truncLE ⌊n⌋ := CochainComplex.truncLEMap f ⌊n⌋
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
