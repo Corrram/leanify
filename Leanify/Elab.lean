@@ -310,6 +310,10 @@ structure St where
   lastMaps : List (Codes × MT) := []
   /-- Binders of the current result that later sentences of the result inherit. -/
   envBinders : List BindInfo := []
+  /-- The binders of `envBinders` that a claim opened (`For every $y\ge0$ with $h(y)=1$, …`):
+  a later sentence has them only where it names their variable, not because their condition
+  is about a variable that it names. -/
+  openBinders : List BindInfo := []
   /-- The hypotheses of the current result or proof, in order: every later claim of
   their scope is made under them. -/
   envHyps : List Hyp := []

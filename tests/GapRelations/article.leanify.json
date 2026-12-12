@@ -562,7 +562,7 @@
    "claims": [20]}],
  "notDefined": [],
  "namespace": "GapRelations",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapRelations.Proofs",
  "definitions": [],
  "claims":
@@ -574,7 +574,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\lessdot z\\Rightarrow y<z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\lessdot z,\\ y<z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -595,7 +595,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\lessdot z\\Rightarrow \\operatorname{WCovBy}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }y\\lessdot z,\\ \\operatorname{WCovBy}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -616,7 +616,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{WCovBy}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{WCovBy}(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -637,14 +637,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderBot}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Atom}(y)\\Rightarrow \\neg (y=\\bot(X)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderBot}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Atom}(y),\\ \\neg (y=\\bot(X))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRelations.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderBot X] (a : X), IsAtom a → ¬a = Leanify.Types.botOf",
+   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderBot X] (a : X), IsAtom a → ¬a = botOf",
    "justification": "GapRelations.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -659,14 +659,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTop}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Coatom}(y)\\Rightarrow \\neg (y=\\top(X)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTop}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Coatom}(y),\\ \\neg (y=\\top(X))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapRelations.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderTop X] (a : X), IsCoatom a → ¬a = Leanify.Types.topOf",
+   "∀ (X : Type) [inst : PartialOrder X] [inst_1 : OrderTop X] (a : X), IsCoatom a → ¬a = topOf",
    "justification": "GapRelations.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -681,7 +681,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{SuccLimit}(y)\\Rightarrow \\operatorname{SuccPrelimit}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{SuccLimit}(y),\\ \\operatorname{SuccPrelimit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -703,7 +703,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{PredLimit}(y)\\Rightarrow \\operatorname{PredPrelimit}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{PredLimit}(y),\\ \\operatorname{PredPrelimit}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -725,7 +725,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{SuccLimit}(y)\\Rightarrow \\neg \\operatorname{IsMin}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{SuccLimit}(y),\\ \\neg \\operatorname{IsMin}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -746,7 +746,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{Unit}(y)\\Rightarrow \\operatorname{Regular}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{Unit}(y),\\ \\operatorname{Regular}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -767,7 +767,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall y\\in X,\\ y=1\\Rightarrow \\operatorname{Regular}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall y\\in X\\text{ with }y=1,\\ \\operatorname{Regular}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -788,7 +788,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{RelPrime}(y)(z)\\Rightarrow \\operatorname{RelPrime}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{RelPrime}(y)(z),\\ \\operatorname{RelPrime}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -809,7 +809,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTop}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Codisjoint}(y)(z)\\Rightarrow \\operatorname{Codisjoint}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\land \\operatorname{OrderTop}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{Codisjoint}(y)(z),\\ \\operatorname{Codisjoint}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -831,7 +831,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X,\\ y\\rightsquigarrow y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X,\\ y\\rightsquigarrow y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -852,7 +852,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Inseparable}(y)(z)\\Rightarrow y\\rightsquigarrow z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{Inseparable}(y)(z),\\ y\\rightsquigarrow z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -873,7 +873,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{Inseparable}(y)(z)\\Rightarrow \\operatorname{Inseparable}(z)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X\\text{ with }\\operatorname{Inseparable}(y)(z),\\ \\operatorname{Inseparable}(z)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -894,7 +894,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Antichain}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ z(t)\\Rightarrow y(t))\\Rightarrow \\operatorname{Antichain}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{PartialOrder}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Antichain}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\text{ with }z(s),\\ y(s)),\\ \\operatorname{Antichain}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -916,7 +916,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{Surjective}(z)\\Rightarrow \\operatorname{DenseRange}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{Surjective}(z),\\ \\operatorname{DenseRange}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -938,7 +938,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{UniformEmbedding}(z)\\Rightarrow \\operatorname{UniformInducing}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{UniformEmbedding}(z),\\ \\operatorname{UniformInducing}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -960,7 +960,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{UniformEmbedding}(z)\\Rightarrow \\operatorname{Injective}(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{UniformEmbedding}(z),\\ \\operatorname{Injective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -982,7 +982,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R},\\ \\operatorname{Open}(\\operatorname{thickening}(z)(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R},\\ \\operatorname{Open}(\\operatorname{thickening}(z)(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1004,7 +1004,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R},\\ \\operatorname{Closed}(\\operatorname{cthickening}(z)(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R},\\ \\operatorname{Closed}(\\operatorname{cthickening}(z)(y))",
    "rank": 0,
    "premises": [],
    "note": "",

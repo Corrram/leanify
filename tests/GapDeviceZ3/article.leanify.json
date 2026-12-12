@@ -510,7 +510,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceZ3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceZ3.Proofs",
  "definitions": [],
  "claims":
@@ -522,7 +522,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{HasOrthogonalProjection}(y)\\Rightarrow \\operatorname{HasOrthogonalProjection}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{HasOrthogonalProjection}(y),\\ \\operatorname{HasOrthogonalProjection}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -544,14 +544,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsAddSubgroup}(y)\\Rightarrow \\operatorname{AddSubgroup.relIndex}(y)(y)=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsAddSubgroup}(y),\\ \\operatorname{AddSubgroup.relIndex}(y)(y)=1",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceZ3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (G : Type) [inst : AddGroup G] (H : Set G),\n  (∃ K, ↑K = H) →\n    ↑((Leanify.Types.ZSubOf H (AddSubgroup.closure H)).relIndex (Leanify.Types.ZSubOf H (AddSubgroup.closure H))) = 1",
+   "∀ (G : Type) [inst : AddGroup G] (H : Set G),\n  (∃ K, ↑K = H) → ↑((ZSubOf H (AddSubgroup.closure H)).relIndex (ZSubOf H (AddSubgroup.closure H))) = 1",
    "justification": "GapDeviceZ3.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -561,19 +561,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 5,
-   "satisfiable": "∃ R inst S inst_1 z, Leanify.Types.IsRingHom z ∧ ∃ s t, t ∈ s",
+   "satisfiable": "∃ R inst S inst_1 z, IsRingHom z ∧ ∃ s t, t ∈ s",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\operatorname{RingHom}(z)\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{Ideal}_{(a\\in X\\mapsto \\top)}(s)\\Rightarrow (\\forall t\\in X,\\ s(t)\\Rightarrow \\operatorname{Ideal.map}(z)(s)(z(t))))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\Rightarrow \\forall z\\in X\\to Y\\text{ with }\\operatorname{RingHom}(z),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Ideal}_{t\\mapsto \\top}(s),\\ \\forall t\\in X\\text{ with }s(t),\\ \\operatorname{Ideal.map}(z)(s)(z(t))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceZ3.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n  Leanify.Types.IsRingHom f →\n    ∀ (t : Ideal R),\n      ∀ x ∈ t,\n        f x ∈\n          if h : ∃ φ, ⇑φ = f then ↑(Ideal.map h.choose (Leanify.Types.ZSubOf (↑t) (Ideal.span ↑t)))\n          else ↑(Ideal.span (f '' ↑t))",
+   "∀ (R : Type) [inst : CommRing R] (S : Type) [inst_1 : CommRing S] (f : R → S),\n  IsRingHom f →\n    ∀ (t : Ideal R),\n      ∀ x ∈ t,\n        f x ∈ if h : ∃ φ, ⇑φ = f then ↑(Ideal.map h.choose (ZSubOf (↑t) (Ideal.span ↑t))) else ↑(Ideal.span (f '' ↑t))",
    "justification": "GapDeviceZ3.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -588,7 +588,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{IsSubmonoid}(z)\\land \\operatorname{IsLocalization}(z)\\Rightarrow z(1)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{CommRing}(Y)\\land \\operatorname{Algebra}(X)(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsSubmonoid}(z)\\land \\operatorname{IsLocalization}(z),\\ z(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -611,7 +611,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X,\\ s(t)\\Rightarrow (\\forall a\\in X\\to Y,\\ (\\forall p\\in X,\\ a(p)=\\operatorname{Set.domRestrict}(s)(z)(p))\\Rightarrow a(t)=z(t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\forall t\\in X\\text{ with }s(t),\\ \\forall a\\in X\\to Y\\text{ with }(\\forall b\\in X,\\ a(b)=\\operatorname{Set.domRestrict}(s)(z)(b)),\\ a(t)=z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -634,7 +634,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ z(s)\\Rightarrow (\\forall t\\in X,\\ z(t)\\Rightarrow (\\forall a\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall p\\in X,\\ \\forall q\\in X,\\ a(p,q)\\Leftrightarrow \\operatorname{Subrel}(y)(z)(p)(q))\\Rightarrow y(s,t)\\Rightarrow a(s,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\text{ with }z(s),\\ \\forall t\\in X\\text{ with }z(t),\\ \\forall a\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall b\\in X,\\ \\forall p\\in X,\\ a(b,p)\\Leftrightarrow \\operatorname{Subrel}(y)(z)(b)(p)),\\ y(s,t)\\Rightarrow a(s,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -656,7 +656,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(y)\\Rightarrow (\\forall z\\in X\\to \\mathbb{R},\\ (\\forall s\\in X,\\ z(s)\\le 1)\\Rightarrow \\operatorname{IsBoundedAboveUnderReal}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(y),\\ \\forall z\\in X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ z(s)\\le 1),\\ \\operatorname{IsBoundedAboveUnderReal}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -678,7 +678,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(y)\\Rightarrow (\\forall z\\in X\\to \\mathbb{R},\\ (\\forall s\\in X,\\ 0\\le z(s))\\Rightarrow \\operatorname{IsBoundedBelowUnderReal}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(y),\\ \\forall z\\in X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ 0\\le z(s)),\\ \\operatorname{IsBoundedBelowUnderReal}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -701,7 +701,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(y)\\land \\operatorname{FilterNeBot}(y)\\Rightarrow (\\forall z\\in X\\to \\mathbb{R},\\ (\\forall s\\in X,\\ 0\\le z(s))\\Rightarrow \\operatorname{IsCoboundedAboveUnderReal}(y)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(y)\\land \\operatorname{FilterNeBot}(y),\\ \\forall z\\in X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ 0\\le z(s)),\\ \\operatorname{IsCoboundedAboveUnderReal}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -723,7 +723,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow (\\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in X,\\ (\\forall a\\in X,\\ s(a)\\le s(t))\\Rightarrow \\operatorname{IsMaxFilter}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Preorder}(Y)\\Rightarrow \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(z),\\ \\forall s\\in X\\to Y,\\ \\forall t\\in X\\text{ with }(\\forall a\\in X,\\ s(a)\\le s(t)),\\ \\operatorname{IsMaxFilter}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -745,7 +745,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(y)\\Rightarrow (\\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X,\\ (\\forall t\\in X,\\ z(s)\\le z(t))\\Rightarrow \\operatorname{IsMinFilterReal}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(y),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X\\text{ with }(\\forall t\\in X,\\ z(s)\\le z(t)),\\ \\operatorname{IsMinFilterReal}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -767,7 +767,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in Y,\\ (\\forall a\\in X,\\ s(a)=t)\\Rightarrow \\operatorname{FilterEventuallyConst}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(z),\\ \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\text{ with }(\\forall a\\in X,\\ s(a)=t),\\ \\operatorname{FilterEventuallyConst}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -789,7 +789,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow a\\le z)\\Rightarrow y(s)\\Rightarrow \\operatorname{FilterIsBoundedAbove}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(y),\\ \\forall z\\in X,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow t\\le z),\\ y(s)\\Rightarrow \\operatorname{FilterIsBoundedAbove}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -811,7 +811,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(y)\\Rightarrow (\\forall z\\in X,\\ \\operatorname{ClusterPt}(y)(z)\\Rightarrow \\operatorname{FilterNeBot}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(y),\\ \\forall z\\in X\\text{ with }\\operatorname{ClusterPt}(y)(z),\\ \\operatorname{FilterNeBot}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -833,7 +833,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow (\\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in Y,\\ \\operatorname{MapClusterPt}(z)(s)(t)\\Rightarrow \\operatorname{MapClusterPt}(z)(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall z\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(z),\\ \\forall s\\in X\\to Y,\\ \\forall t\\in Y\\text{ with }\\operatorname{MapClusterPt}(z)(s)(t),\\ \\operatorname{MapClusterPt}(z)(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -855,7 +855,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(y)\\Rightarrow \\operatorname{Cauchy}(y)\\Rightarrow \\operatorname{FilterNeBot}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{UniformSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(y),\\ \\operatorname{Cauchy}(y)\\Rightarrow \\operatorname{FilterNeBot}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -877,7 +877,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(y)\\Rightarrow \\operatorname{FilterIsMeasurablyGenerated}(y)\\Rightarrow \\operatorname{FilterIsMeasurablyGenerated}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(y),\\ \\operatorname{FilterIsMeasurablyGenerated}(y)\\Rightarrow \\operatorname{FilterIsMeasurablyGenerated}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -899,7 +899,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ y(z)\\Rightarrow \\operatorname{Filter.generate}(y)(z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }y(z),\\ \\operatorname{Filter.generate}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",

@@ -614,7 +614,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapMonoids3",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapMonoids3.Proofs",
  "definitions": [],
  "claims":
@@ -647,7 +647,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(X)\\land \\operatorname{IsNotUnital}(X)\\Rightarrow (\\forall y\\in X,\\ \\exists z\\in X,\\ \\neg (y\\,z=z)\\lor \\neg (z\\,y=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NonUnitalRing}(X)\\land \\operatorname{IsNotUnital}(X)\\Rightarrow \\forall y\\in X,\\ \\exists z\\in X,\\ \\neg (y\\,z=z)\\lor \\neg (z\\,y=z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -669,7 +669,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{IsAffineMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z=y\\,s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommMonoid}(X)\\land \\operatorname{IsAffineMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z=y\\,s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -691,7 +691,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{IsAffineAddMonoid}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z=y+s\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddCommMonoid}(X)\\land \\operatorname{IsAffineAddMonoid}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z=y+s,\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -713,7 +713,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\land \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsQuantale}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y\\,z\\le s\\Rightarrow y\\le \\operatorname{leftMulResiduation}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\land \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsQuantale}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y\\,z\\le s,\\ y\\le \\operatorname{leftMulResiduation}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -735,7 +735,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\land \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsQuantale}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z\\,y\\le s\\Rightarrow y\\le \\operatorname{rightMulResiduation}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\land \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsQuantale}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z\\,y\\le s,\\ y\\le \\operatorname{rightMulResiduation}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -757,7 +757,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsAddQuantale}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ y+z\\le s\\Rightarrow y\\le \\operatorname{leftAddResiduation}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsAddQuantale}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }y+z\\le s,\\ y\\le \\operatorname{leftAddResiduation}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -779,7 +779,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsAddQuantale}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ z+y\\le s\\Rightarrow y\\le \\operatorname{rightAddResiduation}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddSemigroup}(X)\\land \\operatorname{CompleteLattice}(X)\\land \\operatorname{IsAddQuantale}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\text{ with }z+y\\le s,\\ y\\le \\operatorname{rightAddResiduation}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -801,7 +801,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{RightDvd}(y)(z\\,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Semigroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\operatorname{RightDvd}(y)(z\\,y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -822,7 +822,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{gcdA}(0)(y)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{gcdA}(0)(y)=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -843,7 +843,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{gcdB}(0)(y)=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{EuclideanDomain}(X)\\Rightarrow \\forall y\\in X,\\ \\operatorname{gcdB}(0)(y)=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -864,7 +864,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{IsLeftCancelSMul}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,s=z\\,t\\Rightarrow s=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{IsLeftCancelSMul}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\text{ with }z\\,s=z\\,t,\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -886,7 +886,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{IsCancelSMul}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ z\\,s=s\\Rightarrow z=1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\land \\operatorname{IsCancelSMul}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }z\\,s=s,\\ z=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -908,7 +908,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LeftPreLieRing}(Y)\\land \\operatorname{LeftPreLieAlgebra}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,s\\,t=z\\,(s\\,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LeftPreLieRing}(Y)\\land \\operatorname{LeftPreLieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,s\\,t=z\\,(s\\,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -930,7 +930,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{RightPreLieRing}(Y)\\land \\operatorname{RightPreLieAlgebra}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ s\\,(z\\,t)=z\\,(s\\,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{RightPreLieRing}(Y)\\land \\operatorname{RightPreLieAlgebra}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ s\\,(z\\,t)=z\\,(s\\,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -952,7 +952,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieAdmissibleRing}(Y)\\land \\operatorname{LieAdmissibleAlgebra}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,s\\,t=z\\,(s\\,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{LieAdmissibleRing}(Y)\\land \\operatorname{LieAdmissibleAlgebra}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y,\\ z\\,s\\,t=z\\,(s\\,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -974,7 +974,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{NoZeroSMulDivisors}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ z\\,s=0\\Rightarrow z=0\\lor s=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddCommGroup}(Y)\\land \\operatorname{Module}(X)(Y)\\land \\operatorname{NoZeroSMulDivisors}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\text{ with }z\\,s=0,\\ z=0\\lor s=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -996,7 +996,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(X)(Y)\\Rightarrow (\\forall z\\in Y,\\ \\operatorname{pointReflection}(z)(z)=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{AddTorsor}(X)(Y)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{pointReflection}(z)(z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1019,7 +1019,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{StarOrderedRing}(X)\\land \\operatorname{SelfAdjointDecompose}(X)\\Rightarrow (\\forall y\\in X,\\ \\operatorname{SelfAdjoint}(y)\\Rightarrow (\\exists z\\in X,\\ 0\\le z\\land 0\\le z-y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\land \\operatorname{StarRing}(X)\\land \\operatorname{PartialOrder}(X)\\land \\operatorname{StarOrderedRing}(X)\\land \\operatorname{SelfAdjointDecompose}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\operatorname{SelfAdjoint}(y),\\ \\exists z\\in X,\\ 0\\le z\\land 0\\le z-y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1047,7 +1047,7 @@
    "note": "",
    "module": "GapMonoids3.Proofs",
    "meaningful": "True",
-   "lean": "∀ (M : Type) [inst : AddCancelCommMonoid M], 0 ≤ Leanify.Types.affineAddMonoidDimOf",
+   "lean": "∀ (M : Type) [inst : AddCancelCommMonoid M], 0 ≤ affineAddMonoidDimOf",
    "justification": "GapMonoids3.Proofs.proof19",
    "index": 19,
    "hypothesesOf": 19,

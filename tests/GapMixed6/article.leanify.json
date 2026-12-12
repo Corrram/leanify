@@ -289,7 +289,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapMixed6",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapMixed6.Proofs",
  "definitions": [],
  "claims":
@@ -301,7 +301,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow (\\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\operatorname{IsDvdSequence}(z)\\land s\\mid t\\Rightarrow z(s)\\mid z(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Monoid}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Monoid}(Y)\\Rightarrow \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }\\operatorname{IsDvdSequence}(z)\\land s\\mid t,\\ z(s)\\mid z(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -323,7 +323,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\operatorname{Similar}(s)(t)\\Rightarrow \\operatorname{Similar}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z\\text{ with }\\operatorname{Similar}(s)(t),\\ \\operatorname{Similar}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -345,7 +345,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z,\\ \\operatorname{Congruent}(s)(t)\\Rightarrow \\operatorname{Congruent}(s)(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{PseudoMetricSpace}(Z)\\Rightarrow \\forall s\\in X\\to Y,\\ \\forall t\\in X\\to Z\\text{ with }\\operatorname{Congruent}(s)(t),\\ \\operatorname{Congruent}(s)(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -368,7 +368,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 0\\le z\\Rightarrow (\\forall s\\in X\\to \\mathrm{Prop},\\ (\\forall a\\in X,\\ s(a)\\Leftrightarrow \\operatorname{ptsOfPeriod}(y)(z)(a))\\Rightarrow (\\forall t\\in X,\\ s(t)\\Leftrightarrow s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 0\\le z,\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X,\\ s(t)\\Leftrightarrow \\operatorname{ptsOfPeriod}(y)(z)(t)),\\ \\forall t\\in X,\\ s(t)\\Leftrightarrow s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -390,7 +390,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ (\\forall b\\in Y,\\ t(b)\\Leftrightarrow \\operatorname{fixedBy}(z)((p\\in Y\\mapsto \\top))(b))\\Rightarrow t(s)\\Rightarrow z\\,s=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y,\\ \\forall t\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall a\\in Y,\\ t(a)\\Leftrightarrow \\operatorname{fixedBy}(z)(b\\mapsto \\top)(a)),\\ t(s)\\Rightarrow z\\,s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -413,7 +413,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ (\\forall a\\in Y,\\ s(a)\\Leftrightarrow \\operatorname{fixedBy}(z)((b\\in Y\\mapsto \\top))(a))\\Rightarrow (\\forall t\\in Y,\\ s(t)\\Rightarrow s(t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in Y,\\ s(t)\\Leftrightarrow \\operatorname{fixedBy}(z)(a\\mapsto \\top)(t)),\\ \\forall t\\in Y\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -435,7 +435,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R},\\ \\operatorname{StrongConcaveOn}(y)(z)(s)\\Rightarrow \\operatorname{StrongConcaveOn}(y)(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in \\mathbb{R}\\text{ with }\\operatorname{StrongConcaveOn}(y)(z)(s),\\ \\operatorname{StrongConcaveOn}(y)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",

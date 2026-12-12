@@ -787,7 +787,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "Types",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "Types.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -809,7 +809,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (y\\,z)^{-1}=z^{-1}\\,y^{-1})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (y\\,z)^{-1}=z^{-1}\\,y^{-1}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -830,7 +830,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -851,7 +851,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,y^{-1}=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ y\\,y^{-1}=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -872,7 +872,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ {y}^{2}=y\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ {y}^{2}=y\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -893,7 +893,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ ({y}^{2})^{-1}=(y^{-1})^{2})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ ({y}^{2})^{-1}=(y^{-1})^{2}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -914,7 +914,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommGroup}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,z=z\\,y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -935,7 +935,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ y^{-1}\\,y=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ y^{-1}\\,y=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -977,7 +977,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -998,7 +998,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1019,7 +1019,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X,\\ y\\,1=y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X,\\ y\\,1=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1040,7 +1040,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ (y+z)^{2}={y}^{2}+2\\,y\\,z+{z}^{2})",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ (y+z)^{2}={y}^{2}+2\\,y\\,z+{z}^{2}",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1061,7 +1061,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ y\\,(z+1)=y\\,z+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ y\\,(z+1)=y\\,z+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1082,7 +1082,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow (\\forall y\\in X,\\ y-y=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Ring}(X)\\Rightarrow \\forall y\\in X,\\ y-y=0",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1103,7 +1103,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall y\\in X,\\ \\neg (y=0)\\Rightarrow y\\,y^{-1}=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall y\\in X\\text{ with }\\neg (y=0),\\ y\\,y^{-1}=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1124,7 +1124,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}(z)\\Rightarrow \\operatorname{Open}((s\\in X\\mapsto y(s)\\land z(s)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}(z),\\ \\operatorname{Open}((s\\mapsto y(s)\\land z(s)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1146,7 +1146,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{Open}((y\\in X\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{Open}(y\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1167,7 +1167,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(\\operatorname{cl}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1188,7 +1188,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Leftrightarrow \\operatorname{Open}((z\\in X\\mapsto \\neg y(z))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Leftrightarrow \\operatorname{Open}((z\\mapsto \\neg y(z)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1209,7 +1209,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Rightarrow \\operatorname{Compact}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CompactSpace}(X)\\land \\operatorname{T2Space}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{Compact}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1231,7 +1231,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{CompactSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Closed}(y)\\Rightarrow \\operatorname{Compact}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\Rightarrow \\operatorname{CompactSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Closed}(y),\\ \\operatorname{Compact}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1253,7 +1253,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X),\\ \\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}_{z}(s)\\Rightarrow y\\le z\\Rightarrow \\operatorname{Open}_{y}(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}_{z}(s),\\ y\\le z\\Rightarrow \\operatorname{Open}_{y}(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1274,7 +1274,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X),\\ y\\le z\\land z\\le y\\Rightarrow y=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X)\\text{ with }y\\le z\\land z\\le y,\\ y=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1316,13 +1316,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ d(y,z)=d(z,y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ d(y,z)=d(z,y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "Types.Proofs",
    "meaningful": "True",
-   "lean": "∀ (X : Type) [inst : MetricSpace X] (x y : X), dist x y = dist y x",
+   "lean": "∀ (X : Type) [inst : MetricSpace X] (x y : X), Dist.dist x y = Dist.dist y x",
    "justification": "Types.Proofs.proof24",
    "index": 24,
    "hypothesesOf": 24,
@@ -1337,13 +1337,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ d(y,s)\\le d(y,z)+d(z,s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X,\\ d(y,s)\\le d(y,z)+d(z,s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "Types.Proofs",
    "meaningful": "True",
-   "lean": "∀ (X : Type) [inst : MetricSpace X] (x y z : X), dist x z ≤ dist x y + dist y z",
+   "lean":
+   "∀ (X : Type) [inst : MetricSpace X] (x y z : X), Dist.dist x z ≤ Dist.dist x y + Dist.dist y z",
    "justification": "Types.Proofs.proof25",
    "index": 25,
    "hypothesesOf": 24,
@@ -1379,7 +1380,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X),\\ (\\forall s\\in X\\to \\mathrm{Prop},\\ \\operatorname{Open}_{z}(s)\\Rightarrow \\operatorname{Open}_{y}(s))\\Rightarrow y\\le z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\forall z\\in \\operatorname{TopologicalSpace}(X)\\text{ with }(\\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Open}_{z}(s),\\ \\operatorname{Open}_{y}(s)),\\ y\\le z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1401,7 +1402,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ y(s)\\land z(s)\\Rightarrow y(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in X\\text{ with }y(s)\\land z(s),\\ y(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1422,7 +1423,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X),\\ \\operatorname{T_2}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{Compact}_{y}(z)\\Rightarrow \\operatorname{Closed}_{y}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\operatorname{TopologicalSpace}(X)\\text{ with }\\operatorname{T_2}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}_{y}(z),\\ \\operatorname{Closed}_{y}(z)",
    "rank": 0,
    "premises": [],
    "note": "",

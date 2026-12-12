@@ -445,7 +445,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapSortKS1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapSortKS1.Proofs",
  "definitions": [],
  "claims":
@@ -457,14 +457,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X),\\ t=\\operatorname{X}(z)((a\\in X\\mapsto \\top))\\Rightarrow s=\\operatorname{unit}(z)\\Rightarrow \\operatorname{coeff}(t)(s)=1)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X)\\text{ with }t=\\operatorname{X}(z)(a\\mapsto \\top),\\ s=\\operatorname{unit}(z)\\Rightarrow \\operatorname{coeff}(t)(s)=1",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (i : X) (m : Leanify.Types.KNMultiIndex X) (f : MvPowerSeries X R),\n  f = MvPowerSeries.X i → m = Finsupp.single i 1 → (MvPowerSeries.coeff m) f = 1",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (i : X) (m : KNMultiIndex X) (f : MvPowerSeries X R),\n  f = MvPowerSeries.X i → m = Finsupp.single i 1 → (MvPowerSeries.coeff m) f = 1",
    "justification": "GapSortKS1.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -479,7 +479,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ s=\\operatorname{C}(z)((t\\in Y\\mapsto \\top))\\Rightarrow \\operatorname{constantCoeff}(s)=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X)\\text{ with }s=\\operatorname{C}(z)(t\\mapsto \\top),\\ \\operatorname{constantCoeff}(s)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -501,14 +501,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X),\\ t=\\operatorname{monomial}(s)(z)\\Rightarrow \\operatorname{coeff}(t)(s)=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X,\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X)\\text{ with }t=\\operatorname{monomial}(s)(z),\\ \\operatorname{coeff}(t)(s)=z",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (a : R) (m : Leanify.Types.KNMultiIndex X) (f : MvPowerSeries X R),\n  f = (MvPowerSeries.monomial m) a → (MvPowerSeries.coeff m) f = a",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (a : R) (m : KNMultiIndex X) (f : MvPowerSeries X R),\n  f = (MvPowerSeries.monomial m) a → (MvPowerSeries.coeff m) f = a",
    "justification": "GapSortKS1.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -523,14 +523,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X),\\ t=\\operatorname{toMvPowerSeries}(z)\\Rightarrow \\operatorname{coeff}(t)(s)=\\operatorname{coeff}(z)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPolynomial}(Y)(X),\\ \\forall s\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X)\\text{ with }t=\\operatorname{toMvPowerSeries}(z),\\ \\operatorname{coeff}(t)(s)=\\operatorname{coeff}(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (p : MvPolynomial X R) (m : Leanify.Types.KNMultiIndex X)\n  (f : MvPowerSeries X R), f = ↑p → (MvPowerSeries.coeff m) f = p.coeff m",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (p : MvPolynomial X R) (m : KNMultiIndex X) (f : MvPowerSeries X R),\n  f = ↑p → (MvPowerSeries.coeff m) f = p.coeff m",
    "justification": "GapSortKS1.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 3,
@@ -545,7 +545,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\operatorname{constantCoeff}(z)=0\\Rightarrow \\operatorname{HasSubst}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X)\\text{ with }\\operatorname{constantCoeff}(z)=0,\\ \\operatorname{HasSubst}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -567,14 +567,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ t=\\operatorname{trunc'}(s)(z)\\Rightarrow \\operatorname{coeff}(t)(z)=\\operatorname{coeff}(s)(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }t=\\operatorname{trunc'}(s)(z),\\ \\operatorname{coeff}(t)(z)=\\operatorname{coeff}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (m : Leanify.Types.KNMultiIndex X) (f : MvPowerSeries X R)\n  (p : MvPolynomial X R), p = (MvPowerSeries.trunc' R m) f → p.coeff m = (MvPowerSeries.coeff m) f",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (m : KNMultiIndex X) (f : MvPowerSeries X R) (p : MvPolynomial X R),\n  p = (MvPowerSeries.trunc' R m) f → p.coeff m = (MvPowerSeries.coeff m) f",
    "justification": "GapSortKS1.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,
@@ -589,14 +589,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ t=\\operatorname{trunc}(s)(z)\\Rightarrow \\operatorname{coeff}(t)(z)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }t=\\operatorname{trunc}(s)(z),\\ \\operatorname{coeff}(t)(z)=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKS1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) (m : Leanify.Types.KNMultiIndex X) (f : MvPowerSeries X R)\n  (p : MvPolynomial X R), p = (MvPowerSeries.trunc R m) f → p.coeff m = 0",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) (m : KNMultiIndex X) (f : MvPowerSeries X R) (p : MvPolynomial X R),\n  p = (MvPowerSeries.trunc R m) f → p.coeff m = 0",
    "justification": "GapSortKS1.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,
@@ -612,15 +612,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow (\\forall z\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X),\\ t=\\operatorname{truncTotal}(s)(0)\\Rightarrow \\operatorname{coeff}(t)(z)=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall z\\in \\operatorname{KNMultiIndex}(Y),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in \\operatorname{MvPolynomial}(Y)(X)\\text{ with }t=\\operatorname{truncTotal}(s)(0),\\ \\operatorname{coeff}(t)(z)=0",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapSortKS1.Proofs",
    "meaningful":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) [Finite X] (z : Leanify.Types.KNMultiIndex X) (s : MvPowerSeries X R)\n  (t : MvPolynomial X R), isNat 0",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) [Finite X] (z : KNMultiIndex X) (s : MvPowerSeries X R)\n  (t : MvPolynomial X R), isNat 0",
    "lean":
-   "∀ (R : Type) [inst : CommRing R] (X : Type) [inst_1 : Finite X] (m : Leanify.Types.KNMultiIndex X)\n  (f : MvPowerSeries X R) (p : MvPolynomial X R), p = (MvPowerSeries.truncTotal ⌊0⌋₊) f → p.coeff m = 0",
+   "∀ (R : Type) [inst : CommRing R] (X : Type) [inst_1 : Finite X] (m : KNMultiIndex X) (f : MvPowerSeries X R)\n  (p : MvPolynomial X R), p = (MvPowerSeries.truncTotal ⌊0⌋₊) f → p.coeff m = 0",
    "justification": "GapSortKS1.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -635,7 +635,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ s=\\operatorname{homogeneousComponent}(2)(z)\\Rightarrow \\operatorname{IsHomogeneous}(2)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X)\\text{ with }s=\\operatorname{homogeneousComponent}(2)(z),\\ \\operatorname{IsHomogeneous}(2)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -657,7 +657,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in Y\\to X,\\ s=\\operatorname{rescale}(t)(z)\\Rightarrow \\operatorname{constantCoeff}(s)=\\operatorname{constantCoeff}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall t\\in Y\\to X\\text{ with }s=\\operatorname{rescale}(t)(z),\\ \\operatorname{constantCoeff}(s)=\\operatorname{constantCoeff}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -679,7 +679,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X),\\ s=\\operatorname{PowerSeries.X}((a\\in X\\mapsto \\top))\\Rightarrow t=\\operatorname{toMvPowerSeries}(s)(z)\\Rightarrow t=\\operatorname{X}(z)((a\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{PowerSeries}(X),\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X),\\ s=\\operatorname{PowerSeries.X}(a\\mapsto \\top)\\Rightarrow t=\\operatorname{toMvPowerSeries}(s)(z)\\Rightarrow t=\\operatorname{X}(z)(a\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -701,7 +701,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ s=\\operatorname{expand}(z)(2)\\Rightarrow \\operatorname{constantCoeff}(s)=\\operatorname{constantCoeff}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X)\\text{ with }s=\\operatorname{expand}(z)(2),\\ \\operatorname{constantCoeff}(s)=\\operatorname{constantCoeff}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -723,7 +723,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ s=\\operatorname{X}(z)((t\\in X\\mapsto \\top))\\Rightarrow \\operatorname{IsHomogeneous}(1)(s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X)\\text{ with }s=\\operatorname{X}(z)(t\\mapsto \\top),\\ \\operatorname{IsHomogeneous}(1)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -745,7 +745,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\neg (\\operatorname{constantCoeff}(z)=0)\\Rightarrow s=\\operatorname{inv}(z)\\Rightarrow \\neg (\\operatorname{constantCoeff}(s)=0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Field}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall s\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\neg (\\operatorname{constantCoeff}(z)=0)\\Rightarrow s=\\operatorname{inv}(z)\\Rightarrow \\neg (\\operatorname{constantCoeff}(s)=0)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -768,7 +768,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall a\\in \\operatorname{MvPowerSeries}(Y)(X),\\ t=\\operatorname{C}(s)((b\\in Y\\mapsto \\top))\\Rightarrow a=\\operatorname{pderiv}(z)(t)\\Rightarrow \\operatorname{constantCoeff}(a)=0)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{CommRing}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in Y,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{MvPowerSeries}(Y)(X),\\ \\forall a\\in \\operatorname{MvPowerSeries}(Y)(X),\\ t=\\operatorname{C}(s)(b\\mapsto \\top)\\Rightarrow a=\\operatorname{pderiv}(z)(t)\\Rightarrow \\operatorname{constantCoeff}(a)=0",
    "rank": 0,
    "premises": [],
    "note": "",

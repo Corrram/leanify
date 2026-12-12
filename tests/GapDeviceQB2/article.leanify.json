@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapDeviceQB2",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceQB2.Proofs",
  "definitions": [],
  "claims":
@@ -145,14 +145,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ \\operatorname{Filter}(s)\\Rightarrow \\operatorname{kernMap}(z)(s)((t\\in Y\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in (X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }\\operatorname{Filter}(s),\\ \\operatorname{kernMap}(z)(s)(t\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQB2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (X Y : Type) (f : X → Y) (s : Set (Set X)),\n  (∃ F, F.sets = s) → Set.univ ∈ (Filter.kernMap f (Leanify.Types.ZFilOf s)).sets",
+   "∀ (X Y : Type) (f : X → Y) (s : Set (Set X)), (∃ F, F.sets = s) → Set.univ ∈ (Filter.kernMap f (ZFilOf s)).sets",
    "justification": "GapDeviceQB2.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -168,7 +168,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Compact}(y)\\Rightarrow (\\exists s\\in X,\\ \\operatorname{int}(y)(s))\\Rightarrow \\operatorname{YIsHaarMeasureOf}(\\operatorname{haarMeasure}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ (\\exists s\\in X,\\ \\operatorname{int}(y)(s))\\Rightarrow \\operatorname{YIsHaarMeasureOf}(\\operatorname{haarMeasure}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -176,7 +176,7 @@
    "meaningful":
    "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : Group G] [IsTopologicalGroup G] [inst_3 : MeasurableSpace G]\n  [BorelSpace G] [LocallyCompactSpace G] (y : Set G),\n  IsCompact y → (∃ z, z ∈ interior y) → IsCompact y ∧ (interior y).Nonempty",
    "lean":
-   "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : IsTopologicalGroup G] [inst_3 : MeasurableSpace G]\n  [inst_4 : BorelSpace G] [LocallyCompactSpace G] (K : Set G),\n  IsCompact K →\n    (∃ z, z ∈ interior K) →\n      (if h : Leanify.Types.QBIsPositiveCompactOf K then\n          MeasureTheory.Measure.haarMeasure { carrier := K, isCompact' := ⋯, interior_nonempty' := ⋯ }\n        else 0).IsHaarMeasure",
+   "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : Group G] [inst_2 : IsTopologicalGroup G] [inst_3 : MeasurableSpace G]\n  [inst_4 : BorelSpace G] [LocallyCompactSpace G] (K : Set G),\n  IsCompact K →\n    (∃ z, z ∈ interior K) →\n      (if h : QBIsPositiveCompactOf K then\n          MeasureTheory.Measure.haarMeasure { carrier := K, isCompact' := ⋯, interior_nonempty' := ⋯ }\n        else 0).IsHaarMeasure",
    "justification": "GapDeviceQB2.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -192,7 +192,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Compact}(y)\\Rightarrow (\\exists s\\in X,\\ \\operatorname{int}(y)(s))\\Rightarrow \\operatorname{YIsAddHaarMeasureOf}(\\operatorname{addHaarMeasure}(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Compact}(y),\\ (\\exists s\\in X,\\ \\operatorname{int}(y)(s))\\Rightarrow \\operatorname{YIsAddHaarMeasureOf}(\\operatorname{addHaarMeasure}(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -200,7 +200,7 @@
    "meaningful":
    "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : AddCommGroup G] [IsTopologicalAddGroup G]\n  [inst_3 : MeasurableSpace G] [BorelSpace G] [LocallyCompactSpace G] (y : Set G),\n  IsCompact y → (∃ z, z ∈ interior y) → IsCompact y ∧ (interior y).Nonempty",
    "lean":
-   "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : AddCommGroup G] [inst_2 : IsTopologicalAddGroup G]\n  [inst_3 : MeasurableSpace G] [inst_4 : BorelSpace G] [LocallyCompactSpace G] (K : Set G),\n  IsCompact K →\n    (∃ z, z ∈ interior K) →\n      (if h : Leanify.Types.QBIsPositiveCompactOf K then\n          MeasureTheory.Measure.addHaarMeasure { carrier := K, isCompact' := ⋯, interior_nonempty' := ⋯ }\n        else 0).IsAddHaarMeasure",
+   "∀ (G : Type) [inst : TopologicalSpace G] [inst_1 : AddCommGroup G] [inst_2 : IsTopologicalAddGroup G]\n  [inst_3 : MeasurableSpace G] [inst_4 : BorelSpace G] [LocallyCompactSpace G] (K : Set G),\n  IsCompact K →\n    (∃ z, z ∈ interior K) →\n      (if h : QBIsPositiveCompactOf K then\n          MeasureTheory.Measure.addHaarMeasure { carrier := K, isCompact' := ⋯, interior_nonempty' := ⋯ }\n        else 0).IsAddHaarMeasure",
    "justification": "GapDeviceQB2.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -215,7 +215,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ (\\exists t\\in X,\\ y(t))\\Rightarrow \\operatorname{powCardSubgroup}(y)(1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\exists s\\in X,\\ y(s)),\\ \\operatorname{powCardSubgroup}(y)(1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -237,7 +237,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ (\\exists t\\in X,\\ y(t))\\Rightarrow \\operatorname{smulCardAddSubgroup}(y)(0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }(\\exists s\\in X,\\ y(s)),\\ \\operatorname{smulCardAddSubgroup}(y)(0)",
    "rank": 0,
    "premises": [],
    "note": "",

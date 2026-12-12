@@ -679,7 +679,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "TypeNotations",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "TypeNotations.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -731,7 +731,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X,\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ y(y(t,a),b)=y(t,y(a,b)))\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(y(y(z,s),t),a)=y(z,y(s,y(t,a))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(y(s,t),a)=y(s,y(t,a))),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(y(y(z,s),t),a)=y(z,y(s,y(t,a)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -754,7 +754,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X,\\ \\forall z\\in X,\\ (\\forall t\\in X,\\ y(z,t)=t\\land y(t,z)=t)\\Rightarrow (\\forall s\\in X,\\ (\\forall a\\in X,\\ y(s,a)=a\\land y(a,s)=a)\\Rightarrow z=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X,\\ \\forall z\\in X\\text{ with }(\\forall s\\in X,\\ y(z,s)=s\\land y(s,z)=s),\\ \\forall s\\in X\\text{ with }(\\forall t\\in X,\\ y(s,t)=t\\land y(t,s)=t),\\ z=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -776,7 +776,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X,\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ y(t,a)=y(a,t))\\Rightarrow (\\forall z\\in X,\\ (\\forall t\\in X,\\ y(z,t)=t)\\Rightarrow (\\forall s\\in X,\\ y(z,s)=s\\land y(s,z)=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ y(s,t)=y(t,s)),\\ \\forall z\\in X\\text{ with }(\\forall s\\in X,\\ y(z,s)=s),\\ \\forall s\\in X,\\ y(z,s)=s\\land y(s,z)=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -798,7 +798,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X,\\ \\forall z\\in X\\to X\\to X,\\ (\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,z(t,a))=z(y(s,t),y(s,a)))\\Rightarrow (\\forall s\\in X,\\ y(s,z(s,s))=z(y(s,s),y(s,s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X,\\ \\forall z\\in X\\to X\\to X\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,z(t,a))=z(y(s,t),y(s,a))),\\ \\forall s\\in X,\\ y(s,z(s,s))=z(y(s,s),y(s,s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -820,7 +820,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X\\to X\\to X,\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ y(t,a)=a\\,t)\\Rightarrow (\\forall z\\in X,\\ y(1,z)=z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to X\\to X\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ y(s,t)=t\\,s),\\ \\forall z\\in X,\\ y(1,z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -842,7 +842,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to X\\to X,\\ (\\forall s\\in X,\\ y(s)\\Rightarrow (\\forall t\\in X,\\ y(t)\\Rightarrow y(z(s,t))))\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow y(z(z(s,s),s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to X\\to X\\text{ with }(\\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in X\\text{ with }y(t),\\ y(z(s,t))),\\ \\forall s\\in X\\text{ with }y(s),\\ y(z(z(s,s),s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -860,12 +860,12 @@
    "status": "companion",
    "sentence": 18,
    "satisfiable":
-   "∃ X y α s, (Function.Surjective s ∧ ∀ (t a : X), Leanify.Types.relKer s t a ↔ y t a) ∧ ∃ t, ∀ (a b : α), t a b = t b a",
+   "∃ X y α s, (Function.Surjective s ∧ ∀ (t a : X), relKer s t a ↔ y t a) ∧ ∃ t, ∀ (a b : α), t a b = t b a",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{Equivalence}(y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Z,\\ \\operatorname{Surjective}(s)\\land (\\forall b\\in X,\\ \\forall p\\in X,\\ \\ker_{\\sim}(s)(b)(p)\\Leftrightarrow y(b,p))\\Rightarrow (\\forall t\\in Z\\to Z\\to Z,\\ (\\forall p\\in Z,\\ \\forall q\\in Z,\\ t(p,q)=t(q,p))\\Rightarrow (\\forall a\\in X,\\ \\forall b\\in X,\\ t(s(a),s(b))=t(s(b),s(a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Equivalence}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Z\\text{ with }\\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\forall b\\in X,\\ \\ker_{\\sim}(s)(a)(b)\\Leftrightarrow y(a,b)),\\ \\forall t\\in Z\\to Z\\to Z\\text{ with }(\\forall b\\in Z,\\ \\forall p\\in Z,\\ t(b,p)=t(p,b)),\\ \\forall a\\in X,\\ \\forall b\\in X,\\ t(s(a),s(b))=t(s(b),s(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -882,13 +882,12 @@
   {"step": "",
    "status": "companion",
    "sentence": 20,
-   "satisfiable":
-   "∃ X Y β inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧ ∃ s, ∀ (t : β), s t t = t",
+   "satisfiable": "∃ X Y β inst, IsProductOf fstOf sndOf pairOf ∧ ∃ s, ∀ (t : β), s t t = t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow (\\forall s\\in Z\\to Z\\to Z,\\ (\\forall b\\in Z,\\ s(b,b)=b)\\Rightarrow (\\forall t\\in X,\\ \\forall a\\in Y,\\ s((t,a),(t,a))=(t,a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in Z\\to Z\\to Z\\text{ with }(\\forall a\\in Z,\\ s(a,a)=a),\\ \\forall t\\in X,\\ \\forall a\\in Y,\\ s((t,a),(t,a))=(t,a)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -952,7 +951,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ \\forall b\\in X,\\ y(t,a)\\Rightarrow y(a,b)\\Rightarrow y(t,b))\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ y(z,s)\\land y(s,t)\\Rightarrow y(z,t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X,\\ \\forall a\\in X,\\ y(s,t)\\Rightarrow y(t,a)\\Rightarrow y(s,a)),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in X\\text{ with }y(z,s)\\land y(s,t),\\ y(z,t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -969,13 +968,12 @@
   {"step": "",
    "status": "companion",
    "sentence": 31,
-   "satisfiable":
-   "∃ X y γ s, Function.Surjective s ∧ ∀ (t a : X), Leanify.Types.relKer s t a ↔ y t a",
+   "satisfiable": "∃ X y γ s, Function.Surjective s ∧ ∀ (t a : X), relKer s t a ↔ y t a",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{Equivalence}(y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Z,\\ \\operatorname{Surjective}(s)\\land (\\forall b\\in X,\\ \\forall p\\in X,\\ \\ker_{\\sim}(s)(b)(p)\\Leftrightarrow y(b,p))\\Rightarrow (\\forall t\\in Z,\\ \\exists a\\in X,\\ s(a)=t))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Equivalence}(y),\\ \\forall Z\\in \\mathrm{Type},\\ \\forall s\\in X\\to Z\\text{ with }\\operatorname{Surjective}(s)\\land (\\forall a\\in X,\\ \\forall b\\in X,\\ \\ker_{\\sim}(s)(a)(b)\\Leftrightarrow y(a,b)),\\ \\forall t\\in Z,\\ \\exists a\\in X,\\ s(a)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1033,13 +1031,12 @@
   {"step": "",
    "status": "companion",
    "sentence": 40,
-   "satisfiable":
-   "∃ X δ inst, Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf",
+   "satisfiable": "∃ X δ inst, IsProductOf fstOf sndOf pairOf",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow (\\forall z\\in Y\\to X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z((s,t))=z((s,t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow \\forall z\\in Y\\to X,\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z((s,t))=z((s,t))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1060,7 +1057,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ \\forall s\\in X,\\ z(s)=z(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to Y,\\ z=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1081,7 +1078,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X\\to X,\\ z(y)=y\\Rightarrow z(z(y))=y",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X\\to X\\text{ with }z(y)=y,\\ z(z(y))=y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1102,7 +1099,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to X,\\ s(z)=z\\Rightarrow s(s(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X,\\ \\forall s\\in X\\to X\\text{ with }s(z)=z,\\ s(s(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",

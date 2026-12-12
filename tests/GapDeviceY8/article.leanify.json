@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceY8",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceY8.Proofs",
  "definitions": [],
  "claims":
@@ -483,7 +483,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YSFiniteOf}(z)\\Rightarrow (\\forall s\\in X\\to Y,\\ \\operatorname{YSFiniteOf}(\\operatorname{YMeasureMapOf}(z)(s)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YSFiniteOf}(z),\\ \\forall s\\in X\\to Y,\\ \\operatorname{YSFiniteOf}(\\operatorname{YMeasureMapOf}(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -506,7 +506,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsLocallyFiniteMeasureOf}(y)\\Rightarrow \\operatorname{YIsFiniteMeasureOnCompactsOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsLocallyFiniteMeasureOf}(y),\\ \\operatorname{YIsFiniteMeasureOnCompactsOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -529,7 +529,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsFiniteMeasureOnCompactsOf}(y)\\Rightarrow \\operatorname{YIsLocallyFiniteMeasureOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\land \\operatorname{LocallyCompactSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsFiniteMeasureOnCompactsOf}(y),\\ \\operatorname{YIsLocallyFiniteMeasureOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -552,7 +552,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsAddHaarMeasureOf}(y)\\Rightarrow \\operatorname{YIsOpenPosMeasureOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsAddHaarMeasureOf}(y),\\ \\operatorname{YIsOpenPosMeasureOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -575,7 +575,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsHaarMeasureOf}(y)\\Rightarrow \\operatorname{YIsFiniteMeasureOnCompactsOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsHaarMeasureOf}(y),\\ \\operatorname{YIsFiniteMeasureOnCompactsOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -597,7 +597,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsHaarMeasureOf}(y)\\Rightarrow \\operatorname{YIsOpenPosMeasureOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsHaarMeasureOf}(y),\\ \\operatorname{YIsOpenPosMeasureOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -619,7 +619,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsAddHaarMeasureOf}(y)\\Rightarrow \\operatorname{YIsAddLeftInvariantOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsAddHaarMeasureOf}(y),\\ \\operatorname{YIsAddLeftInvariantOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -642,7 +642,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsAddLeftInvariantOf}(y)\\Rightarrow \\operatorname{YIsAddRightInvariantOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsAddLeftInvariantOf}(y),\\ \\operatorname{YIsAddRightInvariantOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -664,7 +664,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsHaarMeasureOf}(y)\\Rightarrow \\operatorname{YIsMulLeftInvariantOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsHaarMeasureOf}(y),\\ \\operatorname{YIsMulLeftInvariantOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -687,7 +687,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CommGroup}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsMulLeftInvariantOf}(y)\\Rightarrow \\operatorname{YIsMulRightInvariantOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{CommGroup}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsMulLeftInvariantOf}(y),\\ \\operatorname{YIsMulRightInvariantOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -710,7 +710,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsNegInvariantOf}(y)\\Rightarrow \\operatorname{YIsNegInvariantOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{AddCommGroup}(X)\\land \\operatorname{IsTopologicalAddGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsNegInvariantOf}(y),\\ \\operatorname{YIsNegInvariantOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -733,7 +733,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsInvInvariantOf}(y)\\Rightarrow \\operatorname{YIsInvInvariantOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{Group}(X)\\land \\operatorname{IsTopologicalGroup}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsInvInvariantOf}(y),\\ \\operatorname{YIsInvInvariantOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -755,7 +755,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YNullSingletonOf}(y)\\land \\operatorname{YAbsContOf}(z)(y)\\Rightarrow \\operatorname{YNullSingletonOf}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YNullSingletonOf}(y)\\land \\operatorname{YAbsContOf}(z)(y),\\ \\operatorname{YNullSingletonOf}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -777,7 +777,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YAbsContOf}(y)(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YAbsContOf}(y)(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -799,7 +799,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YSigmaFiniteOf}(y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YSigmaFiniteOf}(z)\\Rightarrow \\operatorname{YHaveLebesgueDecompositionOf}(y)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YSigmaFiniteOf}(y),\\ \\forall z\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YSigmaFiniteOf}(z),\\ \\operatorname{YHaveLebesgueDecompositionOf}(y)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -821,7 +821,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YRegularOf}(y)\\Rightarrow \\operatorname{YIsFiniteMeasureOnCompactsOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YRegularOf}(y),\\ \\operatorname{YIsFiniteMeasureOnCompactsOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -843,7 +843,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YRegularOf}(y)\\Rightarrow \\operatorname{YOuterRegularOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YRegularOf}(y),\\ \\operatorname{YOuterRegularOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -865,7 +865,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YInnerRegularOf}(y)\\Rightarrow \\operatorname{YInnerRegularCompactLTTopOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YInnerRegularOf}(y),\\ \\operatorname{YInnerRegularCompactLTTopOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

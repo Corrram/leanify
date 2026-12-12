@@ -575,7 +575,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceQN1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapDeviceQN1.Proofs",
  "definitions": [],
  "claims":
@@ -587,7 +587,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in X\\to \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YSFiniteOf}(\\operatorname{QNMeasureBindOf}(z)(s))\\Rightarrow \\operatorname{YSFiniteOf}(\\operatorname{QNMeasureBindOf}(z)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in X\\to \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YSFiniteOf}(\\operatorname{QNMeasureBindOf}(z)(s)),\\ \\operatorname{YSFiniteOf}(\\operatorname{QNMeasureBindOf}(z)(s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -609,7 +609,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\operatorname{QNSMulInvariantOf}(z)((s\\in X\\mapsto \\top))\\Rightarrow \\operatorname{QNSMulInvariantOf}(z)((s\\in X\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y)\\text{ with }\\operatorname{QNSMulInvariantOf}(z)(s\\mapsto \\top),\\ \\operatorname{QNSMulInvariantOf}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -631,7 +631,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\operatorname{QNVAddInvariantOf}(z)((s\\in X\\mapsto \\top))\\Rightarrow \\operatorname{QNVAddInvariantOf}(z)((s\\in X\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y)\\text{ with }\\operatorname{QNVAddInvariantOf}(z)(s\\mapsto \\top),\\ \\operatorname{QNVAddInvariantOf}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -653,7 +653,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\operatorname{QNErgodicSMulOf}(z)((s\\in X\\mapsto \\top))\\Rightarrow \\operatorname{QNSMulInvariantOf}(z)((s\\in X\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y)\\text{ with }\\operatorname{QNErgodicSMulOf}(z)(s\\mapsto \\top),\\ \\operatorname{QNSMulInvariantOf}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -675,7 +675,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\operatorname{QNErgodicVAddOf}(z)((s\\in X\\mapsto \\top))\\Rightarrow \\operatorname{QNVAddInvariantOf}(z)((s\\in X\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y)\\text{ with }\\operatorname{QNErgodicVAddOf}(z)(s\\mapsto \\top),\\ \\operatorname{QNVAddInvariantOf}(z)(s\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -697,7 +697,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{QNIsFundamentalDomainOf}(s)((t\\in X\\mapsto \\top))(z)\\Rightarrow \\operatorname{QNHasFundamentalDomainOf}(z)((t\\in X\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{MulAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QNIsFundamentalDomainOf}(s)(t\\mapsto \\top)(z),\\ \\operatorname{QNHasFundamentalDomainOf}(z)(t\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -719,7 +719,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\operatorname{QNIsAddFundamentalDomainOf}(s)((t\\in X\\mapsto \\top))(z)\\Rightarrow \\operatorname{QNHasAddFundamentalDomainOf}(z)((t\\in X\\mapsto \\top))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{AddAction}(X)(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall s\\in Y\\to \\mathrm{Prop}\\text{ with }\\operatorname{QNIsAddFundamentalDomainOf}(s)(t\\mapsto \\top)(z),\\ \\operatorname{QNHasAddFundamentalDomainOf}(z)(t\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -742,7 +742,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsZeroOrProbabilityMeasureOf}(y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in \\mathbb{C},\\ s=\\operatorname{QNCharFunOf}(y)(z)\\Rightarrow s=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(y),\\ \\forall z\\in X,\\ \\forall s\\in \\mathbb{C}\\text{ with }s=\\operatorname{QNCharFunOf}(y)(z),\\ s=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -766,7 +766,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{QNIsGaussianOf}(y)\\Rightarrow \\operatorname{YSFiniteOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{QNIsGaussianOf}(y),\\ \\operatorname{YSFiniteOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -789,7 +789,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\land \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{BorelSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to Y,\\ \\operatorname{QNHasGaussianLawOf}(s)(z)\\Rightarrow \\operatorname{QNHasGaussianLawOf}(s)(z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Y)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Y)\\land \\operatorname{MeasurableSpace}(Y)\\land \\operatorname{BorelSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in X\\to Y\\text{ with }\\operatorname{QNHasGaussianLawOf}(s)(z),\\ \\operatorname{QNHasGaussianLawOf}(s)(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -806,19 +806,19 @@
   {"step": "",
    "status": "companion",
    "sentence": 25,
-   "satisfiable": "∃ E inst inst_1, ∃ (_ : Leanify.Types.QFiniteDimReal E), ∃ inst_3, BorelSpace E",
+   "satisfiable": "∃ E inst inst_1, ∃ (_ : QFiniteDimReal E), ∃ inst_3, BorelSpace E",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{QFiniteDimReal}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\operatorname{QNIsGaussianOf}(\\operatorname{QNStdGaussianOf}((y\\in X\\mapsto \\top)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{InnerProductSpace}(\\mathbb{R})(X)\\land \\operatorname{QFiniteDimReal}(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\operatorname{QNIsGaussianOf}(\\operatorname{QNStdGaussianOf}(y\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceQN1.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : Leanify.Types.QFiniteDimReal E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E], ProbabilityTheory.IsGaussian (ProbabilityTheory.stdGaussian E)",
+   "∀ (E : Type) [inst : NormedAddCommGroup E] [inst_1 : InnerProductSpace ℝ E] [inst_2 : QFiniteDimReal E]\n  [inst_3 : MeasurableSpace E] [BorelSpace E], ProbabilityTheory.IsGaussian (ProbabilityTheory.stdGaussian E)",
    "justification": "GapDeviceQN1.Proofs.proof10",
    "index": 10,
    "hypothesesOf": 10,
@@ -834,7 +834,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\land \\operatorname{MeasurableSpace}(Z)\\land \\operatorname{BorelSpace}(Z)\\Rightarrow (\\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in X\\to Y\\to Z,\\ \\operatorname{QNIsGaussianProcessOf}(t)(s)\\Rightarrow \\operatorname{QNIsGaussianProcessOf}(t)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(Z)\\land \\operatorname{NormedSpace}(\\mathbb{R})(Z)\\land \\operatorname{MeasurableSpace}(Z)\\land \\operatorname{BorelSpace}(Z)\\Rightarrow \\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in X\\to Y\\to Z\\text{ with }\\operatorname{QNIsGaussianProcessOf}(t)(s),\\ \\operatorname{QNIsGaussianProcessOf}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -857,7 +857,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\to \\mathrm{Prop},\\ (\\forall a\\in \\mathbb{R},\\ s(a)\\Leftrightarrow \\operatorname{QNIntegrableExpSetOf}(z)(y)(a))\\Rightarrow (\\forall t\\in \\mathbb{R},\\ s(t)\\Rightarrow s(t)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in \\mathbb{R},\\ s(t)\\Leftrightarrow \\operatorname{QNIntegrableExpSetOf}(z)(y)(t)),\\ \\forall t\\in \\mathbb{R}\\text{ with }s(t),\\ s(t)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -880,7 +880,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{YIsZeroOrProbabilityMeasureOf}(y)\\Rightarrow (\\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R},\\ s=(p\\in \\operatorname{MeasureTheory.Measure}(X)\\,[\\operatorname{QNMomentDefinedOf}(z)(0)(p)]\\mapsto \\operatorname{QNMomentOf}(z)(0)(p))(y)\\Rightarrow 0\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{YIsZeroOrProbabilityMeasureOf}(y),\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in \\mathbb{R}\\text{ with }s=(b\\in \\operatorname{MeasureTheory.Measure}(X)\\,[\\operatorname{QNMomentDefinedOf}(z)(0)(b)]\\mapsto \\operatorname{QNMomentOf}(z)(0)(b))(y),\\ 0\\le s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -903,7 +903,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in X\\to Y,\\ \\operatorname{QNHasPDFOf}(t)(z)(s)\\Rightarrow \\operatorname{QNHasPDFOf}(t)(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in X\\to Y\\text{ with }\\operatorname{QNHasPDFOf}(t)(z)(s),\\ \\operatorname{QNHasPDFOf}(t)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -925,7 +925,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Y,\\ \\operatorname{QNIsUniformOf}(a)(t)(z)(s)\\Rightarrow \\operatorname{QNIsUniformOf}(a)(t)(z)(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall z\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in Y\\to \\mathrm{Prop},\\ \\forall a\\in X\\to Y\\text{ with }\\operatorname{QNIsUniformOf}(a)(t)(z)(s),\\ \\operatorname{QNIsUniformOf}(a)(t)(z)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -948,7 +948,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Z)\\land \\operatorname{MeasurableSpace}(Z)\\land \\operatorname{MeasurableAdd₂}(Z)\\land \\operatorname{MeasurableNeg}(Z)\\Rightarrow (\\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in X\\to Y\\to Z,\\ \\operatorname{QNHasIndepIncrementsOf}(t)(s)\\Rightarrow \\operatorname{QNHasIndepIncrementsOf}(t)(s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Preorder}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{MeasurableSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{AddGroup}(Z)\\land \\operatorname{MeasurableSpace}(Z)\\land \\operatorname{MeasurableAdd₂}(Z)\\land \\operatorname{MeasurableNeg}(Z)\\Rightarrow \\forall s\\in \\operatorname{MeasureTheory.Measure}(Y),\\ \\forall t\\in X\\to Y\\to Z\\text{ with }\\operatorname{QNHasIndepIncrementsOf}(t)(s),\\ \\operatorname{QNHasIndepIncrementsOf}(t)(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -970,7 +970,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow (\\forall y\\in \\operatorname{MeasureTheory.Measure}(X),\\ \\operatorname{QNHasTemperateGrowthOf}(y)\\Rightarrow 0\\le \\operatorname{QNIntegrablePowerOf}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{NormedAddCommGroup}(X)\\land \\operatorname{NormedSpace}(\\mathbb{R})(X)\\land \\operatorname{MeasurableSpace}(X)\\land \\operatorname{BorelSpace}(X)\\Rightarrow \\forall y\\in \\operatorname{MeasureTheory.Measure}(X)\\text{ with }\\operatorname{QNHasTemperateGrowthOf}(y),\\ 0\\le \\operatorname{QNIntegrablePowerOf}(y)",
    "rank": 0,
    "premises": [],
    "note": "",

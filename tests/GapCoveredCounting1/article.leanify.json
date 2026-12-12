@@ -29,28 +29,27 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredCounting1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredCounting1.Proofs",
  "definitions": [],
  "claims":
  [{"step": "",
    "status": "companion",
    "sentence": 1,
-   "satisfiable":
-   "∃ x,\n  (isInt x ∧ 0 ≤ x) ∧\n    ∃ x_1, (isInt x_1 ∧ 0 ≤ x_1) ∧ 0 < Leanify.Counting.kMultisets x_1 x",
+   "satisfiable": "∃ x, (isInt x ∧ 0 ≤ x) ∧ ∃ x_1, (isInt x_1 ∧ 0 ≤ x_1) ∧ 0 < kMultisets x_1 x",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R},\\ x\\in \\mathbb{Z}\\land 0\\le x\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow 0<\\operatorname{Mult}(y,x)\\Rightarrow 0<\\operatorname{Mult}(y,x))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\mathbb{Z}\\text{ with }0\\le y,\\ 0<\\operatorname{Mult}(y,x)\\Rightarrow 0<\\operatorname{Mult}(y,x)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCoveredCounting1.Proofs",
    "meaningful":
-   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (x_2 : ℝ),\n      isInt x_2 ∧ 0 ≤ x_2 →\n        ((isInt x ∧ 0 ≤ x) ∧ isInt x_2 ∧ 0 ≤ x_2) ∧\n          (0 < Leanify.Counting.kMultisets x_2 x →\n            (isInt x ∧ 0 ≤ x) ∧ isInt x_2 ∧ 0 ≤ x_2)",
+   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (x_2 : ℝ),\n      isInt x_2 ∧ 0 ≤ x_2 →\n        ((isInt x ∧ 0 ≤ x) ∧ isInt x_2 ∧ 0 ≤ x_2) ∧\n          (0 < kMultisets x_2 x → (isInt x ∧ 0 ≤ x) ∧ isInt x_2 ∧ 0 ≤ x_2)",
    "lean":
-   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (x_2 : ℝ),\n      isInt x_2 ∧ 0 ≤ x_2 →\n        0 < Leanify.Counting.kMultisets x_2 x → 0 < Leanify.Counting.kMultisets x_2 x",
+   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (x_2 : ℝ), isInt x_2 ∧ 0 ≤ x_2 → 0 < kMultisets x_2 x → 0 < kMultisets x_2 x",
    "justification": "GapCoveredCounting1.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,

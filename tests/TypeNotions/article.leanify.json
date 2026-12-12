@@ -1376,7 +1376,7 @@
    "claims": [33]}],
  "notDefined": [],
  "namespace": "TypeNotions",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "TypeNotions.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -1437,7 +1437,7 @@
    "name": "regular",
    "module": "TypeNotions.Proofs",
    "lean":
-   "fun {V} x y =>\n  ∃ (_ : Finite V),\n    graph x ∧ isInt y ∧ 0 ≤ y ∧ ∀ (z : V), Leanify.Types.cardOf (N x z) = y",
+   "fun {V} x y =>\n  ∃ (_ : Finite V), graph x ∧ isInt y ∧ 0 ≤ y ∧ ∀ (z : V), cardOf (N x z) = y",
    "key": "",
    "justification": "TypeNotions.Proofs.defined5",
    "index": 5},
@@ -1481,7 +1481,7 @@
    "sentence": 74,
    "name": "good",
    "module": "TypeNotions.Proofs",
-   "lean": "fun {G} [Group G] x y => Leanify.Types.IsSubgroup x ∧ ∀ z ∈ x, y * z = z * y",
+   "lean": "fun {G} [Group G] x y => IsSubgroup x ∧ ∀ z ∈ x, y * z = z * y",
    "key": "",
    "justification": "TypeNotions.Proofs.defined9",
    "index": 9},
@@ -1502,7 +1502,7 @@
    "name": "lift",
    "module": "TypeNotions.Proofs",
    "lean":
-   "fun {V γ} [Leanify.Types.Pairs V ℝ γ] x y z =>\n  (isInt y ∧ 1 ≤ y) ∧\n    Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n      ∀ (s : γ),\n        isInt (Leanify.Types.Pairs.snd V s) ∧\n            1 ≤ Leanify.Types.Pairs.snd V s ∧ Leanify.Types.Pairs.snd V s ≤ y →\n          ∀ (t : γ),\n            isInt (Leanify.Types.Pairs.snd V t) ∧\n                1 ≤ Leanify.Types.Pairs.snd V t ∧ Leanify.Types.Pairs.snd V t ≤ y →\n              z s t → x (Leanify.Types.Pairs.fst ℝ s) (Leanify.Types.Pairs.fst ℝ t)",
+   "fun {V γ} [Pairs V ℝ γ] x y z =>\n  (isInt y ∧ 1 ≤ y) ∧\n    IsProductOf fstOf sndOf pairOf ∧\n      ∀ (s : γ),\n        isInt (Pairs.snd V s) ∧ 1 ≤ Pairs.snd V s ∧ Pairs.snd V s ≤ y →\n          ∀ (t : γ),\n            isInt (Pairs.snd V t) ∧ 1 ≤ Pairs.snd V t ∧ Pairs.snd V t ≤ y →\n              z s t → x (Pairs.fst ℝ s) (Pairs.fst ℝ t)",
    "key": "",
    "justification": "TypeNotions.Proofs.defined11",
    "index": 11},
@@ -1525,7 +1525,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{graph}(y)\\Rightarrow (\\forall z\\in X,\\ \\neg y(z,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{graph}(y),\\ \\forall z\\in X,\\ \\neg y(z,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1546,7 +1546,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall t\\in X,\\ \\forall a\\in X,\\ y(t,a)\\Rightarrow y(a,t))\\Rightarrow (\\forall z\\in X,\\ \\neg y(z,z))\\Rightarrow \\operatorname{graph}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X,\\ \\forall t\\in X\\text{ with }y(s,t),\\ y(t,s)),\\ (\\forall z\\in X,\\ \\neg y(z,z))\\Rightarrow \\operatorname{graph}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1568,7 +1568,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X,\\ \\operatorname{flat}(y)\\Rightarrow (\\forall z\\in X,\\ y(y(z,z),z)=z)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to X\\text{ with }\\operatorname{flat}(y),\\ \\forall z\\in X,\\ y(y(z,z),z)=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1589,7 +1589,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{blob}(y)\\Rightarrow (\\forall z\\in X\\to \\mathrm{Prop},\\ \\operatorname{blob}(z)\\Rightarrow (\\forall s\\in X,\\ y(s)\\Leftrightarrow z(s)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{blob}(y),\\ \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{blob}(z),\\ \\forall s\\in X,\\ y(s)\\Leftrightarrow z(s)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1610,7 +1610,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\neg \\operatorname{blob}(y)\\Rightarrow (\\exists z\\in X,\\ \\neg y(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\neg \\operatorname{blob}(y),\\ \\exists z\\in X,\\ \\neg y(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1631,7 +1631,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\operatorname{flip}(y)\\Rightarrow \\operatorname{Injective}(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\text{ with }\\operatorname{flip}(y),\\ \\operatorname{Injective}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1652,7 +1652,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1673,7 +1673,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathbb{R},\\ \\sum_{s\\in y}z(s)\\le \\sum_{s\\in X}\\lvert z(s)\\rvert)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall z\\in X\\to \\mathbb{R},\\ \\sum_{s\\in y}z(s)\\le \\sum_{s\\in X}\\lvert z(s)\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1695,14 +1695,13 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow \\sum_{z\\in y}1=\\lvert y\\rvert",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\sum_{z\\in y}1=\\lvert y\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeNotions.Proofs",
    "meaningful": "∀ (V : Type) (y : Set V), y.Finite → y.Finite",
-   "lean":
-   "∀ (V : Type) (A : Set V), A.Finite → ∑ᶠ (x : V) (_ : x ∈ A), (fun s => 1) x = Leanify.Types.cardOf A",
+   "lean": "∀ (V : Type) (A : Set V), A.Finite → ∑ᶠ (x : V) (_ : x ∈ A), (fun s => 1) x = cardOf A",
    "justification": "TypeNotions.Proofs.proof8",
    "index": 8,
    "hypothesesOf": 8,
@@ -1717,7 +1716,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Finite}(y)\\Rightarrow \\prod_{z\\in y}1=1",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Finite}(y),\\ \\prod_{z\\in y}1=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1734,12 +1733,12 @@
    "status": "companion",
    "sentence": 29,
    "satisfiable":
-   "∃ X,\n  ∃ (_ : Finite X),\n    ∃ Y,\n      ∃ (_ : Finite Y), ∃ α inst, Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf",
+   "∃ X, ∃ (_ : Finite X), ∃ Y, ∃ (_ : Finite Y), ∃ α inst, IsProductOf fstOf sndOf pairOf",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow (\\forall s\\in Z\\to \\mathbb{R},\\ \\sum_{t\\in Z}s(t)=\\sum_{t\\in X}\\sum_{a\\in Y}s((t,a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Finite}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in Z\\to \\mathbb{R},\\ \\sum_{t\\in Z}s(t)=\\sum_{t\\in X}\\sum_{a\\in Y}s((t,a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1762,14 +1761,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\sum_{z\\in X}y(z)=\\sum_{z\\in X}y(z^{-1}))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\land \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ \\sum_{z\\in X}y(z)=\\sum_{z\\in X}y(z^{-1})",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeNotions.Proofs",
    "meaningful": "∀ (G : Type) [Group G] [Finite G] (y : G → ℝ), Set.univ.Finite ∧ Set.univ.Finite",
    "lean":
-   "∀ (G : Type) [inst : Group G] [Finite G] (f : G → ℝ),\n  ∑ᶠ (x : G) (_ : x ∈ Set.univ), (fun s => f s) x = ∑ᶠ (x : G) (_ : x ∈ Set.univ), (f ∘ Leanify.Types.inv) x",
+   "∀ (G : Type) [inst : Group G] [Finite G] (f : G → ℝ),\n  ∑ᶠ (x : G) (_ : x ∈ Set.univ), (fun s => f s) x = ∑ᶠ (x : G) (_ : x ∈ Set.univ), (f ∘ inv) x",
    "justification": "TypeNotions.Proofs.proof11",
    "index": 11,
    "hypothesesOf": 11,
@@ -1784,7 +1783,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{graph}(y)\\Rightarrow (\\forall z\\in X,\\ \\forall s\\in X,\\ N(y,z,s)\\Leftrightarrow N(y,s,z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{graph}(y),\\ \\forall z\\in X,\\ \\forall s\\in X,\\ N(y,z,s)\\Leftrightarrow N(y,s,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1806,7 +1805,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{regular}(z,y)\\land \\operatorname{graph}(z)\\Rightarrow \\sum_{s\\in X}\\lvert N(z,s)\\rvert=y\\,\\lvert (s\\in X\\mapsto \\top)\\rvert))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{regular}(z,y)\\land \\operatorname{graph}(z),\\ \\sum_{s\\in X}\\lvert N(z,s)\\rvert=y\\,\\lvert (s\\mapsto \\top)\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1814,7 +1813,7 @@
    "meaningful":
    "∀ (V : Type) [Finite V] (y : ℝ),\n  isInt y ∧ 0 ≤ y →\n    ∀ (z : V → V → Prop), regular z y ∧ graph z → (∀ (s : V), Finite V) ∧ Set.univ.Finite",
    "lean":
-   "∀ (V : Type) [Finite V] (d : ℝ),\n  isInt d ∧ 0 ≤ d →\n    ∀ (s : V → V → Prop),\n      regular s d ∧ graph s →\n        ∑ᶠ (x : V) (_ : x ∈ Set.univ), (Leanify.Types.cardOf ∘ N s) x = d * Leanify.Types.cardOf Set.univ",
+   "∀ (V : Type) [Finite V] (d : ℝ),\n  isInt d ∧ 0 ≤ d →\n    ∀ (s : V → V → Prop),\n      regular s d ∧ graph s →\n        ∑ᶠ (x : V) (_ : x ∈ Set.univ), (cardOf ∘ N s) x = d * cardOf Set.univ",
    "justification": "TypeNotions.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 13,
@@ -1830,7 +1829,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in X\\to X\\to \\mathrm{Prop},\\ \\operatorname{regular}(z,y)\\land \\operatorname{graph}(z)\\Rightarrow \\operatorname{Nonempty}(X)\\Rightarrow \\operatorname{eigenvalue}(y,z)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in X\\to X\\to \\mathrm{Prop}\\text{ with }\\operatorname{regular}(z,y)\\land \\operatorname{graph}(z),\\ \\operatorname{Nonempty}(X)\\Rightarrow \\operatorname{eigenvalue}(y,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1852,7 +1851,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ \\operatorname{centred}(y)\\Rightarrow \\operatorname{null}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R}\\text{ with }\\operatorname{centred}(y),\\ \\operatorname{null}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1873,7 +1872,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall s\\in X\\to X\\to \\mathrm{Prop},\\ y(s)\\Leftrightarrow \\operatorname{graph}(s))\\Rightarrow \\operatorname{Finite}(y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\operatorname{graph}(z)),\\ \\operatorname{Finite}(y)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1895,7 +1894,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to X)\\to \\mathrm{Prop},\\ (\\forall s\\in X\\to X,\\ y(s)\\Leftrightarrow \\operatorname{Injective}(s))\\Rightarrow (\\forall z\\in X\\to X,\\ y(z)\\Rightarrow \\operatorname{Injective}(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in (X\\to X)\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to X,\\ y(z)\\Leftrightarrow \\operatorname{Injective}(z)),\\ \\forall z\\in X\\to X\\text{ with }y(z),\\ \\operatorname{Injective}(z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1918,14 +1917,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall s\\in X\\to X\\to \\mathrm{Prop},\\ y(s)\\Leftrightarrow \\top)\\Rightarrow (\\forall z\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall t\\in X\\to X\\to \\mathrm{Prop},\\ z(t)\\Leftrightarrow y(t)\\land (\\exists a\\in X,\\ t(a,a)))\\Rightarrow \\lvert z\\rvert\\le \\lvert y\\rvert))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\top),\\ \\forall z\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow y(s)\\land (\\exists t\\in X,\\ s(t,t))),\\ \\lvert z\\rvert\\le \\lvert y\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeNotions.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (V : Type) [Finite V] (z : Set (V → V → Prop)),\n  (∀ (s : V → V → Prop), s ∈ z ↔ True) →\n    ∀ (s : Set (V → V → Prop)),\n      (∀ (t : V → V → Prop), t ∈ s ↔ t ∈ z ∧ ∃ b, t b b) → Leanify.Types.cardOf s ≤ Leanify.Types.cardOf z",
+   "∀ (V : Type) [Finite V] (z : Set (V → V → Prop)),\n  (∀ (s : V → V → Prop), s ∈ z ↔ True) →\n    ∀ (s : Set (V → V → Prop)), (∀ (t : V → V → Prop), t ∈ s ↔ t ∈ z ∧ ∃ b, t b b) → cardOf s ≤ cardOf z",
    "justification": "TypeNotions.Proofs.proof18",
    "index": 18,
    "hypothesesOf": 18,
@@ -1936,12 +1935,12 @@
    "status": "companion",
    "sentence": 60,
    "satisfiable":
-   "∃ V,\n  ∃ (_ : Finite V),\n    ∃ y, (∀ (z : V → V → Prop), z ∈ y ↔ True) ∧ ∃ β inst, Leanify.Types.IsDomainOf Leanify.Types.inclOf y",
+   "∃ V, ∃ (_ : Finite V), ∃ y, (∀ (z : V → V → Prop), z ∈ y ↔ True) ∧ ∃ β inst, IsDomainOf inclOf y",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall s\\in X\\to X\\to \\mathrm{Prop},\\ y(s)\\Leftrightarrow \\top)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X\\to X\\to \\mathrm{Prop})(Z)\\land \\operatorname{Domain}(\\iota(Z,X\\to X\\to \\mathrm{Prop}))(y)\\Rightarrow (\\forall s\\in Z\\to \\mathbb{R},\\ \\sum_{t\\in Z}s(t)\\le \\sum_{t\\in Z}\\lvert s(t)\\rvert)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X\\to X\\to \\mathrm{Prop},\\ y(z)\\Leftrightarrow \\top),\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Incl}(X\\to X\\to \\mathrm{Prop})(Z)\\land \\operatorname{Domain}(\\iota(Z,X\\to X\\to \\mathrm{Prop}))(y)\\Rightarrow \\forall s\\in Z\\to \\mathbb{R},\\ \\sum_{t\\in Z}s(t)\\le \\sum_{t\\in Z}\\lvert s(t)\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -1965,14 +1964,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 0\\le y\\Rightarrow (\\forall z\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall t\\in X\\to X\\to \\mathrm{Prop},\\ z(t)\\Leftrightarrow \\operatorname{regular}(t,y)\\land \\operatorname{graph}(t))\\Rightarrow (\\forall s\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop},\\ (\\forall a\\in X\\to X\\to \\mathrm{Prop},\\ s(a)\\Rightarrow z(a))\\Rightarrow (\\forall t\\in X\\to X\\to \\mathrm{Prop},\\ z(t)\\Rightarrow (s(t)\\Leftrightarrow (\\exists a\\in \\mathbb{R},\\ \\operatorname{eigenvalue}(a,t)\\land \\neg (a=y))))\\Rightarrow \\lvert s\\rvert\\le \\lvert z\\rvert)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 0\\le y,\\ \\forall z\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall s\\in X\\to X\\to \\mathrm{Prop},\\ z(s)\\Leftrightarrow \\operatorname{regular}(s,y)\\land \\operatorname{graph}(s)),\\ \\forall s\\in (X\\to X\\to \\mathrm{Prop})\\to \\mathrm{Prop}\\text{ with }(\\forall t\\in X\\to X\\to \\mathrm{Prop}\\text{ with }s(t),\\ z(t)),\\ (\\forall t\\in X\\to X\\to \\mathrm{Prop}\\text{ with }z(t),\\ s(t)\\Leftrightarrow (\\exists a\\in \\mathbb{R},\\ \\operatorname{eigenvalue}(a,t)\\land \\neg (a=y)))\\Rightarrow \\lvert s\\rvert\\le \\lvert z\\rvert",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeNotions.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (V : Type) [Finite V] (d : ℝ),\n  isInt d ∧ 0 ≤ d →\n    ∀ (s : Set (V → V → Prop)),\n      (∀ (t : V → V → Prop), t ∈ s ↔ regular t d ∧ graph t) →\n        ∀ (t : Set (V → V → Prop)),\n          (∀ b ∈ t, b ∈ s) →\n            (∀ b ∈ s, b ∈ t ↔ ∃ q, eigenvalue q b ∧ ¬q = d) →\n              Leanify.Types.cardOf t ≤ Leanify.Types.cardOf s",
+   "∀ (V : Type) [Finite V] (d : ℝ),\n  isInt d ∧ 0 ≤ d →\n    ∀ (s : Set (V → V → Prop)),\n      (∀ (t : V → V → Prop), t ∈ s ↔ regular t d ∧ graph t) →\n        ∀ (t : Set (V → V → Prop)),\n          (∀ b ∈ t, b ∈ s) → (∀ b ∈ s, b ∈ t ↔ ∃ q, eigenvalue q b ∧ ¬q = d) → cardOf t ≤ cardOf s",
    "justification": "TypeNotions.Proofs.proof20",
    "index": 20,
    "hypothesesOf": 20,
@@ -1983,12 +1982,12 @@
    "status": "companion",
    "sentence": 66,
    "satisfiable":
-   "∃ V y,\n  (isInt y ∧ 1 ≤ y) ∧\n    ∃ γ inst,\n      Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n        ∃ s,\n          isInt (Leanify.Types.Pairs.snd V s) ∧\n            1 ≤ Leanify.Types.Pairs.snd V s ∧ Leanify.Types.Pairs.snd V s ≤ y",
+   "∃ V y,\n  (isInt y ∧ 1 ≤ y) ∧\n    ∃ γ inst,\n      IsProductOf fstOf sndOf pairOf ∧\n        ∃ s, isInt (Pairs.snd V s) ∧ 1 ≤ Pairs.snd V s ∧ Pairs.snd V s ≤ y",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 1\\le y\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,\\mathbb{R}))(\\pi_2(Z,X,\\mathbb{R}))((#1,#2)(Z,X,\\mathbb{R}))\\Rightarrow (\\forall s\\in Z,\\ \\pi_2(s)\\in \\mathbb{Z}\\land 1\\le \\pi_2(s)\\land \\pi_2(s)\\le y\\Rightarrow \\pi_2(s)\\le y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,\\mathbb{R}))(\\pi_2(Z,X,\\mathbb{R}))((#1,#2)(Z,X,\\mathbb{R}))\\Rightarrow \\forall s\\in Z\\text{ with }\\pi_2(s)\\in \\mathbb{Z}\\land 1\\le \\pi_2(s)\\land \\pi_2(s)\\le y,\\ \\pi_2(s)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2010,7 +2009,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 1\\le y\\Rightarrow (\\forall z\\in X\\to \\mathbb{R},\\ (\\forall t\\in X,\\ z(t)\\in \\mathbb{Z}\\land 1\\le z(t)\\land z(t)\\le y)\\Rightarrow (\\forall s\\in X,\\ z(s)\\le y))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 1\\le y,\\ \\forall z\\in X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ z(s)\\in \\mathbb{Z}\\land 1\\le z(s)\\land z(s)\\le y),\\ \\forall s\\in X,\\ z(s)\\le y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2033,7 +2032,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 2\\le y\\Rightarrow (\\forall z\\in \\mathbb{R}\\to X,\\ (\\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\land 1\\le s\\land s\\le y\\Rightarrow (\\forall t\\in \\mathbb{R},\\ t\\in \\mathbb{Z}\\land 1\\le t\\land t\\le y\\Rightarrow \\neg (s=t)\\Rightarrow \\neg (z(s)=z(t))))\\Rightarrow \\neg (z(1)=z(y)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 2\\le y,\\ \\forall z\\in \\mathbb{R}\\to X\\text{ with }(\\forall s\\in \\mathbb{Z}\\text{ with }1\\le s\\land s\\le y,\\ \\forall t\\in \\mathbb{Z}\\text{ with }1\\le t\\land t\\le y,\\ \\neg (s=t)\\Rightarrow \\neg (z(s)=z(t))),\\ \\neg (z(1)=z(y))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2055,7 +2054,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\operatorname{Subgroup}(y)\\Rightarrow \\operatorname{good}(y,1))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{Subgroup}(y),\\ \\operatorname{good}(y,1)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2076,7 +2075,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\forall z\\in X,\\ \\operatorname{anchored}(z,y)\\Rightarrow y(y(z))=z",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X,\\ \\forall z\\in X\\text{ with }\\operatorname{anchored}(z,y),\\ y(y(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2093,12 +2092,12 @@
    "status": "companion",
    "sentence": 86,
    "satisfiable":
-   "∃ V y z,\n  (isInt z ∧ 1 ≤ z) ∧\n    ∃ γ inst,\n      Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n        ∃ t,\n          lift y z t ∧\n            ∃ a,\n              (isInt (Leanify.Types.Pairs.snd V a) ∧\n                  1 ≤ Leanify.Types.Pairs.snd V a ∧ Leanify.Types.Pairs.snd V a ≤ z) ∧\n                t a a",
+   "∃ V y z,\n  (isInt z ∧ 1 ≤ z) ∧\n    ∃ γ inst,\n      IsProductOf fstOf sndOf pairOf ∧\n        ∃ t,\n          lift y z t ∧\n            ∃ a, (isInt (Pairs.snd V a) ∧ 1 ≤ Pairs.snd V a ∧ Pairs.snd V a ≤ z) ∧ t a a",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R},\\ z\\in \\mathbb{Z}\\land 1\\le z\\Rightarrow (\\forall S\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(S)\\land \\operatorname{Product}(\\pi_1(S,X,\\mathbb{R}))(\\pi_2(S,X,\\mathbb{R}))((#1,#2)(S,X,\\mathbb{R}))\\Rightarrow (\\forall t\\in S\\to S\\to \\mathrm{Prop},\\ \\operatorname{lift}(y,z,t)\\Rightarrow (\\forall a\\in S,\\ (\\pi_2(a)\\in \\mathbb{Z}\\land 1\\le \\pi_2(a)\\land \\pi_2(a)\\le z)\\land t(a,a)\\Rightarrow y(\\pi_1(a),\\pi_1(a)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ \\forall z\\in \\mathbb{R}\\text{ with }z\\in \\mathbb{Z}\\land 1\\le z,\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(S)\\land \\operatorname{Product}(\\pi_1(S,X,\\mathbb{R}))(\\pi_2(S,X,\\mathbb{R}))((#1,#2)(S,X,\\mathbb{R}))\\Rightarrow \\forall t\\in S\\to S\\to \\mathrm{Prop}\\text{ with }\\operatorname{lift}(y,z,t),\\ \\forall a\\in S\\text{ with }(\\pi_2(a)\\in \\mathbb{Z}\\land 1\\le \\pi_2(a)\\land \\pi_2(a)\\le z)\\land t(a,a),\\ y(\\pi_1(a),\\pi_1(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2120,7 +2119,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X\\to \\mathbb{R},\\ (\\forall t\\in X,\\ z(t)=0)\\Rightarrow z(y)\\le (\\iota s\\in \\mathbb{R}.\\ (\\exists a\\in X,\\ \\top\\land z(a)=s)\\land (\\forall t\\in \\mathbb{R},\\ (\\exists b\\in X,\\ \\top\\land z(b)=t)\\Rightarrow t\\le s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X,\\ \\forall z\\in X\\to \\mathbb{R}\\text{ with }(\\forall s\\in X,\\ z(s)=0),\\ z(y)\\le (\\iota s\\in \\mathbb{R}.\\ (\\exists a\\in X,\\ \\top\\land z(a)=s)\\land (\\forall t\\in \\mathbb{R}\\text{ with }(\\exists a\\in X,\\ \\top\\land z(a)=t),\\ t\\le s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2143,7 +2142,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop},\\ (\\forall s\\in X,\\ y(s)(s))\\Rightarrow (\\forall z\\in X,\\ y(z,z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in X\\to X\\to \\mathrm{Prop}\\text{ with }(\\forall z\\in X,\\ y(z)(z)),\\ \\forall z\\in X,\\ y(z,z)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2164,7 +2163,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X\\to X,\\ (\\forall s\\in \\mathbb{R},\\ s\\in \\mathbb{Z}\\Rightarrow \\operatorname{Injective}(y(s)))\\Rightarrow \\operatorname{Injective}(y(0))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\to X\\to X\\text{ with }(\\forall z\\in \\mathbb{Z},\\ \\operatorname{Injective}(y(z))),\\ \\operatorname{Injective}(y(0))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2229,7 +2228,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R},\\ y\\in \\mathbb{Z}\\land 2\\le y\\Rightarrow (\\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X,\\ z(s)\\le z(s)+y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall y\\in \\mathbb{R}\\text{ with }y\\in \\mathbb{Z}\\land 2\\le y,\\ \\forall z\\in X\\to \\mathbb{R},\\ \\forall s\\in X,\\ z(s)\\le z(s)+y",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -2250,7 +2249,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow (\\forall y\\in X\\to \\mathbb{R},\\ 0\\le \\sum_{z\\in (z\\in X\\mapsto \\top\\land 0<y(z))}y(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Finite}(X)\\Rightarrow \\forall y\\in X\\to \\mathbb{R},\\ 0\\le \\sum_{z\\in (z\\mapsto \\top\\land 0<y(z))}y(z)",
    "rank": 0,
    "premises": [],
    "note": "",

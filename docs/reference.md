@@ -26,7 +26,7 @@ loads): a finding in such a file is reported at that file and line.
 | a definition without a reading whose symbols later sentences use | warning |
 | a proof with sentences that are not read (prose, or a construction of proofs the grammar does not have), of a result whose statement is read: `the proof of thm:bound is not read completely (Leanify cannot read 1 of its 4 sentences): thm:bound can be checked, but it is not derived from this proof` | info |
 | with `--claims`: every definition and the formal reading of every claim, and for a claim that follows a sentence of its result or proof which is not read: `claim 4 follows a sentence that Leanify does not read (line 33): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended`. The summary counts these claims | info |
-| with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R},\ \neg(x=0)\Rightarrow\neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
+| with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R}\text{ with }\neg(x=0),\ \neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
 | with `--prose`: every sentence of a proof, a remark, an example or a conjecture without a reading, a proof sentence whose construction is not supported, and every definition of the running text without a reading | info |
 
 An undefined symbol is reported once. If the sentence that defines it was not
@@ -427,7 +427,7 @@ other, and the script prints its formal reading next to the edit:
 draft.tex:77: corollary
   - The function $f$ attains its minimum on $(0,\infty)$ at $1$.
   + For every $x\in(0,\infty)$, $f(1)\le f(x)$.
-    reads as: \forall x\in \mathbb{R},\ 0<x\Rightarrow f(1)\le f(x)
+    reads as: \forall x\in \mathbb{R}\text{ with }0<x,\ f(1)\le f(x)
 ```
 
 Whether the new sentence still says what you meant is yours to judge. The script
@@ -531,7 +531,7 @@ python .lake/packages/leanify/scripts/leanify_status.py ARTICLE.tex [--all] [--l
 Where the article stands, in the words of its author, not of Lean:
 
 ```
-article.tex: read by Leanify 0.11.0
+article.tex: read by Leanify 0.11.2
 
 What Leanify reads
   50 sentences: 10 read as mathematics, 0 with a finding, 40 running text
@@ -580,6 +580,22 @@ vocabulary and the conventions the grammar applies where the text states no
 domain. Put it in an appendix: a reader of the PDF can then compare each
 statement with its reading, without Lean. It prints from
 `\jobname.leanify.tex`, like the margin marks.
+
+A reading writes out what the statement quantifies over, in a few fixed forms
+(`Leanify/Render.lean`; they change how a reading looks, never what Lean is asked
+to prove):
+
+* a hypothesis of a bound variable is part of its binder: `\forall x\in \mathcal{C},\ …`
+  for `∀x, \mathcal{C}(x) ⇒ …` (a class with a symbol, also `\mathbb{Z}` and `\mathbb{N}`),
+  `\forall x\in \mathbb{Z}\text{ with }0<x,\ …` for a class and more,
+  `\forall x\in \mathbb{R}\text{ with }0<x,\ …` otherwise. A type of functions is left out where the hypothesis says which
+  function the variable is: `\forall y\text{ with }y=\operatorname{coupling}(x),\ …`;
+* an equality of functions at every point, `∀s, y(s)=f(s)`, is written `y=f`;
+* a function on the whole of its type is written without the type, and one of
+  several variables at once: `(z,s)\mapsto z\,s`. The arguments of a definition keep
+  their types;
+* a conclusion that is a long conjunction of equations has one equation to a line,
+  after the binders and hypotheses (`\begin{array}{l}`).
 
 | Option | Effect |
 | --- | --- |

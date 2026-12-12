@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredFunctionalequations1",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "GapCoveredFunctionalequations1.Proofs",
  "definitions": [],
  "claims":
@@ -41,7 +41,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R},\\ (\\forall z\\in \\mathbb{R},\\ x(x(z))=z)\\Rightarrow (\\forall z\\in \\mathbb{R},\\ x(x(z))=z)",
+   "\\forall x\\in \\mathbb{R}\\to \\mathbb{R}\\text{ with }(\\forall y\\in \\mathbb{R},\\ x(x(y))=y),\\ \\forall z\\in \\mathbb{R},\\ x(x(z))=z",
    "rank": 0,
    "premises": [],
    "note": "",

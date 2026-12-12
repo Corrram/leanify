@@ -471,7 +471,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "TypeProducts",
- "leanify": "0.11.0",
+ "leanify": "0.11.2",
  "justifications": "TypeProducts.Proofs",
  "definitions":
  [{"wellDefined": "True",
@@ -481,7 +481,7 @@
    "name": "balanced",
    "module": "TypeProducts.Proofs",
    "lean":
-   "fun {X γ} [Leanify.Types.Pairs X X γ] x =>\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∀ (y z : X), x (Leanify.Types.Pairs.pair y z) = x (Leanify.Types.Pairs.pair z y)",
+   "fun {X γ} [Pairs X X γ] x => IsProductOf fstOf sndOf pairOf ∧ ∀ (y z : X), x (Pairs.pair y z) = x (Pairs.pair z y)",
    "key": "",
    "justification": "TypeProducts.Proofs.defined0",
    "index": 0},
@@ -491,8 +491,7 @@
    "sentence": 33,
    "name": "S",
    "module": "TypeProducts.Proofs",
-   "lean":
-   "fun {X Y α} [Leanify.Types.Pairs X Y α] x y z => Leanify.Types.Pairs.fst Y z ∈ x ∧ Leanify.Types.Pairs.snd X z ∈ y",
+   "lean": "fun {X Y α} [Pairs X Y α] x y z => Pairs.fst Y z ∈ x ∧ Pairs.snd X z ∈ y",
    "key": "S",
    "justification": "TypeProducts.Proofs.defined1",
    "index": 1}],
@@ -500,13 +499,12 @@
  [{"step": "",
    "status": "companion",
    "sentence": 1,
-   "satisfiable":
-   "∃ X Y α inst, Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf",
+   "satisfiable": "∃ X Y α inst, IsProductOf fstOf sndOf pairOf",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow (\\forall s\\in Z,\\ (\\pi_1(s),\\pi_2(s))=s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in Z,\\ (\\pi_1(s),\\pi_2(s))=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -527,7 +525,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in Y,\\ \\exists a\\in Z,\\ \\pi_1(a)=s\\land \\pi_2(a)=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in X,\\ \\forall t\\in Y,\\ \\exists a\\in Z,\\ \\pi_1(a)=s\\land \\pi_2(a)=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -544,12 +542,12 @@
    "status": "companion",
    "sentence": 5,
    "satisfiable":
-   "∃ X Y Z α inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ t, Function.Injective t ∧ ∃ a b p q, t (Leanify.Types.Pairs.pair a p) = t (Leanify.Types.Pairs.pair b q)",
+   "∃ X Y Z α inst,\n  IsProductOf fstOf sndOf pairOf ∧ ∃ t, Function.Injective t ∧ ∃ a b p q, t (Pairs.pair a p) = t (Pairs.pair b q)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(S)\\land \\operatorname{Product}(\\pi_1(S,X,Y))(\\pi_2(S,X,Y))((#1,#2)(S,X,Y))\\Rightarrow (\\forall t\\in S\\to Z,\\ \\operatorname{Injective}(t)\\Rightarrow (\\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ \\forall q\\in Y,\\ t((a,p))=t((b,q))\\Rightarrow a=b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(S)\\land \\operatorname{Product}(\\pi_1(S,X,Y))(\\pi_2(S,X,Y))((#1,#2)(S,X,Y))\\Rightarrow \\forall t\\in S\\to Z\\text{ with }\\operatorname{Injective}(t),\\ \\forall a\\in X,\\ \\forall b\\in X,\\ \\forall p\\in Y,\\ \\forall q\\in Y\\text{ with }t((a,p))=t((b,q)),\\ a=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -571,7 +569,7 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow (\\forall s\\in X\\to Z,\\ \\forall t\\in X,\\ \\exists a\\in Y,\\ \\pi_2(s(t))=a)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in X\\to Z,\\ \\forall t\\in X,\\ \\exists a\\in Y,\\ \\pi_2(s(t))=a",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -588,12 +586,12 @@
    "status": "companion",
    "sentence": 9,
    "satisfiable":
-   "∃ G inst H inst_1 β inst_2,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ inst_3,\n      Leanify.Types.IsGroupHom Leanify.Types.fstOf ∧\n        Leanify.Types.IsGroupHom Leanify.Types.sndOf ∧ ∃ s, ∀ (t : G) (a : H), s (Leanify.Types.Pairs.pair t a) = t",
+   "∃ G inst H inst_1 β inst_2,\n  IsProductOf fstOf sndOf pairOf ∧\n    ∃ inst_3, IsGroupHom fstOf ∧ IsGroupHom sndOf ∧ ∃ s, ∀ (t : G) (a : H), s (Pairs.pair t a) = t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow (\\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow (\\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,Y)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,Y))\\Rightarrow (\\forall s\\in Z\\to X,\\ (\\forall a\\in X,\\ \\forall b\\in Y,\\ s((a,b))=a)\\Rightarrow s((1,1))=1)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{Group}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Group}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ (((\\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y)))\\land \\operatorname{Group}(Z))\\land \\operatorname{GroupHom}(\\pi_1(Z,X,Y)))\\land \\operatorname{GroupHom}(\\pi_2(Z,X,Y))\\Rightarrow \\forall s\\in Z\\to X\\text{ with }(\\forall t\\in X,\\ \\forall a\\in Y,\\ s((t,a))=t),\\ s((1,1))=1",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -611,12 +609,12 @@
    "status": "companion",
    "sentence": 12,
    "satisfiable":
-   "∃ X γ inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ z s, ∀ (t : X), Leanify.Types.Pairs.pair t t ∈ z",
+   "∃ X γ inst, IsProductOf fstOf sndOf pairOf ∧ ∃ z s, ∀ (t : X), Pairs.pair t t ∈ z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ (\\forall t\\in X,\\ z((t,t)))\\Rightarrow (\\exists t\\in X,\\ z((s,t))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall s\\in X,\\ (\\forall t\\in X,\\ z((t,t)))\\Rightarrow (\\exists t\\in X,\\ z((s,t)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -633,12 +631,12 @@
    "status": "companion",
    "sentence": 14,
    "satisfiable":
-   "∃ X Y z s α inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ a, Leanify.Types.Pairs.fst Y a ∈ z ∧ Leanify.Types.Pairs.snd X a ∈ s",
+   "∃ X Y z s α inst, IsProductOf fstOf sndOf pairOf ∧ ∃ a, Pairs.fst Y a ∈ z ∧ Pairs.snd X a ∈ s",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(T)\\land \\operatorname{Product}(\\pi_1(T,X,Y))(\\pi_2(T,X,Y))((#1,#2)(T,X,Y))\\Rightarrow (\\forall a\\in T,\\ z(\\pi_1(a))\\land s(\\pi_2(a))\\Rightarrow z(\\pi_1(a)))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(T)\\land \\operatorname{Product}(\\pi_1(T,X,Y))(\\pi_2(T,X,Y))((#1,#2)(T,X,Y))\\Rightarrow \\forall a\\in T\\text{ with }z(\\pi_1(a))\\land s(\\pi_2(a)),\\ z(\\pi_1(a))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -655,18 +653,19 @@
    "status": "companion",
    "sentence": 16,
    "satisfiable":
-   "∃ X inst y δ inst_1,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ inst_2, Leanify.Types.IsProdTopology Leanify.Types.fstOf Leanify.Types.sndOf ∧ ∃ s ∈ y, ∃ t, t ∈ y",
+   "∃ X inst y δ inst_1, IsProductOf fstOf sndOf pairOf ∧ ∃ inst_2, IsProdTopology fstOf sndOf ∧ ∃ s ∈ y, ∃ t, t ∈ y",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow (\\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((#1,#2)(Z,X,X)))\\land \\operatorname{TopologicalSpace}(Z))\\land \\operatorname{ProductTopology}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))\\Rightarrow (\\forall s\\in X,\\ y(s)\\Rightarrow (\\forall t\\in X,\\ y(t)\\Rightarrow d(s,t)=d(t,s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{MetricSpace}(X)\\Rightarrow \\forall y\\in X\\to \\mathrm{Prop},\\ \\forall Z\\in \\mathrm{Type},\\ ((\\operatorname{Pairs}(X)(X)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))((#1,#2)(Z,X,X)))\\land \\operatorname{TopologicalSpace}(Z))\\land \\operatorname{ProductTopology}(\\pi_1(Z,X,X))(\\pi_2(Z,X,X))\\Rightarrow \\forall s\\in X\\text{ with }y(s),\\ \\forall t\\in X\\text{ with }y(t),\\ d(s,t)=d(t,s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "TypeProducts.Proofs",
    "meaningful": "True",
-   "lean": "∀ (X : Type) [inst : MetricSpace X] (A : Set X), ∀ a ∈ A, ∀ b ∈ A, dist a b = dist b a",
+   "lean":
+   "∀ (X : Type) [inst : MetricSpace X] (A : Set X), ∀ a ∈ A, ∀ b ∈ A, Dist.dist a b = Dist.dist b a",
    "justification": "TypeProducts.Proofs.proof7",
    "index": 7,
    "hypothesesOf": 7,
@@ -677,12 +676,12 @@
    "status": "companion",
    "sentence": 18,
    "satisfiable":
-   "∃ X Y Z α inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ ε inst, Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf",
+   "∃ X Y Z α inst, IsProductOf fstOf sndOf pairOf ∧ ∃ ε inst, IsProductOf fstOf sndOf pairOf",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(S)\\land \\operatorname{Product}(\\pi_1(S,X,Y))(\\pi_2(S,X,Y))((#1,#2)(S,X,Y))\\Rightarrow (\\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(S)(Z)(T)\\land \\operatorname{Product}(\\pi_1(T,S,Z))(\\pi_2(T,S,Z))((#1,#2)(T,S,Z))\\Rightarrow (\\forall a\\in T,\\ \\exists b\\in S,\\ \\pi_1(a)=b))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(S)\\land \\operatorname{Product}(\\pi_1(S,X,Y))(\\pi_2(S,X,Y))((#1,#2)(S,X,Y))\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(S)(Z)(T)\\land \\operatorname{Product}(\\pi_1(T,S,Z))(\\pi_2(T,S,Z))((#1,#2)(T,S,Z))\\Rightarrow \\forall a\\in T,\\ \\exists b\\in S,\\ \\pi_1(a)=b",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -699,12 +698,12 @@
    "status": "companion",
    "sentence": 20,
    "satisfiable":
-   "∃ X Y α inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ s ζ a, (Function.Surjective a ∧ ∀ (b p : α), Leanify.Types.relKer a b p ↔ s b p) ∧ ∃ b p, s b p",
+   "∃ X Y α inst,\n  IsProductOf fstOf sndOf pairOf ∧ ∃ s ζ a, (Function.Surjective a ∧ ∀ (b p : α), relKer a b p ↔ s b p) ∧ ∃ b p, s b p",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow (\\forall s\\in Z\\to Z\\to \\mathrm{Prop},\\ \\operatorname{Equivalence}(s)\\Rightarrow (\\forall T\\in \\mathrm{Type},\\ \\forall a\\in Z\\to T,\\ \\operatorname{Surjective}(a)\\land (\\forall q\\in Z,\\ \\forall w\\in Z,\\ \\ker_{\\sim}(a)(q)(w)\\Leftrightarrow s(q,w))\\Rightarrow (\\forall b\\in Z,\\ \\forall p\\in Z,\\ s(b,p)\\Rightarrow a(b)=a(p))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in Z\\to Z\\to \\mathrm{Prop}\\text{ with }\\operatorname{Equivalence}(s),\\ \\forall T\\in \\mathrm{Type},\\ \\forall a\\in Z\\to T\\text{ with }\\operatorname{Surjective}(a)\\land (\\forall p\\in Z,\\ \\forall q\\in Z,\\ \\ker_{\\sim}(a)(p)(q)\\Leftrightarrow s(p,q)),\\ \\forall b\\in Z,\\ \\forall p\\in Z\\text{ with }s(b,p),\\ a(b)=a(p)",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -721,12 +720,12 @@
    "status": "companion",
    "sentence": 23,
    "satisfiable":
-   "∃ X γ inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ z η inst_1,\n      Leanify.Types.IsDomainOf Leanify.Types.inclOf z ∧\n        ∃ t a, ∀ (b : η), t b = Leanify.Types.Pairs.fst X (Leanify.Types.Incl.incl b)",
+   "∃ X γ inst,\n  IsProductOf fstOf sndOf pairOf ∧ ∃ z η inst_1, IsDomainOf inclOf z ∧ ∃ t a, ∀ (b : η), t b = Pairs.fst X (Incl.incl b)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow (\\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Incl}(Y)(S)\\land \\operatorname{Domain}(\\iota(S,Y))(z)\\Rightarrow (\\forall t\\in S\\to X,\\ \\forall a\\in S,\\ (\\forall b\\in S,\\ t(b)=\\pi_1(\\iota(b)))\\Rightarrow (\\exists b\\in X,\\ z((t(a),b)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow \\forall z\\in Y\\to \\mathrm{Prop},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{Incl}(Y)(S)\\land \\operatorname{Domain}(\\iota(S,Y))(z)\\Rightarrow \\forall t\\in S\\to X,\\ \\forall a\\in S,\\ (\\forall b\\in S,\\ t(b)=\\pi_1(\\iota(b)))\\Rightarrow (\\exists b\\in X,\\ z((t(a),b)))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -743,13 +742,12 @@
   {"step": "",
    "status": "companion",
    "sentence": 27,
-   "satisfiable":
-   "∃ X γ inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧ ∃ z, balanced z",
+   "satisfiable": "∃ X γ inst, IsProductOf fstOf sndOf pairOf ∧ ∃ z, balanced z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow (\\forall z\\in Y\\to X,\\ \\operatorname{balanced}(z)\\Rightarrow (\\forall s\\in X,\\ \\forall t\\in X,\\ z((s,t))=z((t,s))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(X)(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,X))(\\pi_2(Y,X,X))((#1,#2)(Y,X,X))\\Rightarrow \\forall z\\in Y\\to X\\text{ with }\\operatorname{balanced}(z),\\ \\forall s\\in X,\\ \\forall t\\in X,\\ z((s,t))=z((t,s))",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -766,12 +764,12 @@
    "status": "companion",
    "sentence": 29,
    "satisfiable":
-   "∃ X Y α inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ s t,\n      Leanify.Types.Pairs.fst Y s = Leanify.Types.Pairs.fst Y t ∧\n        Leanify.Types.Pairs.snd X s = Leanify.Types.Pairs.snd X t",
+   "∃ X Y α inst, IsProductOf fstOf sndOf pairOf ∧ ∃ s t, Pairs.fst Y s = Pairs.fst Y t ∧ Pairs.snd X s = Pairs.snd X t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow (\\forall s\\in Z,\\ \\forall t\\in Z,\\ \\pi_1(s)=\\pi_1(t)\\land \\pi_2(s)=\\pi_2(t)\\Rightarrow s=t)",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall Z\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(Z)\\land \\operatorname{Product}(\\pi_1(Z,X,Y))(\\pi_2(Z,X,Y))((#1,#2)(Z,X,Y))\\Rightarrow \\forall s\\in Z,\\ \\forall t\\in Z\\text{ with }\\pi_1(s)=\\pi_1(t)\\land \\pi_2(s)=\\pi_2(t),\\ s=t",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -788,12 +786,12 @@
    "status": "companion",
    "sentence": 31,
    "satisfiable":
-   "∃ X θ inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ z, ∀ (s : X) (t : ℝ), z (Leanify.Types.Pairs.pair s t) = s",
+   "∃ X θ inst, IsProductOf fstOf sndOf pairOf ∧ ∃ z, ∀ (s : X) (t : ℝ), z (Pairs.pair s t) = s",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,\\mathbb{R}))(\\pi_2(Y,X,\\mathbb{R}))((#1,#2)(Y,X,\\mathbb{R}))\\Rightarrow (\\forall z\\in Y\\to X,\\ (\\forall t\\in X,\\ \\forall a\\in \\mathbb{R},\\ z((t,a))=t)\\Rightarrow (\\forall s\\in X,\\ z((s,0))=s))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(\\mathbb{R})(Y)\\land \\operatorname{Product}(\\pi_1(Y,X,\\mathbb{R}))(\\pi_2(Y,X,\\mathbb{R}))((#1,#2)(Y,X,\\mathbb{R}))\\Rightarrow \\forall z\\in Y\\to X\\text{ with }(\\forall s\\in X,\\ \\forall t\\in \\mathbb{R},\\ z((s,t))=s),\\ \\forall s\\in X,\\ z((s,0))=s",
    "rank": 0,
    "premises": [],
    "note": "",
@@ -811,12 +809,12 @@
    "status": "companion",
    "sentence": 35,
    "satisfiable":
-   "∃ X Y z s α inst,\n  Leanify.Types.IsProductOf Leanify.Types.fstOf Leanify.Types.sndOf Leanify.Types.pairOf ∧\n    ∃ T14 inst_1,\n      Leanify.Types.IsDomainOf Leanify.Types.inclOf (S z s) ∧\n        ∃ b, ∀ (p : T14), b p = Leanify.Types.Pairs.fst Y (Leanify.Types.Incl.incl p)",
+   "∃ X Y z s α inst,\n  IsProductOf fstOf sndOf pairOf ∧\n    ∃ T14 inst_1, IsDomainOf inclOf (S z s) ∧ ∃ b, ∀ (p : T14), b p = Pairs.fst Y (Incl.incl p)",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(T)\\land \\operatorname{Product}(\\pi_1(T,X,Y))(\\pi_2(T,X,Y))((#1,#2)(T,X,Y))\\Rightarrow (\\forall A\\in \\mathrm{Type},\\ \\operatorname{Incl}(T)(A)\\land \\operatorname{Domain}(\\iota(A,T))(S(z,s))\\Rightarrow (\\forall b\\in A\\to X,\\ (\\forall p\\in A,\\ b(p)=\\pi_1(\\iota(p)))\\Rightarrow (\\forall p\\in A,\\ z(b(p)))))",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\forall z\\in X\\to \\mathrm{Prop},\\ \\forall s\\in Y\\to \\mathrm{Prop},\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{Pairs}(X)(Y)(T)\\land \\operatorname{Product}(\\pi_1(T,X,Y))(\\pi_2(T,X,Y))((#1,#2)(T,X,Y))\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{Incl}(T)(A)\\land \\operatorname{Domain}(\\iota(A,T))(S(z,s))\\Rightarrow \\forall b\\in A\\to X\\text{ with }(\\forall p\\in A,\\ b(p)=\\pi_1(\\iota(p))),\\ \\forall p\\in A,\\ z(b(p))",
    "rank": 0,
    "premises": [],
    "note": "",
