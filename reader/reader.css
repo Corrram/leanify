@@ -286,9 +286,12 @@ a.lm-def, body.lm-compiled a.lm-def { color: var(--lm-definition); }
 .vg-main li { margin: 6px 0; }
 .vg-main :not(pre) > code { font-size: .88em; overflow-wrap: anywhere; }
 .vg-main pre.lm-code { user-select: all; }
-.vg-main ul.vg-files { list-style: none; padding: 0; }
-.vg-files li { margin: 8px 0; }
-.vg-files li > a { font-weight: 600; }
-.vg-files li > span { display: block; }
+.vg-download { margin: 16px 0 10px; }
+.vg-button { display: inline-block; margin-right: 10px; padding: 9px 16px; border-radius: 6px; background: var(--lm-companion); color: var(--lm-bg); font-weight: 650; text-decoration: none; }
+.vg-button:hover, .vg-button:focus-visible { filter: brightness(1.1); text-decoration: none; }
+.vg-download > span { display: block; margin-top: 8px; }
+.vg-single { margin: 6px 0 0; }
+.vg-limits { margin: 36px 0 0; padding-top: 14px; border-top: 1px solid var(--lm-line); }
+.vg-limits summary { cursor: pointer; font-weight: 600; }
 .vg-expect { list-style: none; padding: 10px 14px; border: 1px solid var(--lm-line); border-left: 3px solid var(--lm-text); border-radius: 6px; background: var(--lm-panel); }
 .lm-inspector[hidden] { display: none !important; }
