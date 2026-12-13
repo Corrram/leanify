@@ -107,7 +107,7 @@ test('the bar of the reader has the way back and one link; the article begins th
 test('the pages of an article: the reader, the Lean version, and the files with the guide', () => {
   const {top, tex} = repository();
   const out = path.join(top, 'site');
-  const repo = {url: 'https://github.com/someone/notes', commit: 'a'.repeat(40), top};
+  const repo = {url: 'https://github.com/someone/notes', commit: 'a'.repeat(40), top, date: '2026-01-31'};
   const pages = writeReaderPages({texPath: tex, out, repository: repo, home: '../index.html', strict: true});
   for (const file of ['index.html', 'lean/index.html', 'lean/note.lean', 'verify/index.html', 'proofs.js', 'note.tex', 'note.leanify.json', 'note.leanify.md'])
     assert(fs.existsSync(path.join(out, file)), file);
@@ -118,6 +118,8 @@ test('the pages of an article: the reader, the Lean version, and the files with 
   assert.match(page, /src="proofs\.js\?v=[0-9a-f]{10}"><\/script><script defer src="reader\.js\?v=[0-9a-f]{10}">/);
   assert(page.includes(`"source":"https://github.com/someone/notes/blob/${'a'.repeat(40)}/"`));
   assert(page.includes('This page renders <code>Papers/Note/Source/note.tex</code>'));
+  // (what the page was made from: the Leanify of the report, the commit and its day, the pin of the text)
+  assert.match(page, /<p class="lm-small lm-stamp">Certified with Leanify 0\.11\.0 \(<code>bbbbbbb<\/code>\) and Lean v4\.34\.0\. This page is made from commit <a href="https:\/\/github\.com\/someone\/notes\/tree\/a{40}"><code>aaaaaaa<\/code><\/a> of 31 January 2026\. The commands to check it are under <a href="verify\/index\.html">Source files and verification<\/a>\. Pin of the article’s text: <code>fnv1a64:[0-9a-f]{16}<\/code>\.<\/p>/);
   // (the files of the article are listed on the page of the guide, not on the article)
   assert(!page.includes('note.leanify.md') && !page.includes('href="lean/index.html"'));
   assert.equal(pages.proofs.main_result.file, 'Papers/Note/Main.lean');

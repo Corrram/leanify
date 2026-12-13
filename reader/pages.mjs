@@ -59,6 +59,13 @@ export function repositoryOf(texPath) {
   return {top: path.resolve(top), url: remote ? `https://github.com/${remote[1]}/${remote[2]}` : '', commit: clean ? git('rev-parse', 'HEAD') ?? '' : ''};
 }
 
+/** The day of a commit of the repository at `top` (`2026-01-31`), or `''`. */
+function commitDay(top, commit) {
+  if (!top || !/^[0-9a-f]{40}$/.test(commit ?? '')) return '';
+  try { return execFileSync('git', ['-C', top, 'show', '-s', '--format=%cs', commit], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim(); }
+  catch { return ''; }
+}
+
 /** The folder of the Lake project of an article: the nearest folder above it with a
     lakefile, or the folder `lean` beside it (the project that `leanify init` makes). */
 export function projectOf(texPath) {
@@ -125,6 +132,12 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
   const from = (base, target) => posix(path.relative(base, target)) || '.';
   const leanSource = repository.url && repository.commit ? `${repository.url}/blob/${repository.commit}/` : '';
   sourceName ??= top ? from(top, path.join(dir, articleName)) : articleName;
+  // what certified: the Leanify of the project's manifest and its Lean
+  const root = project || top || dir;
+  const manifest = path.join(root, 'lake-manifest.json');
+  const leanify = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')).packages?.find(p => p.name === 'leanify')?.rev ?? '' : '';
+  const toolchainFile = path.join(root, 'lean-toolchain');
+  const toolchain = fs.existsSync(toolchainFile) ? fs.readFileSync(toolchainFile, 'utf8').trim() : '';
 
   // an author's article: what the reader does not render is shown as its source
   if (!strict) lenient(true);
@@ -163,6 +176,7 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
       title, source, bibliography, report, config, figureURL, sourceDate: sourceDate ?? meta.sourceDate ?? '',
       assets: {...assets(''), script: asset('reader.js', ''), proofs: hasProofs ? `${address('proofs.js')}?v=${stamp(proofsScript)}` : null},
       links: bar(''), home: homeAt(''), declarationURL, leanSource, sourceName, guide: address('verify/'), intro,
+      built: {repository: repository.url ?? '', commit: repository.commit ?? '', date: repository.date ?? commitDay(top, repository.commit), toolchain, leanifyRevision: leanify},
     });
 
     fs.mkdirSync(path.join(out, 'lean'), {recursive: true});
@@ -201,16 +215,12 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
         ...(/^https?:\/\//.test(published) && !(repository.url && published.startsWith(repository.url)) ? [{href: published, label: 'The published article', note: ''}] : []),
         ...more.map(l => ({note: '', ...l, label: l.label.replace(/^./, ch => ch.toUpperCase())})),
       ];
-      const root = project || top || dir;
-      const manifest = path.join(root, 'lake-manifest.json');
-      const leanify = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')).packages?.find(p => p.name === 'leanify')?.rev ?? '' : '';
-      const toolchain = path.join(root, 'lean-toolchain');
       fs.mkdirSync(path.join(out, 'verify'), {recursive: true});
       fs.writeFileSync(path.join(out, 'verify', 'index.html'), renderVerifyGuide(report, {
         title: shortTitle, articleName, folder: from(root, dir), leanFolder: from(root, leanFolder), project: top ? from(top, root) : '',
         development: development.length ? from(root, path.resolve(dir, development[0])) : '',
         reader: address('', 'verify/'), home: homeAt('verify/'), leanVersion: address('lean/', 'verify/'), articleURL: address(articleName, 'verify/'), files: articleFiles,
-        repository: repository.url ?? '', commit: repository.commit ?? '', toolchain: fs.existsSync(toolchain) ? fs.readFileSync(toolchain, 'utf8').trim() : '', leanifyRevision: leanify,
+        repository: repository.url ?? '', commit: repository.commit ?? '', toolchain, leanifyRevision: leanify,
         // (the file is published byte for byte, so its id is that of the published file)
         articleBlob: gitBlobId(fs.readFileSync(texPath)), readme: fs.existsSync(path.join(dir, 'README.md')),
         assets: assets('verify/'), links: bar('verify/')}));
