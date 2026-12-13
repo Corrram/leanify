@@ -1189,7 +1189,7 @@ def standardForms : Nat → Bool → Bool → Option PTok → List PTok → List
 
 /-- Other wordings around a formula, as the forms that are read: `a NP $x$ satisfying
 $φ$` is `a NP $x$ with $φ$`, and before a display `such that DISPLAY` (also `with
-DISPLAY`); `The inequality DISPLAY holds [for …]` (`identity`, `equality`, `equation`,
+DISPLAY`); `with DISPLAY[,] we have …` (`satisfying`, `one has`) is `with $φ$, we have …`; `The inequality DISPLAY holds [for …]` (`identity`, `equality`, `equation`,
 `estimate`, `bound`, `relation`, `formula`) is `We have DISPLAY [for …]`. The first is for a
 sentence that begins with `Let` (`inLet`): `Let $u$ be a function satisfying DISPLAY.` -/
 def formulaWordings : Nat → Bool → Bool → List PTok → List PTok
@@ -1232,7 +1232,26 @@ def formulaWordings : Nat → Bool → Bool → List PTok → List PTok
           some ([⟨.word w!"we", t.pos, false⟩, ⟨.word w!"have", t.pos, false⟩] ++ fm ++ formulaWordings f false inLet rest)
         | _ => none
       | [] => none
-    match holdsForm with
+    -- `with DISPLAY[,] we have …` (`satisfying`; `one has`): a display between the words of
+    -- the sentence is its formula, as `with $φ$, we have …`
+    let inlineForm : Option (List PTok) := do
+      if !isW t [w!"with", w!"satisfying"] then none
+      let n ← ts.head?
+      if !display n then none
+      let (fm, rest) ← formula ts
+      let inner := (fm.drop 1).dropLast
+      if inner.isEmpty || inner.any (!·.math) then none
+      let inner := match inner.reverse with
+        | p :: r => if p.tok == .msym 44 then r.reverse else inner
+        | [] => inner
+      let rest := match rest with
+        | p :: r => if !p.math && p.tok == .punct 44 then r else rest
+        | [] => rest
+      let w ← rest.head?
+      if !isW w [w!"we", w!"one"] then none
+      some ({ t with tok := .word w!"with" } :: ⟨.mopen, n.pos, true⟩ :: inner ++
+        [⟨.mclose, n.pos, true⟩, ⟨.punct 44, n.pos, false⟩] ++ formulaWordings f false inLet rest)
+    match holdsForm <|> inlineForm with
     | some r => r
     | none =>
     match ts with

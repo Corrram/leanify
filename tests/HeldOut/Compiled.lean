@@ -19,4 +19,4 @@ set_option maxHeartbeats 0
 def HeldOut.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["realfunctions", "calculus", "series"]
 
-#leanify_article HeldOut "article.tex" "fnv1a64:cabd1cb9960f99dc" with HeldOut.vocabulary
+#leanify_article HeldOut "article.tex" "fnv1a64:6769c91333c21f23" with HeldOut.vocabulary

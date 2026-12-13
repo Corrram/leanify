@@ -125,9 +125,19 @@ def listIntro : List PTok → Bool
     [w!"satisfies", w!"obeys", w!"have", w!"has", w!"that", w!"then", w!"Then"].contains w
   | ⟨.punct 58, _, false⟩ :: rest =>
     let ws := (rest.take 4).filterMap fun p => match p.tok with | .word w => some w | _ => none
-    (ws.head?.any fun w => [w!"hold", w!"holds", w!"true"].contains w) &&
-      (ws.contains w!"following" || ws.contains w!"Following")
+    ((ws.head?.any fun w => [w!"hold", w!"holds", w!"true"].contains w) &&
+      (ws.contains w!"following" || ws.contains w!"Following")) ||
+    -- (`We have the following:`)
+    ws.take 3 == [w!"following", w!"the", w!"have"]
   | _ => false
+
+/-- `The following statements hold.` (latest token first), and a list right after it: the
+period announces the list as a colon would (`The following statements hold:`). -/
+def listIntroPeriod (cur : List PTok) (ts : List PTok) : Bool :=
+  (match ts with
+    | ⟨.begin e, _, false⟩ :: _ => Lex.wListEnvs.contains e
+    | _ => false) &&
+  listIntro (⟨.punct 58, 0, false⟩ :: cur)
 
 /-- `… with the following property.`, `… such that the following holds.` (reversed): the next
 sentence states the property, and belongs to this one. -/
@@ -325,7 +335,9 @@ def go : Nat → List PTok → St → St
         go f ts (flush s)
       else go f ts { s with cur := t :: s.cur }
     | .punct 46 =>
-      if !t.math && !s.tfae && endsAfter ts && !abbrevBefore s.cur && !followingIntro s.cur then
+      if !t.math && !s.tfae && listIntroPeriod s.cur ts then
+        go f ts { s with cur := { t with tok := .punct 58 } :: s.cur }
+      else if !t.math && !s.tfae && endsAfter ts && !abbrevBefore s.cur && !followingIntro s.cur then
         go f ts (flush { s with cur := t :: s.cur })
       else go f ts { s with cur := t :: s.cur }
     | _ => go f ts { s with cur := t :: s.cur }

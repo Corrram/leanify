@@ -4538,6 +4538,17 @@ def clause (cs : List Chunk) : Option (Clause × List Chunk) :=
 def anyKw (ps : List (List Codes)) (cs : List Chunk) : Option (List Chunk) :=
   ps.findSome? fun p => kw p cs
 
+/-- The words that announce a list of statements: `the following hold`, `the following
+statements are true`, `we have the following`. -/
+def announceWords : List (List Codes) :=
+  [[w!"the", w!"following", w!"hold"], [w!"the", w!"following", w!"holds"],
+   [w!"the", w!"following", w!"statements", w!"hold"], [w!"the", w!"following", w!"assertions", w!"hold"],
+   [w!"the", w!"following", w!"claims", w!"hold"], [w!"the", w!"following", w!"properties", w!"hold"],
+   [w!"the", w!"following", w!"are", w!"true"], [w!"the", w!"following", w!"is", w!"true"],
+   [w!"the", w!"following", w!"statements", w!"are", w!"true"],
+   [w!"the", w!"following", w!"assertions", w!"are", w!"true"],
+   [w!"we", w!"have", w!"the", w!"following"]]
+
 /-- `Every NP $x$ is …` as `For every NP $x$, $x$ is …` (`Every cyclic group $G$ is
 abelian.`): the noun phrase ends with its variable. -/
 def everyIsSent (cs : List Chunk) : Option (List Chunk) := do
@@ -7441,9 +7452,7 @@ def organizeSent (cs : List Chunk) : Option Sent :=
     | _ => none
   -- `Then the following hold.` before a list whose items are sentences
   let announces : Option Sent := do
-    let r ← anyKw [[w!"the", w!"following", w!"hold"], [w!"the", w!"following", w!"holds"],
-      [w!"the", w!"following", w!"statements", w!"hold"], [w!"the", w!"following", w!"assertions", w!"hold"],
-      [w!"the", w!"following", w!"are", w!"true"]] cs
+    let r ← anyKw announceWords cs
     if done r then some .organizes else none
   -- `For S⊆…, let $F_S$ denote the component of $F$ in its Hoeffding decomposition, that is, …`:
   -- the notation `F_S` of the field `hilbert`, which reads it for every kernel
@@ -8187,11 +8196,7 @@ def joinList (cs : List Chunk) : Option (List Chunk) :=
     let pre := match pre.reverse with
       | .p 58 :: r => r.reverse
       | _ => pre
-    let announce : List (List Codes) :=
-      [[w!"the", w!"following", w!"hold"], [w!"the", w!"following", w!"holds"],
-       [w!"the", w!"following", w!"statements", w!"hold"], [w!"the", w!"following", w!"assertions", w!"hold"],
-       [w!"the", w!"following", w!"are", w!"true"], [w!"the", w!"following", w!"is", w!"true"]]
-    let pre := match announce.find? (fun a => pre.length ≥ a.length &&
+    let pre := match announceWords.find? (fun a => pre.length ≥ a.length &&
         (kw a (pre.drop (pre.length - a.length))).any (·.isEmpty)) with
       | some a => pre.take (pre.length - a.length)
       | none => pre
