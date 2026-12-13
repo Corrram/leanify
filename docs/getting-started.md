@@ -78,8 +78,9 @@ lake update
 
 The first `lake exe leanify` builds the checker (a few minutes, once).
 
-**The short way.** With the checker on your `PATH` (the releases have it for
-Linux, macOS and Windows), a folder with the article is enough:
+**The short way.** With the checker on your `PATH` (one command installs it, and
+elan: see [Installing the checker](quickstart.md#installing-the-checker)), a folder
+with the article is enough:
 
 ```sh
 leanify certify article.tex
@@ -448,7 +449,9 @@ follows from what it cites, and each result from its proof.
   derived, argued (derived, but a step is a longer Lean argument), checked,
   partly checked, compiled, or false. Without the option the
   typeset article is unchanged, which is what you submit. Compiled with shell
-  escape (`pdflatex -shell-escape`), the package also runs the quick check
+  escape (`pdflatex -shell-escape`, or the setting of your editor:
+  [Shell escape in your editor](quickstart.md#shell-escape-in-your-editor)), the
+  package also runs the quick check
   every time, and its findings appear as LaTeX warnings at their lines.
   `\usepackage[certify]{leanify}` runs steps 4 and 5 as well: it writes the
   Lean files the first time, then updates the pin and builds the certificate

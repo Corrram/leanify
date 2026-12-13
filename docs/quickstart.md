@@ -4,9 +4,27 @@ You need an article in LaTeX. You do not need to know Lean for the first two ste
 
 ## 1. Add one line and compile
 
-Put the checker `leanify` on your `PATH` (the
-[releases](https://github.com/Corrram/leanify/releases) have it for Linux, macOS and
-Windows; it needs neither Lean nor mathlib), and load the package:
+Install the checker `leanify` with one command. On macOS or Linux, in a terminal:
+
+```sh
+curl -fsSL https://corrram.github.io/leanify/install.sh | sh
+```
+
+On Windows, in PowerShell:
+
+```powershell
+irm https://corrram.github.io/leanify/install.ps1 | iex
+```
+
+The command installs [elan](https://github.com/leanprover/elan), the installer of Lean,
+if it is missing, and puts `leanify` from the latest
+[release](https://github.com/Corrram/leanify/releases) next to it, on the `PATH`. Open a
+new terminal afterwards (and restart the editor), so that it finds `leanify`. The check
+needs neither Lean nor mathlib; Lean is fetched only when you build a certificate. See
+[Installing the checker](#installing-the-checker) below for what the command does and how
+to do it by hand.
+
+Then load the package:
 
 ```latex
 \usepackage{leanify}
@@ -15,7 +33,7 @@ Windows; it needs neither Lean nor mathlib), and load the package:
 `leanify.sty` is on CTAN; you can also copy
 [`tex/leanify.sty`](https://github.com/Corrram/leanify/blob/main/tex/leanify.sty) next to
 the article. Compile with shell escape (`pdflatex -shell-escape`, or the setting of your
-editor). The PDF is the same as before. The log has something new: what Leanify could not
+editor: see [Shell escape in your editor](#shell-escape-in-your-editor)). The PDF is the same as before. The log has something new: what Leanify could not
 read, at the lines of your article.
 
 ```
@@ -109,3 +127,62 @@ theorem:
   article](reference.md#editors-and-ci) and hands the marks of the PDF back.
 * [What a certificate guarantees](getting-started.md#what-a-certificate-guarantees), and
   [what it does not say](reference.md#what-a-verified-claim-does-not-say).
+
+## Installing the checker
+
+The one-line installers are [`install.sh`](https://corrram.github.io/leanify/install.sh)
+(macOS, Linux) and [`install.ps1`](https://corrram.github.io/leanify/install.ps1)
+(Windows); read them before you run them if you like. They
+
+* install elan without a default Lean version, unless `elan` is already there (the Lean
+  project of an article names its Lean version, and elan fetches it when it is first
+  needed);
+* download the checker for your system from the latest release (`leanify-linux-x86_64`,
+  `leanify-macos-arm64`, `leanify-macos-x86_64` or `leanify-windows-x86_64.exe`), check
+  that it runs, and install it as `leanify` in elan's folder (`~/.elan/bin`), which elan
+  puts on the `PATH`;
+* on macOS, remove the quarantine mark that the browser or `curl` leaves on a downloaded
+  program, so that Gatekeeper does not block it.
+
+Environment variables change what they do:
+
+| Variable | Effect |
+| --- | --- |
+| `LEANIFY_VERSION=0.12.0` | install that release instead of the latest |
+| `LEANIFY_INSTALL_DIR=DIR` | install `leanify` into `DIR` |
+| `LEANIFY_NO_ELAN=1` | do not install elan (then `leanify` goes to `~/.local/bin`, or on Windows to `%LOCALAPPDATA%\Programs\leanify`, if there is no `~/.elan/bin`) |
+| `LEANIFY_NO_MODIFY_PATH=1` | Windows: do not add the folder to the user's `PATH` |
+
+By hand: download the file for your system from the
+[releases](https://github.com/Corrram/leanify/releases), rename it to `leanify`
+(`leanify.exe` on Windows), make it executable (`chmod +x leanify`) and put it in a
+folder on the `PATH`. On macOS, `xattr -d com.apple.quarantine leanify` removes the mark
+that makes Gatekeeper refuse a downloaded program ("cannot be opened because the developer
+cannot be verified"). `leanify --version` says which version you have; running the
+installer again updates it.
+
+## Shell escape in your editor
+
+The package runs the checker only when the compiler may run programs. Each editor has its
+own place for this:
+
+| Editor | Where |
+| --- | --- |
+| Command line | `pdflatex -shell-escape article.tex`, or `latexmk -pdf -shell-escape article.tex` |
+| latexmk | a file `.latexmkrc` next to the article with `$pdflatex = 'pdflatex -shell-escape %O %S';` |
+| VS Code (LaTeX Workshop) | in `settings.json`, add `"-shell-escape"` to the `args` of the tool `latexmk` in `latex-workshop.latex.tools` |
+| TeXstudio | Options → Configure TeXstudio → Commands: add `-shell-escape` to the PdfLaTeX command |
+| TeXShop | Preferences → Engine: add `--shell-escape` to the pdfTeX command, or the line `% !TEX parameter = --shell-escape` at the top of the article |
+| TeXworks | Edit → Preferences → Typesetting: add `-shell-escape` to the arguments of pdfLaTeX |
+| Overleaf, arXiv | the checker does not run there: the article compiles as before, with no findings |
+
+An editor started from the Dock, the Start menu or a desktop icon may not see the `PATH`
+of your terminal, and then the package warns that the checker did not run. Restart the
+editor after installing; if it still does not find the checker, name it with its full
+path, which `command -v leanify` (on Windows `where.exe leanify`) prints in a terminal:
+
+```latex
+\usepackage[exe=/Users/me/.elan/bin/leanify]{leanify}
+```
+
+Remove the option before you send the article to others.

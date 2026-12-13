@@ -258,15 +258,25 @@
 % machine where that did not run: a warning that says what to install (the
 % package is never silent about an article that it did not check; check=false
 % is how an author says that it need not be checked).
+% (the one command that installs the checker, and Lean's installer elan, on this system)
+\sys_if_platform_windows:TF
+  {
+    \tl_const:Nn \c__leanify_install_tl
+      { in ~ PowerShell: ~ irm ~ https://corrram.github.io/leanify/install.ps1 ~ | ~ iex }
+  }
+  {
+    \tl_const:Nn \c__leanify_install_tl
+      { in ~ a ~ terminal: ~ curl ~ -fsSL ~ https://corrram.github.io/leanify/install.sh ~ | ~ sh }
+  }
 \msg_new:nnn { leanify } { no-checker }
   {
     Leanify ~ did ~ not ~ check ~ \c__leanify_article_str : ~ the ~ checker ~
-    `leanify' ~ did ~ not ~ run ~ (#1). ~ Install ~ Leanify ~ and ~ put ~ `leanify' ~
-    on ~ the ~ PATH ~ (the ~ releases ~ at ~ https://github.com/Corrram/leanify ~
-    have ~ the ~ executable; ~ it ~ needs ~ neither ~ Lean ~ nor ~ mathlib ~ to ~
-    check ~ an ~ article, ~ and ~ it ~ sets ~ up ~ the ~ Lean ~ project ~ of ~ the ~
-    article ~ itself), ~ or ~ name ~ the ~ checker ~ with ~ the ~ option ~ exe, ~ or ~
-    load ~ the ~ package ~ with ~ check=false ~ to ~ silence ~ this
+    `leanify' ~ did ~ not ~ run ~ (#1). ~ Install ~ it ~ with ~ one ~ command, ~
+    \c__leanify_install_tl \c_space_tl (then ~ open ~ a ~ new ~ terminal, ~ or ~ restart ~
+    the ~ editor). ~ It ~ needs ~ neither ~ Lean ~ nor ~ mathlib ~ to ~ check ~ an ~
+    article, ~ and ~ it ~ sets ~ up ~ the ~ Lean ~ project ~ of ~ the ~ article ~ itself. ~
+    Or ~ name ~ the ~ checker ~ with ~ the ~ option ~ exe, ~ or ~ load ~ the ~ package ~
+    with ~ check=false ~ to ~ silence ~ this
   }
 
 % The Lean project: the nearest folder, up to three above, with a lakefile.

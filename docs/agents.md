@@ -34,10 +34,16 @@ These hold in every step. A verified article is worth something only because of 
 
 ## 0. Install
 
-Put the checker `leanify` on the `PATH`. The
-[releases](https://github.com/Corrram/leanify/releases) have it for Linux, macOS and
-Windows. It needs neither Lean nor mathlib. Steps 4 to 7 need Lean:
-[elan](https://github.com/leanprover/elan) installs it.
+Put the checker `leanify` on the `PATH`, with elan, the installer of Lean:
+
+```sh
+curl -fsSL https://corrram.github.io/leanify/install.sh | sh     # macOS, Linux
+irm https://corrram.github.io/leanify/install.ps1 | iex          # Windows (PowerShell)
+```
+
+The [releases](https://github.com/Corrram/leanify/releases) have the checker for Linux,
+macOS and Windows ([by hand](quickstart.md#installing-the-checker)). It needs neither Lean
+nor mathlib. Steps 4 to 7 need Lean, which elan fetches when it is first used.
 
 **Done when** `leanify check article.tex` prints findings and a summary.
 

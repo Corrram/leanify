@@ -38,7 +38,12 @@ The LaTeX package `leanify.sty` is the typesetting side:
 The package needs LaTeX 2022-06-01 or newer. Checking needs the checker: the
 executable `leanify` on the `PATH`, or the Lean toolchain (`lake` on the `PATH`)
 and the Leanify Lean package. The certificate needs Lean. Typesetting needs
-neither.
+neither. One command installs the checker and Lean's installer elan:
+
+```sh
+curl -fsSL https://corrram.github.io/leanify/install.sh | sh     # macOS, Linux
+irm https://corrram.github.io/leanify/install.ps1 | iex          # Windows (PowerShell)
+```
 
 Documentation: `leanify-doc.pdf`, and the full documentation, tutorial and
 demo at https://corrram.github.io/leanify/.

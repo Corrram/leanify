@@ -256,7 +256,20 @@ that the text has ended.
 
 The package needs LaTeX 2022-06-01 or newer, \pkg{mathtools} and \pkg{amssymb}.
 Typesetting needs nothing else. Checking and the status marks need two
-programs on the \texttt{PATH} of the compiler, on Linux, macOS or Windows:
+programs on the \texttt{PATH} of the compiler, on Linux, macOS or Windows. One
+command installs both. On macOS or Linux, in a terminal:
+\begin{lstlisting}
+curl -fsSL https://corrram.github.io/leanify/install.sh | sh
+\end{lstlisting}
+On Windows, in PowerShell:
+\begin{lstlisting}
+irm https://corrram.github.io/leanify/install.ps1 | iex
+\end{lstlisting}
+It installs \texttt{elan} if it is missing, and the checker of the latest release
+into \texttt{elan}'s folder (\texttt{\textasciitilde/.elan/bin}), which is on the
+\texttt{PATH}; on macOS it removes the quarantine mark of the download, so that
+Gatekeeper does not refuse it. Open a new terminal afterwards, and restart the
+editor. The two programs are:
 \begin{itemize}
 \item \textbf{Lean}, installed with \texttt{elan}, the installer of the Lean
   project (\url{https://github.com/leanprover/elan}; on macOS and Linux one
@@ -264,13 +277,15 @@ programs on the \texttt{PATH} of the compiler, on Linux, macOS or Windows:
   and \texttt{lake}. No Lean version has to be chosen: the project of the
   article names it in the file \texttt{lean-toolchain}, and \texttt{elan}
   fetches that version when it is first used.
-\item \textbf{The checker} \texttt{leanify}, a single program. Each release
+\item \sloppy \textbf{The checker} \texttt{leanify}, a single program. Each release
   at \url{https://github.com/Corrram/leanify/releases} has it for Linux, macOS
   and Windows (\texttt{leanify-linux-x86\_64}, \texttt{leanify-macos-arm64},
-  \texttt{leanify-windows-x86\_64.exe}): download the one for your system,
-  rename it to \texttt{leanify}, make it executable (\texttt{chmod +x}) and put it
-  in a folder on the \texttt{PATH}. (It can also be built from a checkout of
-  the repository with \texttt{lake build leanify}.)
+  \texttt{leanify-macos-x86\_64}, \texttt{leanify-windows-x86\_64.exe}). By hand:
+  download the one for your system, rename it to \texttt{leanify}, make it
+  executable (\texttt{chmod +x}), on macOS remove the quarantine mark
+  (\texttt{xattr -d com.apple.quarantine leanify}), and put it in a folder on the
+  \texttt{PATH}. (It can also be built from a checkout of the repository with
+  \texttt{lake build leanify}.)
 \end{itemize}
 No Lake project has to be written by hand. The first compile with shell escape
 (\texttt{pdflatex -shell-escape article.tex}) makes the folder \texttt{lean}
@@ -281,6 +296,36 @@ certify article.tex}) also needs mathlib, which Lake fetches with its compiled
 files the first time; this takes a few minutes and about 6\,GB of disk space,
 once. The steps one at a time, with the files written out, are at
 \url{https://corrram.github.io/leanify/getting-started/}.
+
+\paragraph{Shell escape in the editor.} Each editor has its own place for it:
+\begin{center}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X@{}}
+\toprule
+Editor & Where \\
+\midrule
+latexmk & \texttt{latexmk -pdf -shell-escape}, or in \texttt{.latexmkrc}:
+  \texttt{\$pdflatex = \textquotesingle pdflatex -shell-escape \%O \%S\textquotesingle;} \\
+VS Code (LaTeX Workshop) & add \texttt{"-shell-escape"} to the \texttt{args} of
+  the tool \texttt{latexmk} in \texttt{latex-workshop.latex.tools} \\
+TeXstudio & Options, Configure TeXstudio, Commands: add \texttt{-shell-escape}
+  to the PdfLaTeX command \\
+TeXShop & Preferences, Engine: add \texttt{-{}-shell-escape} to the pdfTeX command,
+  or the line \texttt{\%~!TEX parameter = -{}-shell-escape} at the top of the article \\
+TeXworks & Edit, Preferences, Typesetting: add \texttt{-shell-escape} to the
+  arguments of pdfLaTeX \\
+Overleaf, arXiv & the checker does not run there: the article compiles as
+  before \\
+\bottomrule
+\end{tabularx}
+\end{center}
+An editor started from the Dock, the Start menu or a desktop icon may not see
+the \texttt{PATH} of the terminal; the package then warns that the checker did
+not run. Restart the editor after installing, or name the checker by its full
+path, which \texttt{command -v leanify} (on Windows \texttt{where.exe leanify})
+prints:
+\begin{lstlisting}
+\usepackage[exe=/Users/me/.elan/bin/leanify]{leanify}
+\end{lstlisting}
 
 \section{Licence}
 
