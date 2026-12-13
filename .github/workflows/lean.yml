@@ -3,7 +3,29 @@ on:
   # (a branch with a pull request is checked once, by the pull request, not by its pushes too)
   push:
     branches: [main]
+    # (not for a change of the documentation alone: the pages of docs/, README.md, AGENTS.md
+    # and the files of the site, which pages.yml builds. Two pages are read by the checks and
+    # stay: the glossary, which is compared with the vocabulary, and the guide of the rewrites)
+    paths:
+      - '**'
+      - '!docs/**'
+      - 'docs/glossary.md'
+      - 'docs/writing.md'
+      - '!README.md'
+      - '!AGENTS.md'
+      - '!mkdocs.yml'
+      - '!requirements-docs.txt'
   pull_request:
+    # (as for a push)
+    paths:
+      - '**'
+      - '!docs/**'
+      - 'docs/glossary.md'
+      - 'docs/writing.md'
+      - '!README.md'
+      - '!AGENTS.md'
+      - '!mkdocs.yml'
+      - '!requirements-docs.txt'
   workflow_dispatch:
   # (every night: the audit of every article of `main`, see the job `audit`)
   schedule:
