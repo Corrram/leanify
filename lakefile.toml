@@ -781,6 +781,13 @@ srcDir = "tests"
 globs = ["TraceDomain.+"]
 
 [[lean_lib]]
+# Readings found by rewriting held-out arXiv articles: proof titles with \cref, `Let $c\neq0$`,
+# item marks, definitions with parameters, limits as hypotheses, such-that lists.
+name = "HeldOut"
+srcDir = "tests"
+globs = ["HeldOut.+"]
+
+[[lean_lib]]
 # Where a binder, a hypothesis and a domain end; lists and trailing phrases after an equivalence.
 name = "Scopes"
 srcDir = "tests"

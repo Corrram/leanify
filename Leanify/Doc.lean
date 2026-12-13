@@ -11680,7 +11680,28 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       | some k => do
         if (Elab.lookupLocal sc k).isSome then sigDomain sc k else
         match ← lookupGlob k with
-        | some (_, g) => pure (g.doms.head?).join
+        | some (i, g) =>
+          -- (a definition with parameters, `h(t)\coloneqq k(t)+t` of a function `k` of the
+          -- result, is the subject at them, `h(k)`: the domain of the argument after them)
+          let rec spine : Nat → Tm → Option (List Tm)
+            | 0, _ => none
+            | _ + 1, .glob j | _ + 1, .globAt j _ => if j == i then some [] else none
+            | f + 1, .guard _ e => spine f e
+            | f + 1, .app g a => (spine f g).map (· ++ [a])
+            | _, _ => none
+          match spine 64 t with
+          | some (a0 :: as) =>
+            -- (the domain of the argument after them is written where that argument itself is
+            -- `loc 0`: as a predicate of the scope, it is applied to its own variable)
+            let rest := (a0 :: as).foldl (fun ds a => Elab.domsAfter a (ds.drop 1)) g.doms
+            let rec peel : Nat → Ty → Ty
+              | 0, ty => ty
+              | n + 1, .fn _ ty => peel n ty
+              | _, ty => ty
+            match (rest.head?).join, peel (as.length + 1) g.ty with
+            | some p, .fn aty _ => pure (some (.lam aty .tt (Elab.applyPred p (.loc 0))))
+            | _, _ => pure none
+          | _ => pure (g.doms.head?).join
         | none => sigDomain sc k
       | none => pure none
     let defCod : Option Tm ← match Elab.symKey s with

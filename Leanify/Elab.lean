@@ -4242,6 +4242,25 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
           if (← ownTy ty) || setOfBound then
             if (← method ty (.decor d)).isSome then return ← callMethod ty (.decor d) [t]
           fail E.finding (w!"a bar over a term is read as the conjugate of a complex number (the field complex) or as the closure of a subset of a topological space (the field types), and this term is neither")
+    -- `A\to L` as `v\to c`, `A\sim B`, `A=o(B)` (the marker `@tendsAs` of the grammar): the
+    -- limit exists and is `L`. As a statement it says that the limit exists (a hypothesis needs
+    -- no side condition); the terms of a sequence converge, as `a_n\to L` without `as`
+    if let .app (.id tn) [.limit v c body, l] := m then
+      if tn == w!"@tendsAs" then
+        let plain : MT := .chain (.limit v c body) [(.eq, l)]
+        if isInfty true l || isInfty false l then return ← term f sc pf plain
+        if isIndex (← get) v && isInfty true c then
+          return ← term f sc pf (.app (.id w!"@tendsto") [.limit v c body, l])
+        let st0 ← get
+        -- (a limit of real numbers; else, as `\lim_{v\to c}A=L` is read: of the elements of a
+        -- type, the convergence of the vocabulary)
+        match ← tryCatch (some <$> term f sc pf (.limit v c body)) (fun _ => pure none) with
+        | some (.guard conv e, ty) =>
+          let lt ← term f sc pf l
+          return (.and conv (← relTm .eq (e, ty) lt), .prop)
+        | _ =>
+          set st0
+          return ← term f sc pf plain
     -- `a_n\to L` (the marker `@tendsto` of the grammar): for every `ε>0` the terms from some
     -- index on are within `ε` of `L` (as `converging to $L$`; no limit need exist beforehand)
     if let .app (.id tn) [.limit v c body, l] := m then

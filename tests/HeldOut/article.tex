@@ -1,0 +1,112 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+\usepackage{cleveref}
+\usepackage[vocab={realfunctions,calculus,series}]{leanify}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\begin{document}
+
+% Readings found by rewriting held-out arXiv articles (2026-12-12): the result that a proof
+% titled `Proof of \cref{…}` proves, the domain of a definition with parameters, a variable
+% with `\neq` in a `Let`, and the marks of list items.
+
+\section{The result that a proof proves}
+
+\begin{theorem}\label{squares}
+Let $x$ be a real number. Then $x^2\ge0$.
+\end{theorem}
+
+\begin{lemma}\label{shift}
+Let $n$ be an integer. Then $n^2+n\ge0$.
+\end{lemma}
+
+\begin{proposition}\label{amgm}
+Let $a$ and $b$ be positive real numbers. Then $a+b\ge2\sqrt{ab}$.
+\end{proposition}
+
+\begin{proof}[Proof of \cref{squares}]
+Let $x$ be a real number. Then $x^2=\lvert x\rvert^2$. Hence $x^2\ge0$.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{amgm}]
+Let $a$ and $b$ be positive real numbers. Then $(\sqrt a-\sqrt b)^2\ge0$. Hence $a+b\ge2\sqrt{ab}$.
+\end{proof}
+
+\begin{proof}[Proof of \autoref{shift}]
+Let $n$ be an integer. Then $n^2+n=n(n+1)$. Hence $n^2+n\ge0$.
+\end{proof}
+
+\begin{lemma}\label{cube}
+Let $y$ be a real number with $y\ge1$. Then $y^3\ge1$.
+\end{lemma}
+
+% (a reference to an equation is not one to a result: the proof is of the result before it)
+\begin{proof}[Proof of \eqref{eq:none}]
+Let $y$ be a real number with $y\ge1$. Then $y^3\ge y^2$. Hence $y^3\ge1$.
+\end{proof}
+
+\section{A variable with a condition}
+
+\begin{lemma}\label{nonzero}
+Let $c\neq0$ be an integer. Then $c^2\ge1$.
+\end{lemma}
+
+\begin{lemma}\label{nonzeroreal}
+Let $t\ne1$ be a real number. Then $(t-1)^2>0$.
+\end{lemma}
+
+\section{Marks of list items}
+
+\begin{theorem}\label{items}
+Let $x$ be a real number.
+\begin{itemize}
+\item[(i)] If $x>0$, then $x^3>0$.
+\item[(ii)] If $x<0$, then $x^3<0$.
+\end{itemize}
+\end{theorem}
+
+\begin{theorem}\label{itemsalpha}
+Let $m\ge0$ be an integer.
+\begin{enumerate}
+\item[(a)] If $m\ge1$, then $2^m\ge2$.
+\item[b)] If $m\ge2$, then $2^m\ge4$.
+\end{enumerate}
+\end{theorem}
+
+\section{A definition with parameters}
+
+\begin{lemma}\label{param}
+Let $k\colon\mathbb{R}\to\mathbb{R}$ be a differentiable function. For $t\in\mathbb{R}$, let $h(t)\coloneqq k(t)+t$. Then $h$ is differentiable.
+\end{lemma}
+
+\begin{lemma}\label{paramcont}
+Let $g\colon\mathbb{R}\to\mathbb{R}$ be a continuous function. For $s\in\mathbb{R}$, let $u(s)\coloneqq g(s)^2$. Then $u$ is continuous.
+\end{lemma}
+
+\section{Limits as hypotheses}
+
+\begin{lemma}\label{limhyp}
+Let $y\colon\mathbb{R}\to\mathbb{R}$ be a function. If $y(t)\to0$ as $t\to\infty$, then $y(t)^2\to0$ as $t\to\infty$.
+\end{lemma}
+
+\begin{lemma}\label{limseq}
+Let $(a_n)$ be a sequence of real numbers. If $a_n\to1$ as $n\to\infty$, then $2a_n\to2$ as $n\to\infty$.
+\end{lemma}
+
+\begin{lemma}\label{limzero}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ be a function. Suppose that $f(x)\to3$ as $x\to0$. Then $f(x)+1\to4$ as $x\to0$.
+\end{lemma}
+
+\section{Conditions after such that}
+
+\begin{lemma}\label{suchthree}
+Let $c$ be a real number. Suppose that there is a real number $y$ such that $y>0$, $y<1$ and $y<c$. Then $c>0$.
+\end{lemma}
+
+\begin{lemma}\label{suchthreecomma}
+Let $n$ be an integer. If there is an integer $k$ such that $k\ge1$, $k\le3$, and $n=2k$, then $n\ge2$.
+\end{lemma}
+
+\end{document}
