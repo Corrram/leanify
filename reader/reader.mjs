@@ -13,7 +13,7 @@ const claimStatuses = new Set(['text', 'companion', 'quoted', 'unverified', 'ref
 const isVerified = status => status === 'text' || status === 'companion';
 
 export const statusText = {
-  text: 'Derived from its citations',
+  text: 'Proved in Lean, step by step as in the article',
   companion: 'Proved in Lean, as read from the text',
   definition: 'Definition, well defined',
   notion: 'A quantity that the article uses and does not define',
@@ -295,15 +295,20 @@ export function renderCompiledArticle({source, bibliography = '', report, config
   return html;
 }
 
-/** What the summary says of the page, when the caller does not say it: `sourceName` is the
-    file as a reader knows it, `guide` the address of the guide to checking the certificate. */
+/** The name of the guide to checking the certificate, as the pages link it. */
+export const guideName = 'Verify the article yourself';
+
+/** How to read the page, for the box of the summary, when the caller does not say it:
+    `sourceName` is the file as a reader knows it, `guide` the address of the guide to
+    checking the certificate. */
 export function introText({sourceName = 'the article', guide = ''} = {}) {
-  return `This page renders <code>${escape(sourceName)}</code>, the text that the Lean kernel compiles. ` +
-    'Each marker reports what the certificate checked for its sentence: ' +
-    'a blue sentence is proved in Lean exactly as Leanify reads it, by a Lean proof that need not retrace the printed one; ' +
-    'a green sentence is, beyond that, derived in Lean from exactly the results the text cites for it. ' +
-    'Every theorem, lemma, proposition and corollary has a <strong>Lean</strong> button beside its heading: it shows the statement as Lean reads it, and the Lean proof.' +
-    (guide ? ` To have Lean check all of this on your own machine, see <a href="${escape(guide)}">Check it yourself</a>.` : '');
+  return `This page renders <code>${escape(sourceName)}</code>, the text that Lean compiles. ` +
+    'A marker at the start of a sentence shows what Lean checked for it: select it to see the statement as Leanify reads it, and its Lean proof. ' +
+    '<span class="lm-dot lm-companion" aria-hidden="true"></span> A blue sentence is proved in Lean as Leanify reads it; the Lean proof need not follow the printed one. ' +
+    '<span class="lm-dot lm-text" aria-hidden="true"></span> A green sentence is proved step by step as in the article: Lean derives it from exactly the earlier statements that the sentence refers to, which are proved themselves. ' +
+    'Both are proved completely. ' +
+    'Every theorem, lemma, proposition and corollary has a <strong>Lean</strong> button beside its heading, for its statement and its proof.' +
+    (guide ? ` To have Lean check all of this on your own machine, see <a href="${escape(guide)}">${guideName}</a>.` : '');
 }
 
 /**
@@ -314,8 +319,8 @@ export function introText({sourceName = 'the article', guide = ''} = {}) {
  * way back to a page of yours. `more` (`{href, label}`) are the further files of the article:
  * they stand in one line of the summary. `leanSource` is the address under which the Lean
  * files of the proofs are found (`https://github.com/…/blob/<commit>/`): the place of a
- * proof then links to its line. `intro` replaces the first paragraph of the summary
- * (`introText`, from `sourceName` and `guide`).
+ * proof then links to its line. `intro` replaces the text of the box "How to read this
+ * page" (`introText`, from `sourceName` and `guide`).
  */
 export function renderCompiledReader({title, source, bibliography, report, config, figureURL, sourceURL, sourceDate,
     assets, links = [], declarationURL, home = '', more = [], leanSource = '', sourceName, guide = '', intro = introText({sourceName, guide})}) {
@@ -338,9 +343,27 @@ export function renderCompiledReader({title, source, bibliography, report, confi
     counts.set(st, (counts.get(st) ?? 0) + 1);
   }
   const total = [...counts.values()].reduce((a, b) => a + b, 0);
-  const legend = `<legend><label class="lm-filter lm-filter-all"><input type="checkbox" data-filter-all checked>All markers <span class="lm-count">${total}</span></label></legend>` +
+  // (each with the way to the sentence before and after: a status with few sentences is found at once)
+  const legend = `<legend><label class="lm-filter lm-filter-all"><input type="checkbox" data-filter-all checked>All markers</label> <span class="lm-count">${total}</span></legend>` +
     ['text', 'companion', 'quoted', 'definition', 'notion', 'binder', 'unverified', 'refuted', 'failed', 'prose'].filter(st => counts.has(st)).map(st =>
-    `<label class="lm-filter"><input type="checkbox" data-filter="${st}" checked><span class="lm-dot lm-${st}" aria-hidden="true"></span>${escape(statusText[st])} <span class="lm-count">${counts.get(st)}</span></label>`).join('');
+    `<div class="lm-status"><label class="lm-filter"><input type="checkbox" data-filter="${st}" checked><span class="lm-dot lm-${st}" aria-hidden="true"></span>${escape(statusText[st])}</label><span class="lm-count">${counts.get(st)}</span>` +
+    `<span class="lm-steps"><button type="button" class="lm-go" data-step="${st}" data-dir="-1" aria-label="Previous sentence: ${escape(statusText[st])}">‹</button><button type="button" class="lm-go" data-step="${st}" data-dir="1" aria-label="Next sentence: ${escape(statusText[st])}">›</button></span></div>`).join('');
+  // the verdict in one sentence, then what is still open, then the numbers behind it
+  const proven = c.text + c.companion;
+  const are = k => k === 1 ? 'is' : 'are';
+  const verdict = !c.claims ? 'Leanify reads no claim in this article.'
+    : proven === c.claims ? `${c.claims === 1 ? 'The one claim' : `All ${c.claims} claims`} that Leanify reads in this article ${are(c.claims)} proved in Lean.`
+    : `${proven} of the ${c.claims} claims that Leanify reads in this article ${are(proven)} proved in Lean.`;
+  const open = [c.refuted && `<strong>${c.refuted} ${are(c.refuted)} false as stated</strong>`,
+    c.quoted && `${c.quoted} ${are(c.quoted)} quoted from the literature and assumed (${c.resting} of the proved claims rest on ${c.quoted === 1 ? 'it' : 'them'})`,
+    c.unverified && `${c.unverified} ${are(c.unverified)} not verified yet`].filter(Boolean);
+  const numbers = `${n(c.claims, 'claim')} and ${n(c.definitions, 'definition')}, read from ${c.compiled} of the ${n(c.sentences, 'sentence')}. ` +
+    (c.failed ? `${n(c.failed, 'sentence')} failed to compile. ` : '') +
+    (c.proseMath ? `${n(c.proseMath, 'sentence')} of the results and proofs ${are(c.proseMath)} prose that Leanify does not read yet.` : '');
+  const details = [
+    c.text && c.companion ? `Of the ${proven} proved claims, ${c.text} ${are(c.text)} proved step by step as in the article and ${c.companion} by a Lean proof of ${c.companion === 1 ? 'its' : 'their'} own.` : '',
+    c.after ? `${c.after} of the proved claims ${c.after === 1 ? 'follows' : 'follow'} a sentence of ${c.after === 1 ? 'its' : 'their'} result or proof that is not read, and ${are(c.after)} proved as read.` : '',
+  ].filter(Boolean).join(' ');
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${escape(title)} · Leanify</title>
 ${assets.icon ? `<link rel="icon" href="${escape(assets.icon)}" type="image/svg+xml">` : ''}${assets.styles.map(href => `<link rel="stylesheet" href="${escape(href)}">`).join('')}
@@ -350,10 +373,12 @@ ${assets.proofs ? `<script defer src="${escape(assets.proofs)}"></script>` : ''}
 <nav class="lm-links">${links.map(l => `<a href="${escape(l.href)}">${escape(l.label)}</a>`).join('')}</nav></header>
 <div class="lm-layout"><main id="lm-article" tabindex="-1">
 <section class="lm-summary" id="lm-summary"><p class="lm-kicker">Single source · compiled by the Lean kernel</p>
-<p>${intro}</p>
-<p>${n(c.sentences, 'sentence')}. ${c.compiled} compiled into ${n(c.claims, 'claim')} and ${n(c.definitions, 'definition')}. Of the claims, <strong>${c.text} ${c.text === 1 ? 'is' : 'are'} derived from the results they cite</strong>, ${c.companion} ${c.companion === 1 ? 'is proved in Lean as it is read' : 'are proved in Lean as they are read'}, ${c.quoted ? `${c.quoted} ${c.quoted === 1 ? 'is' : 'are'} quoted from the literature and assumed (${c.resting} of the verified claims rest on ${c.quoted === 1 ? 'it' : 'them'}), ` : ''}${c.refuted ? `<strong>${c.refuted} ${c.refuted === 1 ? 'is' : 'are'} false as stated</strong>, ` : ''}and ${c.unverified} ${c.unverified === 1 ? 'is' : 'are'} unverified. ${c.after ? `${c.after} of the verified claims ${c.after === 1 ? 'follows' : 'follow'} a sentence of ${c.after === 1 ? 'its' : 'their'} result or proof that is not read, and ${c.after === 1 ? 'is' : 'are'} verified as read. ` : ''}${n(c.failed, 'sentence')} failed to compile, and ${n(c.proseMath, 'sentence')} in results and proofs ${c.proseMath === 1 ? 'is' : 'are'} prose the grammar does not read yet.</p>
+<p class="lm-verdict${c.refuted ? ' lm-verdict-refuted' : proven === c.claims && c.claims ? ' lm-verdict-proved' : ''}"><strong>${verdict}</strong>${open.length ? ` ${open.join(', ').replace(/^./, ch => ch.toUpperCase())}.` : ''}</p>
+<p class="lm-small lm-numbers">${numbers}</p>
+<fieldset class="lm-legend">${legend}</fieldset>
 ${proved.length ? `<p class="lm-proved">Results whose proof is compiled sentence by sentence: ${proved.join(' · ')}</p>` : ''}
-${more.length ? `<p class="lm-small lm-more">Further files: ${more.map(l => `<a href="${escape(l.href)}">${escape(l.label)}</a>`).join(' · ')}</p>` : ''}<fieldset class="lm-legend">${legend}</fieldset></section>
+<details class="lm-about"><summary>How to read this page</summary><p>${intro}</p>${details ? `<p>${details}</p>` : ''}</details>
+${more.length ? `<p class="lm-small lm-more">Further files: ${more.map(l => `<a href="${escape(l.href)}">${escape(l.label)}</a>`).join(' · ')}</p>` : ''}</section>
 ${body}</main>
 <aside class="lm-inspector" aria-label="Sentence inspector" aria-live="polite"><div class="lm-inspector-empty"><p>Select a marker <span class="lm-dot lm-text" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p></div></aside></div>
 <script id="lm-site" type="application/json">${site}</script><script id="lm-data" type="application/json">${data}</script></body></html>`;

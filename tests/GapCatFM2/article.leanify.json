@@ -185,7 +185,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatFM2",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapCatFM2.Proofs",
  "definitions": [],
  "claims":

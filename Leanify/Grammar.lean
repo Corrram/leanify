@@ -123,7 +123,9 @@ def asLimitMT (ts ts2 : List MTok) : Option MT := do
     | [.cmd c] => if Math.greekNames.contains c then some ([92] ++ c) else none
     | _ => none
   let c ← Math.parseFormula (ts2.drop (i + 1))
-  let lim (e : MT) (l : MT) : MT := .chain (.limit v c e) [(.eq, l)]
+  -- (the limit exists and is `l`, the marker `@tendsAs`: as a statement it says that the limit
+  -- exists, so that as a hypothesis it needs no side condition, as `$a_n\to L$` without `as`)
+  let lim (e : MT) (l : MT) : MT := .app (.id w!"@tendsAs") [.limit v c e, l]
   let m ← match ts.findIdx? (· == .cmd w!"to"), ts.findIdx? (· == .cmd w!"sim") with
     | some j, _ => do
       let a ← Math.parseFormula (ts.take j)
@@ -4536,6 +4538,17 @@ def clause (cs : List Chunk) : Option (Clause × List Chunk) :=
 def anyKw (ps : List (List Codes)) (cs : List Chunk) : Option (List Chunk) :=
   ps.findSome? fun p => kw p cs
 
+/-- The words that announce a list of statements: `the following hold`, `the following
+statements are true`, `we have the following`. -/
+def announceWords : List (List Codes) :=
+  [[w!"the", w!"following", w!"hold"], [w!"the", w!"following", w!"holds"],
+   [w!"the", w!"following", w!"statements", w!"hold"], [w!"the", w!"following", w!"assertions", w!"hold"],
+   [w!"the", w!"following", w!"claims", w!"hold"], [w!"the", w!"following", w!"properties", w!"hold"],
+   [w!"the", w!"following", w!"are", w!"true"], [w!"the", w!"following", w!"is", w!"true"],
+   [w!"the", w!"following", w!"statements", w!"are", w!"true"],
+   [w!"the", w!"following", w!"assertions", w!"are", w!"true"],
+   [w!"we", w!"have", w!"the", w!"following"]]
+
 /-- `Every NP $x$ is …` as `For every NP $x$, $x$ is …` (`Every cyclic group $G$ is
 abelian.`): the noun phrase ends with its variable. -/
 def everyIsSent (cs : List Chunk) : Option (List Chunk) := do
@@ -4701,18 +4714,35 @@ def suchThatClauses (sub : List Chunk → Option (Clause × List Chunk)) (cs : L
     Option (Clause × List Chunk) := do
   let (c, r) ← underBinder sub cs <|> sub cs
   let (c, r) := everyNPAfter c r
-  -- (each further clause with the chunks it is written in)
-  let rec more : Nat → List Chunk → List (Clause × List Chunk) → List (Clause × List Chunk) × List Chunk
+  -- (each further clause with the chunks it is written in, the chunks before its separator,
+  -- and that separator: `and` 0, `, and` 1, a comma alone 2: `$φ$, $ψ$ and $χ$`)
+  let rec more : Nat → List Chunk → List (Clause × List Chunk × List Chunk × Nat) →
+      List (Clause × List Chunk × List Chunk × Nat) × List Chunk
     | 0, r, acc => (acc.reverse, r)
     | f + 1, r, acc =>
       match (do
-          let r1 ← kw [w!"and"] r
+          let (r1, comma) ← (kw [w!"and"] r).map (·, 0) <|>
+            (punct 44 r >>= kw [w!"and"]).map (·, 1) <|> (punct 44 r).map (·, 2)
           let (c', r2) ← underBinder sub r1 <|> sub r1
           let (c', r3) := everyNPAfter c' r2
-          some (c', r1.take (r1.length - r3.length), r3)) with
-      | some (c', span, r2) => more f r2 ((c', span) :: acc)
+          some (c', r1.take (r1.length - r3.length), r3, comma)) with
+      | some (c', span, r2, comma) => more f r2 ((c', span, r, comma) :: acc)
       | none => (acc.reverse, r)
-  let (rest, r') := more 6 r []
+  let (rest00, r00) := more 6 r []
+  -- (`, and` ends a list with commas, `$φ$, $ψ$, and $χ$`; after one clause it begins a new
+  -- statement, `there is $c$ such that $φ$, and there is …`)
+  let seps : List Nat := rest00.map (·.2.2.2)
+  let (rest0, r0) : List (Clause × List Chunk × List Chunk × Nat) × List Chunk :=
+    match (List.range seps.length).find? (fun k =>
+        seps[k]? == some 1 && (k == 0 || seps[k - 1]? != some 2)) with
+    | some k => (rest00.take k, (rest00[k]?.map (·.2.2.1)).getD r00)
+    | none => (rest00, r00)
+  -- (a list of clauses with commas ends with `and`: else the clauses end at the first comma)
+  let (rest, r') : List (Clause × List Chunk) × List Chunk :=
+    match rest0.getLast?, rest0.findIdx? (·.2.2.2 == 2) with
+    | some (_, _, _, 2), some k =>
+      ((rest0.take k).map fun x => (x.1, x.2.1), (rest0[k]?.map (·.2.2.1)).getD r0)
+    | _, _ => (rest0.map fun x => (x.1, x.2.1), r0)
   -- `for every $a\in R$, $ea=a$ and $ae=a$`: a further clause about a letter of the binder
   -- that leads the clauses is under that binder too (outside it, the letter would be unbound)
   let vars : List Codes := match c with
@@ -6656,7 +6686,15 @@ def letBinder (cs : List Chunk) : Option (Bind × List Chunk) :=
       | .many bs => some (.many (bs ++ [parts]), r)
       | .noun np => some (.many [.noun np, parts], r)
       | _ => none
-    | none => letBinderCore cs
+    | none =>
+      -- `$c\neq0$ be an integer`, `$x\ne a$ be a point of $X$`: the variable, as `$c$ be an
+      -- integer`, and the condition (a bound `$c>0$` is a domain, `binderMath`; `\neq` is none)
+      match Math.parseFormula ts, kw [w!"be"] rest with
+      | some (.chain (.id x) [(.ne, b)]), some _ =>
+        match letBinderCore (.m [.id x] :: rest) with
+        | some (.noun np, r) => some (.many [.noun np, .ifCond (.chain (.id x) [(.ne, b)])], r)
+        | _ => letBinderCore cs
+      | _, _ => letBinderCore cs
   | _ => letBinderCore cs
 
 /-- Further variables and definitions of a `let`: `, and let $u\in A$`, `and $v\in B$`,
@@ -7414,9 +7452,7 @@ def organizeSent (cs : List Chunk) : Option Sent :=
     | _ => none
   -- `Then the following hold.` before a list whose items are sentences
   let announces : Option Sent := do
-    let r ← anyKw [[w!"the", w!"following", w!"hold"], [w!"the", w!"following", w!"holds"],
-      [w!"the", w!"following", w!"statements", w!"hold"], [w!"the", w!"following", w!"assertions", w!"hold"],
-      [w!"the", w!"following", w!"are", w!"true"]] cs
+    let r ← anyKw announceWords cs
     if done r then some .organizes else none
   -- `For S⊆…, let $F_S$ denote the component of $F$ in its Hoeffding decomposition, that is, …`:
   -- the notation `F_S` of the field `hilbert`, which reads it for every kernel
@@ -8160,11 +8196,7 @@ def joinList (cs : List Chunk) : Option (List Chunk) :=
     let pre := match pre.reverse with
       | .p 58 :: r => r.reverse
       | _ => pre
-    let announce : List (List Codes) :=
-      [[w!"the", w!"following", w!"hold"], [w!"the", w!"following", w!"holds"],
-       [w!"the", w!"following", w!"statements", w!"hold"], [w!"the", w!"following", w!"assertions", w!"hold"],
-       [w!"the", w!"following", w!"are", w!"true"], [w!"the", w!"following", w!"is", w!"true"]]
-    let pre := match announce.find? (fun a => pre.length ≥ a.length &&
+    let pre := match announceWords.find? (fun a => pre.length ≥ a.length &&
         (kw a (pre.drop (pre.length - a.length))).any (·.isEmpty)) with
       | some a => pre.take (pre.length - a.length)
       | none => pre

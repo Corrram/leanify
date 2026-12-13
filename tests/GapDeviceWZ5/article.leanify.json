@@ -757,7 +757,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapDeviceWZ5",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapDeviceWZ5.Proofs",
  "definitions": [],
  "claims":

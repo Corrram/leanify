@@ -693,7 +693,7 @@
    "claims": [26]}],
  "notDefined": [],
  "namespace": "GapClasses",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapClasses.Proofs",
  "definitions": [],
  "claims":

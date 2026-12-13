@@ -23,9 +23,24 @@ body.lm-compiled { background: var(--lm-bg); color: var(--lm-fg); margin: 0; }
 .lm-summary { border: 1px solid var(--lm-line); border-radius: 8px; padding: 12px 16px; margin: 16px 0; background: var(--lm-panel); }
 .lm-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: var(--lm-muted); margin: 0 0 4px; }
 /* "All markers" heads the group; the box of each status sits under it, indented */
-.lm-legend { border: 0; padding: 0 0 0 1.55rem; margin: 10px 0 0; display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: .85rem; }
-.lm-legend legend { padding: 0; margin: 0 0 4px -1.55rem; }
+/* the summary: the verdict, the statuses with their numbers, and how to read the page */
+.lm-verdict { margin: 2px 0 4px; font-size: 1.05rem; line-height: 1.4; padding-left: 12px; border-left: 3px solid var(--lm-line); }
+.lm-verdict-proved { border-left-color: var(--lm-text); }
+.lm-verdict-refuted { border-left-color: var(--lm-refuted); }
+.lm-numbers { margin: 0 0 10px; padding-left: 15px; }
+.lm-legend { border: 0; padding: 0; margin: 10px 0 0; min-width: 0; max-width: 34rem; display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 3px 12px; align-items: center; font-size: .88rem; }
+.lm-legend legend { padding: 0; margin: 0 0 4px; font-size: .85rem; }
+.lm-status { display: contents; }
+.lm-status .lm-filter { padding-left: 1.55rem; }
+.lm-status .lm-count { text-align: right; }
 .lm-filter { display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.lm-steps { display: inline-flex; gap: 2px; }
+.lm-go { width: 1.6rem; height: 1.5rem; padding: 0; border: 1px solid var(--lm-line); border-radius: 4px; background: var(--lm-bg); color: var(--lm-fg); font: 1rem/1 system-ui, sans-serif; cursor: pointer; }
+.lm-go:hover { background: var(--lm-hover); }
+.lm-about { margin: 12px 0 0; border-top: 1px solid var(--lm-line); padding-top: 8px; font-size: .9rem; }
+.lm-about summary { cursor: pointer; font-weight: 600; color: var(--lm-fg); }
+.lm-about p { margin: 8px 0 0; color: var(--lm-fg); }
+.lm-about .lm-dot { vertical-align: baseline; }
 .lm-filter-all { font-weight: 600; }
 .lm-count { color: var(--lm-muted); font-variant-numeric: tabular-nums; font-weight: 400; }
 .lm-dot { display: inline-block; width: .62em; height: .62em; border-radius: 50%; border: 0; padding: 0; margin: 0 .3em 0 .1em; vertical-align: .08em; cursor: pointer; background: var(--lm-prose); }

@@ -588,7 +588,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapSortS4",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapSortS4.Proofs",
  "definitions": [],
  "claims":

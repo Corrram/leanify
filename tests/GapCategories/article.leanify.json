@@ -393,7 +393,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapCategories",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapCategories.Proofs",
  "definitions": [],
  "claims":

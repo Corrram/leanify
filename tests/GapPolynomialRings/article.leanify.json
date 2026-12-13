@@ -575,7 +575,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapPolynomialRings",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapPolynomialRings.Proofs",
  "definitions": [],
  "claims":

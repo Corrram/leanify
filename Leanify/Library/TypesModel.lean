@@ -4988,6 +4988,11 @@ abbrev XRCLikeImOf {K : Type} [RCLike K] (z : K) : ℝ := RCLike.im z
 noncomputable abbrev XAevalOf {A R : Type} [CommRing R] [Ring A] [Algebra R A] (p : Polynomial R) (x : A) : A := Polynomial.aeval x p
 noncomputable abbrev XLinearMapTraceOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) : R :=
   XAt (F := M →ₗ[R] M) f (fun ψ => LinearMap.trace R M ψ) 0
+/-- A linear map of a free module of finite rank to itself (Mathlib `M →ₗ[R] M` with
+`Module.Free R M` and `Module.Finite R M`): where its trace and its determinant are those of its
+matrix. Mathlib's `LinearMap.trace` and `LinearMap.det` are `0` and `1` elsewhere. -/
+abbrev XLinearEndFreeFiniteOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) : Prop :=
+  (∃ ψ : M →ₗ[R] M, ⇑ψ = f) ∧ Module.Free R M ∧ Module.Finite R M
 noncomputable abbrev XLinearMapDetOf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → M) : R :=
   XAt (F := M →ₗ[R] M) f (fun ψ => LinearMap.det ψ) 1
 abbrev XRingHomFiniteOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ ψ : R →+* S, ⇑ψ = f ∧ ψ.Finite
@@ -5016,6 +5021,11 @@ noncomputable abbrev XAddRothNumberOf {α : Type} [AddMonoid α] (s : Set α) : 
   classical exact (addRothNumber (finsetOf s) : ℝ)
 noncomputable abbrev XEval₂Of {R S : Type} [CommRing R] [CommRing S] (p : Polynomial R) (f : R → S) (x : S) : S :=
   XAt (F := R →+* S) f (fun ψ => Polynomial.eval₂ ψ x p) 0
+/-- An element of an algebra that is a free module of finite rank over its ring (Mathlib
+`Module.Free R S` and `Module.Finite R S`): where its norm and its trace are those of the
+multiplication by it. Mathlib's `Algebra.norm` and `Algebra.trace` are `1` and `0` elsewhere. -/
+abbrev XAlgebraFreeFiniteOf {S R : Type} [CommRing R] [Ring S] [Algebra R S] (_ : S) : Prop :=
+  Module.Free R S ∧ Module.Finite R S
 noncomputable abbrev XAlgebraNormOf {S R : Type} [CommRing R] [Ring S] [Algebra R S] (s : S) : R := Algebra.norm R s
 noncomputable abbrev XAlgebraTraceOf {S R : Type} [CommRing R] [CommRing S] [Algebra R S] (s : S) : R := Algebra.trace R S s
 abbrev XCounitOf {A R : Type} [CommRing R] [AddCommGroup A] [Module R A] [Coalgebra R A] (a : A) : R := CoalgebraStruct.counit a
