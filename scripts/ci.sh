@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The checks of the repository, as CI runs them: `bash scripts/ci.sh` (all of them), or one
-# part: `build`, `quick`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
+# part: `checker`, `build`, `quick`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
 # rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
 # scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
 # side); `audit-list` names them. `AUDIT_SAMPLE=N` audits the examples and every N-th test
@@ -9,7 +9,8 @@
 # from `tests/audit-costs.txt`). `AUDIT_MINUTES=M` starts no audit after M minutes, and
 # `AUDIT_COSTS=FILE` writes the time and memory of each audit to FILE.
 # `BUILD_SAMPLE=N` builds every N-th article of the Mathlib ledger (`tests/Gap*`) and every
-# other article (CI on a pull request; on `main` and on demand, all of them).
+# other article (CI on a pull request; on `main` and on demand, all of them). `BUILD_SHARD=K/N`
+# builds one part of these (CI builds them in two jobs side by side).
 #
 # What is checked is read from the repository, so that a new test needs no change here and
 # none in `.github/workflows/lean.yml`, which only calls this script:
@@ -211,16 +212,36 @@ build_sample() {
   awk -v n="$n" '/^Gap/ { i++; if (i % n == 1) print; next } { print }'
 }
 
+# One part of the libraries for a build job that runs beside others: with `BUILD_SHARD=K/N`,
+# every N-th, from the K-th on (in the order of the lakefile, so that the articles of one kind,
+# `Type*`, `Gap*`, go to every part).
+build_shard() {
+  if [ -z "${BUILD_SHARD:-}" ]; then cat; return; fi
+  local k=${BUILD_SHARD%/*} n=${BUILD_SHARD#*/}
+  { [ "$k" -ge 1 ] && [ "$k" -le "$n" ]; } 2>/dev/null || fail "BUILD_SHARD is K/N with 1 <= K <= N, not '$BUILD_SHARD'"
+  awk -v k="$k" -v n="$n" '(NR - 1) % n == k - 1'
+}
+
 # The two libraries of the checker list their modules in `lakefile.toml` (the modules that
 # import no Mathlib are compiled to native code, which Lean loads to build an article):
 # `scripts/lake_libs.py` writes the lists, and a list that is not current fails here.
 checker_libs() { "$PYTHON" scripts/lake_libs.py || fail "the libraries of the checker in lakefile.toml are not current"; }
 
+# The checker and the glossary alone (what `checks` needs).
+checker() {
+  checker_libs
+  group "Build the checker and the glossary"
+  lake build leanify glossary
+  endgroup
+}
+
 build() {
   checker_libs
+  # (checked here: a failure in the list below, inside `$(…)`, would not stop the build)
+  libraries | build_shard > /dev/null || exit 1
   group "Build the checker, the glossary and the certificates of the articles"
   # shellcheck disable=SC2046
-  lake build leanify glossary $(libraries | build_sample)
+  lake build leanify glossary $(libraries | build_sample | build_shard)
   endgroup
 }
 
@@ -230,10 +251,7 @@ build() {
 # branch) only. A change of the reader that leaves every expected output as it is changes
 # no certificate's statements; the full run (`all`) still builds them all.
 quick() {
-  checker_libs
-  group "Build the checker and the glossary"
-  lake build leanify glossary
-  endgroup
+  checker
   checks
   local base=${BASE:-@{upstream}} libs="" d
   for d in $( { git diff --name-only "$base" -- examples tests 2>/dev/null; git ls-files --others --exclude-standard -- examples tests; } | cut -d/ -f1,2 | sort -u); do
@@ -512,7 +530,8 @@ case "${1:-all}" in
   clean) clean;;
   quick) quick;;
   # (with the checker of the sources as they are: an older one writes its own readings)
-  update) checker_libs; lake build leanify glossary; UPDATE=1 checks;;
+  checker) checker;;
+  update) checker; UPDATE=1 checks;;
   all) build; checks; proofs; audit; reader; clean;;
-  *) echo "usage: bash scripts/ci.sh [build|quick|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
+  *) echo "usage: bash scripts/ci.sh [checker|build|quick|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
 esac

@@ -400,6 +400,9 @@ export function renderCompiledArticle({source, bibliography = '', report, config
 /** The name of the page with the files of the article and the guide to checking the
     certificate, as the pages link it. */
 export const guideName = 'Source files and verification';
+/** Where Leanify is explained, for the reader who meets it on a page. */
+export const leanifyURL = 'https://corrram.github.io/leanify/';
+export const leanifyLink = {href: leanifyURL, label: 'What is Leanify?'};
 
 /** How to read the page, for the box of the overview, when the caller does not say it:
     `sourceName` is the file as a reader knows it, `guide` the address of the page with the
@@ -434,7 +437,7 @@ const openText = {refuted: 'false as stated', failed: 'not compiled', unverified
  * `sourceName` and `guide`).
  */
 export function renderCompiledReader({title, source, bibliography, report, config, figureURL, sourceDate,
-    assets, links = [], declarationURL, home = '', leanSource = '', sourceName, guide = '', intro = introText({sourceName, guide})}) {
+    assets, links = [], declarationURL, home = '', leanSource = '', sourceName, guide = '', intro = introText({sourceName, guide}), built = {}}) {
   report = withoutStrayLabels(report, source);
   const body = renderCompiledArticle({source, bibliography, report, config, figureURL, sourceDate});
   const site = JSON.stringify({source: leanSource}).replaceAll('<', '\\u003c');
@@ -479,6 +482,19 @@ export function renderCompiledReader({title, source, bibliography, report, confi
   const numbers = `${n(c.claims, 'claim')} and ${n(c.definitions, 'definition')}, read from ${c.compiled} of the ${n(c.sentences, 'sentence')}. ` +
     (c.failed ? `${n(c.failed, 'sentence')} failed to compile. ` : '') +
     (c.proseMath ? `${n(c.proseMath, 'sentence')} of the results and proofs ${are(c.proseMath)} prose that Leanify does not read yet.` : '');
+  // What the page was made from, so that it can be tied to the files that Lean checks:
+  // the Leanify and the Lean that certified, the commit of the repository and its day.
+  const short = rev => escape(String(rev).slice(0, 7));
+  const day = /^\d{4}-\d{2}-\d{2}$/.test(built.date ?? '') ? new Date(built.date + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}) : '';
+  const commitShown = built.commit ? `commit ${built.repository ? `<a href="${escape(built.repository)}/tree/${escape(built.commit)}"><code>${short(built.commit)}</code></a>` : `<code>${short(built.commit)}</code>`}${day ? ` of ${day}` : ''}` : '';
+  const stampLine = [
+    `Certified with <a href="${leanifyURL}">Leanify</a> ${escape(report.leanify ?? '')}${built.leanifyRevision ? ` (<code>${short(built.leanifyRevision)}</code>)` : ''}${built.toolchain ? ` and Lean ${escape(built.toolchain.replace(/^.*:/, ''))}` : ''}.`,
+    commitShown ? `This page is made from ${commitShown}.${guide ? ` The commands to check it are under <a href="${escape(guide)}">${guideName}</a>.` : ''}` : '',
+    report.sourceHash ? `Pin of the article’s text: <code>${escape(report.sourceHash)}</code>.` : '',
+  ].filter(Boolean).join(' ');
+  // (a marker is a sentence, and a sentence can hold several claims or definitions)
+  const perSentence = c.claims + c.definitions > (counts.get('text') ?? 0) + (counts.get('companion') ?? 0) + (counts.get('definition') ?? 0)
+    ? '<p class="lm-small lm-per-sentence">The list counts sentences, one marker each. A sentence can state several claims or definitions, so it has fewer entries than there are claims and definitions.</p>' : '';
   const details = [
     c.text && c.companion ? `Of the ${proven} proved claims, ${c.text} ${are(c.text)} proved step by step as in the article and ${c.companion} by a Lean proof of ${c.companion === 1 ? 'its' : 'their'} own.` : '',
     c.after ? `${c.after} of the proved claims ${c.after === 1 ? 'follows' : 'follow'} a sentence of ${c.after === 1 ? 'its' : 'their'} result or proof that is not read, and ${are(c.after)} proved as read.` : '',
@@ -495,11 +511,13 @@ ${body}</main>
 <aside class="lm-side" aria-label="What Lean checked">
 <section class="lm-overview" id="lm-summary"><p class="lm-kicker">Single source · compiled by the Lean kernel</p>
 <p class="lm-verdict${c.refuted ? ' lm-verdict-refuted' : proven === c.claims && c.claims ? ' lm-verdict-proved' : ''}"><strong>${verdict}</strong>${open.length ? ` ${open.join(', ').replace(/^./, ch => ch.toUpperCase())}.` : ''}</p>
+<p class="lm-small lm-what"><a href="${leanifyURL}">Leanify</a> compiles the LaTeX source of an article to Lean statements, and Lean checks a proof of each of them. <a href="${leanifyURL}">What is Leanify?</a></p>
 <p class="lm-small lm-numbers">${numbers}</p>
 ${openList}<fieldset class="lm-legend">${legend}</fieldset>
-<p class="lm-small lm-hint">Select a marker <span class="lm-dot lm-companion" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p>
+${perSentence}<p class="lm-small lm-hint">Select a marker <span class="lm-dot lm-companion" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p>
 ${proved.length ? `<p class="lm-proved">Results whose proof is compiled sentence by sentence: ${proved.join(' · ')}</p>` : ''}
-<details class="lm-about"><summary>How to read this page</summary><p>${intro}</p>${details ? `<p>${details}</p>` : ''}</details></section>
+<details class="lm-about"><summary>How to read this page</summary><p>${intro}</p>${details ? `<p>${details}</p>` : ''}</details>
+<p class="lm-small lm-stamp">${stampLine}</p></section>
 <div class="lm-inspector" aria-label="Sentence inspector" aria-live="polite" hidden></div></aside></div>
 <script id="lm-site" type="application/json">${site}</script><script id="lm-data" type="application/json">${data}</script></body></html>`;
 }

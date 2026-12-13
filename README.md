@@ -86,7 +86,10 @@ git = "https://github.com/Corrram/leanify.git"
 rev = "main"
 ```
 
-Or start from the article alone: with the checker on the `PATH`,
+Or start from the article alone: with the checker on the `PATH` (one command
+installs it: `curl -fsSL https://corrram.github.io/leanify/install.sh | sh` on macOS
+and Linux, `irm https://corrram.github.io/leanify/install.ps1 | iex` in PowerShell
+on Windows),
 `leanify certify article.tex` makes a Lean project for it, in the folder `lean`
 next to the article, that requires the Leanify of the checker, writes the Lean
 files, fetches mathlib and builds the certificate. Compiling the article with

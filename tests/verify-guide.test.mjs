@@ -46,38 +46,35 @@ test('the claim to look at is a proved claim of a result', () => {
   assert.equal(sampleClaim({...report, claims: []}), null);
 });
 
-test('the guide gives the commands of the article at the published commit', () => {
-  const html = renderVerifyGuide(report, options);
-  for (const line of ['git clone https://github.com/Corrram/lean-verifications.git', `git checkout ${'a'.repeat(40)}`, 'lake exe cache get',
-    'lake build Papers.Demo.Source.Certified', 'git status --short Papers/Demo/Source', 'git hash-object Papers/Demo/Source/article.tex',
-    '#print Papers.Demo.Source.claim1', '#check Papers.Demo.Source.verified1', '#print axioms Papers.Demo.Source.certificate', 'git checkout -- Papers/Demo/Source'])
-    assert(html.includes(line), line);
-  assert(html.includes('c'.repeat(40)) && html.includes('fnv1a64:0123456789abcdef'));
-  // what the build has to say, with the claim that is not verified
-  assert(html.includes('<strong>3 claims</strong>') && html.includes('<strong>1 not verified</strong>'));
+test('the guide: the archive, the build, and the two things to check', () => {
+  const html = renderVerifyGuide(report, {...options, bundle: {href: '/s/leanify/demo/Demo.zip', name: 'Demo', files: 12, bytes: 34567}, reportHash: 'd'.repeat(64)});
+  assert(html.includes('<a class="vg-button" href="/s/leanify/demo/Demo.zip" download>Download Demo.zip</a>') && html.includes('12 files, 35 kB'));
+  assert(html.includes('unzip Demo.zip\ncd Demo\nlake exe cache get\nlake build Papers.Demo.Source.Certified') && !html.includes('git clone'));
+  // what the build prints, with the claim that is not verified
+  assert(html.includes('3 claims: 1 derived in the text from their citations, 1 justified by companion proofs, 0 refuted, 1 unverified') && html.includes('<strong>1 unverified</strong>'));
   assert(html.includes('proved 2 of the 3 claims'));
+  // the translation: the file that the build writes, and one statement from Lean
+  assert(html.includes('sha256sum Papers/Demo/Source/article.leanify.json') && html.includes('d'.repeat(64)) && html.includes('certutil -hashfile Papers\\Demo\\Source\\article.leanify.json SHA256'));
+  for (const line of ['<code>Papers/Demo/Source/Article.lean</code>', '#print Papers.Demo.Source.claim1', '#check Papers.Demo.Source.verified1', '#print axioms Papers.Demo.Source.certificate', 'fnv1a64:0123456789abcdef'])
+    assert(html.includes(line), line);
   assert(html.includes('Notions taken as given') && html.includes('1 more did not compile'));
   assert(html.includes('A &lt;demo&gt; article') && !html.includes('<demo>'));
-  assert(html.includes(`https://github.com/Corrram/leanify/blob/${'b'.repeat(40)}/docs/pipeline.md#what-is-trusted-and-the-audit`));
-  assert(html.includes('from the formalization in <code>Papers/Demo</code>'));
+  assert(html.includes(`https://github.com/Corrram/leanify/tree/${'b'.repeat(40)}`) && html.includes(`https://github.com/Corrram/lean-verifications/tree/${'a'.repeat(40)}`));
 });
 
-test('an article in a project of its own: the commands run in the folder of the project', () => {
+test('without an archive the commands take the repository, in the folder of the project', () => {
   const html = renderVerifyGuide({...report, namespace: 'Note', article: 'note.tex'},
-    {...options, folder: '..', leanFolder: 'Note', project: 'paper/lean', development: '', leanifyRevision: ''});
-  for (const line of ['cd lean-verifications\ngit checkout ' + 'a'.repeat(40) + '\ncd paper/lean', 'lake build Note.Certified', 'git status --short ..',
-    'git hash-object ../note.tex', 'git checkout -- .. Note', '<code>Note/Compiled.lean</code>', 'note.tex is pinned as', '<code>../note.leanify.md</code>'])
+    {...options, folder: '..', leanFolder: 'Note', project: 'paper/lean', leanifyRevision: ''});
+  for (const line of ['git clone https://github.com/Corrram/lean-verifications.git\ncd lean-verifications\ngit checkout ' + 'a'.repeat(40) + '\ncd paper/lean\nlake exe cache get\nlake build Note.Certified',
+    '<code>Note/Article.lean</code>', '<code>../note.leanify.json</code>'])
     assert(html.includes(line), line);
-  assert(html.includes(`/tree/${'a'.repeat(40)}/paper/lean/Note"`));
-  assert(html.includes('https://github.com/Corrram/leanify/blob/main/docs/pipeline.md'));
-  assert(!html.includes('from the formalization in'));
+  assert(!html.includes('vg-button') && !html.includes('sha256sum'));
 });
 
 test('quoted results are named as assumptions, and a build without a commit asks for none', () => {
   const quoted = {...report, claims: [...report.claims, {index: 3, sentence: 2, status: 'quoted', module: 'Papers.Demo.Source.Proofs'}],
     axioms: [...report.axioms, 'Papers.Demo.Source.Quoted.claim3']};
   const html = renderVerifyGuide(quoted, {...options, commit: ''});
-  assert(html.includes('The quoted results') && html.includes('and on the results that the article quotes from the literature'));
-  assert(html.includes('Papers.Demo.Source.Quoted.claim3') && !html.includes('nothing else</li>'));
-  assert(!html.includes('git checkout aaaa'));
+  assert(html.includes('The quoted results') && html.includes('any axiom other than the ones listed'));
+  assert(html.includes('Papers.Demo.Source.Quoted.claim3') && !html.includes('git checkout aaaa'));
 });

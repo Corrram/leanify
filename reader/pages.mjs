@@ -9,11 +9,12 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {guideName, renderCompiledReader} from './reader.mjs';
+import {guideName, leanifyLink, renderCompiledReader} from './reader.mjs';
 import {proofFiles, proofsOf} from './proofs.mjs';
 import {articleBlocks, lenient, parseArticle} from './article.mjs';
 import {leanSections, leanText, renderLeanVersion, resultHeadings} from './lean-version.mjs';
-import {gitBlobId, renderVerifyGuide} from './verify-guide.mjs';
+import {renderVerifyGuide} from './verify-guide.mjs';
+import {projectArchive, projectFiles} from './bundle.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const posix = p => p.split(path.sep).join('/');
@@ -57,6 +58,13 @@ export function repositoryOf(texPath) {
   const remote = /github\.com[:/]([^/\s]+)\/([^/\s]+?)(?:\.git)?\/?$/.exec(git('remote', 'get-url', 'origin') ?? '');
   const clean = git('status', '--porcelain', '--', '.') === '';
   return {top: path.resolve(top), url: remote ? `https://github.com/${remote[1]}/${remote[2]}` : '', commit: clean ? git('rev-parse', 'HEAD') ?? '' : ''};
+}
+
+/** The day of a commit of the repository at `top` (`2026-01-31`), or `''`. */
+function commitDay(top, commit) {
+  if (!top || !/^[0-9a-f]{40}$/.test(commit ?? '')) return '';
+  try { return execFileSync('git', ['-C', top, 'show', '-s', '--format=%cs', commit], {encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore']}).trim(); }
+  catch { return ''; }
 }
 
 /** The folder of the Lake project of an article: the nearest folder above it with a
@@ -125,6 +133,12 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
   const from = (base, target) => posix(path.relative(base, target)) || '.';
   const leanSource = repository.url && repository.commit ? `${repository.url}/blob/${repository.commit}/` : '';
   sourceName ??= top ? from(top, path.join(dir, articleName)) : articleName;
+  // what certified: the Leanify of the project's manifest and its Lean
+  const root = project || top || dir;
+  const manifest = path.join(root, 'lake-manifest.json');
+  const leanify = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')).packages?.find(p => p.name === 'leanify')?.rev ?? '' : '';
+  const toolchainFile = path.join(root, 'lean-toolchain');
+  const toolchain = fs.existsSync(toolchainFile) ? fs.readFileSync(toolchainFile, 'utf8').trim() : '';
 
   // an author's article: what the reader does not render is shown as its source
   if (!strict) lenient(true);
@@ -157,12 +171,13 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
     const homeAt = page => page && to.href && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(to.href) ? {...to, href: '../' + to.href} : to;
     // (the bar of a page: the article, and the page of its files and the guide)
     const bar = page => [page !== '' && {href: address('', page), label: 'Article'},
-      page !== 'verify/' && {href: address('verify/', page), label: guideName}].filter(Boolean);
+      page !== 'verify/' && {href: address('verify/', page), label: guideName}, leanifyLink].filter(Boolean);
 
     const html = renderCompiledReader({
       title, source, bibliography, report, config, figureURL, sourceDate: sourceDate ?? meta.sourceDate ?? '',
       assets: {...assets(''), script: asset('reader.js', ''), proofs: hasProofs ? `${address('proofs.js')}?v=${stamp(proofsScript)}` : null},
       links: bar(''), home: homeAt(''), declarationURL, leanSource, sourceName, guide: address('verify/'), intro,
+      built: {repository: repository.url ?? '', commit: repository.commit ?? '', date: repository.date ?? commitDay(top, repository.commit), toolchain, leanifyRevision: leanify},
     });
 
     fs.mkdirSync(path.join(out, 'lean'), {recursive: true});
@@ -192,27 +207,31 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
     {
       const published = sourceURL ?? meta.sourceURL ?? '';
       const articleFiles = [
-        {href: address(articleName, 'verify/'), label: articleName, note: 'The LaTeX source that Lean compiles. The article page renders this file.'},
-        {href: address('lean/', 'verify/'), label: 'The Lean version', note: `Every definition and claim of the article as Lean states it, on one page (<a href="${address(`lean/${stem}.lean`, 'verify/')}">${stem}.lean</a> to download).`},
-        ...(leanFile.sourceURL ? [{href: leanFile.sourceURL, label: 'The Lean files', note: `The project that Lean checks: the compiled text, the statements, the proofs and the certificate${folderShown ? `, in <code>${folderShown}</code> of the repository` : ''}.`}] : []),
-        ...(fs.existsSync(reportMd) ? [{href: address(stem + '.leanify.md', 'verify/'), label: stem + '.leanify.md', note: 'The certificate’s report: every claim with its reading and its status, as text.'}] : []),
-        {href: address(stem + '.leanify.json', 'verify/'), label: stem + '.leanify.json', note: 'The same report as data. The pages are made from it.'},
-        // (where the article is published, unless that is its repository: the Lean files above are there)
-        ...(/^https?:\/\//.test(published) && !(repository.url && published.startsWith(repository.url)) ? [{href: published, label: 'The published article', note: ''}] : []),
-        ...more.map(l => ({note: '', ...l, label: l.label.replace(/^./, ch => ch.toUpperCase())})),
+        {href: address(articleName, 'verify/'), label: articleName},
+        {href: address(`lean/${stem}.lean`, 'verify/'), label: `${stem}.lean (all statements)`},
+        ...(fs.existsSync(reportMd) ? [{href: address(stem + '.leanify.md', 'verify/'), label: stem + '.leanify.md'}] : []),
+        {href: address(stem + '.leanify.json', 'verify/'), label: stem + '.leanify.json'},
+        ...(leanFile.sourceURL ? [{href: leanFile.sourceURL, label: 'the folder in the repository'}] : []),
+        // (where the article is published, unless that is its repository)
+        ...(/^https?:\/\//.test(published) && !(repository.url && published.startsWith(repository.url)) ? [{href: published, label: 'the published article'}] : []),
+        ...more,
       ];
-      const root = project || top || dir;
-      const manifest = path.join(root, 'lake-manifest.json');
-      const leanify = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')).packages?.find(p => p.name === 'leanify')?.rev ?? '' : '';
-      const toolchain = path.join(root, 'lean-toolchain');
+      // The archive: the article's files as a Lake project of their own.
+      const bundleName = report.namespace.split('.').filter(part => part !== 'Source').pop() || stem;
+      const bundled = projectFiles(root, `${report.namespace}.Certified`, dir);
+      let bundle = null;
+      if (bundled) {
+        const archive = projectArchive(root, bundled, bundleName);
+        fs.writeFileSync(path.join(out, bundleName + '.zip'), archive);
+        bundle = {href: address(bundleName + '.zip', 'verify/'), name: bundleName, files: bundled.length, bytes: archive.length};
+      }
       fs.mkdirSync(path.join(out, 'verify'), {recursive: true});
       fs.writeFileSync(path.join(out, 'verify', 'index.html'), renderVerifyGuide(report, {
         title: shortTitle, articleName, folder: from(root, dir), leanFolder: from(root, leanFolder), project: top ? from(top, root) : '',
-        development: development.length ? from(root, path.resolve(dir, development[0])) : '',
-        reader: address('', 'verify/'), home: homeAt('verify/'), leanVersion: address('lean/', 'verify/'), articleURL: address(articleName, 'verify/'), files: articleFiles,
-        repository: repository.url ?? '', commit: repository.commit ?? '', toolchain: fs.existsSync(toolchain) ? fs.readFileSync(toolchain, 'utf8').trim() : '', leanifyRevision: leanify,
-        // (the file is published byte for byte, so its id is that of the published file)
-        articleBlob: gitBlobId(fs.readFileSync(texPath)), readme: fs.existsSync(path.join(dir, 'README.md')),
+        reader: address('', 'verify/'), home: homeAt('verify/'), leanVersion: address('lean/', 'verify/'), files: articleFiles, bundle,
+        repository: repository.url ?? '', commit: repository.commit ?? '', toolchain, leanifyRevision: leanify,
+        // (of the report with LF line ends, as the build writes it and the archive has it)
+        reportHash: createHash('sha256').update(fs.readFileSync(reportPath, 'utf8').replace(/\r\n/g, '\n')).digest('hex'),
         assets: assets('verify/'), links: bar('verify/')}));
     }
 

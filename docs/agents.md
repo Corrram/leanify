@@ -4,11 +4,33 @@ This page is the protocol for an agent that is asked to make a LaTeX article ful
 verified with Leanify. Follow the steps in order. Each step ends with a check that says
 when it is done.
 
-Give your agent one line:
+Give your agent one line, in the folder of your article:
 
 ```text
-Read https://corrram.github.io/leanify/agents/ and follow it to make article.tex fully verified with Leanify.
+Read https://corrram.github.io/leanify/agents/ and follow it to make my article fully verified with Leanify.
 ```
+
+The agent finds the article's main file. To choose it, write its name in place of
+"my article" (`… to make paper.tex fully verified …`).
+
+## The article
+
+Below, `ARTICLE.tex` stands for the main file of the article, whatever its name: in the
+commands, write its name (`paper.tex`, `main.tex`). The reports are named after it
+(`paper.leanify.json`, `paper.leanify.md`); the Lean project is always the folder `lean`
+next to it.
+
+* If the request names the file, use it.
+* Otherwise look in the folder you were given: the main file is the `.tex` file with
+  `\documentclass` and `\begin{document}`. Files it includes (`\input`, `\include`) are
+  part of it; Leanify reads them with it, so do not check them on their own.
+* If there are several main files, or none, ask the author which one to verify.
+
+Run every command in the folder of the main file.
+
+**Done when** you know the main file, and every command below has its name in place of
+`ARTICLE.tex`.
+
 
 ## The rules
 
@@ -34,17 +56,23 @@ These hold in every step. A verified article is worth something only because of 
 
 ## 0. Install
 
-Put the checker `leanify` on the `PATH`. The
-[releases](https://github.com/Corrram/leanify/releases) have it for Linux, macOS and
-Windows. It needs neither Lean nor mathlib. Steps 4 to 7 need Lean:
-[elan](https://github.com/leanprover/elan) installs it.
+Put the checker `leanify` on the `PATH`, with elan, the installer of Lean:
 
-**Done when** `leanify check article.tex` prints findings and a summary.
+```sh
+curl -fsSL https://corrram.github.io/leanify/install.sh | sh     # macOS, Linux
+irm https://corrram.github.io/leanify/install.ps1 | iex          # Windows (PowerShell)
+```
+
+The [releases](https://github.com/Corrram/leanify/releases) have the checker for Linux,
+macOS and Windows ([by hand](quickstart.md#installing-the-checker)). It needs neither Lean
+nor mathlib. Steps 4 to 7 need Lean, which elan fetches when it is first used.
+
+**Done when** `leanify check ARTICLE.tex` prints findings and a summary.
 
 ## 1. Read the findings
 
 ```sh
-leanify check article.tex --claims --prose
+leanify check ARTICLE.tex --claims --prose
 ```
 
 Every warning is at a line of the article: a sentence without a reading, a symbol that
@@ -78,19 +106,19 @@ read, with examples. Prefer, in this order:
 Then fix the vocabulary, so that the reading stays the same as Leanify grows:
 
 ```sh
-leanify fields article.tex
+leanify fields ARTICLE.tex
 ```
 
 prints the line for the preamble (`\usepackage[vocab={…}]{leanify}`).
 
-**Done when** `leanify check article.tex --prose` has no warning in a result or a
+**Done when** `leanify check ARTICLE.tex --prose` has no warning in a result or a
 definition, every proof is read completely (`complete proofs: n of n`), and you have
 compared every reading of `--claims` with its sentence.
 
 ## 3. Make the Lean project
 
 ```sh
-leanify certify article.tex
+leanify certify ARTICLE.tex
 ```
 
 writes the folder `lean` next to the article: the Lean files of the article, and
@@ -103,7 +131,7 @@ unverified).
 ## 4. Prove
 
 ```sh
-python lean/.lake/packages/leanify/scripts/leanify_auto.py article.tex --model "claude -p"
+python lean/.lake/packages/leanify/scripts/leanify_auto.py ARTICLE.tex --model "claude -p"
 ```
 
 proves the routine steps by tactics, looks for counterexamples, gives the rest to the
@@ -128,7 +156,7 @@ Lean proof that the article does not print. A result is *derived* only if all it
 are standard and its hypotheses are shown to hold together.
 
 ```sh
-python lean/.lake/packages/leanify/scripts/leanify_diagnostics.py article.leanify.json --standard --satisfiable
+python lean/.lake/packages/leanify/scripts/leanify_diagnostics.py ARTICLE.leanify.json --standard --satisfiable
 ```
 
 lists the arguments and the open hypotheses. For an argument, propose to the author the
@@ -139,18 +167,18 @@ intermediate sentence that the printed proof skips, then go back to step 3.
 ## 6. Check the status
 
 ```sh
-python lean/.lake/packages/leanify/scripts/leanify_status.py article.tex
+python lean/.lake/packages/leanify/scripts/leanify_status.py ARTICLE.tex
 ```
 
 says, in the author's words, what is proved, what is false as read, and what is left,
 each with its line and sentence.
 
-**Done when** it exits with 0 and `article.leanify.md` marks every result *derived*.
+**Done when** it exits with 0 and `ARTICLE.leanify.md` marks every result *derived*.
 
 ## 7. Audit
 
 ```sh
-leanify audit article.tex
+leanify audit ARTICLE.tex
 ```
 
 has Lean's kernel evaluate the compiler on the article, so that Lean's evaluator is not
@@ -163,9 +191,9 @@ trusted either. It takes minutes and several GB of memory.
 Give the author:
 
 * the diff of the article, edit by edit, with the reason for each;
-* the reading of every result (`leanify check article.tex --claims`);
+* the reading of every result (`leanify check ARTICLE.tex --claims`);
 * what the certificate assumes: the words without a meaning (`not defined here`) and the
-  quoted results, from `article.leanify.md`;
+  quoted results, from `ARTICLE.leanify.md`;
 * every claim that is false as read, with its values;
 * every step that is an argument and that the author accepted.
 

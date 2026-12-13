@@ -16,11 +16,12 @@ check the rest.</p>
 [See the live demo](demo.md){ .md-button }
 
 <div class="pr-prompt">
-<code>Read https://corrram.github.io/leanify/agents/ and follow it to make article.tex fully verified with Leanify.</code>
+<code>Read https://corrram.github.io/leanify/agents/ and follow it to make my article fully verified with Leanify.</code>
 <button type="button">Copy for your agent</button>
 </div>
 
-Paste this line into your AI agent, in the folder of your article.
+Paste this line into your AI agent, in the folder of your article. The agent finds its
+main file; with several, write its name (`paper.tex`) in place of "my article".
 [What the agent does, and what it may not do](agents.md).
 { .pr-prompt-note }
 

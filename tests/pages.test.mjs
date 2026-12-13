@@ -107,17 +107,19 @@ test('the bar of the reader has the way back and one link; the article begins th
 test('the pages of an article: the reader, the Lean version, and the files with the guide', () => {
   const {top, tex} = repository();
   const out = path.join(top, 'site');
-  const repo = {url: 'https://github.com/someone/notes', commit: 'a'.repeat(40), top};
+  const repo = {url: 'https://github.com/someone/notes', commit: 'a'.repeat(40), top, date: '2026-01-31'};
   const pages = writeReaderPages({texPath: tex, out, repository: repo, home: '../index.html', strict: true});
   for (const file of ['index.html', 'lean/index.html', 'lean/note.lean', 'verify/index.html', 'proofs.js', 'note.tex', 'note.leanify.json', 'note.leanify.md'])
     assert(fs.existsSync(path.join(out, file)), file);
   const page = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(page, /<title>The note, compiled · Leanify<\/title>/);
-  assert(page.includes('<a class="lm-brand" href="../index.html">') && page.includes('<nav class="lm-links"><a href="verify/index.html">Source files and verification</a></nav>'));
+  assert(page.includes('<a class="lm-brand" href="../index.html">') && page.includes('<nav class="lm-links"><a href="verify/index.html">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
   assert.match(page, /href="standalone\.css\?v=[0-9a-f]{10}"><link rel="stylesheet" href="reader\.css\?v=[0-9a-f]{10}">/);
   assert.match(page, /src="proofs\.js\?v=[0-9a-f]{10}"><\/script><script defer src="reader\.js\?v=[0-9a-f]{10}">/);
   assert(page.includes(`"source":"https://github.com/someone/notes/blob/${'a'.repeat(40)}/"`));
   assert(page.includes('This page renders <code>Papers/Note/Source/note.tex</code>'));
+  // (what the page was made from: the Leanify of the report, the commit and its day, the pin of the text)
+  assert.match(page, /<p class="lm-small lm-stamp">Certified with <a href="https:\/\/corrram\.github\.io\/leanify\/">Leanify<\/a> 0\.11\.0 \(<code>bbbbbbb<\/code>\) and Lean v4\.34\.0\. This page is made from commit <a href="https:\/\/github\.com\/someone\/notes\/tree\/a{40}"><code>aaaaaaa<\/code><\/a> of 31 January 2026\. The commands to check it are under <a href="verify\/index\.html">Source files and verification<\/a>\. Pin of the article’s text: <code>fnv1a64:[0-9a-f]{16}<\/code>\.<\/p>/);
   // (the files of the article are listed on the page of the guide, not on the article)
   assert(!page.includes('note.leanify.md') && !page.includes('href="lean/index.html"'));
   assert.equal(pages.proofs.main_result.file, 'Papers/Note/Main.lean');
@@ -127,22 +129,23 @@ test('the pages of an article: the reader, the Lean version, and the files with 
   assert(lean.includes('Theorem 1.1 (Squares)') && lean.includes(`href="https://github.com/someone/notes/blob/${'a'.repeat(40)}/Papers/Note/Source/Bridge.lean#L1"`));
   assert.match(fs.readFileSync(path.join(out, 'lean/note.lean'), 'utf8'), /The files that Lean checks are in Papers\/Note\/Source/);
   const guide = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
-  for (const line of ['git clone https://github.com/someone/notes.git', 'lake build Papers.Note.Source.Certified', 'git hash-object Papers/Note/Source/note.tex',
-    'from the formalization in <code>Papers/Note</code>', 'leanprover/lean4:v4.34.0', `https://github.com/Corrram/leanify/tree/${'b'.repeat(40)}`])
+  // (the fixture has no module Certified, so no archive: the commands take the repository)
+  for (const line of ['git clone https://github.com/someone/notes.git', 'lake build Papers.Note.Source.Certified', 'Lean v4.34.0', `https://github.com/Corrram/leanify/tree/${'b'.repeat(40)}`])
     assert(guide.includes(line), line);
-  // the files: the source, the Lean version and its file, the Lean files of the repository, the reports
-  for (const file of ['<a href="../note.tex">note.tex</a>', '<a href="../lean/index.html">The Lean version</a>', '<a href="../lean/note.lean">note.lean</a>',
-    `<a href="https://github.com/someone/notes/tree/${'a'.repeat(40)}/Papers/Note/Source" rel="noopener">The Lean files</a>`,
+  assert(!fs.existsSync(path.join(out, 'Note.zip')) && !guide.includes('vg-button'));
+  // single files, in one line: the source, all statements, the reports, the folder of the repository
+  for (const file of ['<a href="../note.tex">note.tex</a>', '<a href="../lean/note.lean">note.lean (all statements)</a>',
+    `<a href="https://github.com/someone/notes/tree/${'a'.repeat(40)}/Papers/Note/Source" rel="noopener">the folder in the repository</a>`,
     '<a href="../note.leanify.md">note.leanify.md</a>', '<a href="../note.leanify.json">note.leanify.json</a>'])
     assert(guide.includes(file), file);
-  assert(guide.indexOf('<h2>The files</h2>') < guide.indexOf('Get the files') && guide.includes('<nav class="lm-links"><a href="../index.html">Article</a></nav>'));
+  assert(guide.includes('<nav class="lm-links"><a href="../index.html">Article</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
   assert.equal(projectOf(tex), top);
 
   // without an address of the repository: the page has the files and no commands, and the proofs go by their file names
   const alone = writeReaderPages({texPath: tex, out, repository: {}, strict: true});
   const files = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
-  assert(!alone.guide && files.includes('<h2>The files</h2>') && files.includes('<a href="../note.tex">note.tex</a>') && files.includes('What the certificate does not check'));
-  assert(!files.includes('git clone') && !files.includes('lake build') && !files.includes('The Lean files'));
+  assert(!alone.guide && files.includes('Single files:') && files.includes('<a href="../note.tex">note.tex</a>') && files.includes('What this does not check'));
+  assert(!files.includes('git clone') && !files.includes('lake build') && !files.includes('the folder in the repository'));
   assert(fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('<a href="verify/index.html">Source files and verification</a>'));
   assert.equal(alone.proofs.claim0.file, 'Bridge.lean');
 });
@@ -154,14 +157,38 @@ test('a site gives the pages its own addresses', () => {
     address: file => '/s/leanify/note/' + file, asset: name => stamped('/s/assets/leanify/' + name, name), home: {href: '/s/leanify/', title: 'All articles'},
     more: [{href: '/s/companions/note/', label: 'the original article'}], shortTitle: 'The note'});
   const page = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
-  assert(page.includes('<nav class="lm-links"><a href="/s/leanify/note/verify/">Source files and verification</a></nav>'));
+  assert(page.includes('<nav class="lm-links"><a href="/s/leanify/note/verify/">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
   assert.match(page, /href="\/s\/assets\/leanify\/reader\.css\?v=[0-9a-f]{10}"/);
   const guide = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
-  assert(!page.includes('/s/companions/note/') && guide.includes('<a href="/s/companions/note/">The original article</a>') && guide.includes('<a href="/s/leanify/note/lean/">The Lean version</a>'));
+  assert(!page.includes('/s/companions/note/') && guide.includes('<a href="/s/companions/note/">the original article</a>') && guide.includes('<a href="/s/leanify/note/lean/">Lean version</a>'));
   assert(guide.includes('<a class="lm-brand" href="/s/leanify/" title="All articles">') && guide.includes('<title>The note · Source files and verification · Leanify</title>'));
   assert(guide.includes('href="/s/leanify/note/note.tex"'));
   // where the article is published stands in the list of the files, unless that is its own repository
   const at = sourceURL => { writeReaderPages({texPath: tex, out, repository: {url: 'https://github.com/someone/notes', commit: 'a'.repeat(40), top}, strict: true, sourceURL}); return fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8'); };
-  assert(at('https://arxiv.org/abs/0000.00000').includes('<a href="https://arxiv.org/abs/0000.00000" rel="noopener">The published article</a>'));
-  assert(!at('https://github.com/someone/notes/tree/main/Papers/Note/Source').includes('The published article'));
+  assert(at('https://arxiv.org/abs/0000.00000').includes('<a href="https://arxiv.org/abs/0000.00000" rel="noopener">the published article</a>'));
+  assert(!at('https://github.com/someone/notes/tree/main/Papers/Note/Source').includes('the published article'));
+});
+
+test('the archive of an article: the files that its certificate imports, as a Lake project', async () => {
+  const {importClosure, projectFiles, zip} = await import('../reader/bundle.mjs');
+  const {top, dir, tex} = repository();
+  fs.writeFileSync(path.join(dir, 'Certified.lean'), 'import Papers.Note.Source.Proofs\nimport Leanify.Certify\n');
+  fs.writeFileSync(path.join(dir, 'Proofs.lean'), 'import Papers.Note.Main\n-- import Papers.Other\ntheorem proof0 : True := trivial\n');
+  fs.mkdirSync(path.join(top, 'Papers/Other'), {recursive: true});
+  fs.writeFileSync(path.join(top, 'Papers/Other.lean'), 'theorem other : True := trivial\n');
+  assert.deepEqual(importClosure(top, 'Papers.Note.Source.Certified'), ['Papers/Note/Main.lean', 'Papers/Note/Source/Certified.lean', 'Papers/Note/Source/Proofs.lean']);
+  const files = projectFiles(top, 'Papers.Note.Source.Certified', dir);
+  // (the project's settings, the imported files, and the files beside the article; no other article)
+  for (const file of ['lakefile.toml', 'lake-manifest.json', 'lean-toolchain', 'Papers/Note/Main.lean', 'Papers/Note/Source/note.tex', 'Papers/Note/Source/note.leanify.json', 'Papers/Note/Source/Bridge.lean'])
+    assert(files.includes(file), file);
+  assert(!files.includes('Papers/Other.lean'));
+  assert.equal(projectFiles(top, 'Papers.Missing.Certified', dir), null);
+  const out = path.join(top, 'site');
+  writeReaderPages({texPath: tex, out, repository: {}, strict: true});
+  const archive = fs.readFileSync(path.join(out, 'Note.zip'));
+  assert.equal(archive.readUInt32LE(0), 0x04034b50);
+  assert(archive.includes('Note/Papers/Note/Source/note.tex') && archive.includes('Note/lakefile.toml') && !archive.includes('Other.lean'));
+  assert(zip([{name: 'b', bytes: Buffer.from('x')}, {name: 'a', bytes: Buffer.from('y')}]).equals(zip([{name: 'a', bytes: Buffer.from('y')}, {name: 'b', bytes: Buffer.from('x')}])));
+  const guide = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
+  assert(guide.includes('<a class="vg-button" href="../Note.zip" download>Download Note.zip</a>') && guide.includes('unzip Note.zip\ncd Note\nlake exe cache get\nlake build Papers.Note.Source.Certified'));
 });

@@ -1,6 +1,6 @@
 name: Release the checker
-# Builds the `leanify` executable for Linux, macOS and Windows and attaches it to
-# the release of a version tag. The executable is the quick check (`leanify check`,
+# Builds the `leanify` executable for Linux, macOS (Apple silicon and Intel) and Windows and
+# attaches it to the release of a version tag. The executable is the quick check (`leanify check`,
 # `flatten`): running it needs neither Lean nor mathlib, so an author can check an
 # article while writing with `\usepackage[exe=leanify]{leanify}` alone.
 on:
@@ -31,6 +31,10 @@ jobs:
           - os: macos-latest
             exe: leanify
             name: leanify-macos-arm64
+          # (Intel Macs: the last hosted runner with an Intel processor)
+          - os: macos-15-intel
+            exe: leanify
+            name: leanify-macos-x86_64
           - os: windows-latest
             exe: leanify.exe
             name: leanify-windows-x86_64.exe

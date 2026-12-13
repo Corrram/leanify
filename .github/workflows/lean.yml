@@ -23,10 +23,15 @@ jobs:
   # only its own articles again. A change of the compiler rebuilds every article. A pull
   # request then builds a sample of the articles of the Mathlib ledger (`tests/Gap*`, every
   # tenth, `BUILD_SAMPLE`) and every other article; `main` and a run on demand build them all.
+  # The articles are built in two parts side by side (`BUILD_SHARD`), each with its own cache.
   build:
     # (not at night: the nightly run is the audit of every article alone)
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
     steps:
       - uses: actions/checkout@v7.0.1
       - uses: leanprover/lean-action@v1
@@ -49,26 +54,53 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .lake/build
-          key: leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
-          restore-keys: leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
-      - name: Build the checker and certify the articles
+          key: leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-part${{ matrix.part }}-${{ github.sha }}
+          # (else the build of another part, or of the time before the parts: the checker at least)
+          restore-keys: |
+            leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-part${{ matrix.part }}-
+            leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Build the checker and certify the articles (part ${{ matrix.part }} of 2)
         env:
           BUILD_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
+          BUILD_SHARD: ${{ matrix.part }}/2
         run: bash scripts/ci.sh build
       - name: Keep the build
         if: ${{ !cancelled() }}
         uses: actions/cache/save@v4
         with:
           path: .lake/build
-          key: leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
-      - name: The articles are read as their expected outputs say
-        run: bash scripts/ci.sh checks
+          key: leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-part${{ matrix.part }}-${{ github.sha }}
       - name: The proofs are verified, standard, and not empty
         run: bash scripts/ci.sh proofs
-      - name: Reader tests
-        run: bash scripts/ci.sh reader
       - name: Reports and dependency pins are up to date
         run: bash scripts/ci.sh clean
+  # The readings need the checker alone, not the certificates: they run beside the build, and
+  # the checker comes from the cache of `.lake` that the audit jobs keep too (lean-action's),
+  # which has the checker of the last run on `main`, without the articles.
+  read:
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: leanprover/lean-action@v1
+        with:
+          build: 'false'
+          test: 'false'
+          use-mathlib-cache: 'true'
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v6
+        with:
+          node-version: "24"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Build the checker and the glossary
+        run: bash scripts/ci.sh checker
+      - name: The articles are read as their expected outputs say
+        run: bash scripts/ci.sh checks
+      - name: Reader tests
+        run: bash scripts/ci.sh reader
   # The audit is the longest part (the kernel evaluates the compiler on every article, each
   # on its own), and it needs the compiler alone, not the certificates. It runs beside the
   # build, in parts: `SHARD=K/N` of scripts/ci.sh is every N-th article, from the longest to

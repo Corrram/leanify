@@ -223,9 +223,10 @@ These hold for every change. A feature that cannot meet them is not added.
 | `tests/`, `examples/` | test articles, each compiled and audited by the kernel in CI |
 
 A change is finished when `bash scripts/ci.sh` passes. It is what CI runs
-(`.github/workflows/lean.yml` only calls it: the build with the checks in one job, and
-beside it the audit in nine jobs, each a part of the articles, `SHARD=K/9 bash
-scripts/ci.sh audit`; a pull request audits a sample, `AUDIT_SAMPLE=10`, and `main`, every
+(`.github/workflows/lean.yml` only calls it: the build of the certificates in two jobs,
+each a part of the articles (`BUILD_SHARD=K/2`, each with its own cache), the readings
+(`checks`, which need the checker alone) in another beside them, and the audit in nine
+jobs, each a part of the articles, `SHARD=K/9 bash scripts/ci.sh audit`; a pull request audits a sample, `AUDIT_SAMPLE=10`, and `main`, every
 night and a run on demand audit every article. The build is kept between runs, so Lake
 rebuilds only what a change touches; a pull request builds every tenth article of the
 ledger, `tests/Gap*` (`BUILD_SAMPLE=10`), and every other article, and `main` builds them
@@ -308,7 +309,7 @@ Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
 * Within a step the kernel reduces an expression once (it caches what it reduces, by the
   expression). The step that binds the types calls `instancesFor` about a dozen times (each
   type, each map, `pairsAt`), and each call looked at every generic entry read at its types,
-  about 8 s a call. `instancesFor` now checks an entry on its own terms (`Vocab.parsOf`,
+  about 8 s a call. `instancesFor` now checks an entry on its own terms (its parameters,
   `Tm.constsAt`, `Tm.globsAt`, which are the same in every call) and reads at the types only
   the entries that pass: a call after the first costs less than a second. So compute what does
   not depend on the call apart from what does.
@@ -350,8 +351,24 @@ and the kernel's work is done later):
   constants need (`needsTree`, another 10 s). The audit now checks the vocabulary once as a
   literal (`Foo.vocabValue`, `Foo.vocabEq`: 30 s for the field `types`), and the steps start
   from that literal: a step that binds no type takes about half the time.
-* Still to do: the tree `needsTree` as a part of the vocabulary that is checked once, and
-  the entries about pairs read only for types that a sentence can use together.
+* Still to do: the entries about pairs read only for types that a sentence can use together.
+
+Measured in December 2026 on `tests/GapDeviceX2` (18 results, 48 sentences, 18 bound types):
+
+* A step that binds a type computed, for each of the 3641 entries written for every type, its
+  parameters (`Tm.parsInto`: 9 s with the vocabulary as a literal), the constants it uses
+  (6 s), and the tree of `constNeeds` (5 s), in every such step again. The vocabulary now
+  has them computed once (`Vocab.prepare`, at the end of `Fields.select`: `Generic.info`, the
+  `EntryInfo` of each entry, and `Vocab.needsT`), and the kernel computes them where it
+  checks the vocabulary literal: that check takes 57 s instead of 40, and the steps take 43% less
+  time (the first 19 steps 1395 s instead of 2454 s; the whole audit 37 minutes). No reading
+  changed.
+* Memory did not go down with the time: the peak is 62.7 GB (64 GB before), in the step of
+  the eleventh result (`linearcharpoly`, a field, a vector space and a map). That step adds
+  4353 entries to the 16556 of the state, 2513 of them about pairs and maps with types that
+  earlier results bound and this one does not use. Such an article needs the entries about
+  pairs read only for the types a sentence can use together (above), and until then its
+  cost is in `tests/audit-costs.txt`.
 
 Measured with the compile path as native code (December 2026): the audit of `tests/Scopes`
 takes 36 s (200 s when the compiler was interpreted: the literals of every stage are computed
