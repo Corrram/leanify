@@ -575,7 +575,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapTail3",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapTail3.Proofs",
  "definitions": [],
  "claims":

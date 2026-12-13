@@ -263,7 +263,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceQB4",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapDeviceQB4.Proofs",
  "definitions": [],
  "claims":

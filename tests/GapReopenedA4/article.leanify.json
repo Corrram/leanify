@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapReopenedA4",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapReopenedA4.Proofs",
  "definitions": [],
  "claims":

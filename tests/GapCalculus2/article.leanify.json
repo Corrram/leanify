@@ -705,7 +705,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapCalculus2",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapCalculus2.Proofs",
  "definitions": [],
  "claims":

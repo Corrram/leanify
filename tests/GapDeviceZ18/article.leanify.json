@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDeviceZ18",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapDeviceZ18.Proofs",
  "definitions": [],
  "claims":

@@ -263,7 +263,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapCatU6",
- "leanify": "0.11.3",
+ "leanify": "0.12.0",
  "justifications": "GapCatU6.Proofs",
  "definitions": [],
  "claims":
