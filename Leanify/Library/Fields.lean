@@ -438,7 +438,7 @@ with its field). A bundle stands for its fields. A field that builds on other fi
 them shares their words and types (a vector of `majorization` is a vector for
 `randomvectors`). -/
 def select (fs : List String) : Vocab :=
-  ((expand fs).foldl (place 8) (Vocab.core, [])).1
+  ((expand fs).foldl (place 8) (Vocab.core, [])).1.prepare
 where
   /-- The vocabulary with the field `f`, after the fields it builds on (unless it is there). -/
   place : Nat → Vocab × Places → String → Vocab × Places

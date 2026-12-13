@@ -345,6 +345,46 @@ structure TyCon where
   doc : String := ""
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
+/-- What `Vocab.instancesFor` looks at in an entry written for every type, other than the
+types at which it is read: the parameters of its types and terms (`Ty.parsInto`,
+`Tm.parsInto`, each once), and the constants and definitions that its terms use at their
+types (`Tm.constsAt`, `Tm.globsAt`). The vocabulary has them computed once (`Generic.info`),
+so that the kernel's audit does not compute them again in every step that binds a type. -/
+structure EntryInfo where
+  pars : List Nat
+  consts : List (Nat × List Ty)
+  globs : List (Nat × List (Nat × Ty))
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
+/-- The `EntryInfo` of an entry with the types `tys` and the terms `tms`. -/
+def EntryInfo.of (tys : List Ty) (tms : List Tm) : EntryInfo :=
+  { pars := tms.foldl Tm.parsInto (tys.foldl Ty.parsInto [])
+    consts := tms.flatMap Tm.constsAt
+    globs := tms.flatMap Tm.globsAt }
+
+/-- The types and terms of each kind of entry, as `Vocab.instancesFor` checks them. -/
+def EntryInfo.adjective (a : Adjective) : EntryInfo := EntryInfo.of [a.ty] [a.pred]
+
+def EntryInfo.noun (n : Noun) : EntryInfo :=
+  EntryInfo.of ([n.ty] ++ (n.arg.map fun a => [a.2.1]).getD [] ++ (n.arg2.map fun a => [a.2.1]).getD [])
+    ([n.pred] ++ (n.arg.map fun a => [a.2.2]).getD [] ++ (n.arg2.map fun a => [a.2.2]).getD [])
+
+def EntryInfo.modifier (m : Modifier) : EntryInfo := EntryInfo.of [m.ty] [m.pred]
+
+def EntryInfo.notion (n : Notion) : EntryInfo := EntryInfo.of [n.ty] ([n.value] ++ n.doms.filterMap id)
+
+def EntryInfo.symbol (s : Symbol) : EntryInfo := EntryInfo.of [s.ty] (s.doms.filterMap id)
+
+/-- The `EntryInfo` of each adjective, noun, modifier, notion and symbol of a `Generic`, in
+their order. -/
+structure GenericInfo where
+  adjectives : List EntryInfo := []
+  nouns : List EntryInfo := []
+  mods : List EntryInfo := []
+  notions : List EntryInfo := []
+  symbols : List EntryInfo := []
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
+
 /-- The entries of a vocabulary that are written for every type: their types have the
 parameter `par 0` where a type that a sentence binds is put. When a sentence binds a type
 (`Let $G$ be a group`), the entries whose constants find their classes on it are read with
@@ -362,9 +402,21 @@ structure Generic where
   notions : List Notion := []
   methods : List Method := []
   symbols : List Symbol := []
+  /-- The `EntryInfo` of the entries, where it is computed (`Vocab.prepare`); `none`: it is
+  computed where it is needed (`Generic.infoOf`). -/
+  info : Option GenericInfo := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Generic
+
+/-- The `EntryInfo` of the entries of `G`. -/
+def computeInfo (G : Generic) : GenericInfo :=
+  { adjectives := G.adjectives.map EntryInfo.adjective, nouns := G.nouns.map EntryInfo.noun
+    mods := G.mods.map EntryInfo.modifier, notions := G.notions.map EntryInfo.notion
+    symbols := G.symbols.map EntryInfo.symbol }
+
+/-- The `EntryInfo` of the entries of `G`: the one it has, else computed. -/
+def infoOf (G : Generic) : GenericInfo := G.info.getD G.computeInfo
 
 /-- The entries with their types changed by `ty`, their terms by `tm` and the indices of
 their constants by `fc`. -/
@@ -382,10 +434,27 @@ def map (ty : Ty → Ty) (tm : Tm → Tm) (fc : Nat → Nat) (G : Generic) : Gen
     methods := G.methods.map fun m => { m with ty := ty m.ty, const := fc m.const, dom := m.dom.map tm }
     symbols := G.symbols.map fun s => { s with ty := ty s.ty, const := s.const.map fc, doms := s.doms.map (·.map tm) } }
 
+/-- `G` followed by `H`. Where `G` has its `EntryInfo`, so does the result: that of `H` is
+computed (an article's own entries for every type, after the vocabulary's). -/
 def append (G H : Generic) : Generic :=
   { kinds := G.kinds ++ H.kinds, kindMods := G.kindMods ++ H.kindMods
     adjectives := G.adjectives ++ H.adjectives, nouns := G.nouns ++ H.nouns, mods := G.mods ++ H.mods
-    notions := G.notions ++ H.notions, methods := G.methods ++ H.methods, symbols := G.symbols ++ H.symbols }
+    notions := G.notions ++ H.notions, methods := G.methods ++ H.methods, symbols := G.symbols ++ H.symbols
+    info := G.info.map fun I => let J := H.infoOf
+      { adjectives := I.adjectives ++ J.adjectives, nouns := I.nouns ++ J.nouns, mods := I.mods ++ J.mods
+        notions := I.notions ++ J.notions, symbols := I.symbols ++ J.symbols } }
+
+/-- The adjectives, nouns, modifiers, notions and methods of `G` that the tests keep (no kinds
+and no symbols), with their `EntryInfo` where `G` has it. -/
+def keep (G : Generic) (fa : Adjective → Bool) (fn : Noun → Bool) (fm : Modifier → Bool)
+    (fo : Notion → Bool) (fme : Method → Bool) : Generic :=
+  let sel {α : Type} (f : α → Bool) (xs : List α) (is : List EntryInfo) : List EntryInfo :=
+    ((xs.zip is).filter fun e => f e.1).map (·.2)
+  { adjectives := G.adjectives.filter fa, nouns := G.nouns.filter fn, mods := G.mods.filter fm
+    notions := G.notions.filter fo, methods := G.methods.filter fme
+    info := G.info.map fun I =>
+      { adjectives := sel fa G.adjectives I.adjectives, nouns := sel fn G.nouns I.nouns
+        mods := sel fm G.mods I.mods, notions := sel fo G.notions I.notions } }
 
 /-- The entries that `H` has after those of `G`, where `H` is `G` with more entries
 (`H = G.append (G.entriesAfter H)`). -/
@@ -406,6 +475,7 @@ from such a tree (`toList`). -/
 inductive NatTree (α : Type) where
   | leaf
   | node (here : Option α) (even odd : NatTree α)
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace NatTree
 
@@ -536,6 +606,9 @@ structure Vocab where
   (`central`, of the elements of a group `G`: `Group G`), by the index of the definition, at
   its own types. The definition is read at the types that have them (`Tm.globAt`). -/
   globNeeds : List (Nat × List Ty) := []
+  /-- `constNeeds` as a tree, where it is computed (`Vocab.prepare`); `none`: it is built where
+  it is needed (`needsTree`). -/
+  needsT : Option NeedsTree := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Vocab
@@ -718,6 +791,7 @@ def join (V W : Vocab) : Vocab :=
     intervals := V.intervals ++ W.intervals
     tycons := V.tycons ++ W.tycons
     constNeeds := V.constNeeds ++ W.constNeeds
+    needsT := none
     tyClasses := V.tyClasses ++ W.tyClasses
     generic := V.generic.append W.generic }
 
@@ -770,7 +844,15 @@ def needsOf (V : Vocab) (t : Tm) : List Ty :=
 
 /-- `constNeeds` as a tree (`NeedsTree`), for the functions that look up the constants of many
 entries. -/
-def needsTree (V : Vocab) : NeedsTree := NatTree.ofList V.constNeeds
+def needsTree (V : Vocab) : NeedsTree := V.needsT.getD (NatTree.ofList V.constNeeds)
+
+/-- `V` with what the reading of its entries written for every type at a type looks at
+computed once: their `EntryInfo` (`Generic.info`) and the tree of `constNeeds` (`needsT`). The
+kernel's audit checks the vocabulary once as a literal, so that it computes these once, and
+not again in every step that binds a type. -/
+def prepare (V : Vocab) : Vocab :=
+  { V with needsT := some (NatTree.ofList V.constNeeds),
+           generic := { V.generic with info := some V.generic.computeInfo } }
 
 /-- `needsOf`, with the classes of the constants looked up in `nt`, the tree `V.needsTree`. -/
 def needsIn (V : Vocab) (nt : NeedsTree) (t : Tm) : List Ty :=
@@ -803,11 +885,6 @@ def tyNeedsMissing (V : Vocab) (ts : List Ty) (fits : Ty → Bool) : Ty → List
   | .fn a b => tyNeedsMissing V ts fits a ++ tyNeedsMissing V ts fits b
   | _ => []
 
-/-- The parameters of the types `tys` and of the types inside the terms `tms` (`Ty.parsInto`,
-`Tm.parsInto`), each once. -/
-def parsOf (tys : List Ty) (tms : List Tm) : List Nat :=
-  tms.foldl Tm.parsInto (tys.foldl Ty.parsInto [])
-
 /-- The vocabulary with its entries written for the types `ts` read at these types, whose
 structures are `cls`: each entry with as many type parameters (the last of them occurs in
 it) whose constants find the classes they need, and whose types find the classes that their
@@ -828,20 +905,21 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
   let fits (c : Ty) : Bool := V.givesClass cls c || V.isPropClass c
   -- (an entry is checked on its own types and terms, before they are read at `ts`: what it
   -- needs is found from its parameters and its constants, which are the same at every call,
-  -- so that the kernel computes them once in a step, `parsOf`, and not again at every type.
+  -- its `EntryInfo`; the vocabulary has them computed once, `Vocab.prepare`, so that the kernel
+  -- does not compute them again in every step that binds a type.
   -- `ok` is `uses tys tms`, no parameter left in `tys.map it` and `tms.map im`, every class
   -- that `V.needsIn nt (im t)` names fits, and, of the entries that pass the test of the
   -- parameters, the types read at `ts` find the classes of their constructors,
   -- `tyNeedsMissing`.)
   let bad (j : Nat) : Bool := (ts.getD j (.par j)).hasPar
-  let needsOk (t : Tm) : Bool :=
-    (t.constsAt.all fun (i, tys) => let tys' := tys.map it; (cn i).all fun c => fits (c.instPars tys')) &&
-    t.globsAt.all fun (i, σ) => let σ' := σ.map fun (n, u) => (n, it u)
-      ((V.globNeeds.lookup i).getD []).all fun c => fits (c.substTvars σ')
-  let ok (tys : List Ty) (tms : List Tm) : Bool :=
-    let ps := parsOf tys tms
-    ps.contains top && !ps.any bad &&
-      tys.all (fun t => (V.tyNeedsMissing ts fits (it t)).isEmpty) && tms.all needsOk
+  let ok (tys : List Ty) (e : EntryInfo) : Bool :=
+    e.pars.contains top && !e.pars.any bad &&
+      tys.all (fun t => (V.tyNeedsMissing ts fits (it t)).isEmpty) &&
+      (e.consts.all fun (i, tys) => let tys' := tys.map it; (cn i).all fun c => fits (c.instPars tys')) &&
+      e.globs.all fun (i, σ) => let σ' := σ.map fun (n, u) => (n, it u)
+        ((V.globNeeds.lookup i).getD []).all fun c => fits (c.substTvars σ')
+  let sel {α : Type} (tys : α → List Ty) (xs : List α) (is : List EntryInfo) : List α :=
+    ((xs.zip is).filter fun e => ok (tys e.1) e.2).map (·.1)
   let needsConst (i : Nat) : Bool :=
     (cn i).all fun c => fits (c.instPars ts)
   -- (a method is of the types of its constant and of the classes that the constant needs:
@@ -853,23 +931,23 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
     (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsIn nt (im t)).all fits) &&
     needsConst m.const
   let G := V.generic
+  let I := G.infoOf
   let methods := G.methods.filter okMethod
   { V with
-    adjectives := V.adjectives ++ (G.adjectives.filter fun a => ok [a.ty] [a.pred]).map fun a =>
+    adjectives := V.adjectives ++ (sel (fun a => [a.ty]) G.adjectives I.adjectives).map fun a =>
       { a with ty := it a.ty, pred := im a.pred }
-    nouns := V.nouns ++ (G.nouns.filter fun n =>
-        ok ([n.ty] ++ (n.arg.map fun a => [a.2.1]).getD [] ++ (n.arg2.map fun a => [a.2.1]).getD [])
-          ([n.pred] ++ (n.arg.map fun a => [a.2.2]).getD [] ++ (n.arg2.map fun a => [a.2.2]).getD [])).map fun n =>
+    nouns := V.nouns ++ (sel (fun n => [n.ty] ++ (n.arg.map fun a => [a.2.1]).getD [] ++ (n.arg2.map fun a => [a.2.1]).getD [])
+        G.nouns I.nouns).map fun n =>
       { n with ty := it n.ty, pred := im n.pred, arg := n.arg.map fun (ws, t, r) => (ws, it t, im r),
                arg2 := n.arg2.map fun (ws, t, r) => (ws, it t, im r) }
-    mods := V.mods ++ (G.mods.filter fun m => ok [m.ty] [m.pred]).map fun m =>
+    mods := V.mods ++ (sel (fun m => [m.ty]) G.mods I.mods).map fun m =>
       { m with ty := it m.ty, pred := im m.pred }
-    notions := V.notions ++ (G.notions.filter fun n => ok [n.ty] ([n.value] ++ n.doms.filterMap id)).map fun n =>
+    notions := V.notions ++ (sel (fun n => [n.ty]) G.notions I.notions).map fun n =>
       { n with ty := it n.ty, value := im n.value, doms := n.doms.map (·.map im) }
     methods := V.methods ++ methods.map fun m => { m with ty := it m.ty, dom := m.dom.map im }
     methodTys := V.methodTys ++ methods.filterMap fun m =>
       if ((V.consts[m.const]?).map Ty.hasPar).getD false then some (it m.ty, m.op, ts) else none
-    symbols := V.symbols ++ (G.symbols.filter fun s => ok [s.ty] (s.doms.filterMap id)).map fun s =>
+    symbols := V.symbols ++ (sel (fun s => [s.ty]) G.symbols I.symbols).map fun s =>
       { s with ty := it s.ty, doms := s.doms.map (·.map im) } }
 
 /-- The entries of `G` about a type built from two types (`TyCon.pairs`, the classes `cs`). -/
@@ -879,11 +957,8 @@ def pairEntries (cs : List Nat) (G : Generic) : Generic :=
     | .tapp f a => men f || men a
     | .fn a b => men a || men b
     | _ => false
-  { nouns := G.nouns.filter fun n => men n.ty
-    mods := G.mods.filter fun m => men m.ty || m.pred.anyTy men
-    adjectives := G.adjectives.filter fun a => men a.ty
-    notions := G.notions.filter fun n => men n.ty
-    methods := G.methods.filter fun m => men m.ty }
+  G.keep (fun a => men a.ty) (fun n => men n.ty) (fun m => men m.ty || m.pred.anyTy men)
+    (fun n => men n.ty) (fun m => men m.ty)
 
 /-- The entries about types built from two types (`TyCon.pairs`), read at the pairs of the
 type `n` that a sentence binds with each type bound before it (`classes`: of every type).
@@ -958,10 +1033,8 @@ def pairMapsAt (V : Vocab) (classes : List (List Ty)) (a b : Ty) (ks : List Nat)
 /-- The entries of `G` written for four types (`par 3` occurs in them). -/
 def fourEntries (G : Generic) : Generic :=
   let h : Ty → Bool := Ty.hasParAt 3
-  { nouns := G.nouns.filter fun n => h n.ty || n.pred.anyTy h
-    mods := G.mods.filter fun m => h m.ty || m.pred.anyTy h
-    adjectives := G.adjectives.filter fun a => h a.ty || a.pred.anyTy h
-    notions := G.notions.filter fun n => h n.ty || n.value.anyTy h }
+  G.keep (fun a => h a.ty || a.pred.anyTy h) (fun n => h n.ty || n.pred.anyTy h)
+    (fun m => h m.ty || m.pred.anyTy h) (fun n => h n.ty || n.value.anyTy h) (fun _ => false)
 
 /-- The entries written for four types, read at each of the quadruples `qs` of types (two
 maps between four types, `$f\colon X\to Y$` and `$g\colon Z\to W$`, at `[X, Y, Z, W]`; two maps
@@ -984,10 +1057,8 @@ def productFourEntries (V : Vocab) (pc : Ty) (G : Generic) : Generic :=
   let F := fourEntries G
   let nt := V.needsTree
   let about (t : Tm) : Bool := (V.needsIn nt t).contains pc
-  { nouns := F.nouns.filter fun n => about n.pred
-    mods := F.mods.filter fun m => about m.pred
-    adjectives := F.adjectives.filter fun a => about a.pred
-    notions := F.notions.filter fun n => about n.value }
+  F.keep (fun a => about a.pred) (fun n => about n.pred) (fun m => about m.pred)
+    (fun n => about n.value) (fun _ => false)
 
 /-- The entries of four types about a product (`productFourEntries`), read at each of the
 quadruples `qs` (`[p, a, b, s]`: the product `p` of `a` and `b`, and another type `s`), each
@@ -1005,10 +1076,8 @@ of the tensor products (`Leanify.Types.MNTensorOf R M N T`), at any of its types
 def tensorEntries (V : Vocab) (tc : Nat) (G : Generic) : Generic :=
   let nt := V.needsTree
   let about (t : Tm) : Bool := (V.needsIn nt t).any fun c => (c.conApp.map (·.1)) == some tc
-  { nouns := G.nouns.filter fun n => about n.pred || (n.arg.any fun a => about a.2.2) || (n.arg2.any fun a => about a.2.2)
-    mods := G.mods.filter fun m => about m.pred
-    adjectives := G.adjectives.filter fun a => about a.pred
-    notions := G.notions.filter fun n => about n.value }
+  G.keep (fun a => about a.pred) (fun n => about n.pred || (n.arg.any fun a => about a.2.2) || (n.arg2.any fun a => about a.2.2))
+    (fun m => about m.pred) (fun n => about n.value) (fun _ => false)
 
 /-- The entries about tensor products (`tensorEntries`), read at each of the tuples `qs` of types
 (`Elab.ensureTensorEntries`: a tensor product, its ring and its factors, and another tensor
