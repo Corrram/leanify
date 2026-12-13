@@ -122,6 +122,27 @@ These hold for every change. A feature that cannot meet them is not added.
    sentence (notation, generic constants, words that stand for other words, a
    relation symbol for another) holds for the rest of the article.
 
+**Natural phrasing is part of 7.** An article that was edited for Leanify must read
+as its author wrote it. When you verify an article (`docs/agents.md`, rule 7), compare
+each edited result with the original as prose, not only as a reading: no lists of bare
+`Suppose that …` sentences, no notation expanded into formulas, no natural statement
+moved behind a formal one. Wordings that worked in the xi-tau article of
+`lean-verifications` (Leanify 0.10): `Suppose further / moreover / in addition that …`
+for further hypotheses, and `NATURAL, that is, FORMAL` for a sentence or a display.
+Forms of careful authors that were *not* read there, and that the grammar should learn
+rather than the author unlearn:
+
+* `If $C$ is A, then … . Similarly, if $C$ is B, then …`: the second sentence keeps the
+  hypothesis A (it should open a new statement about `C`).
+* a sentence that begins with `However,`, `But`, `Nevertheless,`, `In contrast,`: not
+  read (the adverb should say nothing, as `Moreover,` does).
+* `…, and hence $C$ is SI.` after a clause that is not read: the claim is lost with it.
+* `for a.e. $u\in(0,1)$` after a condition (now written `$\lambda(\{…\})=1$`).
+* `Let $X\sim F$ and $Z\sim G$ be independent.` with `\mathbb{P}(X>Z)` and
+  `\mathbb{E}[…]` in the field `unitsquare` (now a joint distribution function `H`
+  with `P_H`, `\mathbb{E}_H`).
+* `Both inequalities are sharp:` before the statement of what sharp means.
+
 ### Certification
 
 9. **The compiler is a Lean function that the kernel can evaluate.**
