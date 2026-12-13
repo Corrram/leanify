@@ -22,10 +22,16 @@ theorem proof3 : obligation3 := ⟨True.intro, by
 
 theorem proof4 : obligation4 := ⟨True.intro, by
   unfold claim4; intros; subst_vars; exact map_add (Polynomial.aeval _) _ _⟩
-theorem proof5 : obligation5 := ⟨True.intro, by
+theorem proof5 : obligation5 := ⟨by
+  unfold meaningful5; intros; rename_i T hT S hS
+  exact ⟨⟨⟨(IsLinearMap.mk' S hS).comp (IsLinearMap.mk' T hT), rfl⟩, inferInstance, inferInstance⟩,
+    ⟨⟨IsLinearMap.mk' S hS, rfl⟩, inferInstance, inferInstance⟩,
+    ⟨IsLinearMap.mk' T hT, rfl⟩, inferInstance, inferInstance⟩, by
   unfold claim5; intros; rename_i T hT S hS; obtain ⟨φ, rfl⟩ : ∃ φ : _ →ₗ[_] _, ⇑φ = T := ⟨IsLinearMap.mk' T hT, rfl⟩; obtain ⟨ψ, rfl⟩ : ∃ ψ : _ →ₗ[_] _, ⇑ψ = S := ⟨IsLinearMap.mk' S hS, rfl⟩; show XLinearMapDetOf ⇑(ψ.comp φ) = _; simp only [XLinearMapDetOf, XAt_coe]; exact LinearMap.det_comp ψ φ⟩
 
-theorem proof6 : obligation6 := ⟨True.intro, by
+theorem proof6 : obligation6 := ⟨by
+  unfold meaningful6; intros; rename_i T hT _
+  exact ⟨⟨IsLinearMap.mk' T hT, rfl⟩, inferInstance, inferInstance⟩, by
   unfold claim6; intros; rfl⟩
 theorem proof7 : obligation7 := ⟨True.intro, by
   unfold claim7; intros; rename_i h; obtain ⟨ψ, rfl, h⟩ := h; exact ⟨ψ, rfl, h.finiteType⟩⟩

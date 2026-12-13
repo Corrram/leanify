@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% The trace and the determinant of a linear map, and the norm and the trace of an element of an
+% algebra, are defined only where the module is free and finitely generated (rule 4: Mathlib's
+% values are 0 and 1 elsewhere, also in infinite dimension). Each claim asks for it.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Traces and determinants}
+
+\begin{lemma}\label{finite}
+Let $K$ be a field, let $V$ be a finite-dimensional vector space over $K$ and let $T\colon V\to V$ be a linear map. Let $t$ be the trace of $T$. Then $t=t$.
+\end{lemma}
+
+\begin{lemma}\label{hilbert}
+Let $V$ be a complex inner product space and let $T\colon V\to V$ be a continuous linear map. Then the trace of $T$ equals the trace of $T$.
+\end{lemma}
+
+\begin{lemma}\label{det}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $S,T\colon M\to M$ be linear maps. Then the determinant of $S\circ T$ equals the determinant of $S$ times the determinant of $T$.
+\end{lemma}
+
+\begin{lemma}\label{algebratrace}
+Let $R$ be a commutative ring, let $S$ be a commutative algebra over $R$ and let $s\in S$. Let $t$ be the trace of $s$ over $R$. If $s=0$, then $t=0$.
+\end{lemma}
+
+\end{document}

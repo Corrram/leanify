@@ -25,9 +25,11 @@ theorem proof4 : obligation4 := ⟨True.intro, by
 theorem proof5 : obligation5 := ⟨True.intro, by
   unfold claim5; intros; subst_vars; obtain ⟨ψ, rfl⟩ := ‹IsRingHom _›; simp only [XAt_coe]; exact Polynomial.eval₂_add ψ _⟩
 
-theorem proof6 : obligation6 := ⟨True.intro, by
+theorem proof6 : obligation6 := ⟨by
+  unfold meaningful6; intros; exact ⟨‹_›, ‹_›⟩, by
   unfold claim6; intros; subst_vars; exact map_one (Algebra.norm _)⟩
-theorem proof7 : obligation7 := ⟨True.intro, by
+theorem proof7 : obligation7 := ⟨by
+  unfold meaningful7; intros; exact ⟨‹_›, ‹_›⟩, by
   unfold claim7; intros; subst_vars; exact map_zero (Algebra.trace _ _)⟩
 
 theorem proof8 : obligation8 := ⟨True.intro, by
