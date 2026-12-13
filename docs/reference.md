@@ -688,9 +688,9 @@ its report and of the figures it includes:
 
 | Page | What it shows |
 | --- | --- |
-| `index.html` | The reader: the article rendered from its source, with the status of every sentence, an index of its results that stays at hand, and an inspector. |
+| `index.html` | The reader: the article rendered from its source, with the status of every sentence, an index of its results that stays at hand, an overview of what Lean checked beside the article, and in its place the inspector of a selected sentence or result. The bar has one link, to `verify/`, and a button for each status that is still open (false as stated, not compiled, not verified), which goes to its next sentence. |
 | `lean/index.html` | The Lean version: one Lean text with every definition and claim of the article as Lean states it, shown as the file it is, with line numbers and links to the sentences and to the proofs. `lean/ARTICLE.lean` is the same file to download. |
-| `verify/index.html` | The guide to checking the certificate on one's own machine: the commands to clone the repository at the commit, build the certificate and compare its report with the published one. |
+| `verify/index.html` | The files of the article (its source, the Lean version, the Lean files of the repository, the reports), and the guide to checking the certificate on one's own machine: the commands to clone the repository at the commit, build the certificate and compare its report with the published one. |
 
 The reader refuses a report whose pin does not match the article. `--home`
 makes the name in the bar of the pages a link back to a page of yours.
@@ -699,7 +699,8 @@ The guide, and the links from a proof to its lines, need to know where the
 article is published. That is the Git repository the article lies in (its
 remote `origin` on GitHub, and its commit if the folder of the article has no
 change that is not committed), or `--repository` and `--commit`. Without an
-address the guide is not written; `--no-guide` leaves it out.
+address `verify/` lists the files and has no commands; `--no-guide` leaves them
+out.
 
 Settings that stay with the article are read from `reader.json` beside it:
 
@@ -713,7 +714,8 @@ Settings that stay with the article are read from `reader.json` beside it:
 ```
 
 `title` is the title of the pages (default: the `\title` of the article),
-`sourceURL` the address the pages name as the source, `sourceDate` the day that
+`sourceURL` the address where the article is published (it stands in the list
+of the files), `sourceDate` the day that
 `\today` stands for, and `development` the folders of further Lean files, from
 the folder of the article, that the proofs of the article hand over to: their
 declarations are shown where a proof uses them. `marks` names marking macros of
@@ -729,10 +731,15 @@ page then links them with the digest of their contents, so that a browser never
 shows a new page with an old stylesheet.
 
 The inspector of a sentence shows, for each of its claims, the formal reading,
-the Lean statement and the Lean proof: the declaration that justifies the claim,
-with the file and the line, and each lemma of the article's Lean files that it
-uses, which opens in place with the lemmas it uses in turn. So a reader gets
-from a sentence of the article to the proof that Lean checked without a search.
+the Lean statement and the Lean proof, one under the other: the declaration that
+justifies the claim, with the file and the line, and each lemma of the article's
+Lean files that it uses, which opens in place with the lemmas it uses in turn.
+So a reader gets from a sentence of the article to the proof that Lean checked
+without a search. The condition under which the statement is defined is folded
+under the proof. A long reading is set in lines: the binders, each hypothesis,
+each statement of a conjunction, a part inside another further in; the lines one
+after the other are the reading, nothing is added. The button at the head of the
+inspector fills the page with it (Esc brings the article back).
 The proofs are read from `Proofs.lean` of the article's project and the Lean
 files beside it (or from `--proofs`). For a refuted claim the inspector says at
 which values it fails, if its refutation is by `leanify_counter`.

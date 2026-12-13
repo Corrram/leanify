@@ -56,8 +56,15 @@ declaration that justifies it.
 | <span class="pr-dot failed"></span> | Not compiled: an undefined symbol or a construction the grammar does not read |
 | <span class="pr-dot prose"></span> | Prose: it asserts nothing checked |
 
-The summary at the top of each page counts the claims by status, and the legend
-filters the markers.
+The article fills the reading column from its first line. Beside it an
+overview says how many claims are proved and lists the kinds of markers, each
+with its number, arrows to its sentences and a box that hides its markers. What
+is still open is at hand everywhere: the bar has a button for the sentences that
+are false as stated, not compiled or not verified, and it goes to the next one.
+A selected sentence or result takes the place of the overview, with its reading,
+its Lean statement and its Lean proof one under the other; the button at its
+head fills the page with it. The bar has one link, to the page with the files
+of the article and the guide to checking the certificate oneself.
 
 ## The files behind the pages
 
