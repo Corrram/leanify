@@ -1,6 +1,7 @@
 // The pages of a certified article, written into one folder: the reader (`index.html`), the
-// Lean version (`lean/`), the guide to checking the certificate (`verify/`), and the files
-// they link to (the source, the report, the proofs, the figures). `reader/build.mjs` is the
+// Lean version (`lean/`), the files of the article with the guide to checking the
+// certificate (`verify/`), and the files they link to (the source, the report, the proofs,
+// the figures). `reader/build.mjs` is the
 // command for it; a site that publishes several articles calls `writeReaderPages` with its
 // own addresses.
 import fs from 'node:fs';
@@ -85,11 +86,14 @@ export function projectOf(texPath) {
  * - `asset(name, from)`: the address of a file of `readerAssets`. By default beside the
  *   reader (`copyReaderAssets(out)`). `icon` is the address of a page icon.
  * - `repository` (`{url, commit, top}`, by default `repositoryOf`): where the article is
- *   published. With it the places of the proofs link to their lines and the guide is
- *   written; without an address there is no guide.
+ *   published. With it the places of the proofs link to their lines, and the page of the
+ *   files (`verify/`) has the guide to checking the certificate; without an address that
+ *   page lists the files, and says what the certificate does not cover.
  * - `proofs`: the Lean files of the proofs (by default `proofFiles`), or `false`.
- * - `home` (`{href, title}`), `more` (further links for the summary), `declarationURL`,
- *   `intro`, `sourceName`: as for `renderCompiledReader`.
+ * - `home` (`{href, title}`), `declarationURL`, `intro`, `sourceName`: as for
+ *   `renderCompiledReader`. `more` (`{href, label, note}`) are further files of the article,
+ *   for the list of its files; `sourceURL`, if it is an address of the web, is where the
+ *   article is published, and stands in that list too.
  * - `bibliography`, `config`, `figureURL`: the bibliography as text, the reader's
  *   configuration and the addresses of the figures, for a site that keeps them elsewhere.
  *   By default the figures are the browser images that the article includes: they are
@@ -151,17 +155,14 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
     // (a relative address of `home` is that of the reader's folder)
     const to = typeof home === 'string' ? {href: home} : home ?? {};
     const homeAt = page => page && to.href && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(to.href) ? {...to, href: '../' + to.href} : to;
-    const bar = page => [page !== '' && {href: address('', page), label: 'Article'}, page !== 'lean/' && {href: address('lean/', page), label: 'Lean version'},
-      page !== 'verify/' && guide && {href: address('verify/', page), label: guideName}].filter(Boolean);
+    // (the bar of a page: the article, and the page of its files and the guide)
+    const bar = page => [page !== '' && {href: address('', page), label: 'Article'},
+      page !== 'verify/' && {href: address('verify/', page), label: guideName}].filter(Boolean);
 
     const html = renderCompiledReader({
-      title, source, bibliography, report, config, figureURL,
-      sourceURL: sourceURL ?? meta.sourceURL ?? '', sourceDate: sourceDate ?? meta.sourceDate ?? '',
+      title, source, bibliography, report, config, figureURL, sourceDate: sourceDate ?? meta.sourceDate ?? '',
       assets: {...assets(''), script: asset('reader.js', ''), proofs: hasProofs ? `${address('proofs.js')}?v=${stamp(proofsScript)}` : null},
-      links: bar(''), home: homeAt(''), declarationURL, leanSource, sourceName, guide: guide ? address('verify/') : '', intro,
-      more: [{href: address(articleName), label: 'the LaTeX source that is compiled'},
-        ...(fs.existsSync(reportMd) ? [{href: address(stem + '.leanify.md'), label: 'the certificate’s report'}] : []),
-        {href: address(stem + '.leanify.json'), label: 'the report as data'}, ...more],
+      links: bar(''), home: homeAt(''), declarationURL, leanSource, sourceName, guide: address('verify/'), intro,
     });
 
     fs.mkdirSync(path.join(out, 'lean'), {recursive: true});
@@ -186,8 +187,20 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
       download: address(`lean/${stem}.lean`, 'lean/'), assets: assets('lean/'), links: bar('lean/')}));
     fs.writeFileSync(path.join(out, 'lean', stem + '.lean'), leanText(report, sections, leanFile));
 
-    // The reader's guide: how to have Lean check the certificate on one's own machine.
-    if (guide) {
+    // The files of the article, and the reader's guide: how to have Lean check the
+    // certificate on one's own machine.
+    {
+      const published = sourceURL ?? meta.sourceURL ?? '';
+      const articleFiles = [
+        {href: address(articleName, 'verify/'), label: articleName, note: 'The LaTeX source that Lean compiles. The article page renders this file.'},
+        {href: address('lean/', 'verify/'), label: 'The Lean version', note: `Every definition and claim of the article as Lean states it, on one page (<a href="${address(`lean/${stem}.lean`, 'verify/')}">${stem}.lean</a> to download).`},
+        ...(leanFile.sourceURL ? [{href: leanFile.sourceURL, label: 'The Lean files', note: `The project that Lean checks: the compiled text, the statements, the proofs and the certificate${folderShown ? `, in <code>${folderShown}</code> of the repository` : ''}.`}] : []),
+        ...(fs.existsSync(reportMd) ? [{href: address(stem + '.leanify.md', 'verify/'), label: stem + '.leanify.md', note: 'The certificate’s report: every claim with its reading and its status, as text.'}] : []),
+        {href: address(stem + '.leanify.json', 'verify/'), label: stem + '.leanify.json', note: 'The same report as data. The pages are made from it.'},
+        // (where the article is published, unless that is its repository: the Lean files above are there)
+        ...(/^https?:\/\//.test(published) && !(repository.url && published.startsWith(repository.url)) ? [{href: published, label: 'The published article', note: ''}] : []),
+        ...more.map(l => ({note: '', ...l, label: l.label.replace(/^./, ch => ch.toUpperCase())})),
+      ];
       const root = project || top || dir;
       const manifest = path.join(root, 'lake-manifest.json');
       const leanify = fs.existsSync(manifest) ? JSON.parse(fs.readFileSync(manifest, 'utf8')).packages?.find(p => p.name === 'leanify')?.rev ?? '' : '';
@@ -196,12 +209,12 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
       fs.writeFileSync(path.join(out, 'verify', 'index.html'), renderVerifyGuide(report, {
         title: shortTitle, articleName, folder: from(root, dir), leanFolder: from(root, leanFolder), project: top ? from(top, root) : '',
         development: development.length ? from(root, path.resolve(dir, development[0])) : '',
-        reader: address('', 'verify/'), home: homeAt('verify/'), leanVersion: address('lean/', 'verify/'), articleURL: address(articleName, 'verify/'),
-        repository: repository.url, commit: repository.commit ?? '', toolchain: fs.existsSync(toolchain) ? fs.readFileSync(toolchain, 'utf8').trim() : '', leanifyRevision: leanify,
+        reader: address('', 'verify/'), home: homeAt('verify/'), leanVersion: address('lean/', 'verify/'), articleURL: address(articleName, 'verify/'), files: articleFiles,
+        repository: repository.url ?? '', commit: repository.commit ?? '', toolchain: fs.existsSync(toolchain) ? fs.readFileSync(toolchain, 'utf8').trim() : '', leanifyRevision: leanify,
         // (the file is published byte for byte, so its id is that of the published file)
         articleBlob: gitBlobId(fs.readFileSync(texPath)), readme: fs.existsSync(path.join(dir, 'README.md')),
         assets: assets('verify/'), links: bar('verify/')}));
-    } else fs.rmSync(path.join(out, 'verify'), {recursive: true, force: true});
+    }
 
     return {report, proofs, files, html, skipped: [...new Set(lenient.skipped)], guide};
   } finally {

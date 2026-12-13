@@ -12,15 +12,16 @@
 //                 statement and proof;
 //   lean/         the Lean version: every definition and claim as Lean states it, as a
 //                 page and as one file;
-//   verify/       the guide to checking the certificate on one's own machine,
+//   verify/       the files of the article, and the guide to checking the certificate on
+//                 one's own machine,
 //
 // with their stylesheets, script and KaTeX fonts. Nothing in the pages is written by hand.
 // `--home` makes the name in the bar a link back to a page of yours. The Lean proofs are
 // read from `Proofs.lean` of the article's project and the files beside it (or from
 // `--proofs`). The guide and the links to the lines of the proofs need the address of the
 // repository and the commit: they are those of the Git repository of the article (its
-// remote `origin` on GitHub), or `--repository` and `--commit`; without an address the
-// guide is not written. `reader.json` beside the article holds the settings that stay
+// remote `origin` on GitHub), or `--repository` and `--commit`; without an address
+// `verify/` lists the files and has no guide. `reader.json` beside the article holds the settings that stay
 // with it (`reader/pages.mjs`).
 import fs from 'node:fs';
 import path from 'node:path';
@@ -61,5 +62,5 @@ try {
 copyReaderAssets(out);
 if (pages.skipped.length) console.warn(`shown as source, not rendered: ${pages.skipped.join(', ')}`);
 const n = Object.keys(pages.proofs).length;
-console.log(`wrote ${path.join(out, 'index.html')}, lean/` + (pages.guide ? ' and verify/' : '') +
+console.log(`wrote ${path.join(out, 'index.html')}, lean/ and verify/` + (pages.guide ? '' : ' (without the guide: the article has no repository)') +
   (n ? ` (with ${n} Lean declarations of ${pages.files.map(f => path.basename(f)).join(', ')})` : ''));

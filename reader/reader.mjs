@@ -170,17 +170,118 @@ export function markSentences(source, report) {
   return out;
 }
 
-export function renderReading(tex) {
+function renderFormula(tex) {
   // inline mode, so that long readings wrap after relations and operators
   // (a reading can leave a superscript without its argument, `\gamma^_{x}`: shown as an empty one)
   return katex.renderToString(String(tex).replace(/\^(?=_|\s|\)|$)/g, '^{}'), {displayMode: false, throwOnError: false, strict: 'ignore',
     macros: {'\\CC': '\\mathcal{C}'}, output: 'htmlAndMathml'});
 }
 
+// ---- a long reading, laid out in lines ----
+// A reading is one formula, and a long one is not read as a run of text that breaks where the
+// column ends. Its lines are its parts: the binders, each hypothesis (it ends with ⇒), each
+// statement of a conjunction; a part inside another is indented. Nothing is added or left
+// out: the lines, one after the other, are the reading.
+
+const opens = new Set(['(', '[', '{', '\\{', '\\langle', '\\lfloor', '\\lceil', '\\lvert', '\\lVert', '\\begin']);
+const closes = new Set([')', ']', '}', '\\}', '\\rangle', '\\rfloor', '\\rceil', '\\rvert', '\\rVert', '\\end']);
+/** The tokens of a formula with the depth of the brackets around each; null if they do not match. */
+function texTokens(tex) {
+  const out = [];
+  let depth = 0;
+  for (const m of tex.matchAll(/\\[A-Za-z]+|\\[^A-Za-z]|[^\\]/gs)) {
+    if (closes.has(m[0])) depth--;
+    if (depth < 0) return null;
+    out.push({text: m[0], at: m.index, depth});
+    if (opens.has(m[0])) depth++;
+  }
+  return depth === 0 ? out : null;
+}
+/** About the number of characters that a formula prints. */
+const printed = tex => tex.replace(/\\(?:text|operatorname|mathrm|mathbb|mathcal|mathbf|bigl|bigr|Bigl|Bigr|left|right)(?![A-Za-z])/g, '')
+  .replace(/\\[A-Za-z]+/g, 'x').replace(/\\[^A-Za-z]/g, ' ').replace(/[{}^_]/g, '').replace(/\s+/g, ' ').trim().length;
+const isBinder = t => t.text === '\\forall' || t.text === '\\exists';
+
+/**
+ * The lines of a reading, `{depth, tex}`. A reading that fits one line (`width` printed
+ * characters, less its indentation) is that line. A reading that Leanify itself wrote in
+ * lines (`\begin{array}{l}`, a conclusion of several equations) keeps them. A statement
+ * that concludes a chain of hypotheses and begins with binders (`A ⇒ (∀y, B ⇒ (∀z, …))`)
+ * goes on at the depth of the chain (`flat`): such a chain is a list, not a staircase.
+ */
+export function readingLines(tex, depth = 0, width = 52, flat = false) {
+  tex = String(tex).trim();
+  const one = [{depth, tex}];
+  const array = /^\\begin\{array\}\{l\}(.*)\\end\{array\}$/s.exec(tex);
+  if (array) {
+    const tokens = texTokens(array[1]);
+    if (!tokens) return one;
+    const rows = [];
+    let from = 0;
+    for (const t of tokens) if (t.depth === 0 && t.text === '\\\\') { rows.push(array[1].slice(from, t.at)); from = t.at + 2; }
+    rows.push(array[1].slice(from));
+    return rows.flatMap(row => {
+      const indent = /^\s*((?:\\quad\s*)*)/.exec(row);
+      return readingLines(row.slice(indent[0].length), depth + (indent[1].match(/\\quad/g) ?? []).length, width);
+    });
+  }
+  if (printed(tex) + 2 * depth <= width) return one;
+  const tokens = texTokens(tex);
+  if (!tokens) return one;
+  const top = tokens.filter(t => t.depth === 0);
+  const suffix = (lines, s) => lines.map((l, i) => i === lines.length - 1 ? {...l, tex: l.tex + s} : l);
+  // the binders at the head: on lines of their own, and what they bind under them
+  if (isBinder(top[0])) {
+    const heads = [];
+    let from = 0;
+    for (;;) {
+      if (!tex.slice(from).trimStart().startsWith('\\forall') && !tex.slice(from).trimStart().startsWith('\\exists')) break;
+      const comma = top.find((t, i) => t.at >= from && t.text === ',' && (top[i + 1]?.text === '\\ ' || t.at === tex.trimEnd().length - 1));
+      if (!comma) break;
+      heads.push(tex.slice(from, comma.at + 1).trim());
+      from = comma.at + (tex.startsWith('\\ ', comma.at + 1) ? 3 : 1);
+    }
+    if (!heads.length) return one;
+    // (binders stand together on a line as long as they fit)
+    const lines = [];
+    for (const h of heads) {
+      const last = lines.at(-1);
+      if (last && printed(last.tex + h) + 2 * depth <= width) last.tex += '\\ ' + h;
+      else lines.push({depth, tex: h});
+    }
+    const body = tex.slice(from).trim();
+    return body ? [...lines, ...readingLines(body, flat ? depth : depth + 1, width)] : lines;
+  }
+  // a connective binds what stands before the first binder: a binder takes all that follows it
+  const binder = top.find(isBinder)?.at ?? Infinity;
+  for (const sep of ['\\Leftrightarrow', '\\Rightarrow', '\\lor', '\\land']) {
+    const at = top.filter(t => t.text === sep && t.at < binder);
+    if (!at.length) continue;
+    const parts = at.map((t, i) => tex.slice(i ? at[i - 1].at + sep.length : 0, t.at)).concat(tex.slice(at.at(-1).at + sep.length));
+    if (parts.slice(0, -1).some(p => !p.trim())) return one;
+    // (at the end of a line ∧ and ∨ have nothing to their right: a space keeps them apart from the line)
+    const end = sep === '\\land' || sep === '\\lor' ? '\\ ' + sep : sep;
+    return parts.flatMap((p, i) => !p.trim() ? [] : i < parts.length - 1 ? suffix(readingLines(p, depth, width), end) : readingLines(p, depth, width, sep === '\\Rightarrow'));
+  }
+  // a statement in parentheses: they stay, around its lines
+  if (tex.startsWith('(') && tex.endsWith(')') && tokens.slice(1, -1).every(t => t.depth > 0)) {
+    const inner = readingLines(tex.slice(1, -1), depth, width, flat);
+    if (inner.length > 1) return suffix(inner.map((l, i) => i ? l : {...l, tex: '(' + l.tex}), ')');
+  }
+  return one;
+}
+
+/** A reading as HTML: one formula, or a long one line by line (`readingLines`). */
+export function renderReading(tex) {
+  const lines = readingLines(tex);
+  if (lines.length === 1 && lines[0].depth === 0) return renderFormula(lines[0].tex);
+  return `<span class="lm-reading-lines">${lines.map(l => `<span class="lm-rl" style="--lm-d:${l.depth}">${renderFormula(l.tex)}</span>`).join('')}</span>`;
+}
+
 /** Operators written around their argument (`C^\top`, `\widehat C`) display with a placeholder. */
 const symbolTex = s => s.startsWith('^') ? '(\\cdot)' + s : s === '\\widehat' ? '\\widehat{\\cdot}' : s;
 /** The symbol of a definition, as the inspector and the Lean version show it. */
-export const renderSymbol = symbol => renderReading(symbolTex(symbol));
+export const renderSymbol = symbol => renderFormula(symbolTex(symbol));
 
 /** The name in the bar: with `home` (an address, or `{href, title}`) it leads back to a page of yours. */
 export function brandHTML(home = '') {
@@ -273,13 +374,14 @@ export function blankMarks(source, {wrappers = [], dropped = [], switches = []} 
 }
 
 /** The reading column: the compiled source, with sentence markers. */
-export function renderCompiledArticle({source, bibliography = '', report, config = {}, figureURL = x => x, sourceURL = '', sourceDate = ''}) {
+export function renderCompiledArticle({source, bibliography = '', report, config = {}, figureURL = x => x, sourceDate = ''}) {
   validateReport(report, source);
   report = withoutStrayLabels(report, source);
   // (the report is of the source as it is; what is shown has the article's marking macros blanked)
   const shown = blankMarks(source, config.marks);
   const article = parseArticle(markSentences(shown, report), bibliography, {referenceChoices: config.referenceChoices ?? {}});
-  let html = renderArticle(article, {definitions: config.definitions ?? {}, figureURL, sourceURL, sourceDate, verificationAnchor: 'lm-summary',
+  // (the article begins with its title: the files of the article are on the page of the guide)
+  let html = renderArticle(article, {definitions: config.definitions ?? {}, figureURL, sourceURL: '', sourceDate, verificationAnchor: '',
     pageReferences: config.pageReferences ?? {}});
   // markers never belong inside attributes (titles, contents links)
   html = html.replace(/="([^"]*)"/g, (m, v) => /[-]/.test(v) ? `="${v.replace(/\d+|\d+/g, '')}"` : m);
@@ -295,59 +397,76 @@ export function renderCompiledArticle({source, bibliography = '', report, config
   return html;
 }
 
-/** The name of the guide to checking the certificate, as the pages link it. */
-export const guideName = 'Verify the article yourself';
+/** The name of the page with the files of the article and the guide to checking the
+    certificate, as the pages link it. */
+export const guideName = 'Source files and verification';
 
-/** How to read the page, for the box of the summary, when the caller does not say it:
-    `sourceName` is the file as a reader knows it, `guide` the address of the guide to
-    checking the certificate. */
+/** How to read the page, for the box of the overview, when the caller does not say it:
+    `sourceName` is the file as a reader knows it, `guide` the address of the page with the
+    files and the guide to checking the certificate. */
 export function introText({sourceName = 'the article', guide = ''} = {}) {
   return `This page renders <code>${escape(sourceName)}</code>, the text that Lean compiles. ` +
     'A marker at the start of a sentence shows what Lean checked for it: select it to see the statement as Leanify reads it, and its Lean proof. ' +
     '<span class="lm-dot lm-companion" aria-hidden="true"></span> A blue sentence is proved in Lean as Leanify reads it; the Lean proof need not follow the printed one. ' +
     '<span class="lm-dot lm-text" aria-hidden="true"></span> A green sentence is proved step by step as in the article: Lean derives it from exactly the earlier statements that the sentence refers to, which are proved themselves. ' +
     'Both are proved completely. ' +
-    'Every theorem, lemma, proposition and corollary has a <strong>Lean</strong> button beside its heading, for its statement and its proof.' +
-    (guide ? ` To have Lean check all of this on your own machine, see <a href="${escape(guide)}">${guideName}</a>.` : '');
+    'Every theorem, lemma, proposition and corollary has a <strong>Lean</strong> button beside its heading, for its statement and its proof. ' +
+    'A box of the list above shows or hides the markers of its kind, and its arrows go to the sentence of that kind before and after the one shown.' +
+    (guide ? ` The files of the article, and how to have Lean check all of this on your own machine: <a href="${escape(guide)}">${guideName}</a>.` : '');
 }
+
+/** What a status that is still open is called in the bar and in the overview. */
+const openText = {refuted: 'false as stated', failed: 'not compiled', unverified: 'not verified'};
 
 /**
  * A complete reader page. `assets` gives the stylesheet and script URLs.
  *
- * The bar keeps to what a reader comes for: `links` (`{href, label}`) are the other views
- * of the article, and `home` (an address, or `{href, title}`) makes the name in the bar the
- * way back to a page of yours. `more` (`{href, label}`) are the further files of the article:
- * they stand in one line of the summary. `leanSource` is the address under which the Lean
- * files of the proofs are found (`https://github.com/…/blob/<commit>/`): the place of a
- * proof then links to its line. `intro` replaces the text of the box "How to read this
- * page" (`introText`, from `sourceName` and `guide`).
+ * The article fills the reading column from its first line. What Lean checked is beside it:
+ * the overview (the verdict, the sentences that are still open, the kinds of markers), and
+ * in its place the inspector of the sentence or result that a reader selects. The bar keeps
+ * to what a reader comes for: `links` (`{href, label}`), by default one link to the page with
+ * the files and the guide, and a button for every status that is still open (false as
+ * stated, not compiled, not verified), which goes to the next sentence of that status.
+ * `home` (an address, or `{href, title}`) makes the name in the bar the way back to a page of
+ * yours. `leanSource` is the address under which the Lean files of the proofs are found
+ * (`https://github.com/…/blob/<commit>/`): the place of a proof then links to its line.
+ * `intro` replaces the text of the box "How to read this page" (`introText`, from
+ * `sourceName` and `guide`).
  */
-export function renderCompiledReader({title, source, bibliography, report, config, figureURL, sourceURL, sourceDate,
-    assets, links = [], declarationURL, home = '', more = [], leanSource = '', sourceName, guide = '', intro = introText({sourceName, guide})}) {
+export function renderCompiledReader({title, source, bibliography, report, config, figureURL, sourceDate,
+    assets, links = [], declarationURL, home = '', leanSource = '', sourceName, guide = '', intro = introText({sourceName, guide})}) {
   report = withoutStrayLabels(report, source);
-  const body = renderCompiledArticle({source, bibliography, report, config, figureURL, sourceURL, sourceDate});
+  const body = renderCompiledArticle({source, bibliography, report, config, figureURL, sourceDate});
   const site = JSON.stringify({source: leanSource}).replaceAll('<', '\\u003c');
   const brand = brandHTML(home);
   const data = JSON.stringify(inspectorData(report, {declarationURL})).replaceAll('<', '\\u003c');
   const c = coverage(report);
   const n = (k, word) => `${k} ${word}${k === 1 ? '' : 's'}`;
+  const jump = k => `<button type="button" class="lm-jump" data-sentence="${k}"><span class="lm-dot lm-${sentenceStatus(report, report.sentences[k])}" aria-hidden="true"></span>${escape(report.sentences[k].environment)} · line ${report.sentences[k].line}</button>`;
   // results closed by a compiled proof: their first statement sentence
   const proved = [...new Map(report.claims.filter(cl => cl.role === 'statement' && cl.premises.length)
-    .map(cl => [report.sentences[cl.sentence].env, cl.sentence])).values()]
-    .map(k => `<button type="button" class="lm-jump" data-sentence="${k}"><span class="lm-dot lm-${sentenceStatus(report, report.sentences[k])}" aria-hidden="true"></span>${escape(report.sentences[k].environment)} · line ${report.sentences[k].line}</button>`);
+    .map(cl => [report.sentences[cl.sentence].env, cl.sentence])).values()].map(jump);
   // one box per status that occurs, with the number of its markers, under a box
   // that shows or hides them all (a status without markers would filter nothing)
-  const counts = new Map();
+  const counts = new Map(), marks = new Map();
   for (const s of report.sentences) if (marked(report, s)) {
     const st = sentenceStatus(report, s);
     counts.set(st, (counts.get(st) ?? 0) + 1);
+    marks.set(st, [...marks.get(st) ?? [], s.index]);
   }
   const total = [...counts.values()].reduce((a, b) => a + b, 0);
-  // (each with the way to the sentence before and after: a status with few sentences is found at once)
+  // (what is still open first; each with the way to the sentence before and after: a status
+  // with few sentences is found at once)
   const legend = `<legend><label class="lm-filter lm-filter-all"><input type="checkbox" data-filter-all checked>All markers</label> <span class="lm-count">${total}</span></legend>` +
-    ['text', 'companion', 'quoted', 'definition', 'notion', 'binder', 'unverified', 'refuted', 'failed', 'prose'].filter(st => counts.has(st)).map(st =>
+    ['refuted', 'failed', 'unverified', 'quoted', 'text', 'companion', 'definition', 'notion', 'binder', 'prose'].filter(st => counts.has(st)).map(st =>
     `<div class="lm-status"><label class="lm-filter"><input type="checkbox" data-filter="${st}" checked><span class="lm-dot lm-${st}" aria-hidden="true"></span>${escape(statusText[st])}</label><span class="lm-count">${counts.get(st)}</span>` +
     `<span class="lm-steps"><button type="button" class="lm-go" data-step="${st}" data-dir="-1" aria-label="Previous sentence: ${escape(statusText[st])}">‹</button><button type="button" class="lm-go" data-step="${st}" data-dir="1" aria-label="Next sentence: ${escape(statusText[st])}">›</button></span></div>`).join('');
+  // The sentences that are still open, at hand wherever the reader is: a button of the bar
+  // for each status goes to the next one, and the overview lists them.
+  const openStatuses = Object.keys(openText).filter(st => counts.has(st));
+  const alerts = openStatuses.map(st => `<button type="button" class="lm-alert lm-${st}" data-step="${st}" data-dir="1" title="Go to the next sentence: ${escape(statusText[st])}"><span class="lm-dot lm-${st}" aria-hidden="true"></span>${counts.get(st)} ${openText[st]}<span aria-hidden="true"> ›</span></button>`).join('');
+  const most = 12;
+  const openList = openStatuses.map(st => `<p class="lm-open-list"><strong>${openText[st].replace(/^./, ch => ch.toUpperCase())}:</strong> ${marks.get(st).slice(0, most).map(jump).join(' ')}${marks.get(st).length > most ? ` and ${marks.get(st).length - most} more` : ''}</p>`).join('');
   // the verdict in one sentence, then what is still open, then the numbers behind it
   const proven = c.text + c.companion;
   const are = k => k === 1 ? 'is' : 'are';
@@ -369,17 +488,18 @@ export function renderCompiledReader({title, source, bibliography, report, confi
 ${assets.icon ? `<link rel="icon" href="${escape(assets.icon)}" type="image/svg+xml">` : ''}${assets.styles.map(href => `<link rel="stylesheet" href="${escape(href)}">`).join('')}
 ${assets.proofs ? `<script defer src="${escape(assets.proofs)}"></script>` : ''}<script defer src="${escape(assets.script)}"></script></head>
 <body class="lm-compiled"><a class="lm-skip" href="#lm-article">Skip to article</a>
-<header class="lm-bar">${brand}<span class="lm-title">${escape(title)}</span>
+<header class="lm-bar">${brand}<span class="lm-title">${escape(title)}</span>${alerts ? `<span class="lm-alerts">${alerts}</span>` : ''}
 <nav class="lm-links">${links.map(l => `<a href="${escape(l.href)}">${escape(l.label)}</a>`).join('')}</nav></header>
 <div class="lm-layout"><main id="lm-article" tabindex="-1">
-<section class="lm-summary" id="lm-summary"><p class="lm-kicker">Single source · compiled by the Lean kernel</p>
+${body}</main>
+<aside class="lm-side" aria-label="What Lean checked">
+<section class="lm-overview" id="lm-summary"><p class="lm-kicker">Single source · compiled by the Lean kernel</p>
 <p class="lm-verdict${c.refuted ? ' lm-verdict-refuted' : proven === c.claims && c.claims ? ' lm-verdict-proved' : ''}"><strong>${verdict}</strong>${open.length ? ` ${open.join(', ').replace(/^./, ch => ch.toUpperCase())}.` : ''}</p>
 <p class="lm-small lm-numbers">${numbers}</p>
-<fieldset class="lm-legend">${legend}</fieldset>
+${openList}<fieldset class="lm-legend">${legend}</fieldset>
+<p class="lm-small lm-hint">Select a marker <span class="lm-dot lm-companion" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p>
 ${proved.length ? `<p class="lm-proved">Results whose proof is compiled sentence by sentence: ${proved.join(' · ')}</p>` : ''}
-<details class="lm-about"><summary>How to read this page</summary><p>${intro}</p>${details ? `<p>${details}</p>` : ''}</details>
-${more.length ? `<p class="lm-small lm-more">Further files: ${more.map(l => `<a href="${escape(l.href)}">${escape(l.label)}</a>`).join(' · ')}</p>` : ''}</section>
-${body}</main>
-<aside class="lm-inspector" aria-label="Sentence inspector" aria-live="polite"><div class="lm-inspector-empty"><p>Select a marker <span class="lm-dot lm-text" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p></div></aside></div>
+<details class="lm-about"><summary>How to read this page</summary><p>${intro}</p>${details ? `<p>${details}</p>` : ''}</details></section>
+<div class="lm-inspector" aria-label="Sentence inspector" aria-live="polite" hidden></div></aside></div>
 <script id="lm-site" type="application/json">${site}</script><script id="lm-data" type="application/json">${data}</script></body></html>`;
 }

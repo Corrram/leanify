@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sourcePin, mathRegions, markSentences, sentenceStatus, validateReport, renderCompiledArticle, renderCompiledReader, inspectorData, coverage} from '../reader/reader.mjs';
+import {sourcePin, mathRegions, markSentences, sentenceStatus, validateReport, renderCompiledArticle, renderCompiledReader, inspectorData, coverage, readingLines, renderReading} from '../reader/reader.mjs';
 
 const source = String.raw`\title{A compiled note}
 \author{A mathematician}
@@ -104,6 +104,56 @@ test('a refuted claim is marked false, and claims resting on it are not verified
   const v = report();
   v.claims[1].status = 'refuted';
   assert.throws(() => validateReport(v, source), /unverified premise|disagrees/);
+});
+
+test('what is still open is at hand: a button of the bar for each status, a list in the overview, first in the legend', () => {
+  const r = report();
+  r.claims[1].status = 'refuted';
+  r.claims[1].justification = 'J.refute1';
+  r.claims[0].status = 'unverified';
+  r.claims[0].note = 'it rests on claim 1, which is refuted';
+  r.verified = [];
+  const html = renderCompiledReader({title: 'Note', source, report: r, assets: {styles: [], script: 'reader.js'}});
+  const bar = html.match(/<header class="lm-bar">.*?<\/header>/s)[0];
+  assert.deepEqual([...bar.matchAll(/<button type="button" class="lm-alert lm-(\w+)" data-step="\1" data-dir="1"[^>]*>.*?<\/span>(\d+) ([a-z ]+)</g)].map(m => [m[1], Number(m[2]), m[3]]),
+    [['refuted', 1, 'false as stated'], ['unverified', 1, 'not verified']]);
+  const overview = html.match(/<section class="lm-overview".*?<\/section>/s)[0];
+  assert.match(overview, /<p class="lm-open-list"><strong>False as stated:<\/strong> <button type="button" class="lm-jump" data-sentence="2">/);
+  assert.match(overview, /<p class="lm-open-list"><strong>Not verified:<\/strong> <button type="button" class="lm-jump" data-sentence="1">/);
+  assert.deepEqual([...overview.matchAll(/data-filter="(\w+)"/g)].map(m => m[1]).slice(0, 2), ['refuted', 'unverified']);
+});
+
+test('a long reading is laid out in lines, and the lines are the reading', () => {
+  const lines = tex => readingLines(tex).map(l => '  '.repeat(l.depth) + l.tex);
+  // a short one is one formula, as before
+  assert.deepEqual(lines('\\forall x\\in \\mathbb{R},\\ 0\\le {x}^{2}'), ['\\forall x\\in \\mathbb{R},\\ 0\\le {x}^{2}']);
+  assert(!renderReading('\\forall x\\in \\mathbb{R},\\ 0\\le {x}^{2}').includes('lm-rl'));
+  // binders, then each hypothesis, then each statement of the conclusion; a chain of hypotheses is a list
+  const long = '\\forall x\\in [0,1]\\to [0,1]\\to \\mathbb{R},\\ \\mathcal{C}(x)\\Rightarrow (\\forall y\\in ([0,1]\\to [0,1]\\to \\mathrm{Prop})\\to \\mathbb{R},\\ ' +
+    '(\\forall s\\in [0,1]\\to [0,1]\\to \\mathrm{Prop},\\ y(s)=\\operatorname{coupling}(x)(s))\\Rightarrow \\rho(x)=12\\,\\mathbb{E}_{y}\\bigl[(z\\in [0,1]\\mapsto (s\\in [0,1]\\mapsto z\\,s))\\bigr]-3\\land ' +
+    '\\nu(x)=12\\,\\mathbb{E}_{y}\\bigl[(z\\in [0,1]\\mapsto (s\\in [0,1]\\mapsto {z}^{2}\\,s))\\bigr]-2)';
+  assert.deepEqual(lines(long), [
+    '\\forall x\\in [0,1]\\to [0,1]\\to \\mathbb{R},',
+    '  \\mathcal{C}(x)\\Rightarrow',
+    '  (\\forall y\\in ([0,1]\\to [0,1]\\to \\mathrm{Prop})\\to \\mathbb{R},',
+    '  (\\forall s\\in [0,1]\\to [0,1]\\to \\mathrm{Prop},\\ y(s)=\\operatorname{coupling}(x)(s))\\Rightarrow',
+    '  \\rho(x)=12\\,\\mathbb{E}_{y}\\bigl[(z\\in [0,1]\\mapsto (s\\in [0,1]\\mapsto z\\,s))\\bigr]-3\\ \\land',
+    '  \\nu(x)=12\\,\\mathbb{E}_{y}\\bigl[(z\\in [0,1]\\mapsto (s\\in [0,1]\\mapsto {z}^{2}\\,s))\\bigr]-2)']);
+  // nothing is added and nothing left out
+  const plain = t => t.replace(/\\ /g, '').replace(/\s+/g, '');
+  assert.equal(plain(readingLines(long).map(l => l.tex).join('')), plain(long));
+  assert.equal(renderReading(long).match(/<span class="lm-rl" style="--lm-d:(\d)">/g).length, 6);
+  // a connective after a binder belongs to what the binder binds: the line is not cut there
+  const scoped = '\\operatorname{Continuous}(f)\\land \\operatorname{Bounded}(f)\\Rightarrow \\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\exists y\\in \\mathbb{R},\\ f(y)=x\\land 0<y\\land y<x+1\\land f(x)<f(y)+1';
+  assert.deepEqual(lines(scoped), [
+    '\\operatorname{Continuous}(f)\\land \\operatorname{Bounded}(f)\\Rightarrow',
+    '\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\ \\exists y\\in \\mathbb{R},',
+    'f(y)=x\\land 0<y\\land y<x+1\\land f(x)<f(y)+1']);
+  // the lines that Leanify writes itself (a conclusion of several equations) are kept
+  assert.deepEqual(lines('\\begin{array}{l}\\forall x\\in \\mathbb{R}\\text{ with }0<x,\\\\\\quad f(x)-2=x+\\frac{1}{x}-2\\land\\\\\\quad x+\\frac{1}{x}-2=\\frac{{x}^{2}-2\\,x+1}{x}\\end{array}'),
+    ['\\forall x\\in \\mathbb{R}\\text{ with }0<x,', '  f(x)-2=x+\\frac{1}{x}-2\\land', '  x+\\frac{1}{x}-2=\\frac{{x}^{2}-2\\,x+1}{x}']);
+  // brackets that do not match: the reading stays as it is
+  assert.deepEqual(lines('\\forall x\\in (0,1,\\ ' + 'x<1\\land '.repeat(12) + 'x<2'), ['\\forall x\\in (0,1,\\ ' + 'x<1\\land '.repeat(12) + 'x<2']);
 });
 
 test('the legend has a box per status that occurs, with its count, under one for all of them', () => {

@@ -465,9 +465,9 @@ follows from what it cites, and each result from its proof.
   ```
 
   This writes `Note/article-reader/index.html`, and beside it the Lean version
-  of the article (`lean/`: every definition and claim as Lean states it) and,
-  for an article in a repository on GitHub, a guide to checking the certificate
-  oneself (`verify/`). It needs Node.js
+  of the article (`lean/`: every definition and claim as Lean states it) and
+  the page of its files (`verify/`), which for an article in a repository on
+  GitHub has a guide to checking the certificate oneself. It needs Node.js
   ([the options](reference.md#the-web-reader)).
 
   ![The web reader of the refuted draft: the theorem is marked false, with its reading and the refutation](images/demo-reader-refuted.png)

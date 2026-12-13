@@ -82,22 +82,29 @@ test('the backslash of a label is no sentence of the proof before it', () => {
   assert.equal(withoutStrayLabels(whole, source), whole);
 });
 
-test('the bar of the reader has the way back and the other views; the further files are in the summary', () => {
+test('the bar of the reader has the way back and one link; the article begins the reading column, the overview is beside it', () => {
   const html = renderCompiledReader({title: 'T', source, bibliography: '', report: report(), config: {}, assets: {styles: ['reader.css'], script: 'reader.js'},
-    links: [{href: 'lean/', label: 'Lean version'}], home: {href: '/all/', title: 'All articles'}, more: [{href: 'note.tex', label: 'the source & more'}],
+    links: [{href: 'verify/', label: 'Source files & verification'}], home: {href: '/all/', title: 'All articles'},
     leanSource: 'https://example.org/blob/abc/', sourceName: 'Papers/Note/Source/note.tex', guide: 'verify/'});
   assert(html.includes('<header class="lm-bar"><a class="lm-brand" href="/all/" title="All articles">Leanify</a>'));
-  assert(html.includes('<p class="lm-small lm-more">Further files: <a href="note.tex">the source &amp; more</a></p></section>'));
+  assert(html.includes('<nav class="lm-links"><a href="verify/">Source files &amp; verification</a></nav>'));
+  // nothing stands between the bar and the article: no summary, no links under the title
+  assert.match(html, /<main id="lm-article" tabindex="-1">\s*<article class="mirror-full-article">/);
+  assert(!html.includes('Published source') && !html.includes('Verification map') && !html.includes('Further files'));
+  assert.match(html, /<\/main>\s*<aside class="lm-side" aria-label="What Lean checked">\s*<section class="lm-overview" id="lm-summary">/);
+  assert(html.includes('<div class="lm-inspector" aria-label="Sentence inspector" aria-live="polite" hidden></div></aside>'));
+  // (all is proved: the bar has no button for what is open)
+  assert(!html.includes('lm-alert'));
   assert.match(html, /<script id="lm-site" type="application\/json">\{"source":"https:\/\/example.org\/blob\/abc\/"\}<\/script><script id="lm-data"/);
   // how to read the page is in a box that opens; the summary says the verdict and shows the statuses
-  assert(html.includes('<details class="lm-about"><summary>How to read this page</summary><p>This page renders <code>Papers/Note/Source/note.tex</code>') && html.includes('<a href="verify/">Verify the article yourself</a>'));
+  assert(html.includes('<details class="lm-about"><summary>How to read this page</summary><p>This page renders <code>Papers/Note/Source/note.tex</code>') && html.includes('<a href="verify/">Source files and verification</a>'));
   assert(html.includes('Proved in Lean, as read from the text') && /<p class="lm-verdict lm-verdict-proved"><strong>(?:All \d+ claims|The one claim) that Leanify reads in this article (?:is|are) proved in Lean\.<\/strong><\/p>/.test(html));
   // without them the bar has the name alone
   const plain = renderCompiledReader({title: 'T', source, bibliography: '', report: report(), config: {}, assets: {styles: [], script: 'reader.js'}});
-  assert(plain.includes('<span class="lm-brand">Leanify</span>') && !plain.includes('lm-more') && !plain.includes('Verify the article yourself'));
+  assert(plain.includes('<span class="lm-brand">Leanify</span>') && plain.includes('<nav class="lm-links"></nav>') && !plain.includes('Source files and verification'));
 });
 
-test('the pages of an article: the reader, the Lean version and the guide, with the files they link to', () => {
+test('the pages of an article: the reader, the Lean version, and the files with the guide', () => {
   const {top, tex} = repository();
   const out = path.join(top, 'site');
   const repo = {url: 'https://github.com/someone/notes', commit: 'a'.repeat(40), top};
@@ -106,27 +113,37 @@ test('the pages of an article: the reader, the Lean version and the guide, with 
     assert(fs.existsSync(path.join(out, file)), file);
   const page = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(page, /<title>The note, compiled · Leanify<\/title>/);
-  assert(page.includes('<a class="lm-brand" href="../index.html">') && page.includes('<a href="lean/index.html">Lean version</a><a href="verify/index.html">Verify the article yourself</a>'));
+  assert(page.includes('<a class="lm-brand" href="../index.html">') && page.includes('<nav class="lm-links"><a href="verify/index.html">Source files and verification</a></nav>'));
   assert.match(page, /href="standalone\.css\?v=[0-9a-f]{10}"><link rel="stylesheet" href="reader\.css\?v=[0-9a-f]{10}">/);
   assert.match(page, /src="proofs\.js\?v=[0-9a-f]{10}"><\/script><script defer src="reader\.js\?v=[0-9a-f]{10}">/);
   assert(page.includes(`"source":"https://github.com/someone/notes/blob/${'a'.repeat(40)}/"`));
   assert(page.includes('This page renders <code>Papers/Note/Source/note.tex</code>'));
-  assert(page.includes('<a href="note.leanify.md">the certificate’s report</a>'));
+  // (the files of the article are listed on the page of the guide, not on the article)
+  assert(!page.includes('note.leanify.md') && !page.includes('href="lean/index.html"'));
   assert.equal(pages.proofs.main_result.file, 'Papers/Note/Main.lean');
   const lean = fs.readFileSync(path.join(out, 'lean/index.html'), 'utf8');
   assert(lean.includes('<a class="lm-brand" href="../../index.html">') && lean.includes('href="../reader.css?v='));
+  assert(lean.includes('<a href="../index.html">Article</a><a href="../verify/index.html">Source files and verification</a>'));
   assert(lean.includes('Theorem 1.1 (Squares)') && lean.includes(`href="https://github.com/someone/notes/blob/${'a'.repeat(40)}/Papers/Note/Source/Bridge.lean#L1"`));
   assert.match(fs.readFileSync(path.join(out, 'lean/note.lean'), 'utf8'), /The files that Lean checks are in Papers\/Note\/Source/);
   const guide = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
   for (const line of ['git clone https://github.com/someone/notes.git', 'lake build Papers.Note.Source.Certified', 'git hash-object Papers/Note/Source/note.tex',
     'from the formalization in <code>Papers/Note</code>', 'leanprover/lean4:v4.34.0', `https://github.com/Corrram/leanify/tree/${'b'.repeat(40)}`])
     assert(guide.includes(line), line);
+  // the files: the source, the Lean version and its file, the Lean files of the repository, the reports
+  for (const file of ['<a href="../note.tex">note.tex</a>', '<a href="../lean/index.html">The Lean version</a>', '<a href="../lean/note.lean">note.lean</a>',
+    `<a href="https://github.com/someone/notes/tree/${'a'.repeat(40)}/Papers/Note/Source" rel="noopener">The Lean files</a>`,
+    '<a href="../note.leanify.md">note.leanify.md</a>', '<a href="../note.leanify.json">note.leanify.json</a>'])
+    assert(guide.includes(file), file);
+  assert(guide.indexOf('<h2>The files</h2>') < guide.indexOf('Get the files') && guide.includes('<nav class="lm-links"><a href="../index.html">Article</a></nav>'));
   assert.equal(projectOf(tex), top);
 
-  // without an address of the repository: no guide, no link to it, and the proofs go by their file names
+  // without an address of the repository: the page has the files and no commands, and the proofs go by their file names
   const alone = writeReaderPages({texPath: tex, out, repository: {}, strict: true});
-  assert(!alone.guide && !fs.existsSync(path.join(out, 'verify')));
-  assert(!fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('Verify the article yourself'));
+  const files = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
+  assert(!alone.guide && files.includes('<h2>The files</h2>') && files.includes('<a href="../note.tex">note.tex</a>') && files.includes('What the certificate does not check'));
+  assert(!files.includes('git clone') && !files.includes('lake build') && !files.includes('The Lean files'));
+  assert(fs.readFileSync(path.join(out, 'index.html'), 'utf8').includes('<a href="verify/index.html">Source files and verification</a>'));
   assert.equal(alone.proofs.claim0.file, 'Bridge.lean');
 });
 
@@ -137,10 +154,14 @@ test('a site gives the pages its own addresses', () => {
     address: file => '/s/leanify/note/' + file, asset: name => stamped('/s/assets/leanify/' + name, name), home: {href: '/s/leanify/', title: 'All articles'},
     more: [{href: '/s/companions/note/', label: 'the original article'}], shortTitle: 'The note'});
   const page = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
-  assert(page.includes('<a href="/s/leanify/note/lean/">Lean version</a><a href="/s/leanify/note/verify/">Verify the article yourself</a>'));
+  assert(page.includes('<nav class="lm-links"><a href="/s/leanify/note/verify/">Source files and verification</a></nav>'));
   assert.match(page, /href="\/s\/assets\/leanify\/reader\.css\?v=[0-9a-f]{10}"/);
-  assert(page.includes('<a href="/s/companions/note/">the original article</a>'));
   const guide = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
-  assert(guide.includes('<a class="lm-brand" href="/s/leanify/" title="All articles">') && guide.includes('<title>The note · Verify the article yourself · Leanify</title>'));
+  assert(!page.includes('/s/companions/note/') && guide.includes('<a href="/s/companions/note/">The original article</a>') && guide.includes('<a href="/s/leanify/note/lean/">The Lean version</a>'));
+  assert(guide.includes('<a class="lm-brand" href="/s/leanify/" title="All articles">') && guide.includes('<title>The note · Source files and verification · Leanify</title>'));
   assert(guide.includes('href="/s/leanify/note/note.tex"'));
+  // where the article is published stands in the list of the files, unless that is its own repository
+  const at = sourceURL => { writeReaderPages({texPath: tex, out, repository: {url: 'https://github.com/someone/notes', commit: 'a'.repeat(40), top}, strict: true, sourceURL}); return fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8'); };
+  assert(at('https://arxiv.org/abs/0000.00000').includes('<a href="https://arxiv.org/abs/0000.00000" rel="noopener">The published article</a>'));
+  assert(!at('https://github.com/someone/notes/tree/main/Papers/Note/Source').includes('The published article'));
 });
