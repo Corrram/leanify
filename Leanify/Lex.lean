@@ -409,6 +409,27 @@ def itemTitle (rest : Codes) : Option (Nat × Codes × Codes × Nat) :=
     | _ => none
   | _ => none
 
+/-- The mark of an item, `\item[(i)]`, `\item[(a)]`, `\item[b)]`, `\item[2.]`, `\item[\textbf{(c)}]`:
+the number of characters through its `]`. A mark is a label of at most six letters, digits and
+`().-*` without a space; it is layout, not a word of the text (`\item[Step 1.]` is a heading,
+`itemTitle`). -/
+def itemMark (rest : Codes) : Option Nat :=
+  let (r, sp) := spaces rest
+  match r with
+  | 91 :: r1 =>
+    let (inner, r2) := takeWhile (· != 93) r1
+    match r2 with
+    | 93 :: _ =>
+      let core := (inner.reverse.dropWhile isSpace).reverse.dropWhile isSpace
+      let fonts := [w!"\\textbf{", w!"\\textit{", w!"\\emph{", w!"\\textrm{", w!"\\upshape{", w!"\\textup{"]
+      let core := match fonts.find? (·.isPrefixOf core) with
+        | some fo => if core.getLast? == some 125 then (core.drop fo.length).dropLast else core
+        | none => core
+      let markChar (c : Nat) : Bool := isLetter c || isDigit c || [40, 41, 46, 45, 42].contains c
+      if !core.isEmpty && core.length ≤ 6 && core.all markChar then some (sp + inner.length + 2) else none
+    | _ => none
+  | _ => none
+
 /-- The value of a conditional of the article (`\newif\ifmarked`), kept with the macros
 under its name. -/
 def wIfTrue : Codes := w!"\\@iftrue"
@@ -788,7 +809,11 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
                 lexAux macros f after (pos + n + k) st
                   (ts.reverse ++ ⟨.cmd w!"@heading", pos + n, false⟩ :: ⟨.cmd name, pos, false⟩ :: out)
               | _ => emit (.cmd name) rest n st
-            | none => emit (.cmd name) rest n st
+            | none =>
+              -- `\item[(i)]`, `\item[(a)]`, `\item[2.]`: the mark of the item is layout
+              match itemMark rest with
+              | some k => emit (.cmd name) (rest.drop k) (n + k) st
+              | none => emit (.cmd name) rest n st
           else emit (.cmd name) rest n st
     else if c == 123 then
       if math then emit .lbrace cs 1 st else lexAux macros f cs (pos + 1) st out

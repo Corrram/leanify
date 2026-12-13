@@ -22,6 +22,7 @@ around it read as they do without it (`tests/NotText`):
 | `\iffalse … \fi`, also over blank lines, in the preamble and inside a sentence; `\iffalse A \else B \fi`, `\iftrue A \else B \fi` | nothing; `B`; `A`. A macro defined inside `\iffalse … \fi` is not defined |
 | figures, tables, `tikzpicture`, `tikzcd`, `CD`, `xy`, `pspicture`, `circuitikz`, `\xymatrix@C=2pc{…}`, `\tikz[…]{…}`, `\tikz \draw …;`, `\tikzset{…}`, a macro that begins a drawing (`\newcommand{\bpic}{\begin{tikzpicture}}`) up to its end | nothing; a display with nothing else in it (`\[\begin{tikzcd}…\end{tikzcd}\]`) is not part of the sentence before it, and its period ends that sentence |
 | `\item[\emph{Monotonicity.}] …`, `\item[Scaling.] …`, `\item\label{i}\emph{Positivity.} …`, `\item \textbf{Symmetry.} …`, `\emph{Notation.}` at the start of a paragraph | the heading of an item or a paragraph, words that end with a period: nothing in a result or in the running text; in a proof it organizes the proof. A heading that begins with `Case`, `Base` or `Induction` is that of a case, also in `\item[\emph{Case $x\ge0$.}]` (see the cases of a proof) |
+| `\item[(i)] If $x>0$, then $x^3>0$.`, `\item[(a)] …`, `\item[b)] …`, `\item[2.] …`, `\item[\textbf{(c)}] …` | the mark of an item (at most six letters, digits and `().-*`, without a space) is layout: the sentence of the item is read without it (`tests/HeldOut`) |
 
 The examples come from the example articles of this documentation and from
 research articles compiled with Leanify. Where an example needs a word of the
