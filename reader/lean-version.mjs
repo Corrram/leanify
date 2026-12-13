@@ -96,7 +96,7 @@ export function leanSections(report, {headings = {}, proofs = {}} = {}) {
   return sections;
 }
 
-const verified = {text: 'proved, derived from the claims it cites', companion: 'proved', quoted: 'quoted from the literature and assumed',
+const verified = {text: 'proved as in the article', companion: 'proved', quoted: 'quoted from the literature and assumed',
   unverified: 'not verified', refuted: 'false as stated, refuted'};
 const where = item => item.argument ? `${item.argument.file}, line ${item.argument.line} (${item.argument.name})` : item.entry;
 

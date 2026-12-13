@@ -48,8 +48,8 @@ declaration that justifies it.
 
 | Marker | Status of the sentence |
 | --- | --- |
-| <span class="pr-dot derived"></span> | Derived from its citations: a proof step, or a result whose proof compiled, proved in Lean from exactly what it rests on |
-| <span class="pr-dot companion"></span> | Checked by a companion development: a result stated without a compiled proof, proved in Lean |
+| <span class="pr-dot derived"></span> | Proved in Lean, step by step as in the article: a proof step, or a result whose proof compiled, derived in Lean from exactly the earlier statements it cites |
+| <span class="pr-dot companion"></span> | Proved in Lean, as read from the text: a result stated without a compiled proof, proved by a Lean proof of its own |
 | <span class="pr-dot definition"></span> | A definition, well defined |
 | <span class="pr-dot unverified"></span> | Compiled, not yet verified: no proof yet, or it rests on a claim that is not verified |
 | <span class="pr-dot refuted"></span> | False as stated: refuted in Lean |

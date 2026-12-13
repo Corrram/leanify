@@ -48,7 +48,7 @@ test('the text states every definition and claim and names its proof', () => {
   const text = leanText(report, leanSections(report, {headings, proofs}), {title: 'T', folder: 'Papers/P/Source'});
   assert.match(text, /The files that Lean checks are in Papers\/P\/Source/);
   assert.match(text, /\/-! ## Theorem 1\.1 \(Main\) \(thm:main\) -\/\n\n\/-- Claim 0, statement \(line 8\): proved\. Proof: Papers\/P\/Source\/Bridge\.lean, line 9 \(claim0\) -\/\ntheorem claim0 :\n  ∀ \(x : ℝ\), x < Phi x/);
-  assert.match(text, /Claim 1, proof step \(line 12\): proved, derived from the claims it cites, from claim 0\./);
+  assert.match(text, /Claim 1, proof step \(line 12\): proved as in the article, from claim 0\./);
   assert.match(text, /def Phi :=\n  fun x => x \+ 1/);
 });
 

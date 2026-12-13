@@ -8,7 +8,7 @@ import path from 'node:path';
 import {createHash} from 'node:crypto';
 import {execFileSync} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
-import {renderCompiledReader} from './reader.mjs';
+import {guideName, renderCompiledReader} from './reader.mjs';
 import {proofFiles, proofsOf} from './proofs.mjs';
 import {articleBlocks, lenient, parseArticle} from './article.mjs';
 import {leanSections, leanText, renderLeanVersion, resultHeadings} from './lean-version.mjs';
@@ -152,7 +152,7 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
     const to = typeof home === 'string' ? {href: home} : home ?? {};
     const homeAt = page => page && to.href && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(to.href) ? {...to, href: '../' + to.href} : to;
     const bar = page => [page !== '' && {href: address('', page), label: 'Article'}, page !== 'lean/' && {href: address('lean/', page), label: 'Lean version'},
-      page !== 'verify/' && guide && {href: address('verify/', page), label: 'Check it yourself'}].filter(Boolean);
+      page !== 'verify/' && guide && {href: address('verify/', page), label: guideName}].filter(Boolean);
 
     const html = renderCompiledReader({
       title, source, bibliography, report, config, figureURL,
