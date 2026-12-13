@@ -53,6 +53,7 @@ body.lm-compiled { background: var(--lm-bg); color: var(--lm-fg); margin: 0; }
 .lm-go { width: 1.6rem; height: 1.5rem; padding: 0; border: 1px solid var(--lm-line); border-radius: 4px; background: var(--lm-bg); color: var(--lm-fg); font: 1rem/1 system-ui, sans-serif; cursor: pointer; }
 .lm-go:hover { background: var(--lm-hover); }
 .lm-per-sentence { margin: 6px 0 0; }
+.lm-what { margin: 0 0 8px; padding-left: 15px; }
 .lm-stamp { margin: 12px 0 0; border-top: 1px solid var(--lm-line); padding-top: 8px; overflow-wrap: anywhere; }
 .lm-stamp code { font-size: .95em; }
 .lm-about { margin: 12px 0 0; border-top: 1px solid var(--lm-line); padding-top: 8px; font-size: .9rem; }

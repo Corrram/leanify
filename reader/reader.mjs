@@ -400,6 +400,9 @@ export function renderCompiledArticle({source, bibliography = '', report, config
 /** The name of the page with the files of the article and the guide to checking the
     certificate, as the pages link it. */
 export const guideName = 'Source files and verification';
+/** Where Leanify is explained, for the reader who meets it on a page. */
+export const leanifyURL = 'https://corrram.github.io/leanify/';
+export const leanifyLink = {href: leanifyURL, label: 'What is Leanify?'};
 
 /** How to read the page, for the box of the overview, when the caller does not say it:
     `sourceName` is the file as a reader knows it, `guide` the address of the page with the
@@ -485,7 +488,7 @@ export function renderCompiledReader({title, source, bibliography, report, confi
   const day = /^\d{4}-\d{2}-\d{2}$/.test(built.date ?? '') ? new Date(built.date + 'T00:00:00Z').toLocaleDateString('en-GB', {day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC'}) : '';
   const commitShown = built.commit ? `commit ${built.repository ? `<a href="${escape(built.repository)}/tree/${escape(built.commit)}"><code>${short(built.commit)}</code></a>` : `<code>${short(built.commit)}</code>`}${day ? ` of ${day}` : ''}` : '';
   const stampLine = [
-    `Certified with Leanify ${escape(report.leanify ?? '')}${built.leanifyRevision ? ` (<code>${short(built.leanifyRevision)}</code>)` : ''}${built.toolchain ? ` and Lean ${escape(built.toolchain.replace(/^.*:/, ''))}` : ''}.`,
+    `Certified with <a href="${leanifyURL}">Leanify</a> ${escape(report.leanify ?? '')}${built.leanifyRevision ? ` (<code>${short(built.leanifyRevision)}</code>)` : ''}${built.toolchain ? ` and Lean ${escape(built.toolchain.replace(/^.*:/, ''))}` : ''}.`,
     commitShown ? `This page is made from ${commitShown}.${guide ? ` The commands to check it are under <a href="${escape(guide)}">${guideName}</a>.` : ''}` : '',
     report.sourceHash ? `Pin of the article’s text: <code>${escape(report.sourceHash)}</code>.` : '',
   ].filter(Boolean).join(' ');
@@ -508,6 +511,7 @@ ${body}</main>
 <aside class="lm-side" aria-label="What Lean checked">
 <section class="lm-overview" id="lm-summary"><p class="lm-kicker">Single source · compiled by the Lean kernel</p>
 <p class="lm-verdict${c.refuted ? ' lm-verdict-refuted' : proven === c.claims && c.claims ? ' lm-verdict-proved' : ''}"><strong>${verdict}</strong>${open.length ? ` ${open.join(', ').replace(/^./, ch => ch.toUpperCase())}.` : ''}</p>
+<p class="lm-small lm-what"><a href="${leanifyURL}">Leanify</a> compiles the LaTeX source of an article to Lean statements, and Lean checks a proof of each of them. <a href="${leanifyURL}">What is Leanify?</a></p>
 <p class="lm-small lm-numbers">${numbers}</p>
 ${openList}<fieldset class="lm-legend">${legend}</fieldset>
 ${perSentence}<p class="lm-small lm-hint">Select a marker <span class="lm-dot lm-companion" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p>
