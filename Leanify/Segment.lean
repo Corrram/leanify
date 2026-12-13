@@ -163,6 +163,8 @@ structure St where
   ctx : Context := {}
   envCount : Nat := 0
   lastResult : Codes := []
+  /-- The labels of the results so far. -/
+  resultLabels : List Codes := []
   sec : Nat := 0
   skipDepth : Nat := 0
   /-- Inside the list of a sentence `… the following are equivalent:`: its items
@@ -221,11 +223,17 @@ def labelOf : List PTok → Codes × List PTok
     | _ => ([], t :: ts)
   | [] => ([], [])
 
-def proofTarget : List PTok → Codes
+/-- The result that a proof's title names (`Proof of Theorem~\ref{l}`, `Proof of \cref{l}`,
+`Proof of \autoref{l}`): the first reference of the title. A reference that prints the kind of
+what it refers to (`\cref`, `\Cref`, `\autoref`, lexed as `\eqref` is) names a result only if
+its label is one of a result before it (`labels`); else it names an equation, and the proof is
+of the result before it. -/
+def proofTarget (labels : List Codes) : List PTok → Codes
   | [] => []
   | t :: ts => match t.tok with
     | .ref .ref l => l
-    | _ => proofTarget ts
+    | .ref .eqref l => if labels.contains l then l else proofTarget labels ts
+    | _ => proofTarget labels ts
 
 def go : Nat → List PTok → St → St
   | 0, _, s => s
@@ -251,7 +259,8 @@ def go : Nat → List PTok → St → St
         let name : Codes := if isNotion then w!"definition" else e
         let c : Context := { kind := .result name, env := n, label := lab, sec := s.sec, quoted, notions := isNotion }
         -- (a proof after it proves this result, also where the result has no label)
-        go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n }
+        let labels := if lab.isEmpty then s.resultLabels else lab :: s.resultLabels
+        go f rest { s with ctx := c, envCount := n, lastResult := resultKey lab n, resultLabels := labels }
       else if e == w!"@proofsec" then
         let s := flush s
         let (target, rest) := match ts with
@@ -263,7 +272,7 @@ def go : Nat → List PTok → St → St
       else if e == w!"proof" then
         let s := flush s
         let (title, rest) := skipTitle ts
-        let target := match proofTarget title with | [] => s.lastResult | l => l
+        let target := match proofTarget s.resultLabels title with | [] => s.lastResult | l => l
         let n := s.envCount + 1
         let c : Context := { kind := .proof, env := n, proves := target, sec := s.sec }
         go f rest { s with ctx := c, envCount := n }

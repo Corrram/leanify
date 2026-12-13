@@ -1329,6 +1329,13 @@ A section whose title announces a proof, `\subsection{Proof of
 Theorem~\ref{thm:main}}`, is a proof of that result up to the next sectioning
 command.
 
+A proof proves the result that its title names: `\begin{proof}[Proof of
+Theorem~\ref{A}]`, `[Proof of \cref{A}]`, `[Proof of \Cref{A}]`, `[Proof of \autoref{A}]`, also
+where another result stands between them. A reference that prints the kind of what it refers
+to (`\cref`, `\autoref`, `\eqref`) names a result only where its label is that of a result
+before the proof; else (`[Proof of \eqref{eq:main}]`, an equation) the proof is of the result
+just before it, as a proof without a title is (`tests/HeldOut`).
+
 ### Hypotheses: assumptions, cases, contradictions
 
 A proof makes hypotheses, and every step after one is a claim under it: after
