@@ -31,6 +31,7 @@ nav:
   - Reference:
       - Commands and files: reference.md
       - From the .tex file to the certificate: pipeline.md
+      - Troubleshooting: troubleshooting.md
       - Glossary of the vocabulary: glossary.md
   - Project:
       - Status and roadmap: roadmap.md

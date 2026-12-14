@@ -1,52 +1,19 @@
-# Getting started: check an article with Leanify
+# Tutorial: one note, from a draft to a certificate
 
-Leanify reads a mathematical article in LaTeX, compiles every sentence it can
-read to Lean, and asks Lean to check what the article says. The article stays an
-ordinary `.tex` file that you typeset and submit as before.
+This tutorial takes a one-page note through every step by hand. The draft,
+[`examples/Demo/draft.tex`](../examples/Demo/draft.tex), has four mistakes of the kind
+that reach referees, and each is caught at a different step:
 
-This guide follows one short note from a first draft to a certificate. The
-draft, [`examples/Demo/draft.tex`](../examples/Demo/draft.tex), contains four
-mistakes of the kind that reach referees: a typo in a proof, a statement written
-loosely, a definition that does not make sense everywhere it claims to, and a
-theorem that is false as stated. Each is caught at a different step. The
-finished note is [`examples/Demo/article.tex`](../examples/Demo/article.tex).
+| Mistake | Caught by |
+| --- | --- |
+| a typo in a proof | the check (step 3) |
+| a statement written loosely | the check (step 3) |
+| a definition that does not make sense everywhere it claims to | the build (step 5) |
+| a theorem that is false as stated | its proof (step 6) |
 
-## What a certificate guarantees
-
-When `lake build` accepts the certificate of an article,
-
-* every symbol is defined in the article before it is used, and every compiled
-  sentence has exactly one reading, which you can read (`--claims`, the web
-  reader),
-* the Lean statements are the readings of the very text in `article.tex` (its
-  contents are pinned by a hash),
-* every definition is well defined: no division by zero, no argument outside
-  its domain,
-* every verified claim is proved in Lean, using only the standard axioms,
-* every claim the text derives (a proof step, or a result whose proof
-  compiled) is proved from exactly what it rests on: the results it cites and
-  the earlier steps of its proof, plus general mathematics from mathlib.
-
-The report adds two things that a proof alone does not show: for a claim
-with hypotheses, whether they are shown to hold together (a statement about
-every `x` with `0<x<0` is true and says nothing, and so is a step of a proof
-under a case that cannot occur), and for a step of a proof,
-whether one fixed tactic closes it or it needed a longer Lean argument that the
-article does not print. A result with neither reservation is marked *derived*
-([What a verified claim does not say](reference.md#what-a-verified-claim-does-not-say)).
-
-The compiler that turns the article into Lean statements is run by Lean's
-evaluator, in about a second. `lake exe leanify audit Note/article.tex` has the
-kernel evaluate it as well, so that nothing but the kernel, mathlib and the
-grammar is trusted: run it before you submit
-([What is trusted, and the audit](pipeline.md#what-is-trusted-and-the-audit)).
-
-It does not check sentences the grammar does not read. Those are prose and are
-reported: a sentence of a theorem without a reading is a warning, because that
-part of the statement is not checked. Words the article does not define (a
-*probability measure*, the *Lebesgue measure*) mean what the vocabulary says
-([Vocabularies and models](vocabularies.md)). The readings themselves are
-fixed by the grammar, so read them once to make sure they say what you mean.
+The finished note is [`examples/Demo/article.tex`](../examples/Demo/article.tex). If you
+only want the result for your own article, `leanify certify article.tex` does steps 1, 4
+and 5 in one command: see the [quick start](quickstart.md).
 
 ## 1. Set up a project
 
@@ -78,22 +45,6 @@ lake update
 
 The first `lake exe leanify` builds the checker (a few minutes, once).
 
-**The short way.** With the checker on your `PATH` (one command installs it, and
-elan: see [Installing the checker](quickstart.md#installing-the-checker)), a folder
-with the article is enough:
-
-```sh
-leanify certify article.tex
-```
-
-makes a Lean project for the article (the folder `lean` next to it), writes the Lean
-files of step 4 there, fetches Leanify and mathlib, and builds the certificate of
-step 5. Compiling the article with `\usepackage{leanify}` and shell escape makes the
-same project and reports the findings of step 3 as LaTeX warnings. The project requires the
-Leanify that the checker was built from: its release, or, for a checker that runs
-from a checkout of Leanify, that checkout, whose mathlib it then uses (the first
-certificate takes seconds). This guide takes the steps one at a time.
-
 ## 2. Write the article
 
 Put the article in a folder named after it, here `Note/article.tex`. The folder
@@ -105,15 +56,11 @@ name becomes the Lean namespace. Load the usual packages and `leanify.sty`
 \usepackage{leanify}
 ```
 
-Write as you always do, in the style of [Writing for Leanify](writing.md):
-define every symbol before you use it, with `\coloneqq`, give every quantifier,
-and cite what a proof step uses. The note opens with an introduction, explains
-each step between the results, and closes with a section on the classical
-inequalities between means and a list of references. Those passages are prose,
-and Leanify leaves them as they are. Here are the two sections with the
-mathematics, between the first line of the introduction and the heading of the
-last section (copy `examples/Demo/draft.tex` to `Note/article.tex` to follow
-along):
+Write as you always do, in the style of [Writing for Leanify](writing.md): define every
+symbol before you use it, with `\coloneqq`, give every quantifier, and cite what a proof
+step uses. To follow along, copy `examples/Demo/draft.tex` to `Note/article.tex`. Its
+introduction, the remarks between the results and its last section are prose, which
+Leanify leaves as it is. Here are the two sections with the mathematics:
 
 ```latex
 \section{Introduction}\label{sec:intro}
@@ -193,16 +140,8 @@ Note/article.tex: 1 definitions, 5 claims
 Note/article.tex: 1 of the 5 claims follows a sentence of its result or proof that is not read: its reading may lack a hypothesis, or keep one that has ended (--claims names it)
 ```
 
-The last line is about the step in the proof of the corollary: the statement
-of the corollary is not read, so the step is read without what the statement
-says. The 40 prose sentences of the text are the explanations: the abstract, the
-introduction, the remarks between the results, the last section and the
-references. The check
-counts them and says nothing else about them, because they assert nothing that
-Lean is asked to check. A sentence of the running text that does have a
-reading, such as a definition, is compiled like any other. Only a sentence
-inside a result without a reading is a warning, since it leaves part of the
-statement unchecked.
+The check takes about a second and certifies nothing. It reads the article the way the
+certificate will, and here it has two findings:
 
 * **Line 70** uses `g`, which nothing defines. It is a typo for `f`.
 * **Line 77** is the whole statement of the corollary, and the grammar has no
@@ -210,19 +149,15 @@ statement unchecked.
   nothing checked. Say it as an inequality:
   `For every $x\in(0,\infty)$, $f(1)\le f(x)$.`
 
-The last line counts the proofs that are read completely. A result is derived
-from its printed proof only if every sentence of the proof is read. Here the
-proof with the typo is not.
 
-A command of yours can propose such rewrites: `scripts/leanify_suggest.py
-Note/article.tex --hook CMD` gives every sentence without a reading to `CMD` (a
-model, usually), keeps a suggestion only if the check then reads it, and shows
-it as a diff with its formal reading
-([`leanify_suggest.py`](reference.md#leanify_suggestpy)). You decide whether the
-new sentence still says what you meant.
+The 40 prose sentences are the explanations around the results. They assert nothing that
+Lean is asked to check, so the check only counts them. A sentence inside a result is
+different: without a reading, part of the statement is unchecked, which is why line 77 is
+a warning. A result is derived from its printed proof only if every sentence of the proof
+is read, and the proof with the typo is not: hence `complete proofs: 2 of 3`.
 
-With both fixed, `--claims` prints the reading of every claim. These readings
-are what Lean will prove, so read them:
+With both fixed, `--claims` prints the reading of every claim. These readings are what
+Lean will prove, so read them:
 
 ```
 lake exe leanify check Note/article.tex --claims
@@ -236,9 +171,10 @@ Note/article.tex:77:1: info: claim 5: \forall x\in \mathbb{R}\text{ with }0<x,\ 
 Note/article.tex:81:1: info: claim 6: \forall x\in \mathbb{R}\text{ with }0<x,\ f(1)=2\land 2\le f(x)
 ```
 
-Every sentence of the results and proofs now has a reading. `--prose` also
-lists the proof sentences the grammar does not read, and
-`editors/vscode/tasks.json` shows all findings as squiggles in the `.tex` file.
+Every sentence of the results and proofs now has a reading.
+[`leanify check`](reference.md#leanify-check) has the other options, and
+[`leanify_suggest.py`](reference.md#leanify_suggestpy) lets a model propose a rewrite of a
+sentence without a reading.
 
 ## 4. Generate the Lean files
 
@@ -256,16 +192,7 @@ wrote Note/Certified.lean
 Added the library Note to /home/you/mynote/lakefile.toml. Build the certificate with `lake build Note.Certified`.
 ```
 
-`init` adds the library of the article to `lakefile.toml`:
-
-```toml
-[[lean_lib]]
-name = "Note"
-srcDir = "."
-globs = ["Note.+"]
-```
-
-The four files never need to be rewritten by hand except `Proofs.lean`:
+Of the four files, you only ever edit `Proofs.lean`:
 
 | File | What it does |
 | --- | --- |
@@ -285,13 +212,12 @@ theorem proof2 : obligation2 := by
   sorry
 ```
 
-The theorem rests on the two steps of its proof (claims 3 and 4) and on the
-lemma that the second step cites (claim 0). `intro_premises` makes them
-hypotheses `c3`, `c4` and `c0`.
+The theorem rests on the two steps of its proof (claims 3 and 4) and on the lemma that
+the second step cites (claim 0). `intro_premises` makes them hypotheses `c3`, `c4` and
+`c0`.
 
-A claim with hypotheses has a second stub: that its hypotheses can hold
-together (one stub for each set of hypotheses: the steps of this proof are made
-under those of the theorem, so they need none of their own).
+A claim with hypotheses has a second stub: that its hypotheses can hold together, so that
+the claim is not true for an empty reason.
 
 ```lean
 /-- The hypotheses of claim 0 can hold together:
@@ -301,8 +227,8 @@ theorem satisfied0 : satisfiable0 := by
   sorry
 ```
 
-Here one positive number is enough: `leanify_values 1` in place of the two
-lines gives the value `1` to `x` and proves `0<1`.
+Here one positive number is enough: `leanify_values 1` in place of the two lines gives
+the value `1` to `x` and proves `0<1`.
 
 ## 5. Build: the definitions must make sense
 
@@ -347,18 +273,15 @@ while its proofs are being written.
 ## 6. Prove the claims
 
 Replace each `sorry` by a proof. Most proof steps are routine, and
-`scripts/leanify_prove.py` proves those with standard tactics, and the rest with
-a model if you give it one
-([`leanify_prove.py`](reference.md#leanify_provepy)):
+[`leanify_prove.py`](reference.md#leanify_provepy) proves those with standard tactics, and
+the rest with a model if you give it one:
 
 ```sh
 python .lake/packages/leanify/scripts/leanify_prove.py Note/article.tex
 ```
 
-An obligation it cannot prove, such as the false theorem's below, keeps its
-`sorry`. It first tries the tactic `leanify_step` on each: the certificate
-reports the steps that this one tactic closes as *standard*, which is what one
-sentence of a proof should be. Here is how the proofs look by hand. A proof step follows from what it rests on:
+An obligation it cannot prove keeps its `sorry`. By hand, a proof step follows from what
+it rests on:
 
 ```lean
 theorem proof4 : obligation4 := by
@@ -366,10 +289,9 @@ theorem proof4 : obligation4 := by
   exact ⟨by unfold meaningful4; definedness [], fun x hx => ⟨c0 x hx, c3 x hx⟩⟩
 ```
 
-`#leanify_certify` audits every claim the text derives: its proof may use its
-premises, mathlib and the article, but no other result of yours. A proof step
-that needs a lemma the sentence does not cite is rejected, so cite it in the
-text.
+The certificate checks that a claim the text derives is proved from its premises, mathlib
+and the article alone. A step that needs a lemma the sentence does not cite is rejected,
+so cite it in the text.
 
 The theorem resists:
 
@@ -390,19 +312,15 @@ a✝ : f x ≤ 2
 ⊢ False
 ```
 
-The proof gives `f(x) - 2 ≥ 0`, and the theorem claims `f(x) > 2`. At `x = 1`
-the two sides are equal, so the theorem is false as stated. Record that in Lean,
-with the value at which it fails:
+The proof gives `f(x) - 2 ≥ 0`, and the theorem claims `f(x) > 2`. At `x = 1` the two
+sides are equal, so the theorem is false as stated. Record that in Lean, with the value
+at which it fails (`leanify_prove.py` finds such a value by itself):
 
 ```lean
 theorem refute2 : meaningful2 ∧ ¬ claim2 := by
   -- false as it is read: at x = 1
   leanify_counter 1
 ```
-
-(`leanify_prove.py` finds such a value by itself: it tries simple values and the
-ends of the ranges of the statement on every claim that no tactic proves, and
-writes `refuteK` for a claim that fails there.)
 
 ```
 info: Note/Certified.lean:12:0: claim 2 is false: Note.refuted2
@@ -411,9 +329,9 @@ info: Note/Certified.lean:12:0: claim 6 is not verified: it rests on claim 2, wh
 info: Note/Certified.lean:12:0: 7 claims: 4 derived in the text from their citations, 0 justified by companion proofs, 1 refuted, 2 unverified; 1 definitions well defined. …
 ```
 
-The corollary and its proof rest on the false theorem, so they are not
-verified either, even though their own proofs are correct. The diagnostics, the
-PDF and the web reader all show it:
+The corollary and its proof rest on the false theorem, so they are not verified either,
+even though their own proofs are correct. The diagnostics show it at the lines of the
+article:
 
 ```
 python .lake/packages/leanify/scripts/leanify_diagnostics.py Note/article.leanify.json
@@ -422,10 +340,7 @@ Note/article.tex:77:1: warning: statement (claim 5) compiled but not verified: i
 Note/article.tex:81:1: warning: proof step (claim 6) compiled but not verified: it rests on claim 2, which is refuted
 ```
 
-![The PDF with \usepackage[status]{leanify}: Lemma 2.1 is derived, Theorem 3.1 is marked false, Corollary 3.2 is compiled but not verified](images/demo-pdf-refuted.png)
-
-The [live demo](demo.md) has the web reader of this draft and of the finished
-note.
+The web reader shows the same: the [live demo](demo.md) has the reader of this draft.
 
 ## 7. Fix the statement
 
@@ -440,43 +355,21 @@ Every claim of the note is now derived in the text: each sentence of every proof
 follows from what it cites, and each result from its proof.
 [`examples/Demo/Proofs.lean`](../examples/Demo/Proofs.lean) has all the proofs.
 
-![The certified note: every result is marked derived, with the explanations between the results](images/demo-pdf.png)
-
 ## 8. Read and share the result
 
-* **The PDF.** `\usepackage[status]{leanify}` puts the status of every
-  labelled result in the margin (from `article.leanify.tex`):
-  derived, argued (derived, but a step is a longer Lean argument), checked,
-  partly checked, compiled, or false. Without the option the
-  typeset article is unchanged, which is what you submit. Compiled with shell
-  escape (`pdflatex -shell-escape`, or the setting of your editor:
-  [Shell escape in your editor](quickstart.md#shell-escape-in-your-editor)), the
-  package also runs the quick check
-  every time, and its findings appear as LaTeX warnings at their lines.
-  `\usepackage[certify]{leanify}` runs steps 4 and 5 as well: it writes the
-  Lean files the first time, then updates the pin and builds the certificate
-  before it reads the marks ([`leanify.sty`](reference.md#the-pdf-leanifysty)).
-  `\leanifyreadings`, in an appendix, prints the formal reading of every
-  definition and statement, with the version of Leanify: a reader of the PDF
-  sees what Lean was asked to prove.
-* **The web reader.** It renders the article from its source with a marker at
-  every sentence, and shows for each one its formal reading, Lean statement,
-  premises and justification:
-
-  ```sh
-  lake exe leanify reader Note/article.tex
-  ```
-
-  This writes `Note/article-reader/index.html`, and beside it the Lean version
-  of the article (`lean/`: every definition and claim as Lean states it) and
-  the page of its files (`verify/`), which for an article in a repository on
-  GitHub has a guide to checking the certificate oneself. It needs Node.js
-  ([the options](reference.md#the-web-reader)).
-
-  ![The web reader of the refuted draft: the theorem is marked false, with its reading and the refutation](images/demo-reader-refuted.png)
-
-* **The diagnostics.** `leanify_diagnostics.py … --verified` exits with an
-  error unless every compiled claim is verified, so it can gate CI.
+* **The PDF.** Without an option, the typeset article is unchanged, which is what you
+  submit. `\usepackage[status]{leanify}` puts the status of every labelled result in the
+  margin, and `\leanifyreadings`, in an appendix, prints the formal reading of every
+  definition and statement. Compiled with shell escape, the package runs the check of
+  step 3 at every compile and reports its findings as LaTeX warnings
+  ([`leanify.sty`](reference.md#the-pdf-leanifysty)).
+* **The web reader.** `lake exe leanify reader Note/article.tex` writes
+  `Note/article-reader/index.html`: the article with a marker at every sentence, and for
+  each one its formal reading, Lean statement, premises and justification. It needs
+  Node.js ([the options](reference.md#the-web-reader)). The [live demo](demo.md) has the
+  reader of the finished note.
+* **The diagnostics.** `leanify_diagnostics.py … --verified` exits with an error unless
+  every compiled claim is verified, so it can gate CI.
 
 ## 9. Check in CI
 
@@ -500,27 +393,45 @@ The build fails if the article changed without `prepare`, if a definition is
 not well defined, or if a proof breaks. The last step fails if a claim is not
 verified or is refuted.
 
+## What a certificate guarantees
+
+When `lake build` accepts the certificate of an article,
+
+* every symbol is defined in the article before it is used, and every compiled
+  sentence has exactly one reading, which you can read (`--claims`, the web
+  reader),
+* the Lean statements are the readings of the very text in `article.tex` (its
+  contents are pinned by a hash),
+* every definition is well defined: no division by zero, no argument outside
+  its domain,
+* every verified claim is proved in Lean, using only the standard axioms,
+* every claim the text derives (a proof step, or a result whose proof
+  compiled) is proved from exactly what it rests on: the results it cites and
+  the earlier steps of its proof, plus general mathematics from mathlib.
+
+The report adds two things that a proof alone does not show: for a claim
+with hypotheses, whether they are shown to hold together (a statement about
+every `x` with `0<x<0` is true and says nothing, and so is a step of a proof
+under a case that cannot occur), and for a step of a proof,
+whether one fixed tactic closes it or it needed a longer Lean argument that the
+article does not print. A result with neither reservation is marked *derived*
+([What a verified claim does not say](reference.md#what-a-verified-claim-does-not-say)).
+
+The compiler that turns the article into Lean statements is run by Lean's
+evaluator, in about a second. `lake exe leanify audit Note/article.tex` has the
+kernel evaluate it as well, so that nothing but the kernel, mathlib and the
+grammar is trusted: run it before you submit
+([What is trusted, and the audit](pipeline.md#what-is-trusted-and-the-audit)).
+
+It does not check sentences the grammar does not read. Those are prose and are
+reported: a sentence of a theorem without a reading is a warning, because that
+part of the statement is not checked. Words the article does not define (a
+*probability measure*, the *Lebesgue measure*) mean what the vocabulary says
+([Vocabularies and models](vocabularies.md)). The readings themselves are
+fixed by the grammar, so read them once to make sure they say what you mean.
+
 ## When something does not work
 
-| You see | Do this |
-| --- | --- |
-| `… is not defined: sentence not checked` | Define the symbol earlier, or fix the typo. |
-| `unknown notation …` | The grammar does not read this command, and the article does not define it. Write the statement without it, or define it. |
-| `unknown noun: …`, `not read as a noun: "…"` | The statement introduces an object by a noun phrase that is not a notion of the article or of its vocabulary. Define the notion first ([Writing for Leanify](writing.md)), or use the field of the vocabulary that has it (the finding names the field). A noun that Leanify reads where it stands (`an integer`, `there is a constant`) is never named: if the statement has no such finding, something else in it is not read. |
-| `… is not checked: Leanify cannot read its statement; no reading for "trajectory", "approach"` | The statement has words that are in no form of [Writing for Leanify](writing.md), in no phrase of the vocabulary and in no name that the article defines. A word for an object or a property is a notion to define first (or a field to name); a word of the argument (`notice`, `want`) belongs outside the statement. A statement that names no word has known words in a wording that is not read. |
-| `… is not checked: Leanify cannot read its statement; a form reads it up to "The function $…$", and none reads it with "attains its minimum on" after that`, `…; no form reads its beginning "If the generating set of …"` | Every word of the statement is known, and its wording is no form of [Writing for Leanify](writing.md). The first names the longest beginning of the first unread sentence that is a sentence of a form that is read, and the words after it: the wording to change starts there, or is the way the two parts are joined. The second: no form reads how the sentence begins |
-| `nouns without a reading: polynomial, …` (last line of the check) | The article uses nouns of a subject that the vocabulary does not have. Name them in the preamble, `\usepackage[notions={polynomial}]{leanify}`: each is then a kind of object of which nothing is known, and results about it can be quoted from the literature ([Writing for Leanify](writing.md#notions-that-the-article-does-not-define)). |
-| `"positive integer" is read, but not the words after it ("with at least two divisors")` | The noun is known, and the words after it are not a modifier of the vocabulary. State them as a condition (`with $d(n)\ge2$`, `such that …`). |
-| `Theorem … is not checked`, `Lemma … is only partly checked` | Rephrase the sentences with a construction from [Writing for Leanify](writing.md). In a proof, prose is fine: it asserts nothing. |
-| `the proof of … is not read completely` | The result can be checked, but it is not derived from its printed proof. Rewrite the unread sentences of the proof (`--prose` lists them), or accept a proof by other means. |
-| the article is several files | `check` reads the files it inputs. For the certificate, `lake exe leanify flatten article.tex flat.tex` writes one file. |
-| `the article changed after …` or a stale pin | `lake exe leanify prepare article.tex --lean Compiled.lean`, then build; or `leanify certify article.tex`, which does both. |
-| a result is *argued*, not *derived* | A step of its proof is verified, but not by the standard tactic: the sentence skips more than a routine step. Add the intermediate step to the printed proof, or accept the longer Lean proof. |
-| `hypotheses: not shown to hold together` | Prove `satisfiedK` with values for the variables (`leanify_values 1 2`, or `exact ⟨1, by norm_num⟩` after `unfold satisfiableK`). If no values exist, the statement is true for an empty reason: fix its hypotheses. |
-| `unsolved goals` in `definedI` or `meaningfulK` | A term is not defined everywhere it is used. Restrict the domain, or give `definedness [h₁, …]` the facts it needs. It finds hypotheses (also inside `∃ z, …`, a hypothesis about another variable), numeric side conditions and signs that `positivity` proves, but not facts about your definitions, such as `A x y ≠ 0` for a mean `A`. |
-| `claim K is derived in the text from its citations, but its justification … uses …` | The proof uses a result the sentence does not cite. Cite it in the text. |
-| `linarith failed`, or any proof that will not close | Check the reading (`--claims`). If the claim is false, prove `refuteK`. |
-
-[From the `.tex` file to the certificate](pipeline.md) says what each stage
-does and what is trusted. Two research articles
-compiled this way are listed on the [home page](index.md#research-articles).
+[Troubleshooting](troubleshooting.md) lists the messages of the check and of the build,
+each with what to do. [From the `.tex` file to the certificate](pipeline.md) says what
+each stage does and what is trusted.
