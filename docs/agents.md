@@ -53,6 +53,15 @@ These hold in every step. A verified article is worth something only because of 
    and `Certified.lean`.
 6. **Report every edit.** The author signs the article. Hand back a diff and the reading
    of every result.
+7. **Keep the author's voice.** The edited article is still the author's article: a
+   reader who never runs Leanify must find every statement as natural as before. Make the
+   smallest edit that is read, and try the natural wordings first
+   ([Natural wording](#natural-wording)). A theorem cut into a list of bare
+   `Suppose that …` sentences, notation replaced by expanded formulas, or a natural
+   statement moved into a remark behind a formal one is a worse article, even if it is
+   verified. If only an unnatural wording is read, do not settle for it silently: keep the
+   author's wording next to it where you can, and report the form that was not read
+   (step 8), so that the grammar can learn it.
 
 ## 0. Install
 
@@ -100,6 +109,35 @@ read, with examples. Prefer, in this order:
    meaning, and a step that needs what it means cannot be proved
    ([Notions that the article does not define](writing.md#notions-that-the-article-does-not-define)).
 
+### Natural wording
+
+Before you accept an edit of a result, read the result aloud. Then try, in this order:
+
+* **The author's sentence, unchanged.** Leanify may read it as it is. Check the reading
+  (`--claims`): a hypothesis of the sentence before can stay in force, so that
+  `If $C$ is increasing, then … . Similarly, if $C$ is decreasing, then …` is read with
+  both hypotheses in the second claim. Then the fix is a subject of its own
+  (`Similarly, every decreasing $C$ satisfies …`), not a new theorem.
+* **Connectives, not repetition.** A second and third hypothesis read as
+  `Suppose further that …`, `Suppose moreover that …`, `Suppose in addition that …`
+  ([Hypotheses](writing.md#hypotheses-assumptions-cases-contradictions)). Several values in one sentence stay separate claims
+  (`Hence $a=1$, $b=2$ and $c=3$.`). A word that starts a new case (`Finally, suppose …`,
+  `Assume now …`, `instead`, `on the other hand`) replaces the last assumption: do not
+  use it for one more hypothesis.
+* **The natural statement first, then the form that is read.** `…, that is, …` keeps the
+  author's words and adds the precise ones after them:
+  `Let $X\sim F$ and $Z\sim G$ be independent, that is, let $H$ be a distribution function
+  with $H(x,z)=F(x)G(z)$ for all $x,z$.` The same holds for a displayed formula followed
+  by `that is,` and the display that is read. Compare the reading before and after: it
+  must be that of the formal part alone.
+* **Only then a rewrite**, and the shortest one. Keep the notation of the article
+  (`for a.e. $u$`, `$g_+$`, `$X\sim F$`) wherever a sentence around it is still read.
+
+After a wording edit of an article that is already proved, the readings must not change:
+compare `leanify check ARTICLE.tex --json` before and after (the readings, premises and
+definitions, not the line numbers). One hypothesis `$A$ and $B$` is not two hypotheses
+`$A$`, `$B$` for the proofs, even though it says the same.
+
 `leanify_suggest.py` can propose rewrites with a model and keeps only those that read
 ([reference](reference.md#leanify_suggestpy)). Check each one against rule 2.
 
@@ -112,8 +150,9 @@ leanify fields ARTICLE.tex
 prints the line for the preamble (`\usepackage[vocab={…}]{leanify}`).
 
 **Done when** `leanify check ARTICLE.tex --prose` has no warning in a result or a
-definition, every proof is read completely (`complete proofs: n of n`), and you have
-compared every reading of `--claims` with its sentence.
+definition, every proof is read completely (`complete proofs: n of n`), you have
+compared every reading of `--claims` with its sentence, and you have read every edited
+result once more as its reader will (rule 7).
 
 ## 3. Make the Lean project
 
@@ -195,6 +234,8 @@ Give the author:
 * what the certificate assumes: the words without a meaning (`not defined here`) and the
   quoted results, from `ARTICLE.leanify.md`;
 * every claim that is false as read, with its values;
+* every natural wording that was not read and that you replaced, with the sentence as the
+  author wrote it (these are gaps of the grammar, and worth an issue);
 * every step that is an argument and that the author accepted.
 
 With `\usepackage[status]{leanify}`, the margin of the PDF marks each result.
