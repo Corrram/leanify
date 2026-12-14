@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {sourcePin, mathRegions, markSentences, sentenceStatus, validateReport, renderCompiledArticle, renderCompiledReader, inspectorData, coverage, readingLines, renderReading} from '../reader/reader.mjs';
+import {sourcePin, mathRegions, markSentences, sentenceStatus, validateReport, renderCompiledArticle, renderCompiledReader, inspectorData, coverage, levels, readingLines, renderReading} from '../reader/reader.mjs';
 
 const source = String.raw`\title{A compiled note}
 \author{A mathematician}
@@ -254,4 +254,32 @@ body
     assert.match(html, /\\begin\{myenv\}/);
     assert.deepEqual([...new Set(lenient.skipped)].sort(), ['\\mycommand', 'environment myenv']);
   } finally { lenient(false); }
+});
+
+test('the two levels: the results first, and a sentence that is not read outside a statement is a note', () => {
+  const page = r => renderCompiledReader({title: 'Note', source, report: r, assets: {styles: [], script: 'reader.js'}});
+  const bar = html => html.match(/<header class="lm-bar">.*?<\/header>/s)[0];
+  // every claim of the theorem is proved, and its proof is derived from its step
+  const all = report();
+  assert.deepEqual(levels(all), {results: 1, verified: 1, proofs: 1, derived: 1, unread: {statements: 0, elsewhere: 0}});
+  assert.match(bar(page(all)), /<a class="lm-results lm-results-verified" href="#lm-summary"[^>]*>1 of 1 result verified<\/a>/);
+  assert.match(page(all), /<ul class="lm-levels"><li><strong>Results:<\/strong> 1 of 1 verified\. .*?<li><strong>Printed proofs:<\/strong> 1 of 1 derived sentence by sentence\./);
+  // a sentence of the proof that is not read: the theorem stays verified, and the bar notes it without an alert
+  const inProof = report();
+  inProof.sentences[2] = {...inProof.sentences[2], outcome: 'failed', claims: [], message: 'unknown notation'};
+  inProof.claims = [{...inProof.claims[0], premises: [], status: 'companion'}];
+  inProof.verified = [0];
+  assert.deepEqual(levels(inProof), {results: 1, verified: 1, proofs: 1, derived: 0, unread: {statements: 0, elsewhere: 1}});
+  assert.match(bar(page(inProof)), /1 of 1 result verified<\/a><span class="lm-alerts"><button type="button" class="lm-alert lm-failed lm-quiet" data-step="failed"[^>]*>.*?<\/span>1 sentence not read</);
+  assert.match(page(inProof), /<strong>Printed proofs:<\/strong> 0 of 1 derived sentence by sentence; 1 sentence of the proofs, examples and running text is not read\./);
+  // a sentence of the statement that is not read: the theorem is not verified, and the alert stays
+  const inStatement = report();
+  inStatement.sentences[1] = {...inStatement.sentences[1], outcome: 'failed', claims: [], message: 'unknown notation'};
+  inStatement.sentences[2] = {...inStatement.sentences[2], claims: []};
+  inStatement.claims = [];
+  inStatement.verified = [];
+  assert.deepEqual(levels(inStatement).unread, {statements: 1, elsewhere: 0});
+  const html = bar(page(inStatement));
+  assert.match(html, /class="lm-alert lm-failed" data-step="failed"[^>]*>.*?<\/span>1 not compiled</);
+  assert(!html.includes('lm-results') && !html.includes('lm-quiet'));
 });

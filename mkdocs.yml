@@ -20,6 +20,7 @@ nav:
   - Quick start: quickstart.md
   - Tutorial: getting-started.md
   - Live demo: demo.md
+  - A research article, before and after: case-study.md
   - For AI agents: agents.md
   - Libraries: libraries.md
   - Guide:
@@ -95,6 +96,8 @@ markdown_extensions:
       anchor_linenums: true
   - pymdownx.inlinehilite
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
   - pymdownx.emoji:
       emoji_index: !!python/name:material.extensions.emoji.twemoji
       emoji_generator: !!python/name:material.extensions.emoji.to_svg

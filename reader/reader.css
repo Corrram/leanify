@@ -35,6 +35,11 @@ body.lm-compiled { background: var(--lm-bg); color: var(--lm-fg); margin: 0; }
 .lm-alert { font: 600 .8rem/1 system-ui, sans-serif; padding: 5px 10px 5px 7px; border: 1px solid var(--lm-line); border-radius: 999px; background: var(--lm-panel); color: var(--lm-fg); cursor: pointer; white-space: nowrap; }
 .lm-alert.lm-refuted { border-color: var(--lm-refuted); } .lm-alert.lm-failed { border-color: var(--lm-failed); } .lm-alert.lm-unverified { border-color: var(--lm-unverified); }
 .lm-alert:hover { background: var(--lm-hover); }
+.lm-alert.lm-quiet { border-color: var(--lm-line); font-weight: 400; color: var(--lm-muted, inherit); }
+.lm-results { font: 600 .8rem/1 system-ui, sans-serif; padding: 5px 10px; border: 1px solid var(--lm-line); border-radius: 999px; background: var(--lm-panel); color: var(--lm-fg); white-space: nowrap; text-decoration: none; flex: none; }
+.lm-results-verified { border-color: var(--lm-text); }
+.lm-levels { margin: 6px 0 10px; padding-left: 15px; font-size: .88rem; line-height: 1.5; list-style: none; }
+.lm-levels li + li { margin-top: 4px; }
 .lm-alert .lm-dot { cursor: inherit; }
 .lm-kicker { text-transform: uppercase; letter-spacing: .06em; font-size: .75rem; color: var(--lm-muted); margin: 0 0 4px; }
 /* "All markers" heads the group; the box of each status sits under it, indented */
