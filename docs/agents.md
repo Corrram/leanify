@@ -4,6 +4,19 @@ This page is the protocol for an agent that is asked to make a LaTeX article ful
 verified with Leanify. Follow the steps in order. Each step ends with a check that says
 when it is done.
 
+The work has two levels, and the first comes first:
+
+1. **Verified results.** Every result and definition of the article is read completely,
+   and every claim of a result is proved in Lean. This is what a reader of the article
+   needs: what it states is true as stated.
+2. **Derived proofs.** In addition every printed proof is read, and every result is
+   proved from the steps of its proof, sentence by sentence.
+
+Reach the first level for the whole article before you start the second. Hand back an
+article of the first level rather than one whose proofs were rewritten until they are
+read: the second level is worth what it costs only where the proofs stay the author's
+(rule 7). [What "fully verified" means](#what-fully-verified-means) defines both.
+
 Give your agent one line, in the folder of your article:
 
 ```text
@@ -149,10 +162,13 @@ leanify fields ARTICLE.tex
 
 prints the line for the preamble (`\usepackage[vocab={…}]{leanify}`).
 
-**Done when** `leanify check ARTICLE.tex --prose` has no warning in a result or a
-definition, every proof is read completely (`complete proofs: n of n`), you have
-compared every reading of `--claims` with its sentence, and you have read every edited
-result once more as its reader will (rule 7).
+**Done when**, for the first level, `leanify check ARTICLE.tex --prose` has no warning
+in a result or a definition, you have compared every reading of `--claims` with its
+sentence, and you have read every edited result once more as its reader will (rule 7).
+For the second level, every proof is read completely as well (`complete proofs: n of n`).
+A sentence of a proof that is read only in a wording the author would not write stays as
+it is: its result then stays at the first level, and the sentence goes on the list of
+step 8.
 
 ## 3. Make the Lean project
 
@@ -186,9 +202,16 @@ stopped. To prove by hand, edit `Proofs.lean`:
 
 [Tactics](reference.md#tactics) lists them all.
 
-**Done when** no stub ends in `sorry`.
+A result whose proof is not read has no steps to be proved from: its `proofK` proves the
+statement on its own, by any Lean proof. The report then says *proved in Lean, as read
+from the text*, and the result is verified at the first level.
+
+**Done when** no stub ends in `sorry`. With this the first level is reached: every
+result is verified. Check it with step 6 before you go on.
 
 ## 5. Make every step standard
+
+This step is for the second level, and for the results whose proof is read.
 
 A step is *standard* if `leanify_step` closes it, and an *argument* if it needed a longer
 Lean proof that the article does not print. A result is *derived* only if all its steps
@@ -212,7 +235,9 @@ python lean/.lake/packages/leanify/scripts/leanify_status.py ARTICLE.tex
 says, in the author's words, what is proved, what is false as read, and what is left,
 each with its line and sentence.
 
-**Done when** it exits with 0 and `ARTICLE.leanify.md` marks every result *derived*.
+**Done when** it exits with 0: no claim is false as read, and none is left without a
+proof (the first level). For the second level, `ARTICLE.leanify.md` marks every result
+*derived*. Say in step 8 which level each result has.
 
 ## 7. Audit
 
@@ -229,6 +254,8 @@ trusted either. It takes minutes and several GB of memory.
 
 Give the author:
 
+* the level that is reached: how many results are verified, and how many of their
+  proofs are derived;
 * the diff of the article, edit by edit, with the reason for each;
 * the reading of every result (`leanify check ARTICLE.tex --claims`);
 * what the certificate assumes: the words without a meaning (`not defined here`) and the
@@ -242,9 +269,20 @@ With `\usepackage[status]{leanify}`, the margin of the PDF marks each result.
 
 ## What "fully verified" means
 
-Every result of the article is *derived*: each of its sentences and of its proof is read,
-every claim is proved by the kernel from exactly what it cites, every step is standard,
-and the hypotheses of every claim hold together. The certificate uses the axioms
-`propext`, `Classical.choice` and `Quot.sound`, and the audit passes. What this
+An article has **verified results** (the first level) when every result and every
+definition is read completely, every claim of a result is proved by the kernel, and the
+hypotheses of every claim hold together. A claim may be proved from the steps of its
+printed proof or by a Lean proof of its own; the report says which. Sentences of proofs,
+examples and the running text may be unread: they are listed, and no result rests on
+them.
+
+An article is **fully verified** (the second level) when, in addition, every result is
+*derived*: each sentence of its proof is read, every claim is proved from exactly what
+it cites, and every step is standard.
+
+At both levels the certificate uses the axioms `propext`, `Classical.choice` and
+`Quot.sound`, and the audit passes. The reader of an article shows both: how many
+results are verified, and how many proofs are derived
+([an article of the first level](case-study.md)). What this
 guarantees, and what it does not, is in
 [What a certificate guarantees](getting-started.md#what-a-certificate-guarantees).

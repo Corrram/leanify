@@ -421,6 +421,40 @@ export function introText({sourceName = 'the article', guide = ''} = {}) {
 /** What a status that is still open is called in the bar and in the overview. */
 const openText = {refuted: 'false as stated', failed: 'not compiled', unverified: 'not verified'};
 
+/** The environments whose every sentence is a statement: one that is not read leaves the result partly read. */
+const statementEnvs = new Set(['theorem', 'lemma', 'proposition', 'corollary', 'definition']);
+
+/**
+ * The two levels of a certificate. First the results: an environment that states a claim
+ * (a theorem, and an example or a remark that asserts something) is *verified* when every
+ * claim of it is proved in Lean and, for a theorem, lemma, proposition or corollary, every
+ * sentence of the statement is read. Then the printed proofs: a proof is *derived* when
+ * its result is proved from the steps of the proof, sentence by sentence. `unread` counts
+ * the sentences that are not compiled by where they are: `statements` (in a theorem or a
+ * definition, where one puts the result in question) and `elsewhere` (proofs, examples and
+ * the running text, where it leaves the results as they are).
+ */
+export function levels(report) {
+  const proved = c => c.status === 'text' || c.status === 'companion';
+  const results = new Map();
+  for (const s of report.sentences) {
+    if (s.environment === 'text' || s.environment === 'proof') continue;
+    const r = results.get(s.env) ?? {environment: s.environment, claims: [], failed: 0};
+    r.claims.push(...(s.claims ?? []).map(k => report.claims[k]));
+    if (s.outcome === 'failed') r.failed++;
+    results.set(s.env, r);
+  }
+  const stated = [...results.values()].filter(r => r.claims.length);
+  const verified = stated.filter(r => r.claims.every(proved) && !(statementEnvs.has(r.environment) && r.failed));
+  const proofs = new Set(report.sentences.filter(s => s.environment === 'proof').map(s => s.env));
+  const derived = new Set(report.claims.filter(c => c.role === 'statement' && c.premises.length && proved(c))
+    .map(c => report.sentences[c.sentence].env));
+  const failed = report.sentences.filter(s => s.outcome === 'failed');
+  const statements = failed.filter(s => statementEnvs.has(s.environment)).length;
+  return {results: stated.length, verified: verified.length, proofs: proofs.size, derived: derived.size,
+    unread: {statements, elsewhere: failed.length - statements}};
+}
+
 /**
  * A complete reader page. `assets` gives the stylesheet and script URLs.
  *
@@ -467,7 +501,16 @@ export function renderCompiledReader({title, source, bibliography, report, confi
   // The sentences that are still open, at hand wherever the reader is: a button of the bar
   // for each status goes to the next one, and the overview lists them.
   const openStatuses = Object.keys(openText).filter(st => counts.has(st));
-  const alerts = openStatuses.map(st => `<button type="button" class="lm-alert lm-${st}" data-step="${st}" data-dir="1" title="Go to the next sentence: ${escape(statusText[st])}"><span class="lm-dot lm-${st}" aria-hidden="true"></span>${counts.get(st)} ${openText[st]}<span aria-hidden="true"> ›</span></button>`).join('');
+  // (a sentence that is not read in a proof, an example or the running text leaves every
+  // result as it is: the bar notes it, and keeps the alert for one inside a statement)
+  const lv = levels(report);
+  const quiet = st => st === 'failed' && !lv.unread.statements;
+  const alerts = openStatuses.map(st => `<button type="button" class="lm-alert lm-${st}${quiet(st) ? ' lm-quiet' : ''}" data-step="${st}" data-dir="1" title="Go to the next sentence: ${escape(statusText[st])}"><span class="lm-dot lm-${st}" aria-hidden="true"></span>${counts.get(st)} ${quiet(st) ? `sentence${counts.get(st) === 1 ? '' : 's'} not read` : openText[st]}<span aria-hidden="true"> ›</span></button>`).join('');
+  const allVerified = lv.results > 0 && lv.verified === lv.results;
+  const resultsPill = lv.results ? `<a class="lm-results${allVerified ? ' lm-results-verified' : ''}" href="#lm-summary" title="A result is verified when every claim of its statement is proved in Lean">${lv.verified} of ${lv.results} result${lv.results === 1 ? '' : 's'} verified</a>` : '';
+  const where = lv.unread.statements ? `${n(lv.unread.statements, 'sentence')} of a statement or definition ${lv.unread.statements === 1 ? 'is' : 'are'} not read` : '';
+  const levelLines = lv.results ? `<ul class="lm-levels"><li><strong>Results:</strong> ${lv.verified} of ${lv.results} verified${where ? ` (${where})` : ''}. Every claim of a verified result is proved in Lean.</li>` +
+    (lv.proofs ? `<li><strong>Printed proofs:</strong> ${lv.derived} of ${lv.proofs} derived sentence by sentence${lv.unread.elsewhere ? `; ${n(lv.unread.elsewhere, 'sentence')} of the proofs, examples and running text ${lv.unread.elsewhere === 1 ? 'is' : 'are'} not read` : ''}. A result whose proof is not derived is proved by a Lean proof of its own.</li>` : '') + '</ul>' : '';
   const most = 12;
   const openList = openStatuses.map(st => `<p class="lm-open-list"><strong>${openText[st].replace(/^./, ch => ch.toUpperCase())}:</strong> ${marks.get(st).slice(0, most).map(jump).join(' ')}${marks.get(st).length > most ? ` and ${marks.get(st).length - most} more` : ''}</p>`).join('');
   // the verdict in one sentence, then what is still open, then the numbers behind it
@@ -480,7 +523,7 @@ export function renderCompiledReader({title, source, bibliography, report, confi
     c.quoted && `${c.quoted} ${are(c.quoted)} quoted from the literature and assumed (${c.resting} of the proved claims rest on ${c.quoted === 1 ? 'it' : 'them'})`,
     c.unverified && `${c.unverified} ${are(c.unverified)} not verified yet`].filter(Boolean);
   const numbers = `${n(c.claims, 'claim')} and ${n(c.definitions, 'definition')}, read from ${c.compiled} of the ${n(c.sentences, 'sentence')}. ` +
-    (c.failed ? `${n(c.failed, 'sentence')} failed to compile. ` : '') +
+    (c.failed ? `${n(c.failed, 'sentence')} ${c.failed === 1 ? 'is' : 'are'} not read. ` : '') +
     (c.proseMath ? `${n(c.proseMath, 'sentence')} of the results and proofs ${are(c.proseMath)} prose that Leanify does not read yet.` : '');
   // What the page was made from, so that it can be tied to the files that Lean checks:
   // the Leanify and the Lean that certified, the commit of the repository and its day.
@@ -504,14 +547,14 @@ export function renderCompiledReader({title, source, bibliography, report, confi
 ${assets.icon ? `<link rel="icon" href="${escape(assets.icon)}" type="image/svg+xml">` : ''}${assets.styles.map(href => `<link rel="stylesheet" href="${escape(href)}">`).join('')}
 ${assets.proofs ? `<script defer src="${escape(assets.proofs)}"></script>` : ''}<script defer src="${escape(assets.script)}"></script></head>
 <body class="lm-compiled"><a class="lm-skip" href="#lm-article">Skip to article</a>
-<header class="lm-bar">${brand}<span class="lm-title">${escape(title)}</span>${alerts ? `<span class="lm-alerts">${alerts}</span>` : ''}
+<header class="lm-bar">${brand}<span class="lm-title">${escape(title)}</span>${resultsPill}${alerts ? `<span class="lm-alerts">${alerts}</span>` : ''}
 <nav class="lm-links">${links.map(l => `<a href="${escape(l.href)}">${escape(l.label)}</a>`).join('')}</nav></header>
 <div class="lm-layout"><main id="lm-article" tabindex="-1">
 ${body}</main>
 <aside class="lm-side" aria-label="What Lean checked">
 <section class="lm-overview" id="lm-summary"><p class="lm-kicker">Single source · compiled by the Lean kernel</p>
 <p class="lm-verdict${c.refuted ? ' lm-verdict-refuted' : proven === c.claims && c.claims ? ' lm-verdict-proved' : ''}"><strong>${verdict}</strong>${open.length ? ` ${open.join(', ').replace(/^./, ch => ch.toUpperCase())}.` : ''}</p>
-<p class="lm-small lm-what"><a href="${leanifyURL}">Leanify</a> compiles the LaTeX source of an article to Lean statements, and Lean checks a proof of each of them. <a href="${leanifyURL}">What is Leanify?</a></p>
+${levelLines}<p class="lm-small lm-what"><a href="${leanifyURL}">Leanify</a> compiles the LaTeX source of an article to Lean statements, and Lean checks a proof of each of them. <a href="${leanifyURL}">What is Leanify?</a></p>
 <p class="lm-small lm-numbers">${numbers}</p>
 ${openList}<fieldset class="lm-legend">${legend}</fieldset>
 ${perSentence}<p class="lm-small lm-hint">Select a marker <span class="lm-dot lm-companion" aria-hidden="true"></span> at the start of a sentence to see what Lean checked for it, or the <strong>Lean</strong> button of a result for its statement and proof.</p>
