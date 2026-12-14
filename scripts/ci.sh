@@ -122,28 +122,52 @@ audit_mem_gb() { local g=$(( ($(mem_gb) - 2) / $(audit_jobs) )); [ "$g" -ge 1 ] 
 # (a hosted runner that swaps loses its connection: the job fails with exit code 143 and no
 # message of its own). Such an audit has not failed: the kernel refuted nothing, the machine
 # is too small for it. It is marked $2.toobig, not $2.failed (see `audit`).
+#
+# The memory of the audit's own processes is not all that it takes, and it can grow faster
+# than it is read: a job on a hosted runner ended with exit code 143 three minutes in, with
+# both audits under their limit. So an audit that has more than half of its limit is also
+# stopped when the machine has less than AUDIT_FREE_MB (1024) of memory left; that is not
+# remembered in the cache, since the other audit may have been the cause. Its name is printed when it starts, so that the log
+# of a job that is killed says which audits were running. With $3, the file of the audit in
+# the cache, the outcome is recorded at once ($3: passed, $3.overN: stopped at N GB), so
+# that a job that is killed later keeps it.
 audit_one() {
-  local a=$1 log=$2 start=$SECONDS peak=0 rss pid limit=$(( ${AUDIT_MEM_GB:-8} * 1048576 ))
+  local a=$1 log=$2 mark=${3:-} start=$SECONDS peak=0 rss free pid limit=$(( ${AUDIT_MEM_GB:-8} * 1048576 ))
+  echo "started: $a"
   if [ "$(uname -s)" = Linux ] && command -v setsid > /dev/null; then
     # (`-w`: waits for the audit, also where setsid has to start it as a new process)
     setsid -w "$LEANIFY" audit "$a" > "$log" 2>&1 &
     pid=$!
     while kill -0 "$pid" 2> /dev/null; do
-      rss=$(ps -o rss= --sid "$pid" 2> /dev/null | awk '{s += $1} END {print s + 0}')
+      # (`|| true`: an audit that has just ended has no processes, `ps` fails, and with
+      # `pipefail` this function would end here, before it marks a failed audit)
+      rss=$({ ps -o rss= --sid "$pid" 2> /dev/null || true; } | awk '{s += $1} END {print s + 0}')
       [ "$rss" -le "$peak" ] || peak=$rss
-      if [ "$rss" -gt "$limit" ]; then
+      free=$(awk '/MemAvailable/ {print int($2 / 1024)}' /proc/meminfo 2> /dev/null); free=${free:-1000000}
+      if [ "$rss" -gt "$limit" ] || { [ "$free" -lt "${AUDIT_FREE_MB:-1024}" ] && [ "$rss" -gt $((limit / 2)) ]; }; then
         kill -9 -- "-$pid" 2> /dev/null || true
-        echo "leanify audit: stopped after $((SECONDS - start)) s: it needs more than ${AUDIT_MEM_GB} GB of memory" >> "$log"
+        if [ "$rss" -gt "$limit" ]; then
+          echo "leanify audit: stopped after $((SECONDS - start)) s: it needs more than ${AUDIT_MEM_GB} GB of memory" >> "$log"
+        else
+          echo "leanify audit: stopped after $((SECONDS - start)) s at $((rss / 1024)) MB: the machine has $free MB of memory left" >> "$log"
+          touch "$log.lowmem"
+        fi
         touch "$log.toobig"
         break
       fi
-      sleep 2
+      sleep 1
     done
     wait "$pid" 2> /dev/null || [ -e "$log.toobig" ] || touch "$log.failed"
   else
     "$LEANIFY" audit "$a" > "$log" 2>&1 || touch "$log.failed"
   fi
   echo "$a $((SECONDS - start)) $((peak / 1024))" > "$log.cost"
+  if [ -n "$mark" ]; then
+    mkdir -p "$(dirname "$mark")"
+    if [ -e "$log.lowmem" ]; then :
+    elif [ -e "$log.toobig" ]; then echo "$a" > "$mark.over${AUDIT_MEM_GB:-8}"
+    elif [ ! -e "$log.failed" ]; then echo "$a" > "$mark"; fi
+  fi
 }
 
 # The key of the audit of each article of the part: a hash of everything the audit reads,
@@ -487,7 +511,7 @@ audit() {
     fi
     throttle
     if [ "$SECONDS" -ge "$deadline" ]; then left=$((left + 1)); echo "not started, out of time: $a"; continue; fi
-    audit_one "$a" "$out/${a//\//_}" &
+    audit_one "$a" "$out/${a//\//_}" "${AUDIT_CACHE:+$AUDIT_CACHE/$key}" &
   done <<< "$list"
   wait || true
   [ -z "${AUDIT_CACHE:-}" ] || mkdir -p "$AUDIT_CACHE"
@@ -497,11 +521,11 @@ audit() {
     [ ! -e "$log.cost" ] || cost=$(awk '{ if ($3 > 0) printf "%d s, %.1f GB", $2, $3 / 1024; else printf "%d s", $2 }' "$log.cost")
     if [ -e "$log.failed" ]; then tail -20 "$log"; echo "FAILED: the audit of $a ($cost)" >&2; bad=1
     elif [ -e "$log.toobig" ]; then
-      big=$((big + 1)); echo "left to a machine with more memory: $a (stopped at $cost; more than $AUDIT_MEM_GB GB)"
-      [ -z "${AUDIT_CACHE:-}" ] || echo "$a" > "$AUDIT_CACHE/$key.over$AUDIT_MEM_GB"
+      big=$((big + 1))
+      if [ -e "$log.lowmem" ]; then echo "left to a machine with more memory: $a (stopped at $cost; the machine was out of memory)"
+      else echo "left to a machine with more memory: $a (stopped at $cost; more than $AUDIT_MEM_GB GB)"; fi
     elif [ -e "$log" ]; then
       echo "ok   $a ($cost)"
-      [ -z "${AUDIT_CACHE:-}" ] || echo "$a" > "$AUDIT_CACHE/$key"
     fi
     # (with the memory only where it was measured)
     if [ -n "${AUDIT_COSTS:-}" ] && [ -e "$log.cost" ]; then awk '$3 > 0' "$log.cost" >> "$AUDIT_COSTS"; fi
