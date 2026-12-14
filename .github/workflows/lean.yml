@@ -138,7 +138,10 @@ jobs:
   # that needs more is stopped with a message, and a pull request leaves out the audits that
   # `tests/audit-costs.txt` says need more. The repository variable AUDIT_RUNNER names a larger
   # runner for the audit (a self-hosted one, or a hosted one with more memory); without it the
-  # audit runs on `ubuntu-latest`. A run starts no audit after four hours (`AUDIT_MINUTES`), so
+  # audit runs on `ubuntu-latest`, where an audit that does not fit is not a failure: the job
+  # names it, warns in the summary of the run, and remembers it, and those articles are not
+  # audited until a larger runner is named. With AUDIT_RUNNER every audit has to fit
+  # (`AUDIT_ALL`). A run starts no audit after four hours (`AUDIT_MINUTES`), so
   # that the job keeps what passed; the next run audits the rest. The time and memory of every
   # audit are kept as the artifact `audit-costs-K`, for `tests/audit-costs.txt`.
   audit:
@@ -168,6 +171,7 @@ jobs:
           AUDIT_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
           AUDIT_MINUTES: '240'
           AUDIT_COSTS: audit-costs.txt
+          AUDIT_ALL: ${{ vars.AUDIT_RUNNER && '1' || '' }}
         run: SHARD=${{ matrix.part }}/9 AUDIT_CACHE=.audit-cache bash scripts/ci.sh audit
       - name: The time and memory of the audits
         if: always()

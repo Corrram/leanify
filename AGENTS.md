@@ -401,8 +401,11 @@ pull request leaves it to the full audit.
 CI plans the audits by their measured costs (`tests/audit-costs.txt`, the artifact
 `audit-costs-K` of each audit job), stops an audit that needs more than its share of the
 runner's memory with a message (`audit_one` of `scripts/ci.sh`), and leaves out of the sample
-of a pull request the audits that need more. The repository variable `AUDIT_RUNNER` names a
-larger runner for the audit job.
+of a pull request the audits that need more. A stopped audit is not a failure of the
+article: on the default hosted runner the job names it, warns in the summary of the run,
+and does not start it again while its sources stay the same, so a green audit there covers
+only the articles that fit. The repository variable `AUDIT_RUNNER` names a larger runner for
+the audit job; there every audit has to fit (`AUDIT_ALL=1`).
 
 Write documentation and messages in plain, short sentences. Commit locally; the
 maintainer pushes.

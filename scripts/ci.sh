@@ -7,7 +7,8 @@
 # article alone (CI on a pull request; on `main`, every night and on demand, all of them),
 # without the articles whose audit needs more memory than one audit may have (`AUDIT_MEM_GB`,
 # from `tests/audit-costs.txt`). `AUDIT_MINUTES=M` starts no audit after M minutes, and
-# `AUDIT_COSTS=FILE` writes the time and memory of each audit to FILE.
+# `AUDIT_COSTS=FILE` writes the time and memory of each audit to FILE. An audit that is
+# stopped for its memory is named and left to a larger machine; `AUDIT_ALL=1` makes it fail.
 # `BUILD_SAMPLE=N` builds every N-th article of the Mathlib ledger (`tests/Gap*`) and every
 # other article (CI on a pull request; on `main` and on demand, all of them). `BUILD_SHARD=K/N`
 # builds one part of these (CI builds them in two jobs side by side).
@@ -105,19 +106,22 @@ articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$
 articles_by_cost() { articles | costs | sort -k1,1nr -k3,3 | cut -d' ' -f3; }
 
 # The memory of this machine in GB, and the memory that one audit may have: all of it, less
-# 1 GB, shared by the audits that run at a time (AUDIT_JOBS, else one for every 7 GB).
+# 2 GB for the system and Lake (with 1 GB, two audits at their limit took a hosted runner of
+# 15 GB out of memory, and the job lost its runner), shared by the audits that run at a time
+# (AUDIT_JOBS, else one for every 7 GB).
 mem_gb() { awk '/MemTotal/ {print int($2 / 1048576)}' /proc/meminfo 2>/dev/null || echo 8; }
 audit_jobs() {
   local byMem=$(( $(mem_gb) / 7 )); [ "$byMem" -ge 1 ] || byMem=1
   echo "${AUDIT_JOBS:-$(( JOBS < byMem ? JOBS : byMem ))}"
 }
-audit_mem_gb() { local g=$(( ($(mem_gb) - 1) / $(audit_jobs) )); [ "$g" -ge 1 ] || g=1; echo "$g"; }
+audit_mem_gb() { local g=$(( ($(mem_gb) - 2) / $(audit_jobs) )); [ "$g" -ge 1 ] || g=1; echo "$g"; }
 
 # The audit of one article, with its log in $2: its time and the peak memory of its processes
 # go to $2.cost. Where the processes can be watched (Linux), an audit that needs more than
 # AUDIT_MEM_GB is stopped with a message, so that the machine does not run out of memory
 # (a hosted runner that swaps loses its connection: the job fails with exit code 143 and no
-# message of its own).
+# message of its own). Such an audit has not failed: the kernel refuted nothing, the machine
+# is too small for it. It is marked $2.toobig, not $2.failed (see `audit`).
 audit_one() {
   local a=$1 log=$2 start=$SECONDS peak=0 rss pid limit=$(( ${AUDIT_MEM_GB:-8} * 1048576 ))
   if [ "$(uname -s)" = Linux ] && command -v setsid > /dev/null; then
@@ -130,12 +134,12 @@ audit_one() {
       if [ "$rss" -gt "$limit" ]; then
         kill -9 -- "-$pid" 2> /dev/null || true
         echo "leanify audit: stopped after $((SECONDS - start)) s: it needs more than ${AUDIT_MEM_GB} GB of memory" >> "$log"
-        touch "$log.failed"
+        touch "$log.toobig"
         break
       fi
       sleep 2
     done
-    wait "$pid" 2> /dev/null || touch "$log.failed"
+    wait "$pid" 2> /dev/null || [ -e "$log.toobig" ] || touch "$log.failed"
   else
     "$LEANIFY" audit "$a" > "$log" 2>&1 || touch "$log.failed"
   fi
@@ -467,11 +471,20 @@ audit() {
   # that it passed. A failed audit records nothing. With AUDIT_MINUTES, no audit is started
   # after so many minutes: the job ends in its time, keeps what passed, and the next run
   # audits the rest.
-  local list key skipped=0 left=0 deadline=$(( SECONDS + ${AUDIT_MINUTES:-100000} * 60 ))
+  #
+  # An audit that needs more memory than one audit may have here is stopped (`audit_one`).
+  # That is not a failure of the article: it is left to a machine with more memory, named in
+  # the summary, and the file KEY.overN of the cache (N the GB it had) keeps the next run from
+  # starting it again for half a minute each, as long as its sources and N stay the same.
+  # With AUDIT_ALL=1, on a machine that is meant to hold every audit, it fails the audit.
+  local list key skipped=0 left=0 big=0 deadline=$(( SECONDS + ${AUDIT_MINUTES:-100000} * 60 ))
   list=$(audit_keys $(articles_by_cost | sample | shard) | tr -d '\r')  # (Python on Windows ends lines with \r\n)
   while read -r key a; do
     [ -n "$a" ] || continue
     if [ -n "${AUDIT_CACHE:-}" ] && [ -e "$AUDIT_CACHE/$key" ]; then skipped=$((skipped + 1)); continue; fi
+    if [ -n "${AUDIT_CACHE:-}" ] && [ -z "${AUDIT_ALL:-}" ] && [ -e "$AUDIT_CACHE/$key.over$AUDIT_MEM_GB" ]; then
+      big=$((big + 1)); echo "left to a machine with more memory, as before: $a (more than $AUDIT_MEM_GB GB)"; continue
+    fi
     throttle
     if [ "$SECONDS" -ge "$deadline" ]; then left=$((left + 1)); echo "not started, out of time: $a"; continue; fi
     audit_one "$a" "$out/${a//\//_}" &
@@ -483,6 +496,9 @@ audit() {
     local log="$out/${a//\//_}" cost=""
     [ ! -e "$log.cost" ] || cost=$(awk '{ if ($3 > 0) printf "%d s, %.1f GB", $2, $3 / 1024; else printf "%d s", $2 }' "$log.cost")
     if [ -e "$log.failed" ]; then tail -20 "$log"; echo "FAILED: the audit of $a ($cost)" >&2; bad=1
+    elif [ -e "$log.toobig" ]; then
+      big=$((big + 1)); echo "left to a machine with more memory: $a (stopped at $cost; more than $AUDIT_MEM_GB GB)"
+      [ -z "${AUDIT_CACHE:-}" ] || echo "$a" > "$AUDIT_CACHE/$key.over$AUDIT_MEM_GB"
     elif [ -e "$log" ]; then
       echo "ok   $a ($cost)"
       [ -z "${AUDIT_CACHE:-}" ] || echo "$a" > "$AUDIT_CACHE/$key"
@@ -492,7 +508,13 @@ audit() {
   done <<< "$list"
   echo "audits skipped, passed before with the same sources: $skipped"
   [ "$left" = 0 ] || echo "audits left for the next run (AUDIT_MINUTES=${AUDIT_MINUTES:-}): $left"
+  if [ "$big" != 0 ]; then
+    echo "audits not run, they need more than $AUDIT_MEM_GB GB each: $big"
+    # (in the summary of the run: these articles are not audited by this job)
+    [ -z "${GITHUB_ACTIONS:-}" ] || echo "::warning title=Audits left to a machine with more memory::$big articles of this part need more than $AUDIT_MEM_GB GB each and were not audited here (the repository variable AUDIT_RUNNER names a larger runner)."
+  fi
   [ $bad = 0 ] || fail "the kernel did not confirm the compilation of an article"
+  [ "$big" = 0 ] || [ -z "${AUDIT_ALL:-}" ] || fail "$big audits need more than $AUDIT_MEM_GB GB each, and AUDIT_ALL asks for every audit"
   endgroup
 }
 
