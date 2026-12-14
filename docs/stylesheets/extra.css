@@ -30,7 +30,11 @@
 .md-typeset .pr-prompt button { flex: none; min-width: 10.6rem; padding: .6rem 1.1rem; font: 700 .76rem var(--md-text-font-family); color: #fff; background: var(--md-primary-fg-color); cursor: pointer; transition: background-color .15s; }
 .md-typeset .pr-prompt button:hover, .md-typeset .pr-prompt button:focus-visible { background: var(--md-primary-fg-color--light); }
 .md-typeset .pr-prompt button:focus-visible { outline: 2px solid var(--md-accent-fg-color); outline-offset: -4px; }
-.pr-hero .pr-prompt-note { margin: 0; font-size: .72rem; color: var(--md-default-fg-color--light); }
+.md-typeset .pr-note { margin: .5rem 0 0; max-width: 44rem; font-size: .72rem; color: var(--md-default-fg-color--light); }
+.pr-hero .pr-tag { margin: 0 0 .9rem; font-size: 1.05rem; font-weight: 600; color: var(--md-accent-fg-color); }
+/* (the second button of the hero: in the dark scheme the primary colour is as dark as the page) */
+[data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary) { color: var(--md-accent-fg-color); border-color: currentColor; }
+[data-md-color-scheme="slate"] .md-typeset .md-button:not(.md-button--primary):is(:hover, :focus) { color: var(--md-primary-bg-color); border-color: var(--md-accent-fg-color); }
 @media (max-width: 600px) { .pr-prompt { flex-direction: column; } }
 .pr-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; align-items: start; }
 .pr-pair > div > p:first-child { margin: 0 0 .3rem; font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; color: var(--md-default-fg-color--light); }
