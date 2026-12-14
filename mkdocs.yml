@@ -19,8 +19,9 @@ nav:
   - Home: index.md
   - Quick start: quickstart.md
   - Tutorial: getting-started.md
-  - Live demo: demo.md
-  - A research article, before and after: case-study.md
+  - Demo:
+      - Live demo: demo.md
+      - A research article, before and after: case-study.md
   - For AI agents: agents.md
   - Libraries: libraries.md
   - Guide:
@@ -31,12 +32,13 @@ nav:
       - Commands and files: reference.md
       - From the .tex file to the certificate: pipeline.md
       - Glossary of the vocabulary: glossary.md
-  - Status and roadmap: roadmap.md
-  - Closing the gap to Mathlib: mathlib-coverage.md
-  - The Mathlib ledger: mathlib-gap.md
-  - Types with structure in the core: structures-design.md
-  - "Types built from types: a proposal": types-from-types.md
-  - "Plan: fewer sentences read as prose": prose-plan.md
+  - Project:
+      - Status and roadmap: roadmap.md
+      - Closing the gap to Mathlib: mathlib-coverage.md
+      - The Mathlib ledger: mathlib-gap.md
+      - Types with structure in the core: structures-design.md
+      - "Types built from types: a proposal": types-from-types.md
+      - "Plan: fewer sentences read as prose": prose-plan.md
 
 theme:
   name: material
@@ -64,6 +66,8 @@ theme:
         icon: material/weather-sunny
         name: Light mode
   features:
+    # (the tabs are the menu of the home page, which hides the sidebar)
+    - navigation.tabs
     - navigation.sections
     - navigation.top
     - navigation.footer
