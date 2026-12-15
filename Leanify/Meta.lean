@@ -24,9 +24,11 @@ The audit takes minutes and is meant for CI and for a final check, not for writi
 In the audit, the assembly (the compilation of the sentences) is certified in chunks of
 sentences: `Foo.run{i} : compileAll Foo.envs Foo.cstate{i} Foo.sents{i} = Foo.cstate{i+1}`.
 Each chunk is an independent kernel computation. The chunks start from the vocabulary as a
-literal, `Foo.vocabValue`, which the kernel checks once against `Foo.vocab`,
-field by field (`Foo.vocabEq`): the kernel keeps nothing from one step to the next, and would otherwise
-evaluate the vocabulary again in every chunk. -/
+literal, `Foo.vocabValue`, which the kernel checks once against `Foo.vocab` (`Foo.vocabEq`):
+the kernel keeps nothing from one step to the next, and would otherwise evaluate the vocabulary
+again in every chunk. It is checked field by field and long lists in parts (`kernelFields`,
+`kernelList`), and a vocabulary of fields in the stages of `Vocab.prepare`, each from the literal
+of the stage before. -/
 namespace Leanify
 open Lean Elab Term Meta Command
 

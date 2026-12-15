@@ -460,7 +460,7 @@ def GenericPart.append (P Q : GenericPart) : GenericPart :=
 
 /-- The entries written for every type in the parts in which the reading looks for them: those
 written for one type, for two, for three, and for four or more (without methods), and those about
-each of the type constructors of two types (`TyCon.pairs`, `Vocab.pairEntries`). A reading at two
+each of the type constructors of two types (`TyCon.pairs`). A reading at two
 types looks only at the entries written for two. -/
 structure GenericParts where
   one : GenericPart := {}
