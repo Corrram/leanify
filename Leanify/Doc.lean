@@ -422,36 +422,58 @@ def splitSegs (segs : List (List MTok)) (u : List MTok) : Option (List (List MTo
 /-- The ending of an ordinal after a formula (`$n$th`, also written `$n$-th`). -/
 def ordinalSuffix (w : Codes) : Bool := w == w!"th" || w == w!"st" || w == w!"nd" || w == w!"rd"
 
-/-- The variables of a phrase, in order, as formulas of the sentence. -/
-def matchSlots : Phrase → List Chunk → List (List MTok) → Option (List (List MTok))
+/-- Whether a phrase and the chunks begin with two words of different first letters, with a word
+and a formula, or a word and nothing: no reading of the phrase starts there. Nearly every phrase
+of the vocabulary is told so at every place of a sentence, and the kernel's audit then compares
+no words. -/
+def startsApart : Phrase → List Chunk → Bool
+  | .w (a :: _) :: _, .w (b :: _) :: _ => !Nat.beq a b
+  | .w _ :: _, .m _ :: _ => true
+  | .w _ :: _, [] => true
+  | _, _ => false
+
+/-- `matchSlots`, whatever the phrase and the chunks begin with. -/
+def matchSlotsGo : Phrase → List Chunk → List (List MTok) → Option (List (List MTok))
   | [], [], acc => some acc.reverse
-  | .w [45] :: ps, .p 45 :: cs, acc => matchSlots ps cs acc
-  | .w [44] :: ps, .p 44 :: cs, acc => matchSlots ps cs acc
-  | .w [47] :: ps, .p 47 :: cs, acc => matchSlots ps cs acc
-  | .w w :: ps, .p 45 :: .w v :: cs, acc => if v == w && ordinalSuffix w then matchSlots ps cs acc else none
-  | .w w :: ps, .w v :: cs, acc => if v == w then matchSlots ps cs acc else none
-  | .m t :: ps, .m u :: cs, acc => if t == u then matchSlots ps cs acc else none
+  | .w [45] :: ps, .p 45 :: cs, acc => matchSlotsGo ps cs acc
+  | .w [44] :: ps, .p 44 :: cs, acc => matchSlotsGo ps cs acc
+  | .w [47] :: ps, .p 47 :: cs, acc => matchSlotsGo ps cs acc
+  | .w w :: ps, .p 45 :: .w v :: cs, acc => if v == w && ordinalSuffix w then matchSlotsGo ps cs acc else none
+  | .w w :: ps, .w v :: cs, acc => if v == w then matchSlotsGo ps cs acc else none
+  | .m t :: ps, .m u :: cs, acc => if t == u then matchSlotsGo ps cs acc else none
   | .f segs :: ps, .m u :: cs, acc => do
     let args ← splitSegs segs u
-    matchSlots ps cs (args.reverse ++ acc)
-  | .v :: ps, .m u :: cs, acc => matchSlots ps cs (u :: acc)
+    matchSlotsGo ps cs (args.reverse ++ acc)
+  | .v :: ps, .m u :: cs, acc => matchSlotsGo ps cs (u :: acc)
+  | _, _, _ => none
+
+/-- The variables of a phrase, in order, as formulas of the sentence. -/
+def matchSlots (ps : Phrase) (cs : List Chunk) (acc : List (List MTok)) : Option (List (List MTok)) :=
+  match startsApart ps cs with
+  | true => none
+  | false => matchSlotsGo ps cs acc
+
+/-- `matchPrefix`, whatever the phrase and the chunks begin with. -/
+def matchPrefixGo : Phrase → List Chunk → List (List MTok) → Option (List (List MTok) × List Chunk)
+  | [], cs, acc => some (acc.reverse, cs)
+  | .w [45] :: ps, .p 45 :: cs, acc => matchPrefixGo ps cs acc
+  | .w [44] :: ps, .p 44 :: cs, acc => matchPrefixGo ps cs acc
+  | .w [47] :: ps, .p 47 :: cs, acc => matchPrefixGo ps cs acc
+  | .w w :: ps, .p 45 :: .w v :: cs, acc => if v == w && ordinalSuffix w then matchPrefixGo ps cs acc else none
+  | .w w :: ps, .w v :: cs, acc => if v == w then matchPrefixGo ps cs acc else none
+  | .m t :: ps, .m u :: cs, acc => if t == u then matchPrefixGo ps cs acc else none
+  | .f segs :: ps, .m u :: cs, acc => do
+    let args ← splitSegs segs u
+    matchPrefixGo ps cs (args.reverse ++ acc)
+  | .v :: ps, .m u :: cs, acc => matchPrefixGo ps cs (u :: acc)
   | _, _, _ => none
 
 /-- A phrase at the start of `cs`, with the formulas of its variables and what follows
 (`on $v$ vertices` against `on $n+1$ vertices and …`). -/
-def matchPrefix : Phrase → List Chunk → List (List MTok) → Option (List (List MTok) × List Chunk)
-  | [], cs, acc => some (acc.reverse, cs)
-  | .w [45] :: ps, .p 45 :: cs, acc => matchPrefix ps cs acc
-  | .w [44] :: ps, .p 44 :: cs, acc => matchPrefix ps cs acc
-  | .w [47] :: ps, .p 47 :: cs, acc => matchPrefix ps cs acc
-  | .w w :: ps, .p 45 :: .w v :: cs, acc => if v == w && ordinalSuffix w then matchPrefix ps cs acc else none
-  | .w w :: ps, .w v :: cs, acc => if v == w then matchPrefix ps cs acc else none
-  | .m t :: ps, .m u :: cs, acc => if t == u then matchPrefix ps cs acc else none
-  | .f segs :: ps, .m u :: cs, acc => do
-    let args ← splitSegs segs u
-    matchPrefix ps cs (args.reverse ++ acc)
-  | .v :: ps, .m u :: cs, acc => matchPrefix ps cs (u :: acc)
-  | _, _, _ => none
+def matchPrefix (ps : Phrase) (cs : List Chunk) (acc : List (List MTok)) : Option (List (List MTok) × List Chunk) :=
+  match startsApart ps cs with
+  | true => none
+  | false => matchPrefixGo ps cs acc
 
 /-- A phrase with variables (`on $v$ vertices`, `$v\times v$`): a modifier of this kind
 takes their values first. -/
@@ -2548,24 +2570,30 @@ def varName : List MTok → Option Codes
     | some (v, []) => some v
     | _ => (seqVarName ts) <|> Grammar.subNameOf ts
 
-/-- Match a vocabulary phrase at the start of `cs`. The variable slot matches a
-variable chunk (returned) or nothing. -/
-def matchPhrase : Phrase → List Chunk → Option (Option (List MTok) × List Chunk)
+/-- `matchPhrase`, whatever the phrase and the chunks begin with. -/
+def matchPhraseGo : Phrase → List Chunk → Option (Option (List MTok) × List Chunk)
   | [], cs => some (none, cs)
-  | .w [45] :: ps, .p 45 :: cs => matchPhrase ps cs
-  | .w [44] :: ps, .p 44 :: cs => matchPhrase ps cs
-  | .w [47] :: ps, .p 47 :: cs => matchPhrase ps cs
+  | .w [45] :: ps, .p 45 :: cs => matchPhraseGo ps cs
+  | .w [44] :: ps, .p 44 :: cs => matchPhraseGo ps cs
+  | .w [47] :: ps, .p 47 :: cs => matchPhraseGo ps cs
   -- (`$n$-th` for `$n$th`)
-  | .w w :: ps, .p 45 :: .w v :: cs => if v == w && Notation.ordinalSuffix w then matchPhrase ps cs else none
-  | .w w :: ps, .w v :: cs => if v == w then matchPhrase ps cs else none
-  | .m t :: ps, .m u :: cs => if t == u then matchPhrase ps cs else none
+  | .w w :: ps, .p 45 :: .w v :: cs => if v == w && Notation.ordinalSuffix w then matchPhraseGo ps cs else none
+  | .w w :: ps, .w v :: cs => if v == w then matchPhraseGo ps cs else none
+  | .m t :: ps, .m u :: cs => if t == u then matchPhraseGo ps cs else none
   | .v :: ps, .m u :: cs =>
     -- a variable (with or without membership) fills the slot
-    match matchPhrase ps cs with
+    match matchPhraseGo ps cs with
     | some (none, r) => some (some u, r)
-    | _ => matchPhrase ps (.m u :: cs)
-  | .v :: ps, cs => matchPhrase ps cs
+    | _ => matchPhraseGo ps (.m u :: cs)
+  | .v :: ps, cs => matchPhraseGo ps cs
   | _, _ => none
+
+/-- Match a vocabulary phrase at the start of `cs`. The variable slot matches a
+variable chunk (returned) or nothing. -/
+def matchPhrase (ps : Phrase) (cs : List Chunk) : Option (Option (List MTok) × List Chunk) :=
+  match Notation.startsApart ps cs with
+  | true => none
+  | false => matchPhraseGo ps cs
 
 /-- The words `ws` joined by spaces, in quotes. -/
 def quoted (ws : List Codes) : Codes :=

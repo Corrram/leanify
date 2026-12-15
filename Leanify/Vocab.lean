@@ -556,12 +556,14 @@ callers give `i + 1`), bounds the recursion. -/
 def insert : Nat → NatTree α → Nat → α → NatTree α
   | 0, t, _, _ => t
   | fuel + 1, t, i, v =>
-    let (h, e, o) := match t with
-      | .leaf => ((none : Option α), NatTree.leaf, NatTree.leaf)
-      | .node h e o => (h, e, o)
-    if Nat.beq i 0 then .node (match h with | some x => some x | none => some v) e o
-    else if Nat.beq (i % 2) 0 then .node h (insert fuel e (i / 2) v) o
-    else .node h e (insert fuel o (i / 2) v)
+    match t, Nat.beq i 0, Nat.beq (Nat.mod i 2) 0 with
+    | .leaf, true, _ => .node (some v) .leaf .leaf
+    | .leaf, false, true => .node none (insert fuel .leaf (Nat.div i 2) v) .leaf
+    | .leaf, false, false => .node none .leaf (insert fuel .leaf (Nat.div i 2) v)
+    | .node none e o, true, _ => .node (some v) e o
+    | .node (some x) e o, true, _ => .node (some x) e o
+    | .node h e o, false, true => .node h (insert fuel e (Nat.div i 2) v) o
+    | .node h e o, false, false => .node h e (insert fuel o (Nat.div i 2) v)
 
 /-- The value at `i`. (Each step is one match of the tree and at most two tests of `i`, by
 `Nat.beq` and `Nat.mod` alone, which the kernel computes on numerals: this lookup is the
@@ -1142,6 +1144,30 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
     symbols := V.symbols ++ (sel (fun s => [s.ty]) G.symbols I.symbols).map fun s =>
       { s with ty := it s.ty, doms := s.doms.map (·.map im) } }
 
+/-- `V` without its entries and with the generic entries `P`: the place where the instances
+of `P` are collected (`instancesFor` only appends, and looks at the classes and constants of
+the vocabulary, not at its entries), so that many instancings copy the entries of `V` once
+and not at every one (`withInstancesOf`). -/
+def emptiedFor (V : Vocab) (P : Generic) : Vocab :=
+  { V with adjectives := [], nouns := [], mods := [], notions := [], methods := [], methodTys := [],
+           symbols := [], generic := P }
+
+/-- `V` followed by the entries collected in `D` (`emptiedFor`). -/
+def withInstancesOf (V D : Vocab) : Vocab :=
+  { V with
+    adjectives := V.adjectives ++ D.adjectives
+    nouns := V.nouns ++ D.nouns
+    mods := V.mods ++ D.mods
+    notions := V.notions ++ D.notions
+    methods := V.methods ++ D.methods
+    methodTys := V.methodTys ++ D.methodTys
+    symbols := V.symbols ++ D.symbols }
+
+/-- `V` with the entries that `f` adds to it, where `f` reads entries at types (`instancesFor` and
+the functions made of it). They are collected apart and put after those of `V` once: in the
+kernel's audit each of the steps of `f` would walk the entries of `V` again. -/
+def collecting (V : Vocab) (f : Vocab → Vocab) : Vocab := V.withInstancesOf (f (V.emptiedFor V.generic))
+
 /-- The entries of `G` about a type built from two types (`TyCon.pairs`, the classes `cs`). -/
 def pairEntries (cs : List Nat) (G : Generic) : Generic :=
   let rec men : Ty → Bool
@@ -1164,15 +1190,16 @@ def pairsAt (V : Vocab) (classes : List (List Ty)) (n : Nat) : Vocab :=
   if ps.isEmpty then V else
   let G := V.generic
   let has (k c : Nat) : Bool := (classes.getD k []).any fun t => (t.conApp.map (·.1)) == some c
-  let W := (List.range n).foldl (fun (W : Vocab) m =>
-    ps.foldl (fun (W : Vocab) (tc, c) =>
-      let P := pairEntries [c] G
-      let fits (k : Nat) : Bool := tc.argNeeds.all (has k)
-      let W := if fits n then
-        ({ W with generic := P }).instancesFor [.tvar m, .tvar n] (classes.getD m [] ++ classes.getD n []) else W
-      if fits m then
-        ({ W with generic := P }).instancesFor [.tvar n, .tvar m] (classes.getD n [] ++ classes.getD m []) else W) W) V
-  { W with generic := G }
+  V.collecting fun V =>
+    let W := (List.range n).foldl (fun (W : Vocab) m =>
+      ps.foldl (fun (W : Vocab) (tc, c) =>
+        let P := pairEntries [c] G
+        let fits (k : Nat) : Bool := tc.argNeeds.all (has k)
+        let W := if fits n then
+          ({ W with generic := P }).instancesFor [.tvar m, .tvar n] (classes.getD m [] ++ classes.getD n []) else W
+        if fits m then
+          ({ W with generic := P }).instancesFor [.tvar n, .tvar m] (classes.getD n [] ++ classes.getD m []) else W) W) V
+    { W with generic := G }
 
 /-- The entries written for one type, read at the type `ty` whose structures are `cls` (a
 type that a sentence binds, with the classes of its noun). -/
@@ -1184,25 +1211,6 @@ so far, in their order); of another type, its own (`tyClasses`). -/
 def classesAt (V : Vocab) (classes : List (List Ty)) : Ty → List Ty
   | .tvar m => classes.getD m []
   | u => ((V.tyClasses.find? fun e => e.1 == u).map (·.2)).getD []
-
-/-- `V` without its entries and with the generic entries `P`: the place where the instances
-of `P` are collected (`instancesFor` only appends, and looks at the classes and constants of
-the vocabulary, not at its entries), so that many instancings copy the entries of `V` once
-and not at every one (`withInstancesOf`). -/
-def emptiedFor (V : Vocab) (P : Generic) : Vocab :=
-  { V with adjectives := [], nouns := [], mods := [], notions := [], methods := [], methodTys := [],
-           symbols := [], generic := P }
-
-/-- `V` followed by the entries collected in `D` (`emptiedFor`). -/
-def withInstancesOf (V D : Vocab) : Vocab :=
-  { V with
-    adjectives := V.adjectives ++ D.adjectives
-    nouns := V.nouns ++ D.nouns
-    mods := V.mods ++ D.mods
-    notions := V.notions ++ D.notions
-    methods := V.methods ++ D.methods
-    methodTys := V.methodTys ++ D.methodTys
-    symbols := V.symbols ++ D.symbols }
 
 /-- The entries about types built from two types (`TyCon.pairs`: matrices) that name a map and
 are written for three types, read for a map from `a` to `b` with each of the types `ks` as the
@@ -1323,8 +1331,8 @@ defines for the elements of a group `G` is one of the elements of every group): 
 read at each of the types `tys` bound so far, with the structures of each, as `instancesFor`
 reads them at the types that are bound from here on. -/
 def withGeneric (V : Vocab) (G : Generic) (tys : List (Ty × List Ty)) : Vocab :=
-  let W := tys.foldl (fun (W : Vocab) (e : Ty × List Ty) => ({ W with generic := G }).instancesFor [e.1] e.2) V
-  { W with generic := V.generic.append G }
+  let D := tys.foldl (fun (D : Vocab) (e : Ty × List Ty) => D.instancesFor [e.1] e.2) (V.emptiedFor G)
+  { V.withInstancesOf D with generic := V.generic.append G }
 
 /-- A reading with the names of the vocabulary's types (`\mathsf{T}_{k}` is the `k`-th). -/
 def texTypes (V : Vocab) (s : String) : String :=

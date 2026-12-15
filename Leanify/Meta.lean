@@ -113,9 +113,49 @@ def defineExpr (n : Name) (ty val : Expr) : CommandElabM Unit :=
 
 attribute [ext] GenericInfo Generic VocabIndex Vocab
 
+/-- A list from a place on, from its next `k` values and the list after them (`kernelList`). -/
+theorem dropEq {α : Type} {l p r n : List α} {i k : Nat} (h₁ : (l.drop i).take k = p)
+    (h₂ : l.drop (i + k) = r) (h₃ : p ++ r = n) : l.drop i = n := by
+  rw [← h₃, ← h₁, ← h₂, ← List.drop_drop, List.take_append_drop]
+
+theorem dropZeroEq {α : Type} {l n : List α} (h : l.drop 0 = n) : l = n := h
+
+/-- The literal of a list of type `ty` with the values `xs` as the constant `n`, and `n.eq : lhs =
+n`, where the kernel evaluates `size` values of `lhs` in a step. -/
+def kernelList (size : Nat) (n : Name) (lhs ty α : Expr) (xs : List Expr)
+    (step : Name → CommandElabM Unit → CommandElabM Unit) : CommandElabM Unit := do
+  defineExpr n ty (listExpr α xs)
+  let parts := (xs.length + size - 1) / size
+  let app (f : Name) (args : Array Expr) : Expr := mkAppN (Lean.mkConst f [Level.zero]) (#[α] ++ args)
+  let nat (k : Nat) : Expr := mkRawNatLit k
+  let from_ (i : Nat) : Expr := app ``List.drop #[nat i, lhs]
+  let rest (j : Nat) : Name := if j == 0 then n else n ++ .mkSimple s!"from{j}"
+  let addEq (n : Name) (l r pf : Expr) : CommandElabM Unit := liftCoreM <| addDecl <| Declaration.thmDecl
+    { name := n, levelParams := [], type := mkApp3 (Lean.mkConst ``Eq [Level.one]) ty l r, value := pf }
+  let last := parts - 1
+  defineExpr (rest last) ty (listExpr α (xs.drop (last * size)))
+  step (n ++ .mkSimple s!"part{last}") <| kernelRefl (rest last ++ `dropEq) ty (from_ (last * size)) (Lean.mkConst (rest last))
+  for k in [0:last] do
+    let j := last - 1 - k
+    let i := j * size
+    let part := n ++ .mkSimple s!"part{j}"
+    defineExpr part ty (listExpr α ((xs.drop i).take size))
+    unless j == 0 do defineExpr (rest j) ty (listExpr α (xs.drop i))
+    step part <| kernelRefl (part ++ `eq) ty (app ``List.take #[nat size, from_ i]) (Lean.mkConst part)
+    let joined := mkAppN (Lean.mkConst ``HAppend.hAppend [Level.zero, Level.zero, Level.zero]) #[ty, ty, ty,
+      mkApp2 (Lean.mkConst ``instHAppendOfAppend [Level.zero]) ty (mkApp (Lean.mkConst ``List.instAppend [Level.zero]) α),
+      Lean.mkConst part, Lean.mkConst (rest (j + 1))]
+    kernelRefl (part ++ `joined) ty joined (Lean.mkConst (rest j))
+    addEq (rest j ++ `dropEq) (from_ i) (Lean.mkConst (rest j)) <| mkAppN (Lean.mkConst ``dropEq)
+      #[α, lhs, Lean.mkConst part, Lean.mkConst (rest (j + 1)), Lean.mkConst (rest j), nat i, nat size,
+        Lean.mkConst (part ++ `eq), Lean.mkConst (rest (j + 1) ++ `dropEq), Lean.mkConst (part ++ `joined)]
+  addEq (n ++ `eq) lhs (Lean.mkConst n) <|
+    mkAppN (Lean.mkConst ``dropZeroEq) #[α, lhs, Lean.mkConst n, Lean.mkConst (n ++ `dropEq)]
+
 /-- The literal `val` as the constant `n`, and `n.eq : lhs = n`, which the kernel checks by
 evaluating `lhs`. Where `val` is a structure of the list `nested` (or `some` of one), each of its
-fields is a constant of its own and its equation a step of its own: the kernel keeps nothing
+fields is a constant of its own and its equation a step of its own, and a long list is checked in
+parts (`kernelList`): the kernel keeps nothing
 from one step to the next, so its memory is that of the costliest field and not of them all. -/
 partial def kernelFields (nested : List Name) (n : Name) (lhs val : Expr)
     (step : Name → CommandElabM Unit → CommandElabM Unit) : CommandElabM Unit := do
@@ -147,6 +187,11 @@ partial def kernelFields (nested : List Name) (n : Name) (lhs val : Expr)
         defineExpr n ty (mkAppN val.getAppFn (fields.map fun f => Lean.mkConst (n ++ f)))
         addThm (n ++ `eq) lhs (Lean.mkConst n)
           (mkAppN (mkApp2 (Lean.mkConst (s ++ `ext)) lhs (Lean.mkConst n)) (fields.map fun f => Lean.mkConst (n ++ f ++ `eq)))
+        return
+  if ty.isAppOfArity ``List 1 then
+    if let some (α, xs) := val.listLit? then
+      if xs.length > 1000 then
+        kernelList 700 n lhs ty α xs step
         return
   defineExpr n ty val
   step n <| kernelRefl (n ++ `eq) ty lhs (Lean.mkConst n)
