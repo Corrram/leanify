@@ -112,8 +112,8 @@ map $f$ from $X$ to $Y$`), and what is said of it is Mathlib's notion of functio
   compiler records the pairs it has read maps between (`St.tyMaps`).
 * **In the audit, the entries of a type are computed once.** Binding a type or reading a
   map only adds entries to the vocabulary of the compiler's state. The audit writes the
-  vocabulary of a state as a constant: the vocabulary of the state before, with the new
-  entries as they stand (`Vocab.plus`). The kernel computes the entries of a type where the
+  vocabulary of a state as a constant, each list as it stands, and a list without new entries
+  as the constant of the state before (`defineNext` in `Leanify/Meta.lean`). The kernel computes the entries of a type where the
   sentence binds it, compares them with those written down, and reads them as they stand in
   every sentence after it.
 * **A noun without a signature is said of a subject**: `$f$ is a homomorphism` is the noun

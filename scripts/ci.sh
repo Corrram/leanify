@@ -46,29 +46,34 @@ throttle() { while [ "$(jobs -rp | wc -l)" -ge "$JOBS" ]; do wait -n || true; do
 # `ARTICLE SECONDS PEAK_MB` per article (`bash scripts/ci.sh audit` prints the cost of every
 # audit and, with AUDIT_COSTS=FILE, writes these lines; CI keeps them as an artifact of the
 # audit jobs). An article without a line is estimated: one of the field `types` (each type
-# that it binds is read at every entry written for every type) as the heaviest that are
-# measured, any other by its length.
+# that it binds is read at every entry written for every type) as the median of those that are
+# measured, any other by its length. An audit that needs more than the runner has is stopped
+# (`audit_one`), so an estimate that is too low costs time and not the runner.
 COSTS=tests/audit-costs.txt
 # `SECONDS PEAK_MB ARTICLE`, one line for each article of the input
 costs() {
   local list; list=$(cat)
   [ -n "$list" ] || return 0
   # (one grep and one wc for all of them: the lists have hundreds of articles)
-  { grep -l 'Fields\.select \[.*"types"' $(for a in $list; do echo "$(dirname "$a")/Compiled.lean"; done) 2>/dev/null |
-      sed 's|Compiled\.lean$|article.tex|; s|^|heavy |'
+  { grep -l 'Fields\.select \[.*"types"' $(for a in $list $(awk '/^[^#]/ && NF >= 3 {print $1}' "$COSTS" 2>/dev/null); do echo "$(dirname "$a")/Compiled.lean"; done | sort -u) 2>/dev/null |
+      sed 's|Compiled\.lean$|article.tex|; s|^|heavy |' || true  # (grep fails where no article has the field, or where a measured one is gone)
     # shellcheck disable=SC2086
     wc -c $list | awk '$2 != "total" {print "size", $2, $1}'
     for a in $list; do echo "article $a"; done
   } | awk -v costs="$COSTS" '
     BEGIN {
-      while ((getline l < costs) > 0) { split(l, f, " "); if (f[1] !~ /^#/ && f[3] != "") { t[f[1]] = f[2]; m[f[1]] = f[3]; if (f[2] + 0 > maxT) maxT = f[2] + 0; if (f[3] + 0 > maxM) maxM = f[3] + 0 } }
-      if (maxT == "") { maxT = 3600; maxM = 32768 }
+      while ((getline l < costs) > 0) { split(l, f, " "); if (f[1] !~ /^#/ && f[3] != "") { t[f[1]] = f[2]; m[f[1]] = f[3] } }
     }
-    $1 == "heavy" { isHeavy[$2] = 1; next }
+    function median(v, n,   i, j, x) {
+      for (i = 2; i <= n; i++) { x = v[i]; for (j = i - 1; j >= 1 && v[j] > x; j--) v[j + 1] = v[j]; v[j + 1] = x }
+      return v[int((n + 1) / 2)]
+    }
+    $1 == "heavy" { isHeavy[$2] = 1; if ($2 in t) { n++; ht[n] = t[$2] + 0; hm[n] = m[$2] + 0 }; next }
+    !planned { planned = 1; if (n) { typT = median(ht, n); typM = median(hm, n) } else { typT = 600; typM = 6144 } }
     $1 == "size" { size[$2] = $3; next }
     { a = $2
       if (a in t) print t[a], m[a], a
-      else if (a in isHeavy) print maxT, maxM, a
+      else if (a in isHeavy) print typT, typM, a
       else print int(size[a] / 50) + 60, 4096, a }'
 }
 

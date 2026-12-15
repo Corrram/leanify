@@ -3,12 +3,30 @@
 # artifact `audit-costs-K` of each audit job); `scripts/ci.sh` orders and divides the audits by
 # them, and leaves out of the sample of a pull request the audits that need more memory than
 # the runner has for one. An article without a line is estimated (`costs` of scripts/ci.sh).
-tests/GapOrder/article.tex 3023 28365
-tests/Default/article.tex 84 14876
-tests/Scopes/article.tex 36 1461
-tests/GapDeviceX2/article.tex 2211 64205
-tests/GapDeviceVD1/article.tex 451 13228
-tests/GapDeviceVA5/article.tex 565 32335
-tests/GapUnblockQA8/article.tex 425 17556
-tests/GapSortQC22/article.tex 310 11126
-tests/GapCuratedQT2/article.tex 1336 25604
+tests/Default/article.tex 454 4587
+tests/GapCalculus2/article.tex 466 3594
+tests/GapCatFM1/article.tex 545 3009
+tests/GapCatOZ8/article.tex 538 3500
+tests/GapCatU8/article.tex 347 3065
+tests/GapCatVZ9/article.tex 456 3113
+tests/GapCuratedQT2/article.tex 813 6531
+tests/GapDeviceVA5/article.tex 464 9287
+tests/GapDeviceVD1/article.tex 438 4802
+tests/GapDeviceX2/article.tex 1113 16922
+tests/GapGraphTheory/article.tex 460 3366
+tests/GapMatrices/article.tex 426 3227
+tests/GapMeasures2/article.tex 546 3974
+tests/GapMiscMP1/article.tex 378 5102
+tests/GapMonMO1/article.tex 458 4292
+tests/GapOrder/article.tex 703 5551
+tests/GapOrder3/article.tex 399 3464
+tests/GapPolynomialRings/article.tex 399 3778
+tests/GapRingTheory3/article.tex 625 8517
+tests/GapSortKN1/article.tex 365 3928
+tests/GapSortKN3/article.tex 426 3535
+tests/GapSortKS1/article.tex 639 7117
+tests/GapSortQC22/article.tex 379 3309
+tests/GapTheories1/article.tex 722 10021
+tests/GapUnblockQA8/article.tex 436 6358
+tests/Graphs/article.tex 101 1885
+tests/Scopes/article.tex 56 1920

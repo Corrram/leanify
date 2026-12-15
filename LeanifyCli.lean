@@ -888,9 +888,9 @@ def auditCommand (path : System.FilePath) (opts : List String) : IO UInt32 := do
 set_option maxRecDepth 100000
 set_option maxHeartbeats 0
 set_option leanify.kernel true
--- (two sentences in each step that the kernel checks: a fifth less memory than with the
--- default of eight, in the same time)
-set_option leanify.chunk 2
+-- (one sentence in each step that the kernel checks: what the kernel holds is that of the
+-- costliest sentence)
+set_option leanify.chunk 1
 -- (each step is checked when it is added, one after the other: its memory is freed before the
 -- next, and `leanify.timing` measures the kernel's work and not only the elaboration)
 set_option Elab.async false
