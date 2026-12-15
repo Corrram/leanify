@@ -394,7 +394,14 @@ Measured in December 2026 on `tests/GapDeviceX2` (18 results, 48 sentences, 18 b
 Measured after the lookups, the parts and the stages below (December 2026; peak working set
 on Windows, one sentence in a step, before and after):
 
-@TABLE@
+| Article | | Before | After |
+| --- | --- | --- | --- |
+| `tests/GapCatU8` | 8 sentences, 1 type | 166 s, 8.1 GB | 238 s, 2.4 GB |
+| `tests/GapMonMO1` | 24 sentences, 4 types | 2188 s, 99.2 GB | 337 s, 3.4 GB |
+| `tests/GapSortKN1` | 36 sentences, 7 types | 508 s, 14.9 GB | 365 s, 3.9 GB |
+| `tests/GapOrder` | 70 sentences, 18 types | 3023 s, 28.4 GB | 703 s, 5.6 GB |
+| `tests/GapDeviceX2` | 48 sentences, 18 types | 2211 s, 64.2 GB | 1113 s, 16.9 GB |
+| `tests/Default` | every field | 84 s, 14.9 GB | 454 s, 4.6 GB |
 
 * Memory follows the number of definitions that the kernel unfolds, about 1 KB for each.
   `set_option diagnostics true` and `Kernel.getDiagnostics env |>.unfoldCounter` count them.
@@ -412,14 +419,21 @@ on Windows, one sentence in a step, before and after):
   once (`Vocab.collecting`). `V.mods ++ …` in a loop walks `V.mods` each time.
 * A phrase is told from most others by its first letters before it is matched
   (`Notation.startsApart` in `Leanify/Doc.lean`).
+* The kernel keeps what it has reduced by the term. So `A.filter f ++ B.filter f` over two lists
+  of the vocabulary is computed once in a step and `(A ++ B).filter f` again in every call, since
+  the appended list is another term each time. A `for` loop of a monad costs about three times a
+  plain walk. Both mattered in `withoutSlotArgs`, which asks every modifier at every place of every
+  noun phrase: 9.2 GB for a sentence of `tests/GapSortKS1`, 5.2 GB now.
 * The vocabulary literal is checked field by field, lists of more than 1000 entries in parts of
   700, and in the stages of `Vocab.prepare` (`kernelFields`, `kernelList` in `Leanify/Meta.lean`).
   The terms of the literals are shared in memory (`share`). This takes longer than one step, since
   every part evaluates `Fields.select` again: about 130 s for the field `types` (50 s before).
 * What is left grows with the types that an article binds under different letters, since each new
-  type is read in pairs with every one before it. An article with 20 results and up to about six
-  such types stays under 6 GB, some with ten or more do too, `tests/GapRingTheory3` (12) and
-  `tests/GapTheories1` (18) do not. Use the same letters in every result of a test article.
+  type is read in pairs with every one before it. The eleven articles measured with at most 20 results
+  and at most 6 such types need 2.4 to 5.3 GB. With more types some still fit (`tests/GapOrder`, 18
+  types, 5.6 GB) and some do not: `tests/GapRingTheory3` (12 types, 8.5 GB), `tests/GapTheories1`
+  (18, 10.0 GB), `tests/GapDeviceX2` (16.9 GB). Use the same letters in every result of a test
+  article.
 
 Measured with the compile path as native code (December 2026): the audit of `tests/Scopes`
 takes 36 s (200 s when the compiler was interpreted: the literals of every stage are computed
