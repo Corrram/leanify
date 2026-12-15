@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Equivariant maps over one group, written multiplicatively and additively, and homomorphisms of graded rings, said by an adjective of the map and the two gradings (stage `devices`, 2026-12).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Equivariant and graded maps, batch VA}
+
+\begin{lemma}\label{equivariantone}
+Let $G$ be a group, let $X$ and $Y$ be action sets over $G$ and let $f\colon X\to Y$ be a map. Let $g\in G$ and $x\in X$.
+If $f$ is equivariant, then $f(g\cdot x)=g\cdot f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{graded}
+Let $I$ be a set, let $R$ and $S$ be rings, let $(A_i)_{i\in I}$ be a family of subsets of $R$ and let $(B_i)_{i\in I}$ be a family of subsets of $S$. Let $f\colon R\to S$ be a map, let $i\in I$ and let $x\in A_i$.
+If $f$ is grading-preserving for $A$ and $B$, then $f(x)\in B_i$.
+\end{lemma}
+
+\end{document}

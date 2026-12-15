@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homomorphisms of ordered sets said through the map (stage `devices`, 2026-12): lattice, join-semilattice, meet-semilattice, frame, complete lattice and complete join homomorphisms, and maps that are top-preserving or bottom-preserving.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homomorphisms of lattices and frames, batch VA}
+
+\begin{lemma}\label{orderhoms}
+Let $X$ and $Y$ be complete lattices and let $f\colon X\to Y$ be a map.
+If $f$ is a complete lattice homomorphism, then $f$ is a frame homomorphism.
+If $f$ is a frame homomorphism, then $f$ is a lattice homomorphism.
+If $f$ is a frame homomorphism, then $f$ is top-preserving.
+If $f$ is a complete join homomorphism, then $f$ is bottom-preserving.
+If $f$ is a complete join homomorphism, then $f$ is a join-semilattice homomorphism.
+If $f$ is a lattice homomorphism, then $f$ is a meet-semilattice homomorphism.
+If $f$ is a join-semilattice homomorphism, then $f$ is monotone.
+\end{lemma}
+
+\begin{lemma}\label{orderhomcomp}
+Let $L$, $M$ and $N$ be lattices, let $f\colon L\to M$ and $g\colon M\to N$ be lattice homomorphisms. Then $g\circ f$ is a lattice homomorphism.
+\end{lemma}
+
+\end{document}

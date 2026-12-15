@@ -256,9 +256,11 @@ def modelsFile : List String :=
       " ".intercalate ([Codes.toString x.lean] ++ x.args.map (leanTy V) ++ ["α"])
     -- (a sort of the vocabulary without a type argument, `Scheme`: a class that a constant of the
     -- role `built class` names alone, as `Elab.ensureBuiltSort` reads it; it is a type, in `Type 1`)
-    let bare : List Nat := (V.constIncl.zipIdx.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+    -- (or a sort indexed by an object of one, the points of a scheme: its guard `guard1` names it)
+    let bare : List Nat := (V.constIncl.zipIdx.filter fun (r, _) => [w!"built class", w!"guard1"].contains r).filterMap fun (_, i) =>
       match V.consts.getD i .prop with
       | .tapp _ (.tcon k) => some k
+      | .fn (.tcon k) _ => some k
       | _ => none
     let cls := V.tycons.zipIdx.flatMap fun (c, k) =>
       if bare.contains k then ["example : Type _ := " ++ Codes.toString c.lean] else

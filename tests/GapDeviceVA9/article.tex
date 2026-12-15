@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): A ring with a root of a polynomial adjoined, said by the root (stage `devices`, 2026-12): the extension of a homomorphism, the comparison of two adjoined roots and the coefficients of an element; and the factor by which an automorphism of a locally compact group scales a Haar measure.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Adjoined roots and the Haar scaling factor, batch VA}
+
+\begin{lemma}\label{adjoinedroot}
+Let $R$ be a commutative ring, let $S$ and $T$ be commutative algebras over $R$, let $p$ be a polynomial over $R$ and let $a\in S$ be an adjoined root of $p$.
+Let $i\colon R\to T$ be a ring homomorphism and let $x\in T$. Let $g$ be the extension of $i$ sending the adjoined root $a$ of $p$ to $x$. Then $g(0)=0$.
+Let $c\in T$ be an adjoined root of $p$ and let $e$ be the comparison isomorphism of the adjoined roots $a$ and $c$ of $p$. Then $e(a)=c$.
+Let $n\ge 0$ be an integer and let $r$ be the coefficient of $0$ at $n$ in the adjoined root $a$ of $p$. Then $r=0$.
+\end{lemma}
+
+\begin{lemma}\label{haar}
+Let $G$ be a locally compact Borel topological group and let $f\colon G\to G$ be a group isomorphism. If $f$ is a homeomorphism, then the haar scaling factor of $f$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{additivehaar}
+Let $A$ be a locally compact Borel topological additive group and let $h\colon A\to A$ be a bijective additive group homomorphism. If $h$ is a homeomorphism, then the additive haar scaling factor of $h$ is positive.
+\end{lemma}
+
+\end{document}

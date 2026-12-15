@@ -221,7 +221,87 @@ DEVICES = {
     # morphism by its ring homomorphism (`CommRingCat.ofHom`, the map device): `the spectrum of $R$` is
     # `Spec (CommRingCat.of R)`; agent LZ)
     "bundle": "CommRingCat",
+    # VD
+    # (a functor to sets `F : J ⥤ Type`, and a presheaf `F : Cᵒᵖ ⥤ Type`, is one type over the category, the disjoint
+    # union of the sets `F.obj j` with the maps between them (`VDFunctorFamilyOf J E`, `VDPresheafFamilyOf C E`: `a
+    # set-valued functor over $J$`, `a presheaf of sets over $C$`); an element of `F.obj j` is an element of it over
+    # `j` (its fibre index); `F.obj` of other functors is the notation `F(X)`)
+    "set-valued functor": "CategoryTheory.Functor.obj",
+    # (a relation `r : HomRel C`: a relation of the morphisms of `C` that relates only parallel ones, `a hom-relation
+    # of $C$`, `VDHomRel`)
+    "morphism relation": "HomRel",
+    # (data that a universal property fixes, said of its morphisms: a cone by its legs, `IsTerminal X`, `IsLimit c` and
+    # the like by `Nonempty`: `$q$ is product-forming beside $p$`, `$h$ is pullback-forming beside $k$ over $f$ and $g$`,
+    # `$i$ is left-homology-forming beside $k$ for $f$ and $g$`, `$r$ is splitting-forming beside $s$ for $f$ and $g$`;
+    # a row that takes such data takes the morphisms, and a `Homotopy f g` is said by its existence)
+    "legs": """CategoryTheory.Limits.IsTerminal CategoryTheory.Limits.IsInitial
+        CategoryTheory.Limits.PullbackCone CategoryTheory.Limits.PushoutCocone CategoryTheory.Limits.BinaryFan
+        CategoryTheory.Limits.BinaryCofan CategoryTheory.Limits.Fan CategoryTheory.Limits.Cofan
+        CategoryTheory.Limits.BinaryBicone CategoryTheory.Limits.Bicone
+        CategoryTheory.ShortComplex.LeftHomologyData CategoryTheory.ShortComplex.RightHomologyData
+        CategoryTheory.ShortComplex.HomologyData CategoryTheory.ShortComplex.Splitting Homotopy""",
+    # (an embedding of complex shapes by its map of the indices and the relations of the two shapes, `$f$ is
+    # shape-embedding for $R$ and $S$`; a complex along one by the embeddings of `ℕ` into `ℤ` at a degree `p`
+    # (`embeddingUpIntLE p`), since a complex of an arbitrary shape is no object of an article)
+    "shape embedding": "ComplexShape.Embedding",
+    # (the elements of an object of a concrete category are the elements of the type that the object bundles)
+    "bundled carrier": """CategoryTheory.Bundled.α CommRingCat.carrier ModuleCat.carrier RingCat.carrier
+        AddCommGrpCat.carrier GrpCat.carrier MonCat.carrier AddGrpCat.carrier""",
+    # (a morphism of schemes is a morphism of the category; a partial map from `X` to `Y` is a morphism `f : U ⟶ Y`
+    # along a dominant open immersion `j : U ⟶ X`, `$f$ is partial-map-forming along $j$`; a rational map is said by a
+    # partial map of its class, a partial isomorphism by two dominant open immersions of one scheme)
+    "scheme morphism": "AlgebraicGeometry.Scheme.Hom",
+    "partial map": """AlgebraicGeometry.Scheme.PartialMap AlgebraicGeometry.Scheme.RationalMap
+        AlgebraicGeometry.Scheme.PartialIso""",
+    # (the index type of a family of morphisms with one target, `Let $(f_i\\colon X_i\\to S)_{i\\in I}$ be a family of
+    # morphisms`)
+    "index set": "CategoryTheory.PreZeroHypercover.I₀",
 }
+# VA: the heads of the stage `devices`, teams A to C (mathlib-gap/agents/UNBLOCK_PLAN.md), in a block of their own; a
+# device that the table above has is continued, and these are new:
+# - partial map: a partially defined linear map `T : E →ₗ.[R] F` is said by a map `f` and its domain `D`
+#   (`$f$ is linear on $D$`, `∃ T, T.domain = D ∧ ∀ x : T.domain, T x = f x`, unique); a result of the type by its map,
+#   with the value 0 outside its domain, and its domain (`the operator closure of $f$ on $D$`, `the closure domain`);
+# - adjoined root: `h : IsAdjoinRoot S f` is determined by its root, an element `a` of `S` (`$a$ is an adjoined root of
+#   $f$`, `∃ h, h.root = a`); a value at `h` is taken of the chosen one;
+# - point: a point of an object `X` of a category of spaces is a variable of a sort indexed by the object (`Σ X, X` with a
+#   guard of role `guard1`: `Let $x$ be a point of $X$.` of a scheme is `x : X`); only the points of a scheme are read yet;
+# - homotopy: `H : f.Homotopy g` is said by its existence, `$f$ is homotopic to $g$`.
+DEVICES_VA = {
+    "map": """QuadraticMap Representation.IntertwiningMap BialgHom Submonoid.LocalizationMap
+        AddSubmonoid.LocalizationMap LieModuleHom QuadraticMap.Isometry GradedRingHom
+        CoalgHom ContIntertwiningMap LinearMap.BilinMap OrderRingHom MulActionHom
+        AddActionHom OrderAddMonoidHom OrderMonoidHom CentroidHom DistribMulActionHom
+        OrderMonoidWithZeroHom StarMonoidHom ContinuousMonoidHom ContinuousAddMonoidHom
+        ContDiffMapSupportedIn ContinuousAlgHom ContinuousLinearMapWOT BoundedLatticeHom
+        SimpleGraph.Hom LatticeHom FrameHom InfHom SupBotHom InfTopHom SupHom
+        CompleteLatticeHom RelHom BoundedOrderHom sSupHom""",
+    "bijection": """OrderMonoidIso OrderAddMonoidIso CoalgEquiv BialgEquiv QuadraticMap.IsometryEquiv
+        Representation.Equiv LieModuleEquiv StarRingEquiv StarMulEquiv
+        AffineIsometryEquiv ContinuousMulEquiv ContinuousAddEquiv ContinuousAlgEquiv
+        SimpleGraph.Iso""",
+    "injection": "SimpleGraph.Embedding",
+    "partial map": "LinearPMap",
+    "adjoined root": "IsAdjoinRoot IsAdjoinRootMonic",
+    "point": "TopCat.carrier",
+    "homotopy": "ContinuousMap.Homotopy",
+}
+for _d, _hs in DEVICES_VA.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# QA: sorts of the field `types` (`Let $f$ be a rational fraction over $K$.`, `a reduced word in $X$`,
+# `a multivector over $M$`, `an algebraic tensor over $M$`, `a noncommutative polynomial`, `a clifford
+# element over $q$`, `a polynomial residue over $R$`, `a localized element`, `a p-adic number`), each with the
+# quadratic form, polynomial, submonoid, set of relators or prime that it is over as a part of it, where the type has one.
+READABLE |= {"RatFunc", "FreeGroup", "PresentedGroup", "ExteriorAlgebra", "TensorAlgebra", "FreeAlgebra", "CliffordAlgebra",
+             "AdjoinRoot", "Localization", "Abelianization", "Padic", "PadicInt", "PerfectClosure"}
+# QA: devices. A subset: an affine subspace, a point of the prime spectrum (a prime ideal), a fractional ideal (a set of
+# elements of the fraction field), a subspace. A map: a linear representation (a family of maps `r_g`), also of `FDRep`,
+# and a quadratic form. `LinearMap.GeneralLinearGroup` is a set of bijective linear maps, a Witt vector the sequence of
+# its coefficients, an element of the perfection a sequence with `x_{n+1}^p = x_n`.
+DEVICES["subset"] += " AffineSubspace PrimeSpectrum FractionalIdeal Subspace"
+DEVICES["map"] += " Representation FDRep QuadraticForm"
+DEVICES["bijection"] += " LinearMap.GeneralLinearGroup"
+DEVICES["sequence"] = "WittVector Perfection"
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

@@ -1,0 +1,6 @@
+tests/GapDeviceVA2/article.tex:15:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{StarRing}(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{RingHom}(z)\land \operatorname{Bijective}(z),\ \operatorname{IsStarMap}(z)\Rightarrow \operatorname{IsStarMap}(\operatorname{RingEquiv.symm}(z))
+tests/GapDeviceVA2/article.tex:16:32: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall y\in X\to X\text{ with }\operatorname{IsCentroidHom}(y),\ y(0)=0
+tests/GapDeviceVA2/article.tex:21:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{MulAction}(X)(Z)\Rightarrow \forall S\in \mathrm{Type},\ \operatorname{MulAction}(Y)(S)\Rightarrow \forall t\in X\to Y,\ \forall a\in Z\to S,\ \forall b\in X,\ \forall p\in Z,\ \operatorname{IsEquivariantAlong}(a)(t)\Rightarrow a(b\,p)=t(b)\,a(p)
+tests/GapDeviceVA2/article.tex: 0 definitions, 3 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Intertwining maps.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Intertwining maps}
+
+Throughout, let $K$ be a field, let $V$ and $W$ be vector spaces over $K$ and let $G$ be a group.
+
+\begin{lemma}\label{intertwining}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $(s_g)_{g\in G}$ be a family of maps from $W$ to $W$. Suppose that $s$ is a linear representation of $G$ on $W$. Let $f\colon V\to W$ be a map. Let $g\in G$ and $v\in V$. If $f$ is intertwining $r$ and $s$, then $f(r_g(v))=s_g(f(v))$.
+\end{lemma}
+
+\begin{lemma}\label{linhom}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $(s_g)_{g\in G}$ be a family of maps from $W$ to $W$. Suppose that $s$ is a linear representation of $G$ on $W$. Let $f\colon V\to W$ be a linear map. Let $g\in G$. Then the conjugation action of $r$ and $s$ at $g$ on $f$ is equal to the conjugation action of $r$ and $s$ at $g$ on $f$.
+\end{lemma}
+
+\end{document}

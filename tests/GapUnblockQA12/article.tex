@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Exterior and tensor algebras.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Exterior and tensor algebras}
+
+Throughout, let $R$ be a commutative ring, let $M$ and $N$ be modules over $R$, let $A$ be an algebra over $R$ and let $h\colon M\to N$ be a linear map.
+
+\begin{lemma}\label{extanti}
+Let $l$ be a list of elements of $M$. Then the wedge product of $l$ is the wedge product of $l$.
+\end{lemma}
+
+\begin{lemma}\label{extpower}
+Let $x\in M$. Then the exterior generator of $x$ lies in the exterior power of $M$ of order $1$.
+\end{lemma}
+
+\begin{lemma}\label{extmap}
+Let $x\in M$ and let $y$ be a multivector over $M$. If $y$ is the exterior generator of $x$, then the exterior image of $y$ under $h$ is the exterior generator of $h(x)$.
+\end{lemma}
+
+\begin{lemma}\label{tenword}
+Let $l$ be a list of elements of $M$. Then the tensor word of $l$ is the tensor word of $l$.
+\end{lemma}
+
+\begin{lemma}\label{tenlift}
+Let $f\colon M\to A$ be a linear map and let $x\in M$. Let $y$ be an algebraic tensor over $M$. If $y$ is the tensor generator of $x$, then the tensor evaluation of $y$ under $f$ is $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{extlift}
+Let $f\colon M\to A$ be a linear map and let $x\in M$. Let $y$ be a multivector over $M$. Suppose that $f(m)f(m)=0$ for every $m\in M$. If $y$ is the exterior generator of $x$, then the exterior evaluation of $y$ under $f$ is $f(x)$.
+\end{lemma}
+
+\end{document}

@@ -6,19 +6,19 @@ that the vocabulary does not mean yet. How a row is worked on is in
 [mathlib-gap/README.md](../mathlib-gap/README.md).
 
 Mathlib's mathematical folders have 58592 definitions, structures, classes and
-inductive types; the vocabulary means 5789 declarations of Mathlib (with the
+inductive types; the vocabulary means 6255 declarations of Mathlib (with the
 ones that its own definitions are made of).
 
 ## By shape
 
 | Shape | covered | open | blocked | done | stuck | skip | recipe |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `class-prop` | 929 | 14 | 207 | 18 | 101 | 208 | kindAdj in Leanify/Library/Types.lean (+ a row of its class table) |
+| `class-prop` | 942 | 15 | 191 | 18 | 101 | 210 | kindAdj in Leanify/Library/Types.lean (+ a row of its class table) |
 | `class-data` | 354 | 0 | 8 | 2 | 25 | 75 | kindOf / kindOver in Leanify/Library/Types.lean (+ a row of its class table) |
-| `pred` | 1239 | 20 | 596 | 49 | 165 | 265 | an adjective or relation: a constant whose meaning is the Mathlib declaration |
-| `func` | 2019 | 952 | 18202 | 191 | 2768 | 7598 | a constant (function or number) whose meaning is the Mathlib declaration |
-| `method` | 98 | 0 | 39 | 29 | 71 | 59 | a constant of the field types, written for every type with the class |
-| `type` | 224 | 0 | 5830 | 0 | 0 | 74 | blocked: the core binds no objects of a type built from types |
+| `pred` | 1267 | 32 | 562 | 42 | 164 | 267 | an adjective or relation: a constant whose meaning is the Mathlib declaration |
+| `func` | 2222 | 2501 | 16250 | 160 | 2828 | 7769 | a constant (function or number) whose meaning is the Mathlib declaration |
+| `method` | 99 | 2 | 37 | 29 | 70 | 59 | a constant of the field types, written for every type with the class |
+| `type` | 327 | 0 | 5727 | 0 | 0 | 74 | blocked: the core binds no objects of a type built from types |
 
 Left out as not objects: 16163 instances, parents
 of classes and constructions of instances.
@@ -27,31 +27,31 @@ of classes and constructions of instances.
 
 | Folder | covered | open | blocked |
 | --- | ---: | ---: | ---: |
-| `Mathlib.CategoryTheory` | 851 | 524 | 6908 |
-| `Mathlib.Algebra` | 752 | 107 | 4170 |
-| `Mathlib.Topology` | 515 | 54 | 1917 |
-| `Mathlib.RingTheory` | 381 | 2 | 1412 |
-| `Mathlib.AlgebraicTopology` | 26 | 107 | 1168 |
-| `Mathlib.Order` | 336 | 0 | 1157 |
-| `Mathlib.Analysis` | 384 | 1 | 1026 |
-| `Mathlib.AlgebraicGeometry` | 45 | 118 | 857 |
-| `Mathlib.GroupTheory` | 170 | 1 | 815 |
-| `Mathlib.Combinatorics` | 214 | 3 | 742 |
-| `Mathlib.LinearAlgebra` | 220 | 1 | 717 |
-| `Mathlib.Data` | 306 | 33 | 649 |
-| `Mathlib.Geometry` | 32 | 0 | 641 |
-| `Mathlib.RepresentationTheory` | 9 | 0 | 575 |
-| `Mathlib.NumberTheory` | 145 | 0 | 469 |
+| `Mathlib.CategoryTheory` | 891 | 767 | 6613 |
+| `Mathlib.Algebra` | 852 | 459 | 3709 |
+| `Mathlib.Topology` | 524 | 197 | 1749 |
+| `Mathlib.RingTheory` | 423 | 168 | 1166 |
+| `Mathlib.AlgebraicTopology` | 28 | 125 | 1147 |
+| `Mathlib.Order` | 345 | 90 | 1038 |
+| `Mathlib.Analysis` | 390 | 54 | 962 |
+| `Mathlib.AlgebraicGeometry` | 67 | 210 | 733 |
+| `Mathlib.GroupTheory` | 196 | 93 | 685 |
+| `Mathlib.Combinatorics` | 216 | 67 | 672 |
+| `Mathlib.Data` | 309 | 36 | 643 |
+| `Mathlib.LinearAlgebra` | 257 | 143 | 496 |
+| `Mathlib.Geometry` | 41 | 1 | 631 |
+| `Mathlib.RepresentationTheory` | 25 | 48 | 491 |
+| `Mathlib.NumberTheory` | 153 | 17 | 440 |
 | `Mathlib.ModelTheory` | 12 | 0 | 373 |
-| `Mathlib.MeasureTheory` | 195 | 1 | 301 |
+| `Mathlib.MeasureTheory` | 197 | 1 | 299 |
 | `Mathlib.Computability` | 18 | 5 | 266 |
-| `Mathlib.Condensed` | 0 | 6 | 171 |
-| `Mathlib.FieldTheory` | 46 | 0 | 151 |
+| `Mathlib.Condensed` | 0 | 11 | 166 |
 | `Mathlib.SetTheory` | 7 | 0 | 143 |
+| `Mathlib.FieldTheory` | 60 | 34 | 101 |
 | `Mathlib.Probability` | 65 | 0 | 88 |
-| `Mathlib.Logic` | 60 | 22 | 42 |
-| `Mathlib.Basic` | 40 | 1 | 60 |
-| `Mathlib.Dynamics` | 28 | 0 | 61 |
+| `Mathlib.Logic` | 61 | 21 | 42 |
+| `Mathlib.Basic` | 40 | 2 | 59 |
+| `Mathlib.Dynamics` | 28 | 1 | 60 |
 | `Mathlib.InformationTheory` | 6 | 0 | 3 |
 
 ## What blocks most
@@ -65,14 +65,12 @@ this type is the only thing missing for (they open once the core reads it).
 | `CategoryTheory.GrothendieckTopology` | 258 | 69 |
 | `CategoryTheory.ComposableArrows` | 107 | 64 |
 | `Matroid` | 73 | 60 |
-| `ComplexShape.Embedding` | 110 | 59 |
-| `Bool` | 201 | 57 |
+| `Bool` | 200 | 59 |
 | `WeierstrassCurve` | 69 | 51 |
 | `ModelWithCorners` | 155 | 45 |
 | `CategoryTheory.Pretriangulated.Triangle` | 125 | 44 |
 | `List.Vector` | 57 | 44 |
 | `SimpleGraph.Walk` | 61 | 44 |
-| `Homotopy` | 72 | 40 |
 | `CategoryTheory.GradedObject` | 90 | 39 |
 | `SetRel` | 52 | 36 |
 | `Stream'.WSeq` | 56 | 35 |
@@ -93,14 +91,16 @@ this type is the only thing missing for (they open once the core reads it).
 | `MeasureTheory.SimpleFunc` | 37 | 29 |
 | `CategoryTheory.CostructuredArrow` | 136 | 29 |
 | `CategoryTheory.Abelian.SpectralObject` | 98 | 29 |
-| `CategoryTheory.Limits.IsInitial` | 109 | 28 |
-| `TopCat.carrier` | 371 | 28 |
 | `Num` | 54 | 28 |
 | `ZFSet` | 42 | 27 |
 | `UpperHalfPlane` | 44 | 27 |
 | `CochainComplex.HomComplex.Cochain` | 54 | 27 |
 | `Affine.Simplex` | 41 | 27 |
 | `MeasureTheory.Filtration` | 31 | 27 |
+| `CategoryTheory.MonoOver` | 72 | 26 |
+| `SimplexCategory` | 168 | 25 |
+| `Graph` | 28 | 25 |
+| `CategoryTheory.Cat` | 160 | 24 |
 
 ## Mathlib's curated lists
 
@@ -109,10 +109,10 @@ The entries of `docs/undergrad.yaml` (the undergraduate curriculum) and
 
 | List | covered | open | blocked | done | stuck | skip | not an object (instance) | theorem, or not found |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| undergrad | 171 | 0 | 26 | 1 | 19 | 13 | 15 | 128 |
-| overview | 91 | 0 | 96 | 2 | 6 | 7 | 7 | 117 |
+| undergrad | 179 | 0 | 17 | 2 | 19 | 13 | 15 | 128 |
+| overview | 109 | 0 | 80 | 1 | 6 | 7 | 6 | 117 |
 
-Of the open rows, 885 ask for no class that the vocabulary does not give.
+Of the open rows, 2369 ask for no class that the vocabulary does not give.
 
 ## The first open rows
 

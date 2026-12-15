@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Euclidean projections and reflections, rational functions over two fields.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Euclidean projections and reflections, rational functions over two fields}
+
+Throughout, let $V$ be an inner product space and let $P$ be a euclidean affine space over $V$.
+
+\begin{lemma}\label{bisector}
+Let $x,y,z\in P$. If $z$ lies in the perpendicular bisector of $x$ and $y$, then $d(z,x)=d(z,y)$.
+\end{lemma}
+
+\begin{lemma}\label{bisectorv}
+Let $x,y,z\in V$. If $z$ lies in the perpendicular bisector of $x$ and $y$, then $\lVert z-x\rVert=\lVert z-y\rVert$.
+\end{lemma}
+
+\begin{lemma}\label{projection}
+Let $a,x\in P$. Then the euclidean projection of $x$ onto $\{a\}$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{projectionv}
+Let $a,x\in V$. Then the euclidean projection of $x$ onto $\{a\}$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{reflection}
+Let $a\in P$. Then the euclidean reflection of $a$ in $\{a\}$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{reflectionv}
+Let $a\in V$. Then the euclidean reflection of $a$ in $\{a\}$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{ratmap}
+Let $K$ and $L$ be fields and let $\varphi\colon K\to L$ be a ring homomorphism. Let $f$ be a rational fraction over $K$. Then the image of the rational fraction $f$ under $\varphi$ is the image of the rational fraction $f$ under $\varphi$.
+\end{lemma}
+
+\end{document}

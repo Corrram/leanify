@@ -7,3 +7,6 @@ tests/GapOrder/article.tex 3023 28365
 tests/Default/article.tex 84 14876
 tests/Scopes/article.tex 36 1461
 tests/GapDeviceX2/article.tex 2211 64205
+tests/GapDeviceVD1/article.tex 451 13228
+tests/GapDeviceVA5/article.tex 565 32335
+tests/GapUnblockQA8/article.tex 425 17556

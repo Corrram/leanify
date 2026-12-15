@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Witt vectors and p-adic numbers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Witt vectors and p-adic numbers}
+
+Throughout, let $R$ be a commutative ring.
+
+\begin{lemma}\label{wittv}
+Let $x$ be a sequence in $R$. Then the witt verschiebung of $x$ at $0$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{wittghost}
+Let $x$ be a sequence in $R$. Then the ghost component of $x$ of index $0$ at $2$ is the ghost component of $x$ of index $0$ at $3$.
+\end{lemma}
+
+\begin{lemma}\label{wittt}
+Let $a\in R$. Then the teichmüller coefficient of $a$ at $0$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{wittf}
+Let $x$ be a sequence in $R$. Then the witt frobenius of $x$ of index $0$ at $2$ is the witt frobenius of $x$ of index $0$ at $2$.
+\end{lemma}
+
+\begin{lemma}\label{witti}
+Let $x$ be a sequence in $R$. Then the witt truncation of $x$ of length $1$ of index $0$ at $2$ is the witt truncation of $x$ of length $1$ of index $0$ at $2$.
+\end{lemma}
+
+\begin{lemma}\label{padicint}
+Let $x$ be a p-adic number. If $x$ lies in the ring of $5$-adic integers, then the p-adic absolute value of $x$ is at most $1$.
+\end{lemma}
+
+\begin{lemma}\label{padicfield}
+Let $x$ be a p-adic number. If $x$ lies in the ring of $3$-adic integers, then $x$ lies in the field of $3$-adic numbers.
+\end{lemma}
+
+\begin{lemma}\label{padicval}
+Let $x$ be a p-adic number. If the p-adic absolute value of $x$ is $1$, then the p-adic valuation of the number $x$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{padicres}
+Let $x$ be a p-adic number. If the p-adic absolute value of $x$ is at most $1$, then the least residue of the integer $x$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{padicappr}
+Let $x$ be a p-adic number. If the p-adic absolute value of $x$ is at most $1$, then the approximation of the integer $x$ to the order $0$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{padicmahler}
+Let $x$ be a p-adic number. If the p-adic absolute value of $x$ is at most $1$, then the binomial function at $x$ of order $1$ is $x$.
+\end{lemma}
+
+\end{document}

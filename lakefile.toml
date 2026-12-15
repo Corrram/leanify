@@ -3558,6 +3558,204 @@ name = "GapMonMO2"
 srcDir = "tests"
 globs = ["GapMonMO2.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homomorphisms of lattices and frames, batch VA.
+name = "GapDeviceVA1"
+srcDir = "tests"
+globs = ["GapDeviceVA1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Star-preserving, centroid and equivariant maps, batch VA.
+name = "GapDeviceVA2"
+srcDir = "tests"
+globs = ["GapDeviceVA2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Equivariant and graded maps, batch VA.
+name = "GapDeviceVA3"
+srcDir = "tests"
+globs = ["GapDeviceVA3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homomorphisms of coalgebras and bialgebras, batch VA.
+name = "GapDeviceVA4"
+srcDir = "tests"
+globs = ["GapDeviceVA4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homomorphisms of Lie modules, of graphs and of relations, batch VA.
+name = "GapDeviceVA5"
+srcDir = "tests"
+globs = ["GapDeviceVA5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Quadratic maps, batch VA.
+name = "GapDeviceVA6"
+srcDir = "tests"
+globs = ["GapDeviceVA6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Partially defined linear maps, batch VA.
+name = "GapDeviceVA7"
+srcDir = "tests"
+globs = ["GapDeviceVA7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Localization maps of monoids, batch VA.
+name = "GapDeviceVA8"
+srcDir = "tests"
+globs = ["GapDeviceVA8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Adjoined roots and the Haar scaling factor, batch VA.
+name = "GapDeviceVA9"
+srcDir = "tests"
+globs = ["GapDeviceVA9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Points of a scheme, batch VA.
+name = "GapDeviceVA10"
+srcDir = "tests"
+globs = ["GapDeviceVA10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Intertwining maps of representations and ordered homomorphisms, batch VA.
+name = "GapDeviceVA11"
+srcDir = "tests"
+globs = ["GapDeviceVA11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Affine subspaces, the general linear group.
+name = "GapUnblockQA1"
+srcDir = "tests"
+globs = ["GapUnblockQA1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sides of an affine subspace.
+name = "GapUnblockQA2"
+srcDir = "tests"
+globs = ["GapUnblockQA2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Euclidean projections and reflections, rational functions over two fields.
+name = "GapUnblockQA3"
+srcDir = "tests"
+globs = ["GapUnblockQA3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Linear representations.
+name = "GapUnblockQA4"
+srcDir = "tests"
+globs = ["GapUnblockQA4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Characters, norm and average of a representation.
+name = "GapUnblockQA5"
+srcDir = "tests"
+globs = ["GapUnblockQA5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Intertwining maps.
+name = "GapUnblockQA6"
+srcDir = "tests"
+globs = ["GapUnblockQA6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Points of the prime spectrum.
+name = "GapUnblockQA7"
+srcDir = "tests"
+globs = ["GapUnblockQA7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Support, free locus and local rank of a module, free algebras.
+name = "GapUnblockQA8"
+srcDir = "tests"
+globs = ["GapUnblockQA8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Smooth, étale and unramified loci, localizations.
+name = "GapUnblockQA9"
+srcDir = "tests"
+globs = ["GapUnblockQA9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rational functions, abelianizations.
+name = "GapUnblockQA10"
+srcDir = "tests"
+globs = ["GapUnblockQA10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Free groups and presented groups.
+name = "GapUnblockQA11"
+srcDir = "tests"
+globs = ["GapUnblockQA11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Exterior and tensor algebras.
+name = "GapUnblockQA12"
+srcDir = "tests"
+globs = ["GapUnblockQA12.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Clifford algebras.
+name = "GapUnblockQA13"
+srcDir = "tests"
+globs = ["GapUnblockQA13.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Fractional ideals, adjoined roots.
+name = "GapUnblockQA14"
+srcDir = "tests"
+globs = ["GapUnblockQA14.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Witt vectors and p-adic numbers.
+name = "GapUnblockQA15"
+srcDir = "tests"
+globs = ["GapUnblockQA15.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch VD: categories and families of morphisms.
+name = "GapDeviceVD1"
+srcDir = "tests"
+globs = ["GapDeviceVD1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch VD: homology data of a short complex.
+name = "GapDeviceVD2"
+srcDir = "tests"
+globs = ["GapDeviceVD2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch VD: functors, biproducts and coproducts of families.
+name = "GapDeviceVD3"
+srcDir = "tests"
+globs = ["GapDeviceVD3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch VD: functors to the sets.
+name = "GapDeviceVD4"
+srcDir = "tests"
+globs = ["GapDeviceVD4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch VD: sections of a presheaf and embeddings of complex shapes.
+name = "GapDeviceVD5"
+srcDir = "tests"
+globs = ["GapDeviceVD5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch VD: universal sections, right homology data, extensions of complexes.
+name = "GapDeviceVD6"
+srcDir = "tests"
+globs = ["GapDeviceVD6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rows said through a device, batch VD: truncations, extension maps, schemes.
+name = "GapDeviceVD7"
+srcDir = "tests"
+globs = ["GapDeviceVD7.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

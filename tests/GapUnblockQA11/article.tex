@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Free groups and presented groups.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Free groups and presented groups}
+
+Throughout, let $X$ and $Y$ be sets, let $G$ be a group and let $f\colon X\to G$ and $h\colon X\to Y$ be maps.
+
+\begin{lemma}\label{freeassoc}
+Let $v,w$ be reduced words in $X$. Then $(vw)^{-1}=w^{-1}v^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{freelift}
+Let $w$ be a reduced word in $X$ and let $x\in X$. If $w$ is the free generator of $x$, then the value of the word $w$ under $f$ is $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{freemap}
+Let $w$ be a reduced word in $X$ and let $x\in X$. If $w$ is the free generator of $x$, then the letterwise image of $w$ under $h$ is the free generator of $h(x)$.
+\end{lemma}
+
+\begin{lemma}\label{freenorm}
+Let $x\in X$. Then the word length of the free generator of $x$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{freeprod}
+Let $w$ be a reduced word in $G$ and let $x\in G$. If $w$ is the free generator of $x$, then the product of the word $w$ is $x$.
+\end{lemma}
+
+\begin{lemma}\label{presented}
+Let $w$ be a reduced word in $X$ and let $A$ be a set of reduced words in $X$. If $w\in A$, then the presented class of $ww$ with relators $A$ is the presented class of $w$ with relators $A$.
+\end{lemma}
+
+\end{document}

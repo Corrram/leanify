@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Quadratic maps of modules, said through the map (stage `devices`, 2026-12): the quadratic map of a bilinear map, the associated bilinear map, weighted sums of squares, and forms that are equivalent.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Quadratic maps, batch VA}
+
+\begin{lemma}\label{quadratic}
+Let $R$ be a commutative ring, let $M$ and $N$ be modules over $R$ and let $q\colon M\to N$ be a map. Let $(B_x)_{x\in M}$ be a family of maps from $M$ to $N$ and let $x,y\in M$.
+If $q$ is a quadratic map, then $q(0)=0$.
+If $B$ is jointly bilinear and $q$ is the quadratic map of $B$, then $q(x)=B_x(x)$.
+If $B$ is the associated bilinear map of $q$, then $B_x(y)=B_y(x)$.
+Let $p\colon M\to R$ and $s\colon N\to R$ be maps. If $p$ is equivalent to the quadratic form $s$, then $p(0)=0$.
+Let $f\colon M\to N$ be a map. If $f$ is form-preserving for $p$ and $s$, then $s(f(x))=p(x)$.
+\end{lemma}
+
+\begin{lemma}\label{squares}
+Let $I$ be a finite set, let $R$ be a commutative ring and let $v,w\colon I\to R$ be maps. If $v(i)=0$ for every $i\in I$, then the weighted sum of squares of $v$ under the weights $w$ is equal to $0$.
+\end{lemma}
+
+\end{document}

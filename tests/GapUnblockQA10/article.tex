@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch QA): Rational functions, abelianizations.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rational functions, abelianizations}
+
+Throughout, let $K$ be a field.
+
+\begin{lemma}\label{ratadd}
+Let $f,g,h$ be rational fractions over $K$. Then $(f+g)h=fh+gh$.
+\end{lemma}
+
+\begin{lemma}\label{ratx}
+Let $p$ be a polynomial over $K$. Then the numerator of the rational fraction of the polynomial $p$ is $p$.
+\end{lemma}
+
+\begin{lemma}\label{ratc}
+Let $a\in K$. Then the rational degree of the constant rational fraction of $a$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{ratmk}
+Let $f$ be a rational fraction over $K$. Let $p,q$ be polynomials over $K$. If $p$ is the numerator of $f$ and $q$ is the denominator of $f$, then the quotient of the polynomials $p$ and $q$ is $f$.
+\end{lemma}
+
+\begin{lemma}\label{ratdenom}
+Let $f$ be a rational fraction over $K$. Then the denominator of $f$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{ratdegree}
+Let $f$ be a rational fraction over $K$. If $f$ is the indeterminate rational fraction over $K$, then the rational degree of $f$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{rateval}
+Let $f$ be a rational fraction over $K$ and let $a,b\in K$. If $f$ is the constant rational fraction of $b$, then the value of the rational fraction $f$ at $a$ is $b$.
+\end{lemma}
+
+\begin{lemma}\label{ratlaurent}
+Let $f$ be a rational fraction over $K$. Then the translate of the rational fraction $f$ by $0$ is $f$.
+\end{lemma}
+
+\begin{lemma}\label{abel}
+Let $G$ be a group, let $A$ be an abelian group and let $f\colon G\to A$ be a group homomorphism. Let $x,y\in G$. Then the abelianized class of $xy$ is the abelianized class of $yx$.
+\end{lemma}
+
+\begin{lemma}\label{abellift}
+Let $G$ be a group, let $A$ be an abelian group and let $f\colon G\to A$ be a group homomorphism. Let $x\in G$ and let $z$ be an abelianized element of $G$. If $z$ is the abelianized class of $x$, then the abelianized value of $z$ under $f$ is $f(x)$.
+\end{lemma}
+
+\end{document}

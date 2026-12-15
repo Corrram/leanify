@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homomorphisms of coalgebras and of bialgebras over a commutative ring, said through the map (stage `devices`, 2026-12).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homomorphisms of coalgebras and bialgebras, batch VA}
+
+\begin{lemma}\label{coalg}
+Let $R$ be a commutative ring, let $C$ and $D$ be coalgebras over $R$ and let $f\colon C\to D$ be a map. If $f$ is a coalgebra homomorphism, then $f(0)=0$.
+\end{lemma}
+
+\begin{lemma}\label{bialg}
+Let $R$ be a commutative ring, let $A$ and $B$ be bialgebras over $R$ and let $f\colon A\to B$ be a map. If $f$ is a bialgebra homomorphism, then $f$ is an algebra homomorphism.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories, homological algebra and schemes that are said through a device (agent VD): functors to the sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows said through a device, batch VD: functors to the sets}
+
+\begin{lemma}\label{setfunctor}
+Let $C$ be a category and let $F$ be a set-valued functor over $C$. Let $X,Y\in C$, let $f\colon X\to Y$ be a morphism, let $s\colon C\to F$ be a functorially compatible map and let $x\in F$. Then the functor image of $s(X)$ along $f$ is $s(Y)$. If $x$ lies in the eventual range of $F$ at $X$, then the fibre index of $x$ is $X$.
+\end{lemma}
+
+\begin{lemma}\label{compatiblefamily}
+Let $C$ be a category and let $F$ be a presheaf of sets over $C$. Let $X\in C$ and let $I$ be a set. Let $(Y_i)_{i\in I}$ be a family of elements of $C$ and let $(p_i\colon Y_i\to X)_{i\in I}$ be a family of morphisms. Let $s\colon I\to F$ be a map and let $i\in I$. If $p$ is section-compatible for $s$, then $s(i)$ is over the source of $p(i)$.
+\end{lemma}
+
+\end{document}

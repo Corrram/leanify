@@ -1,0 +1,5 @@
+tests/GapDeviceVA4/article.tex:15:106: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\land \operatorname{Coalgebra}(X)(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{AddCommGroup}(Z)\land \operatorname{Module}(X)(Z)\land \operatorname{Coalgebra}(X)(Z)\Rightarrow \forall s\in Y\to Z\text{ with }\operatorname{IsCoalgHom}(s),\ s(0)=0
+tests/GapDeviceVA4/article.tex:19:106: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{Bialgebra}(X)(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{Ring}(Z)\land \operatorname{Bialgebra}(X)(Z)\Rightarrow \forall s\in Y\to Z\text{ with }\operatorname{IsBialgHom}(s),\ \operatorname{AlgHom}(s)
+tests/GapDeviceVA4/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

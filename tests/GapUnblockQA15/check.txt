@@ -1,0 +1,26 @@
+tests/GapUnblockQA15/article.tex:17:31: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ \operatorname{QAWittVerschiebung}(y)(0)=0
+tests/GapUnblockQA15/article.tex:17:31: info: claim 0 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ 0\in \mathbb{N}
+tests/GapUnblockQA15/article.tex:21:31: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ (t\in \mathbb{R}\,[\operatorname{QAWittPrime}(t)]\mapsto \operatorname{QAWittGhost}(y)(0)(t))(2)=(t\in \mathbb{R}\,[\operatorname{QAWittPrime}(t)]\mapsto \operatorname{QAWittGhost}(y)(0)(t))(3)
+tests/GapUnblockQA15/article.tex:21:31: info: claim 1 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ (\operatorname{QAWittPrime}(2)\land 0\in \mathbb{N})\land \operatorname{QAWittPrime}(3)\land 0\in \mathbb{N}
+tests/GapUnblockQA15/article.tex:25:15: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in X,\ \operatorname{QAWittTeichmuller}(y)(0)=y
+tests/GapUnblockQA15/article.tex:25:15: info: claim 2 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in X,\ 0\in \mathbb{N}
+tests/GapUnblockQA15/article.tex:29:31: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ (t\in \mathbb{R}\,[\operatorname{QAWittPrime}(t)]\mapsto \operatorname{QAWittFrobenius}(y)(0)(t))(2)=(t\in \mathbb{R}\,[\operatorname{QAWittPrime}(t)]\mapsto \operatorname{QAWittFrobenius}(y)(0)(t))(2)
+tests/GapUnblockQA15/article.tex:29:31: info: claim 3 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ (\operatorname{QAWittPrime}(2)\land 0\in \mathbb{N})\land \operatorname{QAWittPrime}(2)\land 0\in \mathbb{N}
+tests/GapUnblockQA15/article.tex:33:31: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ \operatorname{QAWittInit}(y)(1)(0)(2)=\operatorname{QAWittInit}(y)(1)(0)(2)
+tests/GapUnblockQA15/article.tex:33:31: info: claim 4 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ (\operatorname{QAWittPrime}(2)\land 0\in \mathbb{N}\land 1\in \mathbb{N})\land \operatorname{QAWittPrime}(2)\land 0\in \mathbb{N}\land 1\in \mathbb{N}
+tests/GapUnblockQA15/article.tex:37:29: info: claim 5: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicIntegers}(5)(x),\ \operatorname{QAPadicNorm}(x)\le 1
+tests/GapUnblockQA15/article.tex:37:29: info: claim 5 is meaningful if: \forall x\in \operatorname{QAPadicOf},\ \operatorname{QAIsPrimeNumber}(5)
+tests/GapUnblockQA15/article.tex:41:29: info: claim 6: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicIntegers}(3)(x),\ \operatorname{QAPadicField}(3)(x)
+tests/GapUnblockQA15/article.tex:41:29: info: claim 6 is meaningful if: \forall x\in \operatorname{QAPadicOf},\ \operatorname{QAIsPrimeNumber}(3)\land (\operatorname{QAPadicIntegers}(3)(x)\Rightarrow \operatorname{QAIsPrimeNumber}(3))
+tests/GapUnblockQA15/article.tex:45:29: info: claim 7: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicNorm}(x)=1,\ \operatorname{QAPadicValuation}(x)=0
+tests/GapUnblockQA15/article.tex:45:29: info: claim 7 is meaningful if: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicNorm}(x)=1,\ \operatorname{QAPadicNonzero}(x)
+tests/GapUnblockQA15/article.tex:49:29: info: claim 8: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicNorm}(x)\le 1,\ 0\le \operatorname{QAPadicResidue}(x)
+tests/GapUnblockQA15/article.tex:49:29: info: claim 8 is meaningful if: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicNorm}(x)\le 1,\ \operatorname{QAPadicIntegral}(x)
+tests/GapUnblockQA15/article.tex:53:29: info: claim 9: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicNorm}(x)\le 1,\ \operatorname{QAPadicAppr}(x)(0)=0
+tests/GapUnblockQA15/article.tex:53:29: info: claim 9 is meaningful if: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicNorm}(x)\le 1,\ 0\in \mathbb{N}\land \operatorname{QAPadicIntegral}(x)
+tests/GapUnblockQA15/article.tex:57:29: info: claim 10: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicNorm}(x)\le 1,\ \operatorname{QAPadicMahler}(x)(1)=x
+tests/GapUnblockQA15/article.tex:57:29: info: claim 10 is meaningful if: \forall x\in \operatorname{QAPadicOf}\text{ with }\operatorname{QAPadicNorm}(x)\le 1,\ 1\in \mathbb{N}\land \operatorname{QAPadicIntegral}(x)
+tests/GapUnblockQA15/article.tex: 0 definitions, 11 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 22 compiled, 0 failed, 0 prose (of 22)
+  all: 23 compiled, 0 failed, 0 prose (of 23)

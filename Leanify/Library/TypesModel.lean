@@ -615,6 +615,70 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Analysis.Convex.Side
+import Mathlib.GroupTheory.FreeGroup.Reduce
+import Mathlib.Geometry.Euclidean.PerpBisector
+import Mathlib.RepresentationTheory.Character
+import Mathlib.RepresentationTheory.Irreducible
+import Mathlib.RepresentationTheory.Semisimple
+import Mathlib.RepresentationTheory.Coinvariants
+import Mathlib.RepresentationTheory.Stabilizer
+import Mathlib.RepresentationTheory.Submodule
+import Mathlib.RingTheory.Spectrum.Prime.FreeLocus
+import Mathlib.RingTheory.Support
+import Mathlib.RingTheory.Flat.Rank
+import Mathlib.FieldTheory.RatFunc.AsPolynomial
+import Mathlib.FieldTheory.RatFunc.Degree
+import Mathlib.FieldTheory.Laurent
+import Mathlib.LinearAlgebra.ExteriorPower.Basic
+import Mathlib.LinearAlgebra.TensorAlgebra.Basic
+import Mathlib.Algebra.FreeAlgebra
+import Mathlib.LinearAlgebra.CliffordAlgebra.Contraction
+import Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup
+import Mathlib.LinearAlgebra.CliffordAlgebra.Even
+import Mathlib.RingTheory.AdjoinRoot
+import Mathlib.FieldTheory.PerfectClosure
+import Mathlib.NumberTheory.Padics.RingHoms
+import Mathlib.NumberTheory.Padics.MahlerBasis
+import Mathlib.RingTheory.WittVector.Frobenius
+import Mathlib.RingTheory.WittVector.InitTail
+import Mathlib.RingTheory.WittVector.Teichmuller
+import Mathlib.RingTheory.FractionalIdeal.Norm
+import Mathlib.RingTheory.DedekindDomain.Ideal.Basic
+import Mathlib.Order.Hom.CompleteLattice
+import Mathlib.Order.Hom.BoundedLattice
+import Mathlib.Algebra.Ring.CentroidHom
+import Mathlib.GroupTheory.GroupAction.Hom
+import Mathlib.RingTheory.Bialgebra.Hom
+import Mathlib.RingTheory.GradedAlgebra.RingHom
+import Mathlib.LinearAlgebra.QuadraticForm.Isometry
+import Mathlib.LinearAlgebra.LinearPMap
+import Mathlib.RepresentationTheory.Intertwining
+import Mathlib.Analysis.InnerProductSpace.LinearPMap
+import Mathlib.Topology.Algebra.Module.LinearPMap
+import Mathlib.RingTheory.IsAdjoinRoot
+import Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar
+import Mathlib.AlgebraicGeometry.ResidueField
+import Mathlib.AlgebraicGeometry.Fiber
+import Mathlib.AlgebraicGeometry.SpreadingOut
+import Mathlib.CategoryTheory.RepresentedBy
+import Mathlib.CategoryTheory.Quotient
+import Mathlib.CategoryTheory.Shift.Quotient
+import Mathlib.CategoryTheory.Sites.IsSheafFor
+import Mathlib.CategoryTheory.CofilteredSystem
+import Mathlib.AlgebraicTopology.ModelCategory.LeftHomotopy
+import Mathlib.AlgebraicTopology.ModelCategory.RightHomotopy
+import Mathlib.Algebra.Homology.Embedding.Extend
+import Mathlib.Algebra.Homology.Embedding.Restriction
+import Mathlib.Algebra.Homology.Embedding.StupidTrunc
+import Mathlib.Algebra.Homology.Embedding.TruncLE
+import Mathlib.Algebra.Homology.Embedding.ExtendHomology
+import Mathlib.Algebra.Homology.Embedding.Boundary
+import Mathlib.AlgebraicGeometry.Over
+import Mathlib.AlgebraicGeometry.Birational.RationalMap
+import Mathlib.AlgebraicGeometry.Birational.Dominant
+import Mathlib.AlgebraicGeometry.Birational.Composition
+import Mathlib.AlgebraicGeometry.Birational.Birational
 import Mathlib.CategoryTheory.Monoidal.Closed.InternalCurrying
 import Mathlib.Algebra.Homology.HomotopyFiber
 import Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone
@@ -8061,6 +8125,777 @@ abbrev MOCurriedTensorOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.T
   CategoryTheory.Functor.comp (CategoryTheory.MonoidalCategory.curriedTensor C) VZFunctorCatOf.ofFun
 abbrev MOTensorFunctorOf {P C : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [VZProdCatOf C C P] (_ : Set P) : UFunctorOf P C :=
   CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := C) (P := P)) (CategoryTheory.MonoidalCategory.tensor C)
+section VD1
+open scoped CategoryTheory
+abbrev VDIsTerminalObjectOf {C : Type} [Leanify.Types.SmallCategory C] (X : C) : Prop :=
+  Nonempty (CategoryTheory.Limits.IsTerminal X)
+abbrev VDIsInitialObjectOf {C : Type} [Leanify.Types.SmallCategory C] (X : C) : Prop :=
+  Nonempty (CategoryTheory.Limits.IsInitial X)
+abbrev VDProductLegsOf {C : Type} [Leanify.Types.SmallCategory C] {W X Y : C} (p : W ⟶ X) (q : W ⟶ Y) : Prop :=
+  Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.BinaryFan.mk p q))
+abbrev VDCoproductLegsOf {C : Type} [Leanify.Types.SmallCategory C] {W X Y : C} (i : X ⟶ W) (j : Y ⟶ W) : Prop :=
+  Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.BinaryCofan.mk i j))
+abbrev VDProductFamilyOf {J C : Type} [Leanify.Types.SmallCategory C] {X : C} {Y : J → C} (p : (j : J) → X ⟶ Y j) : Prop :=
+  Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.Fan.mk X p))
+abbrev VDCoproductFamilyOf {J C : Type} [Leanify.Types.SmallCategory C] {X : C} {Y : J → C} (i : (j : J) → Y j ⟶ X) : Prop :=
+  Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.Cofan.mk X i))
+abbrev VDBiproductLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {W X Y : C} (p : W ⟶ X) (q : W ⟶ Y) (i : X ⟶ W) (j : Y ⟶ W) : Prop :=
+  ∃ (h₁ : i ≫ p = 𝟙 X) (h₂ : i ≫ q = 0) (h₃ : j ≫ p = 0) (h₄ : j ≫ q = 𝟙 Y), Nonempty (CategoryTheory.Limits.BinaryBicone.IsBilimit ⟨W, p, q, i, j, h₁, h₂, h₃, h₄⟩)
+abbrev VDBiproductFamilyOf {J C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X : C} {Y : J → C} (p : (j : J) → X ⟶ Y j) (i : (j : J) → Y j ⟶ X) : Prop :=
+  ∃ b : CategoryTheory.Limits.Bicone Y, ∃ h : b.pt = X, (∀ j, b.π j = CategoryTheory.eqToHom h ≫ p j) ∧ (∀ j, b.ι j = i j ≫ CategoryTheory.eqToHom h.symm) ∧ Nonempty b.IsBilimit
+/-- A relation of morphisms with the same source and target as Mathlib's `HomRel C`. -/
+def VDHomRel {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : HomRel C := fun X Y f g => r ⟨X, Y, f⟩ ⟨X, Y, g⟩
+abbrev VDIsHomRelOf {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+  ∀ a b : ArrowsOf C, r a b → a.1 = b.1 ∧ a.2.1 = b.2.1
+abbrev VDRelatedOf {C : Type} [Leanify.Types.SmallCategory C] {X Y X' Y' : C} (g : X ⟶ Y) (f : X' ⟶ Y') (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+  r ⟨X', Y', f⟩ ⟨X, Y, g⟩
+abbrev VDHomRelStablePostcompOf {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+  CategoryTheory.HomRel.IsStableUnderPostcomp (VDHomRel r)
+abbrev VDHomRelStablePrecompOf {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+  CategoryTheory.HomRel.IsStableUnderPrecomp (VDHomRel r)
+abbrev VDCongruenceOf {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+  CategoryTheory.Congruence (VDHomRel r)
+abbrev VDHomRelShiftOf {C M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (r : ArrowsOf C → ArrowsOf C → Prop) (_ : Set M) : Prop :=
+  HomRel.IsCompatibleWithShift (VDHomRel r) M
+abbrev VDLeftHomotopyRelOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (g f : X ⟶ Y) : Prop :=
+  HomotopicalAlgebra.LeftHomotopyRel f g
+abbrev VDRightHomotopyRelOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (g f : X ⟶ Y) : Prop :=
+  HomotopicalAlgebra.RightHomotopyRel f g
+/-- A functor `F : J ⥤ Type`, given as the disjoint union `E` of its sets (Mathlib `Σ j, F.obj j`) with the maps
+`F.map f` between the fibres. -/
+class VDFunctorFamilyOf (J E : Type) [Leanify.Types.SmallCategory J] [Leanify.Types.TypeFamilyOf J E] where
+  /-- The map of a morphism. -/
+  map : ∀ {i j : J}, (i ⟶ j) → famOf J E i → famOf J E j
+  /-- Identities act as the identity. -/
+  map_id : ∀ (i : J) (x : famOf J E i), map (𝟙 i) x = x
+  /-- Composites act by composition. -/
+  map_comp : ∀ {i j k : J} (f : i ⟶ j) (g : j ⟶ k) (x : famOf J E i), map (f ≫ g) x = map g (map f x)
+/-- The functor, as Mathlib's. -/
+def VDFun (J E : Type) [Leanify.Types.SmallCategory J] [Leanify.Types.TypeFamilyOf J E] [VDFunctorFamilyOf J E] : CategoryTheory.Functor J Type where
+  obj := famOf J E
+  map f := TypeCat.ofHom (VDFunctorFamilyOf.map f)
+  map_id i := by ext x; exact VDFunctorFamilyOf.map_id i x
+  map_comp f g := by ext x; exact VDFunctorFamilyOf.map_comp f g x
+/-- A presheaf of sets `F : Cᵒᵖ ⥤ Type`, given as the disjoint union `E` of its sets of sections with the
+restrictions between the fibres. -/
+class VDPresheafFamilyOf (C E : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.TypeFamilyOf C E] where
+  /-- The restriction along a morphism. -/
+  map : ∀ {i j : C}, (i ⟶ j) → famOf C E j → famOf C E i
+  /-- The restriction along an identity. -/
+  map_id : ∀ (i : C) (x : famOf C E i), map (𝟙 i) x = x
+  /-- The restriction along a composite. -/
+  map_comp : ∀ {i j k : C} (f : i ⟶ j) (g : j ⟶ k) (x : famOf C E k), map (f ≫ g) x = map f (map g x)
+/-- The presheaf, as Mathlib's. -/
+def VDPre (C E : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.TypeFamilyOf C E] [VDPresheafFamilyOf C E] : CategoryTheory.Functor Cᵒᵖ Type where
+  obj X := famOf C E X.unop
+  map f := TypeCat.ofHom (VDPresheafFamilyOf.map f.unop)
+  map_id i := by ext x; exact VDPresheafFamilyOf.map_id i.unop x
+  map_comp f g := by ext x; exact VDPresheafFamilyOf.map_comp g.unop f.unop x
+/-- The element of the disjoint union that is the element `x` of the fibre over `j`. -/
+noncomputable def VDIn {J E : Type} [Leanify.Types.TypeFamilyOf J E] (j : J) (x : famOf J E j) : E := (famEquivOf J E).symm ⟨j, x⟩
+abbrev VDOverSourceOf {E J : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.TypeFamilyOf J E] {i j : J} (x : E) (_ : i ⟶ j) : Prop :=
+  fibreIndexOf x = i
+abbrev VDOverTargetOf {E J : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.TypeFamilyOf J E] {i j : J} (x : E) (_ : i ⟶ j) : Prop :=
+  fibreIndexOf x = j
+noncomputable abbrev VDTransportOf {E J : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.TypeFamilyOf J E] [VDFunctorFamilyOf J E] {i j : J} (x : E) (f : i ⟶ j) : E :=
+  @dite E (fibreIndexOf x = i) (Classical.propDecidable _) (fun h => VDIn j ((VDFun J E).map f (cast (congrArg (famOf J E) h) (famEquivOf J E x).2))) (fun _ => x)
+noncomputable abbrev VDPresheafRestrictionOf {E C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.TypeFamilyOf C E] [VDPresheafFamilyOf C E] {i j : C} (x : E) (f : i ⟶ j) : E :=
+  @dite E (fibreIndexOf x = j) (Classical.propDecidable _) (fun h => VDIn i ((VDPre C E).map f.op (cast (congrArg (famOf C E) h) (famEquivOf C E x).2))) (fun _ => x)
+abbrev VDFunctorSectionOf {E J : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.TypeFamilyOf J E] [VDFunctorFamilyOf J E] (s : J → E) : Prop :=
+  ∃ u ∈ (VDFun J E).sections, ∀ j, s j = VDIn j (u j)
+noncomputable abbrev VDEventualRangeOf {E J : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.TypeFamilyOf J E] [VDFunctorFamilyOf J E] (_ : Set E) (j : J) : Set E :=
+  VDIn j '' (VDFun J E).eventualRange j
+abbrev VDUniversalElementOf {E C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.TypeFamilyOf C E] [VDPresheafFamilyOf C E] (x : E) : Prop :=
+  (VDPre C E).IsRepresentedBy (X := (famEquivOf C E x).1) (famEquivOf C E x).2
+abbrev VDCompatibleFamilyOf {I E C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.TypeFamilyOf C E] [VDPresheafFamilyOf C E] {B : C} {X : I → C} (p : (i : I) → X i ⟶ B) (s : I → E) : Prop :=
+  ∃ x : ∀ i, (VDPre C E).obj (Opposite.op (X i)), (∀ i, s i = VDIn (X i) (x i)) ∧ CategoryTheory.Presieve.Arrows.Compatible (VDPre C E) p x
+theorem VDIn_equiv {J E : Type} [Leanify.Types.TypeFamilyOf J E] (j : J) (x : famOf J E j) : famEquivOf J E (VDIn j x) = ⟨j, x⟩ := Equiv.apply_symm_apply _ _
+theorem VDIn_index {J E : Type} [Leanify.Types.TypeFamilyOf J E] (j : J) (x : famOf J E j) : fibreIndexOf (ι := J) (VDIn j x) = j :=
+  congrArg Sigma.fst (VDIn_equiv j x)
+theorem VDCast {J : Type} {A : J → Type} (q : Σ j, A j) (i : J) (x : A i) (e : q = ⟨i, x⟩) (h : q.1 = i) : cast (congrArg A h) q.2 = x := by
+  subst e; rfl
+theorem VDTransport_in {J E : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.TypeFamilyOf J E] [VDFunctorFamilyOf J E] {i j : J} (x : famOf J E i) (f : i ⟶ j) :
+    VDTransportOf (VDIn i x) f = VDIn j ((VDFun J E).map f x) := by
+  unfold VDTransportOf; rw [dite_eq_left (VDIn_index i x)]; congr 2
+  exact VDCast _ _ _ (VDIn_equiv i x) (VDIn_index i x)
+theorem VDRestriction_in {C E : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.TypeFamilyOf C E] [VDPresheafFamilyOf C E] {i j : C} (x : famOf C E j) (f : i ⟶ j) :
+    VDPresheafRestrictionOf (VDIn j x) f = VDIn i ((VDPre C E).map f.op x) := by
+  unfold VDPresheafRestrictionOf; rw [dite_eq_left (VDIn_index j x)]; congr 2
+  exact VDCast _ _ _ (VDIn_equiv j x) (VDIn_index j x)
+theorem VDIn_injective {J E : Type} [Leanify.Types.TypeFamilyOf J E] (j : J) : Function.Injective (VDIn (E := E) (j := j)) := by
+  intro x y h; have h := (famEquivOf J E).symm.injective h; exact eq_of_heq (Sigma.mk.inj h).2
+theorem VDIn_self {J E : Type} [Leanify.Types.TypeFamilyOf J E] (x : E) : VDIn (fibreIndexOf (ι := J) x) (famEquivOf J E x).2 = x := Equiv.symm_apply_apply _ _
+/-- A property of the value of a quantity that is defined under a condition, where the condition holds. -/
+theorem VDDite {P : Prop} {d : Decidable P} {α : Type} {a : P → α} {b : ¬P → α} (Q : α → Prop) (h : P) (q : Q (a h)) : Q (@dite α P d a b) := by
+  rw [dite_eq_left h]; exact q
+abbrev VDLeftHomologyLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K H X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+  ∃ (w : f ≫ g = 0) (wi : i ≫ g = 0) (hi : CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.KernelFork.ofι i wi)) (wπ : hi.lift (CategoryTheory.Limits.KernelFork.ofι f w) ≫ π = 0), Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.CokernelCofork.ofπ π wπ))
+abbrev VDRightHomologyLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q H X Y Z : C} (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+  ∃ (w : f ≫ g = 0) (wp : f ≫ p = 0) (hp : CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.CokernelCofork.ofπ p wp)) (wι : ι ≫ hp.desc (CategoryTheory.Limits.CokernelCofork.ofπ g w) = 0), Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.KernelFork.ofι ι wι))
+/-- Mathlib's left homology data of the four morphisms. -/
+noncomputable def VDLHD {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K H X Y Z : C} {i : K ⟶ Y} {π : K ⟶ H} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VDLeftHomologyLegsOf i π f g) : (CategoryTheory.ShortComplex.mk f g h.1).LeftHomologyData :=
+  ⟨K, H, i, π, h.2.1, h.2.2.choose, h.2.2.choose_spec.1, h.2.2.choose_spec.2.some⟩
+/-- Mathlib's right homology data of the four morphisms. -/
+noncomputable def VDRHD {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q H X Y Z : C} {p : Y ⟶ Q} {ι : H ⟶ Q} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VDRightHomologyLegsOf p ι f g) : (CategoryTheory.ShortComplex.mk f g h.1).RightHomologyData :=
+  ⟨Q, H, p, ι, h.2.1, h.2.2.choose, h.2.2.choose_spec.1, h.2.2.choose_spec.2.some⟩
+theorem VDLHas {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K H X Y Z : C} {i : K ⟶ Y} {π : K ⟶ H} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VDLeftHomologyLegsOf i π f g) : VZSCHasLeftHomologyOf f g := ⟨h.1, ⟨⟨VDLHD h⟩⟩⟩
+theorem VDRHas {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q H X Y Z : C} {p : Y ⟶ Q} {ι : H ⟶ Q} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VDRightHomologyLegsOf p ι f g) : VZSCHasRightHomologyOf f g := ⟨h.1, ⟨⟨VDRHD h⟩⟩⟩
+theorem VDLegsOfLHD {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} {w : f ≫ g = 0} (h : (CategoryTheory.ShortComplex.mk f g w).LeftHomologyData) : VDLeftHomologyLegsOf h.i h.π f g := ⟨w, h.wi, h.hi, h.wπ, ⟨h.hπ⟩⟩
+theorem VDLegsOfRHD {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} {w : f ≫ g = 0} (h : (CategoryTheory.ShortComplex.mk f g w).RightHomologyData) : VDRightHomologyLegsOf h.p h.ι f g := ⟨w, h.wp, h.hp, h.wι, ⟨h.hι⟩⟩
+abbrev VDHomologyLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K Q H X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+  VDLeftHomologyLegsOf i π f g ∧ VDRightHomologyLegsOf p ι f g ∧ i ≫ p = π ≫ ι
+noncomputable abbrev VDLeftDataHomologyIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K H X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCHomologyObj f g ⟶ H :=
+  @dite _ (VDLeftHomologyLegsOf i π f g ∧ VZSCHasHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := (h.2).2; CategoryTheory.eqToHom (VZSCHomologyObj_eq (h.2)).symm ≫ (VDLHD h.1).homologyIso.hom) (fun _ => 0)
+noncomputable abbrev VDLeftDataCyclesIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K H X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCCyclesObj f g ⟶ K :=
+  @dite _ (VDLeftHomologyLegsOf i π f g) (Classical.propDecidable _) (fun h => haveI := (VDLHas h).2; CategoryTheory.eqToHom (VZSCCyclesObj_eq (VDLHas h)).symm ≫ (VDLHD h).cyclesIso.hom) (fun _ => 0)
+noncomputable abbrev VDLeftDataLeftHomologyIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K H X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCLeftHomologyObj f g ⟶ H :=
+  @dite _ (VDLeftHomologyLegsOf i π f g) (Classical.propDecidable _) (fun h => haveI := (VDLHas h).2; CategoryTheory.eqToHom (VZSCLeftHomologyObj_eq (VDLHas h)).symm ≫ (VDLHD h).leftHomologyIso.hom) (fun _ => 0)
+noncomputable abbrev VDRightDataHomologyIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q H X Y Z : C} (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCHomologyObj f g ⟶ H :=
+  @dite _ (VDRightHomologyLegsOf p ι f g ∧ VZSCHasHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := (h.2).2; CategoryTheory.eqToHom (VZSCHomologyObj_eq (h.2)).symm ≫ (VDRHD h.1).homologyIso.hom) (fun _ => 0)
+noncomputable abbrev VDRightDataOpcyclesIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q H X Y Z : C} (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCOpcyclesObj f g ⟶ Q :=
+  @dite _ (VDRightHomologyLegsOf p ι f g) (Classical.propDecidable _) (fun h => haveI := (VDRHas h).2; CategoryTheory.eqToHom (VZSCOpcyclesObj_eq (VDRHas h)).symm ≫ (VDRHD h).opcyclesIso.hom) (fun _ => 0)
+noncomputable abbrev VDRightDataRightHomologyIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q H X Y Z : C} (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCRightHomologyObj f g ⟶ H :=
+  @dite _ (VDRightHomologyLegsOf p ι f g) (Classical.propDecidable _) (fun h => haveI := (VDRHas h).2; CategoryTheory.eqToHom (VZSCRightHomologyObj_eq (VDRHas h)).symm ≫ (VDRHD h).rightHomologyIso.hom) (fun _ => 0)
+noncomputable abbrev VDCycleLiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A K H X Y Z : C} (k : A ⟶ Y) (i : K ⟶ Y) (π : K ⟶ H) (f : X ⟶ Y) (g : Y ⟶ Z) : A ⟶ K :=
+  @dite _ (VDLeftHomologyLegsOf i π f g ∧ k ≫ g = 0) (Classical.propDecidable _) (fun h => (VDLHD h.1).liftK k h.2) (fun _ => 0)
+abbrev VDComposesToZeroOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Y' Z : C} (f : X ⟶ Y) (g : Y' ⟶ Z) : Prop :=
+  ∃ h : Y = Y', f ≫ CategoryTheory.eqToHom h ≫ g = 0
+noncomputable abbrev VDOpcycleDescentOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A Q H X Y Z : C} (k : Y ⟶ A) (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) : Q ⟶ A :=
+  @dite _ (VDRightHomologyLegsOf p ι f g ∧ f ≫ k = 0) (Classical.propDecidable _) (fun h => (VDRHD h.1).descQ k h.2) (fun _ => 0)
+noncomputable abbrev VDLeftRightComparisonOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K H Q H' X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (p : Y ⟶ Q) (ι : H' ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) : H ⟶ H' :=
+  @dite _ (VDLeftHomologyLegsOf i π f g ∧ VDRightHomologyLegsOf p ι f g) (Classical.propDecidable _) (fun h => CategoryTheory.ShortComplex.leftRightHomologyComparison' (VDLHD h.1) (VDRHD h.2)) (fun _ => 0)
+abbrev VDLeftHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K₁ H₁ Y₁ K₂ H₂ Y₂ : C} (b : Y₁ ⟶ Y₂) (i₁ : K₁ ⟶ Y₁) (π₁ : K₁ ⟶ H₁) (i₂ : K₂ ⟶ Y₂) (π₂ : K₂ ⟶ H₂) (u : H₁ ⟶ H₂) : Prop :=
+  ∃ (X₁ Z₁ X₂ Z₂ : C) (f₁ : X₁ ⟶ Y₁) (g₁ : Y₁ ⟶ Z₁) (f₂ : X₂ ⟶ Y₂) (g₂ : Y₂ ⟶ Z₂) (h₁ : VDLeftHomologyLegsOf i₁ π₁ f₁ g₁) (h₂ : VDLeftHomologyLegsOf i₂ π₂ f₂ g₂) (φ : CategoryTheory.ShortComplex.mk f₁ g₁ h₁.1 ⟶ CategoryTheory.ShortComplex.mk f₂ g₂ h₂.1), φ.τ₂ = b ∧ u = CategoryTheory.ShortComplex.leftHomologyMap' φ (VDLHD h₁) (VDLHD h₂)
+abbrev VDCyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K₁ H₁ Y₁ K₂ H₂ Y₂ : C} (b : Y₁ ⟶ Y₂) (i₁ : K₁ ⟶ Y₁) (π₁ : K₁ ⟶ H₁) (i₂ : K₂ ⟶ Y₂) (π₂ : K₂ ⟶ H₂) (u : K₁ ⟶ K₂) : Prop :=
+  ∃ (X₁ Z₁ X₂ Z₂ : C) (f₁ : X₁ ⟶ Y₁) (g₁ : Y₁ ⟶ Z₁) (f₂ : X₂ ⟶ Y₂) (g₂ : Y₂ ⟶ Z₂) (h₁ : VDLeftHomologyLegsOf i₁ π₁ f₁ g₁) (h₂ : VDLeftHomologyLegsOf i₂ π₂ f₂ g₂) (φ : CategoryTheory.ShortComplex.mk f₁ g₁ h₁.1 ⟶ CategoryTheory.ShortComplex.mk f₂ g₂ h₂.1), φ.τ₂ = b ∧ u = CategoryTheory.ShortComplex.cyclesMap' φ (VDLHD h₁) (VDLHD h₂)
+abbrev VDRightHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q₁ H₁ Y₁ Q₂ H₂ Y₂ : C} (b : Y₁ ⟶ Y₂) (p₁ : Y₁ ⟶ Q₁) (ι₁ : H₁ ⟶ Q₁) (p₂ : Y₂ ⟶ Q₂) (ι₂ : H₂ ⟶ Q₂) (u : H₁ ⟶ H₂) : Prop :=
+  ∃ (X₁ Z₁ X₂ Z₂ : C) (f₁ : X₁ ⟶ Y₁) (g₁ : Y₁ ⟶ Z₁) (f₂ : X₂ ⟶ Y₂) (g₂ : Y₂ ⟶ Z₂) (h₁ : VDRightHomologyLegsOf p₁ ι₁ f₁ g₁) (h₂ : VDRightHomologyLegsOf p₂ ι₂ f₂ g₂) (φ : CategoryTheory.ShortComplex.mk f₁ g₁ h₁.1 ⟶ CategoryTheory.ShortComplex.mk f₂ g₂ h₂.1), φ.τ₂ = b ∧ u = CategoryTheory.ShortComplex.rightHomologyMap' φ (VDRHD h₁) (VDRHD h₂)
+abbrev VDOpcyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q₁ H₁ Y₁ Q₂ H₂ Y₂ : C} (b : Y₁ ⟶ Y₂) (p₁ : Y₁ ⟶ Q₁) (ι₁ : H₁ ⟶ Q₁) (p₂ : Y₂ ⟶ Q₂) (ι₂ : H₂ ⟶ Q₂) (u : Q₁ ⟶ Q₂) : Prop :=
+  ∃ (X₁ Z₁ X₂ Z₂ : C) (f₁ : X₁ ⟶ Y₁) (g₁ : Y₁ ⟶ Z₁) (f₂ : X₂ ⟶ Y₂) (g₂ : Y₂ ⟶ Z₂) (h₁ : VDRightHomologyLegsOf p₁ ι₁ f₁ g₁) (h₂ : VDRightHomologyLegsOf p₂ ι₂ f₂ g₂) (φ : CategoryTheory.ShortComplex.mk f₁ g₁ h₁.1 ⟶ CategoryTheory.ShortComplex.mk f₂ g₂ h₂.1), φ.τ₂ = b ∧ u = CategoryTheory.ShortComplex.opcyclesMap' φ (VDRHD h₁) (VDRHD h₂)
+abbrev VDLeftDataPreservedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {K H X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop :=
+  ∃ (h : VDLeftHomologyLegsOf i π f g) (_ : F.PreservesZeroMorphisms), (VDLHD h).IsPreservedBy F
+abbrev VDRightDataPreservedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {Q H X Y Z : C} (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop :=
+  ∃ (h : VDRightHomologyLegsOf p ι f g) (_ : F.PreservesZeroMorphisms), (VDRHD h).IsPreservedBy F
+abbrev VDSplittingLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y Z : C} (r : Y ⟶ X) (s : Z ⟶ Y) (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+  ∃ (w : f ≫ g = 0) (h : (CategoryTheory.ShortComplex.mk f g w).Splitting), h.r = r ∧ h.s = s
+abbrev VDShapeEmbeddingOf {I J : Type} (f : I → J) (R : I → I → Prop) (S : J → J → Prop) : Prop :=
+  ∃ (c : ComplexShape I) (c' : ComplexShape J) (e : c.Embedding c'), c.Rel = R ∧ c'.Rel = S ∧ e.f = f
+abbrev VDShapeRelIffOf {I J : Type} (f : I → J) (R : I → I → Prop) (S : J → J → Prop) : Prop :=
+  ∃ (c : ComplexShape I) (c' : ComplexShape J) (e : c.Embedding c'), c.Rel = R ∧ c'.Rel = S ∧ e.f = f ∧ e.IsRelIff
+abbrev VDShapeTruncGEOf {I J : Type} (f : I → J) (R : I → I → Prop) (S : J → J → Prop) : Prop :=
+  ∃ (c : ComplexShape I) (c' : ComplexShape J) (e : c.Embedding c'), c.Rel = R ∧ c'.Rel = S ∧ e.f = f ∧ e.IsTruncGE
+abbrev VDShapeTruncLEOf {I J : Type} (f : I → J) (R : I → I → Prop) (S : J → J → Prop) : Prop :=
+  ∃ (c : ComplexShape I) (c' : ComplexShape J) (e : c.Embedding c'), c.Rel = R ∧ c'.Rel = S ∧ e.f = f ∧ e.IsTruncLE
+abbrev VDBoundaryGEOf {I J : Type} (i : I) (f : I → J) (R : I → I → Prop) (S : J → J → Prop) : Prop :=
+  ∃ (c : ComplexShape I) (c' : ComplexShape J) (e : c.Embedding c'), c.Rel = R ∧ c'.Rel = S ∧ e.f = f ∧ e.BoundaryGE i
+abbrev VDBoundaryLEOf {I J : Type} (i : I) (f : I → J) (R : I → I → Prop) (S : J → J → Prop) : Prop :=
+  ∃ (c : ComplexShape I) (c' : ComplexShape J) (e : c.Embedding c'), c.Rel = R ∧ c'.Rel = S ∧ e.f = f ∧ e.BoundaryLE i
+noncomputable abbrev VDExtendDownOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : HCChainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
+  K.extend (ComplexShape.embeddingUpIntLE ⌊n⌋)
+noncomputable abbrev VDExtendDownMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.extend (ComplexShape.embeddingUpIntLE ⌊n⌋) ⟶ L.extend (ComplexShape.embeddingUpIntLE ⌊n⌋) :=
+  HomologicalComplex.extendMap f (ComplexShape.embeddingUpIntLE ⌊n⌋)
+noncomputable abbrev VDRestrictDownOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : HCChainComplexOf C :=
+  K.restriction (ComplexShape.embeddingUpIntLE ⌊n⌋)
+noncomputable abbrev VDRestrictDownMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.restriction (ComplexShape.embeddingUpIntLE ⌊n⌋) ⟶ L.restriction (ComplexShape.embeddingUpIntLE ⌊n⌋) :=
+  HomologicalComplex.restrictionMap f (ComplexShape.embeddingUpIntLE ⌊n⌋)
+noncomputable abbrev VDStupidLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
+  K.stupidTrunc (ComplexShape.embeddingUpIntLE ⌊n⌋)
+noncomputable abbrev VDStupidGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
+  K.stupidTrunc (ComplexShape.embeddingUpIntGE ⌊n⌋)
+noncomputable abbrev VDChainTruncLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : HCChainComplexOf C :=
+  K.truncLE' (ComplexShape.embeddingUpIntLE ⌊n⌋)
+noncomputable abbrev VDExtendHomologyIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : HCChainComplexOf C) (n m : ℝ) : HCCochainHomologyObj (VDExtendDownOf K n) (n - m) ⟶ HCChainHomologyObj K m :=
+  @dite _ (HCChainHasHomologyOf K m ∧ HCCochainHasHomologyOf (VDExtendDownOf K n) (n - m) ∧ (ComplexShape.embeddingUpIntLE ⌊n⌋).f ⌊m⌋₊ = ⌊n - m⌋) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; CategoryTheory.eqToHom (HCCochainHomologyObj_eq h.2.1).symm ≫ (HomologicalComplex.extendHomologyIso K (ComplexShape.embeddingUpIntLE ⌊n⌋) h.2.2).hom ≫ CategoryTheory.eqToHom (HCChainHomologyObj_eq h.1)) (fun _ => 0)
+noncomputable abbrev VDExtendCyclesIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : HCChainComplexOf C) (n m : ℝ) : HCCochainCyclesObj (VDExtendDownOf K n) (n - m) ⟶ HCChainCyclesObj K m :=
+  @dite _ (HCChainHasHomologyOf K m ∧ HCCochainHasHomologyOf (VDExtendDownOf K n) (n - m) ∧ (ComplexShape.embeddingUpIntLE ⌊n⌋).f ⌊m⌋₊ = ⌊n - m⌋) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; CategoryTheory.eqToHom (HCCochainCyclesObj_eq h.2.1).symm ≫ (HomologicalComplex.extendCyclesIso K (ComplexShape.embeddingUpIntLE ⌊n⌋) h.2.2).hom ≫ CategoryTheory.eqToHom (HCChainCyclesObj_eq h.1)) (fun _ => 0)
+abbrev VDSchemeHomIsOverOf {X Y S : LZSchemeOf} (f : X ⟶ Y) (p : X ⟶ S) (q : Y ⟶ S) : Prop :=
+  letI : X.Over S := ⟨p⟩; letI : Y.Over S := ⟨q⟩; AlgebraicGeometry.Scheme.Hom.IsOver f S
+/-- The partial map from `X` to `Y` of a dominant open immersion `j : U ⟶ X` and a morphism `f : U ⟶ Y`: its domain is
+the range of `j`. -/
+noncomputable def VDPartialMap {U X Y : LZSchemeOf} (j : U ⟶ X) (f : U ⟶ Y) (h : AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsDominant j) : AlgebraicGeometry.Scheme.PartialMap X Y :=
+  haveI := h.1; ⟨AlgebraicGeometry.Scheme.Hom.opensRange j, h.2.1, (AlgebraicGeometry.Scheme.Hom.isoOpensRange j).inv ≫ f⟩
+abbrev VDPartialMapLegsOf {U X Y : LZSchemeOf} (_ : U ⟶ Y) (j : U ⟶ X) : Prop :=
+  AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsDominant j
+abbrev VDPartialMapEquivOf {U V X Y : LZSchemeOf} (f : U ⟶ Y) (j : U ⟶ X) (g : V ⟶ Y) (k : V ⟶ X) : Prop :=
+  ∃ (h₁ : AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsDominant j) (h₂ : AlgebraicGeometry.IsOpenImmersion k ∧ AlgebraicGeometry.IsDominant k), (VDPartialMap j f h₁).equiv (VDPartialMap k g h₂)
+abbrev VDPartialMapIsOverOf {U X Y S : LZSchemeOf} (f : U ⟶ Y) (j : U ⟶ X) (p : X ⟶ S) (q : Y ⟶ S) : Prop :=
+  letI : X.Over S := ⟨p⟩; letI : Y.Over S := ⟨q⟩; ∃ h : AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsDominant j, AlgebraicGeometry.Scheme.PartialMap.IsOver S (VDPartialMap j f h)
+abbrev VDRationalMapIsOverOf {U X Y S : LZSchemeOf} (f : U ⟶ Y) (j : U ⟶ X) (p : X ⟶ S) (q : Y ⟶ S) : Prop :=
+  letI : X.Over S := ⟨p⟩; letI : Y.Over S := ⟨q⟩; ∃ h : AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsDominant j, AlgebraicGeometry.Scheme.RationalMap.IsOver S (VDPartialMap j f h).toRationalMap
+abbrev VDRationalMapDominantOf {U X Y : LZSchemeOf} (f : U ⟶ Y) (j : U ⟶ X) : Prop :=
+  ∃ h : AlgebraicGeometry.IsOpenImmersion j ∧ AlgebraicGeometry.IsDominant j, AlgebraicGeometry.Scheme.RationalMap.IsDominant (VDPartialMap j f h).toRationalMap
+end VD1
+abbrev VAIsLatticeHomOf {α β : Type} [Lattice α] [Lattice β] (f : α → β) : Prop :=
+  ∃ ψ : LatticeHom α β, ⇑ψ = f
+abbrev VAIsSupHomOf {α β : Type} [SemilatticeSup α] [SemilatticeSup β] (f : α → β) : Prop :=
+  ∃ ψ : SupHom α β, ⇑ψ = f
+abbrev VAIsInfHomOf {α β : Type} [SemilatticeInf α] [SemilatticeInf β] (f : α → β) : Prop :=
+  ∃ ψ : InfHom α β, ⇑ψ = f
+abbrev VAIsFrameHomOf {α β : Type} [CompleteLattice α] [CompleteLattice β] (f : α → β) : Prop :=
+  ∃ ψ : FrameHom α β, ⇑ψ = f
+abbrev VAIsCompleteLatticeHomOf {α β : Type} [CompleteLattice α] [CompleteLattice β] (f : α → β) : Prop :=
+  ∃ ψ : CompleteLatticeHom α β, ⇑ψ = f
+abbrev VAIsSSupHomOf {α β : Type} [CompleteLattice α] [CompleteLattice β] (f : α → β) : Prop :=
+  ∃ ψ : sSupHom α β, ⇑ψ = f
+abbrev VAIsTopHomOf {α β : Type} [LE α] [OrderTop α] [LE β] [OrderTop β] (f : α → β) : Prop :=
+  f ⊤ = ⊤
+abbrev VAIsBotHomOf {α β : Type} [LE α] [OrderBot α] [LE β] [OrderBot β] (f : α → β) : Prop :=
+  f ⊥ = ⊥
+abbrev VAIsStarMapOf {α β : Type} [Star α] [Star β] (f : α → β) : Prop :=
+  ∀ x, f (Star.star x) = Star.star (f x)
+abbrev VAIsCentroidHomOf {α : Type} [Ring α] (f : α → α) : Prop :=
+  ∃ ψ : CentroidHom α, ⇑ψ = f
+abbrev VAIsEquivariantOf {α β γ : Type} [Group γ] [MulAction γ α] [MulAction γ β] (f : α → β) : Prop :=
+  ∃ ψ : α →ₑ[(id : γ → γ)] β, ⇑ψ = f
+abbrev VAIsAddEquivariantOf {α β γ : Type} [AddGroup γ] [AddAction γ α] [AddAction γ β] (f : α → β) : Prop :=
+  ∃ ψ : AddActionHom (id : γ → γ) α β, ⇑ψ = f
+abbrev VAIsEquivariantAlongOf {α β γ δ : Type} [Group γ] [Group δ] [MulAction γ α] [MulAction δ β] (f : α → β) (φ : γ → δ) : Prop :=
+  ∃ ψ : α →ₑ[φ] β, ⇑ψ = f
+abbrev VAIsCoalgHomOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [Coalgebra γ α] [AddCommGroup β] [Module γ β] [Coalgebra γ β] (f : α → β) : Prop :=
+  ∃ ψ : α →ₗc[γ] β, ⇑ψ = f
+abbrev VAIsBialgHomOf {α β γ : Type} [CommRing γ] [Ring α] [Bialgebra γ α] [Ring β] [Bialgebra γ β] (f : α → β) : Prop :=
+  ∃ ψ : α →ₐc[γ] β, ⇑ψ = f
+abbrev VAIsLieModuleHomOf {α β γ δ : Type} [CommRing δ] [LieRing γ] [AddCommGroup α] [Module δ α] [LieRingModule γ α] [AddCommGroup β] [Module δ β] [LieRingModule γ β] (f : α → β) : Prop :=
+  ∃ ψ : α →ₗ⁅δ, γ⁆ β, ⇑ψ = f
+abbrev VAIsRelHomOf {α β : Type} (f : α → β) (r : α → α → Prop) (s : β → β → Prop) : Prop :=
+  ∃ ψ : r →r s, ⇑ψ = f
+abbrev VAIsGraphHomOf {α β : Type} (f : α → β) (G : SimpleGraph α) (H : SimpleGraph β) : Prop :=
+  ∃ ψ : G →g H, ⇑ψ = f
+abbrev VAIsGraphEmbOf {α β : Type} (f : α → β) (G : SimpleGraph α) (H : SimpleGraph β) : Prop :=
+  ∃ ψ : G ↪g H, ⇑ψ = f
+abbrev VAIsGradedRingHomOf {α β γ : Type} [Ring β] [Ring γ] (f : β → γ) (A : α → Set β) (B : α → Set γ) : Prop :=
+  ∃ (A' : α → AddSubgroup β) (B' : α → AddSubgroup γ) (ψ : GradedRingHom A' B'), (∀ i, (A' i : Set β) = A i) ∧ (∀ i, (B' i : Set γ) = B i) ∧ ⇑ψ = f
+abbrev VAIsIntertwiningOf {α β γ δ : Type} [CommRing δ] [Group α] [AddCommGroup β] [Module δ β] [AddCommGroup γ] [Module δ γ] (f : β → γ) (r : α → β → β) (s : α → γ → γ) : Prop :=
+  ∃ (ρ : Representation δ α β) (σ : Representation δ α γ) (ψ : Representation.IntertwiningMap ρ σ), (∀ g v, ρ g v = r g v) ∧ (∀ g v, σ g v = s g v) ∧ ∀ v, ψ v = f v
+abbrev VAIsQuadraticMapOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) : Prop :=
+  ∃ ψ : QuadraticMap γ α β, ⇑ψ = f
+open Classical in
+noncomputable abbrev VAQuadraticOfBilinOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (B : α → α → β) : α → β :=
+  if h : ∃ φ : LinearMap.BilinMap γ α β, ∀ x y, φ x y = B x y then ⇑(LinearMap.BilinMap.toQuadraticMap h.choose) else 0
+open Classical in
+noncomputable abbrev VAAssociatedBilinOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (q : α → β) : α → α → β :=
+  if h : (∃ φ : QuadraticMap γ α β, ⇑φ = q) ∧ IsUnit (2 : Module.End γ β) then
+    letI : Invertible (2 : Module.End γ β) := h.2.invertible
+    fun x y => QuadraticMap.associatedHom γ h.1.choose x y else 0
+abbrev VAQuadraticEquivalentOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (p : α → γ) (q : β → γ) : Prop :=
+  ∃ (φ : QuadraticForm γ α) (ψ : QuadraticForm γ β), ⇑φ = p ∧ ⇑ψ = q ∧ QuadraticMap.Equivalent φ ψ
+noncomputable abbrev VAWeightedSumSquaresOf {α β : Type} [Finite α] [CommRing β] (v w : α → β) : β :=
+  letI := Fintype.ofFinite α; QuadraticMap.weightedSumSquares β w v
+abbrev VAQuadraticIsometryOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) (p : α → γ) (q : β → γ) : Prop :=
+  ∃ (φ : QuadraticForm γ α) (ψ : QuadraticForm γ β) (e : φ →qᵢ ψ), ⇑φ = p ∧ ⇑ψ = q ∧ ⇑e = f
+abbrev VAIsPMapOf {α β γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) (D : Set α) : Prop :=
+  ∃ T : α →ₗ.[γ] β, (T.domain : Set α) = D ∧ ∀ x : T.domain, T x = f x
+open Classical in
+noncomputable abbrev VAPMapKerOf {α β γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) (D : Set α) : Set α :=
+  if h : ∃ T : α →ₗ.[γ] β, (T.domain : Set α) = D ∧ ∀ x : T.domain, T x = f x then (h.choose.ker : Set α) else ∅
+abbrev VAPMapIsClosableOf {α β γ : Type} [RCLike γ] [NormedAddCommGroup α] [InnerProductSpace γ α] [NormedAddCommGroup β] [InnerProductSpace γ β] (f : α → β) (D : Set α) : Prop :=
+  ∃ T : α →ₗ.[γ] β, (T.domain : Set α) = D ∧ (∀ x : T.domain, T x = f x) ∧ T.IsClosable
+open Classical in
+noncomputable abbrev VAPMapClosureOf {α β γ : Type} [RCLike γ] [NormedAddCommGroup α] [InnerProductSpace γ α] [NormedAddCommGroup β] [InnerProductSpace γ β] (f : α → β) (D : Set α) : α → β :=
+  fun x => if h : ∃ T : α →ₗ.[γ] β, (T.domain : Set α) = D ∧ ∀ x : T.domain, T x = f x then (if hx : x ∈ h.choose.closure.domain then h.choose.closure ⟨x, hx⟩ else 0) else 0
+open Classical in
+noncomputable abbrev VAPMapClosureDomainOf {α β γ : Type} [RCLike γ] [NormedAddCommGroup α] [InnerProductSpace γ α] [NormedAddCommGroup β] [InnerProductSpace γ β] (f : α → β) (D : Set α) : Set α :=
+  if h : ∃ T : α →ₗ.[γ] β, (T.domain : Set α) = D ∧ ∀ x : T.domain, T x = f x then (h.choose.closure.domain : Set α) else ∅
+open Classical in
+noncomputable abbrev VAPMapAdjointOf {α β γ : Type} [RCLike γ] [NormedAddCommGroup α] [InnerProductSpace γ α] [NormedAddCommGroup β] [InnerProductSpace γ β] [CompleteSpace α] (f : α → β) (D : Set α) : β → α :=
+  fun y => if h : ∃ T : α →ₗ.[γ] β, (T.domain : Set α) = D ∧ ∀ x : T.domain, T x = f x then (if hx : y ∈ h.choose.adjoint.domain then h.choose.adjoint ⟨y, hx⟩ else 0) else 0
+open Classical in
+noncomputable abbrev VAPMapAdjointDomainOf {α β γ : Type} [RCLike γ] [NormedAddCommGroup α] [InnerProductSpace γ α] [NormedAddCommGroup β] [InnerProductSpace γ β] [CompleteSpace α] (f : α → β) (D : Set α) : Set β :=
+  if h : ∃ T : α →ₗ.[γ] β, (T.domain : Set α) = D ∧ ∀ x : T.domain, T x = f x then (h.choose.adjoint.domain : Set β) else ∅
+open Classical in
+noncomputable abbrev VALocMkOf {α β : Type} [CommMonoid α] [CommMonoid β] (x y : α) (f : α → β) (s : Set α) : β :=
+  if h : ∃ (S : Submonoid α) (k : S.LocalizationMap β), ((S : Set α) = s ∧ ⇑k = f) ∧ y ∈ S then h.choose_spec.choose.mk' x ⟨y, h.choose_spec.choose_spec.2⟩ else 1
+open Classical in
+noncomputable abbrev VALocLiftOf {α β γ : Type} [CommMonoid α] [CommMonoid β] [CommMonoid γ] (g : α → γ) (f : α → β) (s : Set α) : β → γ :=
+  if h : ∃ (S : Submonoid α) (k : S.LocalizationMap β) (φ : α →* γ), ((S : Set α) = s ∧ ⇑k = f ∧ ⇑φ = g) ∧ ∀ y : S, IsUnit (φ y) then
+    ⇑(h.choose_spec.choose.lift h.choose_spec.choose_spec.choose_spec.2) else fun _ => 1
+open Classical in
+noncomputable abbrev VAAddLocMkOf {α β : Type} [AddCommMonoid α] [AddCommMonoid β] (x y : α) (f : α → β) (s : Set α) : β :=
+  if h : ∃ (S : AddSubmonoid α) (k : S.LocalizationMap β), ((S : Set α) = s ∧ ⇑k = f) ∧ y ∈ S then h.choose_spec.choose.mk' x ⟨y, h.choose_spec.choose_spec.2⟩ else 0
+open Classical in
+noncomputable abbrev VAAddLocLiftOf {α β γ : Type} [AddCommMonoid α] [AddCommMonoid β] [AddCommMonoid γ] (g : α → γ) (f : α → β) (s : Set α) : β → γ :=
+  if h : ∃ (S : AddSubmonoid α) (k : S.LocalizationMap β) (φ : α →+ γ), ((S : Set α) = s ∧ ⇑k = f ∧ ⇑φ = g) ∧ ∀ y : S, IsAddUnit (φ y) then
+    ⇑(h.choose_spec.choose.lift h.choose_spec.choose_spec.choose_spec.2) else fun _ => 0
+abbrev VAIsRootAdjoinedOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] (a : α) (f : Polynomial β) : Prop :=
+  ∃ h : IsAdjoinRoot α f, h.root = a
+open Classical in
+noncomputable abbrev VARootLiftOf {α β γ : Type} [CommRing β] [Ring α] [Algebra β α] [CommRing γ] (a : α) (f : Polynomial β) (i : β → γ) (x : γ) : α → γ :=
+  if h : ∃ (h : IsAdjoinRoot α f) (j : β →+* γ), (h.root = a ∧ ⇑j = i) ∧ f.eval₂ j x = 0 then ⇑(h.choose.lift h.choose_spec.choose x h.choose_spec.choose_spec.2) else 0
+open Classical in
+noncomputable abbrev VARootAlgEquivOf {α β γ : Type} [CommRing β] [Ring α] [Algebra β α] [Ring γ] [Algebra β γ] (a : α) (c : γ) (f : Polynomial β) : α → γ :=
+  if h : ∃ (h : IsAdjoinRoot α f) (k : IsAdjoinRoot γ f), h.root = a ∧ k.root = c then ⇑(h.choose.algEquiv h.choose_spec.choose) else 0
+open Classical in
+noncomputable abbrev VARootCoeffOf {α β : Type} [CommRing β] [Ring α] [Algebra β α] (z : α) (n : ℝ) (a : α) (f : Polynomial β) : β :=
+  if h : ∃ h : IsAdjoinRootMonic α f, h.root = a then h.choose.coeff z ⌊n⌋₊ else 0
+open Classical in
+noncomputable abbrev VAHaarCharOf {α : Type} [Group α] [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α] [IsTopologicalGroup α] [LocallyCompactSpace α] (f : α → α) : ℝ :=
+  if h : ∃ e : α ≃ₜ* α, ⇑e = f then (MeasureTheory.mulEquivHaarChar h.choose : ℝ) else 0
+open Classical in
+noncomputable abbrev VAAddHaarCharOf {α : Type} [AddCommGroup α] [TopologicalSpace α] [MeasurableSpace α] [BorelSpace α] [IsTopologicalAddGroup α] [LocallyCompactSpace α] (f : α → α) : ℝ :=
+  if h : ∃ e : α ≃ₜ+ α, ⇑e = f then (MeasureTheory.addEquivAddHaarChar h.choose : ℝ) else 0
+/-- (VA) The points of the schemes, each with its scheme: a sort in `Type 1`, indexed by the scheme (`VASchemePointAt`, the
+guard of role `guard1`); a claim binds a variable of it as a point `x : X` of the underlying space. -/
+def VASchemePointsOf : Type 1 := Σ X : LZSchemeOf, (X : Type)
+/-- The points of the scheme `X` (the type of its underlying space). -/
+abbrev VASchemePointAt (X : LZSchemeOf) : Type :=
+  X
+noncomputable abbrev VASchemeImagePointOf {X Y : LZSchemeOf} (x : VASchemePointAt X) (f : X ⟶ Y) : VASchemePointAt Y :=
+  (CategoryTheory.ConcreteCategory.hom (f : AlgebraicGeometry.Scheme.Hom X Y).base) x
+noncomputable abbrev VASchemeStalkOf {X : LZSchemeOf} (x : VASchemePointAt X) : LZCommRingCatOf :=
+  X.presheaf.stalk x
+noncomputable abbrev VASchemeResidueFieldOf {X : LZSchemeOf} (x : VASchemePointAt X) : LZCommRingCatOf :=
+  AlgebraicGeometry.Scheme.residueField X x
+noncomputable abbrev VASchemeResidueOf {X : LZSchemeOf} (x : VASchemePointAt X) : VASchemeStalkOf x ⟶ VASchemeResidueFieldOf x :=
+  AlgebraicGeometry.Scheme.residue X x
+noncomputable abbrev VASchemeStalkMapOf {X Y : LZSchemeOf} (f : X ⟶ Y) (x : VASchemePointAt X) : VASchemeStalkOf (VASchemeImagePointOf x f) ⟶ VASchemeStalkOf x :=
+  AlgebraicGeometry.Scheme.Hom.stalkMap (X := X) (Y := Y) f x
+noncomputable abbrev VASchemeResidueFieldMapOf {X Y : LZSchemeOf} (f : X ⟶ Y) (x : VASchemePointAt X) : VASchemeResidueFieldOf (VASchemeImagePointOf x f) ⟶ VASchemeResidueFieldOf x :=
+  AlgebraicGeometry.Scheme.Hom.residueFieldMap (X := X) (Y := Y) f x
+noncomputable abbrev VASchemeFromSpecStalkOf {X : LZSchemeOf} (x : VASchemePointAt X) : LZSpecObjOf (VASchemeStalkOf x) ⟶ X :=
+  AlgebraicGeometry.Scheme.fromSpecStalk X x
+noncomputable abbrev VASchemeFromSpecResidueFieldOf {X : LZSchemeOf} (x : VASchemePointAt X) : LZSpecObjOf (VASchemeResidueFieldOf x) ⟶ X :=
+  AlgebraicGeometry.Scheme.fromSpecResidueField X x
+noncomputable abbrev VASchemeFiberOf {X Y : LZSchemeOf} (f : X ⟶ Y) (y : VASchemePointAt Y) : LZSchemeOf :=
+  AlgebraicGeometry.Scheme.Hom.fiber (X := X) (Y := Y) f y
+noncomputable abbrev VASchemeFiberToSpecOf {X Y : LZSchemeOf} (f : X ⟶ Y) (y : VASchemePointAt Y) : VASchemeFiberOf f y ⟶ LZSpecObjOf (VASchemeResidueFieldOf y) :=
+  AlgebraicGeometry.Scheme.Hom.fiberToSpecResidueField (X := X) (Y := Y) f y
+abbrev VASchemeGermInjectiveOf {X : LZSchemeOf} (x : VASchemePointAt X) : Prop :=
+  AlgebraicGeometry.Scheme.IsGermInjectiveAt X x
+abbrev VASchemeQuasiFiniteAtOf {X Y : LZSchemeOf} (f : X ⟶ Y) (x : VASchemePointAt X) : Prop :=
+  AlgebraicGeometry.Scheme.Hom.QuasiFiniteAt (X := X) (Y := Y) f x
+/-! ## Batch QA: affine subspaces, representations, prime spectra, rational functions, free groups,
+free, tensor, exterior and Clifford algebras, Witt vectors, p-adic numbers, adjoined roots -/
+abbrev QAIsAffineSubspaceOf {α β γ : Type} [Ring γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (s : Set α) : Prop :=
+  ∃ K : AffineSubspace γ α, (K : Set α) = s
+noncomputable abbrev QAAffineSpanOf {α β γ : Type} [Ring γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (s : Set α) : Set α :=
+  (affineSpan γ s : Set α)
+noncomputable abbrev QADirectionOf {α β γ : Type} [Ring γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (s : Set α) : Set β :=
+  ((affineSpan γ s).direction : Set β)
+abbrev QAParallelOf {α β γ : Type} [Ring γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (t : Set α) (s : Set α) : Prop :=
+  ∃ K L : AffineSubspace γ α, (K : Set α) = s ∧ (L : Set α) = t ∧ K.Parallel L
+noncomputable abbrev QAAffineThroughOf {α β γ : Type} [Ring γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (p : α) (d : Set β) : Set α :=
+  (AffineSubspace.mk' p (Submodule.span γ d) : Set α)
+abbrev QAIsAffineSubspaceVOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Prop :=
+  ∃ K : AffineSubspace β α, (K : Set α) = s
+noncomputable abbrev QAAffineSpanVOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Set α :=
+  (affineSpan β s : Set α)
+noncomputable abbrev QADirectionVOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (s : Set α) : Set α :=
+  ((affineSpan β s).direction : Set α)
+abbrev QAParallelVOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (t : Set α) (s : Set α) : Prop :=
+  ∃ K L : AffineSubspace β α, (K : Set α) = s ∧ (L : Set α) = t ∧ K.Parallel L
+noncomputable abbrev QAAffineThroughVOf {α β : Type} [Ring β] [AddCommGroup α] [Module β α] (p : α) (d : Set α) : Set α :=
+  (AffineSubspace.mk' p (Submodule.span β d) : Set α)
+abbrev QAWSameSideOf {α β γ : Type} [CommRing γ] [PartialOrder γ] [IsStrictOrderedRing γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (s : Set α) (y : α) (x : α) : Prop :=
+  ∃ K : AffineSubspace γ α, (K : Set α) = s ∧ K.WSameSide x y
+abbrev QASSameSideOf {α β γ : Type} [CommRing γ] [PartialOrder γ] [IsStrictOrderedRing γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (s : Set α) (y : α) (x : α) : Prop :=
+  ∃ K : AffineSubspace γ α, (K : Set α) = s ∧ K.SSameSide x y
+abbrev QAWOppSideOf {α β γ : Type} [CommRing γ] [PartialOrder γ] [IsStrictOrderedRing γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (s : Set α) (y : α) (x : α) : Prop :=
+  ∃ K : AffineSubspace γ α, (K : Set α) = s ∧ K.WOppSide x y
+abbrev QASOppSideOf {α β γ : Type} [CommRing γ] [PartialOrder γ] [IsStrictOrderedRing γ] [AddCommGroup β] [Module γ β] [AddTorsor β α] (s : Set α) (y : α) (x : α) : Prop :=
+  ∃ K : AffineSubspace γ α, (K : Set α) = s ∧ K.SOppSide x y
+abbrev QAProjectableOf {α β : Type} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [MetricSpace α] [NormedAddTorsor β α] (s : Set α) : Prop :=
+  (affineSpan ℝ s : Set α).Nonempty ∧ (affineSpan ℝ s).direction.HasOrthogonalProjection
+open Classical in noncomputable abbrev QAEuclideanProjectionOf {α β : Type} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [MetricSpace α] [NormedAddTorsor β α] (x : α) (s : Set α) : α :=
+  if h : (affineSpan ℝ s : Set α).Nonempty ∧ (affineSpan ℝ s).direction.HasOrthogonalProjection then haveI := h.1.to_subtype; haveI := h.2; (EuclideanGeometry.orthogonalProjection (affineSpan ℝ s) x : α) else x
+open Classical in noncomputable abbrev QAEuclideanReflectionOf {α β : Type} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [MetricSpace α] [NormedAddTorsor β α] (x : α) (s : Set α) : α :=
+  if h : (affineSpan ℝ s : Set α).Nonempty ∧ (affineSpan ℝ s).direction.HasOrthogonalProjection then haveI := h.1.to_subtype; haveI := h.2; EuclideanGeometry.reflection (affineSpan ℝ s) x else x
+noncomputable abbrev QAPerpBisectorOf {α β : Type} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [MetricSpace α] [NormedAddTorsor β α] (x : α) (y : α) : Set α :=
+  (AffineSubspace.perpBisector x y : Set α)
+abbrev QAProjectableVOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (s : Set α) : Prop :=
+  (affineSpan ℝ s : Set α).Nonempty ∧ (affineSpan ℝ s).direction.HasOrthogonalProjection
+open Classical in noncomputable abbrev QAEuclideanProjectionVOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (x : α) (s : Set α) : α :=
+  if h : (affineSpan ℝ s : Set α).Nonempty ∧ (affineSpan ℝ s).direction.HasOrthogonalProjection then haveI := h.1.to_subtype; haveI := h.2; (EuclideanGeometry.orthogonalProjection (affineSpan ℝ s) x : α) else x
+open Classical in noncomputable abbrev QAEuclideanReflectionVOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (x : α) (s : Set α) : α :=
+  if h : (affineSpan ℝ s : Set α).Nonempty ∧ (affineSpan ℝ s).direction.HasOrthogonalProjection then haveI := h.1.to_subtype; haveI := h.2; EuclideanGeometry.reflection (affineSpan ℝ s) x else x
+noncomputable abbrev QAPerpBisectorVOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (x : α) (y : α) : Set α :=
+  (AffineSubspace.perpBisector x y : Set α)
+theorem QAproj_singleton {α β : Type} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [MetricSpace α] [NormedAddTorsor β α] (x a : α) :
+    QAEuclideanProjectionOf x {a} = a := by
+  have h : (affineSpan ℝ ({a} : Set α) : Set α).Nonempty ∧ (affineSpan ℝ ({a} : Set α)).direction.HasOrthogonalProjection := by
+    constructor
+    · simp
+    · rw [direction_affineSpan, vectorSpan_singleton]; infer_instance
+  dsimp only [QAEuclideanProjectionOf]; rw [dite_eq_left h]
+  have := h.1.to_subtype; have := h.2
+  exact (AffineSubspace.mem_affineSpan_singleton ℝ β).1 (Subtype.property _)
+theorem QArefl_singleton {α β : Type} [NormedAddCommGroup β] [InnerProductSpace ℝ β] [MetricSpace α] [NormedAddTorsor β α] (a : α) :
+    QAEuclideanReflectionOf a {a} = a := by
+  dsimp only [QAEuclideanReflectionOf]; split_ifs with h
+  · have := h.1.to_subtype; have := h.2
+    exact (EuclideanGeometry.reflection_eq_self_iff _).2 (subset_affineSpan ℝ _ rfl)
+  · rfl
+/-- A map `G → V → V` that is a representation of `G` on `V` over `K`, as Mathlib's `Representation`. -/
+abbrev QAIsRep (K : Type) {G V : Type} [Monoid G] [CommRing K] [AddCommGroup V] [Module K V] (r : G → V → V) : Prop :=
+  ∃ ρ : Representation K G V, ∀ g v, ρ g v = r g v
+/-- The representation with these values (the trivial one, where there is none: no entry uses it there). -/
+noncomputable def QArep (K : Type) {G V : Type} [Monoid G] [CommRing K] [AddCommGroup V] [Module K V] (r : G → V → V) :
+    Representation K G V := by
+  classical exact if h : QAIsRep K r then h.choose else Representation.trivial K G V
+theorem QArep_apply (K : Type) {G V : Type} [Monoid G] [CommRing K] [AddCommGroup V] [Module K V] {r : G → V → V}
+    (h : QAIsRep K r) (g : G) (v : V) : QArep K r g v = r g v := by
+  unfold QArep; rw [dite_eq_left h]; exact h.choose_spec g v
+abbrev QAIsRepresentationOf {α β γ : Type} [Monoid α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Prop :=
+  QAIsRep γ r
+abbrev QARepTrivialOf {α β γ : Type} [Monoid α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Prop :=
+  ∃ ρ : Representation γ α β, (∀ g v, ρ g v = r g v) ∧ ρ.IsTrivial
+noncomputable abbrev QATrivialRepOf {α β γ : Type} [Monoid α] [CommRing γ] [AddCommGroup β] [Module γ β]  : α → β → β :=
+  fun g v => Representation.trivial γ α β g v
+abbrev QARepIrreducibleOf {α β γ : Type} [Monoid α] [Field γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Prop :=
+  ∃ ρ : Representation γ α β, (∀ g v, ρ g v = r g v) ∧ ρ.IsIrreducible
+abbrev QARepSemisimpleOf {α β γ : Type} [Monoid α] [Field γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Prop :=
+  ∃ ρ : Representation γ α β, (∀ g v, ρ g v = r g v) ∧ ρ.IsSemisimpleRepresentation
+noncomputable abbrev QARepInvariantsOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Set β :=
+  ((Representation.invariants (QArep γ r) : Submodule γ β) : Set β)
+noncomputable abbrev QARepCoinvariantsKerOf {α β γ : Type} [Monoid α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Set β :=
+  (Representation.Coinvariants.ker (QArep γ r) : Set β)
+abbrev QARepFiniteOf {α β γ : Type} [Monoid α] [Field γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Prop :=
+  QAIsRep γ r ∧ Module.Finite γ β
+noncomputable abbrev QARepCharacterOf {α β γ : Type} [Monoid α] [Field γ] [AddCommGroup β] [Module γ β] (r : α → β → β) (g : α) : γ :=
+  (QArep γ r).character g
+noncomputable abbrev QARepNormOf {α β γ : Type} [Group α] [Finite α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) (v : β) : β :=
+  (letI := Fintype.ofFinite α; (QArep γ r).norm v)
+/-- The mean of the images of `v` under a representation of a finite group whose order is invertible in `K`
+(`0`, where it is not: no entry uses it there). -/
+noncomputable def QAaverage (K : Type) {G V : Type} [Group G] [Finite G] [CommRing K] [AddCommGroup V] [Module K V]
+    (ρ : Representation K G V) (v : V) : V := by
+  classical
+  letI := Fintype.ofFinite G
+  exact if h : IsUnit ((Fintype.card G : ℕ) : K) then (letI := h.invertible; ρ.averageMap v) else 0
+abbrev QARepAverageableOf {α β γ : Type} [Group α] [Finite α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Prop :=
+  QAIsRep γ r ∧ IsUnit ((Nat.card α : ℕ) : γ)
+noncomputable abbrev QARepAverageOf {α β γ : Type} [Group α] [Finite α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) (v : β) : β :=
+  QAaverage γ (QArep γ r) v
+noncomputable abbrev QARepStabilizerOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) (v : β) : Set α :=
+  ((QArep γ r).stabilizer v : Set α)
+abbrev QARepInvariantSubOf {α β γ : Type} [Monoid α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) (W : Set β) : Prop :=
+  ∃ (ρ : Representation γ α β) (U : Submodule γ β), (∀ g v, ρ g v = r g v) ∧ (U : Set β) = W ∧ U ∈ ρ.invtSubmodule
+abbrev QAIsLinearFormOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (f : α → β) : Prop :=
+  ∃ g : α →ₗ[β] β, ⇑g = f
+abbrev QARepLinearFormOf {α β γ : Type} [Monoid α] [CommRing γ] [AddCommGroup β] [Module γ β] (f : β → γ) : Prop :=
+  ∃ g : β →ₗ[γ] γ, ⇑g = f
+/-- The linear form with these values (`0`, where the map is not linear: no entry uses it there). -/
+noncomputable def QAlin {R M N : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (f : M → N) : M →ₗ[R] N := by
+  classical exact if h : ∃ g : M →ₗ[R] N, ⇑g = f then h.choose else 0
+theorem QAlin_coe {R M N : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (g : M →ₗ[R] N) : QAlin (R := R) ⇑g = g := by
+  unfold QAlin; have h : ∃ g' : M →ₗ[R] N, ⇑g' = ⇑g := ⟨g, rfl⟩; rw [dite_eq_left h]; exact DFunLike.coe_injective h.choose_spec
+noncomputable abbrev QARepDualOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) (g : α) (f : β → γ) : β → γ :=
+  ⇑((QArep γ r).dual g (QAlin f))
+abbrev QARepLinearOf {α β γ δ : Type} [Monoid α] [CommRing δ] [AddCommGroup β] [Module δ β] [AddCommGroup γ] [Module δ γ] (f : β → γ) : Prop :=
+  ∃ g : β →ₗ[δ] γ, ⇑g = f
+abbrev QARepSecondOf {α β γ δ : Type} [Monoid α] [CommRing δ] [AddCommGroup β] [Module δ β] [AddCommGroup γ] [Module δ γ] (s : α → γ → γ) : Prop :=
+  QAIsRep δ s
+abbrev QARepFirstOf {α β γ δ : Type} [Monoid α] [CommRing δ] [AddCommGroup β] [Module δ β] [AddCommGroup γ] [Module δ γ] (s : α → β → β) : Prop :=
+  QAIsRep δ s
+noncomputable abbrev QARepLinHomOf {α β γ δ : Type} [Group α] [CommRing δ] [AddCommGroup β] [Module δ β] [AddCommGroup γ] [Module δ γ] (r : α → β → β) (s : α → γ → γ) (g : α) (f : β → γ) : β → γ :=
+  ⇑(Representation.linHom (QArep δ r) (QArep δ s) g (QAlin f))
+abbrev QAIntertwiningOf {α β γ δ : Type} [Monoid α] [CommRing δ] [AddCommGroup β] [Module δ β] [AddCommGroup γ] [Module δ γ] (r : α → β → β) (s : α → γ → γ) (f : β → γ) : Prop :=
+  ∃ (ρ : Representation δ α β) (σ : Representation δ α γ) (φ : β →ₗ[δ] γ), (∀ g v, ρ g v = r g v) ∧ (∀ g v, σ g v = s g v) ∧ ⇑φ = f ∧ ρ.IsIntertwiningMap σ φ
+/-- A set of points of the prime spectrum, as the set of these prime ideals. -/
+abbrev QAspec {R : Type} [CommRing R] (X : Set (PrimeSpectrum R)) : Set (Set R) := {p | ∃ q ∈ X, (q.asIdeal : Set R) = p}
+/-- A subset is a prime ideal, a point of the spectrum. -/
+abbrev QAIsPrime {R : Type} [CommRing R] (p : Set R) : Prop := ∃ q : PrimeSpectrum R, (q.asIdeal : Set R) = p
+noncomputable abbrev QAPrimeSpecOf {α : Type} [CommRing α]  : Set (Set α) :=
+  QAspec (Set.univ : Set (PrimeSpectrum α))
+noncomputable abbrev QASpecZeroLocusOf {α : Type} [CommRing α] (s : Set α) : Set (Set α) :=
+  QAspec (PrimeSpectrum.zeroLocus s)
+noncomputable abbrev QASpecBasicOpenOf {α : Type} [CommRing α] (a : α) : Set (Set α) :=
+  QAspec (PrimeSpectrum.basicOpen a : Set (PrimeSpectrum α))
+abbrev QASpecPointsOf {α : Type} [CommRing α] (Z : Set (Set α)) : Prop :=
+  ∀ p ∈ Z, QAIsPrime p
+noncomputable abbrev QASpecVanishingOf {α : Type} [CommRing α] (Z : Set (Set α)) : Set α :=
+  (PrimeSpectrum.vanishingIdeal {q : PrimeSpectrum α | (q.asIdeal : Set α) ∈ Z} : Set α)
+noncomputable abbrev QAClosedPointOf {α : Type} [CommRing α] [IsLocalRing α]  : Set α :=
+  ((IsLocalRing.closedPoint α).asIdeal : Set α)
+abbrev QASpecPointTargetOf {α β : Type} [CommRing α] [CommRing β] (p : Set β) : Prop :=
+  QAIsPrime p
+noncomputable abbrev QASpecComapOf {α β : Type} [CommRing α] [CommRing β] (p : Set β) (f : α → β) : Set α :=
+  {x | ∃ (φ : α →+* β) (q : PrimeSpectrum β), ⇑φ = f ∧ (q.asIdeal : Set β) = p ∧ x ∈ (PrimeSpectrum.comap φ q).asIdeal}
+abbrev QAHomFlatOf {α β : Type} [CommRing α] [CommRing β] (f : α → β) : Prop :=
+  ∃ φ : α →+* β, ⇑φ = f ∧ φ.Flat ∧ φ.Finite
+abbrev QASpecPointOf {α : Type} [CommRing α] (p : Set α) : Prop :=
+  QAIsPrime p
+noncomputable abbrev QAModuleSupportOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α]  : Set (Set β) :=
+  QAspec (Module.support β α)
+noncomputable abbrev QAFreeLocusOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α]  : Set (Set β) :=
+  QAspec (Module.freeLocus β α)
+abbrev QARankPointOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (p : Set β) : Prop :=
+  QAIsPrime p ∧ Module.Finite β α ∧ Module.Projective β α
+open Classical in noncomputable abbrev QARankAtOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (p : Set β) : ℝ :=
+  if h : QAIsPrime p then (Module.rankAtStalk (R := β) α h.choose : ℝ) else 0
+noncomputable abbrev QASmoothLocusOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α]  : Set (Set α) :=
+  QAspec (Algebra.smoothLocus β α)
+noncomputable abbrev QAEtaleLocusOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α]  : Set (Set α) :=
+  QAspec (Algebra.etaleLocus β α)
+noncomputable abbrev QAUnramifiedLocusOf {α β : Type} [CommRing β] [CommRing α] [Algebra β α]  : Set (Set α) :=
+  QAspec (Algebra.unramifiedLocus β α)
+noncomputable instance QARatFuncField (α : Type) [Field α] : Field (RatFunc α) := inferInstance
+abbrev QARatFuncCoeffOf {α : Type} [Field α] (f : RatFunc α) (c : α) : Prop :=
+  (∃ i, f.num.coeff i = c) ∨ ∃ i, f.denom.coeff i = c
+noncomputable abbrev QARatFuncXOf {α : Type} [Field α]  : RatFunc α :=
+  (RatFunc.X : RatFunc α)
+noncomputable abbrev QARatFuncCOf {α : Type} [Field α] (a : α) : RatFunc α :=
+  RatFunc.C a
+noncomputable abbrev QARatFuncPolyOf {α : Type} [Field α] (p : Polynomial α) : RatFunc α :=
+  algebraMap (Polynomial α) (RatFunc α) p
+abbrev QAPolyNonzeroOf {α : Type} [Field α] (q : Polynomial α) : Prop :=
+  q ≠ 0
+noncomputable abbrev QARatFuncMkOf {α : Type} [Field α] (p : Polynomial α) (q : Polynomial α) : RatFunc α :=
+  RatFunc.mk p q
+noncomputable abbrev QARatFuncNumOf {α : Type} [Field α] (f : RatFunc α) : Polynomial α :=
+  f.num
+noncomputable abbrev QARatFuncDenomOf {α : Type} [Field α] (f : RatFunc α) : Polynomial α :=
+  f.denom
+noncomputable abbrev QARatFuncDegreeOf {α : Type} [Field α] (f : RatFunc α) : ℝ :=
+  ((f.intDegree : ℤ) : ℝ)
+abbrev QARatFuncRegularAtOf {α : Type} [Field α] (f : RatFunc α) (a : α) : Prop :=
+  f.denom.eval a ≠ 0
+noncomputable abbrev QARatFuncEvalOf {α : Type} [Field α] (f : RatFunc α) (a : α) : α :=
+  RatFunc.eval (RingHom.id α) a f
+open Classical in noncomputable abbrev QARatFuncMapOf {α β : Type} [Field α] [Field β] (f : RatFunc α) (g : α → β) : RatFunc β :=
+  if h : ∃ φ : α →+* β, ⇑φ = g then RatFunc.mapRingHom (Polynomial.mapRingHom h.choose) (nonZeroDivisors_le_comap_nonZeroDivisors_of_injective _ (Polynomial.map_injective _ h.choose.injective)) f else 0
+noncomputable abbrev QARatFuncLaurentOf {α : Type} [Field α] (f : RatFunc α) (a : α) : RatFunc α :=
+  RatFunc.laurent a f
+noncomputable instance QAFreeGroupGroup (α : Type) : Group (FreeGroup α) := inferInstance
+noncomputable abbrev QAFreeGroupOf {α : Type} (A : Set α) : Set (FreeGroup α) :=
+  (Subgroup.closure (FreeGroup.of '' A) : Set (FreeGroup α))
+abbrev QAFreeGroupLetterOf {α : Type} (w : FreeGroup α) (x : α) : Prop :=
+  ∃ b, (x, b) ∈ (letI := Classical.decEq α; w.toWord)
+noncomputable abbrev QAFreeGroupOfOf {α : Type} (x : α) : FreeGroup α :=
+  FreeGroup.of x
+noncomputable abbrev QAFreeGroupLiftOf {α β : Type} [Group β] (w : FreeGroup α) (f : α → β) : β :=
+  FreeGroup.lift f w
+noncomputable abbrev QAFreeGroupMapOf {α β : Type} (w : FreeGroup α) (f : α → β) : FreeGroup β :=
+  FreeGroup.map f w
+noncomputable abbrev QAFreeGroupNormOf {α : Type} (w : FreeGroup α) : ℝ :=
+  (letI := Classical.decEq α; (w.norm : ℝ))
+noncomputable abbrev QAFreeGroupProdOf {α : Type} [Group α] (w : FreeGroup α) : α :=
+  FreeGroup.prod w
+noncomputable abbrev QAFreeGroupSumOf {α : Type} [AddGroup α] (w : FreeGroup α) : α :=
+  FreeGroup.sum w
+/-- An element of some group presented by relations between the elements of `α`, with its relations. -/
+def QAPresentedOf (α : Type) : Type := Σ r : Set (FreeGroup α), PresentedGroup r
+noncomputable abbrev QAPresentedMkOf {α : Type} (w : FreeGroup α) (r : Set (FreeGroup α)) : QAPresentedOf α :=
+  ⟨r, PresentedGroup.mk r w⟩
+noncomputable abbrev QAExteriorAddOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : ExteriorAlgebra β α) (b : ExteriorAlgebra β α) : ExteriorAlgebra β α :=
+  a + b
+noncomputable abbrev QAExteriorMulOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : ExteriorAlgebra β α) (b : ExteriorAlgebra β α) : ExteriorAlgebra β α :=
+  a * b
+noncomputable abbrev QAExteriorSubOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : ExteriorAlgebra β α) (b : ExteriorAlgebra β α) : ExteriorAlgebra β α :=
+  a - b
+noncomputable abbrev QATensorAddOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : TensorAlgebra β α) (b : TensorAlgebra β α) : TensorAlgebra β α :=
+  a + b
+noncomputable abbrev QATensorMulOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : TensorAlgebra β α) (b : TensorAlgebra β α) : TensorAlgebra β α :=
+  a * b
+noncomputable abbrev QATensorSubOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : TensorAlgebra β α) (b : TensorAlgebra β α) : TensorAlgebra β α :=
+  a - b
+noncomputable abbrev QAFreeAddOf {α β : Type} [CommRing β] (a : FreeAlgebra β α) (b : FreeAlgebra β α) : FreeAlgebra β α :=
+  a + b
+noncomputable abbrev QAFreeMulOf {α β : Type} [CommRing β] (a : FreeAlgebra β α) (b : FreeAlgebra β α) : FreeAlgebra β α :=
+  a * b
+noncomputable abbrev QAFreeSubOf {α β : Type} [CommRing β] (a : FreeAlgebra β α) (b : FreeAlgebra β α) : FreeAlgebra β α :=
+  a - b
+abbrev QAIsEXOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (_x : ExteriorAlgebra β α) : Prop :=
+  True
+abbrev QAIsTAOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (_x : TensorAlgebra β α) : Prop :=
+  True
+abbrev QAIsFAOf {α β : Type} [CommRing β] (_x : FreeAlgebra β α) : Prop :=
+  True
+noncomputable abbrev QAExteriorAlgOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (A : Set α) : Set (ExteriorAlgebra β α) :=
+  (Algebra.adjoin β ((ExteriorAlgebra.ι β : α →ₗ[β] ExteriorAlgebra β α) '' A) : Set (ExteriorAlgebra β α))
+noncomputable abbrev QAExteriorIotaOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (m : α) : ExteriorAlgebra β α :=
+  ExteriorAlgebra.ι β m
+noncomputable abbrev QATensorAlgOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (A : Set α) : Set (TensorAlgebra β α) :=
+  (Algebra.adjoin β ((TensorAlgebra.ι β : α →ₗ[β] TensorAlgebra β α) '' A) : Set (TensorAlgebra β α))
+noncomputable abbrev QATensorIotaOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (m : α) : TensorAlgebra β α :=
+  TensorAlgebra.ι β m
+noncomputable abbrev QAFreeIotaOf {α β : Type} [CommRing β] (x : α) : FreeAlgebra β α :=
+  FreeAlgebra.ι β x
+noncomputable abbrev QAFreeAlgOf {α β : Type} [CommRing β] (A : Set α) : Set (FreeAlgebra β α) :=
+  (Algebra.adjoin β (FreeAlgebra.ι β '' A) : Set (FreeAlgebra β α))
+noncomputable abbrev QAExteriorPowerOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (n : ℝ) : Set (ExteriorAlgebra β α) :=
+  (ExteriorAlgebra.exteriorPower β ⌊n⌋₊ α : Set (ExteriorAlgebra β α))
+noncomputable abbrev QAExteriorMultiOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (l : List α) : ExteriorAlgebra β α :=
+  ExteriorAlgebra.ιMulti β l.length l.get
+noncomputable abbrev QATensorMultiOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (l : List α) : TensorAlgebra β α :=
+  TensorAlgebra.tprod β α l.length l.get
+abbrev QALinearBetweenOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) : Prop :=
+  ∃ g : α →ₗ[γ] β, ⇑g = f
+noncomputable abbrev QAExteriorMapOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (x : ExteriorAlgebra γ α) (f : α → β) : ExteriorAlgebra γ β :=
+  ExteriorAlgebra.map (QAlin (R := γ) f) x
+abbrev QASquareZeroOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [Ring β] [Algebra γ β] (f : α → β) : Prop :=
+  ∃ g : α →ₗ[γ] β, ⇑g = f ∧ ∀ m, g m * g m = 0
+open Classical in noncomputable abbrev QAExteriorLiftOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [Ring β] [Algebra γ β] (x : ExteriorAlgebra γ α) (f : α → β) : β :=
+  if h : ∃ g : α →ₗ[γ] β, ⇑g = f ∧ ∀ m, g m * g m = 0 then ExteriorAlgebra.lift γ ⟨h.choose, h.choose_spec.2⟩ x else 0
+abbrev QALinearIntoOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [Ring β] [Algebra γ β] (f : α → β) : Prop :=
+  ∃ g : α →ₗ[γ] β, ⇑g = f
+noncomputable abbrev QATensorLiftOf {α β γ : Type} [CommRing γ] [AddCommGroup α] [Module γ α] [Ring β] [Algebra γ β] (x : TensorAlgebra γ α) (f : α → β) : β :=
+  TensorAlgebra.lift γ (QAlin (R := γ) f) x
+noncomputable abbrev QAFreeLiftOf {α β γ : Type} [CommRing γ] [Ring β] [Algebra γ β] (x : FreeAlgebra γ α) (f : α → β) : β :=
+  FreeAlgebra.lift γ f x
+/-- An operation on two elements of a family of types at the same index (the first, where the indices
+differ: no entry uses it there). -/
+noncomputable def QAop {I : Type} {A : I → Type} (o : ∀ i, A i → A i → A i) (x y : Σ i, A i) : Σ i, A i := by
+  classical exact if h : x.1 = y.1 then ⟨y.1, o y.1 (h ▸ x.2) y.2⟩ else x
+@[simp] theorem QAop_mk {I : Type} {A : I → Type} (o : ∀ i, A i → A i → A i) (i : I) (x y : A i) :
+    QAop o ⟨i, x⟩ ⟨i, y⟩ = ⟨i, o i x y⟩ := by simp [QAop]
+/-- An element of the Clifford algebra of some quadratic form on `M`, with the form. -/
+def QACliffordOf (R M : Type) [CommRing R] [AddCommGroup M] [Module R M] : Type := Σ q : QuadraticForm R M, CliffordAlgebra q
+/-- The quadratic form with these values (`0`, where there is none: no entry uses it there). -/
+noncomputable def QAqf {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (f : M → R) : QuadraticForm R M := by
+  classical exact if h : ∃ q : QuadraticForm R M, ⇑q = f then h.choose else 0
+theorem QAqf_coe {M R : Type} [CommRing R] [AddCommGroup M] [Module R M] (q : QuadraticForm R M) : QAqf (R := R) ⇑q = q := by
+  unfold QAqf; have h : ∃ q' : QuadraticForm R M, ⇑q' = ⇑q := ⟨q, rfl⟩; rw [dite_eq_left h]; exact DFunLike.coe_injective h.choose_spec
+/-- An element of `R[X]/(f)` for some polynomial `f`, with the polynomial. -/
+def QAAdjoinOf (R : Type) [CommRing R] : Type := Σ f : Polynomial R, AdjoinRoot f
+/-- An element of the localization of `R` at some submonoid, with the submonoid. -/
+def QALocalizedOf (R : Type) [CommRing R] : Type := Σ S : Submonoid R, Localization S
+abbrev QACliffordSameOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : QACliffordOf β α) (b : QACliffordOf β α) : Prop :=
+  a.1 = b.1
+noncomputable abbrev QACliffordAddOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : QACliffordOf β α) (b : QACliffordOf β α) : QACliffordOf β α :=
+  QAop (A := fun q : QuadraticForm β α => CliffordAlgebra q) (fun _ a b => a + b) a b
+noncomputable abbrev QACliffordMulOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : QACliffordOf β α) (b : QACliffordOf β α) : QACliffordOf β α :=
+  QAop (A := fun q : QuadraticForm β α => CliffordAlgebra q) (fun _ a b => a * b) a b
+noncomputable abbrev QACliffordSubOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (a : QACliffordOf β α) (b : QACliffordOf β α) : QACliffordOf β α :=
+  QAop (A := fun q : QuadraticForm β α => CliffordAlgebra q) (fun _ a b => a - b) a b
+noncomputable abbrev QACliffordAlgOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (q : α → β) : Set (QACliffordOf β α) :=
+  {x | x.1 = QAqf q}
+abbrev QACliffordOverOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (q : α → β) (x : QACliffordOf β α) : Prop :=
+  ⇑x.1 = q
+noncomputable abbrev QACliffordIotaOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (m : α) (q : α → β) : QACliffordOf β α :=
+  ⟨QAqf q, CliffordAlgebra.ι _ m⟩
+noncomputable abbrev QACliffordScalarOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (r : β) (q : α → β) : QACliffordOf β α :=
+  ⟨QAqf q, algebraMap β _ r⟩
+noncomputable abbrev QACliffordReverseOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (x : QACliffordOf β α) : QACliffordOf β α :=
+  ⟨x.1, CliffordAlgebra.reverse x.2⟩
+noncomputable abbrev QACliffordInvoluteOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (x : QACliffordOf β α) : QACliffordOf β α :=
+  ⟨x.1, CliffordAlgebra.involute x.2⟩
+noncomputable abbrev QACliffordEvenOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (q : α → β) : Set (QACliffordOf β α) :=
+  Sigma.mk (QAqf q) '' (CliffordAlgebra.even (QAqf q) : Set (CliffordAlgebra (QAqf q)))
+noncomputable abbrev QACliffordPinOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (q : α → β) : Set (QACliffordOf β α) :=
+  Sigma.mk (QAqf q) '' (pinGroup (QAqf q) : Set (CliffordAlgebra (QAqf q)))
+noncomputable abbrev QACliffordSpinOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (q : α → β) : Set (QACliffordOf β α) :=
+  Sigma.mk (QAqf q) '' (spinGroup (QAqf q) : Set (CliffordAlgebra (QAqf q)))
+noncomputable abbrev QACliffordLipschitzOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (q : α → β) : Set (QACliffordOf β α) :=
+  Sigma.mk (QAqf q) '' {y : CliffordAlgebra (QAqf q) | ∃ u ∈ lipschitzGroup (QAqf q), (u : CliffordAlgebra (QAqf q)) = y}
+noncomputable abbrev QACliffordEvenOddOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (q : α → β) (n : ℝ) : Set (QACliffordOf β α) :=
+  Sigma.mk (QAqf q) '' (CliffordAlgebra.evenOdd (QAqf q) (⌊n⌋₊ : ZMod 2) : Set (CliffordAlgebra (QAqf q)))
+abbrev QALinearFormOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (f : α → β) : Prop :=
+  ∃ g : α →ₗ[β] β, ⇑g = f
+noncomputable abbrev QACliffordContractLeftOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (x : QACliffordOf β α) (f : α → β) : QACliffordOf β α :=
+  ⟨x.1, CliffordAlgebra.contractLeft (QAlin (R := β) f) x.2⟩
+noncomputable abbrev QACliffordContractRightOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α] (x : QACliffordOf β α) (f : α → β) : QACliffordOf β α :=
+  ⟨x.1, CliffordAlgebra.contractRight x.2 (QAlin (R := β) f)⟩
+abbrev QAAdjoinSameOf {α : Type} [CommRing α] (a : QAAdjoinOf α) (b : QAAdjoinOf α) : Prop :=
+  a.1 = b.1
+noncomputable abbrev QAAdjoinAddOf {α : Type} [CommRing α] (a : QAAdjoinOf α) (b : QAAdjoinOf α) : QAAdjoinOf α :=
+  QAop (A := fun f : Polynomial α => AdjoinRoot f) (fun _ a b => a + b) a b
+noncomputable abbrev QAAdjoinMulOf {α : Type} [CommRing α] (a : QAAdjoinOf α) (b : QAAdjoinOf α) : QAAdjoinOf α :=
+  QAop (A := fun f : Polynomial α => AdjoinRoot f) (fun _ a b => a * b) a b
+noncomputable abbrev QAAdjoinSubOf {α : Type} [CommRing α] (a : QAAdjoinOf α) (b : QAAdjoinOf α) : QAAdjoinOf α :=
+  QAop (A := fun f : Polynomial α => AdjoinRoot f) (fun _ a b => a - b) a b
+noncomputable abbrev QAAdjoinRootEltOf {α : Type} [CommRing α] (f : Polynomial α) : QAAdjoinOf α :=
+  ⟨f, AdjoinRoot.root f⟩
+noncomputable abbrev QAAdjoinConstOf {α : Type} [CommRing α] (a : α) (f : Polynomial α) : QAAdjoinOf α :=
+  ⟨f, AdjoinRoot.of f a⟩
+noncomputable abbrev QAAdjoinMkOf {α : Type} [CommRing α] (g : Polynomial α) (f : Polynomial α) : QAAdjoinOf α :=
+  ⟨f, AdjoinRoot.mk f g⟩
+abbrev QAAdjoinLiftableOf {α β : Type} [CommRing α] [CommRing β] (z : QAAdjoinOf α) (i : α → β) (b : β) : Prop :=
+  ∃ φ : α →+* β, ⇑φ = i ∧ z.1.eval₂ φ b = 0
+open Classical in noncomputable abbrev QAAdjoinLiftOf {α β : Type} [CommRing α] [CommRing β] (z : QAAdjoinOf α) (i : α → β) (b : β) : β :=
+  if h : ∃ φ : α →+* β, ⇑φ = i ∧ z.1.eval₂ φ b = 0 then AdjoinRoot.lift h.choose b (by rw [h.choose_spec.1 |> fun e => (DFunLike.coe_injective (e.trans h.choose_spec.1.symm) : h.choose = h.choose)]; exact h.choose_spec.2) z.2 else 0
+abbrev QALocalizedSameOf {α : Type} [CommRing α] (a : QALocalizedOf α) (b : QALocalizedOf α) : Prop :=
+  a.1 = b.1
+noncomputable abbrev QALocalizedAddOf {α : Type} [CommRing α] (a : QALocalizedOf α) (b : QALocalizedOf α) : QALocalizedOf α :=
+  QAop (A := fun S : Submonoid α => Localization S) (fun _ a b => a + b) a b
+noncomputable abbrev QALocalizedMulOf {α : Type} [CommRing α] (a : QALocalizedOf α) (b : QALocalizedOf α) : QALocalizedOf α :=
+  QAop (A := fun S : Submonoid α => Localization S) (fun _ a b => a * b) a b
+noncomputable abbrev QALocalizedSubOf {α : Type} [CommRing α] (a : QALocalizedOf α) (b : QALocalizedOf α) : QALocalizedOf α :=
+  QAop (A := fun S : Submonoid α => Localization S) (fun _ a b => a - b) a b
+abbrev QALocalDenominatorOf {α : Type} [CommRing α] (s : α) (S : Set α) : Prop :=
+  s ∈ Submonoid.closure S
+open Classical in noncomputable abbrev QALocalizedMkOf {α : Type} [CommRing α] (a : α) (s : α) (S : Set α) : QALocalizedOf α :=
+  if h : s ∈ Submonoid.closure S then ⟨Submonoid.closure S, Localization.mk a ⟨s, h⟩⟩ else ⟨Submonoid.closure S, Localization.mk a 1⟩
+noncomputable abbrev QALocalizedOneOf {α : Type} [CommRing α] (a : α) (S : Set α) : QALocalizedOf α :=
+  ⟨Submonoid.closure S, Localization.monoidOf (Submonoid.closure S) a⟩
+/-- The `p^n`-th root of `x` in the perfect closure. -/
+def QAPerfectMk {K : Type} [CommRing K] (p : ℕ) (h : p.Prime ∧ CharP K p) (n : ℕ) (x : K) : @PerfectClosure K _ p ⟨h.1⟩ h.2 :=
+  @PerfectClosure.mk K _ p ⟨h.1⟩ h.2 (n, x)
+abbrev QAPerfectEqOf {α : Type} [CommRing α] (m : ℝ) (y : α) (n : ℝ) (p : ℝ) (x : α) : Prop :=
+  ∃ h : ⌊p⌋₊.Prime ∧ CharP α ⌊p⌋₊, ((⌊p⌋₊ : ℕ) : ℝ) = p ∧ ((⌊m⌋₊ : ℕ) : ℝ) = m ∧ ((⌊n⌋₊ : ℕ) : ℝ) = n ∧ QAPerfectMk ⌊p⌋₊ h ⌊m⌋₊ x = QAPerfectMk ⌊p⌋₊ h ⌊n⌋₊ y
+noncomputable instance QAAbelianizationGroup (α : Type) [Group α] : CommGroup (Abelianization α) := inferInstance
+noncomputable abbrev QAAbelianizationClsOf {α : Type} [Group α] (x : α) : Abelianization α :=
+  Abelianization.of x
+abbrev QAHomToAbelianOf {α β : Type} [Group α] [CommGroup β] (f : α → β) : Prop :=
+  ∃ φ : α →* β, ⇑φ = f
+open Classical in noncomputable abbrev QAAbelianizationLiftOf {α β : Type} [Group α] [CommGroup β] (z : Abelianization α) (f : α → β) : β :=
+  if h : ∃ φ : α →* β, ⇑φ = f then Abelianization.lift h.choose z else 1
+/-- The fractional ideal with these elements (`0`, where there is none: no entry uses it there). -/
+noncomputable def QAfrac {K : Type} (R : Type) [CommRing R] [Field K] [Algebra R K] (s : Set K) : FractionalIdeal (nonZeroDivisors R) K := by
+  classical exact if h : ∃ I : FractionalIdeal (nonZeroDivisors R) K, ((I : Submodule R K) : Set K) = s then h.choose else 0
+abbrev QAIsFractionalIdealOf {α β : Type} [CommRing β] [Field α] [Algebra β α] (s : Set α) : Prop :=
+  ∃ I : FractionalIdeal (nonZeroDivisors β) α, ((I : Submodule β α) : Set α) = s
+noncomputable abbrev QAFracOfIdealOf {α β : Type} [CommRing β] [Field α] [Algebra β α] (I : Set β) : Set α :=
+  ((((Ideal.span I : Ideal β) : FractionalIdeal (nonZeroDivisors β) α) : Submodule β α) : Set α)
+noncomputable abbrev QAFracPrincipalOf {α β : Type} [CommRing β] [Field α] [Algebra β α] [IsFractionRing β α] (x : α) : Set α :=
+  ((FractionalIdeal.spanSingleton (nonZeroDivisors β) x : Submodule β α) : Set α)
+noncomputable abbrev QAFracNumOf {α β : Type} [CommRing β] [Field α] [Algebra β α] (I : Set α) : Set β :=
+  ((QAfrac β I).num : Set β)
+noncomputable abbrev QAFracDenOf {α β : Type} [CommRing β] [Field α] [Algebra β α] (I : Set α) : β :=
+  ((QAfrac β I).den : β)
+abbrev QAFracNormableOf {α β : Type} [CommRing β] [IsDedekindDomain β] [Field α] [Algebra β α] [IsFractionRing β α] (s : Set α) : Prop :=
+  (∃ I : FractionalIdeal (nonZeroDivisors β) α, ((I : Submodule β α) : Set α) = s) ∧ Module.Free ℤ β ∧ Module.Finite ℤ β
+open Classical in noncomputable abbrev QAFracNormOf {α β : Type} [CommRing β] [IsDedekindDomain β] [Field α] [Algebra β α] [IsFractionRing β α] (I : Set α) : ℝ :=
+  if h : Module.Free ℤ β ∧ Module.Finite ℤ β then (haveI := h.1; haveI := h.2; ((FractionalIdeal.absNorm (QAfrac β I) : ℚ) : ℝ)) else 0
+abbrev QAWittPrimeOf {α : Type} [CommRing α] (p : ℝ) : Prop :=
+  ((⌊p⌋₊ : ℕ) : ℝ) = p ∧ (⌊p⌋₊).Prime
+/-- The Witt vector with these coefficients. -/
+def QAwitt {R : Type} (p : ℕ) (x : ℝ → R) : WittVector p R := WittVector.mk p fun n => x n
+noncomputable abbrev QAWittVerschiebungOf {α : Type} [CommRing α] (x : ℝ → α) (n : ℝ) : α :=
+  (WittVector.verschiebung (p := 2) (QAwitt 2 x)).coeff ⌊n⌋₊
+open Classical in noncomputable abbrev QAWittFrobeniusOf {α : Type} [CommRing α] (x : ℝ → α) (n : ℝ) (p : ℝ) : α :=
+  if h : ⌊p⌋₊.Prime then (haveI := Fact.mk h; (WittVector.frobenius (QAwitt ⌊p⌋₊ x)).coeff ⌊n⌋₊) else 0
+open Classical in noncomputable abbrev QAWittGhostOf {α : Type} [CommRing α] (x : ℝ → α) (n : ℝ) (p : ℝ) : α :=
+  if h : ⌊p⌋₊.Prime then (haveI := Fact.mk h; WittVector.ghostComponent ⌊n⌋₊ (QAwitt ⌊p⌋₊ x)) else 0
+open Classical in noncomputable abbrev QAWittInitOf {α : Type} [CommRing α] (x : ℝ → α) (k : ℝ) (n : ℝ) (p : ℝ) : α :=
+  if h : ⌊p⌋₊.Prime then (haveI := Fact.mk h; (WittVector.init ⌊k⌋₊ (QAwitt ⌊p⌋₊ x)).coeff ⌊n⌋₊) else 0
+noncomputable abbrev QAWittTeichmullerOf {α : Type} [CommRing α] (a : α) (n : ℝ) : α :=
+  (haveI := Fact.mk Nat.prime_two; (WittVector.teichmuller 2 a).coeff ⌊n⌋₊)
+/-- A `p`-adic number for some prime `p`, with the prime. -/
+def QAPadicOf : Type := Σ p : Nat.Primes, @Padic p.1 ⟨p.2⟩
+/-- The `p`-adic integer with this value (`0`, where the norm is greater than 1: no entry uses it there). -/
+noncomputable def QApint (x : QAPadicOf) : @PadicInt x.1.1 ⟨x.1.2⟩ := by
+  haveI := Fact.mk x.1.2; classical exact if h : ‖x.2‖ ≤ 1 then ⟨x.2, h⟩ else 0
+instance QAPadicNonempty : Nonempty QAPadicOf := ⟨⟨⟨2, Nat.prime_two⟩, haveI := Fact.mk Nat.prime_two; 0⟩⟩
+abbrev QAPadicSameOf  (a : QAPadicOf) (b : QAPadicOf) : Prop :=
+  a.1 = b.1
+noncomputable abbrev QAPadicAddOf  (a : QAPadicOf) (b : QAPadicOf) : QAPadicOf :=
+  QAop (A := fun p : Nat.Primes => @Padic p.1 ⟨p.2⟩) (fun p a b => haveI := Fact.mk p.2; a + b) a b
+noncomputable abbrev QAPadicMulOf  (a : QAPadicOf) (b : QAPadicOf) : QAPadicOf :=
+  QAop (A := fun p : Nat.Primes => @Padic p.1 ⟨p.2⟩) (fun p a b => haveI := Fact.mk p.2; a * b) a b
+noncomputable abbrev QAPadicSubOf  (a : QAPadicOf) (b : QAPadicOf) : QAPadicOf :=
+  QAop (A := fun p : Nat.Primes => @Padic p.1 ⟨p.2⟩) (fun p a b => haveI := Fact.mk p.2; a - b) a b
+abbrev QAIsPrimeNumberOf  (p : ℝ) : Prop :=
+  ((⌊p⌋₊ : ℕ) : ℝ) = p ∧ (⌊p⌋₊).Prime
+abbrev QAPadicIntegralOf  (x : QAPadicOf) : Prop :=
+  (haveI := Fact.mk x.1.2; ‖x.2‖ ≤ 1)
+abbrev QAPadicNonzeroOf  (x : QAPadicOf) : Prop :=
+  (haveI := Fact.mk x.1.2; x.2 ≠ 0)
+noncomputable abbrev QAPadicFieldOf  (p : ℝ) : Set (QAPadicOf) :=
+  {x | (x.1.1 : ℝ) = p}
+noncomputable abbrev QAPadicIntegersOf  (p : ℝ) : Set (QAPadicOf) :=
+  {x | (x.1.1 : ℝ) = p ∧ (haveI := Fact.mk x.1.2; x.2 ∈ PadicInt.subring x.1.1)}
+noncomputable abbrev QAPadicNormOf  (x : QAPadicOf) : ℝ :=
+  (haveI := Fact.mk x.1.2; ‖x.2‖)
+noncomputable abbrev QAPadicValuationOf  (x : QAPadicOf) : ℝ :=
+  (haveI := Fact.mk x.1.2; ((x.2.valuation : ℤ) : ℝ))
+noncomputable abbrev QAPadicResidueOf  (x : QAPadicOf) : ℝ :=
+  (haveI := Fact.mk x.1.2; ((QApint x).zmodRepr : ℝ))
+noncomputable abbrev QAPadicApprOf  (x : QAPadicOf) (n : ℝ) : ℝ :=
+  (haveI := Fact.mk x.1.2; ((QApint x).appr ⌊n⌋₊ : ℝ))
+noncomputable abbrev QAPadicMahlerOf  (x : QAPadicOf) (n : ℝ) : QAPadicOf :=
+  ⟨x.1, (haveI := Fact.mk x.1.2; ((mahler ⌊n⌋₊ (QApint x) : ℤ_[x.1.1]) : ℚ_[x.1.1]))⟩
+noncomputable abbrev QAGeneralLinearOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α]  : Set (α → α) :=
+  {f | ∃ g : LinearMap.GeneralLinearGroup β α, ⇑(g.toLinearEquiv) = f}
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

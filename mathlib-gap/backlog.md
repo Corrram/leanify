@@ -1790,3 +1790,35 @@ Not read (by what they need): maps and equivalences between two disjoint unions 
 `Equiv.sigmaAssoc`, entries over two built types); `Σ` of a constant family as a product (`Equiv.sigmaEquivProd`);
 lists and multisets of dependent pairs; finitely supported maps on `Σ` (`Finsupp.curry`, `split`); orders on `Σ`
 (`Sigma.Lex`).
+
+# Unblock, wave 1, integration 1 (2026-12-15): what the batches VD, VA and QA left open
+
+Batch VD (categories, homological algebra, schemes):
+
+- `ComplexShape.Embedding.AreComplementary`: an entry about three types with two maps into one of them (`I → K`,
+  `J → K`) is not read (`Elab.ensureMaps` reads triples for maps from one type, or one after the other). Design: read
+  `[a, b, c]` and `[b, a, c]` also when `a → c` is bound and then `b → c`.
+- Open sets and sections of a scheme as sorts; complexes of an arbitrary shape; families of morphisms between the terms
+  of complexes; pseudofunctors.
+- Short complexes of a category as a type of the article (then `ShortComplex.Homotopy`), simplicial objects of a
+  category (then `Splitting`), families with two indices (then `GlueData`).
+- Not read: `the object of $X$ in degree $n$ is isomorphic to …` with `$p-n$` or a chain restriction inside. `$M$ is equal to
+  the chain restriction of $K$ below degree $p$` is.
+
+Batch VA (bundled maps, partial linear maps, points of a scheme):
+
+- An equation of two morphisms whose ends are equal only by a hypothesis (`$p$ is equal to the residue map at $x$` with
+  `$R$ is equal to the stalk at $x$`) is read but has no Lean statement: the translator refuses it. `Let $R$ be the stalk at
+  $x$.` is not read.
+- Points of other objects than a scheme (`TopCat.carrier`); the words about a morphism of rings need a morphism with its
+  signature in the text.
+
+Batch QA (affine subspaces, representations, elements of algebras, p-adic numbers):
+
+- `Let $M$ be a finitely generated $R$-module.` is read as `AddMonoid.FG M`, finitely generated as a monoid under addition,
+  not as `Module.Finite R M` (the entry `kindAdj phrase!"finitely generated" (K0 + 47)` of Types.lean, older than this
+  batch). That is not the meaning of the sentence, and docs/writing.md has it as an example.
+- `a noncommutative polynomial over $K$ with variables in $X$` over a field was not read in one probe (`type mismatch`); over a
+  commutative ring it is.
+- `rational function`, `word` of a free group and `linear functional` are not read in these places; the entries say
+  `rational fraction`, `reduced word`, `linear form`.
