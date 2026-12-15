@@ -3756,6 +3756,228 @@ name = "GapDeviceVD7"
 srcDir = "tests"
 globs = ["GapDeviceVD7.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cardinals, batch QC.
+name = "GapSortQC1"
+srcDir = "tests"
+globs = ["GapSortQC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cardinals, batch QC.
+name = "GapSortQC2"
+srcDir = "tests"
+globs = ["GapSortQC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cardinals, batch QC.
+name = "GapSortQC3"
+srcDir = "tests"
+globs = ["GapSortQC3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cardinals, batch QC.
+name = "GapSortQC4"
+srcDir = "tests"
+globs = ["GapSortQC4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Cardinals, batch QC.
+name = "GapSortQC5"
+srcDir = "tests"
+globs = ["GapSortQC5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Ordinals, batch QC.
+name = "GapSortQC6"
+srcDir = "tests"
+globs = ["GapSortQC6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Ordinals, batch QC.
+name = "GapSortQC7"
+srcDir = "tests"
+globs = ["GapSortQC7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of ZFC, batch QC.
+name = "GapSortQC8"
+srcDir = "tests"
+globs = ["GapSortQC8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Sets of ZFC, batch QC.
+name = "GapSortQC9"
+srcDir = "tests"
+globs = ["GapSortQC9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Subgraphs and matchings, batch QC.
+name = "GapSortQC10"
+srcDir = "tests"
+globs = ["GapSortQC10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Subgraphs and matchings, batch QC.
+name = "GapSortQC11"
+srcDir = "tests"
+globs = ["GapSortQC11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Subgraphs and matchings, batch QC.
+name = "GapSortQC12"
+srcDir = "tests"
+globs = ["GapSortQC12.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Formal languages and automata, batch QC.
+name = "GapSortQC13"
+srcDir = "tests"
+globs = ["GapSortQC13.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Formal languages and automata, batch QC.
+name = "GapSortQC14"
+srcDir = "tests"
+globs = ["GapSortQC14.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Formal languages and automata, batch QC.
+name = "GapSortQC15"
+srcDir = "tests"
+globs = ["GapSortQC15.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Formal languages and automata, batch QC.
+name = "GapSortQC16"
+srcDir = "tests"
+globs = ["GapSortQC16.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Formal languages and automata, batch QC.
+name = "GapSortQC17"
+srcDir = "tests"
+globs = ["GapSortQC17.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Formal languages and automata, batch QC.
+name = "GapSortQC18"
+srcDir = "tests"
+globs = ["GapSortQC18.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Formal languages and automata, batch QC.
+name = "GapSortQC19"
+srcDir = "tests"
+globs = ["GapSortQC19.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Dyck words, sumsets and transpositions, batch QC.
+name = "GapSortQC20"
+srcDir = "tests"
+globs = ["GapSortQC20.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): First-order logic, batch QC.
+name = "GapSortQC21"
+srcDir = "tests"
+globs = ["GapSortQC21.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): First-order logic, batch QC.
+name = "GapSortQC22"
+srcDir = "tests"
+globs = ["GapSortQC22.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): First-order logic, batch QC.
+name = "GapSortQC23"
+srcDir = "tests"
+globs = ["GapSortQC23.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): First-order logic, batch QC.
+name = "GapSortQC24"
+srcDir = "tests"
+globs = ["GapSortQC24.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): First-order logic, batch QC.
+name = "GapSortQC25"
+srcDir = "tests"
+globs = ["GapSortQC25.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT1"
+srcDir = "tests"
+globs = ["GapCuratedQT1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT2"
+srcDir = "tests"
+globs = ["GapCuratedQT2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT3"
+srcDir = "tests"
+globs = ["GapCuratedQT3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT4"
+srcDir = "tests"
+globs = ["GapCuratedQT4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT5"
+srcDir = "tests"
+globs = ["GapCuratedQT5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT6"
+srcDir = "tests"
+globs = ["GapCuratedQT6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT7"
+srcDir = "tests"
+globs = ["GapCuratedQT7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT8"
+srcDir = "tests"
+globs = ["GapCuratedQT8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT9"
+srcDir = "tests"
+globs = ["GapCuratedQT9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT10"
+srcDir = "tests"
+globs = ["GapCuratedQT10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT11"
+srcDir = "tests"
+globs = ["GapCuratedQT11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Curated types.
+name = "GapCuratedQT12"
+srcDir = "tests"
+globs = ["GapCuratedQT12.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

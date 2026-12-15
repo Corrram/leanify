@@ -1,0 +1,6 @@
+tests/GapSortQC19/article.tex:15:69: info: claim 0: \forall x\in \operatorname{QCCardinalOf}(\mathbb{R}),\ \forall y\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }\operatorname{CardIsRegular}(y),\ \operatorname{CardAdd}(x)(y)=\operatorname{CardAdd}(y)(x)
+tests/GapSortQC19/article.tex:19:78: info: claim 1: \forall x\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall y\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall z\in \operatorname{QCOrdinalOf}(\mathbb{R})\text{ with }\operatorname{OrdIsInitial}(z),\ \operatorname{OrdAdd}(\operatorname{OrdAdd}(x)(y))(z)=\operatorname{OrdAdd}(x)(\operatorname{OrdAdd}(y)(z))
+tests/GapSortQC19/article.tex:23:249: info: claim 2: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCNFAOf}(X)(Y),\ \forall s\in \operatorname{List}(X),\ \forall t\in Y\to \mathrm{Prop},\ \forall a\text{ with }a=\operatorname{NFAAccepts}(z),\ t=\operatorname{NFAEval}(z)(s)\Rightarrow \operatorname{NFAAcceptsFrom}(z)(t)=\operatorname{LanguageLeftQuotient}(a)(s)
+tests/GapSortQC19/article.tex: 0 definitions, 3 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

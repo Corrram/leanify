@@ -1,0 +1,60 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): ordinals: order types, initial ordinals, the Veblen hierarchy, fixed points, approximations by ordinals.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ordinals, batch QC}
+
+\begin{lemma}\label{otype}
+Let $X$ be a well-founded totally ordered set and let $A$ be a subset of $X$. Then the cardinal of the order type of $A$ equals the cardinal of $A$.
+\end{lemma}
+
+We write $\omega_0$ for the first infinite ordinal.
+
+\begin{lemma}\label{mulprincipal}
+The ordinal $\omega_0$ is multiplicatively indecomposable.
+\end{lemma}
+
+\begin{lemma}\label{veblenwith}
+Let $f$ be an ordinal function. Let $\alpha$ and $\beta$ be ordinals. If $\beta$ equals the ordinal of the natural number $0$, then the Veblen function of index $\beta$ over $f$ at $\alpha$ equals $f(\alpha)$.
+\end{lemma}
+
+\begin{lemma}\label{epsilon}
+Let $\alpha$ and $\beta$ be ordinals with $\alpha<\beta$ and let $\gamma$ and $\delta$ be ordinals. If $\gamma$ equals the epsilon number of index $\alpha$ and $\delta$ equals the epsilon number of index $\beta$, then $\gamma<\delta$.
+\end{lemma}
+
+\begin{lemma}\label{nfp}
+Let $f$ be an ordinal function. Let $\alpha$ and $\beta$ be ordinals. If $\beta$ equals the next fixed point of $f$ above $\alpha$, then $\alpha\le\beta$.
+\end{lemma}
+
+\begin{lemma}\label{nfpfam}
+Let $I$ be a set, let $f$ be an ordinal function family on $I$ and let $\alpha$ and $\beta$ be ordinals. If $\beta$ equals the next common fixed point of $f$ above $\alpha$, then $\alpha\le\beta$.
+\end{lemma}
+
+\begin{lemma}\label{derivfam}
+Let $I$ be a set and let $f$ be an ordinal function family on $I$. Let $\alpha$ and $\beta$ be ordinals with $\alpha<\beta$ and let $\gamma$ and $\delta$ be ordinals. If $\gamma$ equals the common fixed point of $f$ of index $\alpha$ and $\delta$ equals the common fixed point of $f$ of index $\beta$, then $\gamma<\delta$.
+\end{lemma}
+
+\begin{lemma}\label{opred}
+Let $\alpha$ and $\beta$ be ordinals. If $\beta$ equals the ordinal predecessor of $\alpha$, then $\beta\le\alpha$.
+\end{lemma}
+
+\begin{lemma}\label{wfrank}
+Let $X$ be a set, let $R$ be a relation on $X$, let $x\in X$ and let $\alpha$ be an ordinal. Suppose that $R$ is well-ordering. If $\alpha$ equals the well-founded rank of $x$ by $R$, then the well-founded rank of $x$ by $R$ equals $\alpha$.
+\end{lemma}
+
+\begin{lemma}\label{lfpapprox}
+Let $X$ be a complete lattice, let $f\colon X\to X$ be a monotone map, let $x\in X$ and let $\alpha$ be an ordinal. Then $x$ is at most the ascending approximation of $f$ from $x$ at $\alpha$.
+\end{lemma}
+
+\begin{lemma}\label{gfpapprox}
+Let $X$ be a complete lattice, let $f\colon X\to X$ be a monotone map, let $x\in X$ and let $\alpha$ be an ordinal. Then $x$ is at least the descending approximation of $f$ from $x$ at $\alpha$.
+\end{lemma}
+
+\end{document}

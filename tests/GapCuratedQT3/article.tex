@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{localdiffeo}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. If $f$ is locally diffeomorphic, then $f$ is chartwise smooth.
+\end{lemma}
+
+\begin{lemma}\label{vectorvalued}
+Let $V$ be a normed space. Let $M$ be a smooth manifold with corners. Let $f\colon M\to V$ be a map. If $f$ is smooth as a vector-valued map on a manifold, then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{realvalued}
+Let $M$ be a smooth manifold with corners. Let $f\colon M\to\mathbb{R}$ be a map. If $f$ is smooth as a function on a manifold, then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{integralcurveon}
+Let $E$ be a normed space and let $M$ be a smooth manifold with corners over $E$. Let $V\colon M\to E$ be a map and let $c\colon\mathbb{R}\to M$ be a map. Let $S\subseteq\mathbb{R}$. If $c$ is integral along the vector field $V$, then $c$ is integral along the vector field $V$ on $S$.
+\end{lemma}
+
+\begin{lemma}\label{integralcurveat}
+Let $E$ be a normed space and let $M$ be a smooth manifold with corners over $E$. Let $V\colon M\to E$ be a map and let $c\colon\mathbb{R}\to M$ be a map. Let $t$ be a real number. If $c$ is integral along the vector field $V$, then $c$ is integral along the vector field $V$ near $t$.
+\end{lemma}
+
+\begin{lemma}\label{liegroup}
+Let $G$ be a Lie group and let $f\colon G\to G$ be a map. If $f(x)=x^{-1}$ for every $x\in G$, then $f$ is chartwise smooth.
+\end{lemma}
+
+\begin{lemma}\label{lieaddgroup}
+Let $G$ be an additive Lie group and let $f\colon G\to G$ be a map. If $f(x)=-x$ for every $x\in G$, then $f$ is chartwise smooth.
+\end{lemma}
+
+\end{document}

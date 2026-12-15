@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): cardinals and ordinals: alephs, beths, regular and inaccessible cardinals, cardinal ranks and degrees, categories with a regular cardinal.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cardinals, batch QC}
+
+We write $\mathfrak{a}$ for the first infinite cardinal.
+
+\begin{lemma}\label{regularinf}
+Let $\kappa$ be a regular cardinal. Then $\mathfrak{a}\le\kappa$.
+\end{lemma}
+
+\begin{lemma}\label{alephbeth}
+Let $\alpha$ be an ordinal and let $\kappa$ and $\lambda$ be cardinals. If $\kappa$ equals the aleph number of index $\alpha$ and $\lambda$ equals the beth number of index $\alpha$, then $\kappa\le\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{toenat}
+Let $\kappa$ be a cardinal. If $\mathfrak{a}\le\kappa$, then the extended natural value of $\kappa$ is infinite.
+\end{lemma}
+
+\begin{lemma}\label{strongprelimit}
+Let $\kappa$ be a strong limit cardinal. Then $\kappa$ is strong prelimit.
+\end{lemma}
+
+\begin{lemma}\label{kgen}
+Let $C$ be a category, let $A\subseteq C$, let $\kappa$ be a cardinal and let $X\in A$. If $A$ is generating under $\kappa$-filtered colimits, then $X$ is $\kappa$-presentable.
+\end{lemma}
+
+\begin{lemma}\label{kpure}
+Let $C$ be a category, let $X,Y\in C$, let $f\colon X\to Y$ be an isomorphism and let $\kappa$ be a regular cardinal. Then $f$ is $\kappa$-pure.
+\end{lemma}
+
+\begin{lemma}\label{colclosure}
+Let $C$ be a category, let $A$ and $B$ be subsets of $C$ and let $\kappa$ be a cardinal. If $B$ equals the closure of $A$ under colimits of size below $\kappa$, then $A\subseteq B$.
+\end{lemma}
+
+\end{document}

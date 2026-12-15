@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): cardinals and ordinals: alephs, beths, regular and inaccessible cardinals, cardinal ranks and degrees, categories with a regular cardinal.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cardinals, batch QC}
+
+\begin{lemma}\label{alephmono}
+Let $\alpha$ and $\beta$ be ordinals with $\alpha<\beta$ and let $\kappa$ and $\lambda$ be cardinals. If $\kappa$ equals the aleph number of index $\alpha$ and $\lambda$ equals the aleph number of index $\beta$, then $\kappa<\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{ofenat}
+Let $n$ be an extended natural number. If $n=3$, then the cardinal value of $n$ equals the cardinal of the natural number $3$.
+\end{lemma}
+
+\begin{lemma}\label{stronglimit}
+Let $\kappa$ be an inaccessible cardinal. Then $\kappa$ is a strong limit cardinal.
+\end{lemma}
+
+\begin{lemma}\label{klp}
+Let $\kappa$ be a cardinal and let $C$ be a category. If $C$ is locally $\kappa$-presentable, then $C$ is $\kappa$-accessible.
+\end{lemma}
+
+\begin{lemma}\label{kpres}
+Let $C$ be a category, let $X\in C$ and let $\kappa$ and $\lambda$ be cardinals. If $X$ is $\kappa$-presentable, $\kappa\le\lambda$ and $\lambda$ is regular, then $X$ is $\lambda$-presentable.
+\end{lemma}
+
+\begin{lemma}\label{kaccf}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $\kappa$ and $\lambda$ be cardinals. If $F$ is $\kappa$-accessible, $\kappa\le\lambda$ and $\lambda$ is regular, then $F$ is $\lambda$-accessible.
+\end{lemma}
+
+\begin{lemma}\label{kpresf}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $\kappa$ be a cardinal and let $X\in C$. If $F$ is preserving $\kappa$-presentable objects and $X$ is $\kappa$-presentable, then $F(X)$ is $\kappa$-presentable.
+\end{lemma}
+
+\end{document}

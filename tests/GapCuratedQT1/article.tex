@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{smoothmanifold}
+Let $M$ be a smooth manifold and let $x\in M$. Then $x$ is a manifold interior point of $M$.
+\end{lemma}
+
+\begin{lemma}\label{analyticmanifold}
+Let $M$ be an analytic manifold and let $x\in M$. Then $x$ is a manifold interior point of $M$.
+\end{lemma}
+
+\begin{lemma}\label{topologicalmanifold}
+Let $M$ be a topological manifold and let $x\in M$. Then $x$ is a manifold interior point of $M$.
+\end{lemma}
+
+\begin{lemma}\label{withoutboundary}
+Let $M$ be a boundaryless manifold with corners and let $x\in M$. Then $x$ is a manifold interior point of $M$.
+\end{lemma}
+
+\begin{lemma}\label{boundarypoint}
+Let $M$ be a manifold with corners and let $x\in M$. If $x$ is not a manifold boundary point of $M$, then $x$ is a manifold interior point of $M$.
+\end{lemma}
+
+\begin{lemma}\label{extchart}
+Let $E$ be a normed space and let $M$ be a smooth manifold with corners over $E$. Let $x\in M$. Let $\varphi$ be the extended chart at $x$ and let $A$ be the image of the extended chart at $x$. Then $\varphi(x)\in A$.
+\end{lemma}
+
+\begin{lemma}\label{uniquediffat}
+Let $M$ be a smooth manifold with corners. Let $x\in M$. Let $A$ be an open subset of $M$. If $x\in A$, then $A$ is of unique differentiability at $x$ as a subset of a manifold.
+\end{lemma}
+
+\begin{lemma}\label{uniquediffon}
+Let $M$ be a smooth manifold with corners. Let $A$ be an open subset of $M$. Then $A$ is of unique differentiability as a subset of a manifold.
+\end{lemma}
+
+\end{document}

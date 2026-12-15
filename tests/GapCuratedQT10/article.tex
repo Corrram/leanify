@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{testfunction}
+Let $E$ be a normed space. Let $A\subseteq E$ and let $f\colon E\to\mathbb{R}$ be a map. Suppose that $f$ is admissible as a test function on $A$. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{distribution}
+Let $E$ be a normed space. Let $A\subseteq E$, let $T$ be a distribution on $A$ and let $f\colon E\to\mathbb{R}$ be a map. Suppose that $f$ is admissible as a test function on $A$. Let $g\colon E\to\mathbb{R}$ be a map with $g(x)=-f(x)$ for every $x\in E$. Then $T(g)=-T(f)$.
+\end{lemma}
+
+\begin{lemma}\label{testderivative}
+Let $E$ be a normed space. Let $A\subseteq E$ and $v\in E$. Let $f\colon E\to\mathbb{R}$ be a map. If $f$ is admissible as a test function on $A$, then the directional test derivative of $f$ along $v$ on $A$ is admissible as a test function on $A$.
+\end{lemma}
+
+\begin{lemma}\label{distributionoffunction}
+Let $E$ be a Borel real normed space. Let $A$ be an open subset of $E$, let $\mu$ be a measure on $E$ and let $f\colon E\to\mathbb{R}$ be a map with $f(x)=0$ for every $x\in E$. Let $T$ be the distribution of the function $f$ under $\mu$ on $A$. Then $T$ is a distribution on $A$.
+\end{lemma}
+
+\begin{lemma}\label{completion}
+Let $X$ be a uniform space. Let $C$ be a completion of $X$. Then $C$ is hausdorff.
+\end{lemma}
+
+\begin{lemma}\label{tocompletion}
+Let $X$ be a uniform space. Let $C$ be a completion of $X$. Suppose that $X$ is hausdorff. Let $x,y\in X$, let $a$ be the canonical image of $x$ in the completion $C$ and let $b$ be the canonical image of $y$ in the completion $C$. If $a=b$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{extendcompletion}
+Let $X$ be a uniform space. Let $C$ be a completion of $X$. Let $Y$ be a complete metric space. Let $h\colon X\to C$ be a map. Let $b\in Y$ and let $f\colon X\to Y$ be a map with $f(x)=b$ for every $x\in X$. Let $g$ be the extension of $f$ to the completion $C$. Let $x\in X$ and let $y$ be the canonical image of $x$ in the completion $C$. Then $g(y)=b$.
+\end{lemma}
+
+\end{document}

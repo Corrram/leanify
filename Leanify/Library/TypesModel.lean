@@ -615,6 +615,95 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Geometry.Manifold.ContMDiff.Defs
+import Mathlib.Geometry.Manifold.MFDeriv.Basic
+import Mathlib.Geometry.Manifold.VectorField.Pullback
+import Mathlib.Geometry.Manifold.SmoothEmbedding
+import Mathlib.Geometry.Manifold.LocalDiffeomorph
+import Mathlib.Geometry.Manifold.IntegralCurve.Basic
+import Mathlib.Geometry.Manifold.Algebra.LieGroup
+import Mathlib.Geometry.Manifold.GroupLieAlgebra
+import Mathlib.Geometry.Manifold.Riemannian.Basic
+import Mathlib.Geometry.Manifold.VectorBundle.Riemannian
+import Mathlib.Geometry.Manifold.Algebra.Structures
+import Mathlib.Probability.Martingale.Basic
+import Mathlib.Probability.Martingale.Centering
+import Mathlib.Probability.Process.Adapted
+import Mathlib.Probability.Independence.Conditional
+import Mathlib.Probability.CondVar
+import Mathlib.Probability.Kernel.Condexp
+import Mathlib.Topology.Algebra.InfiniteSum.ConditionalInt
+import Mathlib.Topology.Algebra.InfiniteSum.SummationFilter
+import Mathlib.Geometry.Convex.Cone.Dual
+import Mathlib.Geometry.Convex.Cone.Pointed
+import Mathlib.Analysis.InnerProductSpace.Dual
+import Mathlib.Analysis.Normed.Module.DoubleDual
+import Mathlib.Probability.Moments.CovarianceBilinDual
+import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
+import Mathlib.MeasureTheory.Measure.Stieltjes
+import Mathlib.Analysis.InnerProductSpace.l2Space
+import Mathlib.Analysis.Distribution.TemperedDistribution
+import Mathlib.Analysis.Distribution.Distribution
+import Mathlib.Topology.Compactification.StoneCech
+import Mathlib.Topology.UniformSpace.Completion
+import Mathlib.Geometry.Manifold.HasGroupoid
+import Mathlib.Analysis.BoxIntegral.Partition.Tagged
+import Mathlib.Geometry.Convex.Cone.Face.Basic
+import Mathlib.Geometry.Convex.Cone.DualFinite
+import Mathlib.Analysis.Distribution.Sobolev
+import Mathlib.Analysis.Normed.Module.RCLike.Extend
+import Mathlib.Analysis.RCLike.Extend
+import Mathlib.Geometry.Convex.Cone.TensorProduct
+import Mathlib.SetTheory.Cardinal.Regular
+import Mathlib.SetTheory.Cardinal.Continuum
+import Mathlib.SetTheory.Cardinal.ENat
+import Mathlib.SetTheory.Cardinal.ToNat
+import Mathlib.SetTheory.Cardinal.HasCardinalLT
+import Mathlib.SetTheory.Cardinal.Aleph
+import Mathlib.SetTheory.Ordinal.Principal
+import Mathlib.SetTheory.Ordinal.Veblen
+import Mathlib.SetTheory.Ordinal.FixedPointApproximants
+import Mathlib.SetTheory.Ordinal.FundamentalSequence
+import Mathlib.SetTheory.ZFC.Ordinal
+import Mathlib.SetTheory.ZFC.VonNeumann
+import Mathlib.SetTheory.ZFC.Cardinal
+import Mathlib.SetTheory.ZFC.Rank
+import Mathlib.CategoryTheory.Presentable.SharplyLT.Basic
+import Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis
+import Mathlib.FieldTheory.Relrank
+import Mathlib.CategoryTheory.Presentable.IsCardinalFiltered
+import Mathlib.CategoryTheory.Presentable.CardinalFilteredPresentation
+import Mathlib.CategoryTheory.Presentable.PreservesCardinalPresentable
+import Mathlib.CategoryTheory.Presentable.CardinalPure
+import Mathlib.CategoryTheory.ObjectProperty.ColimitsCardinalClosure
+import Mathlib.SetTheory.Ordinal.Rank
+import Mathlib.MeasureTheory.MeasurableSpace.Card
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
+import Mathlib.Computability.DFA
+import Mathlib.Computability.ContextFreeGrammar
+import Mathlib.Computability.MyhillNerode
+import Mathlib.Computability.NFA
+import Mathlib.Computability.EpsilonNFA
+import Mathlib.Computability.RegularExpressions
+import Mathlib.Combinatorics.Enumerative.DyckWord
+import Mathlib.Combinatorics.Additive.DoublingConst
+import Mathlib.Data.Finset.Density
+import Mathlib.GroupTheory.Perm.Sign
+import Mathlib.ModelTheory.Basic
+import Mathlib.ModelTheory.LanguageMap
+import Mathlib.ModelTheory.Semantics
+import Mathlib.ModelTheory.Satisfiability
+import Mathlib.ModelTheory.Complexity
+import Mathlib.ModelTheory.Definability
+import Mathlib.ModelTheory.ElementaryMaps
+import Mathlib.ModelTheory.FinitelyGenerated
+import Mathlib.ModelTheory.Order
+import Mathlib.ModelTheory.Skolem
+import Mathlib.ModelTheory.PartialEquiv
+import Mathlib.ModelTheory.Algebra.Field.Basic
+import Mathlib.ModelTheory.Algebra.Field.CharP
+import Mathlib.ModelTheory.Algebra.Field.IsAlgClosed
+import Mathlib.ModelTheory.Arithmetic.Presburger.Basic
 import Mathlib.Analysis.Convex.Side
 import Mathlib.GroupTheory.FreeGroup.Reduce
 import Mathlib.Geometry.Euclidean.PerpBisector
@@ -8896,6 +8985,881 @@ noncomputable abbrev QAPadicMahlerOf  (x : QAPadicOf) (n : ℝ) : QAPadicOf :=
   ⟨x.1, (haveI := Fact.mk x.1.2; ((mahler ⌊n⌋₊ (QApint x) : ℤ_[x.1.1]) : ℚ_[x.1.1]))⟩
 noncomputable abbrev QAGeneralLinearOf {α β : Type} [CommRing β] [AddCommGroup α] [Module β α]  : Set (α → α) :=
   {f | ∃ g : LinearMap.GeneralLinearGroup β α, ⇑(g.toLinearEquiv) = f}
+/-- QC: the cardinals (Mathlib `Cardinal.{0}`, the cardinalities of the types of the lowest universe, those that an
+article binds), a sort of the vocabulary in `Type 1`. The argument says nothing: the reader gives the notation of a
+sort (`κ ≤ μ`, `κ + μ`) to a sort that is applied to a type, so the vocabulary writes `QCCardinalOf ℝ`. -/
+abbrev QCCardinalOf (_ : Type) : Type 1 := Cardinal.{0}
+/-- QC: the ordinals (Mathlib `Ordinal.{0}`, the order types of the well orders on types of the lowest universe), a
+sort of the vocabulary in `Type 1`; the argument says nothing, as for `QCCardinalOf`. -/
+abbrev QCOrdinalOf (_ : Type) : Type 1 := Ordinal.{0}
+/-- QC: the sets of a model of ZFC (Mathlib `ZFSet.{0}`), a closed sort of the vocabulary in `Type 1`. -/
+abbrev QCZFSetOf : Type 1 := ZFSet.{0}
+/-- QC: the first-order languages (Mathlib `FirstOrder.Language.{0, 0}`), a closed sort of the vocabulary in `Type 1`. -/
+abbrev QCLanguageOf : Type 1 := FirstOrder.Language.{0, 0}
+/-- QC: the first-order theories, each with its language (Mathlib `L.Theory`, a set of sentences of `L`, for a language
+`L`): the type of the pairs of a language and a theory in it, a closed sort of the vocabulary. -/
+abbrev QCTheoryOf : Type 1 := Σ L : FirstOrder.Language.{0, 0}, L.Theory
+/-- QC: the first-order formulas with their free variables in a type, each with its language (Mathlib `L.Formula α` for a
+language `L`). -/
+abbrev QCFormulaOf (α : Type) : Type 1 := Σ L : FirstOrder.Language.{0, 0}, L.Formula α
+/-- QC: the subgraphs of the simple graphs on a type, each with its graph (Mathlib `G.Subgraph` for `G : SimpleGraph V`: a
+set of vertices and a set of edges of `G` between them). -/
+abbrev QCSubgraphOf (V : Type) : Type := Σ G : SimpleGraph V, G.Subgraph
+/-- QC: the Dyck words (Mathlib `DyckWord`), a closed sort of the vocabulary. -/
+abbrev QCDyckWordOf : Type := DyckWord
+/-- QC: the deterministic automata with the alphabet `α` and the states `σ` (Mathlib `DFA α σ`). -/
+abbrev QCDFAOf (α σ : Type) : Type := DFA α σ
+/-- QC: the nondeterministic automata with the alphabet `α` and the states `σ` (Mathlib `NFA α σ`). -/
+abbrev QCNFAOf (α σ : Type) : Type := NFA α σ
+/-- QC: the nondeterministic automata with ε-moves (Mathlib `εNFA α σ`). -/
+abbrev QCEpsNFAOf (α σ : Type) : Type := εNFA α σ
+/-- QC: the context-free grammars with terminal symbols in a type (Mathlib `ContextFreeGrammar T`, with a type of
+nonterminal symbols of its own). -/
+abbrev QCGrammarOf (α : Type) : Type 1 := ContextFreeGrammar.{0} α
+/-- QC: the regular expressions over an alphabet (Mathlib `RegularExpression α`). -/
+abbrev QCRegexOf (α : Type) : Type := RegularExpression α
+open Classical in
+noncomputable abbrev QCCardNatOf (n : ℝ) : QCCardinalOf ℝ := ((⌊n⌋₊ : ℕ) : Cardinal.{0})
+open Classical in
+noncomputable abbrev QCCardAddOf (c : QCCardinalOf ℝ) (d : QCCardinalOf ℝ) : QCCardinalOf ℝ := c + d
+open Classical in
+noncomputable abbrev QCCardMulOf (c : QCCardinalOf ℝ) (d : QCCardinalOf ℝ) : QCCardinalOf ℝ := c * d
+abbrev QCCardLeOf (c : QCCardinalOf ℝ) (d : QCCardinalOf ℝ) : Prop := c ≤ d
+abbrev QCCardLtOf (c : QCCardinalOf ℝ) (d : QCCardinalOf ℝ) : Prop := c < d
+open Classical in
+noncomputable abbrev QCOrdNatOf (n : ℝ) : QCOrdinalOf ℝ := ((⌊n⌋₊ : ℕ) : Ordinal.{0})
+open Classical in
+noncomputable abbrev QCOrdAddOf (o : QCOrdinalOf ℝ) (p : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := o + p
+open Classical in
+noncomputable abbrev QCOrdMulOf (o : QCOrdinalOf ℝ) (p : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := o * p
+abbrev QCOrdLeOf (o : QCOrdinalOf ℝ) (p : QCOrdinalOf ℝ) : Prop := o ≤ p
+abbrev QCOrdLtOf (o : QCOrdinalOf ℝ) (p : QCOrdinalOf ℝ) : Prop := o < p
+open Classical in
+noncomputable abbrev QCCardPowOf (c : QCCardinalOf ℝ) (d : QCCardinalOf ℝ) : QCCardinalOf ℝ := c ^ d
+open Classical in
+noncomputable abbrev QCOrdPowOf (o : QCOrdinalOf ℝ) (p : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := o ^ p
+open Classical in
+noncomputable abbrev QCAlephZeroOf : QCCardinalOf ℝ := Cardinal.aleph0
+open Classical in
+noncomputable abbrev QCCardMkOf {α : Type} (s : Set α) : QCCardinalOf ℝ := Cardinal.mk s
+abbrev QCCardIsRegularOf (c : QCCardinalOf ℝ) : Prop := Cardinal.IsRegular c
+abbrev QCHasCardinalLTOf {α : Type} (c : QCCardinalOf ℝ) (s : Set α) : Prop := HasCardinalLT s c
+open Classical in
+noncomputable abbrev QCOrdCardOf (o : QCOrdinalOf ℝ) : QCCardinalOf ℝ := Ordinal.card o
+open Classical in
+noncomputable abbrev QCAlephOf (o : QCOrdinalOf ℝ) : QCCardinalOf ℝ := Cardinal.aleph o
+open Classical in
+noncomputable abbrev QCBethOf (o : QCOrdinalOf ℝ) : QCCardinalOf ℝ := Cardinal.beth o
+open Classical in
+noncomputable abbrev QCPreAlephOf (o : QCOrdinalOf ℝ) : QCCardinalOf ℝ := Cardinal.preAleph o
+open Classical in
+noncomputable abbrev QCPreBethOf (o : QCOrdinalOf ℝ) : QCCardinalOf ℝ := Cardinal.preBeth o
+open Classical in
+noncomputable abbrev QCContinuumOf : QCCardinalOf ℝ := Cardinal.continuum
+open Classical in
+noncomputable abbrev QCCardOfENatOf (n : ENat) : QCCardinalOf ℝ := Cardinal.ofENat n
+open Classical in
+noncomputable abbrev QCCardToENatOf (c : QCCardinalOf ℝ) : ENat := Cardinal.toENat c
+open Classical in
+noncomputable abbrev QCCardToNatOf (c : QCCardinalOf ℝ) : ℝ := ((Cardinal.toNat c : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev QCCardSumOf {α : Type} (f : α → QCCardinalOf ℝ) : QCCardinalOf ℝ := Cardinal.sum f
+open Classical in
+noncomputable abbrev QCCardProdOf {α : Type} (f : α → QCCardinalOf ℝ) : QCCardinalOf ℝ := Cardinal.prod f
+abbrev QCIsSingularOf (c : QCCardinalOf ℝ) : Prop := Cardinal.IsSingular c
+abbrev QCIsInaccessibleOf (c : QCCardinalOf ℝ) : Prop := Cardinal.IsInaccessible c
+abbrev QCIsStrongLimitOf (c : QCCardinalOf ℝ) : Prop := Cardinal.IsStrongLimit c
+abbrev QCIsStrongPrelimitOf (c : QCCardinalOf ℝ) : Prop := Cardinal.IsStrongPrelimit c
+abbrev QCSharplyLTOf (d : QCCardinalOf ℝ) (c : QCCardinalOf ℝ) : Prop := ∃ (h₁ : c.IsRegular) (h₂ : d.IsRegular), haveI := Fact.mk h₁; haveI := Fact.mk h₂; Cardinal.SharplyLT c d
+open Classical in
+noncomputable abbrev QCPowerltOf (c : QCCardinalOf ℝ) (d : QCCardinalOf ℝ) : QCCardinalOf ℝ := Cardinal.powerlt c d
+abbrev QCIsSubmoduleSetOf {α R : Type} [Ring R] [AddCommGroup α] [Module R α] (s : Set α) : Prop := ∃ N : Submodule R α, (N : Set α) = s
+open Classical in
+noncomputable abbrev QCSpanRankOf {α R : Type} [Ring R] [AddCommGroup α] [Module R α] (s : Set α) : QCCardinalOf ℝ := if h : ∃ N : Submodule R α, (N : Set α) = s then (Classical.choose h).spanRank else (Submodule.span R s).spanRank
+abbrev QCWholeSetOf {α : Type} (s : Set α) : Prop := s = Set.univ
+open Classical in
+noncomputable abbrev QCTrdegOf {α R : Type} [CommRing R] [CommRing α] [Algebra R α] (_a : Set α) (_r : Set R) : QCCardinalOf ℝ := Algebra.trdeg R α
+open Classical in
+noncomputable abbrev QCSepDegreeOf {α F : Type} [Field F] [Field α] [Algebra F α] (_a : Set α) (_r : Set F) : QCCardinalOf ℝ := Field.sepDegree F α
+open Classical in
+noncomputable abbrev QCInsepDegreeOf {α F : Type} [Field F] [Field α] [Algebra F α] (_a : Set α) (_r : Set F) : QCCardinalOf ℝ := Field.insepDegree F α
+abbrev QCIsSubfieldSetOf {α : Type} [Field α] (s : Set α) : Prop := ∃ K : Subfield α, (K : Set α) = s
+open Classical in
+noncomputable abbrev QCSubfieldRelrankOf {α : Type} [Field α] (s : Set α) (t : Set α) : QCCardinalOf ℝ := Subfield.relrank (if h : ∃ K : Subfield α, (K : Set α) = t then Classical.choose h else Subfield.closure t) (if h : ∃ K : Subfield α, (K : Set α) = s then Classical.choose h else Subfield.closure s)
+open Classical in
+noncomputable abbrev QCMatrixCRankOf {α β : Type} [Ring α] (A : Matrix β β α) : QCCardinalOf ℝ := Matrix.cRank A
+abbrev QCCardinalInterFilterOf {α : Type} (c : QCCardinalOf ℝ) (F : Set (Set α)) : Prop := ∃ G : Filter α, G.sets = F ∧ CardinalInterFilter G c
+abbrev QCCatCardinalFilteredOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalFiltered C c
+abbrev QCCatCardinalFilteredColimitsOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.HasCardinalFilteredColimits.{0} C c
+abbrev QCCatCardinalFilteredGeneratorOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.HasCardinalFilteredGenerator.{0} C c
+abbrev QCCatCardinalAccessibleOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalAccessibleCategory.{0} C c
+abbrev QCCatCardinalLocallyPresentableOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalLocallyPresentable.{0} C c
+abbrev QCCardinalPresentableOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (X : C) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalPresentable X c
+abbrev QCFunctorCardinalAccessibleOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (c : QCCardinalOf ℝ) (F : UFunctorOf C D) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.Functor.IsCardinalAccessible F c
+abbrev QCFunctorPreservesCardinalPresentableOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (c : QCCardinalOf ℝ) (F : UFunctorOf C D) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.Functor.PreservesCardinalPresentable F c
+abbrev QCCardinalFilteredGeneratorOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (A : Set C) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.ObjectProperty.IsCardinalFilteredGenerator (fun X : C => X ∈ A) c
+abbrev QCCardinalPureOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (c : QCCardinalOf ℝ) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalPure c f
+open Classical in
+noncomputable abbrev QCColimitsCardinalClosureOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) (c : QCCardinalOf ℝ) : Set C := {X | CategoryTheory.ObjectProperty.colimitsCardinalClosure.{0} (fun X : C => X ∈ A) c X}
+open Classical in
+noncomputable abbrev QCOrderTypeOf {α : Type} [LinearOrder α] [WellFoundedLT α] (s : Set α) : QCOrdinalOf ℝ := Ordinal.type (fun x y : s => x < y)
+abbrev QCIsWellOrderRelOf {α : Type} (r : α → α → Prop) : Prop := IsWellOrder α r
+open Classical in
+noncomputable abbrev QCOrderTypeRelOf {α : Type} (r : α → α → Prop) : QCOrdinalOf ℝ := if h : IsWellOrder α r then haveI := h; Ordinal.type r else 0
+open Classical in
+noncomputable abbrev QCOmegaZeroOf : QCOrdinalOf ℝ := Ordinal.omega0
+open Classical in
+noncomputable abbrev QCOmegaOf (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.omega o
+open Classical in
+noncomputable abbrev QCPreOmegaOf (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.preOmega o
+abbrev QCOrdIsInitialOf (o : QCOrdinalOf ℝ) : Prop := Ordinal.IsInitial o
+abbrev QCOrdAddPrincipalOf (o : QCOrdinalOf ℝ) : Prop := Ordinal.IsPrincipal (fun x y : Ordinal.{0} => x + y) o
+abbrev QCOrdMulPrincipalOf (o : QCOrdinalOf ℝ) : Prop := Ordinal.IsPrincipal (fun x y : Ordinal.{0} => x * y) o
+abbrev QCOrdIsPrincipalOf (f : QCOrdinalOf ℝ → QCOrdinalOf ℝ → QCOrdinalOf ℝ) (o : QCOrdinalOf ℝ) : Prop := Ordinal.IsPrincipal f o
+open Classical in
+noncomputable abbrev QCVeblenOf (o : QCOrdinalOf ℝ) (p : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.veblen o p
+open Classical in
+noncomputable abbrev QCVeblenWithOf (o : QCOrdinalOf ℝ) (f : QCOrdinalOf ℝ → QCOrdinalOf ℝ) (p : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.veblenWith f o p
+open Classical in
+noncomputable abbrev QCGammaOf (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.gamma o
+open Classical in
+noncomputable abbrev QCEpsilonOf (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.epsilon o
+open Classical in
+noncomputable abbrev QCInvVeblenOneOf (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.invVeblen₁ o
+open Classical in
+noncomputable abbrev QCInvVeblenTwoOf (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.invVeblen₂ o
+open Classical in
+noncomputable abbrev QCNfpOf (f : QCOrdinalOf ℝ → QCOrdinalOf ℝ) (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.nfp f o
+open Classical in
+noncomputable abbrev QCOrdDerivOf (f : QCOrdinalOf ℝ → QCOrdinalOf ℝ) (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.deriv f o
+open Classical in
+noncomputable abbrev QCNfpFamilyOf {α : Type} (f : α → QCOrdinalOf ℝ → QCOrdinalOf ℝ) (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.nfpFamily f o
+open Classical in
+noncomputable abbrev QCDerivFamilyOf {α : Type} (f : α → QCOrdinalOf ℝ → QCOrdinalOf ℝ) (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.derivFamily f o
+open Classical in
+noncomputable abbrev QCOrdPredOf (o : QCOrdinalOf ℝ) : QCOrdinalOf ℝ := Ordinal.pred o
+abbrev QCOrdEnumDomOf {α : Type} (o : QCOrdinalOf ℝ) (r : α → α → Prop) : Prop := ∃ _ : IsWellOrder α r, o < Ordinal.type r
+open Classical in
+noncomputable abbrev QCOrdEnumOf {α : Type} [Nonempty α] (o : QCOrdinalOf ℝ) (r : α → α → Prop) : α := if h : ∃ _ : IsWellOrder α r, o < Ordinal.type r then haveI := h.1; Ordinal.enum r ⟨o, h.2⟩ else Classical.arbitrary α
+abbrev QCAccDomOf {α : Type} (x : α) (r : α → α → Prop) : Prop := Acc r x
+open Classical in
+noncomputable abbrev QCAccRankOf {α : Type} (x : α) (r : α → α → Prop) : QCOrdinalOf ℝ := if h : Acc r x then h.rank else 0
+abbrev QCMonotoneDomOf {α : Type} [CompleteLattice α] (f : α → α) : Prop := ∃ g : α →o α, ⇑g = f
+open Classical in
+noncomputable abbrev QCLfpApproxOf {α : Type} [CompleteLattice α] (f : α → α) (x : α) (o : QCOrdinalOf ℝ) : α := if h : ∃ g : α →o α, ⇑g = f then OrdinalApprox.lfpApprox (Classical.choose h) x o else x
+open Classical in
+noncomputable abbrev QCGfpApproxOf {α : Type} [CompleteLattice α] (f : α → α) (x : α) (o : QCOrdinalOf ℝ) : α := if h : ∃ g : α →o α, ⇑g = f then OrdinalApprox.gfpApprox (Classical.choose h) x o else x
+abbrev QCFundamentalSeqOf (a : QCOrdinalOf ℝ) (o : QCOrdinalOf ℝ) (f : QCOrdinalOf ℝ → QCOrdinalOf ℝ) : Prop := ∃ g : Set.Iio a → Set.Iio o, (∀ i, (g i : Ordinal.{0}) = f i) ∧ Ordinal.IsFundamentalSeq g
+open Classical in
+noncomputable abbrev QCGenerateMeasurableRecOf {α : Type} (o : QCOrdinalOf ℝ) (A : Set (Set α)) : Set (Set α) := MeasurableSpace.generateMeasurableRec A o
+open Classical in
+noncomputable abbrev QCIteratedDerivedSetOf {α : Type} [TopologicalSpace α] (s : Set α) (o : QCOrdinalOf ℝ) : Set α := CantorBendixson.iteratedDerivedSet s o
+abbrev QCZMemOf (y : QCZFSetOf) (x : QCZFSetOf) : Prop := x ∈ y
+abbrev QCZSubsetOf (y : QCZFSetOf) (x : QCZFSetOf) : Prop := x ⊆ y
+open Classical in
+noncomputable abbrev QCZRankOf (x : QCZFSetOf) : QCOrdinalOf ℝ := ZFSet.rank x
+open Classical in
+noncomputable abbrev QCZVonNeumannOf (o : QCOrdinalOf ℝ) : QCZFSetOf := ZFSet.vonNeumann o
+abbrev QCZTransitiveOf (x : QCZFSetOf) : Prop := ZFSet.IsTransitive x
+abbrev QCZOrdinalOf (x : QCZFSetOf) : Prop := ZFSet.IsOrdinal x
+open Classical in
+noncomputable abbrev QCZOfOrdinalOf (o : QCOrdinalOf ℝ) : QCZFSetOf := Ordinal.toZFSet o
+open Classical in
+noncomputable abbrev QCZCardOf (x : QCZFSetOf) : QCCardinalOf ℝ := ZFSet.card x
+open Classical in
+noncomputable abbrev QCZUnionOf (x : QCZFSetOf) : QCZFSetOf := ZFSet.sUnion x
+open Classical in
+noncomputable abbrev QCZInterOf (x : QCZFSetOf) : QCZFSetOf := ZFSet.sInter x
+open Classical in
+noncomputable abbrev QCZPowersetOf (x : QCZFSetOf) : QCZFSetOf := ZFSet.powerset x
+abbrev QCZNonemptyOf (x : QCZFSetOf) : Prop := ZFSet.Nonempty x
+open Classical in
+noncomputable abbrev QCZPairOf (x : QCZFSetOf) (y : QCZFSetOf) : QCZFSetOf := ZFSet.pair x y
+open Classical in
+noncomputable abbrev QCZRangeOf {α : Type} (f : α → QCZFSetOf) : QCZFSetOf := ZFSet.range f
+open Classical in
+noncomputable abbrev QCZIUnionOf {α : Type} (f : α → QCZFSetOf) : QCZFSetOf := ZFSet.iUnion f
+open Classical in
+noncomputable abbrev QCZProdOf (x : QCZFSetOf) (y : QCZFSetOf) : QCZFSetOf := ZFSet.prod x y
+open Classical in
+noncomputable abbrev QCZCupOf (x : QCZFSetOf) (y : QCZFSetOf) : QCZFSetOf := x ∪ y
+open Classical in
+noncomputable abbrev QCZCapOf (x : QCZFSetOf) (y : QCZFSetOf) : QCZFSetOf := x ∩ y
+open Classical in
+noncomputable abbrev QCZDiffOf (x : QCZFSetOf) (y : QCZFSetOf) : QCZFSetOf := x \ y
+open Classical in
+noncomputable abbrev QCZEmptyOf : QCZFSetOf := (∅ : ZFSet.{0})
+open Classical in
+noncomputable abbrev QCZOmegaOf : QCZFSetOf := ZFSet.omega
+abbrev QCZIsFuncOf (x : QCZFSetOf) (y : QCZFSetOf) (f : QCZFSetOf) : Prop := ZFSet.IsFunc x y f
+open Classical in
+noncomputable abbrev QCZFunsOf (y : QCZFSetOf) (x : QCZFSetOf) : QCZFSetOf := ZFSet.funs x y
+open Classical in
+noncomputable abbrev QCZImageOf (x : QCZFSetOf) (f : QCZFSetOf → QCZFSetOf) : QCZFSetOf := letI : ZFSet.Definable₁ f := Classical.allZFSetDefinable _; ZFSet.image f x
+abbrev QCSubgraphInOf {α : Type} (G : SimpleGraph α) (H : QCSubgraphOf α) : Prop := H.1 = G
+abbrev QCSubgraphIsMatchingOf {α : Type} (H : QCSubgraphOf α) : Prop := H.2.IsMatching
+abbrev QCSubgraphIsPerfectMatchingOf {α : Type} (H : QCSubgraphOf α) : Prop := H.2.IsPerfectMatching
+abbrev QCSubgraphConnectedOf {α : Type} (H : QCSubgraphOf α) : Prop := H.2.Connected
+abbrev QCSubgraphPreconnectedOf {α : Type} (H : QCSubgraphOf α) : Prop := H.2.Preconnected
+abbrev QCSubgraphIsInducedOf {α : Type} (H : QCSubgraphOf α) : Prop := H.2.IsInduced
+abbrev QCSubgraphIsSpanningOf {α : Type} (H : QCSubgraphOf α) : Prop := H.2.IsSpanning
+open Classical in
+noncomputable abbrev QCSubgraphVertsOf {α : Type} (H : QCSubgraphOf α) : Set α := H.2.verts
+open Classical in
+noncomputable abbrev QCSubgraphEdgeSetOf {α : Type} (H : QCSubgraphOf α) : Set (Sym2 α) := H.2.edgeSet
+open Classical in
+noncomputable abbrev QCSubgraphIncidenceSetOf {α : Type} (H : QCSubgraphOf α) (v : α) : Set (Sym2 α) := H.2.incidenceSet v
+open Classical in
+noncomputable abbrev QCSubgraphNeighborSetOf {α : Type} (v : α) (H : QCSubgraphOf α) : Set α := H.2.neighborSet v
+open Classical in
+noncomputable abbrev QCSubgraphSupportOf {α : Type} (H : QCSubgraphOf α) : Set α := H.2.support
+abbrev QCSubgraphFiniteAtOf {α : Type} (v : α) (H : QCSubgraphOf α) : Prop := (H.2.neighborSet v).Finite
+open Classical in
+noncomputable abbrev QCSubgraphDegreeOf {α : Type} (v : α) (H : QCSubgraphOf α) : ℝ := ((H.2.neighborSet v).ncard : ℝ)
+open Classical in
+noncomputable abbrev QCSubgraphSpanningCoeOf {α : Type} (H : QCSubgraphOf α) : SimpleGraph α := H.2.spanningCoe
+open Classical in
+noncomputable abbrev QCSubgraphInduceOf {α : Type} (H : QCSubgraphOf α) (s : Set α) : QCSubgraphOf α := ⟨H.1, H.2.induce s⟩
+open Classical in
+noncomputable abbrev QCSubgraphDeleteVertsOf {α : Type} (H : QCSubgraphOf α) (s : Set α) : QCSubgraphOf α := ⟨H.1, H.2.deleteVerts s⟩
+open Classical in
+noncomputable abbrev QCSubgraphDeleteEdgesOf {α : Type} (H : QCSubgraphOf α) (s : Set (Sym2 α)) : QCSubgraphOf α := ⟨H.1, H.2.deleteEdges s⟩
+open Classical in
+noncomputable abbrev QCSingletonSubgraphOf {α : Type} (G : SimpleGraph α) (v : α) : QCSubgraphOf α := ⟨G, SimpleGraph.singletonSubgraph G v⟩
+abbrev QCGraphAdjDomOf {α : Type} (G : SimpleGraph α) (v : α) (w : α) : Prop := G.Adj v w
+open Classical in
+noncomputable abbrev QCSubgraphOfAdjOf {α : Type} (G : SimpleGraph α) (v : α) (w : α) : QCSubgraphOf α := if h : G.Adj v w then ⟨G, G.subgraphOfAdj h⟩ else ⟨G, ⊥⟩
+abbrev QCGraphLeDomOf {α : Type} (G : SimpleGraph α) (K : SimpleGraph α) : Prop := K ≤ G
+open Classical in
+noncomputable abbrev QCToSubgraphOf {α : Type} (G : SimpleGraph α) (K : SimpleGraph α) : QCSubgraphOf α := if h : K ≤ G then ⟨G, SimpleGraph.toSubgraph K h⟩ else ⟨G, ⊤⟩
+open Classical in
+noncomputable abbrev QCDeleteUniversalVertsOf {α : Type} (G : SimpleGraph α) : QCSubgraphOf α := ⟨G, G.deleteUniversalVerts⟩
+abbrev QCGraphMapHomOf {α β : Type} (G : SimpleGraph α) (K : SimpleGraph β) (f : α → β) : Prop := ∃ φ : G →g K, ⇑φ = f
+abbrev QCGraphHomDomOf {α β : Type} (H : QCSubgraphOf α) (f : α → β) (K : SimpleGraph β) : Prop := ∃ φ : H.1 →g K, ⇑φ = f
+open Classical in
+noncomputable abbrev QCSubgraphMapOf {α β : Type} (H : QCSubgraphOf α) (f : α → β) (K : SimpleGraph β) : QCSubgraphOf β := if h : ∃ φ : H.1 →g K, ⇑φ = f then ⟨K, H.2.map (Classical.choose h)⟩ else ⟨K, ⊥⟩
+abbrev QCLanguageIsRegularOf {α : Type} (L : Set (List α)) : Prop := Language.IsRegular (L : Language α)
+abbrev QCLanguageIsContextFreeOf {α : Type} (L : Set (List α)) : Prop := Language.IsContextFree (L : Language α)
+open Classical in
+noncomputable abbrev QCLanguageReverseOf {α : Type} (L : Set (List α)) : Set (List α) := (Language.reverse (L : Language α) : Set (List α))
+open Classical in
+noncomputable abbrev QCLanguageLeftQuotientOf {α : Type} (L : Set (List α)) (w : List α) : Set (List α) := (Language.leftQuotient (L : Language α) w : Set (List α))
+open Classical in
+noncomputable abbrev QCLanguageMapOf {α β : Type} (L : Set (List α)) (f : α → β) : Set (List β) := (Language.map f (L : Language α) : Set (List β))
+open Classical in
+noncomputable abbrev QCDFAAcceptsOf {α σ : Type} (M : QCDFAOf α σ) : Set (List α) := (DFA.accepts (M : DFA α σ) : Set (List α))
+open Classical in
+noncomputable abbrev QCDFAEvalFromOf {α σ : Type} (M : QCDFAOf α σ) (q : σ) (w : List α) : σ := DFA.evalFrom (M : DFA α σ) q w
+open Classical in
+noncomputable abbrev QCDFAEvalOf {α σ : Type} (M : QCDFAOf α σ) (w : List α) : σ := DFA.eval (M : DFA α σ) w
+open Classical in
+noncomputable abbrev QCDFAAcceptsFromOf {α σ : Type} (M : QCDFAOf α σ) (q : σ) : Set (List α) := (DFA.acceptsFrom (M : DFA α σ) q : Set (List α))
+open Classical in
+noncomputable abbrev QCDFAToNFAOf {α σ : Type} (M : QCDFAOf α σ) : QCNFAOf α σ := DFA.toNFA (M : DFA α σ)
+open Classical in
+noncomputable abbrev QCNFAAcceptsOf {α σ : Type} (M : QCNFAOf α σ) : Set (List α) := (NFA.accepts (M : NFA α σ) : Set (List α))
+open Classical in
+noncomputable abbrev QCNFAEvalFromOf {α σ : Type} (M : QCNFAOf α σ) (S : Set σ) (w : List α) : Set σ := NFA.evalFrom (M : NFA α σ) S w
+open Classical in
+noncomputable abbrev QCNFAEvalOf {α σ : Type} (M : QCNFAOf α σ) (w : List α) : Set σ := NFA.eval (M : NFA α σ) w
+open Classical in
+noncomputable abbrev QCNFAStepSetOf {α σ : Type} (M : QCNFAOf α σ) (S : Set σ) (a : α) : Set σ := NFA.stepSet (M : NFA α σ) S a
+open Classical in
+noncomputable abbrev QCEpsNFAAcceptsOf {α σ : Type} (M : QCEpsNFAOf α σ) : Set (List α) := (εNFA.accepts (M : εNFA α σ) : Set (List α))
+open Classical in
+noncomputable abbrev QCEpsNFAEvalFromOf {α σ : Type} (M : QCEpsNFAOf α σ) (S : Set σ) (w : List α) : Set σ := εNFA.evalFrom (M : εNFA α σ) S w
+open Classical in
+noncomputable abbrev QCEpsNFAEvalOf {α σ : Type} (M : QCEpsNFAOf α σ) (w : List α) : Set σ := εNFA.eval (M : εNFA α σ) w
+open Classical in
+noncomputable abbrev QCEpsNFAStepSetOf {α σ : Type} (M : QCEpsNFAOf α σ) (S : Set σ) (a : α) : Set σ := εNFA.stepSet (M : εNFA α σ) S a
+open Classical in
+noncomputable abbrev QCNFAAcceptsFromOf {α σ : Type} (M : QCNFAOf α σ) (S : Set σ) : Set (List α) := (NFA.acceptsFrom (M : NFA α σ) S : Set (List α))
+open Classical in
+noncomputable abbrev QCNFAReverseOf {α σ : Type} (M : QCNFAOf α σ) : QCNFAOf α σ := NFA.reverse (M : NFA α σ)
+open Classical in
+noncomputable abbrev QCNFAToEpsOf {α σ : Type} (M : QCNFAOf α σ) : QCEpsNFAOf α σ := NFA.toεNFA (M : NFA α σ)
+open Classical in
+noncomputable abbrev QCEpsToNFAOf {α σ : Type} (M : QCEpsNFAOf α σ) : QCNFAOf α σ := εNFA.toNFA (M : εNFA α σ)
+open Classical in
+noncomputable abbrev QCGrammarLanguageOf {α : Type} (g : QCGrammarOf α) : Set (List α) := (ContextFreeGrammar.language g : Set (List α))
+open Classical in
+noncomputable abbrev QCGrammarReverseOf {α : Type} (g : QCGrammarOf α) : QCGrammarOf α := ContextFreeGrammar.reverse g
+open Classical in
+noncomputable abbrev QCRegexMatchesOf {α : Type} (r : QCRegexOf α) : Set (List α) := (RegularExpression.matches' r : Set (List α))
+open Classical in
+noncomputable abbrev QCRegexDerivOf {α : Type} (r : QCRegexOf α) (a : α) : QCRegexOf α := RegularExpression.deriv r a
+open Classical in
+noncomputable abbrev QCRegexMapOf {α β : Type} (r : QCRegexOf α) (f : α → β) : QCRegexOf β := RegularExpression.map f r
+abbrev QCDyckNeOf (p : QCDyckWordOf) : Prop := p ≠ 0
+open Classical in
+noncomputable abbrev QCDyckSemilengthOf (p : QCDyckWordOf) : ℝ := (DyckWord.semilength p : ℝ)
+open Classical in
+noncomputable abbrev QCDyckNestOf (p : QCDyckWordOf) : QCDyckWordOf := DyckWord.nest p
+abbrev QCDyckIsNestedOf (p : QCDyckWordOf) : Prop := DyckWord.IsNested p
+open Classical in
+noncomputable abbrev QCDyckDenestOf (p : QCDyckWordOf) : QCDyckWordOf := if h : DyckWord.IsNested p then DyckWord.denest p h else 0
+open Classical in
+noncomputable abbrev QCDyckFirstReturnOf (p : QCDyckWordOf) : ℝ := (DyckWord.firstReturn p : ℝ)
+open Classical in
+noncomputable abbrev QCDyckInsidePartOf (p : QCDyckWordOf) : QCDyckWordOf := DyckWord.insidePart p
+open Classical in
+noncomputable abbrev QCDyckOutsidePartOf (p : QCDyckWordOf) : QCDyckWordOf := DyckWord.outsidePart p
+abbrev QCFiniteNonemptyOf {α : Type} (s : Set α) : Prop := s.Finite ∧ s.Nonempty
+open Classical in
+noncomputable abbrev QCAddConstOf {α : Type} [AddGroup α] (s : Set α) (t : Set α) : ℝ := ((Finset.addConst (finsetOf s) (finsetOf t) : ℚ≥0) : ℝ)
+open Classical in
+noncomputable abbrev QCSubConstOf {α : Type} [AddGroup α] (s : Set α) (t : Set α) : ℝ := ((Finset.subConst (finsetOf s) (finsetOf t) : ℚ≥0) : ℝ)
+open Classical in
+noncomputable abbrev QCMulConstOf {α : Type} [Group α] (s : Set α) (t : Set α) : ℝ := ((Finset.mulConst (finsetOf s) (finsetOf t) : ℚ≥0) : ℝ)
+open Classical in
+noncomputable abbrev QCDivConstOf {α : Type} [Group α] (s : Set α) (t : Set α) : ℝ := ((Finset.divConst (finsetOf s) (finsetOf t) : ℚ≥0) : ℝ)
+open Classical in
+noncomputable abbrev QCFinsetDensOf {α : Type} [Fintype α] (s : Set α) : ℝ := ((Finset.dens (finsetOf s) : ℚ≥0) : ℝ)
+open Classical in
+noncomputable abbrev QCSwapFactorsOf {α : Type} (f : α → α) : Prop := ∃ l : List (Equiv.Perm α), ⇑l.prod = f ∧ ∀ g ∈ l, g.IsSwap
+/-- QC: the language of a first-order structure, with its interpretation on the type. -/
+abbrev QCLang (α : Type) [Leanify.Types.QFirstOrderStructure α] : FirstOrder.Language.{0, 0} := Leanify.Types.QFirstOrderStructure.lang α
+instance QCStr (α : Type) [Leanify.Types.QFirstOrderStructure α] : (QCLang α).Structure α := Leanify.Types.QFirstOrderStructure.str
+/-- QC: the interpretation of a language on a type whose own language it is. -/
+abbrev QCStrAs (α : Type) [Leanify.Types.QFirstOrderStructure α] (L : FirstOrder.Language.{0, 0}) (h : L = QCLang α) : L.Structure α := h ▸ QCStr α
+open Classical in
+noncomputable abbrev QCLangOfOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (_s : Set α) : QCLanguageOf := QCLang α
+open Classical in
+noncomputable abbrev QCTheoryLangOf (T : QCTheoryOf) : QCLanguageOf := T.1
+abbrev QCModelsOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (T : QCTheoryOf) (s : Set α) : Prop := s = Set.univ ∧ ∃ h : T.1 = QCLang α, letI := QCStrAs α T.1 h; α ⊨ T.2
+open Classical in
+noncomputable abbrev QCCompleteTheoryOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (_s : Set α) : QCTheoryOf := ⟨QCLang α, (QCLang α).completeTheory α⟩
+abbrev QCTheorySatisfiableOf (T : QCTheoryOf) : Prop := T.2.IsSatisfiable
+abbrev QCTheoryFinitelySatisfiableOf (T : QCTheoryOf) : Prop := T.2.IsFinitelySatisfiable
+abbrev QCTheoryCompleteOf (T : QCTheoryOf) : Prop := T.2.IsComplete
+abbrev QCTheoryMaximalOf (T : QCTheoryOf) : Prop := T.2.IsMaximal
+abbrev QCTheoryUniversalOf (T : QCTheoryOf) : Prop := T.2.IsUniversal
+abbrev QCTheoryCategoricalOf (c : QCCardinalOf ℝ) (T : QCTheoryOf) : Prop := Cardinal.Categorical c T.2
+open Classical in
+noncomputable abbrev QCLangRingOf : QCLanguageOf := FirstOrder.Language.ring
+open Classical in
+noncomputable abbrev QCLangOrderOf : QCLanguageOf := FirstOrder.Language.order
+open Classical in
+noncomputable abbrev QCLangPresburgerOf : QCLanguageOf := FirstOrder.Language.presburger
+open Classical in
+noncomputable abbrev QCLangEmptyOf : QCLanguageOf := FirstOrder.Language.empty
+abbrev QCLangRelationalOf (L : QCLanguageOf) : Prop := L.IsRelational
+abbrev QCLangAlgebraicOf (L : QCLanguageOf) : Prop := L.IsAlgebraic
+abbrev QCLangOrderedOf (L : QCLanguageOf) : Prop := Nonempty L.IsOrdered
+open Classical in
+noncomputable abbrev QCLangCardOf (L : QCLanguageOf) : QCCardinalOf ℝ := L.card
+open Classical in
+noncomputable abbrev QCLangSumOf (L : QCLanguageOf) (L2 : QCLanguageOf) : QCLanguageOf := L.sum L2
+open Classical in
+noncomputable abbrev QCLangWithConstantsOf {α : Type} (L : QCLanguageOf) (s : Set α) : QCLanguageOf := L.withConstants s
+open Classical in
+noncomputable abbrev QCLangConstantsOnOf {α : Type} (s : Set α) : QCLanguageOf := FirstOrder.Language.constantsOn s
+open Classical in
+noncomputable abbrev QCLangSkolemOf (L : QCLanguageOf) : QCLanguageOf := L.skolem₁
+open Classical in
+noncomputable abbrev QCTheoryFieldOf : QCTheoryOf := ⟨_, FirstOrder.Language.Theory.field⟩
+open Classical in
+noncomputable abbrev QCTheoryDLOOf : QCTheoryOf := ⟨_, FirstOrder.Language.order.dlo⟩
+open Classical in
+noncomputable abbrev QCTheoryLinearOrderOf : QCTheoryOf := ⟨_, FirstOrder.Language.order.linearOrderTheory⟩
+open Classical in
+noncomputable abbrev QCTheoryPartialOrderOf : QCTheoryOf := ⟨_, FirstOrder.Language.order.partialOrderTheory⟩
+open Classical in
+noncomputable abbrev QCTheoryPreorderOf : QCTheoryOf := ⟨_, FirstOrder.Language.order.preorderTheory⟩
+open Classical in
+noncomputable abbrev QCTheoryFieldOfCharOf (p : ℝ) : QCTheoryOf := ⟨_, FirstOrder.Language.Theory.fieldOfChar ⌊p⌋₊⟩
+open Classical in
+noncomputable abbrev QCTheoryACFOf (p : ℝ) : QCTheoryOf := ⟨_, FirstOrder.Language.Theory.ACF ⌊p⌋₊⟩
+open Classical in
+noncomputable abbrev QCTheoryInfiniteOf (L : QCLanguageOf) : QCTheoryOf := ⟨L, L.infiniteTheory⟩
+open Classical in
+noncomputable abbrev QCTheoryNonemptyOf (L : QCLanguageOf) : QCTheoryOf := ⟨L, L.nonemptyTheory⟩
+open Classical in
+noncomputable abbrev QCTheoryDistinctOf {α : Type} (L : QCLanguageOf) (s : Set α) : QCTheoryOf := ⟨L.withConstants α, L.distinctConstantsTheory s⟩
+open Classical in
+noncomputable abbrev QCTheoryElementaryDiagramOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (_s : Set α) : QCTheoryOf := ⟨(QCLang α).withConstants α, (QCLang α).elementaryDiagram α⟩
+abbrev QCStructureFGOf (α : Type) [Leanify.Types.QFirstOrderStructure α] : Prop := FirstOrder.Language.Structure.FG (QCLang α) α
+abbrev QCStructureCGOf (α : Type) [Leanify.Types.QFirstOrderStructure α] : Prop := FirstOrder.Language.Structure.CG (QCLang α) α
+abbrev QCStructureUltrahomogeneousOf (α : Type) [Leanify.Types.QFirstOrderStructure α] : Prop := (QCLang α).IsUltrahomogeneous α
+abbrev QCElementarilyEquivalentOf (α β : Type) [Leanify.Types.QFirstOrderStructure α] [Leanify.Types.QFirstOrderStructure β] : Prop := ∃ h : QCLang β = QCLang α, letI := QCStrAs α (QCLang β) h; (QCLang β).ElementarilyEquivalent α β
+abbrev QCIsExtensionPairOf (α β : Type) [Leanify.Types.QFirstOrderStructure α] [Leanify.Types.QFirstOrderStructure β] : Prop := ∃ h : QCLang β = QCLang α, letI := QCStrAs α (QCLang β) h; (QCLang β).IsExtensionPair α β
+abbrev QCIsSubstructureOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (s : Set α) : Prop := ∃ N : (QCLang α).Substructure α, (N : Set α) = s
+abbrev QCIsElementarySubstructureOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (s : Set α) : Prop := ∃ N : (QCLang α).Substructure α, (N : Set α) = s ∧ N.IsElementary
+abbrev QCSubstructureFGOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (s : Set α) : Prop := ∃ N : (QCLang α).Substructure α, (N : Set α) = s ∧ N.FG
+abbrev QCSubstructureCGOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (s : Set α) : Prop := ∃ N : (QCLang α).Substructure α, (N : Set α) = s ∧ N.CG
+abbrev QCSetDefinableOf {ι α : Type} [Leanify.Types.QFirstOrderStructure α] (A : Set α) (S : Set (ι → α)) : Prop := A.Definable (QCLang α) S
+abbrev QCSetDefinableOneOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (A : Set α) (S : Set α) : Prop := A.Definable₁ (QCLang α) S
+abbrev QCSetDefinableTwoOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (A : Set α) (r : α → α → Prop) : Prop := A.Definable₂ (QCLang α) {p : α × α | r p.1 p.2}
+abbrev QCTermDefinableOneOf {α : Type} [Leanify.Types.QFirstOrderStructure α] (A : Set α) (f : α → α) : Prop := A.TermDefinable₁ (QCLang α) f
+open Classical in
+noncomputable abbrev QCFormulaLangOf {α : Type} (φ : QCFormulaOf α) : QCLanguageOf := φ.1
+open Classical in
+noncomputable abbrev QCFormulaNotOf {α : Type} (φ : QCFormulaOf α) : QCFormulaOf α := ⟨φ.1, φ.2.not⟩
+abbrev QCFormulaSameLangOf {α : Type} (φ : QCFormulaOf α) (ψ : QCFormulaOf α) : Prop := φ.1 = ψ.1
+open Classical in
+noncomputable abbrev QCFormulaImpOf {α : Type} (φ : QCFormulaOf α) (ψ : QCFormulaOf α) : QCFormulaOf α := if h : φ.1 = ψ.1 then ⟨ψ.1, FirstOrder.Language.Formula.imp (h ▸ φ.2) ψ.2⟩ else ψ
+open Classical in
+noncomputable abbrev QCFormulaIffOf {α : Type} (φ : QCFormulaOf α) (ψ : QCFormulaOf α) : QCFormulaOf α := if h : φ.1 = ψ.1 then ⟨ψ.1, FirstOrder.Language.Formula.iff (h ▸ φ.2) ψ.2⟩ else ψ
+open Classical in
+noncomputable abbrev QCFormulaRelabelOf {α β : Type} (φ : QCFormulaOf α) (f : α → β) : QCFormulaOf β := ⟨φ.1, φ.2.relabel f⟩
+abbrev QCFormulaRealizeOf {α β : Type} [Leanify.Types.QFirstOrderStructure β] (v : α → β) (φ : QCFormulaOf α) : Prop := ∃ h : φ.1 = QCLang β, letI := QCStrAs β φ.1 h; φ.2.Realize v
+/-- A topological space `M` with the data of a manifold with corners: a real normed space `V`, a subset of it as the model space, a model with corners on it (Mathlib `ModelWithCorners ℝ V H`) and an atlas of charts into it (Mathlib `ChartedSpace H M`). Mathlib's model space is any topological space `H`; its embedding into `V` identifies it with a subset of `V`. Neither Hausdorff nor second countable is asked. -/
+class QTManifoldOf (M : Type) [TopologicalSpace M] where
+  V : Type
+  [normed : NormedAddCommGroup V]
+  [space : NormedSpace ℝ V]
+  dom : Set V
+  model : ModelWithCorners ℝ V dom
+  charted : ChartedSpace dom M
+attribute [instance_reducible, instance] QTManifoldOf.normed QTManifoldOf.space
+/-- The normed space on which a manifold is modelled. -/
+abbrev QTV (M : Type) [TopologicalSpace M] [QTManifoldOf M] : Type := QTManifoldOf.V M
+instance QTChartedOf (M : Type) [TopologicalSpace M] [c : QTManifoldOf M] : ChartedSpace (QTManifoldOf.dom (M := M)) M := c.charted
+/-- The model with corners of a manifold with corners. -/
+abbrev QTModelOf (M : Type) [TopologicalSpace M] [c : QTManifoldOf M] : ModelWithCorners ℝ (QTV M) (QTManifoldOf.dom (M := M)) := c.model
+/-- The normed space on which a manifold is modelled, identified with `E` by a linear isometry. -/
+class QTModelledOn (E M : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [QTManifoldOf M] where
+  iso : QTV M ≃ₗᵢ[ℝ] E
+/-- A tangent vector as an element of the normed space `E` of the article. -/
+noncomputable abbrev QTOut (E M : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [QTManifoldOf M] [QTModelledOn E M] (v : QTV M) : E := QTModelledOn.iso v
+/-- An element of the normed space `E` of the article as a tangent vector. -/
+noncomputable abbrev QTIn {E : Type} (M : Type) [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace M] [QTManifoldOf M] [QTModelledOn E M] (v : E) : QTV M := QTModelledOn.iso.symm v
+/-- The changes of charts of a manifold with corners are smooth (Mathlib `IsManifold I ∞ M`). -/
+abbrev QTSmoothManifoldOf (M : Type) [TopologicalSpace M] [QTManifoldOf M] : Prop := IsManifold (QTModelOf M) ((⊤ : ℕ∞) : WithTop ℕ∞) M
+/-- The changes of charts of a manifold with corners are analytic (Mathlib `IsManifold I ω M`). -/
+abbrev QTAnalyticManifoldOf (M : Type) [TopologicalSpace M] [QTManifoldOf M] : Prop := IsManifold (QTModelOf M) ⊤ M
+/-- The model space of a manifold with corners is the whole normed space (Mathlib `ModelWithCorners.Boundaryless I`). -/
+abbrev QTBoundarylessModelOf (M : Type) [TopologicalSpace M] [QTManifoldOf M] : Prop := (QTModelOf M).Boundaryless
+/-- No point of a manifold with corners is a boundary point (Mathlib `BoundarylessManifold I M`). -/
+abbrev QTBoundarylessManifoldOf (M : Type) [TopologicalSpace M] [QTManifoldOf M] : Prop := BoundarylessManifold (QTModelOf M) M
+/-- of a manifold with corners: an interior point, its image in the extended chart at it is an interior point of the range of the model (Mathlib `ModelWithCorners.IsInteriorPoint`) -/
+abbrev QTIsInteriorPointOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] (x : M) : Prop := (QTModelOf M).IsInteriorPoint x
+/-- of a manifold with corners: a point with image in the extended chart at it on the frontier of the range of the model (Mathlib `ModelWithCorners.IsBoundaryPoint`) -/
+abbrev QTIsBoundaryPointOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] (x : M) : Prop := (QTModelOf M).IsBoundaryPoint x
+/-- of a point of a manifold with corners over a normed space `E`: the preferred chart at the point, as a map into `E`; it is a chart only on its domain (Mathlib `extChartAt I x`, a partial equivalence, its map) -/
+noncomputable abbrev QTExtChartOf {M E : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] (x : M) : M → E := fun y => QTOut E M (extChartAt (QTModelOf M) x y)
+/-- of a point of a manifold with corners over a normed space: the subset of the normed space onto which the preferred chart at the point maps its domain (Mathlib `(extChartAt I x).target`) -/
+noncomputable abbrev QTExtChartTargetOf {M E : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] (x : M) : Set E := QTOut E M '' (extChartAt (QTModelOf M) x).target
+/-- of a subset of a manifold with corners and a point: a map has at most one derivative at the point within the subset (Mathlib `UniqueMDiffWithinAt I s x`) -/
+abbrev QTUniqueMDiffAtOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] (x : M) (s : Set M) : Prop := UniqueMDiffWithinAt (QTModelOf M) s x
+/-- of a subset of a manifold with corners: a map has at most one derivative within the subset at each of its points (Mathlib `UniqueMDiffOn I s`) -/
+abbrev QTUniqueMDiffOnOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] (s : Set M) : Prop := UniqueMDiffOn (QTModelOf M) s
+/-- of a map between two manifolds with corners: infinitely differentiable in charts (Mathlib `ContMDiff I I′ ∞ f`) -/
+abbrev QTSmoothOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : Prop := ContMDiff (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f
+/-- of a map between two manifolds with corners (said with its point or set): infinitely differentiable in charts at the point (Mathlib `ContMDiffAt I I′ ∞ f x`) -/
+abbrev QTSmoothAtOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (x : M) (f : M → N) : Prop := ContMDiffAt (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f x
+/-- of a map between two manifolds with corners (said with its point or set): infinitely differentiable in charts within the set at each of its points (Mathlib `ContMDiffOn I I′ ∞ f s`) -/
+abbrev QTSmoothOnOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (s : Set M) (f : M → N) : Prop := ContMDiffOn (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f s
+/-- of a map between two manifolds with corners (said with its point or set): infinitely differentiable in charts at the point within the set (Mathlib `ContMDiffWithinAt I I′ ∞ f s x`) -/
+abbrev QTSmoothWithinAtOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (x : M) (s : Set M) (f : M → N) : Prop := ContMDiffWithinAt (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f s x
+/-- of a map between two manifolds with corners: `n` times continuously differentiable in charts, `n` a natural number (Mathlib `ContMDiff I I′ n f`); false for an `n` that is not a natural number -/
+abbrev QTClassCOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (n : ℝ) (f : M → N) : Prop := ∃ k : ℕ, (k : ℝ) = n ∧ ContMDiff (QTModelOf M) (QTModelOf N) ((k : ℕ) : WithTop ℕ∞) f
+/-- of a map between two manifolds with corners: continuous and differentiable in charts at every point (Mathlib `MDifferentiable I I′ f`) -/
+abbrev QTMDiffOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : Prop := MDifferentiable (QTModelOf M) (QTModelOf N) f
+/-- of a map between two manifolds with corners (said with its point or set): continuous and differentiable in charts at the point (Mathlib `MDifferentiableAt I I′ f x`) -/
+abbrev QTMDiffAtOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (x : M) (f : M → N) : Prop := MDifferentiableAt (QTModelOf M) (QTModelOf N) f x
+/-- of a map between two manifolds with corners (said with its point or set): differentiable in charts within the set at each of its points (Mathlib `MDifferentiableOn I I′ f s`) -/
+abbrev QTMDiffOnOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (s : Set M) (f : M → N) : Prop := MDifferentiableOn (QTModelOf M) (QTModelOf N) f s
+/-- of a map between two manifolds with corners (said with its point or set): differentiable in charts at the point within the set (Mathlib `MDifferentiableWithinAt I I′ f s x`) -/
+abbrev QTMDiffWithinAtOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (x : M) (s : Set M) (f : M → N) : Prop := MDifferentiableWithinAt (QTModelOf M) (QTModelOf N) f s x
+/-- The condition under which the QTMfderivOf is defined. -/
+abbrev QTMfderivDomOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (x : M) : Prop := MDifferentiableAt (QTModelOf M) (QTModelOf N) f x
+/-- of a map between two manifolds with corners and a point: its derivative at the point, a continuous linear map of the tangent spaces in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces) (Mathlib `mfderiv I I′ f x`); defined where the map is differentiable at the point -/
+noncomputable abbrev QTMfderivOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (x : M) : E → F := fun v => QTOut F N (mfderiv (QTModelOf M) (QTModelOf N) f x (QTIn M v))
+/-- The condition under which the QTMfderivWithinOf is defined. -/
+abbrev QTMfderivWithinDomOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (s : Set M) (x : M) : Prop := MDifferentiableWithinAt (QTModelOf M) (QTModelOf N) f s x ∧ UniqueMDiffWithinAt (QTModelOf M) s x
+/-- of a map between two manifolds with corners, a set and a point: the derivative of the map at the point within the set, a continuous linear map of the tangent spaces in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces) (Mathlib `mfderivWithin I I′ f s x`); defined where the map is differentiable at the point within the set and has at most one derivative there -/
+noncomputable abbrev QTMfderivWithinOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (s : Set M) (x : M) : E → F := fun v => QTOut F N (mfderivWithin (QTModelOf M) (QTModelOf N) f s x (QTIn M v))
+/-- of a map between two manifolds with corners, a map `L` of the model spaces and a point: `L` is a continuous linear map and the derivative of the map at the point, in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces) (Mathlib `HasMFDerivAt I I′ f x L`) -/
+abbrev QTHasMFDerivAtOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (L : E → F) (x : M) (f : M → N) : Prop := ∃ φ : QTV M →L[ℝ] QTV N, (∀ v : E, QTOut F N (φ (QTIn M v)) = L v) ∧ HasMFDerivAt (QTModelOf M) (QTModelOf N) f x φ
+/-- of a map between two manifolds with corners, a map `L` of the model spaces, a point and a set: `L` is a continuous linear map and a derivative of the map at the point within the set, in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces) (Mathlib `HasMFDerivWithinAt I I′ f s x L`) -/
+abbrev QTHasMFDerivWithinAtOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (L : E → F) (x : M) (s : Set M) (f : M → N) : Prop := ∃ φ : QTV M →L[ℝ] QTV N, (∀ v : E, QTOut F N (φ (QTIn M v)) = L v) ∧ HasMFDerivWithinAt (QTModelOf M) (QTModelOf N) f s x φ
+/-- of a map between two manifolds with corners and a point `x`: the map read in the preferred charts at `x` and at `f(x)`, a map of the model spaces; it represents the map near the image of `x` only (Mathlib `writtenInExtChartAt I I′ x f`) -/
+noncomputable abbrev QTWrittenInChartsOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (x : M) : E → F := fun v => QTOut F N (writtenInExtChartAt (QTModelOf M) (QTModelOf N) x f (QTIn M v))
+/-- The condition under which the QTPullbackOf is defined. -/
+abbrev QTPullbackDomOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (_V : N → F) (f : M → N) (x : M) : Prop := MDifferentiableAt (QTModelOf M) (QTModelOf N) f x ∧ (mfderiv (QTModelOf M) (QTModelOf N) f x).IsInvertible
+/-- of a vector field `V` on a manifold `N` (a map into its model space, the coordinates of the tangent vectors), a map `f` from `M` to `N` and a point `x`: the tangent vector `(df_x)⁻¹ V(f(x))`, in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces) (Mathlib `VectorField.mpullback I I′ f V x`); defined where the derivative of `f` at `x` exists and is invertible -/
+noncomputable abbrev QTPullbackOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (V : N → F) (f : M → N) (x : M) : E := QTOut E M (VectorField.mpullback (QTModelOf M) (QTModelOf N) f (fun y => QTIn N (V y)) x)
+/-- The condition under which the QTPullbackWithinOf is defined. -/
+abbrev QTPullbackWithinDomOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (_V : N → F) (f : M → N) (s : Set M) (x : M) : Prop := MDifferentiableWithinAt (QTModelOf M) (QTModelOf N) f s x ∧ UniqueMDiffWithinAt (QTModelOf M) s x ∧ (mfderivWithin (QTModelOf M) (QTModelOf N) f s x).IsInvertible
+/-- of a vector field `V` on a manifold `N`, a map `f` from `M` to `N`, a set and a point `x`: the tangent vector `(df_x)⁻¹ V(f(x))`, the derivative taken within the set, in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces) (Mathlib `VectorField.mpullbackWithin I I′ f V s x`); defined where that derivative exists, is the only one and is invertible -/
+noncomputable abbrev QTPullbackWithinOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (V : N → F) (f : M → N) (s : Set M) (x : M) : E := QTOut E M (VectorField.mpullbackWithin (QTModelOf M) (QTModelOf N) f (fun y => QTIn N (V y)) s x)
+/-- The condition under which the QTTangentMapOf is defined. -/
+abbrev QTTangentMapDomOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (x : M) (_v : E) : Prop := MDifferentiableAt (QTModelOf M) (QTModelOf N) f x
+/-- of a map `f` between two manifolds with corners, a point `x` and a tangent vector `v` at it: the tangent vector `df_x(v)` at `f(x)`, in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces): the second component of the tangent map at `(x, v)`, whose first component is `f(x)` (Mathlib `tangentMap I I′ f`, a map of the tangent bundles); defined where `f` is differentiable at `x` -/
+noncomputable abbrev QTTangentMapOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (x : M) (v : E) : F := QTOut F N (tangentMap (QTModelOf M) (QTModelOf N) f ⟨x, QTIn M v⟩).2
+/-- The condition under which the QTTangentMapWithinOf is defined. -/
+abbrev QTTangentMapWithinDomOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (s : Set M) (x : M) (_v : E) : Prop := MDifferentiableWithinAt (QTModelOf M) (QTModelOf N) f s x ∧ UniqueMDiffWithinAt (QTModelOf M) s x
+/-- of a map `f` between two manifolds with corners, a set, a point `x` and a tangent vector `v` at it: the derivative of `f` at `x` within the set, at `v`, in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces) (Mathlib `tangentMapWithin I I′ f s`, its second component); defined where `f` is differentiable at `x` within the set and has at most one derivative there -/
+noncomputable abbrev QTTangentMapWithinOf {M N E F : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [TopologicalSpace N] [NormedAddCommGroup F] [NormedSpace ℝ F] [QTManifoldOf N] [QTModelledOn F N] (f : M → N) (s : Set M) (x : M) (v : E) : F := QTOut F N (tangentMapWithin (QTModelOf M) (QTModelOf N) f s ⟨x, QTIn M v⟩).2
+/-- of a map between two manifolds with corners: a smooth embedding, an immersion that is a homeomorphism onto its image (Mathlib `Manifold.IsSmoothEmbedding I J ∞ f`) -/
+abbrev QTSmoothEmbeddingOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : Prop := Manifold.IsSmoothEmbedding (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f
+/-- of a map between two manifolds with corners: a smooth immersion, near every point in suitable charts the inclusion `u ↦ (u, 0)` of the model space into a product (Mathlib `Manifold.IsImmersion I J ∞ f`) -/
+abbrev QTImmersionOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : Prop := Manifold.IsImmersion (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f
+/-- of a map between two manifolds with corners: a local diffeomorphism, near every point a smooth bijection of open sets with a smooth inverse (Mathlib `IsLocalDiffeomorph I J ∞ f`) -/
+abbrev QTLocalDiffeoOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : Prop := IsLocalDiffeomorph (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f
+/-- of a map from a manifold with corners into a normed space: infinitely differentiable in charts, the normed space with its identity as its chart (Mathlib `ContMDiff I 𝓘(ℝ, V) ∞ f`, `modelWithCornersSelf ℝ V`) -/
+abbrev QTSmoothIntoSpaceOf {M V : Type} [TopologicalSpace M] [NormedAddCommGroup V] [NormedSpace ℝ V] [QTManifoldOf M] (f : M → V) : Prop := ContMDiff (QTModelOf M) (modelWithCornersSelf ℝ V) ((⊤ : ℕ∞) : WithTop ℕ∞) f
+/-- of a real function on a manifold with corners: infinitely differentiable in charts (Mathlib `ContMDiff I 𝓘(ℝ) ∞ f`) -/
+abbrev QTSmoothRealOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] (f : M → ℝ) : Prop := ContMDiff (QTModelOf M) (modelWithCornersSelf ℝ ℝ) ((⊤ : ℕ∞) : WithTop ℕ∞) f
+/-- of a map `c` from the real numbers to a manifold with corners and a vector field `V` (a map into the model space, the coordinates of the tangent vectors in the preferred charts): an integral curve, `c′(t) = V(c(t))` for every `t` (Mathlib `IsMIntegralCurve c V`) -/
+abbrev QTIntegralCurveOf {M E : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] (V : M → E) (c : ℝ → M) : Prop := IsMIntegralCurve (I := (QTModelOf M)) c (fun y => QTIn M (V y))
+/-- of a map `c` from the real numbers to a manifold with corners and a vector field `V` (a map into the model space, the coordinates of the tangent vectors in the preferred charts) and a set of real numbers: an integral curve on the set, `c′(t) = V(c(t))` for every `t` in the set, the derivative taken within the set (Mathlib `IsMIntegralCurveOn c V s`) -/
+abbrev QTIntegralCurveOnOf {M E : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] (V : M → E) (s : Set ℝ) (c : ℝ → M) : Prop := IsMIntegralCurveOn (I := (QTModelOf M)) c (fun y => QTIn M (V y)) s
+/-- of a map `c` from the real numbers to a manifold with corners and a vector field `V` (a map into the model space, the coordinates of the tangent vectors in the preferred charts) and a real number `t`: an integral curve in a neighbourhood of `t` (Mathlib `IsMIntegralCurveAt c V t`) -/
+abbrev QTIntegralCurveAtOf {M E : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] (V : M → E) (t : ℝ) (c : ℝ → M) : Prop := IsMIntegralCurveAt (I := (QTModelOf M)) c (fun y => QTIn M (V y)) t
+/-- The multiplication and the inversion of a group that is a manifold with corners are smooth, and so are its changes of charts (Mathlib `LieGroup I ∞ G`). -/
+abbrev QTLieGroupOf (G : Type) [TopologicalSpace G] [QTManifoldOf G] [Group G] : Prop := LieGroup (QTModelOf G) ((⊤ : ℕ∞) : WithTop ℕ∞) G
+/-- The addition and the negation of an additive group that is a manifold with corners are smooth, and so are its changes of charts (Mathlib `LieAddGroup I ∞ G`). -/
+abbrev QTLieAddGroupOf (G : Type) [TopologicalSpace G] [QTManifoldOf G] [AddGroup G] : Prop := LieAddGroup (QTModelOf G) ((⊤ : ℕ∞) : WithTop ℕ∞) G
+/-- The multiplication of a manifold with corners is smooth, and so are its changes of charts (Mathlib `ContMDiffMul I ∞ G`). -/
+abbrev QTContMDiffMulOf (G : Type) [TopologicalSpace G] [QTManifoldOf G] [Mul G] : Prop := ContMDiffMul (QTModelOf G) ((⊤ : ℕ∞) : WithTop ℕ∞) G
+/-- The addition of a manifold with corners is smooth, and so are its changes of charts (Mathlib `ContMDiffAdd I ∞ G`). -/
+abbrev QTContMDiffAddOf (G : Type) [TopologicalSpace G] [QTManifoldOf G] [Add G] : Prop := ContMDiffAdd (QTModelOf G) ((⊤ : ℕ∞) : WithTop ℕ∞) G
+/-- The addition and the multiplication of a ring that is a manifold with corners are smooth (Mathlib `ContMDiffRing I ∞ R`). -/
+abbrev QTContMDiffRingOf (G : Type) [TopologicalSpace G] [QTManifoldOf G] [Ring G] : Prop := ContMDiffRing (QTModelOf G) ((⊤ : ℕ∞) : WithTop ℕ∞) G
+/-- of a tangent vector `v` at the identity of a Lie group and an element `g`: the value at `g` of the left-invariant vector field with the value `v` at the identity, the image of `v` under the derivative of `x ↦ g x`, in the coordinates of the preferred charts at the point and at its image (the tangent spaces of Mathlib are the model spaces) (Mathlib `mulInvariantVectorField v g`) -/
+noncomputable abbrev QTInvariantFieldOf {G E : Type} [TopologicalSpace G] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf G] [QTModelledOn E G] [Group G] [QTLieGroupOf G] (v : E) (g : G) : E := QTOut E G (mulInvariantVectorField (I := QTModelOf G) (G := G) (QTIn G v) g)
+/-- of two tangent vectors at the identity of a Lie group, elements of the model space, named with the whole group: the value at the identity of the Lie bracket of their left-invariant vector fields, the bracket of the Lie algebra of the group (Mathlib `GroupLieAlgebra I G`, the tangent space at the identity with this bracket) -/
+noncomputable abbrev QTLieBracketOf {G E : Type} [TopologicalSpace G] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf G] [QTModelledOn E G] [Group G] [QTLieGroupOf G] (v w : E) : E := QTOut E G (Bracket.bracket (L := GroupLieAlgebra (QTModelOf G) G) (M := GroupLieAlgebra (QTModelOf G) G) (QTIn G v) (QTIn G w))
+/-- A manifold with corners with a chosen inner product on each tangent space, continuous as a family of norms (Mathlib `Bundle.RiemannianMetric` of the tangent bundle). -/
+class QTRiemannianMetricOf (M : Type) [TopologicalSpace M] [QTManifoldOf M] where
+  metric : Bundle.RiemannianMetric (fun x : M => TangentSpace (QTModelOf M) x)
+noncomputable instance QTRiemannianBundleOf (M : Type) [TopologicalSpace M] [QTManifoldOf M] [r : QTRiemannianMetricOf M] : Bundle.RiemannianBundle (fun x : M => TangentSpace (QTModelOf M) x) := ⟨r.metric⟩
+open scoped Bundle in
+/-- The inner products of the tangent spaces depend smoothly on the point (Mathlib `IsContMDiffRiemannianBundle`), and the distance of two points of the metric space is the infimum of the lengths of the `C^1` paths between them (Mathlib `IsRiemannianManifold I M`). -/
+class QTRiemannianManifoldOf (M : Type) [MetricSpace M] [QTManifoldOf M] [QTSmoothManifoldOf M] [QTRiemannianMetricOf M] : Prop where
+  smooth : IsContMDiffRiemannianBundle (QTModelOf M) ((⊤ : ℕ∞) : WithTop ℕ∞) (QTV M) (fun x : M => TangentSpace (QTModelOf M) x)
+  dist : IsRiemannianManifold (QTModelOf M) M
+/-- of two tangent vectors at a point of a manifold with a Riemannian metric, in the coordinates of the preferred chart at the point: their inner product in the tangent space (Mathlib `Bundle.RiemannianMetric.inner`) -/
+noncomputable abbrev QTRiemannianInnerOf {M E : Type} [TopologicalSpace M] [NormedAddCommGroup E] [NormedSpace ℝ E] [QTManifoldOf M] [QTModelledOn E M] [QTRiemannianMetricOf M] (v w : E) (x : M) : ℝ := (QTRiemannianMetricOf.metric (M := M)).inner x (QTIn M v) (QTIn M w)
+/-- of two points of a manifold with a Riemannian metric: the infimum of the lengths of the `C^1` paths between them, an element of `[0,∞]`, `∞` where there is none (Mathlib `Manifold.riemannianEDist I x y`) -/
+noncomputable abbrev QTRiemannianDistOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] [QTRiemannianMetricOf M] (x y : M) : ENNReal := open scoped Bundle in Manifold.riemannianEDist (QTModelOf M) x y
+/-- The condition under which the QTPathLengthOf is defined. -/
+abbrev QTPathLengthDomOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] [QTRiemannianMetricOf M] (c : ℝ → M) (a b : ℝ) : Prop := a ≤ b ∧ ∀ t ∈ Set.Icc a b, ContMDiffAt (modelWithCornersSelf ℝ ℝ) (QTModelOf M) 1 c t
+/-- of a map `c` from the real numbers to a manifold with a Riemannian metric and real numbers `a ≤ b`: the integral of `‖c′(t)‖` over `[a, b]`, an element of `[0,∞]` (Mathlib `Manifold.pathELength I c a b`); defined for `a ≤ b` and a `c` that is continuously differentiable at every point of `[a, b]` -/
+noncomputable abbrev QTPathLengthOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] [QTRiemannianMetricOf M] (c : ℝ → M) (a b : ℝ) : ENNReal := open scoped Bundle in Manifold.pathELength (QTModelOf M) c a b
+open Classical in
+/-- The member of a family of sets (`SetLike`) with the elements `s`, and `d` when there is none. -/
+noncomputable def QTOf {S α : Type} [SetLike S α] (s : Set α) (d : S) : S :=
+  if h : ∃ K : S, (K : Set α) = s then Classical.choose h else d
+/-- The sigma-algebra that a set of subsets generates (the set itself, if it is a sigma-algebra). -/
+abbrev QTSigOf {Ω : Type} (A : Set (Set Ω)) : MeasurableSpace Ω := MeasurableSpace.generateFrom A
+/-- on a set: a set of subsets that has the empty set and is closed under complements and countable unions (the measurable sets of a Mathlib `MeasurableSpace`) -/
+abbrev QTIsSigmaAlgebraOf {Ω : Type} (A : Set (Set Ω)) : Prop := ∃ m : MeasurableSpace Ω, {s | @MeasurableSet Ω (m) s} = A
+/-- on a measurable space: a sigma-algebra of measurable sets (the measurable sets of a Mathlib `MeasurableSpace` `m ≤ m0`) -/
+abbrev QTIsSubSigmaAlgebraOf {Ω : Type} [m0 : MeasurableSpace Ω] (A : Set (Set Ω)) : Prop := ∃ m : MeasurableSpace Ω, m ≤ m0 ∧ {s | @MeasurableSet Ω (m) s} = A
+/-- on a measurable space, indexed by an ordered set: an increasing family of sigma-algebras of measurable sets, each given as a set of subsets (Mathlib `MeasureTheory.Filtration ι m0`) -/
+abbrev QTIsFiltrationOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (F : ι → Set (Set Ω)) : Prop := ∃ G : MeasureTheory.Filtration ι m0, ∀ i, {s | @MeasurableSet Ω (G i) s} = F i
+open Classical in
+/-- The filtration of Mathlib with the sigma-algebras `F` (the constant one, if `F` is none). -/
+noncomputable def QTFiltOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (F : ι → Set (Set Ω)) : MeasureTheory.Filtration ι m0 :=
+  if h : QTIsFiltrationOf F then Classical.choose h else ⊤
+theorem QTFiltOf_spec {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] {F : ι → Set (Set Ω)} (h : QTIsFiltrationOf F) (i : ι) : {s | @MeasurableSet Ω (QTFiltOf F i) s} = F i := by
+  unfold QTFiltOf; rw [dite_eq_left h]; exact Classical.choose_spec h i
+/-- on a measurable space: an increasing sequence of sigma-algebras of measurable sets with indices `0, 1, …`, each given as a set of subsets (Mathlib `MeasureTheory.Filtration ℕ m0`) -/
+abbrev QTIsDiscreteFiltrationOf {Ω : Type} [m0 : MeasurableSpace Ω] (F : ℝ → Set (Set Ω)) : Prop := ∃ G : MeasureTheory.Filtration ℕ m0, ∀ n : ℕ, {s | @MeasurableSet Ω (G n) s} = F n
+/-- of a filtration and a measure: the measure is sigma-finite on every sigma-algebra of the filtration (Mathlib `MeasureTheory.SigmaFiniteFiltration μ ℱ`) -/
+abbrev QTSigmaFiniteFiltrationOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (μ : MeasureTheory.Measure Ω) (F : ι → Set (Set Ω)) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.SigmaFiniteFiltration μ (QTFiltOf F)
+/-- of a family of real functions on a measurable space with the index set of the filtration, for a filtration, given as a family of sets of subsets, each member is strongly measurable with respect to the sigma-algebra with its index (Mathlib `MeasureTheory.StronglyAdapted ℱ u`) -/
+abbrev QTStronglyAdaptedOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (F : ι → Set (Set Ω)) (u : ι → Ω → ℝ) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.StronglyAdapted (QTFiltOf F) u
+/-- of a family of real functions on a measurable space with the index set of the filtration, for a filtration, given as a family of sets of subsets, each member is measurable with respect to the sigma-algebra with its index (Mathlib `MeasureTheory.Adapted ℱ u`) -/
+abbrev QTAdaptedOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (F : ι → Set (Set Ω)) (u : ι → Ω → ℝ) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.Adapted (QTFiltOf F) u
+/-- of a family of real functions on a measurable space with the index set of the filtration, for a filtration, given as a family of sets of subsets, for each index `i`, the map `(j, ω) ↦ f_j(ω)` on `{j ≤ i} × Ω` is strongly measurable with respect to the product with the sigma-algebra at `i` (Mathlib `MeasureTheory.IsStronglyProgressive ℱ u`) -/
+abbrev QTStronglyProgressiveOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] [MeasurableSpace ι] (F : ι → Set (Set Ω)) (u : ι → Ω → ℝ) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.IsStronglyProgressive (QTFiltOf F) u
+/-- of a family of real functions on a measurable space with the index set of the filtration, for a filtration, given as a family of sets of subsets, for each index `i`, the map `(j, ω) ↦ f_j(ω)` on `{j ≤ i} × Ω` is measurable with respect to the product with the sigma-algebra at `i` (Mathlib `MeasureTheory.IsProgressive ℱ u`) -/
+abbrev QTProgressiveOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] [MeasurableSpace ι] (F : ι → Set (Set Ω)) (u : ι → Ω → ℝ) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.IsProgressive (QTFiltOf F) u
+/-- A martingale. -/
+abbrev QTMartingaleOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (μ : MeasureTheory.Measure Ω) (F : ι → Set (Set Ω)) (u : ι → Ω → ℝ) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.SigmaFiniteFiltration μ (QTFiltOf F) ∧ MeasureTheory.Martingale u (QTFiltOf F) μ
+/-- A submartingale. -/
+abbrev QTSubmartingaleOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (μ : MeasureTheory.Measure Ω) (F : ι → Set (Set Ω)) (u : ι → Ω → ℝ) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.SigmaFiniteFiltration μ (QTFiltOf F) ∧ MeasureTheory.Submartingale u (QTFiltOf F) μ
+/-- A supermartingale. -/
+abbrev QTSupermartingaleOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (μ : MeasureTheory.Measure Ω) (F : ι → Set (Set Ω)) (u : ι → Ω → ℝ) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.SigmaFiniteFiltration μ (QTFiltOf F) ∧ MeasureTheory.Supermartingale u (QTFiltOf F) μ
+/-- A stopping time with values in the index set. -/
+abbrev QTStoppingTimeOf {Ω ι : Type} [m0 : MeasurableSpace Ω] [Preorder ι] (F : ι → Set (Set Ω)) (τ : Ω → ι) : Prop := QTIsFiltrationOf F ∧ MeasureTheory.IsStoppingTime (QTFiltOf F) (fun ω => (τ ω : WithTop ι))
+/-- The condition under which the QTRightContOf is defined. -/
+abbrev QTRightContDomOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [PartialOrder ι] (F : ι → Set (Set Ω)) : Prop := QTIsFiltrationOf F
+/-- of a filtration, given as a family of sets of subsets: at an index `i` that is the limit of larger ones, the intersection of the sigma-algebras at the indices `j > i`, and the sigma-algebra at `i` at any other index (Mathlib `MeasureTheory.Filtration.rightCont`); defined for a filtration -/
+noncomputable abbrev QTRightContOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [PartialOrder ι] (F : ι → Set (Set Ω)) : ι → Set (Set Ω) := fun i => {s | @MeasurableSet Ω ((QTFiltOf F).rightCont i) s}
+/-- of a filtration, given as a family of sets of subsets: it is its right-continuous modification (Mathlib `MeasureTheory.Filtration.IsRightContinuous`) -/
+abbrev QTIsRightContinuousOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [PartialOrder ι] (F : ι → Set (Set Ω)) : Prop := QTIsFiltrationOf F ∧ (QTFiltOf F).IsRightContinuous
+/-- The condition under which the QTCondExpOf is defined. -/
+abbrev QTCondExpDomOf {Ω : Type} [m0 : MeasurableSpace Ω] (X : Ω → ℝ) (A : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) : Prop := QTIsSigmaAlgebraOf A ∧ (∃ hm : QTSigOf A ≤ m0, MeasureTheory.SigmaFinite (μ.trim hm)) ∧ MeasureTheory.Integrable X μ
+/-- of a real function on a measurable space, a sigma-algebra `A` given as a set of subsets and a measure: the version that Mathlib chooses, a function that is measurable with respect to `A`, determined almost everywhere (Mathlib `MeasureTheory.condExp m μ f`, `μ[f | m]`); defined for a sigma-algebra of measurable sets on which the measure is sigma-finite, and an integrable function -/
+noncomputable abbrev QTCondExpOf {Ω : Type} [m0 : MeasurableSpace Ω] (X : Ω → ℝ) (A : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) : Ω → ℝ := MeasureTheory.condExp (QTSigOf A) μ X
+/-- The condition under which the QTCondVarOf is defined. -/
+abbrev QTCondVarDomOf {Ω : Type} [m0 : MeasurableSpace Ω] (X : Ω → ℝ) (A : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) : Prop := QTIsSigmaAlgebraOf A ∧ (∃ hm : QTSigOf A ≤ m0, MeasureTheory.SigmaFinite (μ.trim hm)) ∧ MeasureTheory.Integrable X μ ∧ MeasureTheory.Integrable ((X - MeasureTheory.condExp (QTSigOf A) μ X) ^ 2) μ
+/-- of a real function `f` on a measurable space, a sigma-algebra `A` given as a set of subsets and a measure: the conditional expectation given `A` of the square of `f - E[f | A]`, determined almost everywhere (Mathlib `ProbabilityTheory.condVar m X μ`); defined for a sigma-algebra of measurable sets on which the measure is sigma-finite, and a square-integrable function -/
+noncomputable abbrev QTCondVarOf {Ω : Type} [m0 : MeasurableSpace Ω] (X : Ω → ℝ) (A : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) : Ω → ℝ := ProbabilityTheory.condVar (QTSigOf A) X μ
+/-- of a family of sets of subsets of a measurable space and a measure: the measure of the intersection of finitely many sets from different members of the family is the product of their measures; for sigma-algebras, their mutual independence (Mathlib `ProbabilityTheory.iIndepSets`, and `ProbabilityTheory.iIndep` for sigma-algebras, which it is by definition) -/
+abbrev QTiIndepSetsOf {ι Ω : Type} [m0 : MeasurableSpace Ω] (μ : MeasureTheory.Measure Ω) (A : ι → Set (Set Ω)) : Prop := ProbabilityTheory.iIndepSets A μ
+/-- of two real functions, given a sigma-algebra `C` of measurable sets, given as a set of subsets, under a finite measure on a standard Borel space: their preimages of measurable sets are conditionally independent (Mathlib `ProbabilityTheory.CondIndepFun m hm f g μ`) -/
+abbrev QTCondIndepFunOf {Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (Y : Ω → ℝ) (C : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (X : Ω → ℝ) : Prop := QTIsSigmaAlgebraOf C ∧ ∃ (hm : QTSigOf C ≤ m0) (_ : MeasureTheory.IsFiniteMeasure μ), ProbabilityTheory.CondIndepFun (QTSigOf C) hm X Y μ
+/-- of two sets of subsets, given a sigma-algebra `C` of measurable sets, given as a set of subsets, under a finite measure on a standard Borel space: `P(S ∩ T | C) = P(S | C) P(T | C)` almost surely for members `S` and `T` of them; for two sigma-algebras, their conditional independence (Mathlib `ProbabilityTheory.CondIndepSets`, and `ProbabilityTheory.CondIndep` for sigma-algebras, which it is by definition) -/
+abbrev QTCondIndepSetsOf {Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (Y : Set (Set Ω)) (C : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (X : Set (Set Ω)) : Prop := QTIsSigmaAlgebraOf C ∧ ∃ (hm : QTSigOf C ≤ m0) (_ : MeasureTheory.IsFiniteMeasure μ), ProbabilityTheory.CondIndepSets (QTSigOf C) hm X Y μ
+/-- of two sets, given a sigma-algebra `C` of measurable sets, given as a set of subsets, under a finite measure on a standard Borel space: the sigma-algebras that they generate are conditionally independent (Mathlib `ProbabilityTheory.CondIndepSet m hm s t μ`) -/
+abbrev QTCondIndepSetOf {Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (Y : Set Ω) (C : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (X : Set Ω) : Prop := QTIsSigmaAlgebraOf C ∧ ∃ (hm : QTSigOf C ≤ m0) (_ : MeasureTheory.IsFiniteMeasure μ), ProbabilityTheory.CondIndepSet (QTSigOf C) hm X Y μ
+/-- of a family of real functions, given a sigma-algebra `C` of measurable sets, given as a set of subsets, under a finite measure on a standard Borel space: the preimages of measurable sets under the members are mutually conditionally independent (Mathlib `ProbabilityTheory.iCondIndepFun m hm f μ`) -/
+abbrev QTiCondIndepFunOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (C : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (X : ι → Ω → ℝ) : Prop := QTIsSigmaAlgebraOf C ∧ ∃ (hm : QTSigOf C ≤ m0) (_ : MeasureTheory.IsFiniteMeasure μ), ProbabilityTheory.iCondIndepFun (QTSigOf C) hm X μ
+/-- of a family of sets of subsets, given a sigma-algebra `C` of measurable sets, given as a set of subsets, under a finite measure on a standard Borel space: the conditional probability of the intersection of finitely many sets from different members is the product of theirs; for sigma-algebras, their mutual conditional independence (Mathlib `ProbabilityTheory.iCondIndepSets`, and `ProbabilityTheory.iCondIndep` for sigma-algebras, which it is by definition) -/
+abbrev QTiCondIndepSetsOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (C : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (X : ι → Set (Set Ω)) : Prop := QTIsSigmaAlgebraOf C ∧ ∃ (hm : QTSigOf C ≤ m0) (_ : MeasureTheory.IsFiniteMeasure μ), ProbabilityTheory.iCondIndepSets (QTSigOf C) hm X μ
+/-- of a family of sets, given a sigma-algebra `C` of measurable sets, given as a set of subsets, under a finite measure on a standard Borel space: the sigma-algebras that they generate are mutually conditionally independent (Mathlib `ProbabilityTheory.iCondIndepSet m hm s μ`) -/
+abbrev QTiCondIndepSetOf {ι Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (C : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (X : ι → Set Ω) : Prop := QTIsSigmaAlgebraOf C ∧ ∃ (hm : QTSigOf C ≤ m0) (_ : MeasureTheory.IsFiniteMeasure μ), ProbabilityTheory.iCondIndepSet (QTSigOf C) hm X μ
+open Classical in
+/-- The regular conditional probability at a point (the zero measure, if the measure is not finite). -/
+noncomputable def QTCondKernelAux {Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (μ : MeasureTheory.Measure Ω) (C : Set (Set Ω)) (ω : Ω) : MeasureTheory.Measure Ω :=
+  if h : MeasureTheory.IsFiniteMeasure μ then (haveI := h; ProbabilityTheory.condExpKernel μ (QTSigOf C) ω) else 0
+/-- The condition under which the QTCondExpKernelOf is defined. -/
+abbrev QTCondExpKernelDomOf {Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (μ : MeasureTheory.Measure Ω) (C : Set (Set Ω)) (_ω : Ω) : Prop := QTIsSubSigmaAlgebraOf C ∧ MeasureTheory.IsFiniteMeasure μ
+/-- of a finite measure on a standard Borel space, a sigma-algebra of measurable sets and a point: the value at the point of the version that Mathlib chooses of the regular conditional probability given the sigma-algebra, determined for almost every point (Mathlib `ProbabilityTheory.condExpKernel μ m ω`) -/
+noncomputable abbrev QTCondExpKernelOf {Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (μ : MeasureTheory.Measure Ω) (C : Set (Set Ω)) (ω : Ω) : MeasureTheory.Measure Ω := QTCondKernelAux μ C ω
+/-- of a real function, given a sigma-algebra `C` of measurable sets, given as a set of subsets, under a finite measure on a standard Borel space: the conditional moment generating function given `C` is almost surely at most `exp(c t²/2)` at every `t`, for the parameter `c ≥ 0`, and the function has exponential moments of every order (Mathlib `ProbabilityTheory.HasCondSubgaussianMGF m hm X c μ`) -/
+abbrev QTCondSubgaussianOf {Ω : Type} [m0 : MeasurableSpace Ω] [StandardBorelSpace Ω] (c : ℝ) (C : Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (X : Ω → ℝ) : Prop := QTIsSigmaAlgebraOf C ∧ 0 ≤ c ∧ ∃ (hm : QTSigOf C ≤ m0) (_ : MeasureTheory.IsFiniteMeasure μ), ProbabilityTheory.HasCondSubgaussianMGF (QTSigOf C) hm X c.toNNReal μ
+/-- The condition under which the QTPredictablePartOf is defined. -/
+abbrev QTPredictablePartDomOf {Ω : Type} [m0 : MeasurableSpace Ω] (X : ℝ → Ω → ℝ) (F : ℝ → Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (n : ℝ) : Prop := (∃ k : ℕ, (k : ℝ) = n) ∧ QTIsFiltrationOf (fun n : ℕ => F n) ∧ MeasureTheory.SigmaFiniteFiltration μ (QTFiltOf (fun n : ℕ => F n)) ∧ ∀ n : ℕ, MeasureTheory.Integrable (X n) μ
+/-- of a sequence of real functions `f_n`, a filtration `F_n` indexed by the natural numbers, a measure and a natural number `n`: the sum over `k < n` of `E[f_{k+1} - f_k | F_k]`, the part in the Doob decomposition of the sequence (Mathlib `MeasureTheory.predictablePart f ℱ μ n`); defined for integrable functions and a measure that is sigma-finite on the sigma-algebras -/
+noncomputable abbrev QTPredictablePartOf {Ω : Type} [m0 : MeasurableSpace Ω] (X : ℝ → Ω → ℝ) (F : ℝ → Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (n : ℝ) : Ω → ℝ := MeasureTheory.predictablePart (fun n : ℕ => X n) (QTFiltOf (fun n : ℕ => F n)) μ ⌊n⌋₊
+/-- The condition under which the QTMartingalePartOf is defined. -/
+abbrev QTMartingalePartDomOf {Ω : Type} [m0 : MeasurableSpace Ω] (X : ℝ → Ω → ℝ) (F : ℝ → Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (n : ℝ) : Prop := (∃ k : ℕ, (k : ℝ) = n) ∧ QTIsFiltrationOf (fun n : ℕ => F n) ∧ MeasureTheory.SigmaFiniteFiltration μ (QTFiltOf (fun n : ℕ => F n)) ∧ ∀ n : ℕ, MeasureTheory.Integrable (X n) μ
+/-- of a sequence of real functions `f_n`, a filtration `F_n` indexed by the natural numbers, a measure and a natural number `n`: `f_n` minus the sum over `k < n` of `E[f_{k+1} - f_k | F_k]`, the part in the Doob decomposition of the sequence (Mathlib `MeasureTheory.martingalePart f ℱ μ n`); defined for integrable functions and a measure that is sigma-finite on the sigma-algebras -/
+noncomputable abbrev QTMartingalePartOf {Ω : Type} [m0 : MeasurableSpace Ω] (X : ℝ → Ω → ℝ) (F : ℝ → Set (Set Ω)) (μ : MeasureTheory.Measure Ω) (n : ℝ) : Ω → ℝ := MeasureTheory.martingalePart (fun n : ℕ => X n) (QTFiltOf (fun n : ℕ => F n)) μ ⌊n⌋₊
+/-- of a family of elements of a topological commutative additive monoid and an element: the finite partial sums over the finite subsets of the index set converge to the element, along all of them (Mathlib `HasSum f a`) -/
+abbrev QTHasSumOf {ι M : Type} [AddCommMonoid M] [TopologicalSpace M] (a : M) (f : ι → M) : Prop := HasSum f a
+/-- of a family of elements of a topological commutative additive monoid: the finite partial sums converge along the finite subsets of the index set (Mathlib `Summable f`) -/
+abbrev QTSummableOf {ι M : Type} [AddCommMonoid M] [TopologicalSpace M] (f : ι → M) : Prop := Summable f
+/-- of a family of elements of a topological commutative monoid and an element: the finite partial products over the finite subsets of the index set converge to the element, along all of them (Mathlib `HasProd f a`) -/
+abbrev QTHasProdOf {ι M : Type} [CommMonoid M] [TopologicalSpace M] (a : M) (f : ι → M) : Prop := HasProd f a
+/-- of a family of elements of a topological commutative monoid: the finite partial products converge along the finite subsets of the index set (Mathlib `Multipliable f`) -/
+abbrev QTMultipliableOf {ι M : Type} [CommMonoid M] [TopologicalSpace M] (f : ι → M) : Prop := Multipliable f
+/-- The condition under which the QTTprodOf is defined. -/
+abbrev QTTprodDomOf {ι M : Type} [CommMonoid M] [TopologicalSpace M] (f : ι → M) : Prop := T2Space M ∧ Multipliable f
+/-- of a family of elements of a topological commutative monoid: the limit of the finite partial products along the finite subsets of the index set (Mathlib `tprod f`; the limit is unique); defined for a multipliable family in a Hausdorff space -/
+noncomputable abbrev QTTprodOf {ι M : Type} [CommMonoid M] [TopologicalSpace M] (f : ι → M) : M := ∏' i, f i
+/-- of a sequence `x_0, x_1, …` in a topological commutative additive monoid and an element: the partial sums `x_0 + ⋯ + x_{n-1}` converge to the element (Mathlib `HasSum x a (SummationFilter.conditional ℕ)`) -/
+abbrev QTCondSumOf {M : Type} [AddCommMonoid M] [TopologicalSpace M] (a : M) (x : ℝ → M) : Prop := HasSum (fun n : ℕ => x n) a (SummationFilter.conditional ℕ)
+/-- of a function `x` of the integers (a function of the real numbers, at the integers) with values in a topological commutative additive monoid and an element: the sums of `x_k` over `-n ≤ k ≤ n` converge to the element (Mathlib `HasSum x a (SummationFilter.symmetricIcc ℤ)`) -/
+abbrev QTSymSumOf {M : Type} [AddCommMonoid M] [TopologicalSpace M] (a : M) (x : ℝ → M) : Prop := HasSum (fun n : ℤ => x n) a (SummationFilter.symmetricIcc ℤ)
+/-- of a function `x` of the integers (a function of the real numbers, at the integers) with values in a topological commutative additive monoid and an element: the sums of `x_k` over `-n ≤ k < n` converge to the element (Mathlib `HasSum x a (SummationFilter.symmetricIco ℤ)`) -/
+abbrev QTHalfSymSumOf {M : Type} [AddCommMonoid M] [TopologicalSpace M] (a : M) (x : ℝ → M) : Prop := HasSum (fun n : ℤ => x n) a (SummationFilter.symmetricIco ℤ)
+/-- of a module over an ordered ring, the ring of its scalars in the article: a subset that is closed under addition and under multiplication by positive scalars; zero need not be in it, and it may be empty (Mathlib `ConvexCone R M`) -/
+abbrev QTConvexConeOf (M R : Type) [Ring R] [PartialOrder R] [AddCommGroup M] [Module R M] (s : Set M) : Prop := ∃ C : ConvexCone R M, (C : Set M) = s
+/-- of a module over an ordered ring, the ring of its scalars in the article: a convex cone that contains zero (Mathlib `ConvexCone.Pointed`) -/
+abbrev QTPointedConvexOf (M R : Type) [Ring R] [PartialOrder R] [AddCommGroup M] [Module R M] (s : Set M) : Prop := ∃ C : ConvexCone R M, (C : Set M) = s ∧ C.Pointed
+/-- of a module over an ordered ring, the ring of its scalars in the article: a convex cone that contains no nonzero element together with its negative (Mathlib `ConvexCone.Salient`) -/
+abbrev QTSalientConeOf (M R : Type) [Ring R] [PartialOrder R] [AddCommGroup M] [Module R M] (s : Set M) : Prop := ∃ C : ConvexCone R M, (C : Set M) = s ∧ C.Salient
+/-- of a module over an ordered ring, the ring of its scalars in the article: a convex cone that does not contain zero (Mathlib `ConvexCone.Blunt`) -/
+abbrev QTBluntConeOf (M R : Type) [Ring R] [PartialOrder R] [AddCommGroup M] [Module R M] (s : Set M) : Prop := ∃ C : ConvexCone R M, (C : Set M) = s ∧ C.Blunt
+/-- of a module over an ordered ring, the ring of its scalars in the article: a subset that contains zero and is closed under addition and under multiplication by nonnegative scalars (Mathlib `PointedCone R M`) -/
+abbrev QTPointedConeOf (M R : Type) [Ring R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] (s : Set M) : Prop := ∃ C : PointedCone R M, (C : Set M) = s
+/-- The pointed cone of Mathlib with the given elements (the one they generate, if they form none). -/
+noncomputable def QTConeOf (M R : Type) [Ring R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] (s : Set M) : PointedCone R M := QTOf s (PointedCone.hull R s)
+theorem QTConeOf_coe {M R : Type} [Ring R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] (C : PointedCone R M) : QTConeOf M R (C : Set M) = C := by
+  unfold QTConeOf QTOf; have h : ∃ K : PointedCone R M, (K : Set M) = C := ⟨C, rfl⟩; rw [dite_eq_left h]; exact SetLike.coe_injective (Classical.choose_spec h)
+/-- of a subset of a module over an ordered ring, named with the whole ring: the smallest convex cone that contains the subset, its finite sums with positive coefficients (Mathlib `ConvexCone.hull R s`) -/
+noncomputable abbrev QTConvexHullConeOf (M R : Type) [Ring R] [PartialOrder R] [AddCommGroup M] [Module R M] (s : Set M) : Set M := (ConvexCone.hull R s : Set M)
+/-- of a subset of a module over an ordered ring, named with the whole ring: the smallest pointed cone that contains the subset, its finite sums with nonnegative coefficients (Mathlib `PointedCone.hull R s`) -/
+noncomputable abbrev QTHullConeOf (M R : Type) [Ring R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] (s : Set M) : Set M := (PointedCone.hull R s : Set M)
+/-- A face of a pointed cone. -/
+abbrev QTFaceOf (M R : Type) [Ring R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] (C F : Set M) : Prop := (∃ K : PointedCone R M, (K : Set M) = C) ∧ (∃ K : PointedCone R M, (K : Set M) = F) ∧ (QTConeOf M R F).IsFaceOf (QTConeOf M R C)
+/-- The condition under which the QTLinealOf is defined. -/
+abbrev QTLinealDomOf (M R : Type) [Ring R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] (C : Set M) : Prop := ∃ K : PointedCone R M, (K : Set M) = C
+/-- of a pointed cone in a module over a linearly ordered ring, named with the whole ring: the largest submodule that the cone contains, the elements that it contains with their negatives (Mathlib `PointedCone.lineal C`); defined for a pointed cone -/
+noncomputable abbrev QTLinealOf (M R : Type) [Ring R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] (C : Set M) : Set M := SetLike.coe (QTConeOf M R C).lineal
+/-- The bilinear map of Mathlib with the given values (zero, if there is none). -/
+noncomputable def QTBilinOf {M N R : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (p : M → N → R) : M →ₗ[R] N →ₗ[R] R :=
+  open Classical in if h : ∃ B : M →ₗ[R] N →ₗ[R] R, ∀ x y, B x y = p x y then Classical.choose h else 0
+theorem QTBilinOf_spec {M N R : Type} [CommRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {p : M → N → R} (h : ∃ B : M →ₗ[R] N →ₗ[R] R, ∀ x y, B x y = p x y) (x : M) (y : N) : QTBilinOf p x y = p x y := by
+  unfold QTBilinOf; rw [dite_eq_left h]; exact Classical.choose_spec h x y
+/-- The condition under which the QTDualConeOf is defined. -/
+abbrev QTDualConeDomOf {M N R : Type} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (_s : Set M) (p : M → N → R) : Prop := ∃ B : M →ₗ[R] N →ₗ[R] R, ∀ x y, B x y = p x y
+/-- of a subset `S` of a module `M` and a bilinear map `p` from `M × N` to the ordered ring of scalars: the set of the `y` in `N` with `p(x, y) ≥ 0` for every `x` in `S`, a pointed cone (Mathlib `PointedCone.dual p s`); defined for a bilinear `p` -/
+noncomputable abbrev QTDualConeOf {M N R : Type} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (s : Set M) (p : M → N → R) : Set N := (PointedCone.dual (QTBilinOf p) s : Set N)
+/-- of a subset of a module `N` and a bilinear map from `M × N` to the ordered ring of scalars: the subset is the dual cone of a finite subset of `M` (Mathlib `PointedCone.DualFG`) -/
+abbrev QTDualFGOf {M N R : Type} [CommRing R] [PartialOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] (p : M → N → R) (s : Set N) : Prop := (∃ B : M →ₗ[R] N →ₗ[R] R, ∀ x y, B x y = p x y) ∧ ∃ C : PointedCone R N, (C : Set N) = s ∧ C.DualFG (QTBilinOf p)
+/-- The condition under which the QTMinTensorConeOf is defined. -/
+abbrev QTMinTensorConeDomOf {T R M N : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup T] [Module R T] [MNTensorOf R M N T] (C : Set M) (D : Set N) : Prop := (∃ K : PointedCone R M, (K : Set M) = C) ∧ ∃ K : PointedCone R N, (K : Set N) = D
+/-- of a pointed cone `C` in a module `M` and a pointed cone `D` in a module `N` over a linearly ordered commutative ring `R`, a subset of the tensor product of `M` and `N` over `R`, a type of the article: the finite sums with nonnegative coefficients of the tensors `x ⊗ y` with `x` in `C` and `y` in `D` (Mathlib `PointedCone.minTensorProduct`); defined for pointed cones -/
+noncomputable abbrev QTMinTensorConeOf {T R M N : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup T] [Module R T] [MNTensorOf R M N T] (C : Set M) (D : Set N) : Set T := (MNTensorOf.toTP (R := R) (M := M) (N := N) (T := T)) ⁻¹' (PointedCone.minTensorProduct (QTConeOf M R C) (QTConeOf N R D) : Set (TensorProduct R M N))
+/-- The condition under which the QTMaxTensorConeOf is defined. -/
+abbrev QTMaxTensorConeDomOf {T R M N : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup T] [Module R T] [MNTensorOf R M N T] (C : Set M) (D : Set N) : Prop := (∃ K : PointedCone R M, (K : Set M) = C) ∧ ∃ K : PointedCone R N, (K : Set N) = D
+/-- of a pointed cone `C` in a module `M` and a pointed cone `D` in a module `N` over a linearly ordered commutative ring `R`, a subset of the tensor product of `M` and `N` over `R`, a type of the article: the `t` at which `φ ⊗ ψ` is nonnegative for all linear forms `φ` nonnegative on `C` and `ψ` nonnegative on `D` (Mathlib `PointedCone.maxTensorProduct`); defined for pointed cones -/
+noncomputable abbrev QTMaxTensorConeOf {T R M N : Type} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R] [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] [AddCommGroup T] [Module R T] [MNTensorOf R M N T] (C : Set M) (D : Set N) : Set T := (MNTensorOf.toTP (R := R) (M := M) (N := N) (T := T)) ⁻¹' (PointedCone.maxTensorProduct (QTConeOf M R C) (QTConeOf N R D) : Set (TensorProduct R M N))
+/-- The continuous linear functional of Mathlib with the given values (zero, if there is none). -/
+noncomputable def QTFunctionalOf {E K : Type} [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] (f : E → K) : StrongDual K E :=
+  open Classical in if h : ∃ φ : StrongDual K E, ⇑φ = f then Classical.choose h else 0
+theorem QTFunctionalOf_coe {E K : Type} [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] (φ : StrongDual K E) : QTFunctionalOf (⇑φ) = φ := by
+  unfold QTFunctionalOf; have h : ∃ ψ : StrongDual K E, ⇑ψ = ⇑φ := ⟨φ, rfl⟩; rw [dite_eq_left h]; exact DFunLike.coe_injective (Classical.choose_spec h)
+/-- of a map from a normed space over the real or complex numbers to its scalars: an element of the dual space, a continuous linear functional (Mathlib `StrongDual K E`) -/
+abbrev QTIsFunctionalOf {E K : Type} [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] (f : E → K) : Prop := ∃ φ : StrongDual K E, ⇑φ = f
+/-- The condition under which the QTRieszOf is defined. -/
+abbrev QTRieszDomOf {E K : Type} [RCLike K] [NormedAddCommGroup E] [InnerProductSpace K E] [CompleteSpace E] (f : E → K) : Prop := ∃ φ : StrongDual K E, ⇑φ = f
+/-- of a continuous linear functional on a Hilbert space: the vector `y` with `f(x) = ⟨y, x⟩` for every `x`, the inner product linear in its second argument (Mathlib `(InnerProductSpace.toDual K E).symm f`, the inverse of the isometric isomorphism of the space with its dual); defined for a continuous linear functional -/
+noncomputable abbrev QTRieszOf {E K : Type} [RCLike K] [NormedAddCommGroup E] [InnerProductSpace K E] [CompleteSpace E] (f : E → K) : E := (InnerProductSpace.toDual K E).symm (QTFunctionalOf f)
+/-- of a vector of a normed space over the real or complex numbers `K`, named with the whole of `K`: the functional `f ↦ f(x)` on the dual space; on a map `f` that is not a continuous linear functional its value is not specified (an arbitrary element) (Mathlib `NormedSpace.inclusionInDoubleDualLi K x`) -/
+noncomputable abbrev QTDoubleDualOf (E K : Type) [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] (x : E) : (E → K) → K := open Classical in fun f => if QTIsFunctionalOf f then NormedSpace.inclusionInDoubleDualLi K x (QTFunctionalOf f) else Classical.arbitrary K
+/-- of a subset of a normed space over the real or complex numbers `K`, named with the whole of `K`: the set of the continuous linear functionals `f` with `‖f(x)‖ ≤ 1` for every `x` in the subset (Mathlib `StrongDual.polar K s`) -/
+noncomputable abbrev QTDualPolarOf (E K : Type) [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] (s : Set E) : Set (E → K) := {f | ∃ φ : StrongDual K E, ⇑φ = f ∧ φ ∈ StrongDual.polar K s}
+/-- The condition under which the QTCharFunctionalOf is defined. -/
+abbrev QTCharFunctionalDomOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) (f : E → ℝ) : Prop := MeasureTheory.IsFiniteMeasure μ ∧ ∃ φ : StrongDual ℝ E, ⇑φ = f
+/-- of a finite measure on a normed space with its Borel sigma-algebra and a continuous linear functional `f` on the space: the integral of `exp(i f(x))` (Mathlib `MeasureTheory.charFunDual μ f`) -/
+noncomputable abbrev QTCharFunctionalOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) (f : E → ℝ) : ℂ := MeasureTheory.charFunDual μ (QTFunctionalOf f)
+/-- of a measure on a normed space with its Borel sigma-algebra: finite, and the square of the norm has a finite integral (Mathlib `IsFiniteMeasure μ` and `MemLp id 2 μ`) -/
+abbrev QTSecondMomentOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (μ : MeasureTheory.Measure E) : Prop := MeasureTheory.IsFiniteMeasure μ ∧ MeasureTheory.MemLp id 2 μ
+/-- The condition under which the QTCovDualOf is defined. -/
+abbrev QTCovDualDomOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (f g : E → ℝ) (μ : MeasureTheory.Measure E) : Prop := MeasureTheory.IsFiniteMeasure μ ∧ MeasureTheory.MemLp id 2 μ ∧ (∃ φ : StrongDual ℝ E, ⇑φ = f) ∧ ∃ φ : StrongDual ℝ E, ⇑φ = g
+/-- of two continuous linear functionals `f`, `g` on a normed space with its Borel sigma-algebra and a finite measure: the integral of `(f - ∫f)(g - ∫g)` (Mathlib `ProbabilityTheory.covarianceBilinDual μ f g`); defined for a measure with a finite second moment -/
+noncomputable abbrev QTCovDualOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (f g : E → ℝ) (μ : MeasureTheory.Measure E) : ℝ := ProbabilityTheory.covarianceBilinDual μ (QTFunctionalOf f) (QTFunctionalOf g)
+/-- The extension of a continuous real functional to the scalars `K` (zero, if the function is none). -/
+noncomputable def QTExtendAux (E K : Type) [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] (f : E → ℝ) : E → K :=
+  letI := NormedSpace.restrictScalars ℝ K E
+  open Classical in if h : ∃ φ : StrongDual ℝ E, ⇑φ = f then ⇑(StrongDual.extendRCLike (𝕜 := K) (Classical.choose h)) else 0
+/-- The condition under which the QTExtendOf is defined. -/
+abbrev QTExtendDomOf (E K : Type) [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] (f : E → ℝ) : Prop := letI := NormedSpace.restrictScalars ℝ K E; ∃ φ : StrongDual ℝ E, ⇑φ = f
+/-- of a continuous function `f` on a normed space over the real or complex numbers `K` that is linear over the real numbers, named with the whole of `K`: the continuous linear functional `x ↦ f(x) - i f(i x)` with values in `K`, whose real part is `f` (Mathlib `StrongDual.extendRCLike f`) -/
+noncomputable abbrev QTExtendOf (E K : Type) [RCLike K] [NormedAddCommGroup E] [NormedSpace K E] (f : E → ℝ) : E → K := QTExtendAux E K f
+/-- on the real line: nondecreasing and right-continuous (Mathlib `StieltjesFunction ℝ`) -/
+abbrev QTIsStieltjesOf  (f : ℝ → ℝ) : Prop := ∃ F : StieltjesFunction ℝ, ⇑F = f
+/-- The Stieltjes measure of a function of the real line (zero, if it is no Stieltjes function). -/
+noncomputable def QTStieltjesAux (f : ℝ → ℝ) : MeasureTheory.Measure ℝ :=
+  open Classical in if h : ∃ F : StieltjesFunction ℝ, ⇑F = f then (Classical.choose h).measure else 0
+/-- The lift of a circle map of degree one with the given values (the identity, if there is none). -/
+noncomputable def QTLiftAux (f : ℝ → ℝ) : CircleDeg1Lift :=
+  open Classical in if h : ∃ F : CircleDeg1Lift, ⇑F = f then Classical.choose h else 1
+/-- The condition under which the QTStieltjesMeasureOf is defined. -/
+abbrev QTStieltjesMeasureDomOf  (_s : Set ℝ) (f : ℝ → ℝ) : Prop := ∃ F : StieltjesFunction ℝ, ⇑F = f
+/-- of a set of real numbers and a Stieltjes function `f`, an element of `[0,∞]`: the value at the set of the measure with `f(b) - f(a)` on `(a, b]` (Mathlib `StieltjesFunction.measure`; for a set that is not a Borel set, its outer measure); defined for a nondecreasing right-continuous `f` -/
+noncomputable abbrev QTStieltjesMeasureOf  (s : Set ℝ) (f : ℝ → ℝ) : ENNReal := QTStieltjesAux f s
+/-- of a monotone circle map: a nondecreasing function of the real line with `f(x + 1) = f(x) + 1`; continuity is not asked (Mathlib `CircleDeg1Lift`) -/
+abbrev QTIsLiftOf  (f : ℝ → ℝ) : Prop := ∃ F : CircleDeg1Lift, ⇑F = f
+/-- The condition under which the QTTranslationNumberOf is defined. -/
+abbrev QTTranslationNumberDomOf  (f : ℝ → ℝ) : Prop := ∃ F : CircleDeg1Lift, ⇑F = f
+/-- of a nondecreasing function `f` of the real line with `f(x + 1) = f(x) + 1`: the limit of `fⁿ(0)/n` (Mathlib `CircleDeg1Lift.translationNumber`); defined for such a function -/
+noncomputable abbrev QTTranslationNumberOf  (f : ℝ → ℝ) : ℝ := (QTLiftAux f).translationNumber
+/-- The condition under which the QTFourierMonoOf is defined. -/
+abbrev QTFourierMonoDomOf  (n T _x : ℝ) : Prop := T ≠ 0 ∧ ∃ k : ℤ, (k : ℝ) = n
+/-- of an integer `n`, a period `T ≠ 0` and a real number `x`: `exp(2πi n x / T)`, the monomial on the circle of length `T` at the class of `x` (Mathlib `fourier n`) -/
+noncomputable abbrev QTFourierMonoOf  (n T x : ℝ) : ℂ := fourier (T := T) ⌊n⌋ (x : AddCircle T)
+/-- The condition under which the QTToCircleOf is defined. -/
+abbrev QTToCircleDomOf  (_x T : ℝ) : Prop := T ≠ 0
+/-- of a real number `x` and a period `T ≠ 0`: the point `exp(2πi x / T)` of the unit circle (Mathlib `AddCircle.toCircle`) -/
+noncomputable abbrev QTToCircleOf  (x T : ℝ) : ℂ := (AddCircle.toCircle (T := T) (x : AddCircle T) : ℂ)
+/-- The condition under which the QTCircleMeasureOf is defined. -/
+abbrev QTCircleMeasureDomOf  (_s : Set ℝ) (T : ℝ) : Prop := 0 < T
+/-- of a set of real numbers and a period `T > 0`: the measure of the image of the set in the circle of length `T`, for the rotation-invariant measure with total mass `1` (Mathlib `AddCircle.haarAddCircle`; for a set whose image is not a Borel set, its outer measure) -/
+noncomputable abbrev QTCircleMeasureOf  (s : Set ℝ) (T : ℝ) : ℝ := open Classical in if h : 0 < T then (haveI : Fact (0 < T) := ⟨h⟩; (AddCircle.haarAddCircle (T := T)).real ((fun x : ℝ => (x : AddCircle T)) '' s)) else 0
+/-- The condition under which the QTPeriodicIocOf is defined. -/
+abbrev QTPeriodicIocDomOf {X : Type} (_f : ℝ → X) (T _a : ℝ) : Prop := 0 < T
+/-- of a function `f` of the real line, a period `T > 0` and a real number `a`: the function of period `T` that agrees with `f` on `(a, a + T]` (Mathlib `AddCircle.liftIoc T a f`, read as a function of the real numbers) -/
+noncomputable abbrev QTPeriodicIocOf {X : Type} (f : ℝ → X) (T a : ℝ) : ℝ → X := open Classical in fun x => if h : 0 < T then (haveI : Fact (0 < T) := ⟨h⟩; AddCircle.liftIoc T a f (x : AddCircle T)) else f x
+/-- The condition under which the QTPeriodicIcoOf is defined. -/
+abbrev QTPeriodicIcoDomOf {X : Type} (_f : ℝ → X) (T _a : ℝ) : Prop := 0 < T
+/-- of a function `f` of the real line, a period `T > 0` and a real number `a`: the function of period `T` that agrees with `f` on `[a, a + T)` (Mathlib `AddCircle.liftIco T a f`, read as a function of the real numbers) -/
+noncomputable abbrev QTPeriodicIcoOf {X : Type} (f : ℝ → X) (T a : ℝ) : ℝ → X := open Classical in fun x => if h : 0 < T then (haveI : Fact (0 < T) := ⟨h⟩; AddCircle.liftIco T a f (x : AddCircle T)) else f x
+/-- A Hilbert basis, said by its vectors. -/
+abbrev QTIsHilbertBasisOf (ι E K : Type) [RCLike K] [NormedAddCommGroup E] [InnerProductSpace K E] (v : ι → E) : Prop := ∃ B : HilbertBasis ι K E, ⇑B = v
+section
+open scoped SchwartzMap
+/-- The tempered distribution of Mathlib with the given values at the Schwartz functions (zero, if there is none). -/
+noncomputable def QTTemperedAux {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (T : (E → ℂ) → ℂ) : 𝓢'(E, ℂ) :=
+  open Classical in if h : ∃ u : 𝓢'(E, ℂ), ∀ φ : 𝓢(E, ℂ), u φ = T φ then Classical.choose h else 0
+/-- A tempered distribution of Mathlib as a map on functions: its value at a Schwartz function, and an arbitrary number at any other function. -/
+noncomputable def QTOfTempered {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : 𝓢'(E, ℂ)) : (E → ℂ) → ℂ :=
+  open Classical in fun f => if h : ∃ φ : 𝓢(E, ℂ), ⇑φ = f then u (Classical.choose h) else Classical.arbitrary ℂ
+abbrev QTIsTemperedAux {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (T : (E → ℂ) → ℂ) : Prop := ∃ u : 𝓢'(E, ℂ), ∀ φ : 𝓢(E, ℂ), u φ = T φ
+theorem QTOfTempered_coe {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (u : 𝓢'(E, ℂ)) (φ : 𝓢(E, ℂ)) : QTOfTempered u φ = u φ := by
+  unfold QTOfTempered; have h : ∃ ψ : 𝓢(E, ℂ), ⇑ψ = ⇑φ := ⟨φ, rfl⟩; rw [dite_eq_left h]; exact congrArg u (DFunLike.coe_injective (Classical.choose_spec h))
+end
+/-- on a real inner product space, as a map `T` from complex functions on the space to complex numbers: on the Schwartz functions it is a continuous linear functional; nothing is said of its values at other functions (Mathlib `𝓢′(E, ℂ)`) -/
+abbrev QTIsTemperedOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (T : (E → ℂ) → ℂ) : Prop := QTIsTemperedAux T
+/-- on a real inner product space, with complex values: smooth, and it and its derivatives decay faster than every power of the norm (Mathlib `𝓢(E, ℂ)`) -/
+abbrev QTIsSchwartzOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : E → ℂ) : Prop := ∃ φ : SchwartzMap E ℂ, ⇑φ = f
+/-- The condition under which the QTTemperedMulOf is defined. -/
+abbrev QTTemperedMulDomOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (g : E → ℂ) (T : (E → ℂ) → ℂ) : Prop := g.HasTemperateGrowth ∧ QTIsTemperedAux T
+/-- of a complex function `g` of temperate growth and a tempered distribution `T` on a finite-dimensional inner product space: the distribution `φ ↦ T(g φ)` (Mathlib `TemperedDistribution.smulLeftCLM`); its value at a function that is not a Schwartz function is not specified (an arbitrary number) -/
+noncomputable abbrev QTTemperedMulOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (g : E → ℂ) (T : (E → ℂ) → ℂ) : (E → ℂ) → ℂ := QTOfTempered (TemperedDistribution.smulLeftCLM ℂ g (QTTemperedAux T))
+/-- The condition under which the QTTemperedMultiplierOf is defined. -/
+abbrev QTTemperedMultiplierDomOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (g : E → ℂ) (T : (E → ℂ) → ℂ) : Prop := g.HasTemperateGrowth ∧ QTIsTemperedAux T
+/-- of a complex function `g` of temperate growth and a tempered distribution `T` on a finite-dimensional inner product space: the inverse Fourier transform of the product of `g` with the Fourier transform of `T` (Mathlib `TemperedDistribution.fourierMultiplierCLM`); its value at a function that is not a Schwartz function is not specified (an arbitrary number) -/
+noncomputable abbrev QTTemperedMultiplierOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (g : E → ℂ) (T : (E → ℂ) → ℂ) : (E → ℂ) → ℂ := QTOfTempered (TemperedDistribution.fourierMultiplierCLM ℂ g (QTTemperedAux T))
+/-- The condition under which the QTTemperedBesselOf is defined. -/
+abbrev QTTemperedBesselDomOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (_s : ℝ) (T : (E → ℂ) → ℂ) : Prop := QTIsTemperedAux T
+/-- of a real number `s` and a tempered distribution on a finite-dimensional inner product space: the Fourier multiplier with the symbol `(1 + |ξ|²)^{s/2}`, so that a positive order takes derivatives (Mathlib `TemperedDistribution.besselPotential E F s`); its value at a function that is not a Schwartz function is not specified (an arbitrary number) -/
+noncomputable abbrev QTTemperedBesselOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (s : ℝ) (T : (E → ℂ) → ℂ) : (E → ℂ) → ℂ := QTOfTempered (TemperedDistribution.besselPotential E ℂ s (QTTemperedAux T))
+/-- of a tempered distribution on a finite-dimensional inner product space, a real number `s` and an exponent `1 ≤ p < ∞`: its Bessel potential of order `s` is a function in `L^p` for Lebesgue measure (Mathlib `TemperedDistribution.MemSobolev s p f`) -/
+abbrev QTMemSobolevOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (s p : ℝ) (T : (E → ℂ) → ℂ) : Prop := QTIsTemperedAux T ∧ ∃ h : 1 ≤ p, (haveI : Fact (1 ≤ ENNReal.ofReal p) := ⟨by simpa using ENNReal.ofReal_le_ofReal h⟩; TemperedDistribution.MemSobolev s (ENNReal.ofReal p) (QTTemperedAux T))
+/-- The tempered distribution of a function in `L^p` (zero, outside the domain of the notion). -/
+noncomputable def QTTemperedOfFunAux {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (g : E → ℂ) (p : ℝ) (μ : MeasureTheory.Measure E) : (E → ℂ) → ℂ :=
+  open Classical in if h : 1 ≤ p ∧ μ.HasTemperateGrowth ∧ MeasureTheory.MemLp g (ENNReal.ofReal p) μ then (haveI : Fact (1 ≤ ENNReal.ofReal p) := ⟨by simpa using ENNReal.ofReal_le_ofReal h.1⟩; haveI := h.2.1; QTOfTempered (MeasureTheory.Lp.toTemperedDistributionCLM ℂ μ (ENNReal.ofReal p) h.2.2.toLp)) else Classical.arbitrary _
+/-- The condition under which the QTTemperedOfFunOf is defined. -/
+abbrev QTTemperedOfFunDomOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (g : E → ℂ) (p : ℝ) (μ : MeasureTheory.Measure E) : Prop := 1 ≤ p ∧ μ.HasTemperateGrowth ∧ MeasureTheory.MemLp g (ENNReal.ofReal p) μ
+/-- of a complex function `g` in `L^p`, `1 ≤ p < ∞`, for a measure of temperate growth on a finite-dimensional inner product space: the distribution `φ ↦ ∫ φ g` (Mathlib `MeasureTheory.Lp.toTemperedDistribution`); its value at a function that is not a Schwartz function is not specified (an arbitrary number) -/
+noncomputable abbrev QTTemperedOfFunOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] (g : E → ℂ) (p : ℝ) (μ : MeasureTheory.Measure E) : (E → ℂ) → ℂ := QTTemperedOfFunAux g p μ
+section
+open scoped Distributions
+abbrev QTIsTestAux {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : Set E) (φ : E → ℝ) : Prop := ∃ (hA : IsOpen A) (ψ : 𝓓((⟨A, hA⟩ : TopologicalSpace.Opens E), ℝ)), ⇑ψ = φ
+abbrev QTIsDistributionAux {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : Set E) (T : (E → ℝ) → ℝ) : Prop := ∃ (hA : IsOpen A) (u : 𝓓'((⟨A, hA⟩ : TopologicalSpace.Opens E), ℝ)), ∀ φ : 𝓓((⟨A, hA⟩ : TopologicalSpace.Opens E), ℝ), u φ = T φ
+/-- The distribution of a function at a test function (an arbitrary number at any other function). -/
+noncomputable def QTDistOfFunAux {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (A : Set E) (f : E → ℝ) (μ : MeasureTheory.Measure E) (φ : E → ℝ) : ℝ :=
+  open Classical in if h : QTIsTestAux A φ then Distribution.ofFun (⟨A, h.1⟩ : TopologicalSpace.Opens E) f μ ⊤ (Classical.choose h.2) else Classical.arbitrary ℝ
+/-- The derivative of a test function in a direction (zero, for any other function). -/
+noncomputable def QTTestDerivAux {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : Set E) (v : E) (φ : E → ℝ) : E → ℝ :=
+  open Classical in if h : QTIsTestAux A φ then ⇑(TestFunction.lineDerivCLM (𝕜 := ℝ) (n := ⊤) (k := ⊤) (Ω := (⟨A, h.1⟩ : TopologicalSpace.Opens E)) v (Classical.choose h.2)) else 0
+end
+/-- on an open subset of a real normed space: an infinitely differentiable real function on the space whose support is compact and lies in the subset (Mathlib `𝓓(Ω, ℝ)`) -/
+abbrev QTIsTestOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : Set E) (φ : E → ℝ) : Prop := QTIsTestAux A φ
+/-- on an open subset of a real normed space, as a map from real functions on the space to real numbers: on the test functions on the subset it is a continuous linear functional; nothing is said of its values at other functions (Mathlib `𝓓′(Ω, ℝ)`) -/
+abbrev QTIsDistributionOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (A : Set E) (T : (E → ℝ) → ℝ) : Prop := QTIsDistributionAux A T
+/-- The condition under which the QTDistOfFunOf is defined. -/
+abbrev QTDistOfFunDomOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (f : E → ℝ) (μ : MeasureTheory.Measure E) (A : Set E) : Prop := IsOpen A ∧ MeasureTheory.LocallyIntegrableOn f A μ
+/-- of a real function `f`, a measure and an open subset of a real normed space: the distribution `φ ↦ ∫ φ f` on the subset (Mathlib `Distribution.ofFun Ω f μ`); its value at a function that is not a test function on the subset is not specified (an arbitrary number); defined for an open subset and an `f` that is integrable on a neighbourhood of each point of it -/
+noncomputable abbrev QTDistOfFunOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] [MeasurableSpace E] [BorelSpace E] (f : E → ℝ) (μ : MeasureTheory.Measure E) (A : Set E) : (E → ℝ) → ℝ := QTDistOfFunAux A f μ
+/-- The condition under which the QTTestDerivOf is defined. -/
+abbrev QTTestDerivDomOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (φ : E → ℝ) (_v : E) (A : Set E) : Prop := QTIsTestAux A φ
+/-- of a test function on an open subset of a real normed space and a vector: its directional derivative, again a test function on the subset (Mathlib `TestFunction.lineDerivCLM`) -/
+noncomputable abbrev QTTestDerivOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (φ : E → ℝ) (v : E) (A : Set E) : E → ℝ := QTTestDerivAux A v φ
+/-- A uniform space `C` that is a completion of `X`: a uniform isomorphism with the space of the minimal Cauchy filters of `X` (Mathlib `UniformSpace.Completion X`), chosen. -/
+class QTCompletionOf (X C : Type) [UniformSpace X] [UniformSpace C] where
+  equiv : C ≃ᵤ UniformSpace.Completion X
+/-- A topological space `B` that is the Stone–Čech compactification of `X`: a homeomorphism with the one of Mathlib (`StoneCech X`), chosen. -/
+class QTStoneCechOf (X B : Type) [TopologicalSpace X] [TopologicalSpace B] where
+  equiv : B ≃ₜ StoneCech X
+/-- of a point of a uniform space `X` and a completion of `X`, named as the whole space: the image of the point under the canonical map (Mathlib `(x : UniformSpace.Completion X)`) -/
+noncomputable abbrev QTToCompletionOf (C X : Type) [UniformSpace X] [UniformSpace C] [QTCompletionOf X C] (x : X) : C := (QTCompletionOf.equiv (X := X) (C := C)).symm (x : UniformSpace.Completion X)
+/-- The condition under which the QTExtendCompletionOf is defined. -/
+abbrev QTExtendCompletionDomOf (X Y C : Type) [UniformSpace X] [UniformSpace C] [QTCompletionOf X C] [MetricSpace Y] [CompleteSpace Y] (f : X → Y) : Prop := UniformContinuous f
+/-- of a uniformly continuous map from a uniform space `X` into a complete metric space and a completion of `X`, named as the whole space: the continuous map on the completion that extends it (Mathlib `UniformSpace.Completion.extension f`) -/
+noncomputable abbrev QTExtendCompletionOf (X Y C : Type) [UniformSpace X] [UniformSpace C] [QTCompletionOf X C] [MetricSpace Y] [CompleteSpace Y] (f : X → Y) : C → Y := fun c => UniformSpace.Completion.extension f (QTCompletionOf.equiv (X := X) (C := C) c)
+/-- The condition under which the QTMapCompletionOf is defined. -/
+abbrev QTMapCompletionDomOf (X Y C D : Type) [UniformSpace X] [UniformSpace C] [QTCompletionOf X C] [UniformSpace Y] [UniformSpace D] [QTCompletionOf Y D] (f : X → Y) : Prop := UniformContinuous f
+/-- of a uniformly continuous map from `X` to `Y`, a completion of `X` and one of `Y`, each named as the whole space: the continuous map of the completions that extends it (Mathlib `UniformSpace.Completion.map f`) -/
+noncomputable abbrev QTMapCompletionOf (X Y C D : Type) [UniformSpace X] [UniformSpace C] [QTCompletionOf X C] [UniformSpace Y] [UniformSpace D] [QTCompletionOf Y D] (f : X → Y) : C → D := fun c => (QTCompletionOf.equiv (X := Y) (C := D)).symm (UniformSpace.Completion.map f (QTCompletionOf.equiv (X := X) (C := C) c))
+/-- of a point of a topological space `X` and the Stone–Čech compactification of `X`, named as the whole space: the image of the point under the canonical map (Mathlib `stoneCechUnit x`) -/
+noncomputable abbrev QTToStoneCechOf (B X : Type) [TopologicalSpace X] [TopologicalSpace B] [QTStoneCechOf X B] (x : X) : B := (QTStoneCechOf.equiv (X := X) (B := B)).symm (stoneCechUnit x)
+/-- A topological space with a chosen structure groupoid: a set of homeomorphisms between open subsets, closed under composition, inverse and restriction to open sets, containing the identity and local (Mathlib `StructureGroupoid H`). -/
+class QTGroupoidOf (H : Type) [TopologicalSpace H] where
+  groupoid : StructureGroupoid H
+/-- The changes of charts of a charted space are in the structure groupoid of its model space (Mathlib `HasGroupoid M G`). -/
+abbrev QTHasGroupoidOf (H M : Type) [TopologicalSpace H] [QTGroupoidOf H] [TopologicalSpace M] [ChartedSpace H M] : Prop := HasGroupoid M (QTGroupoidOf.groupoid (H := H))
+/-- The structure groupoid of a space is closed under restriction to open subsets (Mathlib `ClosedUnderRestriction G`). -/
+abbrev QTClosedRestrictionOf (H : Type) [TopologicalSpace H] [QTGroupoidOf H] : Prop := ClosedUnderRestriction (QTGroupoidOf.groupoid (H := H))
+/-- of a property of a map of a space into itself, a set and a point, for a space with a structure groupoid: it depends only on the map and the set near the point, and it is invariant under the groupoid on the left and on the right (Mathlib `StructureGroupoid.LocalInvariantProp G G P`) -/
+abbrev QTLocalInvariantOf {H : Type} [TopologicalSpace H] [QTGroupoidOf H] (T : (H → H) → Set H → H → Prop) : Prop := (QTGroupoidOf.groupoid (H := H)).LocalInvariantProp (QTGroupoidOf.groupoid (H := H)) T
+/-- of a map from a charted space to its model space, an open set of the one and an open set of the other: the map is a chart of the maximal atlas for the structure groupoid of the model space, with the first set as its domain and the second as its image (Mathlib `StructureGroupoid.maximalAtlas`) -/
+abbrev QTMaximalChartOf {M H : Type} [TopologicalSpace M] [TopologicalSpace H] [QTGroupoidOf H] [ChartedSpace H M] (s : Set M) (t : Set H) (f : M → H) : Prop := ∃ e ∈ (QTGroupoidOf.groupoid (H := H)).maximalAtlas M, ⇑e = f ∧ e.source = s ∧ e.target = t
+/-- A structomorphism. -/
+abbrev QTStructomorphicOf (M N H : Type) [TopologicalSpace M] [TopologicalSpace N] [TopologicalSpace H] [QTGroupoidOf H] [ChartedSpace H M] [ChartedSpace H N] (f : M → N) : Prop := ∃ e : Structomorph (QTGroupoidOf.groupoid (H := H)) M N, ⇑e.toHomeomorph = f
+/-- A box in `I → ℝ` with a tagged prepartition of it (Mathlib `BoxIntegral.TaggedPrepartition J`, with its box `J`). -/
+abbrev QTTaggedOf (ι : Type) : Type := Σ I : BoxIntegral.Box ι, BoxIntegral.TaggedPrepartition I
+/-- of a tagged box prepartition: the box that it divides, a set of real functions on the index set (Mathlib: the index `I` of `BoxIntegral.TaggedPrepartition I`) -/
+noncomputable abbrev QTTaggedBoxOf {ι : Type} (π : QTTaggedOf ι) : Set (ι → ℝ) := (π.1 : Set (ι → ℝ))
+/-- of a tagged box prepartition: the union of its small boxes (Mathlib `BoxIntegral.TaggedPrepartition.iUnion`) -/
+noncomputable abbrev QTTaggedUnionOf {ι : Type} (π : QTTaggedOf ι) : Set (ι → ℝ) := π.2.iUnion
+/-- of a tagged box prepartition: the small boxes cover the big one, a tagged partition (Mathlib `BoxIntegral.TaggedPrepartition.IsPartition`) -/
+abbrev QTTaggedIsPartitionOf {ι : Type} (π : QTTaggedOf ι) : Prop := π.2.IsPartition
+/-- of a tagged box prepartition: the tag of each small box is in the closure of that box (Mathlib `BoxIntegral.TaggedPrepartition.IsHenstock`) -/
+abbrev QTTaggedIsHenstockOf {ι : Type} (π : QTTaggedOf ι) : Prop := π.2.IsHenstock
+/-- of a tagged box prepartition over a finite index set: the largest ratio of two side lengths of one of its small boxes, `0` when there is none (Mathlib `BoxIntegral.TaggedPrepartition.distortion`) -/
+noncomputable abbrev QTTaggedDistortionOf {ι : Type} [Fintype ι] (π : QTTaggedOf ι) : ℝ := (π.2.distortion : ℝ)
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

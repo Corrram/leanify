@@ -262,6 +262,14 @@ def modelsFile : List String :=
       | .tapp _ (.tcon k) => some k
       | .fn (.tcon k) _ => some k
       | _ => none
+    -- (and one that the type of a constant names by itself, `a ZFC set`: no type is its argument)
+    let rec alone : Ty → List Nat
+      | .tcon k => [k]
+      | .fn a b => alone a ++ alone b
+      | .tapp (.tcon _) a => alone a
+      | .tapp f a => alone f ++ alone a
+      | _ => []
+    let bare := (bare ++ V.consts.flatMap alone).eraseDups
     let cls := V.tycons.zipIdx.flatMap fun (c, k) =>
       if bare.contains k then ["example : Type _ := " ++ Codes.toString c.lean] else
       let L := at_ c

@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{tostonecech}
+Let $X$ be a compact hausdorff space. Let $B$ be a stone-cech compactification of $X$. Let $x,y\in X$, let $a$ be the canonical image of $x$ in the stone-cech compactification $B$ and let $b$ be the canonical image of $y$ in the stone-cech compactification $B$. If $a=b$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{structuregroupoid}
+Let $H$ be a model space with a structure groupoid. Let $M$ be a charted space over $H$ with charts in the structure groupoid. Let $f\colon M\to M$ be a map. If $f$ is structomorphic, then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{closedunderrestriction}
+Let $H$ be a restriction-closed model space with a structure groupoid. Let $x\in H$. Then $x=x$.
+\end{lemma}
+
+\begin{lemma}\label{localinvariant}
+Let $H$ be a model space with a structure groupoid. Let $T$ be a germ property on $H$. If $T$ is local and invariant under the structure groupoid, then $T$ is local and invariant under the structure groupoid.
+\end{lemma}
+
+\begin{lemma}\label{compatiblechart}
+Let $H$ be a model space with a structure groupoid. Let $M$ be a charted space over $H$. Let $A\subseteq M$, let $B\subseteq H$ and let $f\colon M\to H$ be a map. If $f$ is compatible chart from $A$ onto $B$, then $A$ is open.
+\end{lemma}
+
+\begin{lemma}\label{coveredregion}
+Let $I$ be a finite index set. Let $T$ be a tagged box prepartition over $I$. Let $A$ be the covered region of $T$ and let $B$ be the big box of $T$. Then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{taggedpartition}
+Let $I$ be a finite index set. Let $T$ be a tagged box prepartition over $I$. Let $A$ be the covered region of $T$ and let $B$ be the big box of $T$. If $T$ is covering its box, then $A=B$.
+\end{lemma}
+
+\begin{lemma}\label{henstock}
+Let $I$ be a finite index set. Let $T$ be a tagged box prepartition over $I$. If $T$ is of henstock type and $T$ is covering its box, then $T$ is of henstock type.
+\end{lemma}
+
+\begin{lemma}\label{boxdistortion}
+Let $I$ be a finite index set. Let $T$ be a tagged box prepartition over $I$. Then the box distortion of $T$ is at least $0$.
+\end{lemma}
+
+\end{document}

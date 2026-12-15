@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): formal languages, automata, context-free grammars, regular expressions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Formal languages and automata, batch QC}
+
+\begin{lemma}\label{nfaevalfrom}
+Let $X$ and $S$ be sets, let $M$ be a nondeterministic automaton over $X$ with states in $S$, let $w$ be a list of elements of $X$ and let $A\subseteq S$. If the length of $w$ equals $0$, then the state set of $M$ reached from $A$ by $w$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{nfastep}
+Let $X$ and $S$ be sets, let $M$ be a nondeterministic automaton over $X$ with states in $S$, let $A\subseteq S$ and let $a\in X$. If $A=\emptyset$, then the state set of $M$ one step from $A$ by $a$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{epsstep}
+Let $X$ and $S$ be sets, let $M$ be an empty-move automaton over $X$ with states in $S$, let $A\subseteq S$ and let $a\in X$. If $A=\emptyset$, then the state set of $M$ one step from $A$ by $a$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{princ}
+Let $f$ be a binary ordinal function and let $\alpha$, $\beta$ and $\gamma$ be ordinals. If $\alpha$ is principal under $f$, $\beta<\alpha$ and $\gamma<\alpha$, then $f(\beta,\gamma)<\alpha$.
+\end{lemma}
+
+\end{document}

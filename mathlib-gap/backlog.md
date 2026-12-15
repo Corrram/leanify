@@ -1822,3 +1822,28 @@ Batch QA (affine subspaces, representations, elements of algebras, p-adic number
   commutative ring it is.
 - `rational function`, `word` of a free group and `linear functional` are not read in these places; the entries say
   `rational fraction`, `reduced word`, `linear form`.
+
+# Unblock, wave 1, integration 2 (2026-12-15): what the batches QC and QT left open
+
+Batch QC (cardinals, ordinals, ZFC sets, subgraphs, automata, formal languages, first-order logic):
+
+- A defect of the reader: a claim that has only the notation of a sort (`Then $(\alpha+\beta)+\gamma=\alpha+(\beta+\gamma)$.` for
+  ordinals) is read by the checker, but `#leanify_semantics` fails on it (`a type that the article binds … is stated by the
+  translator, not here`). With one word of the vocabulary in the claim it builds. The constant of a method is `Tm.const`, so
+  `Tm.typed` is false. Fix: `Tm.typed` is true of a variable whose type is a constructor of the vocabulary.
+- Notation for a closed sort by itself: cardinals and ordinals have an argument that says nothing (`QCCardinalOf ℝ`).
+- Numerals and `\aleph_0` as cardinals and ordinals; a sort as the domain of a signature (`f\colon\mathrm{Ord}\to\mathrm{Ord}`)
+  and as the type of a family.
+- The vertices of a subgraph as a type (`SimpleGraph.Subgraph.coe`, 103 uses), automata with states in a product or in the
+  power set; maps of first-order languages; `M^I` as the domain of a signature.
+- Readable, not written yet: 23 rows, first `Hindman.FP`, `Hindman.FS`, `NNRat.num`, `NNRat.den`.
+
+Batch QT (manifolds, filtrations, cones, distributions, completions):
+
+- `f\colon\mathbb{R}^I\to\mathbb{R}` as a signature; a product with `\mathbb{R}` as a type (then `condCDF`).
+- Vector bundles other than the tangent bundle; affine connections on the tangent bundle (no change of the reader).
+- Locally ringed spaces, presheafed spaces and measurable spaces as objects of large categories; the hyperreal numbers: sorts,
+  no change of the reader. `L^p` as a type of classes of functions.
+- `Let $A$ be the minimal tensor product of the cones $C$ and $D$.` is not read (`$A\subseteq M\otimes_R N$` has to be bound first).
+- Some claims of the test articles say little (`localinvariant` and `henstock` are near tautologies): they test that the phrase is
+  read, not that its meaning is right.

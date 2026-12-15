@@ -1,0 +1,7 @@
+tests/GapSortQC16/article.tex:15:156: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCNFAOf}(X)(Y),\ \forall s\in \operatorname{List}(X),\ \forall t\in Y\to \mathrm{Prop},\ \operatorname{length}(s)=0\Rightarrow \operatorname{NFAEvalFrom}(z)(t)(s)=t
+tests/GapSortQC16/article.tex:19:132: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCNFAOf}(X)(Y),\ \forall s\in Y\to \mathrm{Prop},\ \forall t\in X,\ s=(a\mapsto \bot)\Rightarrow \operatorname{NFAStepSet}(z)(s)(t)=s
+tests/GapSortQC16/article.tex:23:127: info: claim 2: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCEpsNFAOf}(X)(Y),\ \forall s\in Y\to \mathrm{Prop},\ \forall t\in X,\ s=(a\mapsto \bot)\Rightarrow \operatorname{EpsNFAStepSet}(z)(s)(t)=s
+tests/GapSortQC16/article.tex:27:90: info: claim 3: \forall x\in \operatorname{QCOrdinalOf}(\mathbb{R})\to \operatorname{QCOrdinalOf}(\mathbb{R})\to \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall y\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall z\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall s\in \operatorname{QCOrdinalOf}(\mathbb{R})\text{ with }\operatorname{OrdIsPrincipal}(x)(y)\land \operatorname{OrdLt}(z)(y)\land \operatorname{OrdLt}(s)(y),\ \operatorname{OrdLt}(x(z,s))(y)
+tests/GapSortQC16/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

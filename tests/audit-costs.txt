@@ -10,3 +10,5 @@ tests/GapDeviceX2/article.tex 2211 64205
 tests/GapDeviceVD1/article.tex 451 13228
 tests/GapDeviceVA5/article.tex 565 32335
 tests/GapUnblockQA8/article.tex 425 17556
+tests/GapSortQC22/article.tex 310 11126
+tests/GapCuratedQT2/article.tex 1336 25604

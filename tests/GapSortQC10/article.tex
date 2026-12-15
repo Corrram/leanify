@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): subgraphs of simple graphs and matchings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subgraphs and matchings, batch QC}
+
+\begin{lemma}\label{perfmatch}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $M$ be a perfect matching in $G$. Then $M$ is spanning.
+\end{lemma}
+
+\begin{lemma}\label{match}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $M$ be a perfect matching in $G$. Then $M$ is a matching in $G$.
+\end{lemma}
+
+\begin{lemma}\label{subconn}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $H$ be a subgraph of $G$. If $H$ is connected, then $H$ is preconnected.
+\end{lemma}
+
+\begin{lemma}\label{subind}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $H$ be a subgraph of $G$. If $H$ is induced, then the induced part of $H$ on the vertex set of $H$ is induced.
+\end{lemma}
+
+\begin{lemma}\label{subnbr}
+Let $V$ be a set, let $G$ be a simple graph on $V$, let $H$ be a subgraph of $G$ and let $A\subseteq V$. Let $v\in V$. If $A$ equals the vertex set of $H$, then the neighborhood of $v$ in $H$ is a subset of $A$.
+\end{lemma}
+
+\begin{lemma}\label{subsupp}
+Let $V$ be a set, let $G$ be a simple graph on $V$, let $H$ be a subgraph of $G$ and let $A\subseteq V$. If $A$ equals the vertex set of $H$, then the support of $H$ is a subset of $A$.
+\end{lemma}
+
+\end{document}

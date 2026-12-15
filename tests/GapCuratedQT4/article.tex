@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{liemonoid}
+Let $G$ be a Lie monoid, let $a\in G$ and let $f\colon G\to G$ be a map. If $f(x)=ax$ for every $x\in G$, then $f$ is chartwise smooth.
+\end{lemma}
+
+\begin{lemma}\label{lieaddmonoid}
+Let $G$ be an additive Lie monoid, let $a\in G$ and let $f\colon G\to G$ be a map. If $f(x)=a+x$ for every $x\in G$, then $f$ is chartwise smooth.
+\end{lemma}
+
+\begin{lemma}\label{smoothring}
+Let $R$ be a smooth ring, let $a\in R$ and let $f\colon R\to R$ be a map. If $f(x)=ax$ for every $x\in R$, then $f$ is chartwise smooth.
+\end{lemma}
+
+\begin{lemma}\label{invariantfield}
+Let $E$ be a normed space and let $G$ be a Lie group over $E$. Let $v\in E$. Then the left-invariant vector field of $v$ at $1$ is $v$.
+\end{lemma}
+
+\begin{lemma}\label{liealgebra}
+Let $E$ be a normed space and let $G$ be a Lie group over $E$. Let $v\in E$. Then the lie algebra bracket of $v$ and $v$ in $G$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{riemanninner}
+Let $E$ be a normed space and let $M$ be a Riemannian manifold over $E$. Let $x\in M$ and $v,w\in E$. Then the riemannian inner product of $v$ and $w$ at $x$ is the riemannian inner product of $w$ and $v$ at $x$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{extendfunctional}
+Let $K$ be an rclike field. Let $E$ be a normed space over $K$. Let $f\colon E\to\mathbb{R}$ be a map with $f(x)=0$ for every $x\in E$. Let $g$ be the scalar extension of the real functional $f$ to $K$. Then $g$ is continuous and linear as a functional.
+\end{lemma}
+
+\begin{lemma}\label{stieltjesfunction}
+Let $f$ be a stieltjes function and let $a\le b$ be real numbers. Then $f(a)\le f(b)$.
+\end{lemma}
+
+\begin{lemma}\label{stieltjesmeasure}
+Let $f$ be a stieltjes function, let $a$ be a real number and let $S=\{x\in\mathbb{R}:a<x\le a\}$. Let $m$ be the stieltjes measure of $S$ for $f$. Then $m=0$.
+\end{lemma}
+
+\begin{lemma}\label{degreeonelift}
+Let $f$ be a degree-one lift and let $x$ be a real number. Then $f(x+1)=f(x)+1$.
+\end{lemma}
+
+\begin{lemma}\label{translationnumber}
+Let $f\colon\mathbb{R}\to\mathbb{R}$ with $f(x)=x$ for every real number $x$. Then the translation number of $f$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{circlemeasure}
+Let $T>0$ be a real number and let $S$ be a set of real numbers. Let $m$ be the normalized circle measure of $S$ for the period $T$. Then $m\le1$.
+\end{lemma}
+
+\begin{lemma}\label{rightclosedextension}
+Let $X$ be a set. Let $f\colon\mathbb{R}\to X$ be a map and let $T>0$ and $a$ be real numbers. Let $g$ be the right-closed periodic extension of $f$ with period $T$ from $a$. Then $g(a+T)=f(a+T)$.
+\end{lemma}
+
+\begin{lemma}\label{leftclosedextension}
+Let $X$ be a set. Let $f\colon\mathbb{R}\to X$ be a map and let $T>0$ and $a$ be real numbers. Let $g$ be the left-closed periodic extension of $f$ with period $T$ from $a$. Then $g(a)=f(a)$.
+\end{lemma}
+
+\begin{lemma}\label{hilbertbasis}
+Let $K$ be an rclike field. Let $E$ be a complete inner product space over $K$. Let $I$ be a set and let $v\colon I\to E$ be an indexed hilbert basis. Then $v$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{besselpotential}
+Let $E$ be a Borel euclidean inner product space. Let $T$ be a tempered distribution on $E$ and let $s$ be a real number. Let $S$ be the bessel potential of order $s$ of the tempered distribution $T$. Then $S$ is a tempered distribution on $E$.
+\end{lemma}
+
+\begin{lemma}\label{sobolevorder}
+Let $E$ be a Borel euclidean inner product space. Let $T$ be a tempered distribution on $E$ and let $s$ and $p$ be real numbers. If $T$ is of sobolev order $s$ with exponent $p$, then $p\ge1$.
+\end{lemma}
+
+\end{document}

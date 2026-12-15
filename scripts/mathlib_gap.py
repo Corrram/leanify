@@ -302,6 +302,54 @@ DEVICES["subset"] += " AffineSubspace PrimeSpectrum FractionalIdeal Subspace"
 DEVICES["map"] += " Representation FDRep QuadraticForm"
 DEVICES["bijection"] += " LinearMap.GeneralLinearGroup"
 DEVICES["sequence"] = "WittVector Perfection"
+# QC
+# Cardinals, ordinals and the sets of ZFC are sorts in `Type 1` (`Let $\kappa$ be a cardinal.`, `Let $x$ be a ZFC set.`),
+# and so are the objects over an alphabet or a language that names no type of the article by itself: `a first-order
+# language`, `a first-order theory` (with its language, `Σ L, L.Theory`), `a first-order formula over $X$` (`Σ L, L.Formula
+# X`), `a subgraph of $G$` (with its graph, `Σ G : SimpleGraph V, G.Subgraph`), `a Dyck word`, `a formal language over $X$`,
+# `an automaton over $X$ with states in $S$` (deterministic, nondeterministic, with empty moves), `a context-free grammar
+# over $X$`, `a regular expression over $X$`.
+READABLE |= {"Cardinal", "Ordinal", "ZFSet", "FirstOrder.Language", "FirstOrder.Language.Theory",
+             "FirstOrder.Language.Formula", "SimpleGraph.Subgraph", "DyckWord", "Language", "DFA", "NFA", "εNFA",
+             "ContextFreeGrammar", "RegularExpression"}
+# QC: devices
+for _d, _hs in {
+    # (a nonnegative rational number: a rational number with `0 ≤ q`)
+    "nonnegative number": "NNRat",
+    # (a substructure of a first-order structure: a subset that is one, `∃ N : L.Substructure M, ↑N = s`)
+    "subset of a structure": "FirstOrder.Language.Substructure",
+    # (a stream `ℕ → X`: a sequence, a map from the natural numbers)
+    "sequence": "Stream'",
+    # (a construction up to the choice, `Trunc`: the existence of what it constructs)
+    "existence": "Trunc",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# QT: heads of topology, geometry, analysis and measure theory that an article says by an object the reader reads
+# (batch QT1; docs in the entries of `Leanify/Library/Types.lean` with the Lean names `QT…`)
+DEVICES |= {
+    # (a manifold over a normed space `E` is one class of `E` and `M`: the model space is a subset of `E`; a tangent
+    # vector is its coordinate vector in `E`, as `TangentSpace I x` is `E` in Mathlib)
+    "manifold": """ModelWithCorners TangentSpace TangentBundle GroupLieAlgebra Bundle.RiemannianMetric
+        Bundle.ContMDiffRiemannianMetric""",
+    # (a sigma-algebra is the set of its sets, a filtration the family of these; the sigma-algebra of a space is its class)
+    "sigma-algebra": "MeasurableSpace MeasureTheory.Filtration",
+    # (the kind of a sum is a word of the phrase: `unconditionally`, `conditionally`, `symmetrically summable`)
+    "kind of a sum": "SummationFilter",
+    "cone": "ConvexCone PointedCone",
+    # (a functional is a map into the scalars, a Stieltjes function and a degree-one lift are maps of the real line, a
+    # Hilbert basis is the family of its vectors, a structomorphism is its map)
+    "function": "StrongDual StieltjesFunction CircleDeg1Lift TestFunction HilbertBasis Structomorph",
+    # (a distribution is a map from functions to numbers, what it does on test functions)
+    "distribution": "TemperedDistribution Distribution",
+    # (a second space with a chosen identification: `Let $C$ be a completion of $X$`)
+    "second space": "UniformSpace.Completion StoneCech",
+    "space with a groupoid": "StructureGroupoid",
+    # (a point of the circle of length `T` is a real number)
+    "periodic": "AddCircle",
+}
+# QT: a sort of the vocabulary (`Let $T$ be a tagged box prepartition over $I$`)
+READABLE |= {"BoxIntegral.TaggedPrepartition"}
+# QT: end
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

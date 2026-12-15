@@ -1,0 +1,15 @@
+tests/GapSortQC9/article.tex:15:71: info: claim 0: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \forall z\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall s\in \operatorname{QCOrdinalOf}(\mathbb{R})\text{ with }\operatorname{ZMem}(y)(x)\land z=\operatorname{ZRank}(x)\land s=\operatorname{ZRank}(y),\ \operatorname{OrdLt}(z)(s)
+tests/GapSortQC9/article.tex:19:154: info: claim 1: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \forall z\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall s\in \operatorname{QCOrdinalOf}(\mathbb{R})\text{ with }\operatorname{OrdLt}(s)(z),\ s=\operatorname{ZRank}(x)\Rightarrow y=\operatorname{ZVonNeumann}(z)\Rightarrow \operatorname{ZMem}(y)(x)
+tests/GapSortQC9/article.tex:23:29: info: claim 2: \forall x\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \operatorname{ZTransitive}(\operatorname{ZOfOrdinal}(x))
+tests/GapSortQC9/article.tex:27:35: info: claim 3: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \forall z\in \operatorname{QCZFSetOf}\text{ with }z=\operatorname{ZPowerset}(x)\land \operatorname{ZSubset}(x)(y),\ \operatorname{ZMem}(z)(y)
+tests/GapSortQC9/article.tex:31:30: info: claim 4: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf}\text{ with }\operatorname{ZMem}(x)(y),\ \operatorname{ZSubset}(y)(\operatorname{ZInter}(x))
+tests/GapSortQC9/article.tex:35:35: info: claim 5: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \forall z\in \operatorname{QCZFSetOf}\text{ with }\operatorname{ZPair}(x)(y)=\operatorname{ZPair}(x)(z),\ y=z
+tests/GapSortQC9/article.tex:39:30: info: claim 6: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \operatorname{ZSubset}(x)(\operatorname{ZDiff}(x)(y))
+tests/GapSortQC9/article.tex:42:1: info: defines \@n0 (n0)
+tests/GapSortQC9/article.tex:45:23: info: claim 7: \forall x\in \operatorname{QCZFSetOf},\ \operatorname{ZSubset}(x)(\@n0)
+tests/GapSortQC9/article.tex:49:50: info: claim 8: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \forall z\in \operatorname{QCZFSetOf},\ \forall s\in \operatorname{QCZFSetOf},\ \forall t\in \operatorname{QCZFSetOf},\ \forall a\in \operatorname{QCZFSetOf}\text{ with }\operatorname{ZMem}(x)(z)\land \operatorname{ZMem}(y)(s)\land t=\operatorname{ZPair}(z)(s)\land a=\operatorname{ZProd}(x)(y),\ \operatorname{ZMem}(a)(t)
+tests/GapSortQC9/article.tex:53:136: info: claim 9: \forall x\in \operatorname{QCZFSetOf}\to \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \forall z\in \operatorname{QCZFSetOf},\ \forall s\in \operatorname{QCZFSetOf},\ \forall t\in \operatorname{QCZFSetOf},\ \operatorname{ZMem}(y)(z)\Rightarrow t=x(z)\Rightarrow s=\operatorname{ZImage}(y)(x)\Rightarrow \operatorname{ZMem}(s)(t)
+tests/GapSortQC9/article.tex: 1 definitions, 10 claims
+  results: 22 compiled, 0 failed, 0 prose (of 22)
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  all: 23 compiled, 0 failed, 0 prose (of 23)

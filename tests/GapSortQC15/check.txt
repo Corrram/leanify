@@ -1,0 +1,8 @@
+tests/GapSortQC15/article.tex:15:98: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCNFAOf}(X)(Y),\ \operatorname{NFAAccepts}(\operatorname{NFAReverse}(z))=\operatorname{LanguageReverse}(\operatorname{NFAAccepts}(z))
+tests/GapSortQC15/article.tex:19:98: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCNFAOf}(X)(Y),\ \operatorname{EpsNFAAccepts}(\operatorname{NFAToEps}(z))=\operatorname{NFAAccepts}(z)
+tests/GapSortQC15/article.tex:23:93: info: claim 2: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{QCEpsNFAOf}(X)(Y),\ \operatorname{NFAAccepts}(\operatorname{EpsToNFA}(z))=\operatorname{EpsNFAAccepts}(z)
+tests/GapSortQC15/article.tex:27:42: info: claim 3: \forall x\in \operatorname{QCCardinalOf}(\mathbb{R}),\ \forall y\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }y=\operatorname{CardNat}(1),\ \operatorname{CardPow}(x)(y)=x
+tests/GapSortQC15/article.tex:27:42: info: claim 3 is meaningful if: \forall x\in \operatorname{QCCardinalOf}(\mathbb{R}),\ \forall y\in \operatorname{QCCardinalOf}(\mathbb{R}),\ 1\in \mathbb{N}
+tests/GapSortQC15/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

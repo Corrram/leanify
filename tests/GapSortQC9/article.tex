@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): the sets of a model of ZFC.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Sets of ZFC, batch QC}
+
+\begin{lemma}\label{zrank}
+Let $x$ and $y$ be ZFC sets and let $\alpha$ and $\beta$ be ordinals. If $x$ is belonging to $y$, $\alpha$ equals the set-theoretic rank of $x$ and $\beta$ equals the set-theoretic rank of $y$, then $\alpha<\beta$.
+\end{lemma}
+
+\begin{lemma}\label{zvn}
+Let $x$ and $y$ be ZFC sets and let $\alpha$ and $\beta$ be ordinals. Suppose that $\beta<\alpha$ and that $\beta$ equals the set-theoretic rank of $x$. If $y$ equals the von Neumann stage of index $\alpha$, then $x$ is belonging to $y$.
+\end{lemma}
+
+\begin{lemma}\label{ztoz}
+Let $\alpha$ be an ordinal. Then the von Neumann representative of $\alpha$ is transitive.
+\end{lemma}
+
+\begin{lemma}\label{zpow}
+Let $x$, $y$ and $z$ be ZFC sets. If $z$ equals the set-theoretic power set of $x$ and $y$ is included in $x$, then $y$ is belonging to $z$.
+\end{lemma}
+
+\begin{lemma}\label{zinter}
+Let $x$ and $y$ be ZFC sets. If $y$ is belonging to $x$, then the set-theoretic intersection of $x$ is included in $y$.
+\end{lemma}
+
+\begin{lemma}\label{zpair}
+Let $x$, $y$ and $z$ be ZFC sets. If the Kuratowski pair of $x$ and $y$ equals the Kuratowski pair of $x$ and $z$, then $y=z$.
+\end{lemma}
+
+\begin{lemma}\label{zdiff}
+Let $x$ and $y$ be ZFC sets. Then the set-theoretic difference of $x$ and $y$ is included in $x$.
+\end{lemma}
+
+We write $e$ for the empty ZFC set.
+
+\begin{lemma}\label{zempty}
+Let $x$ be a ZFC set. Then $e$ is included in $x$.
+\end{lemma}
+
+\begin{lemma}\label{zprod}
+Let $x$, $y$, $z$, $w$, $u$ and $v$ be ZFC sets. If $z$ is belonging to $x$, $w$ is belonging to $y$, $u$ equals the Kuratowski pair of $z$ and $w$ and $v$ equals the set-theoretic product of $x$ and $y$, then $u$ is belonging to $v$.
+\end{lemma}
+
+\begin{lemma}\label{zimage}
+Let $f$ be a set-theoretic function and let $x$, $y$, $z$ and $w$ be ZFC sets. Suppose that $y$ is belonging to $x$ and that $w=f(y)$. If $z$ equals the replacement set of $x$ under $f$, then $w$ is belonging to $z$.
+\end{lemma}
+
+\end{document}

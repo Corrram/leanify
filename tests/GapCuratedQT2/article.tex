@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that the curated rows of Mathlib need (agent QT, batch QT1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Curated types}
+
+\begin{lemma}\label{smoothcontinuous}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. If $f$ is chartwise smooth, then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{smoothat}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. Let $x\in M$. If $f$ is chartwise smooth, then $f$ is chartwise smooth at $x$.
+\end{lemma}
+
+\begin{lemma}\label{smoothon}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. Let $A$ be a subset of $M$. If $f$ is chartwise smooth, then $f$ is chartwise smooth on $A$.
+\end{lemma}
+
+\begin{lemma}\label{smoothwithinat}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. Let $A$ be a subset of $M$. Let $x\in M$. If $f$ is chartwise smooth at $x$, then $f$ is chartwise smooth at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{classcn}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. Let $n\ge0$ be an integer. If $f$ is chartwise smooth, then $f$ is chartwise continuously differentiable of order $n$.
+\end{lemma}
+
+\begin{lemma}\label{mdiff}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. If $f$ is chartwise smooth, then $f$ is chartwise differentiable.
+\end{lemma}
+
+\begin{lemma}\label{mdiffat}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. Let $x\in M$. If $f$ is chartwise differentiable, then $f$ is chartwise differentiable at $x$.
+\end{lemma}
+
+\begin{lemma}\label{mdiffon}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. Let $A$ be a subset of $M$. If $f$ is chartwise differentiable, then $f$ is chartwise differentiable on $A$.
+\end{lemma}
+
+\begin{lemma}\label{mdiffwithinat}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. Let $A$ be a subset of $M$. Let $x\in M$. If $f$ is chartwise differentiable at $x$, then $f$ is chartwise differentiable at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{mfderiv}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $L\colon E\to F$ be a map. Let $x\in M$. If $f$ is with manifold derivative $L$ at $x$, then the manifold derivative of $f$ at $x$ is $L$.
+\end{lemma}
+
+\begin{lemma}\label{mfderivwithin}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $L\colon E\to F$ be a map. Let $x\in M$. If $f$ is chartwise differentiable at $x$, then the manifold derivative of $f$ within $M$ at $x$ is the manifold derivative of $f$ at $x$.
+\end{lemma}
+
+\begin{lemma}\label{hasmfderivat}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $L\colon E\to F$ be a map. Let $x\in M$. If $f$ is with manifold derivative $L$ at $x$, then $f$ is chartwise differentiable at $x$.
+\end{lemma}
+
+\begin{lemma}\label{hasmfderivwithinat}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $L\colon E\to F$ be a map. Let $A$ be a subset of $M$. Let $x\in M$. If $f$ is with manifold derivative $L$ at $x$, then $f$ is with manifold derivative $L$ at $x$ within $A$.
+\end{lemma}
+
+\begin{lemma}\label{writtencharts}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $L\colon E\to F$ be a map. Let $x\in M$. Let $\varphi$ be the extended chart at $x$, let $\psi$ be the extended chart at $f(x)$ and let $g$ be the local representative of $f$ at $x$. Then $g(\varphi(x))=\psi(f(x))$.
+\end{lemma}
+
+\begin{lemma}\label{pullback}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $V\colon N\to F$ be a map, let $L\colon E\to F$ be a map, let $x\in M$ and $u\in E$. If $f$ is locally diffeomorphic, $f$ is with manifold derivative $L$ at $x$ and the pullback of the vector field $V$ along $f$ at $x$ is $u$, then $L(u)=V(f(x))$.
+\end{lemma}
+
+\begin{lemma}\label{pullbackwithin}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $V\colon N\to F$ be a map, let $L\colon E\to F$ be a map, let $x\in M$ and $u\in E$. If $f$ is locally diffeomorphic, $f$ is with manifold derivative $L$ at $x$ and the pullback of the vector field $V$ along $f$ within $M$ at $x$ is $u$, then $L(u)=V(f(x))$.
+\end{lemma}
+
+\begin{lemma}\label{tangentmap}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $L\colon E\to F$ be a map. Let $x\in M$. Let $v\in E$. If $f$ is with manifold derivative $L$ at $x$, then the tangent map of $f$ at $x$ in the direction $v$ is $L(v)$.
+\end{lemma}
+
+\begin{lemma}\label{tangentmapwithin}
+Let $E$ and $F$ be normed spaces, let $M$ be a smooth manifold with corners over $E$ and let $N$ be a smooth manifold with corners over $F$. Let $f\colon M\to N$ be a map. Let $L\colon E\to F$ be a map. Let $x\in M$. Let $v\in E$. If $f$ is chartwise differentiable at $x$, then the tangent map of $f$ within $M$ at $x$ in the direction $v$ is the tangent map of $f$ at $x$ in the direction $v$.
+\end{lemma}
+
+\begin{lemma}\label{smoothembedding}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. If $f$ is smoothly embedding, then $f$ is immersive as a map of manifolds.
+\end{lemma}
+
+\begin{lemma}\label{embeddinginjective}
+Let $M$ be a smooth manifold with corners. Let $N$ be a smooth manifold with corners. Let $f\colon M\to N$ be a map. If $f$ is smoothly embedding, then $f$ is injective.
+\end{lemma}
+
+\end{document}

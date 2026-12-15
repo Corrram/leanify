@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (stage curated of full Mathlib support, batch QC): formal languages, automata, context-free grammars, regular expressions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Formal languages and automata, batch QC}
+
+\begin{lemma}\label{dfanfa}
+Let $X$ and $S$ be sets and let $M$ be a deterministic automaton over $X$ with states in $S$. Then the language accepted by the nondeterministic automaton of $M$ equals the language accepted by $M$.
+\end{lemma}
+
+\begin{lemma}\label{dfafrom}
+Let $X$ and $S$ be sets, let $M$ be a deterministic automaton over $X$ with states in $S$, let $w$ be a list of elements of $X$, let $q\in S$ and let $L$ be a formal language over $X$. Suppose that $L$ equals the language accepted by $M$. If $q$ equals the state of $M$ reached by $w$, then the language accepted by $M$ from $q$ equals the left quotient of $L$ by $w$.
+\end{lemma}
+
+\begin{lemma}\label{dfaevalfrom}
+Let $X$ and $S$ be sets, let $M$ be a deterministic automaton over $X$ with states in $S$, let $w$ be a list of elements of $X$ and let $q\in S$. If the length of $w$ equals $0$, then the state of $M$ reached from $q$ by $w$ equals $q$.
+\end{lemma}
+
+\begin{lemma}\label{omul}
+Let $\alpha$ and $\beta$ be ordinals and let $\gamma$ be an initial ordinal. Then $(\alpha\beta)\gamma=\alpha(\beta\gamma)$.
+\end{lemma}
+
+\end{document}

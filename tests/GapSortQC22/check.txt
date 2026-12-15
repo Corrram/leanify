@@ -1,0 +1,15 @@
+tests/GapSortQC22/article.tex:15:43: info: claim 0: \forall x\in \operatorname{QCTheoryOf}\text{ with }\operatorname{TheoryComplete}(x),\ \operatorname{TheorySatisfiable}(x)
+tests/GapSortQC22/article.tex:19:65: info: claim 1: \forall x\in \operatorname{QCTheoryOf},\ \forall y\in \operatorname{QCCardinalOf}(\mathbb{R})\text{ with }\operatorname{TheoryCategorical}(y)(x),\ \operatorname{TheoryCategorical}(y)(x)
+tests/GapSortQC22/article.tex:23:36: info: claim 2: \forall x\in \operatorname{QCLanguageOf},\ \operatorname{LangAlgebraic}(\operatorname{LangSkolem}(x))
+tests/GapSortQC22/article.tex:27:37: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \operatorname{StructureFG}(X)\Rightarrow \operatorname{StructureCG}(X)
+tests/GapSortQC22/article.tex:31:37: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \operatorname{StructureUltrahomogeneous}(X)\Rightarrow \operatorname{StructureUltrahomogeneous}(X)
+tests/GapSortQC22/article.tex:35:44: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(Y)\Rightarrow \operatorname{ElementarilyEquivalent}(X,Y)\Rightarrow \operatorname{ElementarilyEquivalent}(Y,X)
+tests/GapSortQC22/article.tex:39:44: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(Y)\Rightarrow \operatorname{IsExtensionPair}(X,Y)\Rightarrow \operatorname{LangOf}((z\mapsto \top))=\operatorname{LangOf}((z\mapsto \top))
+tests/GapSortQC22/article.tex:39:44: info: claim 6 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{QFirstOrderStructure}(Y)\Rightarrow \operatorname{IsExtensionPair}(X,Y)\Rightarrow \operatorname{WholeSet}(z\mapsto \top)\land \operatorname{WholeSet}(z\mapsto \top)
+tests/GapSortQC22/article.tex:42:1: info: defines \@n0 (n0)
+tests/GapSortQC22/article.tex:45:1: info: claim 7: \operatorname{LangRelational}(\@n0)
+tests/GapSortQC22/article.tex:49:72: info: claim 8: \forall x\in \operatorname{QCLanguageOf},\ \forall y\in \operatorname{QCTheoryOf}\text{ with }y=\operatorname{TheoryInfinite}(x),\ \operatorname{TheoryLang}(y)=x
+tests/GapSortQC22/article.tex: 1 definitions, 9 claims
+  results: 17 compiled, 0 failed, 0 prose (of 17)
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  all: 18 compiled, 0 failed, 0 prose (of 18)
