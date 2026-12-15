@@ -3495,41 +3495,47 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
   let V := st.vocab
   let cs := (kw [w!"a"] cs <|> kw [w!"an"] cs <|> kw [w!"the"] cs).getD cs
   let starts (p : Phrase) : Bool :=
-    if Notation.hasSlots p then (Notation.matchPrefix p cs []).isSome else (matchPhrase p cs).isSome
+    match Notation.startsApart p cs with
+    | true => false
+    | false => if Notation.hasSlots p then (Notation.matchPrefixGo p cs []).isSome else (matchPhraseGo p cs).isSome
+  -- (the entries that begin here, from one walk through them: this is asked at every phrase that
+  -- is not read, also where another reading of the sentence is then found)
   let entries : List (Ty × Tm × Phrase) :=
-    V.generic.mods.map (fun m => (m.ty, m.pred, m.phrase)) ++
-    V.generic.nouns.flatMap (fun n => [(n.ty, n.pred, n.sing), (n.ty, n.pred, n.plural)])
+    V.generic.mods.filterMap (fun m => match starts m.phrase with
+      | true => some (m.ty, m.pred, m.phrase) | false => none) ++
+    V.generic.nouns.flatMap (fun n =>
+      (match starts n.sing with | true => [(n.ty, n.pred, n.sing)] | false => []) ++
+      (match starts n.plural with | true => [(n.ty, n.pred, n.plural)] | false => []))
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
   -- (a word that is also said of maps between two modules over one ring, a third type)
-  let overSame : Bool := entries.any fun (_, pred, phrase) => starts phrase && pred.anyTy (Ty.hasParAt 2)
+  let overSame : Bool := entries.any fun (_, pred, _) => pred.anyTy (Ty.hasParAt 2)
   for (ty, pred, phrase) in entries do
-    if starts phrase then
-      -- (a word about maps between two types, where no signature says between which)
-      if subj.isNone && ty.hasParAt 1 then
-        fail E.finding w!"a map between sets or structures of the article is bound with its signature: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`"
-      -- (the types at which the entry would be read)
-      let insts : List (List Ty) := match subj with
-        | some t => match Ty.parsAt ty t [] with
-          | some acc => [[(acc.lookup 0).getD (.par 0), (acc.lookup 1).getD (.par 1)]]
-          | none => []
-        | none => tys.map fun k => [Ty.tvar k]
-      for ts in insts do
-        let p := pred.instPars ts
-        if !(p.anyTy Ty.hasPar) then
-          let have_ := ts.flatMap (V.classesAt classes)
-          -- (and those that the type of the entry needs, `a measure on $X$`)
-          if let some c := ((V.needsOf p ++ V.tyNeedsMissing ts (V.givesClass have_) (ty.instPars ts)).filter
-              fun c => !V.givesClass have_ c).head? then
-            if let some (k, args) := c.conApp then
-              let cname := ((V.tycon? k).map (·.name)).getD w!"structure"
-              let tname ← Elab.tyName (args.getLast?.getD (.par 0))
-              -- (the words of the phrase; of `$v$-NAME`, the name)
-              let ws := (phrase.filterMap fun i => match i with | .w w => some w | _ => none).dropWhile (· == w!"-")
-              let onProduct ← Elab.isProductType (args.getLast?.getD (.par 0))
-              fail E.finding (quoted ws ++ w!" needs the structure `" ++ cname ++ w!"` on " ++ tname ++ w!", and " ++ tname ++
-                (if onProduct then w!" was bound without it: " ++ Elab.productPlain
-                 else w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant") ++
-                (if overSame then w!" (of modules and vector spaces, it is said of a map between two over the same ring or field)" else []))
+    -- (a word about maps between two types, where no signature says between which)
+    if subj.isNone && ty.hasParAt 1 then
+      fail E.finding w!"a map between sets or structures of the article is bound with its signature: write $f\\colon X\\to Y$, or `a map $f$ from $X$ to $Y$`"
+    -- (the types at which the entry would be read)
+    let insts : List (List Ty) := match subj with
+      | some t => match Ty.parsAt ty t [] with
+        | some acc => [[(acc.lookup 0).getD (.par 0), (acc.lookup 1).getD (.par 1)]]
+        | none => []
+      | none => tys.map fun k => [Ty.tvar k]
+    for ts in insts do
+      let p := pred.instPars ts
+      if !(p.anyTy Ty.hasPar) then
+        let have_ := ts.flatMap (V.classesAt classes)
+        -- (and those that the type of the entry needs, `a measure on $X$`)
+        if let some c := ((V.needsOf p ++ V.tyNeedsMissing ts (V.givesClass have_) (ty.instPars ts)).filter
+            fun c => !V.givesClass have_ c).head? then
+          if let some (k, args) := c.conApp then
+            let cname := ((V.tycon? k).map (·.name)).getD w!"structure"
+            let tname ← Elab.tyName (args.getLast?.getD (.par 0))
+            -- (the words of the phrase; of `$v$-NAME`, the name)
+            let ws := (phrase.filterMap fun i => match i with | .w w => some w | _ => none).dropWhile (· == w!"-")
+            let onProduct ← Elab.isProductType (args.getLast?.getD (.par 0))
+            fail E.finding (quoted ws ++ w!" needs the structure `" ++ cname ++ w!"` on " ++ tname ++ w!", and " ++ tname ++
+              (if onProduct then w!" was bound without it: " ++ Elab.productPlain
+               else w!" was bound without it: bind it with that structure, or say in which structure that the article names it is meant") ++
+              (if overSame then w!" (of modules and vector spaces, it is said of a map between two over the same ring or field)" else []))
 
 /-- What a predicate of a type says of it: the classes that it asks (`fun G : kind 0 => inst
 (Group (par 0))`), and what else it says (a notion of types that the article defines, at the
@@ -9247,11 +9253,16 @@ def withoutSlotArgs (V : Vocab) (np : List Chunk) : List Chunk := Id.run do
   if (match np.head? with | some (.w w) => w == w!"@the" | _ => false) then
     return (match np.getLast? with | some c => [c] | none => [])
   -- (with the modifiers of the nouns of types, `a group $G$ of order $n$`)
-  let mods := (V.mods ++ V.generic.kindMods ++ V.generic.mods).filter fun m => Notation.hasSlots m.phrase
+  -- (each list is filtered by itself: the kernel keeps what it computed of a list of the
+  -- vocabulary for the next call, and of an appended list it does not)
+  let slots (ms : List Modifier) : List Modifier := ms.filter fun m => Notation.hasSlots m.phrase
+  let mods : List (List Modifier) := [slots V.mods, slots V.generic.kindMods, slots V.generic.mods]
   -- (the object a noun's complement names, `subgroup of $G$`, `a vector space $V$ over $K$`)
-  let preps : List Codes := ((V.nouns ++ V.generic.kinds ++ V.generic.nouns).filterMap fun n => n.arg.map (·.1)).flatten.eraseDups ++
+  let firsts (ns : List Noun) : List (List Codes) := ns.filterMap fun n => n.arg.map (·.1)
+  let lasts (ns : List Noun) : List Codes := ns.filterMap fun n => n.arg2.bind (·.1.getLast?)
+  let preps : List Codes := (firsts V.nouns ++ firsts V.generic.kinds ++ firsts V.generic.nouns).flatten.eraseDups ++
     -- (and the last word of a second complement, `… indexed by $I$`)
-    ((V.nouns ++ V.generic.nouns).filterMap fun n => n.arg2.bind (·.1.getLast?))
+    (lasts V.nouns ++ lasts V.generic.nouns)
   -- (the two types of the maps of a set or family of maps, `a set of maps $F$ from $X$ to $Y$`:
   -- types that the article has bound, which the phrase uses; were they counted as its own
   -- variables, the binder would come before the types of the result that it is about)
@@ -9271,13 +9282,25 @@ def withoutSlotArgs (V : Vocab) (np : List Chunk) : List Chunk := Id.run do
         (ofMaps && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to")) ||
         (ofFunc && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to" || Grammar.lower p == w!"in")))
     | _, _ => false
-  if mods.isEmpty && argIdx.isEmpty then return np
-  let mut drop : List Nat := argIdx.map (· + 1)
-  for k in List.range np.length do
+  if mods.all List.isEmpty && argIdx.isEmpty then return np
+  -- (the modifiers that begin with a word start at no formula, and those that begin with no word
+  -- of the phrase at no word: a set of words is a number, a bit for their first two letters, so
+  -- that a modifier is looked at once and not at every place)
+  let bit (w : Codes) : Nat := match w with
+    | a :: b :: _ => Nat.add (Nat.mul 128 (Nat.land a 127)) (Nat.land b 127)
+    | [a] => Nat.land a 127
+    | [] => 0
+  let words : Nat := np.foldl (fun s c => match c with | .w w => Bits.add s (bit w) | _ => s) 0
+  let here : List (List Modifier) := mods.map (·.filter fun m => match m.phrase with
+    | .w w :: _ => Bits.has words (bit w) | _ => true)
+  let noWord : List (List Modifier) := mods.map (·.filter fun m => match m.phrase with | .w _ :: _ => false | _ => true)
+  let drop : List Nat := argIdx.map (· + 1) ++ (List.range np.length).flatMap fun k =>
     let suffix := np.drop k
-    for m in mods do
-      if let some (_, rest) := Notation.matchPrefix m.phrase suffix [] then
-        drop := drop ++ (List.range (suffix.length - rest.length)).map (k + ·)
+    let at_ := match suffix with | .m _ :: _ => noWord | .w _ :: _ => here | _ => mods
+    (at_.flatMap fun ms => ms.filterMap fun m => match Notation.startsApart m.phrase suffix with
+      | true => none
+      | false => (Notation.matchPrefixGo m.phrase suffix []).map fun (_, rest) =>
+          (List.range (suffix.length - rest.length)).map (k + ·)).flatten
   pure ((np.zipIdx.filter fun (c, i) => match c with | .m _ => !drop.contains i | _ => true).map (·.1))
 
 /-- The variables a binder binds, as its words name them; a condition `If $φ$` binds the

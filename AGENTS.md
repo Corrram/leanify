@@ -310,7 +310,7 @@ Measured in December 2026 (`leanify audit`, one article, with `leanify.timing`):
   kernel holds while it checks one step, and it is freed after the step. It grows with the
   sentences of a step and with the vocabulary: `tests/Graphs` peaks at 3.7 GB with eight
   sentences in a step and at 2.5 GB with two, in nearly the same time, so `leanify audit`
-  sets `leanify.chunk 2` (and `Elab.async false`, so that the steps are checked one after
+  sets `leanify.chunk 1`, one sentence in a step (and `Elab.async false`, so that the steps are checked one after
   the other). An article of the field `types` peaked at 4.5 to 6 GB before round 5, and
   `tests/Default` (every field) at 5.4 GB; CI plans 7 GB for each audit.
 * A type that a sentence binds reads every entry written for every type at it
@@ -391,12 +391,39 @@ Measured in December 2026 on `tests/GapDeviceX2` (18 results, 48 sentences, 18 b
   pairs read only for the types a sentence can use together (above), and until then its
   cost is in `tests/audit-costs.txt`.
 
+Measured after the lookups, the parts and the stages below (December 2026; peak working set
+on Windows, one sentence in a step, before and after):
+
+@TABLE@
+
+* Memory follows the number of definitions that the kernel unfolds, about 1 KB for each.
+  `set_option diagnostics true` and `Kernel.getDiagnostics env |>.unfoldCounter` count them.
+* One sentence of `tests/GapMonMO1` (`Let $C$ be a monoidal category, let $F$ be a functor`)
+  took 87 GB and more: it asked for the classes of every entry written for every type, each time
+  with a walk through `constNeeds` (3121 long). The lists of the vocabulary that are read at a
+  number are read through trees now (`Vocab.index`: `tycon?`, `const?`, `needs`). Do not write
+  `V.consts[i]?` or `V.constNeeds.lookup c` on the compile path.
+* A set of classes is a number, a bit for each class (`Bits`, `EntryInfo.cons`, `EntryInfo.sig`):
+  the kernel computes `Nat.land` on literals natively. `EntryInfo.sig` rejects most entries with
+  one such operation. An entry with `sig` 0 is not known and is looked at in full.
+* The entries written for every type are also in parts, by the number of their types and by the
+  constructor they are about (`Generic.parts`). A reading at two types looks at those for two.
+* Entries that several steps of one sentence add are collected apart and put after the others
+  once (`Vocab.collecting`). `V.mods ++ …` in a loop walks `V.mods` each time.
+* A phrase is told from most others by its first letters before it is matched
+  (`Notation.startsApart` in `Leanify/Doc.lean`).
+* The vocabulary literal is checked field by field, lists of more than 1000 entries in parts of
+  700, and in the stages of `Vocab.prepare` (`kernelFields`, `kernelList` in `Leanify/Meta.lean`).
+  The terms of the literals are shared in memory (`share`). This takes longer than one step, since
+  every part evaluates `Fields.select` again: about 130 s for the field `types` (50 s before).
+* What is left grows with the types that an article binds under different letters, since each new
+  type is read in pairs with every one before it. An article with 20 results and up to about six
+  such types stays under 6 GB, some with ten or more do too, `tests/GapRingTheory3` (12) and
+  `tests/GapTheories1` (18) do not. Use the same letters in every result of a test article.
+
 Measured with the compile path as native code (December 2026): the audit of `tests/Scopes`
 takes 36 s (200 s when the compiler was interpreted: the literals of every stage are computed
-by the evaluator, and only the comparisons are the kernel's). `tests/Default` (every field)
-peaks at 14.9 GB since the vocabulary is checked once as a literal (5.4 GB before): it does
-not fit a runner with 15 GB, and its cost is in `tests/audit-costs.txt`, so the sample of a
-pull request leaves it to the full audit.
+by the evaluator, and only the comparisons are the kernel's).
 
 CI plans the audits by their measured costs (`tests/audit-costs.txt`, the artifact
 `audit-costs-K` of each audit job), stops an audit that needs more than its share of the
