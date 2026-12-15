@@ -24,8 +24,8 @@ The audit takes minutes and is meant for CI and for a final check, not for writi
 In the audit, the assembly (the compilation of the sentences) is certified in chunks of
 sentences: `Foo.run{i} : compileAll Foo.envs Foo.cstate{i} Foo.sents{i} = Foo.cstate{i+1}`.
 Each chunk is an independent kernel computation. The chunks start from the vocabulary as a
-literal, `Foo.vocabValue`, which the kernel checks once against `Foo.vocab`
-(`Foo.vocabEq`): the kernel keeps nothing from one step to the next, and would otherwise
+literal, `Foo.vocabValue`, which the kernel checks once against `Foo.vocab`,
+field by field (`Foo.vocabValue.eq`): the kernel keeps nothing from one step to the next, and would otherwise
 evaluate the vocabulary again in every chunk. -/
 namespace Leanify
 open Lean Elab Term Meta Command
@@ -110,6 +110,46 @@ def defineExpr (n : Name) (ty val : Expr) : CommandElabM Unit :=
   liftCoreM <| addDecl <| Declaration.defnDecl
     { name := n, levelParams := [], type := ty, value := val,
       hints := ReducibilityHints.abbrev, safety := DefinitionSafety.safe }
+
+attribute [ext] GenericInfo Generic VocabIndex Vocab
+
+/-- The literal `val` as the constant `n`, and `n.eq : lhs = n`, which the kernel checks by
+evaluating `lhs`. Where `val` is a structure of the list `nested` (or `some` of one), each of its
+fields is a constant of its own and its equation a step of its own: the kernel keeps nothing
+from one step to the next, so its memory is that of the costliest field and not of them all. -/
+partial def kernelFields (nested : List Name) (n : Name) (lhs val : Expr)
+    (step : Name → CommandElabM Unit → CommandElabM Unit) : CommandElabM Unit := do
+  let ty ← liftTermElabM <| Meta.inferType val
+  let addThm (n : Name) (lhs rhs pf : Expr) : CommandElabM Unit := do
+    let eqTy ← liftTermElabM <| mkEq lhs rhs
+    liftCoreM <| addDecl <| Declaration.thmDecl { name := n, levelParams := [], type := eqTy, value := pf }
+  match val.getAppFn.constName?, val.getAppArgs with
+  | some ``Option.some, #[α, a] =>
+    if α.constName?.any nested.contains then
+      -- (`lhs = some x` for the `x` that `lhs` has, then `x` by its fields)
+      let dflt ← liftTermElabM <| mkDefault α
+      let inner := mkApp3 (Lean.mkConst ``Option.getD [Level.zero]) α lhs dflt
+      let some' (e : Expr) : Expr := mkApp2 (Lean.mkConst ``Option.some [Level.zero]) α e
+      step n <| kernelRefl (n ++ `isSome) ty lhs (some' inner)
+      kernelFields nested (n ++ `val) inner a step
+      defineExpr n ty (some' (Lean.mkConst (n ++ `val)))
+      let pf ← liftTermElabM do
+        mkEqTrans (Lean.mkConst (n ++ `isSome)) (← mkCongrArg (mkApp (Lean.mkConst ``Option.some [Level.zero]) α) (Lean.mkConst (n ++ `val ++ `eq)))
+      addThm (n ++ `eq) lhs (Lean.mkConst n) pf
+      return
+  | _, args =>
+    if let some s := ty.constName? then
+      if nested.contains s then
+        let fields := getStructureFields (← getEnv) s
+        unless args.size == fields.size do throwError "{n}: the literal of the structure {s} is expected"
+        for f in fields, a in args do
+          kernelFields nested (n ++ f) (mkApp (Lean.mkConst (s ++ f)) lhs) a step
+        defineExpr n ty (mkAppN val.getAppFn (fields.map fun f => Lean.mkConst (n ++ f)))
+        addThm (n ++ `eq) lhs (Lean.mkConst n)
+          (mkAppN (mkApp2 (Lean.mkConst (s ++ `ext)) lhs (Lean.mkConst n)) (fields.map fun f => Lean.mkConst (n ++ f ++ `eq)))
+        return
+  defineExpr n ty val
+  step n <| kernelRefl (n ++ `eq) ty lhs (Lean.mkConst n)
 
 /-- Right-nested appends `x₀ ++ (x₁ ++ …)`. -/
 partial def chainT (xs : List Term) : CommandElabM Term := do
@@ -324,13 +364,11 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   kernelEq (ns ++ `envsEq) (← `(envTable $(id `sentences))) (← `($(id `envs)))
   let size := max 1 (leanify.chunk.get (← getOptions))
   let m := max 1 ((ss.length + size - 1) / size)
-  -- the vocabulary as a literal, which the kernel checks once (`Foo.vocabEq`): the steps
+  -- the vocabulary as a literal, which the kernel checks once (`Foo.vocabValue.eq`): the steps
   -- read it, and do not evaluate the vocabulary again (`Fields.select`, the lists of the
   -- constants), since the kernel keeps nothing from one step to the next
-  defineExpr (ns ++ `vocabValue) (Lean.mkConst ``Vocab) (toExpr V)
-  timed "vocabulary" do
-    kernelRefl (ns ++ `vocabEq) (Lean.mkConst ``Vocab) (Lean.mkConst (ns ++ `vocab))
-      (Lean.mkConst (ns ++ `vocabValue))
+  kernelFields [``Vocab, ``Generic, ``GenericInfo, ``VocabIndex] (ns ++ `vocabValue) (Lean.mkConst (ns ++ `vocab)) (toExpr V)
+    fun n k => timed s!"vocabulary {n.replacePrefix (ns ++ `vocabValue) .anonymous}" k
   let vocabE := Lean.mkConst (ns ++ `vocabValue)
   let cstateTy := Lean.mkConst ``CState
   let mut cs : CState := { st := { vocab := V } }
@@ -390,7 +428,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     kernelEq (ns ++ `finished) (← `(finish $(id `sentences) $(id (nm s!"cstate{m}")))) (← `($(id `doc)))
   let thm ← `(command| theorem $(mkIdent (ns ++ `assembled)) :
       assemble $(id `vocab) $(id `sentences) = $(id `doc) := by
-        unfold assemble; rw [$(id `envsEq):term, $(id `vocabEq):term]
+        unfold assemble; rw [$(id `envsEq):term, $(id (`vocabValue ++ `eq)):term]
         exact (congrArg (finish $(id `sentences)) $(id `ranAll)).trans $(id `finished))
   elabCommand thm
   let fin ← `(command| theorem $(mkIdent (ns ++ `compiled)) :

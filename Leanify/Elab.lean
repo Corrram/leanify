@@ -1592,12 +1592,8 @@ def ensureClassEntries (fc : Nat) (o d e : Ty) : M Unit := do
   let need (t : Tm) : Bool := (V.needsOf t).any isFc
   let needC (i : Nat) : Bool := (V.needs i).any isFc
   let G := V.generic
-  let P : Generic :=
-    { nouns := G.nouns.filter fun n => need n.pred || (n.arg.any fun a => need a.2.2)
-      mods := G.mods.filter fun m => need m.pred
-      adjectives := G.adjectives.filter fun a => need a.pred
-      notions := G.notions.filter fun n => need n.value
-      methods := G.methods.filter fun m => needC m.const }
+  let P : Generic := G.keep (fun a => need a.pred) (fun n => need n.pred || (n.arg.any fun a => need a.2.2))
+    (fun m => need m.pred) (fun n => need n.value) (fun m => needC m.const) (Vocab.mayNeed fc)
   let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
   let cl := V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e
   let D := (V.emptiedFor P).instancesFor [o, d, e] cl
@@ -1619,12 +1615,10 @@ def ensureFunctorCatEntries (o d e : Ty) : M Unit := do
   let need (t : Tm) : Bool := (V.needsOf t).any isFc
   let h : Ty → Bool := Ty.hasParAt 3
   let G := V.generic
-  let P : Generic :=
-    { nouns := G.nouns.filter fun n => need n.pred && (h n.ty || n.pred.anyTy h)
-      mods := G.mods.filter fun m => need m.pred && (h m.ty || m.pred.anyTy h)
-      adjectives := G.adjectives.filter fun a => need a.pred && (h a.ty || a.pred.anyTy h)
-      notions := G.notions.filter fun n => need n.value && (h n.ty || n.value.anyTy h)
-      methods := [] }
+  let P : Generic := G.keep (fun a => need a.pred && (h a.ty || a.pred.anyTy h))
+    (fun n => need n.pred && (h n.ty || n.pred.anyTy h)) (fun m => need m.pred && (h m.ty || m.pred.anyTy h))
+    (fun n => need n.value && (h n.ty || n.value.anyTy h)) (fun _ => false)
+    (fun e => Vocab.mayNeed fc e && Vocab.mayBeFour e)
   if P.nouns.isEmpty && P.mods.isEmpty && P.adjectives.isEmpty && P.notions.isEmpty then return
   let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
   let ss := ((List.range st.tyVars.length).map Ty.tvar).filter fun s =>
