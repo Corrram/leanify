@@ -157,7 +157,7 @@ group, formal languages) are planned as types like the others. The stages now:
 | round 3 | 75 | 1465 | 337 |
 | tail | 1916 | 6924 | 481 |
 
-Wave 1 (devices, two agents `VA`, `VD`; curated, three agents `QA`, `QB`, `QC`) started
+Wave 1 (devices, two agents `VA`, `VD`; curated, three agents `QA`, `QT`, `QC`) started
 beside the gate G1, at the maintainer's word. Its entries go into lists of their own in the
 field `types` (`nounsVA1`, …), as the batches before did. They move to subject fields when G1
 has fixed how such a field is made (rule 1 above). The pilot of round 2 waits for G1: both
