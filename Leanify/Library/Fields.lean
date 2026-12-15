@@ -432,13 +432,9 @@ def ownWords (V : Vocab) (at_ : Places) (f : String) (chain : List String) : Voc
     { V' with intervals := ivs }
   | _, _ => V
 
-/-- The core vocabulary followed by the named fields, in order (each entry tagged
-with its field). A bundle stands for its fields. A field that builds on other fields
-(`includes`) comes with them: they stand before it, once, and every field that builds on
-them shares their words and types (a vector of `majorization` is a vector for
-`randomvectors`). -/
-def select (fs : List String) : Vocab :=
-  ((expand fs).foldl (place 8) (Vocab.core, [])).1.prepare
+/-- The vocabulary of the fields `fs` before what is computed of it (`Vocab.prepare`). -/
+def selected (fs : List String) : Vocab :=
+  ((expand fs).foldl (place 8) (Vocab.core, [])).1
 where
   /-- The vocabulary with the field `f`, after the fields it builds on (unless it is there). -/
   place : Nat → Vocab × Places → String → Vocab × Places
@@ -462,6 +458,13 @@ where
         if bases.isEmpty then (V ++ tag W, at_ ++ [(f, here)])
         else (ownWords V at_ f bases, at_ ++ [(f, here)])
       | none, none => (V, at_)
+
+/-- The core vocabulary followed by the named fields, in order (each entry tagged
+with its field). A bundle stands for its fields. A field that builds on other fields
+(`includes`) comes with them: they stand before it, once, and every field that builds on
+them shares their words and types (a vector of `majorization` is a vector for
+`randomvectors`). -/
+def select (fs : List String) : Vocab := (selected fs).prepare
 
 /-- The phrases of a vocabulary that have more than one meaning, with the fields of the
 meanings: a notion with the same name and another type or value, a modifier or a noun with

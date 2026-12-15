@@ -1140,7 +1140,7 @@ def ensureMapFamily (i a b : Ty) : M Unit := do
 /-- Two objects of sorts that the constructor `k` builds from two types are composed, the
 second from `a` to `b` and the first from `b` to `c` (two functors `F\colon C\to D` and
 `G\colon D\to E`, `G\circ F`): the entries of the vocabulary about such sorts (those whose types
-name the constructor, `Vocab.pairEntries`) written for three types are read at `[a, b, c]` from
+name the constructor, `Generic.about`) written for three types are read at `[a, b, c]` from
 here on (once; `genericAt` holds the triple as a mark that no type of objects is). A sort of one
 category to itself takes part like any other (`a = b`), which the maps of `ensureMaps` do not. -/
 def ensureBuiltTriple (k : Nat) (a b c : Ty) : M Unit := do
@@ -1149,7 +1149,7 @@ def ensureBuiltTriple (k : Nat) (a b c : Ty) : M Unit := do
   if st.genericAt.contains mark then return
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
   let V := st.vocab
-  let D := (V.emptiedFor (Vocab.pairEntries [k] V.generic)).instancesFor [a, b, c]
+  let D := (V.emptiedFor (V.generic.pairPart k)).instancesFor [a, b, c]
     (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)
   set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
 
