@@ -494,22 +494,25 @@ def insert : Nat → NatTree α → Nat → α → NatTree α
     else if Nat.beq (i % 2) 0 then .node h (insert fuel e (i / 2) v) o
     else .node h e (insert fuel o (i / 2) v)
 
-/-- The value at `i` (`fuel` as in `insert`). -/
-def find? : Nat → NatTree α → Nat → Option α
-  | 0, _, _ => none
-  | _ + 1, .leaf, _ => none
-  | fuel + 1, .node h e o, i =>
-    if Nat.beq i 0 then h
-    else if Nat.beq (i % 2) 0 then find? fuel e (i / 2) else find? fuel o (i / 2)
+/-- The value at `i`. (Each step is one match of the tree and at most two tests of `i`, by
+`Nat.beq` and `Nat.mod` alone, which the kernel computes on numerals: this lookup is the
+most frequent step of an audit.) -/
+def find? : NatTree α → Nat → Option α
+  | .leaf, _ => none
+  | .node h e o, i =>
+    match Nat.beq i 0, Nat.beq (Nat.mod i 2) 0 with
+    | true, _ => h
+    | false, true => find? e (Nat.div i 2)
+    | false, false => find? o (Nat.div i 2)
 
-/-- The tree of the pairs `l`: `(ofList l).find? (i + 1) i = l.lookup i`. -/
+/-- The tree of the pairs `l`: `(ofList l).find? i = l.lookup i`. -/
 def ofList (l : List (Nat × α)) : NatTree α :=
   l.foldl (fun t (e : Nat × α) => insert (e.1 + 1) t e.1 e.2) .leaf
 
 /-- The values at `0`, …, `n - 1`, with `d` where the tree has none:
 `(ofList l).toList n d = (List.range n).map fun i => ((l.find? (·.1 == i)).map (·.2)).getD d`. -/
 def toList (t : NatTree α) (n : Nat) (d : α) : List α :=
-  (List.range n).map fun i => (t.find? (i + 1) i).getD d
+  (List.range n).map fun i => (t.find? i).getD d
 
 end NatTree
 
@@ -517,6 +520,24 @@ end NatTree
 digits of the constant's number: the lookup that `Vocab.instancesFor` makes for every constant
 of every entry that it reads at a type. -/
 abbrev NeedsTree := NatTree (List Ty)
+
+/-- What the reading looks up in the lists of a vocabulary that have a value for every class or
+every constant, computed once (`Vocab.prepare`): the kernel walks a list from its first value
+at every lookup, and these lists have thousands. `Vocab.tycon?`, `Vocab.const?`, `Vocab.needs`,
+`Vocab.role?` and `Vocab.roles` read it. What is not in it is looked up in the lists (a
+constant that an article declares after the vocabulary was prepared). -/
+structure VocabIndex where
+  /-- The classes and type constructors (`Vocab.tycons`), by their numbers. -/
+  tycons : NatTree TyCon := .leaf
+  /-- The types of the constants (`Vocab.consts`), by their numbers. -/
+  consts : NatTree Ty := .leaf
+  /-- The constants with a role (`Vocab.constIncl`), in their order, each after its role. -/
+  roles : List (Codes × Nat) := []
+  /-- The classes that have numerals (`TyCon.numerals`), in their order, each after these. -/
+  numerals : List (List Nat × Nat) := []
+  /-- The type constructors of two types (`TyCon.pairs`), in their order. -/
+  pairs : List (TyCon × Nat) := []
+  deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 structure Vocab where
   /-- Names of the base types (for readings). -/
@@ -609,6 +630,9 @@ structure Vocab where
   /-- `constNeeds` as a tree, where it is computed (`Vocab.prepare`); `none`: it is built where
   it is needed (`needsTree`). -/
   needsT : Option NeedsTree := none
+  /-- Other lookups in the lists above, where they are computed (`Vocab.prepare`); `none`: they
+  are made in the lists. -/
+  index : Option VocabIndex := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 namespace Vocab
@@ -792,13 +816,73 @@ def join (V W : Vocab) : Vocab :=
     tycons := V.tycons ++ W.tycons
     constNeeds := V.constNeeds ++ W.constNeeds
     needsT := none
+    index := none
     tyClasses := V.tyClasses ++ W.tyClasses
     generic := V.generic.append W.generic }
+
+/-- The class or type constructor `c` (`V.tycons[c]?`). -/
+def tycon? (V : Vocab) (c : Nat) : Option TyCon :=
+  match V.index with
+  | some I => match I.tycons.find? c with
+    | some t => some t
+    | none => V.tycons[c]?
+  | none => V.tycons[c]?
+
+/-- The type of the constant `i` (`V.consts[i]?`). -/
+def const? (V : Vocab) (i : Nat) : Option Ty :=
+  match V.index with
+  | some I => match I.consts.find? i with
+    | some t => some t
+    | none => V.consts[i]?
+  | none => V.consts[i]?
+
+/-- The classes that the constant `i` needs (`V.constNeeds`). -/
+def needs (V : Vocab) (i : Nat) : List Ty :=
+  match V.needsT with
+  | some T => (T.find? i).getD []
+  | none => (V.constNeeds.lookup i).getD []
+
+/-- The roles of the constants in a list with one for every constant, without the empty ones. -/
+def rolesOf (xs : List Codes) : List (Codes × Nat) := xs.zipIdx.filter fun e => !e.1.isEmpty
+
+/-- The constants that have a role (`V.constIncl`), in their order, each after its role. -/
+def roles (V : Vocab) : List (Codes × Nat) :=
+  match V.index with
+  | some I => I.roles
+  | none => rolesOf V.constIncl
+
+/-- The first constant of the role `r` (which is not empty). -/
+def role? (V : Vocab) (r : Codes) : Option Nat := (V.roles.find? (·.1 == r)).map (·.2)
+
+/-- The classes with numerals, each after these (`TyCon.numerals`). -/
+def numeralsOf (ts : List TyCon) : List (List Nat × Nat) :=
+  ts.zipIdx.filterMap fun (t, c) => if t.numerals.isEmpty then none else some (t.numerals, c)
+
+/-- The classes of the vocabulary with numerals, each after these. -/
+def numeralClasses (V : Vocab) : List (List Nat × Nat) :=
+  match V.index with
+  | some I => I.numerals
+  | none => numeralsOf V.tycons
+
+/-- The type constructors of two types (`TyCon.pairs`), with their numbers. -/
+def pairCons (V : Vocab) : List (TyCon × Nat) :=
+  match V.index with
+  | some I => I.pairs
+  | none => V.tycons.zipIdx.filter (·.1.pairs)
+
+/-- The lookups in the lists of `V`, computed (`Vocab.prepare`). -/
+def computeIndex (V : Vocab) : VocabIndex :=
+  let flip {α : Type} (xs : List α) : List (Nat × α) := xs.zipIdx.map fun e => (e.2, e.1)
+  { tycons := NatTree.ofList (flip V.tycons)
+    consts := NatTree.ofList (flip V.consts)
+    roles := rolesOf V.constIncl
+    numerals := numeralsOf V.tycons
+    pairs := V.tycons.zipIdx.filter (·.1.pairs) }
 
 /-- The class `c` at the type `t`: `Group G`, `NormedSpace ℝ E` (with the types that the
 class takes before `t`). -/
 def classAt (V : Vocab) (c : Nat) (t : Ty) : Ty :=
-  .tapp ((((V.tycons[c]?).map (·.args)).getD []).foldl (fun f a => .tapp f a) (.tcon c)) t
+  .tapp ((((V.tycon? c).map (·.args)).getD []).foldl (fun f a => .tapp f a) (.tcon c)) t
 
 /-- The class `need` that a class at the arguments `args` asks for, on the type of that class
 (`t` where it names none): over the scalars of the class itself where it has them
@@ -815,7 +899,7 @@ def classesFrom (V : Vocab) (c : Nat) : List Nat :=
   let rec go : Nat → List Nat → List Nat
     | 0, cs => cs
     | k + 1, cs =>
-      let more := (cs.flatMap fun c => ((V.tycons[c]?).map (·.gives)).getD []).filter (!cs.contains ·)
+      let more := (cs.flatMap fun c => ((V.tycon? c).map (·.gives)).getD []).filter (!cs.contains ·)
       if more.isEmpty then cs else go k (cs ++ more.eraseDups)
   go V.tycons.length [c]
 
@@ -827,18 +911,18 @@ def givesClass (V : Vocab) (have_ : List Ty) (need : Ty) : Bool :=
     -- (the structure given is on the same type, the last of the arguments, and takes the
     -- types of its own class before it: `NormedAddCommGroup E` gives `MetricSpace E`)
     | some (c', args') => args'.getLast? == args.getLast? && (V.classesFrom c').contains c &&
-      (c' == c && args' == args || c' != c && args == (((V.tycons[c]?).map (·.args)).getD []) ++ (args.getLast?.map ([·])).getD [] ||
+      (c' == c && args' == args || c' != c && args == (((V.tycon? c).map (·.args)).getD []) ++ (args.getLast?.map ([·])).getD [] ||
         -- (a class over another type of the article gives the classes over that type that
         -- its entry names: `Algebra K A` gives `Module K A`)
         c' != c && args' == args && args.length > 1 &&
-          ((V.tycons[c]?).map (·.args)) == ((V.tycons[c']?).map (·.args)))
+          ((V.tycon? c).map (·.args)) == ((V.tycon? c').map (·.args)))
     | none => false
   | none => false
 
 /-- The classes that a term needs where it is stated: those of its constants written for
 every type, at the types at which it uses them. -/
 def needsOf (V : Vocab) (t : Tm) : List Ty :=
-  (t.constsAt.flatMap fun (i, tys) => ((V.constNeeds.lookup i).getD []).map (Ty.instPars tys)) ++
+  (t.constsAt.flatMap fun (i, tys) => (V.needs i).map (Ty.instPars tys)) ++
   -- (and those of the article's definitions that it takes at other types)
   t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
 
@@ -851,18 +935,18 @@ computed once: their `EntryInfo` (`Generic.info`) and the tree of `constNeeds` (
 kernel's audit checks the vocabulary once as a literal, so that it computes these once, and
 not again in every step that binds a type. -/
 def prepare (V : Vocab) : Vocab :=
-  { V with needsT := some (NatTree.ofList V.constNeeds),
+  { V with needsT := some (NatTree.ofList V.constNeeds), index := some V.computeIndex,
            generic := { V.generic with info := some V.generic.computeInfo } }
 
 /-- `needsOf`, with the classes of the constants looked up in `nt`, the tree `V.needsTree`. -/
 def needsIn (V : Vocab) (nt : NeedsTree) (t : Tm) : List Ty :=
-  (t.constsAt.flatMap fun (i, tys) => ((NatTree.find? (i + 1) nt i).getD []).map (Ty.instPars tys)) ++
+  (t.constsAt.flatMap fun (i, tys) => ((nt.find? i).getD []).map (Ty.instPars tys)) ++
   t.globsAt.flatMap fun (i, σ) => ((V.globNeeds.lookup i).getD []).map (Ty.substTvars σ)
 
 /-- Whether the class is a property (`TyCon.prop`: `Finite`, `IsDomain`), which a binder
 states of a type, and not a structure that the type is bound with. -/
 def isPropClass (V : Vocab) (c : Ty) : Bool :=
-  (c.conApp.map (·.1)).any fun j => ((V.tycons[j]?).map (·.prop)).getD false
+  (c.conApp.map (·.1)).any fun j => ((V.tycon? j).map (·.prop)).getD false
 
 /-- The properties that a term needs where it is stated (`needsOf`) and that the classes
 `have_` do not give: those that the sentence must state of its types. -/
@@ -878,7 +962,7 @@ def tyNeedsMissing (V : Vocab) (ts : List Ty) (fits : Ty → Bool) : Ty → List
     (match f with
      | .tcon c =>
        if ts.contains a then
-         ((V.tycons[c]?).map fun tc =>
+         ((V.tycon? c).map fun tc =>
            if tc.args.isEmpty then (tc.needs.map fun n => Ty.tapp (.tcon n) a).filter (!fits ·) else []).getD []
        else []
      | _ => []) ++ tyNeedsMissing V ts fits f ++ tyNeedsMissing V ts fits a
@@ -892,7 +976,7 @@ constructors need (`tyNeedsMissing`). They follow the other entries, as entries 
 def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
   -- (the classes of the constants, looked up in a tree: `needsTree`)
   let nt := V.needsTree
-  let cn (i : Nat) : List Ty := (NatTree.find? (i + 1) nt i).getD []
+  let cn (i : Nat) : List Ty := (nt.find? i).getD []
   let top := ts.length - 1
   -- (an entry of fewer parameters is read at each type alone, not once more with every other)
   let uses (tys : List Ty) (tms : List Tm) : Bool :=
@@ -926,8 +1010,8 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
   -- the scalar multiple of a module is notation on the module, and its constant is of the
   -- module and the ring of the scalars; the dimension is of the module, over that ring)
   let okMethod (m : Method) : Bool :=
-    (uses ([m.ty, V.consts.getD m.const .prop] ++ cn m.const) (m.dom.map ([·]) |>.getD [])) &&
-    !(it m.ty).hasPar && !(it (V.consts.getD m.const .prop)).hasPar &&
+    (uses ([m.ty, (V.const? m.const).getD .prop] ++ cn m.const) (m.dom.map ([·]) |>.getD [])) &&
+    !(it m.ty).hasPar && !(it ((V.const? m.const).getD .prop)).hasPar &&
     (m.dom.map ([·]) |>.getD []).all (fun t => !(im t).anyTy Ty.hasPar && (V.needsIn nt (im t)).all fits) &&
     needsConst m.const
   let G := V.generic
@@ -946,7 +1030,7 @@ def instancesFor (V : Vocab) (ts : List Ty) (cls : List Ty) : Vocab :=
       { n with ty := it n.ty, value := im n.value, doms := n.doms.map (·.map im) }
     methods := V.methods ++ methods.map fun m => { m with ty := it m.ty, dom := m.dom.map im }
     methodTys := V.methodTys ++ methods.filterMap fun m =>
-      if ((V.consts[m.const]?).map Ty.hasPar).getD false then some (it m.ty, m.op, ts) else none
+      if ((V.const? m.const).map Ty.hasPar).getD false then some (it m.ty, m.op, ts) else none
     symbols := V.symbols ++ (sel (fun s => [s.ty]) G.symbols I.symbols).map fun s =>
       { s with ty := it s.ty, doms := s.doms.map (·.map im) } }
 
@@ -968,7 +1052,7 @@ vocabulary does not grow with every pair of types of an article. Each constructo
 are read at the pairs that fit it, not at the pairs that fit another (a disjoint union `X ⊕ Y`
 asks nothing of its types, a matrix a finite index type). -/
 def pairsAt (V : Vocab) (classes : List (List Ty)) (n : Nat) : Vocab :=
-  let ps := V.tycons.zipIdx.filter (·.1.pairs)
+  let ps := V.pairCons
   if ps.isEmpty then V else
   let G := V.generic
   let has (k c : Nat) : Bool := (classes.getD k []).any fun t => (t.conApp.map (·.1)) == some c
@@ -1019,7 +1103,7 @@ third: `[a, c, b]` (a map of the coefficients of a matrix indexed by `c` into an
 `Matrix.submatrix`). Only the entries about such types, as `pairsAt`, and each where its
 constants find their classes. -/
 def pairMapsAt (V : Vocab) (classes : List (List Ty)) (a b : Ty) (ks : List Nat) : Vocab :=
-  let cs := (V.tycons.zipIdx.filter (·.1.pairs)).map (·.2)
+  let cs := V.pairCons.map (·.2)
   if cs.isEmpty then V else
   let G := V.generic
   let P := pairEntries cs G

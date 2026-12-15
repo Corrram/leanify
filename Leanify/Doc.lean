@@ -3288,7 +3288,7 @@ def mapType (dt ct : Ty) : M (Option (Ty × Tm)) := do
   let st ← get
   let ms := st.vocab.methods.filter (·.op == .sig)
   pure <| ms.findSome? fun m =>
-    match (st.vocab.consts[m.const]? : Option Ty) with
+    match (st.vocab.const? m.const : Option Ty) with
     | some (Ty.fn (Ty.fn d Ty.prop) (Ty.fn (Ty.fn c Ty.prop) (Ty.fn t Ty.prop))) =>
       if d == dt && c == ct && t == m.ty then some (m.ty, Tm.const m.const) else none
     | _ => none
@@ -3493,7 +3493,7 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
           if let some c := ((V.needsOf p ++ V.tyNeedsMissing ts (V.givesClass have_) (ty.instPars ts)).filter
               fun c => !V.givesClass have_ c).head? then
             if let some (k, args) := c.conApp then
-              let cname := ((V.tycons[k]?).map (·.name)).getD w!"structure"
+              let cname := ((V.tycon? k).map (·.name)).getD w!"structure"
               let tname ← Elab.tyName (args.getLast?.getD (.par 0))
               -- (the words of the phrase; of `$v$-NAME`, the name)
               let ws := (phrase.filterMap fun i => match i with | .w w => some w | _ => none).dropWhile (· == w!"-")
@@ -3685,7 +3685,7 @@ def kindExtra (b : BindInfo) : M Tm := do
   let regs ← Elab.classesOf n
   let V := (← get).vocab
   let property (c : Ty) : Bool := match c.conApp with
-    | some (k, _) => ((V.tycons[k]?).map (·.prop)).getD false
+    | some (k, _) => ((V.tycon? k).map (·.prop)).getD false
     | none => false
   let asked : List Tm := match b.pred with
     | some (.lam (.kind _) .tt body) => body.conjuncts.map (Tm.subst .tt 0)
@@ -3705,7 +3705,7 @@ def kindModFits (V : Vocab) (have_ : List Ty) (t : Ty) (scalars : List Ty) (m : 
   | some (cls, others) =>
     let at_ := cls.map (Ty.instPars ([t] ++ scalars.take 1))
     (at_.all fun a => match a.conApp with
-      | some (c, args) => (((V.tycons[c]?).map (·.needs)).getD []).all fun need =>
+      | some (c, args) => (((V.tycon? c).map (·.needs)).getD []).all fun need =>
           V.givesClass have_ (V.needAt need args t scalars)
       | none => true) &&
     (others.all fun o => (V.needsOf (o.instPars ([t] ++ scalars.take 1))).all (V.givesClass have_))
@@ -3992,11 +3992,11 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   -- (a class that another of the phrase gives is said by it)
   let kept := cls.filter fun c => !cls.any (gives · c)
   -- two structures of one class on the type
-  let isProp (t : Ty) : Bool := (conOf t).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
+  let isProp (t : Ty) : Bool := (conOf t).any fun c => ((V.tycon? c).map (·.prop)).getD false
   let dataOf (t : Ty) : List Nat := match conOf t with
-    | some c => (V.classesFrom c).filter fun d => !(((V.tycons[d]?).map (·.prop)).getD false)
+    | some c => (V.classesFrom c).filter fun d => !(((V.tycon? d).map (·.prop)).getD false)
     | none => []
-  let name (t : Ty) : Codes := ((conOf t).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
+  let name (t : Ty) : Codes := ((conOf t).bind fun c => (V.tycon? c).map (·.name)).getD w!"structure"
   for (a, i) in kept.zipIdx do
     for b in kept.drop (i + 1) do
       -- (over two different types, `Module A M` and `Module R M`, two structures may be one
@@ -4009,7 +4009,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   -- a property is said of a structure that is there
   for a in kept do
     if let some c := conOf a then
-      for need in ((V.tycons[c]?).map (·.needs)).getD [] do
+      for need in ((V.tycon? c).map (·.needs)).getD [] do
         let needTy : Ty := match a with | .tapp _ x => V.classAt need x | _ => .tcon need
         -- (a class over the other type needs its classes over that type too)
         let needTy := match a.conApp with
@@ -4020,28 +4020,28 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
           | _ => needTy
         if !V.givesClass kept needTy then
           fail E.finding (w!"`" ++ name a ++ w!"` is said of a type with the structure `" ++
-            (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
+            (((V.tycon? need).map (·.name)).getD w!"structure") ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
       -- (a class over another type: that type has what the class asks of it, a ring)
       if let some (_, [Ty.tvar m, _]) := a.conApp then
         let s : Ty := .tvar m
         if other == some s || other2 == some s || second?.isSome then
-          for need in ((V.tycons[c]?).map (·.argNeeds)).getD [] do
+          for need in ((V.tycon? c).map (·.argNeeds)).getD [] do
             -- (or a property that the binder of the other type states of it: the ordered ring
             -- of a convex space, `IsStrictOrderedRing R`)
             if !V.givesClass ((← Elab.classesOf m) ++ (← Elab.propsOf m)) (V.classAt need s) then
               fail E.finding (w!"`" ++ name a ++ w!"` is over a type with the structure `" ++
-                (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName s) ++ w!" was bound without")
+                (((V.tycon? need).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName s) ++ w!" was bound without")
       -- (a property over two other types, `par 2` before `par 1`: what it asks of the first is
       -- over the second, `a module $M$ over $A$ and over $R$ with compatible scalars` asks that
       -- `A` be an algebra over `R`, Mathlib `IsScalarTower R A M`; in the other order it is
       -- refused, with the order to write)
       if isProp a then
         if let some (_, [Ty.tvar mw, Ty.tvar m, _]) := a.conApp then
-          for need in ((V.tycons[c]?).map (·.argNeeds)).getD [] do
+          for need in ((V.tycon? c).map (·.argNeeds)).getD [] do
             let needTy := (V.classAt need (.tvar m)).instPars [.par 0, .tvar mw]
             if !V.givesClass ((← Elab.classesOf m) ++ (← Elab.propsOf m)) needTy then
               fail E.finding (w!"`" ++ name a ++ w!"` asks that " ++ (← Elab.tyName (.tvar m)) ++ w!" have the structure `" ++
-                (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"` over " ++ (← Elab.tyName (.tvar mw)) ++
+                (((V.tycon? need).map (·.name)).getD w!"structure") ++ w!"` over " ++ (← Elab.tyName (.tvar mw)) ++
                 w!", which it was bound without: the first type after `over` is the algebra, the second its ring (… over $A$ and over $R$, after `let $A$ be an algebra over $R$`)")
   let k ← Elab.bindType v (kept.filter (!isProp ·)) (kept.filter isProp)
   let at_ : List Ty := kept.map (Ty.instPars [.tvar k])
@@ -4049,11 +4049,11 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   -- read from here on)
   for c in at_ do
     if let some (j, [s, _]) := c.conApp then
-      if ((V.tycons[j]?).map (·.args)) == some [.par 1] && s != .tvar k then
+      if ((V.tycon? j).map (·.args)) == some [.par 1] && s != .tvar k then
         Elab.ensureMaps (.fn (.tvar k) s)
     -- (a type over two others by one class: the entries of three types are read at the three)
     if let some (j, [w, s, _]) := c.conApp then
-      if ((V.tycons[j]?).map (·.args.length)) == some 2 && s != .tvar k && w != .tvar k then
+      if ((V.tycon? j).map (·.args.length)) == some 2 && s != .tvar k && w != .tvar k then
         Elab.ensureOverTwo (.tvar k) s w
   -- a notion of the article is said of a type with the structures that it was defined with
   -- (a word with a number about the type and the type that it is over, `an action set $X$ over
@@ -4065,7 +4065,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
     | _ => pure []
   for o in others do
     if let some c := ((V.needsOf o).filter fun c => !V.givesClass (at_ ++ otherCls) c).head? then
-      let cname := ((conOf c).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
+      let cname := ((conOf c).bind fun c => (V.tycon? c).map (·.name)).getD w!"structure"
       fail E.finding (w!"a word of this noun phrase is said of a type with the structure `" ++
         cname ++ w!"`, which this noun phrase does not give $" ++ v ++ w!"$")
   -- (a set has no class: nothing is asked of the type)
@@ -6806,7 +6806,7 @@ translator states it as Lean's product. None in a vocabulary without these const
 def newProduct (ta tb : Ty) : M (Option BindInfo) := do
   let some (cF, cS, cM, cP) ← Elab.pairConsts | return none
   let V := (← get).vocab
-  let some tc := (((V.constNeeds.lookup cF).getD []).head?.bind (·.conApp)).map (·.1) | return none
+  let some tc := ((V.needs cF).head?.bind (·.conApp)).map (·.1) | return none
   -- (its name has the names of the two types, for the findings)
   let nameOf (t : Ty) : M Codes := do
     match t with
@@ -6909,8 +6909,8 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
         | nm => nm).getD [63])
     | _ => pure [63]
   let name : Codes := w!"\\@T" ++ (← nameOf tm) ++ w!"\\otimes_{" ++ (← nameOf tr) ++ w!"} " ++ (← nameOf tn)
-  let ns := (V.constNeeds.lookup cT).getD []
-  let onT (c : Nat) : List Ty := (((V.constNeeds.lookup c).getD []).filter fun x =>
+  let ns := V.needs cT
+  let onT (c : Nat) : List Ty := ((V.needs c).filter fun x =>
     x.hasParAt 0 && (x.conApp.map (·.1)) != some tc).map (Ty.instPars [.par 0, tr, tm, tn])
   -- (more structure where the factors have it: the statements of the roles `tensor algebra`
   -- (`A ⊗ B` of two algebras is an algebra) and `tensor base change` (`A ⊗ M` of an algebra
@@ -6919,8 +6919,8 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
   let classes := (← get).tyVars.map (·.2)
   let around := V.classesAt classes tr ++ V.classesAt classes tm ++ V.classesAt classes tn
   let extra : List Nat := ([w!"tensor algebra", w!"tensor base change"].filterMap fun r =>
-    V.constIncl.findIdx? (· == r)).filter fun c =>
-      (((V.constNeeds.lookup c).getD []).filter fun x => !x.hasParAt 0).all fun x =>
+    V.role? r).filter fun c =>
+      ((V.needs c).filter fun x => !x.hasParAt 0).all fun x =>
         V.givesClass around (x.instPars [.par 0, tr, tm, tn])
   -- (the classes of the tensor product: those of the roles, without one that another gives,
   -- so that the type has one addition: a ring, not a ring and an additive group)
@@ -6932,7 +6932,7 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
   let propsM : List Ty ← match tm with
     | .tvar km => Elab.propsOf km
     | _ => pure []
-  let towerRole : Option Nat := V.constIncl.findIdx? (· == w!"tensor tower")
+  let towerRole : Option Nat := V.role? w!"tensor tower"
   let towerAs : List Ty := (propsM.filterMap fun p => match p.conApp with
     | some (_, [r', a, m']) => if r' == tr && m' == tm && a != tr && a.bound then some a else none
     | _ => none).eraseDups
@@ -6940,12 +6940,12 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
     | some c, [ta] =>
       -- (of the second factor only what the tensor product asks: the ring itself is a module
       -- over itself, `M ⊗_R R`, as in `Elab.tensorFactorsOk`)
-      if (((V.constNeeds.lookup c).getD []).filter fun x => !x.hasParAt 0 && !(tn == tr && x.hasParAt 3)).all fun x =>
+      if ((V.needs c).filter fun x => !x.hasParAt 0 && !(tn == tr && x.hasParAt 3)).all fun x =>
           V.givesClass (around ++ V.classesAt classes ta ++ propsM) (x.instPars [.par 0, tr, tm, tn, ta]) then
         some (c, ta) else none
     | _, _ => none
   let onTower : List Ty := match tower with
-    | some (c, ta) => (((V.constNeeds.lookup c).getD []).filter fun x =>
+    | some (c, ta) => ((V.needs c).filter fun x =>
         x.hasParAt 0 && (x.conApp.map (·.1)) != some tc).map (Ty.instPars [.par 0, tr, tm, tn, ta])
     | none => []
   let all := (ns.filter fun c => c.hasParAt 0 && (c.conApp.map (·.1)) != some tc).map
@@ -6959,7 +6959,7 @@ def newTensor (tr tm tn : Ty) : M (Option BindInfo) := do
   -- `rt` of a scalar and an element, is read from here on)
   for c in own.map (Ty.instPars [T]) do
     if let some (j, [s, _]) := c.conApp then
-      if ((V.tycons[j]?).map (·.args)) == some [.par 1] && s != T then
+      if ((V.tycon? j).map (·.args)) == some [.par 1] && s != T then
         Elab.ensureMaps (.fn T s)
   Elab.ensureTensorEntries k
   let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [T])
@@ -7031,7 +7031,7 @@ constants. -/
 def newSigma (ti tx : Ty) (fam : Tm) (name : Codes) : M (Option BindInfo) := do
   let some (cS, cV) ← Elab.sigmaConsts | return none
   let V := (← get).vocab
-  let own : List Ty := (((V.constNeeds.lookup cS).getD []).filter (·.hasParAt 0)).map (Ty.instPars [.par 0, ti, tx])
+  let own : List Ty := ((V.needs cS).filter (·.hasParAt 0)).map (Ty.instPars [.par 0, ti, tx])
   let k ← Elab.bindType name own
   let S := Ty.tvar k
   -- (the entries about it are those of maps from it to the indices and to `X`, read for the
@@ -7089,7 +7089,7 @@ def newOpposite (tc : Ty) : M (Option BindInfo) := do
   let some (_, _, cH, _, _, _) ← Elab.oppositeConsts | return none
   let some oc ← Elab.oppositeClass | return none
   let V := (← get).vocab
-  let some tcon := V.tycons[oc]? | return none
+  let some tcon := V.tycon? oc | return none
   -- (only of a type with what the class asks of the category it is the opposite of)
   let have_ ← Elab.classesOf k
   unless tcon.argNeeds.all (fun c => V.givesClass have_ (Ty.tapp (.tcon c) tc)) do return none
@@ -7128,7 +7128,7 @@ def newFunctorCat (td te : Ty) : M (Option BindInfo) := do
   let some cH ← Elab.functorCatConst | return none
   let some fc ← Elab.functorCatClass | return none
   let V := (← get).vocab
-  let some tcon := V.tycons[fc]? | return none
+  let some tcon := V.tycon? fc | return none
   -- (only of types with what the class asks of the two categories)
   let hd ← Elab.classesOf kd
   let he ← Elab.classesOf ke
@@ -7220,7 +7220,7 @@ def newSlice (under : Bool) (tc : Ty) (cn xn : Codes) (x : Tm) : M (Option BindI
   let .tvar k := tc | return none
   let some (cH, oc) ← Elab.sliceRole under | return none
   let V := (← get).vocab
-  let some tcon := V.tycons[oc]? | return none
+  let some tcon := V.tycon? oc | return none
   -- (only of a type with what the class asks of the category it is the slice category of)
   let have_ ← Elab.classesOf k
   unless tcon.argNeeds.all (fun c => V.givesClass have_ (Ty.tapp (.tcon c) tc)) do return none
@@ -7279,7 +7279,7 @@ def newBuilt (nm : Codes) (tc : Ty) (a : Codes) (x : Option Tm) : M (Option Bind
   let .tvar k := tc | return none
   let some (cH, oc, _) ← Elab.builtRole nm | return none
   let V := (← get).vocab
-  let some tcon := V.tycons[oc]? | return none
+  let some tcon := V.tycon? oc | return none
   -- (only of a type with what the class asks of the category it is built from)
   let have_ ← Elab.classesOf k
   unless tcon.argNeeds.all (fun c => V.givesClass have_ (Ty.tapp (.tcon c) tc)) do return none
@@ -9962,7 +9962,7 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
     xs.filter (field · == w!"this article") ++ xs.filter (field · != w!"this article")
   let haveK ← Elab.classesOf k
   let scalarsK : List Ty := haveK.filterMap fun c => match c.conApp with
-    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
+    | some (j, [s, _]) => if ((V.tycon? j).map (·.args)).any (!·.isEmpty) then some s else none
     | _ => none
   let haveP := haveK ++ (← Elab.propsOf k)
   let ownNoun := (ownFirst (·.field) V.generic.kinds).find? (fun n => !nounWords.isEmpty && key n.sing == some nounWords)
@@ -9993,8 +9993,8 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
           let cls := ((parts.flatMap (·.1)).map (Ty.instPars ([.tvar k] ++ scalarsK.take 1))).eraseDups
           let others := (parts.flatMap (·.2)).map (Tm.instPars ([.tvar k] ++ scalarsK.take 1))
           if !(cls.any Ty.hasPar) then
-            let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
-            let cname (c : Ty) : Codes := ((c.conApp.map (·.1)).bind fun j => (V.tycons[j]?).map (·.name)).getD w!"structure"
+            let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycon? c).map (·.prop)).getD false
+            let cname (c : Ty) : Codes := ((c.conApp.map (·.1)).bind fun j => (V.tycon? j).map (·.name)).getD w!"structure"
             -- (a structure that the type was bound without, which the vocabulary also has as
             -- a property of the structures that are there: `$R$ is a field` of a ring)
             let rec asProp (p : Nat) : Ty → Ty
@@ -10002,7 +10002,7 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
               | .tcon _ => .tcon p
               | t => t
             let cls := cls.map fun c => if isProp c || V.givesClass haveK c then c else
-              match (c.conApp.map (·.1)).bind fun j => (V.tycons[j]?).bind (·.asProp) with
+              match (c.conApp.map (·.1)).bind fun j => (V.tycon? j).bind (·.asProp) with
               | some p => asProp p c
               | none => c
             for c in cls do
@@ -10014,10 +10014,10 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
                    else w!" was bound without: a type has the structures of the noun that binds it (Let " ++ tname ++ w!" be …)"))
             for a in cls.filter isProp do
               if let some (c, args) := a.conApp then
-                for need in ((V.tycons[c]?).map (·.needs)).getD [] do
+                for need in ((V.tycon? c).map (·.needs)).getD [] do
                   if !V.givesClass (haveP ++ cls) (V.needAt need args (.tvar k) scalarsK) then
                     fail E.finding (quoted nounWords ++ w!" is said of a type with the structure `" ++
-                      (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
+                      (((V.tycon? need).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
             for o in others do
               if let some c := ((V.needsOf o).filter fun c => !V.givesClass haveK c).head? then
                 fail E.finding (quoted nounWords ++ w!" is said of a type with the structure `" ++ cname c ++ w!"`, which " ++
@@ -10032,7 +10032,7 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
     if others.isEmpty then return none
     let have_ ← Elab.classesOf k
     if let some c := ((cls.map (Ty.instPars [.tvar k])).filter fun c => !V.givesClass have_ c).head? then
-      let cname := ((c.conApp.map (·.1)).bind fun c => (V.tycons[c]?).map (·.name)).getD w!"structure"
+      let cname := ((c.conApp.map (·.1)).bind fun c => (V.tycon? c).map (·.name)).getD w!"structure"
       fail E.finding (quoted nounWords ++ w!" is a notion that the article defines for a type with the structure `" ++ cname ++
         w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
     return some (Elab.conjAll (others.map (Tm.instPars [.tvar k])))
@@ -10052,7 +10052,7 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
     -- $Y$`: a statement that names them, `par 1` and `par 2`, is the statement at the three,
     -- whose structures are those of the three types)
     let overTwo : List Ty := (have_.findSome? fun c => match c.conApp with
-      | some (j, [w, s, _]) => if ((V.tycons[j]?).map (·.args.length)) == some 2 then some [s, w] else none
+      | some (j, [w, s, _]) => if ((V.tycon? j).map (·.args.length)) == some 2 then some [s, w] else none
       | _ => none).getD []
     let three : Bool := !overTwo.isEmpty && others.any fun o => o.anyTy (Ty.hasParAt 2)
     let mut have_ := have_
@@ -10062,24 +10062,24 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
     let ts := others.map (Tm.instPars (if three then [.tvar k] ++ overTwo else [.tvar k]))
     for t in ts do
       if let some c := ((V.needsOf t).filter fun c => !V.givesClass have_ c).head? then
-        let cname := ((c.conApp.map (·.1)).bind fun j => (V.tycons[j]?).map (·.name)).getD w!"structure"
+        let cname := ((c.conApp.map (·.1)).bind fun j => (V.tycon? j).map (·.name)).getD w!"structure"
         fail E.finding (quoted name ++ w!" is said of a type with the structure `" ++ cname ++ w!"`, which " ++
           (← Elab.tyName (.tvar k)) ++ w!" was bound without")
     return some (Elab.conjAll ts)
   if !others.isEmpty || cls.isEmpty then return none
-  let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycons[c]?).map (·.prop)).getD false
+  let isProp (t : Ty) : Bool := (t.conApp.map (·.1)).any fun c => ((V.tycon? c).map (·.prop)).getD false
   if !cls.all isProp then return none
   -- (a property of a structure that is there, or of a property that the binder states)
   let have_ := haveP
   -- (a property over the other type of the structure, `finite-dimensional` over the scalars
   -- of the vector space)
   let scalars : List Ty := have_.filterMap fun c => match c.conApp with
-    | some (j, [s, _]) => if ((V.tycons[j]?).map (·.args)).any (!·.isEmpty) then some s else none
+    | some (j, [s, _]) => if ((V.tycon? j).map (·.args)).any (!·.isEmpty) then some s else none
     | _ => none
   -- (of a type over two other types: over the one whose structure the property is about)
   let scalars : List Ty := match scalars.find? fun s => cls.all fun c0 =>
       match (c0.instPars [.tvar k, s]).conApp with
-      | some (c, args) => (((V.tycons[c]?).map (·.needs)).getD []).all fun need =>
+      | some (c, args) => (((V.tycon? c).map (·.needs)).getD []).all fun need =>
           V.givesClass have_ (V.needAt need args (.tvar k) [s])
       | none => true with
     | some s => [s] ++ scalars.filter (· != s)
@@ -10088,10 +10088,10 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   if at_.any Ty.hasPar then return none
   for a in at_ do
     if let some (c, args) := a.conApp then
-      for need in ((V.tycons[c]?).map (·.needs)).getD [] do
+      for need in ((V.tycon? c).map (·.needs)).getD [] do
         if !V.givesClass have_ (V.needAt need args (.tvar k) scalars) then
           fail E.finding (quoted name ++ w!" is said of a type with the structure `" ++
-            (((V.tycons[need]?).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
+            (((V.tycon? need).map (·.name)).getD w!"structure") ++ w!"`, which " ++ (← Elab.tyName (.tvar k)) ++ w!" was bound without")
   pure (some (Elab.conjAll (at_.map Tm.inst)))
 
 /-- A relation of two types that the article binds, said of one about the other in words
@@ -15448,7 +15448,7 @@ with (`TyCon.carried`). A symbol of the vocabulary for that notation (`+`, `\cdo
 stands for itself. None where a symbol does not fit. -/
 def tupleMacros (V : Vocab) (k : Nat) (cls : List Ty) (ss : List Tok) : Option (List SymMacro) := do
   let ops ← cls.findSome? fun c => match c.conApp with
-    | some (k, _) => ((V.tycons[k]?).map (·.carried)).bind fun ops => if ops.length == ss.length && !ops.isEmpty then some ops else none
+    | some (k, _) => ((V.tycon? k).map (·.carried)).bind fun ops => if ops.length == ss.length && !ops.isEmpty then some ops else none
     | none => none
   let l : MT := .id w!"\\@slot0"
   let r : MT := .id w!"\\@slot1"
