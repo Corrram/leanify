@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): functors to the core and from the free groupoid.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: functors to the core and from the free groupoid}
+
+\begin{lemma}\label{corelift}
+Let $C$ be a category, let $G$ be a groupoid and let $F\colon G\to C$ be a functor. If $F$ is faithful, then the lift of the functor $F$ to $\mathrm{Core}(C)$ is faithful. If the lift of the functor $F$ to $\mathrm{Core}(C)$ is essentially surjective, then $F$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{freegroupoid}
+Let $C$ be a category, let $G$ be a groupoid and let $F\colon C\to G$ be a functor. Then the canonical functor from $C$ to $\mathrm{FreeGpd}(C)$ is essentially surjective. If $F$ is essentially surjective, then the extension of the functor $F$ to $\mathrm{FreeGpd}(C)$ is essentially surjective. If the extension of the functor $F$ to $\mathrm{FreeGpd}(C)$ is faithful and the canonical functor from $C$ to $\mathrm{FreeGpd}(C)$ is faithful, then $F$ is faithful.
+\end{lemma}
+
+\end{document}

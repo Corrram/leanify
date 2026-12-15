@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): the core and the reversed monoidal category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: the core and the reversed monoidal category}
+
+\begin{lemma}\label{core}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor, let $X,Y\in\mathrm{Core}(C)$ and let $f\colon X\to Y$ be a morphism. Then the inclusion functor from $\mathrm{Core}(C)$ to $C$ is faithful. Then the inclusion functor from $\mathrm{Core}(C)$ to $C$ is essentially surjective. Then $f$ is an isomorphism. If $F$ is faithful, then the functor induced by $F$ from $\mathrm{Core}(C)$ to $\mathrm{Core}(D)$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{reversed}
+Let $C$ be a category. Then the canonical functor from $C$ to $\mathrm{Rev}(C)$ is an equivalence of categories. Then the canonical functor from $\mathrm{Rev}(C)$ to $C$ is an equivalence of categories.
+\end{lemma}
+
+\end{document}

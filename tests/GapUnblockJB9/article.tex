@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{componentspace}
+Let $X$ be a connected topological space. Let $Y$ be a component space of $X$. Let $x,y\in X$. Then the canonical image of $x$ in the component space $Y$ is the canonical image of $y$ in the component space $Y$.
+\end{lemma}
+
+\begin{lemma}\label{discretequotient}
+Let $X$ be a topological space. Let $R$ be a discrete quotient relation on $X$. Let $x,y\in X$. If $R(x,y)$, then $R(y,x)$.
+\end{lemma}
+
+\begin{lemma}\label{flowsum}
+Let $T$ be a topological additive group. Let $X$ be a topological space. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $X$. Suppose that $f$ is a continuous flow of $T$ on $X$. Let $s,t\in T$ and $x\in X$. Then $f_{s+t}(x)=f_s(f_t(x))$.
+\end{lemma}
+
+\begin{lemma}\label{floworbit}
+Let $T$ be a topological additive group. Let $X$ be a topological space. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $X$. Suppose that $f$ is a continuous flow of $T$ on $X$. Let $x\in X$ and $t\in T$. Let $A\subseteq X$. Suppose that $A$ is the flow orbit of $x$ under $f$. Then $f_t(x)\in A$.
+\end{lemma}
+
+\begin{lemma}\label{opennormal}
+Let $G$ be a topological group. Let $N$ be an open normal subgroup of $G$. Then $N$ is closed.
+\end{lemma}
+
+\end{document}

@@ -3978,6 +3978,174 @@ name = "GapCuratedQT12"
 srcDir = "tests"
 globs = ["GapCuratedQT12.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the Karoubi envelope.
+name = "GapCatJD1"
+srcDir = "tests"
+globs = ["GapCatJD1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the core and the reversed monoidal category.
+name = "GapCatJD2"
+srcDir = "tests"
+globs = ["GapCatJD2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: functors to the core and from the free groupoid.
+name = "GapCatJD3"
+srcDir = "tests"
+globs = ["GapCatJD3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: maps of free groupoids, paths.
+name = "GapCatJD4"
+srcDir = "tests"
+globs = ["GapCatJD4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the left cone, the comonad of an object.
+name = "GapCatJD5"
+srcDir = "tests"
+globs = ["GapCatJD5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the right cone.
+name = "GapCatJD6"
+srcDir = "tests"
+globs = ["GapCatJD6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the thin skeleton, comonads of adjunctions.
+name = "GapCatJD7"
+srcDir = "tests"
+globs = ["GapCatJD7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: commutative squares.
+name = "GapCatJD8"
+srcDir = "tests"
+globs = ["GapCatJD8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: monoid objects and group objects.
+name = "GapCatJD9"
+srcDir = "tests"
+globs = ["GapCatJD9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: additive monoid objects and additive group objects.
+name = "GapCatJD10"
+srcDir = "tests"
+globs = ["GapCatJD10.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: functors of monoid objects and group objects.
+name = "GapCatJD11"
+srcDir = "tests"
+globs = ["GapCatJD11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: functors of additive monoid objects and additive group objects.
+name = "GapCatJD12"
+srcDir = "tests"
+globs = ["GapCatJD12.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: commutative monoid objects and commutative group objects.
+name = "GapCatJD13"
+srcDir = "tests"
+globs = ["GapCatJD13.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: functors of commutative monoid and group objects.
+name = "GapCatJD14"
+srcDir = "tests"
+globs = ["GapCatJD14.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: comonoid objects.
+name = "GapCatJD15"
+srcDir = "tests"
+globs = ["GapCatJD15.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: bimonoid objects.
+name = "GapCatJD16"
+srcDir = "tests"
+globs = ["GapCatJD16.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: graded objects.
+name = "GapCatJD17"
+srcDir = "tests"
+globs = ["GapCatJD17.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: actions, subgroupoids and fibre functors.
+name = "GapCatJD18"
+srcDir = "tests"
+globs = ["GapCatJD18.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB1"
+srcDir = "tests"
+globs = ["GapUnblockJB1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB2"
+srcDir = "tests"
+globs = ["GapUnblockJB2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB3"
+srcDir = "tests"
+globs = ["GapUnblockJB3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB4"
+srcDir = "tests"
+globs = ["GapUnblockJB4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB5"
+srcDir = "tests"
+globs = ["GapUnblockJB5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB6"
+srcDir = "tests"
+globs = ["GapUnblockJB6.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB7"
+srcDir = "tests"
+globs = ["GapUnblockJB7.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB8"
+srcDir = "tests"
+globs = ["GapUnblockJB8.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB9"
+srcDir = "tests"
+globs = ["GapUnblockJB9.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB10"
+srcDir = "tests"
+globs = ["GapUnblockJB10.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

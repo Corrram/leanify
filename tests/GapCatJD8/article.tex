@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): commutative squares.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: commutative squares}
+
+\begin{lemma}\label{squares}
+Let $C$ be a category and let $S\in\mathrm{Sq}(C)$. If the top morphism of the square $S$ is a monomorphism, and the right morphism of the square $S$ is a monomorphism, then the left morphism of the square $S$ is a monomorphism. If the left morphism of the square $S$ is an epimorphism, and the bottom morphism of the square $S$ is an epimorphism, then the right morphism of the square $S$ is an epimorphism. Then the transposed square of the transposed square of $S$ is equal to $S$. If the right morphism of the square $S$ is a monomorphism and $S$ is a pullback square, then the left morphism of the square $S$ is a monomorphism. If the left morphism of the square $S$ is an epimorphism and $S$ is a pushout square, then the right morphism of the square $S$ is an epimorphism. If $S$ is a pullback square, then the transposed square of $S$ is a pullback square.
+\end{lemma}
+
+\begin{lemma}\label{squaremaps}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is faithful, then the functor induced by $F$ from $\mathrm{Sq}(C)$ to $\mathrm{Sq}(D)$ is faithful.
+\end{lemma}
+
+\end{document}

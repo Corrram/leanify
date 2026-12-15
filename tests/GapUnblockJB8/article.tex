@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{onepointmap}
+Let $X$ be a topological space. Let $Y$ be a one-point compactification of $X$. Let $Z$ be a topological space. Let $W$ be a one-point compactification of $Z$. Let $f\colon X\to Z$ be a map. Let $g\colon Y\to W$ be a map. Suppose that $g$ is the map induced by $f$ from the one-point compactification $Y$ to the one-point compactification $W$. Let $z$ be the point at infinity of $Y$ over $X$. Let $w$ be the point at infinity of $W$ over $Z$. Then $g(z)=w$.
+\end{lemma}
+
+\begin{lemma}\label{kolmogorov}
+Let $X$ be a topological space. Let $Y$ be a kolmogorov quotient of $X$. Let $x,y\in X$. Let $a$ be the canonical image of $x$ in the kolmogorov quotient $Y$ and let $b$ be the canonical image of $y$ in the kolmogorov quotient $Y$. Let $U$ be an open subset of $X$ with $x\in U$. If $a=b$, then $y\in U$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): commutative monoid objects and commutative group objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: commutative monoid objects and commutative group objects}
+
+\begin{lemma}\label{comm}
+Let $C$ be a braided cartesian monoidal category, let $X,Y\in\mathrm{CommGrp}(C)$, let $B,E\in\mathrm{CommMon}(C)$, let $G\in\mathrm{Grp}(C)$ and let $M\in\mathrm{Mon}(C)$. Then the forgetful functor from $\mathrm{CommMon}(C)$ to $C$ is faithful. Then the forgetful functor from $\mathrm{CommGrp}(C)$ to $C$ is faithful. Then the forgetful functor from $\mathrm{CommMon}(C)$ to $\mathrm{Mon}(C)$ is full. Then the forgetful functor from $\mathrm{CommGrp}(C)$ to $\mathrm{Grp}(C)$ is full. Then the forgetful functor from $\mathrm{CommGrp}(C)$ to $\mathrm{CommMon}(C)$ is full. If $M$ is the underlying monoid object of $B$ in $\mathrm{Mon}(C)$ and the underlying monoid object of $E$ in $\mathrm{Mon}(C)$ is isomorphic as an object to $M$, then $E$ is isomorphic as an object to $B$. If $G$ is the underlying group object of $X$ in $\mathrm{Grp}(C)$ and the underlying group object of $Y$ in $\mathrm{Grp}(C)$ is isomorphic as an object to $G$, then $Y$ is isomorphic as an object to $X$. If $B$ is the underlying commutative monoid object of $X$ in $\mathrm{CommMon}(C)$ and the underlying commutative monoid object of $Y$ in $\mathrm{CommMon}(C)$ is isomorphic as an object to $B$, then $Y$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\end{document}

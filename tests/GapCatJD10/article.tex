@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): additive monoid objects and additive group objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: additive monoid objects and additive group objects}
+
+\begin{lemma}\label{addmon}
+Let $C$ be a cartesian monoidal category, let $X,Y\in\mathrm{AddGrp}(C)$ and let $A\in\mathrm{AddMon}(C)$. Then the forgetful functor from $\mathrm{AddMon}(C)$ to $C$ is faithful. Then the forgetful functor from $\mathrm{AddGrp}(C)$ to $C$ is faithful. Then the forgetful functor from $\mathrm{AddGrp}(C)$ to $\mathrm{AddMon}(C)$ is full. If $A$ is the underlying additive monoid object of $X$ in $\mathrm{AddMon}(C)$ and the underlying additive monoid object of $Y$ in $\mathrm{AddMon}(C)$ is isomorphic as an object to $A$, then $Y$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{trivialaddmon}
+Let $C$ be a monoidal category. Then the trivial additive monoid object of $\mathrm{AddMon}(C)$ is an initial object of $\mathrm{AddMon}(C)$.
+\end{lemma}
+
+\end{document}

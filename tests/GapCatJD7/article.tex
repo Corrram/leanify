@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): the thin skeleton, comonads of adjunctions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: the thin skeleton, comonads of adjunctions}
+
+\begin{lemma}\label{thin}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. Then the canonical functor from $C$ to $\mathrm{Thin}(C)$ is full. Then the canonical functor from $C$ to $\mathrm{Thin}(C)$ is essentially surjective. If $F$ is full, then the functor induced by $F$ from $\mathrm{Thin}(C)$ to $\mathrm{Thin}(D)$ is full. If $F$ is essentially surjective, then the functor induced by $F$ from $\mathrm{Thin}(C)$ to $\mathrm{Thin}(D)$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{comonadadj}
+Let $C$ and $D$ be categories, let $L\colon D\to C$ and $R\colon C\to D$ be functors and let $T\in\mathrm{Comonad}(C)$. If $T$ is induced by an adjunction of $L$ with $R$, then $L$ is left adjoint to $R$.
+\end{lemma}
+
+\end{document}

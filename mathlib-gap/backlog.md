@@ -1847,3 +1847,34 @@ Batch QT (manifolds, filtrations, cones, distributions, completions):
 - `Let $A$ be the minimal tensor product of the cones $C$ and $D$.` is not read (`$A\subseteq M\otimes_R N$` has to be bound first).
 - Some claims of the test articles say little (`localinvariant` and `henstock` are near tautologies): they test that the phrase is
   read, not that its meaning is right.
+
+# Unblock, round 1, integration 3 (2026-12-15): what the batches JD and JB left open
+
+Batch JD (categories built from a category, graded objects, actions, subgroupoids):
+
+- Reader, the smallest change: a built category in the signature of a functor (`Let $T\colon\mathrm{Kar}(C)\to C$ be a functor.`). Where
+  the reading of a signature calls `sliceTerm`, it would also call `builtTerm`. It also opens the functors of `\mathrm{Arr}(C)`.
+- Reader: built types of two arguments and of built types (`C\star D`, `\mathrm{Kar}(\mathrm{Kar}(C))`, `\mathrm{Mon}(C^{\mathrm{op}})`).
+- Built types in `Type 1` (`FormalCoproduct`, `Mat_`, `Ind`), bicategories and pseudofunctors, the large categories (`Cat`, `Grpd`).
+- A defect of the reader: `Let $C$ be a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.` is
+  read without `$E$`, since a bound type that the claim does not name is left out with its classes. The reading is stronger than
+  the sentence. Either the type stays in the claim, or the report names the letters that it left out.
+- No change of the reader: `Center(C)`, the free monoidal category of a set, glue data, differential objects, the subobject
+  classifier, continuous actions, fundamental groups of Galois categories.
+
+Batch JB (upper half plane, periods, angles, spheres, vector measures, outer measures, seminorms, compactifications, boxes):
+
+- Reader: the entries about two types are read only after a map between them, so `Let $f$ be a continuous flow of $T$ on $X$.` is not
+  read. In `headOf`, a noun with two complements that name two types would read them first (`ensureMaps`).
+- Reader: `f\colon\mathbb{R}^I\to E` as a signature (the box integral, 125 uses; also named by batch QT).
+- Reader: a notion whose value is a measure is not read in `Let $\mu$ be the …`; the article binds a measure and supposes the equation.
+- No change of the reader: cusps of a group with the projective real line as a sort, vector measures with a scalar density, the sort of
+  `RCLike` fields, the sorts with a category (`Profinite`, `LightProfinite`, `CompHaus`, `ProfiniteGrp`, `SemiNormedGrp`, `TopPair`).
+- `$\nu$ is the signed measure with density $f$ with respect to $\mu$` is an equation of functions on all subsets, also those that are
+  not measurable, where the value is not specified. As a hypothesis it does no harm; as a conclusion it cannot be proved. The
+  relation would compare the two on the measurable sets only.
+- 293 rows are readable or nearly so and not written yet (`open.tsv` of the checkpoint).
+
+Both: some phrases use a participle where an author writes a verb (`$X$ is admitting coproducts over …`, `$f$ is vanishing at the infinite
+cusp`, `$f$ is remaining bounded at …`, `$r$ is acting on the object $X$`, `$f$ is commuting with the actions …`). The vocabulary has
+verbs (`$a$ commutes with $b$`, `docs/writing.md`): try these phrases as verbs, so that the article can say `$f$ vanishes at …`.

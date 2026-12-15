@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): maps of free groupoids, paths.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: maps of free groupoids, paths}
+
+\begin{lemma}\label{freemap}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor. If $F$ is essentially surjective, then the functor induced by $F$ from $\mathrm{FreeGpd}(C)$ to $\mathrm{FreeGpd}(D)$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{paths}
+Let $C$ be a category, let $X,Y\in C$ and let $f,g\colon X\to Y$ be morphisms. Then the composition functor from $\mathrm{Path}(C)$ to $C$ is full. Then the composition functor from $\mathrm{Path}(C)$ to $C$ is essentially surjective. If the one-step path of $f$ in $\mathrm{Path}(C)$ is equal to the one-step path of $g$ in $\mathrm{Path}(C)$, then $f=g$.
+\end{lemma}
+
+\end{document}

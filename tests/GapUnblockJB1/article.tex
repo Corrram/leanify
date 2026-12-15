@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{boundedatinfinity}
+Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map. If $f$ is vanishing at the infinite cusp, then $f$ is remaining bounded at the infinite cusp.
+\end{lemma}
+
+\begin{lemma}\label{tendstozero}
+Let $c$ be a complex number with $c=0$. Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map. Then $f$ is vanishing at the infinite cusp if and only if $f$ is tending to $c$ at the infinite cusp.
+\end{lemma}
+
+\begin{lemma}\label{limitvalue}
+Let $c$ be a complex number. Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map. Suppose that $f$ is tending to $c$ at the infinite cusp. Then the limit value of $f$ at the infinite cusp is $c$.
+\end{lemma}
+
+\begin{lemma}\label{zeroatcusp}
+Let $c$ be a real number and let $k$ be an integer. Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map. If $f$ is vanishing at the cusp $c$ in weight $k$, then $f$ is remaining bounded at the cusp $c$ in weight $k$.
+\end{lemma}
+
+\begin{lemma}\label{qexpansionconstant}
+Let $c$ be a complex number. Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map with $f(z)=c$ for every $z\in\mathbb{C}$. Then the q-expansion coefficient of order $0$ of $f$ of width $1$ is $c$.
+\end{lemma}
+
+\begin{lemma}\label{cuspfunctionconstant}
+Let $c$ be a complex number. Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map with $f(z)=c$ for every $z\in\mathbb{C}$. Let $q$ be a complex number with $|q|<1$ and $q\ne0$. Then the cusp function of $f$ of width $1$ at $q$ is $c$.
+\end{lemma}
+
+\begin{lemma}\label{petersson}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map and let $g\colon\mathbb{C}\to\mathbb{C}$ be a map with $g(\tau)=0$. Let $k$ be an integer. Then the petersson integrand of weight $k$ of $f$ and $g$ at $\tau$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{normalizedderivative}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $c$ be a complex number. Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map with $f(z)=c$ for every $z\in\mathbb{C}$. Then the normalized modular derivative of $f$ at $\tau$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{serrederivative}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $f\colon\mathbb{C}\to\mathbb{C}$ be a map with $f(z)=1$ for every $z\in\mathbb{C}$. Let $k$ be a complex number and let $E$ be the normalized weight-two eisenstein series at $\tau$. Then the serre derivative of weight $k$ of $f$ at $\tau$ is $-\frac{k}{12}E$.
+\end{lemma}
+
+\begin{lemma}\label{weighttwosum}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $E$ be the normalized weight-two eisenstein series at $\tau$ and let $G$ be the unnormalized weight-two eisenstein series at $\tau$. Then $\frac{\pi^2}{3}E=G$.
+\end{lemma}
+
+\begin{lemma}\label{discriminant}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $d$ be the modular discriminant at $\tau$. Then $d\ne0$.
+\end{lemma}
+
+\begin{lemma}\label{discriminanteta}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $e$ be the dedekind eta function at $\tau$. Then the modular discriminant at $\tau$ is $e^{24}$.
+\end{lemma}
+
+\begin{lemma}\label{hyperboliccenter}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Then the euclidean center of the hyperbolic circle about $\tau$ of radius $0$ is $\tau$.
+\end{lemma}
+
+\begin{lemma}\label{fundamentaldomain}
+Let $\tau$ be a complex number. If $\tau$ is inside the open modular fundamental domain, then $\tau$ is inside the closed modular fundamental domain.
+\end{lemma}
+
+\begin{lemma}\label{periodlattice}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $\Lambda$ be the period lattice of $\tau$ and $1$. Then $\tau+1\in\Lambda$.
+\end{lemma}
+
+\begin{lemma}\label{weierstrasseven}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $\Lambda$ be the period lattice of $\tau$ and $1$. Let $z$ be a complex number with $z\notin\Lambda$ and $-z\notin\Lambda$. Then the weierstrass function of periods $\tau$ and $1$ at $-z$ is the weierstrass function of periods $\tau$ and $1$ at $z$.
+\end{lemma}
+
+\begin{lemma}\label{weierstrassderivative}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $\Lambda$ be the period lattice of $\tau$ and $1$. Let $z$ be a complex number with $z\notin\Lambda$ and $z+1\notin\Lambda$. Then the weierstrass derivative of periods $\tau$ and $1$ at $z+1$ is the weierstrass derivative of periods $\tau$ and $1$ at $z$.
+\end{lemma}
+
+\begin{lemma}\label{weierstrassequation}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $\Lambda$ be the period lattice of $\tau$ and $1$. Let $z$ be a complex number with $z\notin\Lambda$. Let $p$ be the weierstrass function of periods $\tau$ and $1$ at $z$, let $d$ be the weierstrass derivative of periods $\tau$ and $1$ at $z$, let $a$ be the second weierstrass invariant of periods $\tau$ and $1$ and let $b$ be the third weierstrass invariant of periods $\tau$ and $1$. Then $d^2=4p^3-ap-b$.
+\end{lemma}
+
+\begin{lemma}\label{oddeisensteinsum}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Then the lattice eisenstein sum of periods $\tau$ and $1$ of weight $3$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{hurwitzriemann}
+Let $s$ be a complex number with $s\ne1$. Then the hurwitz zeta function of $0$ at $s$ is the hurwitz zeta function of $1$ at $s$.
+\end{lemma}
+
+\end{document}

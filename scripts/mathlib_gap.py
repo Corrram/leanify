@@ -350,6 +350,57 @@ DEVICES |= {
 # QT: a sort of the vocabulary (`Let $T$ be a tagged box prepartition over $I$`)
 READABLE |= {"BoxIntegral.TaggedPrepartition"}
 # QT: end
+# JD
+# Categories that Mathlib builds from a category, each the type of an operator name of the article at a bound category
+# (`$P\in\mathrm{Kar}(C)$`, `$\mathrm{Mon}(C)$`, `\mathrm{Grp}(C)`, `\mathrm{Core}(C)`, `\mathrm{Sq}(C)`, …; batch JD1).
+READABLE |= {"CategoryTheory.Idempotents.Karoubi", "CategoryTheory.Mon", "CategoryTheory.AddMon", "CategoryTheory.Comon",
+             "CategoryTheory.CommMon", "CategoryTheory.Grp", "CategoryTheory.AddGrp", "CategoryTheory.CommGrp",
+             "CategoryTheory.Bimon", "CategoryTheory.Core", "CategoryTheory.FreeGroupoid", "CategoryTheory.Square",
+             "CategoryTheory.WithInitial", "CategoryTheory.WithTerminal", "CategoryTheory.MonoidalOpposite",
+             "CategoryTheory.ThinSkeleton", "CategoryTheory.Paths", "CategoryTheory.Comonad"}
+# JD: devices
+for _d, _hs in {
+    # (a graded object of `C` is a family of objects `$(X_i)_{i\in I}$`, a morphism of them a family of morphisms)
+    "family": "CategoryTheory.GradedObject",
+    # (an object of `Action V G` is an object `X` of `V` with a family of morphisms `$(r_g\colon X\to X)_{g\in G}$` that
+    # is acting on the object `X`; a morphism is one that commutes with the two actions)
+    "family of endomorphisms": "Action",
+    # (a subgroupoid is the class of its morphisms)
+    "class of morphisms": "CategoryTheory.Subgroupoid",
+    # (a functor to the finite sets is a set-valued functor of agent VD, one type over the objects, with finite fibres)
+    "family of sets": "FintypeCat",
+    # (an object of a category of categories, groupoids, quivers, pointed sets is a bound type with its class, and a
+    # morphism of them the functor or the map)
+    "bundled": """CategoryTheory.Cat CategoryTheory.Grpd CategoryTheory.Quiv CategoryTheory.ReflQuiv Pointed Bipointed TwoP""",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JD: end
+# JB: heads of topology, geometry, analysis and measure theory that an article says by an object the reader reads
+# (round 1, batch JB1; docs in the entries of `Leanify/Library/Types.lean` with the Lean names `JB…`)
+for _d, _hs in {
+    # (a point of the half plane is a complex number with positive imaginary part, a function on it a map of the complex
+    # numbers; a pair of periods is two of them)
+    "complex number": "UpperHalfPlane PeriodPair",
+    # (a point of the circle of length 1 and an angle are real numbers)
+    "periodic": "UnitAddCircle Real.Angle",
+    # (a sphere is its center and its radius)
+    "center and radius": "EuclideanGeometry.Sphere",
+    # (a vector measure, a signed measure and an outer measure are maps on the subsets)
+    "map on subsets": "MeasureTheory.VectorMeasure MeasureTheory.SignedMeasure MeasureTheory.OuterMeasure",
+    # (a simple function, a probability mass function, a system of convex weights, a seminorm, a flow and a functional are maps)
+    "function": """MeasureTheory.SimpleFunc PMF Convexity.StdSimplex Seminorm RingSeminorm Flow Dilation WeakDual UniformFun""",
+    # (a finite measure and a probability measure are measures with an adjective)
+    "measure": "MeasureTheory.FiniteMeasure MeasureTheory.ProbabilityMeasure",
+    # (a second space with a chosen identification: `Let $Y$ be a one-point compactification of $X$`)
+    "second space": "OnePoint SeparationQuotient ConnectedComponents",
+    # (a discrete quotient is its equivalence relation, an open normal subgroup and a box are subsets)
+    "relation": "DiscreteQuotient",
+    "subset": "OpenNormalSubgroup BoxIntegral.Box",
+    # (the product of the model spaces of two manifolds is never said)
+    "manifold": "ModelProd",
+}.items():
+    DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
+# JB: end
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

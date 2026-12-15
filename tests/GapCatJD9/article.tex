@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 1): monoid objects and group objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: monoid objects and group objects}
+
+\begin{lemma}\label{mon}
+Let $C$ be a cartesian monoidal category, let $X,Y\in\mathrm{Grp}(C)$ and let $A\in\mathrm{Mon}(C)$. Then the forgetful functor from $\mathrm{Mon}(C)$ to $C$ is faithful. Then the forgetful functor from $\mathrm{Grp}(C)$ to $C$ is faithful. Then the forgetful functor from $\mathrm{Grp}(C)$ to $\mathrm{Mon}(C)$ is full. If $A$ is the underlying monoid object of $X$ in $\mathrm{Mon}(C)$ and the underlying monoid object of $Y$ in $\mathrm{Mon}(C)$ is isomorphic as an object to $A$, then $Y$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{trivialmon}
+Let $C$ be a monoidal category. Then the trivial monoid object of $\mathrm{Mon}(C)$ is an initial object of $\mathrm{Mon}(C)$.
+\end{lemma}
+
+\end{document}

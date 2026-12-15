@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{seminormtriangle}
+Let $E$ be a real vector space. Let $p$ be a seminorm on $E$. Let $x,y\in E$. Then $p(x-y)\le p(x)+p(y)$.
+\end{lemma}
+
+\begin{lemma}\label{seminormball}
+Let $E$ be a real vector space. Let $p$ be a seminorm on $E$. Let $x,y\in E$ and let $r$ be a real number. Let $B$ be the open ball of the seminorm $p$ about $x$ of radius $r$. Then $y\in B$ if and only if $p(y-x)<r$.
+\end{lemma}
+
+\begin{lemma}\label{seminormclosedball}
+Let $E$ be a real vector space. Let $p$ be a seminorm on $E$. Let $x,y\in E$ and let $r$ be a real number. Let $B$ be the closed ball of the seminorm $p$ about $x$ of radius $r$. Then $y\in B$ if and only if $p(y-x)\le r$.
+\end{lemma}
+
+\begin{lemma}\label{seminormover}
+Let $K$ be a normed field and let $E$ be a vector space over $K$. Let $p\colon E\to\mathbb{R}$ be a map. Suppose that $p$ is a seminorm over $K$. Let $x,y\in E$. Then $p(x-y)\le p(x)+p(y)$.
+\end{lemma}
+
+\begin{lemma}\label{ringseminorm}
+Let $R$ be a ring. Let $p\colon R\to\mathbb{R}$ be a ring seminorm. Let $x,y\in R$. Then $p(xy)\le p(x)p(y)$.
+\end{lemma}
+
+\begin{lemma}\label{smoothing}
+Let $R$ be a commutative ring. Let $p\colon R\to\mathbb{R}$ be a ring seminorm. Let $x\in R$. Let $a$ be the smoothing of the ring seminorm $p$ at $x$. Then $a\le p(x)$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB1)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{vectormeasureempty}
+Let $X$ be a measurable space. Let $E$ be a normed space. Let $\nu$ be a vector measure on $X$ with values in $E$. Then $\nu(\emptyset)=0$.
+\end{lemma}
+
+\begin{lemma}\label{vectormeasureunion}
+Let $X$ be a measurable space. Let $E$ be a normed space. Let $\nu$ be a vector measure on $X$ with values in $E$. Let $A$ and $B$ be measurable subsets of $X$. Suppose that $A\cap B=\emptyset$. Then $\nu(A\cup B)=\nu(A)+\nu(B)$.
+\end{lemma}
+
+\begin{lemma}\label{signedmeasureunion}
+Let $X$ be a measurable space. Let $\nu$ be a signed measure on $X$. Let $A$ and $B$ be measurable subsets of $X$. Suppose that $A\cap B=\emptyset$. Then $\nu(A\cup B)=\nu(A)+\nu(B)$.
+\end{lemma}
+
+\begin{lemma}\label{signedvariation}
+Let $X$ be a measurable space. Let $\nu$ be a signed measure on $X$. Let $\mu$ be a measure on $X$. Suppose that $\mu$ is the total variation of the signed measure $\nu$. Then $\mu$ is a finite measure on $X$.
+\end{lemma}
+
+\begin{lemma}\label{signedjordan}
+Let $X$ be a measurable space. Let $\nu$ be a signed measure on $X$. Let $\mu$ be a measure on $X$. Suppose that $\mu$ is the positive part of the signed measure $\nu$. Let $\rho$ be a measure on $X$. Suppose that $\rho$ is the negative part of the signed measure $\nu$. Let $A$ be a measurable subset of $X$. Let $a$ be the real measure of $A$ under $\mu$ and let $b$ be the real measure of $A$ under $\rho$. Then $\nu(A)=a-b$.
+\end{lemma}
+
+\begin{lemma}\label{variationcontinuous}
+Let $X$ be a measurable space. Let $E$ be a normed space. Let $\nu$ be a vector measure on $X$ with values in $E$. Let $\mu$ be a measure on $X$. Suppose that $\mu$ is the variation of the vector measure $\nu$. Then $\nu$ is absolutely continuous with respect to the measure $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{finitetosigned}
+Let $X$ be a measurable space. Let $\mu$ be a finite measure on $X$. Let $\nu$ be the signed measure of the finite measure $\mu$. Let $\rho$ be a measure on $X$. Suppose that $\rho$ is the total variation of the signed measure $\nu$. Then $\rho=\mu$.
+\end{lemma}
+
+\begin{lemma}\label{densityvector}
+Let $X$ be a measurable space. Let $E$ be a Banach space. Let $\mu$ be a measure on $X$ and let $f\colon X\to E$ be a map. Suppose that $f$ is ae-class integrable under $\mu$. Let $\nu$ be a vector measure on $X$ with values in $E$. Suppose that $\nu$ is the vector measure with density $f$ with respect to $\mu$. Then $\nu$ is absolutely continuous with respect to the measure $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{densitysigned}
+Let $X$ be a measurable space. Let $\mu$ be a measure on $X$ and let $f\colon X\to\mathbb{R}$ be a map. Suppose that $f$ is integrable under $\mu$. Let $\nu$ be a signed measure on $X$. Suppose that $\nu$ is the signed measure with density $f$ with respect to $\mu$. Then $\nu$ is absolutely continuous with respect to the measure $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{diracvector}
+Let $X$ be a measurable space. Let $E$ be a normed space. Let $x\in X$ and $y\in E$. Let $\nu$ be a vector measure on $X$ with values in $E$. Suppose that $\nu$ is the dirac vector measure at $x$ with mass $y$. Let $A$ be a measurable subset of $X$ with $x\in A$. Then $\nu(A)=y$.
+\end{lemma}
+
+\begin{lemma}\label{pushvector}
+Let $X$ be a measurable space. Let $Y$ be a measurable space. Let $E$ be a normed space. Let $\nu$ be a vector measure on $X$ with values in $E$. Let $f\colon X\to Y$ be a measurable map. Let $\rho$ be a vector measure on $Y$ with values in $E$. Suppose that the pushforward of the vector measure $\nu$ along $f$ is $\rho$. Let $B$ be a measurable subset of $Y$. Then $\rho(B)=\nu(f^{-1}(B))$.
+\end{lemma}
+
+\begin{lemma}\label{singularvector}
+Let $X$ be a measurable space. Let $E$ be a normed space. Let $\nu$ be a vector measure on $X$ with values in $E$. Let $\rho$ be a vector measure on $X$ with values in $E$. If $\nu$ is mutually singular with the vector measure $\rho$, then $\rho$ is mutually singular with the vector measure $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{singularsigned}
+Let $X$ be a measurable space. Let $\nu$ be a signed measure on $X$. Let $\rho$ be a signed measure on $X$. If $\nu$ is mutually singular with the signed measure $\rho$, then $\rho$ is mutually singular with the signed measure $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{signedlebesgue}
+Let $X$ be a measurable space. Let $\nu$ be a signed measure on $X$. Let $\mu$ be a sigma-finite measure on $X$. Then $\nu$ has a lebesgue decomposition against $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{signedradon}
+Let $X$ be a measurable space. Let $\nu$ be a signed measure on $X$. Let $\mu$ be a sigma-finite measure on $X$. Let $f$ be the Radon-Nikodym derivative of the signed measure $\nu$ with respect to $\mu$. Then $f$ is integrable under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{signedlebesguesum}
+Let $X$ be a measurable space. Let $\nu$ be a signed measure on $X$. Let $\mu$ be a sigma-finite measure on $X$. Let $f$ be the Radon-Nikodym derivative of the signed measure $\nu$ with respect to $\mu$ and let $\sigma$ be the singular part of the signed measure $\nu$ with respect to $\mu$. Let $\rho$ be the signed measure with density $f$ with respect to $\mu$. Let $A$ be a measurable subset of $X$. Then $\nu(A)=\sigma(A)+\rho(A)$.
+\end{lemma}
+
+\begin{lemma}\label{vectorintegrable}
+Let $X$ be a measurable space. Let $E$ and $F$ be normed spaces. Let $\nu$ be a vector measure on $X$ with values in $E$. Let $f\colon X\to F$ be a map. Suppose that $f$ is integrable for the vector measure $\nu$. Let $A$ be a measurable subset of $X$. Then $f$ is integrable on $A$ for the vector measure $\nu$.
+\end{lemma}
+
+\begin{lemma}\label{outersubadditive}
+Let $X$ be a set. Let $\mu$ be an outer measure on $X$. Let $A$ and $B$ be subsets of $X$. Then $\mu(A\cup B)\le\mu(A)+\mu(B)$.
+\end{lemma}
+
+\begin{lemma}\label{outertrim}
+Let $X$ be a measurable space. Let $\mu$ be an outer measure on $X$. Let $\rho$ be the regularization of the outer measure $\mu$. Let $A$ be a measurable subset of $X$. Then $\rho(A)=\mu(A)$.
+\end{lemma}
+
+\begin{lemma}\label{caratheodoryunion}
+Let $X$ be a set. Let $\mu$ be an outer measure on $X$. Let $A$ and $B$ be subsets of $X$. Suppose that $A$ is caratheodory measurable for $\mu$ and $B$ is caratheodory measurable for $\mu$. Then $A\cup B$ is caratheodory measurable for $\mu$.
+\end{lemma}
+
+\end{document}

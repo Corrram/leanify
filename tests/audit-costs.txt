@@ -6,6 +6,7 @@
 tests/Default/article.tex 454 4587
 tests/GapCalculus2/article.tex 466 3594
 tests/GapCatFM1/article.tex 545 3009
+tests/GapCatJD17/article.tex 406 5561
 tests/GapCatOZ8/article.tex 538 3500
 tests/GapCatU8/article.tex 347 3065
 tests/GapCatVZ9/article.tex 456 3113
@@ -27,6 +28,7 @@ tests/GapSortKN3/article.tex 426 3535
 tests/GapSortKS1/article.tex 639 7117
 tests/GapSortQC22/article.tex 379 3309
 tests/GapTheories1/article.tex 722 10021
+tests/GapUnblockJB4/article.tex 667 4028
 tests/GapUnblockQA8/article.tex 436 6358
 tests/Graphs/article.tex 101 1885
 tests/Scopes/article.tex 56 1920
