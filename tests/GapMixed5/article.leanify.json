@@ -328,7 +328,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapMixed5",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapMixed5.Proofs",
  "definitions": [],
  "claims":

@@ -1,0 +1,43 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% A category that is not one of the vocabulary, or not one over the type that the sentence names,
+% is refused: never read as another category.
+
+\begin{lemma}\label{unknown}
+Let $F$ be a functor from the category of finite groups to the category of sets. Then $F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{overgroup}
+Let $R$ be a group. Let $F$ be a functor from the category of modules over $R$ to the category of sets. Then $F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{nocomplement}
+Let $F$ be a functor from the category of modules to the category of sets. Then $F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{extended}
+Let $C$ be a category. Let $F$ be a functor from $C$ to the category of schemes over $S$. Then $F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{opposite}
+Let $F$ be a functor from the opposite of the category of rings to the category of sets. Then $F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{noend}
+Let $X$ be an object of the category of rings. Let $F$ be a functor from the category of groups to the category of sets. Then $F(X)=F(X)$.
+\end{lemma}
+
+\begin{lemma}\label{composites}
+Let $F$ and $G$ be functors from the category of groups to the category of sets. Then $G\circ F$ is faithful.
+\end{lemma}
+
+% The natural transformations between functors that start at such a category are in `Type 1`.
+\begin{lemma}\label{large}
+Let $F$ and $G$ be functors from the category of rings to the category of sets, and let $a$ be a natural transformation from $F$ to $G$. If $F$ is faithful and $a$ is an isomorphism, then $G$ is faithful.
+\end{lemma}
+
+\end{document}

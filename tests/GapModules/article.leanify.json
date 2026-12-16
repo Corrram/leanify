@@ -706,7 +706,7 @@
    "claims": [24]}],
  "notDefined": [],
  "namespace": "GapModules",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapModules.Proofs",
  "definitions": [],
  "claims":

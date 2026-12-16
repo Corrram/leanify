@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "BoundObjects",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "BoundObjects.Proofs",
  "definitions": [],
  "claims":

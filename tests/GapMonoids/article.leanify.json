@@ -840,7 +840,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapMonoids",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapMonoids.Proofs",
  "definitions": [],
  "claims":

@@ -2787,6 +2787,7 @@ def domainOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (Ty × Option Tm)
     | .id n => do
       -- the real numbers, and all the elements of a vocabulary's type (`\mathbb{C}`)
       if n == w!"\\mathbb{R}" then pure (.real, none) else
+      if let some t ← Elab.categorySort sc n then pure (t, none) else
       if let some s := (← get).vocab.symbols.find? (fun s => s.sym == n && s.const.isNone) then
         pure (s.ty, none) else
       -- (a type that a sentence binds: `Let $G$ be a group`, then `$g\in G$`)
@@ -3326,8 +3327,10 @@ signature `dt → ct`, in this order, both types that the article binds (`C ⥤ 
 `$F\colon C\to D$`, `Leanify.Types.UFunctorOf C D`): a noun of that sort binds the variable of
 the signature as an object of the sort, not as a map (`headOf`). -/
 def builtOnSig (t dt ct : Ty) : Bool :=
+  -- (a type of the article, or a category of the vocabulary that it names, `Elab.ensureCategory`)
+  let isType (u : Ty) : Bool := u.bound || match u with | .tcon _ => true | _ => false
   match t with
-  | .tapp (.tapp (.tcon _) a) b => a == dt && b == ct && dt.bound && ct.bound
+  | .tapp (.tapp (.tcon _) a) b => a == dt && b == ct && isType dt && isType ct
   | _ => false
 
 /-- The predicate of a map of such a type bound by a signature with the domain and codomain
@@ -5529,6 +5532,18 @@ def objNounName (tbl : List (List Codes × List Codes × Option (Codes × List M
   | a :: nm => if (a == w!"a" || a == w!"an") && tbl.any (·.1 == nm) then nm else ws
   | [] => ws
 
+/-- A functor or a map from the type `x` to the type `y` is named, letters of the scope or categories
+of the vocabulary (`CategoryNames`): the entries about two types are read at the two. -/
+def ensureEnds (sc : Scope) (x y : Codes) : M Unit := do
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  let sort (n : Codes) : M (Option Ty) := do
+    if let some t ← Elab.categorySort sc n then return some t
+    match Elab.lookupLocal sc n <|> Elab.lookupLocal env n with
+    | some (_, .kind k) => return some (.tvar k)
+    | _ => return none
+  let (some a, some b) := (← sort x, ← sort y) | return
+  Elab.ensureMaps (.fn a b)
+
 /-- `nounPhrase0`, and `a sequence of dense open subsets of $X$ $(U_n)$`: a function of the
 natural numbers whose terms `U_n` are each as the noun phrase says (its values elsewhere are not
 used). -/
@@ -5536,6 +5551,12 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   -- (the objects of a signature `$f\colon X\to Y$` that are of a sort of the vocabulary which no
   -- type of the article builds, schemes: the entries of one type at that sort, its morphisms
   -- among them, where a built class makes it a category; `Elab.ensureBuiltSort`)
+  -- (a signature with a category of the vocabulary that the sentence names, `CategoryNames`: the
+  -- entries about two types are read at its two ends)
+  for c in np do
+    if let .m [_, _, x, _, y] := c then
+      let name : MTok → Codes := fun t => match t with | .id x => x | .cmd x => 92 :: x | _ => []
+      if [x, y].any fun t => (Elab.categoryOfName (name t)).isSome then ensureEnds outer (name x) (name y)
   for c in np do
     if let .m [_, _, .id x, _, .id y] := c then
       for n in [x, y] do
@@ -6355,7 +6376,11 @@ def freeIds : Nat → List Codes → MT → List Codes
   | f + 1, bound, m =>
     match m with
     -- (`@the`, `@norm`: markers of the parser, no variables)
-    | .id n => if bound.contains n || n == [42] || n == [39] || n.head? == some 64 then [] else [n]
+    -- (a category of the vocabulary has the type of its complement, `Elab.categoryName`)
+    | .id n => if bound.contains n || n == [42] || n == [39] || n.head? == some 64 then [] else
+      match Elab.categoryOfName n with
+      | some (_, x?) => x?.toList.filter (!bound.contains ·)
+      | none => [n]
     | .num _ => []
     -- the base of `e_b` is a symbol, not a variable; `a_0` may be a variable
     | .sub (.id k) i =>
@@ -7394,12 +7419,32 @@ def timesChain (toks : List PTok) : Bool :=
     | _ => (found, setTop false)
   (toks.foldl step (false, [false])).1
 
+/-- The ends of the functors that a sentence names between a category of the vocabulary and another
+type (`from $C$ to $D$`, one of them a `categoryName`): the entries about two types are read at
+the two before the sentence is. -/
+def bindCategoryEnds : Nat → List PTok → M Unit
+  | 0, _ => pure ()
+  | _ + 1, [] => pure ()
+  | f + 1, t :: ts => do
+    let isW (p : PTok) (w : Codes) : Bool := !p.math && (match p.tok with | .word v => Grammar.lower v == w | _ => false)
+    let name (p : PTok) : Codes := match p.tok with | .mvar c => [c] | .cmd n => 92 :: n | _ => []
+    match ts with
+    | o :: x :: c :: to :: o' :: y :: c' :: _ =>
+      if isW t w!"from" && isW to w!"to" && o.tok == .mopen && c.tok == .mclose && o'.tok == .mopen && c'.tok == .mclose &&
+          [x, y].any (fun p => (Elab.categoryOfName (name p)).isSome) then
+        tryCatch (ensureEnds [] (name x) (name y)) fun e => if e.code == E.finding then throw e else pure ()
+    | _ => pure ()
+    bindCategoryEnds f ts
+
 /-- The products that a sentence of a result or a proof writes (`$X\times Y$` in a
 signature, a binder or a formula), of types that the result has bound: bound in the result
 before the sentence is read, for the rest of the result. -/
 def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
   modify fun st => { st with timesChained := timesChain toks }
   if inText then return
+  -- (the categories of the vocabulary that the sentence names)
+  if toks.any fun (p : PTok) => match p.tok with | .cmd (64 :: 67 :: _) => true | _ => false then
+    bindCategoryEnds (toks.length + 1) toks
   -- (and the opposites of categories of the result, `$C^{\mathrm{op}}$`: before the products, of
   -- which they may be factors)
   if (← Elab.oppositeConsts).isSome && toks.any (fun (p : PTok) => p.tok == .cmd w!"mathrm" || p.tok == .cmd w!"operatorname" || p.tok == .cmd w!"text") then
@@ -10041,12 +10086,33 @@ def chunkKey (cs : List Chunk) : Option (List Codes) := cs.mapM fun c => match c
   | .p 45 => some w!"-"
   | _ => none
 
+/-- A property of a category of the vocabulary that the sentence names (`the category of groups has
+limits`, `Elab.ensureCategory`): a property of types that is a class about a category, whose
+structures the vocabulary gives the category `t`. `none` for any other words, and for a sort that
+is no such category. -/
+def namedProperty (t : Ty) (name : List Codes) : M (Option Tm) := do
+  let V := (← get).vocab
+  let some have_ := (V.tyClasses.find? fun e => e.1 == t).map (·.2) | return none
+  let fits := (V.generic.kindMods.filter fun m => phraseKey m.phrase == some name).filterMap fun m =>
+    (kindParts m.pred).bind fun (cls, others) =>
+      let at_ := cls.map (Ty.instPars [t])
+      let ok (a : Ty) : Bool := !a.hasPar && match a.conApp with
+        | some (c, args) => (V.tycon? c).any fun tc =>
+          tc.prop && tc.needs.all fun need => V.givesClass have_ (V.needAt need args t [])
+        | none => false
+      if others.isEmpty && !cls.isEmpty && at_.all ok then some (Elab.conjAll (at_.map Tm.inst)) else none
+  match fits.eraseDups with
+  | [φ] => pure (some φ)
+  | _ => pure none
+
 /-- A property of types that is a class of the vocabulary (`Hausdorff`, `connected`,
 `finite`), said of a type that the article binds, where the vocabulary has no adjective of
 sets for the word: the type has the class (`T2Space X`). `none`: the words are no such
 property, or the subject is no type. A class that is a structure (`abelian`: another
 multiplication) is not said so. -/
 def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
+  if let (.lam t@(.tcon _) .tt .tt, _) := x then return ← namedProperty t name
+  if let (.lam t@(.tapp (.tcon _) _) .tt .tt, _) := x then return ← namedProperty t name
   let (.lam (.tvar k) .tt .tt, .fn (.tvar _) .prop) := x | return none
   let V := (← get).vocab
   -- (the words of a phrase, as `name` has them: a formula of the phrase is one word)
@@ -13706,6 +13772,103 @@ def read (V : Vocab) (ts : List PTok) : Option (List PTok) :=
 
 end VerbForms
 
+/-! ## Categories of the vocabulary
+
+`the category of topological spaces`, `the category of cochain complexes in $C$`: a category whose
+objects are of a sort of the vocabulary, where a type of the article can stand (`a functor $F$ from
+the category of groups to $C$`). The phrase is written as a name in a formula
+(`Elab.categoryName`). Only of a sentence that has no other reading, so that the phrases of the
+vocabulary that contain these words (`the Zariski topology on the category of schemes`) stay what
+they are. -/
+
+namespace CategoryNames
+
+/-- The words of the category of the sort of the noun `n`, and those of its complement, where the
+noun says nothing but the sort: `topological spaces` (of `object of the category of topological
+spaces`), or the plural of the noun (`schemes`, `cochain complexes`, with `in`). -/
+def wordsOf (n : Noun) : Option (List Codes × Option (List Codes)) :=
+  let ws (p : Phrase) : Option (List Codes) := p.mapM fun i => match i with | .w w => some w | _ => none
+  let plain : Bool := match n.pred with | .lam _ .tt .tt => true | _ => false
+  let arg : Option (Option (List Codes)) := match n.arg, n.arg2 with
+    | none, none => some none
+    | some (a, _, _), none => some (some a)
+    | _, _ => none
+  if !plain then none else
+  (ws n.sing).bind fun s => (ws n.plural).bind fun p => arg.map fun a =>
+    if s.take 4 == [w!"object", w!"of", w!"the", w!"category"] then (s.drop 5, a) else (p, a)
+
+/-- The categories of the vocabulary: words, the words before the complement, the constructor. -/
+def table (V : Vocab) (cat : List Nat) : List (List Codes × Option (List Codes) × Nat) :=
+  (V.nouns ++ V.generic.nouns).filterMap fun n =>
+    let k? : Option Nat := match n.ty with
+      | .tcon k => some k
+      | .tapp (.tcon k) (.par 0) => some k
+      | _ => none
+    k?.bind fun k => if !Elab.isCategorySort V cat k then none else
+      (wordsOf n).bind fun (ws, a) =>
+        -- (a sort of a type needs its complement)
+        if (match n.ty with | .tcon _ => a.isSome | _ => a.isNone) then none else some (ws, a, k)
+
+/-- The tokens after the words `ws`, where these stand at the head. -/
+def after : List Codes → List PTok → Option (List PTok)
+  | [], ts => some ts
+  | w :: ws, t :: ts => if VerbForms.word? t == some w then after ws ts else none
+  | _, _ => none
+
+/-- The name of the category whose words stand at the head of the tokens, with the tokens after
+them: the longest words of the table, none where two sorts have these. -/
+def at_ (tbl : List (List Codes × Option (List Codes) × Nat)) (ts : List PTok) : Option (Codes × List PTok) :=
+  let found : List (Nat × Codes × List PTok) := tbl.filterMap fun (ws, a, k) => (after ws ts).bind fun r =>
+    match a with
+    | none => some (ws.length, Elab.categoryName k none, r)
+    | some a => (after a r).bind fun r => match r with
+      | o :: x :: c :: r => if o.tok == .mopen && c.tok == .mclose then
+          (match x.tok with
+            | .mvar v => some (ws.length, Elab.categoryName k (some [v]), r)
+            | _ => none) else none
+      | _ => none
+  let m := found.foldl (fun m e => max m e.1) 0
+  let best := found.filter (·.1 == m)
+  match best with
+  | (_, n, r) :: rest => if rest.all (·.2.1 == n) then some (n, r) else none
+  | [] => none
+
+def rewrite (tbl : List (List Codes × Option (List Codes) × Nat)) : Nat → List PTok → List PTok
+  | 0, ts => ts
+  | _ + 1, [] => []
+  | f + 1, t :: ts =>
+    match after [w!"the", w!"category", w!"of"] (t :: ts) with
+    | none => t :: rewrite tbl f ts
+    | some r => match at_ tbl r with
+      | some (n, r) => [⟨.mopen, t.pos, true⟩, ⟨.cmd (n.drop 1), t.pos, true⟩, ⟨.mclose, t.pos, true⟩] ++ rewrite tbl f r
+      | none => t :: rewrite tbl f ts
+
+/-- The finding about a functor whose end is a category that is no name of the vocabulary (`a functor
+from the category of finite groups to $C$`), of the tokens that `read` has rewritten. -/
+def unknown (ts : List PTok) : Option Codes :=
+  if !(ts.any fun t => VerbForms.word? t == some w!"functor" || VerbForms.word? t == some w!"functors") then none else
+  let rec go : List PTok → Option Codes
+    | [] => none
+    | t :: rest =>
+      if VerbForms.word? t == some w!"from" || VerbForms.word? t == some w!"to" then
+        match after [w!"the", w!"category", w!"of"] rest with
+        | some r =>
+          let ws := ((r.takeWhile fun p => !p.math && (match VerbForms.word? p with
+            | some w => !([w!"to", w!"and", w!"with", w!"that", w!"which", w!"such"].contains w)
+            | none => false)).filterMap VerbForms.word?)
+          some (w!"`the category of " ++ (ws.intersperse [32]).flatten ++ w!"` names no category of the vocabulary that can be an end of a functor: the glossary lists them (`object of the category of`); or let the end be a category of the article (Let $C$ be a category)")
+        | none => go rest
+      else go rest
+  go ts
+
+/-- The sentence with the categories of `V` that it names as names in formulas, where it has one. -/
+def read (V : Vocab) (cat : List Nat) (ts : List PTok) : Option (List PTok) :=
+  if !(ts.any fun t => VerbForms.word? t == some w!"category") then none else
+  let out := rewrite (table V cat) (ts.length + 1) ts
+  if out == ts then none else some out
+
+end CategoryNames
+
 /-! ## Freer wordings
 
 A sentence that has no reading as it stands is read through sentences of the forms above
@@ -14851,10 +15014,13 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       (v.mapM fun p => (Grammar.parseSentence p).map (p, ·)).map (·, x)
   -- (and the sentence with its verbs as words of modifiers of the vocabulary, `$f$ vanishes at
   -- $x$` as `$f$ is vanishing at $x$`: the last reading that is tried, `VerbForms`)
+  -- (before it, and with it, the sentence with the categories of the vocabulary as names,
+  -- `CategoryNames`)
+  let catToks : Unit → Option (List PTok) := fun _ =>
+    CategoryNames.read st0.vocab (match (Elab.categoryClasses st0).1 with | .ok c => c | .error _ => []) stdToks
   let verbAlt : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ =>
-    match VerbForms.read st0.vocab stdToks with
-    | none => []
-    | some ts =>
+    let cats := (catToks ()).toList
+    (cats ++ ((cats ++ [stdToks]).filterMap (VerbForms.read st0.vocab))).flatMap fun ts =>
       let sv := { s with toks := finish ts }
       let whole : Option (List (Sentence × Grammar.Sent)) := (Grammar.parseSentence sv).map fun sn => [(sv, sn)]
       let parts : Option (List (Sentence × Grammar.Sent)) :=
@@ -14966,12 +15132,22 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       pure (ds, cs)
     let tryFlex (e : Err) : M (List Nat × List Nat) := do
       let st ← get
-      (flex () ++ verbAlt ()).foldr (fun (v, x) next => do
-        set st
-        tryCatch (do
-          let r ← runParts v
-          unless x.isEmpty do modify fun st => { st with lastAttained := x }
-          pure r) fun _ => next) (do set st; throw e)
+      -- (a finding about a category of the vocabulary that the sentence names says more than the
+      -- reading of the words without it)
+      let cat := (catToks ()).isSome
+      let rec go : List (List (Sentence × Grammar.Sent) × List PTok) → Err → M (List Nat × List Nat)
+        | [], e => do
+          set st
+          match CategoryNames.unknown ((catToks ()).getD stdToks) with
+          | some msg => fail E.finding msg
+          | none => throw e
+        | (v, x) :: rest, e => do
+          set st
+          tryCatch (do
+            let r ← runParts v
+            unless x.isEmpty do modify fun st => { st with lastAttained := x }
+            pure r) fun e' => go rest (if cat && e'.code == E.finding then e' else e)
+      go (flex () ++ verbAlt ()) e
     -- (the readings with nested indefinites of a sentence without a reading of its own, or
     -- whose parts do not compile; then the freer wordings)
     let tryNested (e : Err) : M (List Nat × List Nat) := do

@@ -1732,7 +1732,7 @@
    "claims": [64]}],
  "notDefined": [],
  "namespace": "TypeKinds",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "TypeKinds.Proofs",
  "definitions": [],
  "claims":

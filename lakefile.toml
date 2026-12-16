@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.13.0"
+version = "0.14.0"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]
@@ -903,6 +903,14 @@ globs = ["VerbPhrases.+"]
 name = "BoundObjects"
 srcDir = "tests"
 globs = ["BoundObjects.+"]
+
+[[lean_lib]]
+# A test article: categories of the vocabulary that a sentence names (`the category of groups`, `the
+# category of modules over $R$`) at the ends of functors, with their Lean statements compared
+# with the ones written by hand.
+name = "ConcreteCategories"
+srcDir = "tests"
+globs = ["ConcreteCategories.+"]
 
 [[lean_lib]]
 # A test article: exponents, roots and factorials of brackets (`x(y+1)^2`, `(x(y+1))^2`,

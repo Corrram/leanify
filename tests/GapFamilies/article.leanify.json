@@ -380,7 +380,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapFamilies",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapFamilies.Proofs",
  "definitions": [],
  "claims":

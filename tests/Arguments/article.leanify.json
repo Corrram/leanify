@@ -1681,7 +1681,7 @@
    "code": 13}],
  "notDefined": [],
  "namespace": "Arguments",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "Arguments.Proofs",
  "definitions":
  [{"wellDefined": "True",

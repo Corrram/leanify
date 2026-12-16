@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapBaseJC4",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapBaseJC4.Proofs",
  "definitions": [],
  "claims":

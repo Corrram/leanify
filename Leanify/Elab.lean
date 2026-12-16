@@ -803,6 +803,30 @@ def endsClash (R : EndsConsts) (env : List (Option (Tm × Tm))) : Tm → Option 
   | .cases c v r => endsClash R env c <|> endsClash R env v <|> endsClash R env r
   | _ => none
 
+/-- Are the objects of the category `t` of the vocabulary in `Type 1`: the groups (`.tcon k`), the
+modules over `R` (`.tapp (.tcon k) R`)? Not those of a category made from a category (the cochain
+complexes in `C`): the constant of the role `built class` that makes it one asks that of `C`. -/
+def largeCategory (V : Vocab) (cat : Nat) (t : Ty) : Bool :=
+  match t with
+  | .tcon _ => true
+  | .tapp (.tcon k) _ => V.roles.any fun (r, i) => r == w!"built class" &&
+      (match (V.const? i).getD .prop with
+       | .tapp (.tcon c) (.tapp (.tcon k') (.par 0)) => c == cat && k == k'
+       | _ => false) && !(V.needs i).contains (.tapp (.tcon cat) (.par 0))
+  | _ => false
+
+/-- Does the term need a functor category whose functors start at a large category that the article
+names? The natural transformations of such functors are in `Type 1` too, and the categories of the
+vocabulary have their morphisms in `Type`. -/
+def transformsLarge (V : Vocab) (t : Tm) : Bool :=
+  match (V.role? w!"functor op").bind fun i => match (V.const? i).getD .prop with
+    | .fn (.tapp (.tapp (.tcon k) _) _) _ => some k
+    | _ => none with
+  | none => false
+  | some k => (V.needsOf t).any fun c => match c with
+    | .tapp (.tcon cat) (.tapp (.tapp (.tcon k') a) _) => k == k' && largeCategory V cat a
+    | _ => false
+
 /-- Whether a term binds a variable of a structure type (`Ty.tapp`), as a morphism of a
 category is: only then does `addClaim` look for the constants of `endsConsts`. -/
 def bindsTapp : Tm → Bool
@@ -843,13 +867,19 @@ def addClaim (c : Claim) : M Nat := do
   -- (a constant that needs a property of a type, `IsDomain R`: a binder in force or a
   -- hypothesis of the claim states it)
   let V := st.vocab
-  if let some p := (V.propsMissing closedBody.insts closedBody).head? then
+  -- (or, of a category that the article names, the vocabulary)
+  let known : List Ty := (V.tyClasses.filter fun e => match e.1 with | .tcon _ | .tapp _ _ => true | _ => false).flatMap (·.2)
+  if let some p := (V.propsMissing (closedBody.insts ++ known) closedBody).head? then
     let cname := ((p.conApp.map (·.1)).bind fun j => (V.tycon? j).map (·.name)).getD w!"property"
     let tname : Codes := match p.conApp.bind (·.2.getLast?) with
       | some (.tvar n) => (((st.tyVars[n]?).map (·.1)).map (w!"$" ++ · ++ w!"$")).getD w!"the type"
       | _ => w!"the type"
     fail E.finding (w!"a word of this sentence is said of a type with the property `" ++ cname ++ w!"`, which the sentence does not state of " ++
       tname ++ w!": state it where the type is bound (Let … be a …) or as a hypothesis (If … is …)")
+  unless known.isEmpty do
+    if transformsLarge V closedBody then
+      fail E.finding (w!"the natural transformations between functors that start at a category of the vocabulary (the category of groups) " ++
+        w!"are too many for a type of the vocabulary: let the functors start at a category of the article (Let $C$ be a category)")
   let c := if typed then { c with body := closedBody, vars := closedVars } else c
   set { st with claims := st.claims ++ [c], closedKinds := st.closedKinds ++ closed }
   pure st.claims.length
@@ -1059,7 +1089,11 @@ def ensureMaps (t : Ty) : M Unit := do
     | _ => t
   let .fn a b := t | pure ()
   let st ← get
-  let bound (u : Ty) : Bool := match u with | .tvar _ => true | _ => false
+  -- (also a category of the vocabulary that the article has named, `ensureCategory`)
+  let bound (u : Ty) : Bool := match u with
+    | .tvar _ => true
+    | .tcon _ | .tapp _ _ => st.vocab.tyClasses.any fun e => e.1 == u
+    | _ => false
   if !bound a then return
   if !(bound b || st.vocab.tyClasses.any fun e => e.1 == b) then return
   if st.tyMaps.any fun e => e.2.1 == a && e.2.2 == b then return
@@ -1210,7 +1244,13 @@ def ensureBuiltSort (t : Ty) : M Unit := do
     set { st with genericAt := st.genericAt ++ [t], vocab := V.instancesAt t cls }
     return
   let .tapp (.tapp (.tcon k) a) b := t | return
-  let (.tvar _, .tvar _) := (a, b) | return
+  -- (the two are types of the article, or categories of the vocabulary that it has named)
+  let named := (← get).vocab.tyClasses
+  let ok (u : Ty) : Bool := match u with
+    | .tvar _ => true
+    | .tcon _ | .tapp _ _ => named.any fun e => e.1 == u
+    | _ => false
+  unless ok a && ok b do return
   if (← builtComposition k).isNone then return
   ensureMaps (.fn a b)
   let st ← get
@@ -1224,6 +1264,83 @@ def ensureBuiltSort (t : Ty) : M Unit := do
   if cls.isEmpty then return
   let st ← get
   set { st with vocab := st.vocab.instancesAt t cls }
+
+/-- The name of a category of the vocabulary in a formula (`Doc.CategoryNames`, for `the category of
+topological spaces`, `the category of cochain complexes in $C$`): the number of the constructor
+of its sort, and the letter of the complement, if any. No name of an article, since a command of
+LaTeX has no `@`. -/
+def categoryName (k : Nat) (x : Option Codes) : Codes :=
+  w!"\\@C" ++ (Nat.toDigits 10 k).map Char.toNat ++ (match x with | some x => 40 :: x | none => [])
+
+/-- The constructor of the sort and the letter of `categoryName`. -/
+def categoryOfName (n : Codes) : Option (Nat × Option Codes) :=
+  match n with
+  | 92 :: 64 :: 67 :: r =>
+    let ds := r.takeWhile (· != 40)
+    if ds.isEmpty || !(ds.all fun d => 48 ≤ d && d ≤ 57) then none else
+    some (ds.foldl (fun m d => 10 * m + (d - 48)) 0, match r.drop ds.length with
+      | _ :: x => some x
+      | [] => none)
+  | _ => none
+
+/-- The classes that the constants of the role `built class` give the sort `t`: of a sort that no type
+of the article builds (`.tcon k`), and of a sort of one type of the article (`.tapp (.tcon k) u`)
+where `u` has the classes `have_` that the constant needs. -/
+def builtClassesOf (V : Vocab) (t : Ty) (have_ : List Ty) : List Ty :=
+  (V.roles.filter fun (r, _) => r == w!"built class").filterMap fun (_, i) =>
+    match (V.const? i).getD .prop, t with
+    | .tapp c (.tcon k'), .tcon k => if k' == k then some (.tapp c t) else none
+    | .tapp c (.tapp (.tcon k') (.par 0)), .tapp (.tcon k) u =>
+      if k' == k && (V.needs i).all (fun x => V.givesClass have_ (x.instPars [u])) then some (.tapp c t) else none
+    | _, _ => none
+
+/-- The classes that a category has in the vocabulary: those that the constructor of the functors
+asks of its two types (the role `functor op` names a constant about functors). -/
+def categoryClasses : M (List Nat) := do
+  let V := (← get).vocab
+  pure (((V.role? w!"functor op").bind fun i => match (V.const? i).getD .prop with
+    | .fn (.tapp (.tapp (.tcon k) _) _) _ => (V.tycon? k).map (·.argNeeds)
+    | _ => none).getD [])
+
+/-- Is the sort that the constructor `k` builds a category of the vocabulary: a constant of the role
+`built class` gives it the class of a category? -/
+def isCategorySort (V : Vocab) (cat : List Nat) (k : Nat) : Bool :=
+  !cat.isEmpty && cat.all fun c => V.roles.any fun (r, i) => r == w!"built class" &&
+    match (V.const? i).getD .prop with
+    | .tapp (.tcon c') (.tcon k') => c == c' && k == k'
+    | .tapp (.tcon c') (.tapp (.tcon k') (.par 0)) => c == c' && k == k'
+    | _ => false
+
+/-- A sentence names the sort `t` as a category: its classes are those of a type of the article from
+here on (`Vocab.classesAt`), so that the entries about two types are read at it and another type
+where a signature or a phrase names the two (`ensureMaps`), and at no other pair; the entries of
+one type are read at it (`ensureBuiltSort`). Refused where it is no category, the modules over a
+set. -/
+def ensureCategory (t : Ty) : M Unit := do
+  let st ← get
+  if st.vocab.tyClasses.any fun e => e.1 == t then return
+  let have_ : List Ty := match t with
+    | .tapp _ u => st.vocab.classesAt (st.tyVars.map (·.2)) u
+    | _ => []
+  let cls := builtClassesOf st.vocab t have_
+  let cat ← categoryClasses
+  if cat.isEmpty || !(cat.all fun c => cls.contains (.tapp (.tcon c) t)) then
+    fail E.finding w!"the category that this sentence names is one only over a type with more structure than the article gives it"
+  ensureBuiltSort t
+  modify fun st => { st with vocab := { st.vocab with tyClasses := st.vocab.tyClasses ++ [(t, cls)] } }
+
+/-- The sort that `categoryName` names in the scope: a category of the vocabulary. -/
+def categorySort (sc : Scope) (n : Codes) : M (Option Ty) := do
+  let some (k, x?) := categoryOfName n | return none
+  let t ← match x? with
+    | none => pure (Ty.tcon k)
+    | some x =>
+      let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+      match lookupLocal sc x <|> lookupLocal env x with
+      | some (_, .kind j) => pure (Ty.tapp (.tcon k) (.tvar j))
+      | _ => fail E.finding (w!"$" ++ x ++ w!"$ is no type that the article binds")
+  ensureCategory t
+  pure (some t)
 
 /-- A type `t` is bound with a class that names two other types (`SlashAction β G α`, said `over
 $G$ and over $W$`): the entries of the vocabulary written for three types are read at the
@@ -4545,6 +4662,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     match m with
     | .num n => pure (.num n, .real)
     | .id n => do
+      -- (a category of the vocabulary, `the category of topological spaces`: all its objects)
+      if let some t ← categorySort sc n then return (.lam t .tt .tt, .fn t .prop)
       -- (`a_n\to a`: a sequence `(a_n)` and a number `a` of the same letter; the letter alone
       -- is the number)
       let st ← get
@@ -5399,7 +5518,10 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
                 let (_, t') ← term f sc pf y
                 match t, t' with
                 | .tapp (.tapp (.tcon k) b) c, .tapp (.tapp (.tcon k') a) b' =>
-                  pure (k == k' && b == b' && a.bound && b.bound && c.bound && (← builtComposition k).isSome)
+                  -- (a category of the vocabulary that the article has named is one too, `ensureCategory`)
+                  let named := (← get).vocab.tyClasses
+                  let ok (u : Ty) : Bool := u.bound || named.any fun e => e.1 == u
+                  pure (k == k' && b == b' && ok a && ok b && ok c && (← builtComposition k).isSome)
                 | _, _ => pure false) fun _ => pure false
             set st
             pure r)) then do

@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCoveredComplex1",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapCoveredComplex1.Proofs",
  "definitions": [],
  "claims":
