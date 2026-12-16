@@ -442,6 +442,36 @@ def withEnds (A x : Expr) : MetaM (Option Expr) := do
     return none
   catch _ => return none
 
+/-- `x = y`. An equation of two morphisms of one category is one of morphisms with their ends (the
+elements of the sort, `Σ X Y, X ⟶ Y`): where Lean sees that the ends are the same, it is the equation
+in `X ⟶ Y`, which says the same; where it does not (`f : A ⟶ B` and the first morphism `T.mor₁ :
+T.obj₁ ⟶ T.obj₂` of a triangle), it is `⟨A, B, f⟩ = ⟨T.obj₁, T.obj₂, T.mor₁⟩`: the ends are equal, and
+the morphisms are. -/
+def equation (x y : Expr) : MetaM Expr := do
+  let tx ← instantiateMVars (← inferType x)
+  let ty ← instantiateMVars (← inferType y)
+  if ← isDefEq tx ty then return ← mkEq x y
+  let hom (t : Expr) : MetaM (Option (Expr × Expr)) := do
+    let t ← whnfR t
+    pure (if t.isAppOfArity `Quiver.Hom 4 then some (t.getArg! 0, t.getArg! 1) else none)
+  match ← hom tx, ← hom ty with
+  | some (C, q), some (C', q') => do
+    unless (← isDefEq C C') && (← isDefEq q q') do return ← mkEq x y
+    let A ← withLocalDeclD `X C fun X => withLocalDeclD `Y C fun Y => do
+      let h ← mkAppOptM `Quiver.Hom #[some C, some q, some X, some Y]
+      let inner ← mkAppM ``Sigma #[← mkLambdaFVars #[Y] h]
+      mkAppM ``Sigma #[← mkLambdaFVars #[X] inner]
+    match ← withEnds A x, ← withEnds A y with
+    | some x', some y' => mkEq x' y'
+    | _, _ => mkEq x y
+  | some _, none => do
+    let some x' ← withEnds ty x | mkEq x y
+    mkEq x' y
+  | none, some _ => do
+    let some y' ← withEnds tx y | mkEq x y
+    mkEq x y'
+  | none, none => mkEq x y
+
 /-- The Lean expression of a core term; `ls` are the variables bound around it, the nearest
 first. -/
 partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
@@ -609,7 +639,7 @@ partial def term (C : Ctx) (ls : List Expr) : Tm → TermElabM Expr
   | .undef .real => do mkNumeral (← tyExpr C .real) 0
   | .undef .prop => pure (Lean.mkConst ``False)
   | .undef _ => throwError "a value that is not defined, of a type other than the real numbers, is not translated"
-  | .eq x y => do mkEq (← term C ls x) (← term C ls y)
+  | .eq x y => do equation (← term C ls x) (← term C ls y)
   | .lt x y => do mkAppM ``LT.lt #[← term C ls x, ← term C ls y]
   | .le x y => do mkAppM ``LE.le #[← term C ls x, ← term C ls y]
   | .tt => pure (Lean.mkConst ``True)
