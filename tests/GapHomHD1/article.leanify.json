@@ -211,7 +211,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapHomHD1",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapHomHD1.Proofs",
  "definitions": [],
  "claims":

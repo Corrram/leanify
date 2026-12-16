@@ -56,11 +56,11 @@ theorem proof0 : obligation0 := ⟨by unfold meaningful0; je_m, by
   rintro ⟨rfl, rfl⟩; rw [← HCChainHomologyObj_eq (show HCChainHasHomologyOf _ n from (inferInstance : HomologicalComplex.HasHomology _ ⌊n⌋₊))]; exact ⟨Iso.refl _⟩⟩
 /- sshomiso -/
 theorem proof1 : obligation1 := ⟨by unfold meaningful1; je_m, by
-  unfold claim1; intro n hn X Y C _ _ _ R f; have : Limits.HasCoproducts.{0} C := inferInstance
+  unfold claim1; intro n hn X Y C _ _ _ R f _; have : Limits.HasCoproducts.{0} C := inferInstance
   intro hf; have : IsIso f := hf; exact (inferInstance : IsIso (HomologicalComplex.homologyMap (SSet.chainComplexMap f R) ⌊n⌋₊))⟩
 /- sshomzero -/
 theorem proof2 : obligation2 := ⟨by unfold meaningful2; je_m, by
-  unfold claim2; intro n hn X Y C _ _ _ R f; have : Limits.HasCoproducts.{0} C := inferInstance
+  unfold claim2; intro n hn X Y C _ _ _ R f _; have : Limits.HasCoproducts.{0} C := inferInstance
   intro hR; exact (HomologicalComplex.homologyFunctor C _ _).map_isZero (((SSet.chainComplexFunctor C).map_isZero hR).obj X)⟩
 /- sssummand -/
 theorem proof3 : obligation3 := ⟨True.intro, by

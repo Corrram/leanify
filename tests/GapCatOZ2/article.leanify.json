@@ -471,7 +471,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatOZ2",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapCatOZ2.Proofs",
  "definitions": [],
  "claims":
@@ -612,19 +612,19 @@
    "status": "companion",
    "sentence": 13,
    "satisfiable":
-   "∃ C inst J inst_1 z,\n  CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (fun X => X ∈ z) J ∧\n    CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape (fun X => X ∈ z) J",
+   "∃ C inst J inst_1 z s,\n  CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (fun X => X ∈ s) J ∧\n    CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape (fun X => X ∈ s) J",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsClosedUnderLimitsOfShape}(z)(s\\mapsto \\top)\\land \\operatorname{IsClosedUnderColimitsOfShape}(z)(s\\mapsto \\top),\\ \\operatorname{IsClosedUnderLimitsOfShape}(z)(s\\mapsto \\top)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall s\\in X\\to \\mathrm{Prop}\\text{ with }\\operatorname{IsClosedUnderLimitsOfShape}(s)(t\\mapsto \\top)\\land \\operatorname{IsClosedUnderColimitsOfShape}(s)(t\\mapsto \\top),\\ \\operatorname{IsClosedUnderLimitsOfShape}(s)(t\\mapsto \\top)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatOZ2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] (J : Type) [inst_1 : SmallCategory J] (A : Set C),\n  CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (fun X => X ∈ A) J ∧\n      CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape (fun X => X ∈ A) J →\n    CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (fun X => X ∈ A) J",
+   "∀ (C : Type) [inst : SmallCategory C] (J : Type) [inst_1 : SmallCategory J] (F : UFunctorOf J C) (A : Set C),\n  CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (fun X => X ∈ A) J ∧\n      CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape (fun X => X ∈ A) J →\n    CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (fun X => X ∈ A) J",
    "justification": "GapCatOZ2.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 6,

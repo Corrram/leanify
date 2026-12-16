@@ -68,7 +68,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD34",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapCatJD34.Proofs",
  "definitions": [],
  "claims":
@@ -76,20 +76,20 @@
    "status": "companion",
    "sentence": 1,
    "satisfiable":
-   "∃ C inst inst_1 inst_2 D inst_3 inst_4 inst_5 z α inst_6 inst_7,\n  JDIsCommMonOf α C ∧\n    ∃ β inst_8 inst_9,\n      JDIsCommMonOf β D ∧ Nonempty (CategoryTheory.Functor.Braided z) ∧ CategoryTheory.Functor.IsEquivalence z",
+   "∃ C inst inst_1 inst_2 D inst_3 inst_4 inst_5 z s α inst_6 inst_7,\n  JDIsCommMonOf α C ∧\n    ∃ β inst_8 inst_9,\n      JDIsCommMonOf β D ∧ Nonempty (CategoryTheory.Functor.Braided z) ∧ CategoryTheory.Functor.IsEquivalence z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.BraidedCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCommMonOf}(X)(S)\\land \\operatorname{JDIsCommMon}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDCommMonOf}(Y)(T)\\land \\operatorname{JDIsCommMon}(T,Y)\\Rightarrow \\operatorname{FunctorBraided}(z)\\land \\operatorname{IsEquivalence}(z)\\Rightarrow \\operatorname{IsEquivalence}((p\\in T\\to \\mathrm{Prop}\\,[\\operatorname{JDMapCommMonDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDMapCommMon}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.BraidedCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDCommMonOf}(X)(T)\\land \\operatorname{JDIsCommMon}(T,X)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDCommMonOf}(Y)(A)\\land \\operatorname{JDIsCommMon}(A,Y)\\Rightarrow \\operatorname{FunctorBraided}(z)\\land \\operatorname{IsEquivalence}(z)\\Rightarrow \\operatorname{IsEquivalence}((q\\in A\\to \\mathrm{Prop}\\,[\\operatorname{JDMapCommMonDom}(z)((b\\mapsto \\top))(q)]\\mapsto \\operatorname{JDMapCommMon}(z)((b\\mapsto \\top))(q))(b\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatJD34.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C]\n  [inst_2 : CategoryTheory.BraidedCategory C] (D : Type) [inst_3 : SmallCategory D]\n  [inst_4 : CategoryTheory.CartesianMonoidalCategory D] [inst_5 : CategoryTheory.BraidedCategory D]\n  (z : UFunctorOf C D),\n  Nonempty (CategoryTheory.Functor.Braided z) ∧ CategoryTheory.Functor.IsEquivalence z →\n    Nonempty (CategoryTheory.Functor.Braided z)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C]\n  [inst_2 : CategoryTheory.BraidedCategory C] (D : Type) [inst_3 : SmallCategory D]\n  [inst_4 : CategoryTheory.CartesianMonoidalCategory D] [inst_5 : CategoryTheory.BraidedCategory D] (z : UFunctorOf C D)\n  (s : UFunctorOf D C),\n  Nonempty (CategoryTheory.Functor.Braided z) ∧ CategoryTheory.Functor.IsEquivalence z →\n    Nonempty (CategoryTheory.Functor.Braided z)",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C]\n  [inst_2 : CategoryTheory.BraidedCategory C] (D : Type) [inst_3 : SmallCategory D]\n  [inst_4 : CategoryTheory.CartesianMonoidalCategory D] [inst_5 : CategoryTheory.BraidedCategory D]\n  (F : UFunctorOf C D),\n  Nonempty (CategoryTheory.Functor.Braided F) ∧ CategoryTheory.Functor.IsEquivalence F →\n    CategoryTheory.Functor.IsEquivalence\n      (if h : Nonempty (CategoryTheory.Functor.Braided F) then\n        JDCommMonOf.toM.comp ((CategoryTheory.Functor.mapCommMon F).comp JDCommMonOf.ofM)\n      else\n        (CategoryTheory.Functor.const (CategoryTheory.CommMon C)).obj\n          (JDCommMonOf.ofM.obj (CategoryTheory.CommMon.trivial D)))",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C]\n  [inst_2 : CategoryTheory.BraidedCategory C] (D : Type) [inst_3 : SmallCategory D]\n  [inst_4 : CategoryTheory.CartesianMonoidalCategory D] [inst_5 : CategoryTheory.BraidedCategory D] (F : UFunctorOf C D)\n  (G : UFunctorOf D C),\n  Nonempty (CategoryTheory.Functor.Braided F) ∧ CategoryTheory.Functor.IsEquivalence F →\n    CategoryTheory.Functor.IsEquivalence\n      (if h : Nonempty (CategoryTheory.Functor.Braided F) then\n        JDCommMonOf.toM.comp ((CategoryTheory.Functor.mapCommMon F).comp JDCommMonOf.ofM)\n      else\n        (CategoryTheory.Functor.const (CategoryTheory.CommMon C)).obj\n          (JDCommMonOf.ofM.obj (CategoryTheory.CommMon.trivial D)))",
    "justification": "GapCatJD34.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -124,20 +124,20 @@
    "status": "companion",
    "sentence": 3,
    "satisfiable":
-   "∃ C inst inst_1 inst_2 D inst_3 inst_4 inst_5 z γ inst_6 inst_7,\n  JDIsCommGrpOf γ C ∧\n    ∃ δ inst_8 inst_9,\n      JDIsCommGrpOf δ D ∧ Nonempty (CategoryTheory.Functor.Braided z) ∧ CategoryTheory.Functor.IsEquivalence z",
+   "∃ C inst inst_1 inst_2 D inst_3 inst_4 inst_5 z s γ inst_6 inst_7,\n  JDIsCommGrpOf γ C ∧\n    ∃ δ inst_8 inst_9,\n      JDIsCommGrpOf δ D ∧ Nonempty (CategoryTheory.Functor.Braided z) ∧ CategoryTheory.Functor.IsEquivalence z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.BraidedCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDCommGrpOf}(X)(S)\\land \\operatorname{JDIsCommGrp}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDCommGrpOf}(Y)(T)\\land \\operatorname{JDIsCommGrp}(T,Y)\\Rightarrow \\operatorname{FunctorBraided}(z)\\land \\operatorname{IsEquivalence}(z)\\Rightarrow \\operatorname{IsEquivalence}((p\\in T\\to \\mathrm{Prop}\\,[\\operatorname{JDMapCommGrpDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDMapCommGrp}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.BraidedCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.BraidedCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDCommGrpOf}(X)(T)\\land \\operatorname{JDIsCommGrp}(T,X)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDCommGrpOf}(Y)(A)\\land \\operatorname{JDIsCommGrp}(A,Y)\\Rightarrow \\operatorname{FunctorBraided}(z)\\land \\operatorname{IsEquivalence}(z)\\Rightarrow \\operatorname{IsEquivalence}((q\\in A\\to \\mathrm{Prop}\\,[\\operatorname{JDMapCommGrpDom}(z)((b\\mapsto \\top))(q)]\\mapsto \\operatorname{JDMapCommGrp}(z)((b\\mapsto \\top))(q))(b\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatJD34.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C]\n  [inst_2 : CategoryTheory.BraidedCategory C] (D : Type) [inst_3 : SmallCategory D]\n  [inst_4 : CategoryTheory.CartesianMonoidalCategory D] [inst_5 : CategoryTheory.BraidedCategory D]\n  (z : UFunctorOf C D),\n  Nonempty (CategoryTheory.Functor.Braided z) ∧ CategoryTheory.Functor.IsEquivalence z →\n    Nonempty (CategoryTheory.Functor.Braided z)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C]\n  [inst_2 : CategoryTheory.BraidedCategory C] (D : Type) [inst_3 : SmallCategory D]\n  [inst_4 : CategoryTheory.CartesianMonoidalCategory D] [inst_5 : CategoryTheory.BraidedCategory D] (z : UFunctorOf C D)\n  (s : UFunctorOf D C),\n  Nonempty (CategoryTheory.Functor.Braided z) ∧ CategoryTheory.Functor.IsEquivalence z →\n    Nonempty (CategoryTheory.Functor.Braided z)",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C]\n  [inst_2 : CategoryTheory.BraidedCategory C] (D : Type) [inst_3 : SmallCategory D]\n  [inst_4 : CategoryTheory.CartesianMonoidalCategory D] [inst_5 : CategoryTheory.BraidedCategory D]\n  (F : UFunctorOf C D),\n  Nonempty (CategoryTheory.Functor.Braided F) ∧ CategoryTheory.Functor.IsEquivalence F →\n    CategoryTheory.Functor.IsEquivalence\n      (if h : Nonempty (CategoryTheory.Functor.Braided F) then\n        JDCommGrpOf.toM.comp ((CategoryTheory.Functor.mapCommGrp F).comp JDCommGrpOf.ofM)\n      else\n        (CategoryTheory.Functor.const (CategoryTheory.CommGrp C)).obj\n          (JDCommGrpOf.ofM.obj (CategoryTheory.CommGrp.trivial D)))",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C]\n  [inst_2 : CategoryTheory.BraidedCategory C] (D : Type) [inst_3 : SmallCategory D]\n  [inst_4 : CategoryTheory.CartesianMonoidalCategory D] [inst_5 : CategoryTheory.BraidedCategory D] (F : UFunctorOf C D)\n  (G : UFunctorOf D C),\n  Nonempty (CategoryTheory.Functor.Braided F) ∧ CategoryTheory.Functor.IsEquivalence F →\n    CategoryTheory.Functor.IsEquivalence\n      (if h : Nonempty (CategoryTheory.Functor.Braided F) then\n        JDCommGrpOf.toM.comp ((CategoryTheory.Functor.mapCommGrp F).comp JDCommGrpOf.ofM)\n      else\n        (CategoryTheory.Functor.const (CategoryTheory.CommGrp C)).obj\n          (JDCommGrpOf.ofM.obj (CategoryTheory.CommGrp.trivial D)))",
    "justification": "GapCatJD34.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,

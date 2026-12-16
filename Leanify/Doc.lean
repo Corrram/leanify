@@ -7742,7 +7742,35 @@ def tvarsIn (t : Tm) : List Nat :=
     | _ => []
   (go t).eraseDups
 
-def usedBinders (bs : List BindInfo) (used0 : List Codes) (opening : List BindInfo := []) : List BindInfo :=
+/-- The Lean classes of a type that has an element for a reason other than its numerals (`1`
+of a group): `tests/BoundObjects/Statements.lean` proves it of each. -/
+def classesWithElement : List Codes :=
+  [w!"Nonempty", w!"Nontrivial", w!"Infinite", w!"ConnectedSpace", w!"OrderBot", w!"OrderTop", w!"CompleteLattice",
+    w!"CategoryTheory.MonoidalCategory", w!"CategoryTheory.Limits.HasZeroObject",
+    w!"CategoryTheory.Limits.HasInitial", w!"CategoryTheory.Limits.HasTerminal",
+    w!"CategoryTheory.IsFiltered", w!"CategoryTheory.IsCofiltered"]
+
+/-- Whether a type is known to have an element: the real numbers, a type of the vocabulary, a
+type that the article binds with a structure or a property that gives it one (a group has `1`,
+an abelian category a zero object, a nonempty set), and the maps into such a type. Of a set, a
+space, a category or a sort of the vocabulary the reading does not know it. -/
+def hasElement (st : St) : Ty → Bool
+  | .real | .prop | .base _ | .kind _ => true
+  | .fn _ b => hasElement st b
+  | .tvar k => (((st.tyVars[k]?).map (·.2)).getD [] ++ (st.tyProps.lookup k).getD []).any fun c =>
+    match c.conApp with
+    | some (i, _) => (st.vocab.classesFrom i).any fun j => (st.vocab.tycon? j).any fun t =>
+        !t.numerals.isEmpty || classesWithElement.contains t.lean
+    | none => false
+  | _ => false
+
+/-- The binders of `bs` that a claim needs which uses the variables `used0`: these, the types
+and the variables that they are about, and the binders that say something about the types and
+variables that are used. `inh`: whether a type has an element (`hasElement`). `opening`: the
+binders that a claim opened. `standing`: the binders are those of the running text, of which a
+result has the ones that it uses, or the parameters of a definition: no others then. -/
+def usedBinders (bs : List BindInfo) (used0 : List Codes) (inh : Ty → Bool) (opening : List BindInfo := [])
+    (opened : List BindInfo := opening) (standing : Bool := false) : List BindInfo :=
   -- (a binder whose condition is about a used variable is used too: `Let $K$ be a field
   -- with $\operatorname{char}(K)=p>0$` says what `p` is; not the binder that a claim opened,
   -- `For every $y\ge0$ with $h(y)=1$, …`, which a later sentence has only where it names `y`)
@@ -7760,6 +7788,9 @@ def usedBinders (bs : List BindInfo) (used0 : List Codes) (opening : List BindIn
   -- (a type built from types keeps them: the product `$X\times Y$` its factors, a domain
   -- the type of its objects, a quotient the type it is a quotient of, to any depth)
   let typesOf (u : List Codes) : List Codes := bs.foldl (fun u _ => typesOnce u) (typesOnce u)
+  let conditioned (b : BindInfo) : Bool := match b.pred with
+    | some (.lam _ .tt .tt) | none => false
+    | some _ => true
   -- (a binder with a condition, of objects built from types that are all used, is a
   -- hypothesis about these types: `let $\varphi\colon G\to H$ be an isomorphism` for a claim
   -- about `G` and `H`, `let $g\in G$ with $g\ne1$` for a claim about `G`)
@@ -7767,9 +7798,6 @@ def usedBinders (bs : List BindInfo) (used0 : List Codes) (opening : List BindIn
     let kinds : List Nat := bs.filterMap fun b => match b.ty with
       | .kind k => if u.contains b.name then some k else none
       | _ => none
-    let conditioned (b : BindInfo) : Bool := match b.pred with
-      | some (.lam _ .tt .tt) | none => false
-      | some _ => true
     u ++ ((bs.filter fun b => !u.contains b.name && (match b.ty with | .kind _ => false | _ => true) &&
       conditioned b && !b.ty.tvars.isEmpty && b.ty.tvars.all kinds.contains).map (·.name))
   -- (the map of a type that `$G/N$` binds says what the type is: used where the type is)
@@ -7780,8 +7808,29 @@ def usedBinders (bs : List BindInfo) (used0 : List Codes) (opening : List BindIn
     u ++ ((bs.filter fun b => !u.contains b.name && Notation.isQuotMap b.name && (match b.ty with
       | .fn _ (.tvar k) => kinds.contains k
       | _ => false)).map (·.name))
+  -- (a binder that is about a used type and that may have no value is used too: `let $E$ be a
+  -- fibre functor over $C$` for a claim about `C`, `let $F$ be a quiver covering on $V$ with
+  -- values in $W$` for a claim about `V`, `let $x\in X$` of a set `X`. Without it the claim would
+  -- be said of every `C`. A type that the reading binds itself, for a product or an opposite
+  -- category, exists)
+  let mayFail (b : BindInfo) : Bool := conditioned b || !inh b.ty
+  let connected (u : List Codes) : List Codes :=
+    let kinds : List Nat := bs.filterMap fun b => match b.ty with
+      | .kind k => if u.contains b.name then some k else none
+      | _ => none
+    if kinds.isEmpty then u else
+    u ++ ((bs.filter fun b => !u.contains b.name && b.name.take 2 != [92, 64] && !opened.contains b &&
+      match b.ty with
+      | .kind k => b.pred.any fun p => (tvarsIn p).any fun j => j != k && kinds.contains j
+      | t => mayFail b && (t.tvars ++ (b.pred.map tvarsIn).getD []).any kinds.contains).map (·.name))
+  let rec grow : Nat → List Codes → List Codes
+    | 0, u => u
+    | f + 1, u =>
+      let u' := typesOf (step (connected u))
+      if u'.length == u.length then u else grow f u'
   let used := typesOf (step (step (step used0)))
   let used := typesOf (step (step (aboutTypes used)))
+  let used := if standing then used else grow bs.length used
   let used := typesOf (builtMaps used)
   let dependent (b : BindInfo) : Bool := b.pred.any fun p => shift 1 0 p != p
   let lastDep := ((bs.zipIdx.filter fun (b, _) => used.contains b.name && dependent b).map (·.2)).getLast?
@@ -12223,7 +12272,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       let rec close : Nat → List Codes → List Codes
         | 0, u => u
         | f + 1, u =>
-          let u1 := (usedBinders st0.envBinders u).map (·.name)
+          let u1 := (usedBinders st0.envBinders u (hasElement st0) (opened := st0.openBinders)).map (·.name)
           let u2 := (u1 ++ (st0.envHyps.filter (touches u1)).flatMap about).eraseDups
           if u2.length == u.length then u2 else close f u2
       -- (the conditions of the sentence's binders are part of the claim: `Suppose that
@@ -12266,7 +12315,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       let free := (cls.flatMap (fun cl => clauseFree st (known ++ clBound) cl)).eraseDups
       -- a variable of the result shadows a definition of the same name
       let free := free.filter fun n => envNames.contains n || !isGlob n
-      usedBinders st.envBinders (free ++ domEnv ++ builtKept) st.openBinders
+      usedBinders st.envBinders (free ++ domEnv ++ builtKept) (hasElement st) st.openBinders
     else []
   -- (binders whose domains use variables of the result come after all of them, but not after
   -- a binder that an earlier claim opened and that this sentence does not name: `Then for
@@ -12362,7 +12411,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let free := clauseFree stNow ((scopeOf bs).map (·.1) ++ cbVars ++ own) cl
         -- a domain of the clause's binders may use a variable of the result (`for every $v\in[0,s]$`)
         let domFree := (cbDoms.flatMap (freeIds 64 [])).filter fun n => !(stNow.globs.zipIdx.any fun (g, i) => g.key == n && Elab.visibleIn stNow i)
-        let inh := usedBinders inherited (free ++ domFree ++ builtKept)
+        let inh := usedBinders inherited (free ++ domFree ++ builtKept) (hasElement stNow) (opened := stNow.openBinders)
         let hasOwn := !cl.binds.isEmpty
         -- (the sentence's binders may depend on any inherited binder)
         let outer := if hasOwn then inh else (if domEnv.isEmpty then inh else inherited) ++ bs ++ onVar.toList
@@ -12835,7 +12884,7 @@ def sentence (c : SentCtx) (s : Sent) : M (List Nat × List Nat) := do
       -- a variable of the result (it shadows a definition of the same name)
       let used := (maths.flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).eraseDups.filter fun n => env.any (·.name == n)
       let used := used ++ lawIds (← get) maths (maths.flatMap fun m => freeIds 64 [] m)
-      let imp := if c.ctx.kind == .text then [] else usedBinders env used
+      let imp := if c.ctx.kind == .text then [] else usedBinders env used (fun _ => true) (standing := true)
       let bis ← match bd with
         | .many bs => bindersInfos (bs.map id) imp
         | .every vs d => bindersInfos [.every vs d] imp
@@ -13518,6 +13567,145 @@ def envTable (ss : List Sentence) : List (Codes × Nat) :=
     | .result _ => (Notation.domainLetters s.toks).map fun g => (Notation.domainKey g, s.ctx.env)
     | _ => [])
 
+/-! ## Verbs of the vocabulary
+
+A modifier of the vocabulary whose words begin with a participle (`vanishing at $v$`,
+`containing the isomorphisms`), with `with` (`with good reduction over $v$`) or with a verb
+(`commutes with $v$`) is also said with the verb: `$f$ vanishes at $x$`, `$W$ has good
+reduction over $R$`, `$f$ and $g$ vanish at $x$`, `$f$ does not vanish at $x$`, `a function that
+vanishes at $x$`. The verb stands for `is` and the words of the modifier, and the sentence is
+read with them. Only a sentence that has no reading as it is written is read so, so a verb
+with a meaning of its own in the grammar keeps it. -/
+
+namespace VerbForms
+
+def word? (p : PTok) : Option Codes :=
+  if p.math then none else match p.tok with | .word w => some (Grammar.lower w) | _ => none
+
+/-- The forms of `w` after `is` on `-ing`, where `w` is the form after a singular subject
+(`base` false: `vanishes`) or after `to` (`vanish`). -/
+def ingsOf (base : Bool) (w : Codes) : List Codes :=
+  (if base then [w] else Compile.verbBases w).flatMap fun b => (Compile.verbParticiples b).2
+
+/-- The first words of a modifier that the verb `w` says: its forms on `-ing`, the form
+after a singular subject, and `with` for `has`. -/
+def headsOf (base : Bool) (w : Codes) : List Codes :=
+  if w == (if base then w!"have" else w!"has") then [w!"with"] else
+  ingsOf base w ++ [if base then Compile.verbThird w else w]
+
+def isLy (w : Codes) : Bool := w.length > 3 && w.drop (w.length - 2) == w!"ly"
+
+/-- The tokens after the words and formulas of a phrase, where these stand at the head. -/
+def matchTail : Phrase → List PTok → Option (List PTok)
+  | [], ts => some ts
+  | .w w :: ph, t :: ts => if word? t == some w then matchTail ph ts else none
+  | .v :: ph, t :: ts => if t.tok == .mopen then matchTail ph ((ts.dropWhile (·.tok != .mclose)).drop 1) else none
+  | _, _ => none
+
+/-- The verb at the head of the tokens: whether it is negated, whether it has the form after
+`to`, its adverbs, the verb, and the tokens after it. -/
+def verbAt (ts : List PTok) : Option (Bool × Bool × List PTok × PTok × List PTok) :=
+  let adverbs (neg base : Bool) (ts : List PTok) : Option (Bool × Bool × List PTok × PTok × List PTok) :=
+    match ts with
+    | a :: v :: rest => match word? a, word? v with
+      | some wa, some _ => if isLy wa then some (neg, base, [a], v, rest) else some (neg, base, [], a, v :: rest)
+      | some _, none => some (neg, base, [], a, v :: rest)
+      | none, _ => none
+    | [a] => if (word? a).isSome then some (neg, base, [], a, []) else none
+    | [] => none
+  match ts with
+  | d :: n :: rest =>
+    if (word? d == some w!"does" || word? d == some w!"do") && word? n == some w!"not" then adverbs true true rest
+    else adverbs false false ts
+  | _ => adverbs false false ts
+
+/-- May a verb stand after this token: after a formula, `that`, `which`, or `and` (`but`, `or`)
+before a second verb of the same subject? -/
+def opens (p : PTok) : Bool :=
+  p.tok == .mclose || (match word? p with
+    | some w => [w!"that", w!"which", w!"and", w!"but", w!"or"].contains w
+    | none => false)
+
+/-- The first word of the modifier that the verb `v` says, after the adverbs `adv` and before
+the tokens `rest`, with the number of tokens that the modifier has there: the longest of the
+phrases `phs` whose first word is a form of the verb. None where they differ in it. -/
+def said (phs : List Phrase) (base : Bool) (adv : List PTok) (v : PTok) (rest : List PTok) : Option (Codes × Nat) :=
+  let hs := headsOf base ((word? v).getD [])
+  let aw := (adv.filterMap word?).map PItem.w
+  let found : List (Codes × Nat) := phs.filterMap fun ph =>
+    if ph.take aw.length != aw then none else
+    match ph.drop aw.length with
+    | .w h :: tail => if hs.contains h then (matchTail tail rest).map fun r => (h, rest.length - r.length) else none
+    | _ => none
+  match (found.map (·.1)).eraseDups with
+  | [h] => some (h, found.foldl (fun n e => max n e.2) 0)
+  | _ => none
+
+/-- The tokens with each verb that says a modifier of `phs` replaced by `is` (`are` after a
+plural subject) and the words of the modifier. `$f$ and $g$ vanish at $x$` is said of each:
+`$f$ is vanishing at $x$ and $g$ is vanishing at $x$`. A plural with `not` (`$f$ and $g$ do not
+vanish at $x$`) does not say whether neither does or not both, and is not read. -/
+def rewrite (phs : List Phrase) : Nat → Option PTok → List PTok → List PTok
+  | 0, _, ts => ts
+  | _ + 1, _, [] => []
+  | f + 1, prev, t :: ts =>
+    let W (v : PTok) (x : Codes) : PTok := ⟨.word x, v.pos, false⟩
+    -- (`$f$ and $g$ VERB …`)
+    let both : Option (List PTok × List PTok) :=
+      if t.tok != .mopen then none else
+      let x := ts.takeWhile (·.tok != .mclose)
+      match ts.drop x.length with
+      | c :: a :: o :: r =>
+        if word? a != some w!"and" || o.tok != .mopen || (prev.any fun p => p.tok == .punct 44) then none else
+        let y := r.takeWhile (·.tok != .mclose)
+        match r.drop y.length with
+        | c' :: r' => match verbAt r' with
+          | some (false, _, adv, v, rest) => (said phs true adv v rest).map fun (h, n) =>
+            let says := [W v w!"is"] ++ adv ++ [W v h] ++ rest.take n
+            (([t] ++ x ++ [c]) ++ says ++ [a, o] ++ y ++ [c'] ++ says, rest.drop n)
+          | _ => none
+        | _ => none
+      | _ => none
+    if let some (new, rest) := both then new ++ rewrite phs f none rest else
+    let here : Option (List PTok × PTok × List PTok) :=
+      if !(prev.any opens) then none else
+      match verbAt (t :: ts) with
+      | none => none
+      | some (neg, base, adv, v, rest) =>
+        let out (be h : Codes) : List PTok × PTok × List PTok :=
+          ([W v be] ++ (if neg then [W v w!"not"] else []) ++ adv ++ [W v h], W v h, rest)
+        if base then (if word? t == some w!"do" then none else (said phs true adv v rest).map fun (h, _) => out w!"is" h)
+        else match said phs false adv v rest with
+          | some (h, _) => some (out w!"is" h)
+          | none => (said phs true adv v rest).map fun (h, _) => out w!"are" h
+    match here with
+    | some (new, last, rest) => new ++ rewrite phs f (some last) rest
+    | none => t :: rewrite phs f (some t) ts
+
+/-- The verbs of a sentence that may say a modifier: the words that stand where a verb can. -/
+def verbsIn : Option PTok → List PTok → List Codes
+  | _, [] => []
+  | prev, t :: ts =>
+    (if prev.any opens then match verbAt (t :: ts) with
+      | some (_, _, _, v, _) => (word? v).toList
+      | none => [] else []) ++ verbsIn (some t) ts
+
+/-- The sentence with its verbs as words of modifiers of `V`, where it has such a verb. -/
+def read (V : Vocab) (ts : List PTok) : Option (List PTok) :=
+  let heads := ((verbsIn none ts).eraseDups.flatMap fun w => headsOf false w ++ headsOf true w).eraseDups
+  if heads.isEmpty then none else
+  let mayBe (ph : Phrase) : Bool := match ph with
+    | .w a :: .w b :: _ => heads.contains a || (isLy a && heads.contains b)
+    | .w a :: _ => heads.contains a
+    | _ => false
+  let phs := (((V.mods ++ V.generic.mods).filter fun m => !m.prenominal && mayBe m.phrase).map (·.phrase)).eraseDups
+  let phs := phs ++ (V.generic.kindMods.filter fun m => mayBe m.phrase).map (·.phrase)
+  if phs.isEmpty then none else
+  let out := rewrite phs (ts.length + 1) none ts
+  if out == ts then none else some out
+
+end VerbForms
+
 /-! ## Freer wordings
 
 A sentence that has no reading as it stands is read through sentences of the forms above
@@ -13525,6 +13713,7 @@ that say the same: a definition inside a sentence of prose (`…, if $C^\top(u,v
 C(v,u)$ denotes the transpose of $C$, then …`), definitions after a colon and after
 `, where` (`… indexed by $w\in[0,1]$: let $A_w$ be …, where \[T_w(x)\coloneqq…\]`), and
 a definition about a letter that an earlier definition introduced (`For a copula $C$, …`). -/
+
 namespace Flex
 
 def isW (p : PTok) (w : Codes) : Bool :=
@@ -14473,7 +14662,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       | some cs => boundHere (cs.length + 1) cs false
       | none => []
     let ids := ids.filter fun n => !own.contains n
-    let used := usedBinders inForce (ids.filter fun n => inForce.any (·.name == n))
+    let used := usedBinders inForce (ids.filter fun n => inForce.any (·.name == n)) (fun _ => true) (standing := true)
     -- (the types first, in the order in which the article bound them: a vector space after
     -- the field of its scalars; then the objects, none of which is about another)
     let kindOf (b : BindInfo) : Option Nat := match b.ty with | .kind k => some k | _ => none
@@ -14597,18 +14786,19 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     if stdToks.any (fun p => [some w!"call", some w!"called", some w!"say", some w!"said"].contains (lw p)) then
       stdToks.map fun p => if lw p == some w!"whenever" then { p with tok := .word w!"if" } else p
     else stdToks
-  let s := { s with toks := Notation.standardForms (stdToks.length + 1) false false none stdToks }
-  -- (`a (possibly infinite) group`: a group; `a compact, connected metric space`: a compact
-  -- connected metric space)
-  let s := { s with toks := Notation.dropUnconstraining (s.toks.length + 1) s.toks }
-  let s := { s with toks := Notation.dropCounts s.toks }
-  let s := { s with toks := Notation.oneToOne (s.toks.length + 1) s.toks }
-  -- (`{n\choose k}`, `\stackrel{(a)}{\le}`)
-  let s := { s with toks := Notation.annotatedRel (s.toks.length + 1) (Notation.chooseBinom (s.toks.length + 1) s.toks) }
-  let s := { s with toks := Notation.unbraceFont (s.toks.length + 1) s.toks }
-  let s := { s with toks := Notation.adjectiveCommas st0.vocab (st0.notions.map (·.1)) s.toks }
-  let s := if st0.wordAliases.isEmpty then s
-    else { s with toks := Notation.rewriteWords st0.wordAliases (s.toks.length + 1) none s.toks }
+  let finish (ts : List PTok) : List PTok :=
+    let ts := Notation.standardForms (ts.length + 1) false false none ts
+    -- (`a (possibly infinite) group`: a group; `a compact, connected metric space`: a compact
+    -- connected metric space)
+    let ts := Notation.dropUnconstraining (ts.length + 1) ts
+    let ts := Notation.dropCounts ts
+    let ts := Notation.oneToOne (ts.length + 1) ts
+    -- (`{n\choose k}`, `\stackrel{(a)}{\le}`)
+    let ts := Notation.annotatedRel (ts.length + 1) (Notation.chooseBinom (ts.length + 1) ts)
+    let ts := Notation.unbraceFont (ts.length + 1) ts
+    let ts := Notation.adjectiveCommas st0.vocab (st0.notions.map (·.1)) ts
+    if st0.wordAliases.isEmpty then ts else Notation.rewriteWords st0.wordAliases (ts.length + 1) none ts
+  let s := { s with toks := finish stdToks }
   -- the symbols this sentence introduces, if it is not read
   let unread : List Codes := introducedSymbols s.toks
   -- (of prose, symbols of the article; of a result or a proof, of that result only)
@@ -14659,10 +14849,21 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
     let ops : List (List Codes × Codes) := st0.ops.filterMap fun (nm, i) => (st0.globs[i]?).map fun g => (nm, g.key)
     (Flex.variants (st0.globs.map (·.key)) ops st0.forPrefixes st0.lastAttained s).filterMap fun (v, x) =>
       (v.mapM fun p => (Grammar.parseSentence p).map (p, ·)).map (·, x)
+  -- (and the sentence with its verbs as words of modifiers of the vocabulary, `$f$ vanishes at
+  -- $x$` as `$f$ is vanishing at $x$`: the last reading that is tried, `VerbForms`)
+  let verbAlt : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ =>
+    match VerbForms.read st0.vocab stdToks with
+    | none => []
+    | some ts =>
+      let sv := { s with toks := finish ts }
+      let whole : Option (List (Sentence × Grammar.Sent)) := (Grammar.parseSentence sv).map fun sn => [(sv, sn)]
+      let parts : Option (List (Sentence × Grammar.Sent)) :=
+        (Grammar.partsOf sv).bind fun ps => ps.mapM fun p => (Grammar.parseSentence p).map (p, ·)
+      (whole.toList ++ parts.toList).map (·, [])
   let nestedPre : Unit → List Grammar.Sent := fun _ => if inResult then Grammar.nestedAlts avoidVars s (st0.verbs.map (·.1)) else []
   let parsed := match parsed with
     | some p => some p
-    | none => if (flex ()).isEmpty && (nestedPre ()).isEmpty then none else some []
+    | none => if (flex ()).isEmpty && (nestedPre ()).isEmpty && (verbAlt ()).isEmpty then none else some []
   match parsed with
   | none => { c with st := st0u, idx := c.idx + 1, outcomesRev := .prose :: c.outcomesRev, proofs := incomplete ps }
   | some parts =>
@@ -14765,7 +14966,7 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
       pure (ds, cs)
     let tryFlex (e : Err) : M (List Nat × List Nat) := do
       let st ← get
-      (flex ()).foldr (fun (v, x) next => do
+      (flex () ++ verbAlt ()).foldr (fun (v, x) next => do
         set st
         tryCatch (do
           let r ← runParts v

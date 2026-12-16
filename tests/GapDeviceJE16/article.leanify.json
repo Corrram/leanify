@@ -276,7 +276,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapDeviceJE16",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDeviceJE16.Proofs",
  "definitions": [],
  "claims":
@@ -313,15 +313,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X),\\ \\operatorname{TriangleIso}(\\operatorname{TriangleShift}(y)(0))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X),\\ \\forall z\\in \\operatorname{JETriangleOf}(X),\\ \\forall s\\in \\operatorname{JETriangleOf}(X),\\ \\operatorname{TriangleIso}(\\operatorname{TriangleShift}(y)(0))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceJE16.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (y : JETriangleOf C),\n  isInt 0",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (y z s : JETriangleOf C),\n  isInt 0",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (T : JETriangleOf C),\n  Nonempty ((CategoryTheory.Pretriangulated.Triangle.shiftFunctor C ⌊0⌋).obj T ≅ T)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (T S U : JETriangleOf C),\n  Nonempty ((CategoryTheory.Pretriangulated.Triangle.shiftFunctor C ⌊0⌋).obj T ≅ T)",
    "justification": "GapDeviceJE16.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -332,19 +332,19 @@
    "status": "companion",
    "sentence": 5,
    "satisfiable":
-   "∃ C inst inst_1,\n  ∃ (inst_2 : CategoryTheory.Limits.HasZeroObject C),\n    ∃ inst_3 y z, z = CategoryTheory.Pretriangulated.Triangle.invRotate y",
+   "∃ C inst inst_1,\n  ∃ (inst_2 : CategoryTheory.Limits.HasZeroObject C),\n    ∃ inst_3 y z s, z = CategoryTheory.Pretriangulated.Triangle.invRotate y",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X),\\ \\forall z\\in \\operatorname{JETriangleOf}(X)\\text{ with }z=\\operatorname{InvRotation}(y),\\ \\operatorname{TriangleIso}(\\operatorname{Rotation}(z))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{PretriangulatedCat}(X)\\land \\operatorname{CategoryTheory.Preadditive}(X)\\land \\operatorname{CategoryTheory.Limits.HasZeroObject}(X)\\Rightarrow \\forall y\\in \\operatorname{JETriangleOf}(X),\\ \\forall z\\in \\operatorname{JETriangleOf}(X),\\ \\forall s\\in \\operatorname{JETriangleOf}(X),\\ z=\\operatorname{InvRotation}(y)\\Rightarrow \\operatorname{TriangleIso}(\\operatorname{Rotation}(z))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceJE16.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (T S : JETriangleOf C),\n  S = CategoryTheory.Pretriangulated.Triangle.invRotate T →\n    Nonempty (CategoryTheory.Pretriangulated.Triangle.rotate S ≅ T)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Preadditive C]\n  [inst_2 : CategoryTheory.Limits.HasZeroObject C] [inst_3 : PretriangulatedCat C] (T S U : JETriangleOf C),\n  S = CategoryTheory.Pretriangulated.Triangle.invRotate T →\n    Nonempty (CategoryTheory.Pretriangulated.Triangle.rotate S ≅ T)",
    "justification": "GapDeviceJE16.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,

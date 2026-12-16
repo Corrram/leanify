@@ -39,10 +39,10 @@ theorem proof4 : obligation4 := ⟨by
   have h : IsUnit u ∧ ∃ φ : R →+* S, ⇑φ = f := ⟨hu, hf⟩
   rw [dite_eq_left h, Int.floor_natCast, Nat.floor_natCast, LaurentPolynomial.eval₂_T]; simp⟩
 theorem proof5 : obligation5 := ⟨by
-  unfold meaningful5; rintro _ ⟨k, rfl⟩ R _ p q _; exact ⟨⟨k, rfl⟩, ⟨-k, by push_cast; rfl⟩⟩, by
-  unfold claim5; rintro _ ⟨k, rfl⟩ R _ p q rfl
+  unfold meaningful5; rintro _ ⟨k, rfl⟩ R _ _ _ _ _ p q _; exact ⟨⟨k, rfl⟩, ⟨-k, by push_cast; rfl⟩⟩, by
+  unfold claim5; rintro _ ⟨k, rfl⟩ R _ _ _ _ _ p q rfl
   rw [← Int.cast_neg, Int.floor_intCast, Int.floor_intCast]; exact LaurentPolynomial.invert_apply p k⟩
 theorem proof6 : obligation6 := ⟨True.intro, by
-  unfold claim6; rintro R _ g p rfl; exact LaurentPolynomial.leftInverse_trunc_toLaurent g⟩
+  unfold claim6; rintro R _ _ _ _ _ g p rfl; exact LaurentPolynomial.leftInverse_trunc_toLaurent g⟩
 
 end GapUnblockJA26.Proofs

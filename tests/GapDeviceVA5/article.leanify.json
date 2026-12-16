@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDeviceVA5",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDeviceVA5.Proofs",
  "definitions": [],
  "claims":

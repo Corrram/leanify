@@ -22,7 +22,7 @@ theorem idcomonad_terminal (C : Type) [Category.{0} C] : Nonempty (Limits.IsTerm
 /- idcomonad -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0
-  intro C _
+  intro C _ _
   exact idcomonad_terminal C⟩
 /- idcomonadfun -/
 theorem proof1 : obligation1 := ⟨True.intro, by

@@ -198,7 +198,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapPartialJC1",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapPartialJC1.Proofs",
  "definitions": [],
  "claims":

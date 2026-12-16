@@ -211,7 +211,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapUnblockJB16",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapUnblockJB16.Proofs",
  "definitions": [],
  "claims":
@@ -243,19 +243,19 @@
    "status": "companion",
    "sentence": 15,
    "satisfiable":
-   "∃ Z X inst Y inst_1 inst_2 s t a b, b = JBInfinityOf Y X ∧ a = fun c => (JBOnePointOf.equiv c).elim s t",
+   "∃ Z X inst Y inst_1 inst_2 s t a b p, p = JBInfinityOf Y X ∧ b = fun c => (JBOnePointOf.equiv c).elim s t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBOnePointOf}(Y)(Z)\\Rightarrow \\forall s\\in X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Z\\to X,\\ \\forall b\\in Z\\text{ with }b=\\operatorname{JBInfinityOf}(Z,Y),\\ a=(w\\mapsto \\operatorname{JBOnePointExtendOf}(t)(w))(s)\\Rightarrow a(b)=s",
+   "\\forall X\\in \\mathrm{Type},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Y)\\Rightarrow \\forall Z\\in \\mathrm{Type},\\ \\operatorname{TopologicalSpace}(Z)\\land \\operatorname{JBOnePointOf}(Y)(Z)\\Rightarrow \\forall s\\in X,\\ \\forall t\\in Y\\to X,\\ \\forall a\\in Y\\to Z,\\ \\forall b\\in Z\\to X,\\ \\forall p\\in Z\\text{ with }p=\\operatorname{JBInfinityOf}(Z,Y),\\ b=(k\\mapsto \\operatorname{JBOnePointExtendOf}(t)(k))(s)\\Rightarrow b(p)=s",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapUnblockJB16.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (Z X : Type) [inst : TopologicalSpace X] (Y : Type) [inst_1 : TopologicalSpace Y] [inst_2 : JBOnePointOf X Y] (c : Z)\n  (f : X → Z) (g : Y → Z) (z : Y), z = JBInfinityOf Y X → (g = fun c_1 => (JBOnePointOf.equiv c_1).elim c f) → g z = c",
+   "∀ (Z X : Type) [inst : TopologicalSpace X] (Y : Type) [inst_1 : TopologicalSpace Y] [inst_2 : JBOnePointOf X Y] (c : Z)\n  (f : X → Z) (q : X → Y) (g : Y → Z) (z : Y),\n  z = JBInfinityOf Y X → (g = fun c_1 => (JBOnePointOf.equiv c_1).elim c f) → g z = c",
    "justification": "GapUnblockJB16.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,

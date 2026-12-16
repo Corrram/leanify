@@ -13,17 +13,17 @@ open GapCatJD9 Leanify.Types CategoryTheory
 /- monforget1 -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0
-  intro C _ _
+  intro C _ _ _
   exact (inferInstanceAs ((Mon.forget C).Faithful))⟩
 /- monforget2 -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1
-  intro C _ _
+  intro C _ _ _ _
   exact (inferInstanceAs ((Grp.forget C).Faithful))⟩
 /- monforget3 -/
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2
-  intro C _ _
+  intro C _ _ _ _ _
   exact (inferInstanceAs ((Grp.forget₂Mon C).Full))⟩
 /- monunder -/
 theorem proof3 : obligation3 := ⟨True.intro, by

@@ -35,19 +35,19 @@ theorem proof0 : obligation0 := ⟨True.intro, by
   exact ⟨(Functor.isRightKanExtension_iff_of_iso₂ (𝟙 _) (𝟙 _) (Functor.isoWhiskerLeft (SimplexCategory.Truncated.inclusion ⌊n⌋₊).op (asIso (C := SimplexCategoryᵒᵖ ⥤ C) f)) (asIso (C := SimplexCategoryᵒᵖ ⥤ C) f) (by simp)).1 hX.1⟩⟩
 /- altdeg -/
 theorem proof1 : obligation1 := ⟨by unfold meaningful1; je_m, by
-  unfold claim1; intro n hn C _ _ X K; rintro rfl; exact ⟨Iso.refl _⟩⟩
+  unfold claim1; intro n hn C _ _ X K _; rintro rfl; exact ⟨Iso.refl _⟩⟩
 /- mooremono -/
 theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; intro C _ _ X; exact (AlgebraicTopology.DoldKan.splitMonoInclusionOfMooreComplexMap X).mono⟩
+  unfold claim2; intro C _ _ X _ _; exact (AlgebraicTopology.DoldKan.splitMonoInclusionOfMooreComplexMap X).mono⟩
 /- moorenorm -/
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intro C _ _ X K; rintro rfl; exact ⟨(CategoryTheory.Abelian.DoldKan.comparisonN.app X).symm⟩⟩
+  unfold claim3; intro C _ _ X K _; rintro rfl; exact ⟨(CategoryTheory.Abelian.DoldKan.comparisonN.app X).symm⟩⟩
 /- doldkanunit -/
 theorem proof4 : obligation4 := ⟨True.intro, by
-  unfold claim4; intro C _ _ X K; rintro rfl; exact ⟨(CategoryTheory.Abelian.DoldKan.equivalence.unitIso.app X).symm⟩⟩
+  unfold claim4; intro C _ _ X K _; rintro rfl; exact ⟨(CategoryTheory.Abelian.DoldKan.equivalence.unitIso.app X).symm⟩⟩
 /- doldkancounit -/
 theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; intro C _ _ X K; rintro rfl; exact ⟨CategoryTheory.Abelian.DoldKan.equivalence.counitIso.app K⟩⟩
+  unfold claim5; intro C _ _ X K _; rintro rfl; exact ⟨CategoryTheory.Abelian.DoldKan.equivalence.counitIso.app K⟩⟩
 /- mooreproj -/
 theorem proof6 : obligation6 := ⟨True.intro, by
   unfold claim6; intro C _ _ X K L i p; rintro ⟨h1, h2⟩; cases h1; cases h2; exact (AlgebraicTopology.DoldKan.splitMonoInclusionOfMooreComplexMap X).id⟩

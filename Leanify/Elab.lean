@@ -2510,6 +2510,53 @@ def applyArgs (head : Tm) (ty : Ty) (doms : List (Option Tm)) :
         pure (t, t', [])
       else fail E.type
 
+/-- The type of `h` if it is an element of a type with a product, so that `h(a)` may be a
+product (`applyArgs`): a variable or a constant, a term of a family of them, the value of a map,
+a power, or a product of such elements by juxtaposition. -/
+def elementHead (sc : Scope) : Nat → MT → M (Option Ty)
+  | 0, _ => pure none
+  | fuel + 1, h => do
+    let elem (t : Ty) : M (Option Ty) := do
+      match t with
+      | .fn _ _ | .real | .prop => pure none
+      -- (not of a type whose elements are applied, `p(x)^2` of a polynomial, `\sigma(i)^2` of a
+      -- permutation: the square of the value)
+      | _ => if (← ownTy t) && (← get).vocab.methods.any (fun m => m.ty == t && m.op == .mul) &&
+          (← method t .call).isNone then pure (some t) else pure none
+    let nameTy (n : Codes) : M (Option Ty) := do
+      match lookupLocal sc n with
+      | some (_, t) => pure (some t)
+      | none => pure ((← lookupGlob n).map (·.2.ty))
+    let value (t : Option Ty) : M (Option Ty) := match t with
+      | some (.fn _ c) => elem c
+      | _ => pure none
+    match h with
+    | .id n => match ← nameTy n with
+      | some t => elem t
+      | none => pure none
+    | .sub (.id k) _ => match (← (match symKey h with | some key => nameTy key | none => pure none)) with
+      | some t => elem t
+      | none => value (← nameTy k)
+    | .app g [_] => match ← elementHead sc fuel g with
+      | some t => pure (some t)
+      | none => match g with
+        | .id n => value (← nameTy n)
+        | _ => pure none
+    | .sup b _ => elementHead sc fuel b
+    | .mul _ y => elementHead sc fuel y
+    | _ => pure none
+
+/-- Is `h(a)` a product, for `h` of the type `t` (`elementHead`) and `a` of the type `a?`: `a` is
+of the same type or a number, or `t` has an addition (its elements are scalars; `g(x)` for a group
+that acts on the type of `x` is the action, and `g(x)^2` the square of its value)? -/
+def multiplies (t : Ty) (a? : Option Ty) : M Bool := do
+  match a? with
+  | none => pure false
+  | some a => do
+    if a == t || a == .real then return true
+    if (match a with | .fn _ _ | .prop => true | _ => false) then return false
+    pure ((← get).vocab.methods.any fun m => m.ty == t && m.op == .add)
+
 /-- Apply a head of type `ty` to arguments (`applyArgs`); a definition of the article about
 types that it binds is taken at the types of its arguments (`globAtArgs`). -/
 def applyAllD (head : Tm) (ty : Ty) (doms : List (Option Tm)) (args : List (Tm × Ty)) :
@@ -4787,9 +4834,28 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     | .minm (x :: y :: z :: rest) => term f sc pf (.minm (.minm [x, y] :: z :: rest))
     | .maxm (x :: y :: z :: rest) => term f sc pf (.maxm (.maxm [x, y] :: z :: rest))
     -- `v(s-v)^2`: a number before parentheses is a factor, and the exponent is the factor's
+    -- (`(v(s-v))^2`: the exponent is of what the parentheses hold, `Math.bracketed`)
+    | .sup (.app (.id [64, 112, 97, 114, 101, 110]) [x]) e => supTerm f sc pf x e
+    | .app (.id [64, 112, 97, 114, 101, 110]) [x] => term f sc pf x
     | .sup (.app h [a]) e => do
-      if ← productHead sc 8 h then term f sc pf (.mul h (.sup a e))
-      else supTerm f sc pf (.app h [a]) e
+      -- (`n(n+1)!^2` is `n\cdot((n+1)!)^2`)
+      let factor ← match h, a with
+        | .id n, .app g [b] => do
+          if n == w!"@factorial" && (← productHead sc 8 g) then pure (some (n, g, b)) else pure none
+        | _, _ => pure none
+      if let some (n, g, b) := factor then term f sc pf (.mul g (.sup (.app (.id n) [Math.asFactor b]) e)) else
+      -- (the bracket is one factor: `x(y(z+1))^2` is `x\cdot(y(z+1))^2`)
+      if ← productHead sc 8 h then term f sc pf (.mul h (.sup (Math.asFactor a) e)) else
+      -- (and an element of a type of the vocabulary or of the article: `x(y+1)^2` in a ring,
+      -- `a(ba)^{-1}` in a group, `c(v+w)^2` for a scalar `c`)
+      match ← elementHead sc 8 h with
+      | none => supTerm f sc pf (.app h [a]) e
+      | some t => do
+        let st0 ← get
+        let at? ← tryCatch (do pure (some (← term f sc pf a).2)) (fun _ => pure none)
+        set st0
+        if ← multiplies t at? then term f sc pf (.mul h (.sup (Math.asFactor a) e))
+        else supTerm f sc pf (.app h [a]) e
     | .sup b e => supTerm f sc pf b e
     | .hat x => do
       -- `\hat x` is a name of its own (`\hat{x}`), unless the article or its vocabulary
@@ -4978,6 +5044,12 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
         let c ← propOf f sc pf a
         pure (.cases c (.num 1) (.num 0), .real)
       else
+      -- `n(n+1)!`: the factorial is the bracket's where `n(n+1)` is a product, as an exponent is
+      let factor ← match a with
+        | .app h [b] => do
+          if n == w!"@factorial" && (← productHead sc 8 h) then pure (some (h, b)) else pure none
+        | _ => pure none
+      if let some (h, b) := factor then term f sc pf (.mul h (.app (.id n) [Math.asFactor b])) else
       if n == w!"@card" then do
         unstatedCount a
         let (p, pty) ← term f sc pf a

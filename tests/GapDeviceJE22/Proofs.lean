@@ -42,16 +42,16 @@ macro "je_m" : tactic => `(tactic| (
 
 /- constaug -/
 theorem proof0 : obligation0 := ⟨by unfold meaningful0; je_m, by
-  unfold claim0; intro n hn C _ A X; rintro rfl; exact (inferInstance : IsIso (𝟙 A))⟩
+  unfold claim0; intro n hn C _ A X _; rintro rfl; exact (inferInstance : IsIso (𝟙 A))⟩
 /- constcoaug -/
 theorem proof1 : obligation1 := ⟨by unfold meaningful1; je_m, by
-  unfold claim1; intro n hn C _ A X; rintro rfl; exact (inferInstance : IsIso (𝟙 A))⟩
+  unfold claim1; intro n hn C _ A _ X; rintro rfl; exact (inferInstance : IsIso (𝟙 A))⟩
 /- augterm -/
 theorem proof2 : obligation2 := ⟨by unfold meaningful2; je_m, by
-  unfold claim2; intro C _ _ _ X; exact ⟨Limits.terminalIsTerminal⟩⟩
+  unfold claim2; intro C _ _ _ X _; exact ⟨Limits.terminalIsTerminal⟩⟩
 /- auginit -/
 theorem proof3 : obligation3 := ⟨by unfold meaningful3; je_m, by
-  unfold claim3; intro C _ _ _ X; exact ⟨Limits.initialIsInitial⟩⟩
+  unfold claim3; intro C _ _ _ _ X; exact ⟨Limits.initialIsInitial⟩⟩
 /- augobj -/
 theorem proof4 : obligation4 := ⟨by unfold meaningful4; intro C _ X Y A B f hf; exact hf, by
   unfold claim4; intro C _ X Y A B f hf; rintro rfl; rw [dite_eq_left hf]; rfl⟩
@@ -69,9 +69,9 @@ theorem proof8 : obligation8 := ⟨by unfold meaningful8; intro C _ X Y A B f hf
   unfold claim8; intro C _ X Y A B f hf; rintro rfl; rw [dite_eq_left hf]; rfl⟩
 /- augimage -/
 theorem proof9 : obligation9 := ⟨True.intro, by
-  unfold claim9; intro C _ D _ F X A; rintro rfl; rfl⟩
+  unfold claim9; intro C _ D _ F X _ A; rintro rfl; rfl⟩
 /- coaugimage -/
 theorem proof10 : obligation10 := ⟨True.intro, by
-  unfold claim10; intro C _ D _ F X A; rintro rfl; rfl⟩
+  unfold claim10; intro C _ D _ F _ X A; rintro rfl; rfl⟩
 
 end GapDeviceJE22.Proofs

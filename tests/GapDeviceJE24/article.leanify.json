@@ -315,7 +315,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapDeviceJE24",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDeviceJE24.Proofs",
  "definitions": [],
  "claims":
@@ -347,20 +347,20 @@
    "status": "companion",
    "sentence": 8,
    "satisfiable":
-   "∃ x, (isInt x ∧ 0 ≤ x) ∧ ∃ y z C inst inst_1, ∃ (_ : HasCoproductsOf C), ∃ t a, CategoryTheory.IsIso a",
+   "∃ x, (isInt x ∧ 0 ≤ x) ∧ ∃ y z C inst inst_1, ∃ (_ : HasCoproductsOf C), ∃ t a b, CategoryTheory.IsIso a",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZSSetOf},\\ \\forall z\\in \\operatorname{LZSSetOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsIso}((q\\mapsto \\operatorname{SSetHomologyMap}(a)(x)(q))(t))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZSSetOf},\\ \\forall z\\in \\operatorname{LZSSetOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{HCChainComplexOf}(S),\\ \\operatorname{IsIso}(a)\\Rightarrow \\operatorname{IsIso}((w\\mapsto \\operatorname{SSetHomologyMap}(a)(x)(w))(t))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceJE24.Proofs",
    "meaningful":
-   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (y z : LZSSetOf) (C : Type) [inst : SmallCategory C] [CategoryTheory.Abelian C] [HasCoproductsOf C] (t : C)\n      (a : y ⟶ z), CategoryTheory.IsIso a → isNat x",
+   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (y z : LZSSetOf) (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] [HasCoproductsOf C]\n      (t : C) (a : y ⟶ z) (b : HCChainComplexOf C), CategoryTheory.IsIso a → isNat x",
    "lean":
-   "∀ (n : ℝ),\n  isInt n ∧ 0 ≤ n →\n    ∀ (X Y : LZSSetOf) (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C]\n      [inst_2 : HasCoproductsOf C] (R : C) (f : X ⟶ Y),\n      CategoryTheory.IsIso f → CategoryTheory.IsIso (SSet.homologyMap f R ⌊n⌋₊)",
+   "∀ (n : ℝ),\n  isInt n ∧ 0 ≤ n →\n    ∀ (X Y : LZSSetOf) (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C]\n      [inst_2 : HasCoproductsOf C] (R : C) (f : X ⟶ Y) (K : HCChainComplexOf C),\n      CategoryTheory.IsIso f → CategoryTheory.IsIso (SSet.homologyMap f R ⌊n⌋₊)",
    "justification": "GapDeviceJE24.Proofs.proof1",
    "index": 1,
    "hypothesesOf": 1,
@@ -371,20 +371,20 @@
    "status": "companion",
    "sentence": 9,
    "satisfiable":
-   "∃ x,\n  (isInt x ∧ 0 ≤ x) ∧\n    ∃ y z C inst inst_1, ∃ (_ : HasCoproductsOf C), ∃ t a, CategoryTheory.Limits.IsZero t",
+   "∃ x,\n  (isInt x ∧ 0 ≤ x) ∧\n    ∃ y z C inst inst_1, ∃ (_ : HasCoproductsOf C), ∃ t a b, CategoryTheory.Limits.IsZero t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZSSetOf},\\ \\forall z\\in \\operatorname{LZSSetOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\operatorname{IsZero}(t)\\Rightarrow \\operatorname{IsZero}((q\\mapsto \\operatorname{SSetHomology}(y)(x)(q))(t))",
+   "\\forall x\\in \\mathbb{Z}\\text{ with }0\\le x,\\ \\forall y\\in \\operatorname{LZSSetOf},\\ \\forall z\\in \\operatorname{LZSSetOf},\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{CategoryTheory.Abelian}(S)\\land \\operatorname{HasCoproductsOf}(S)\\Rightarrow \\forall t\\in S,\\ \\forall a\\in \\operatorname{ArrowsOf}(\\operatorname{LZSSetOf})\\text{ with }\\operatorname{source}(a)(y)\\land \\operatorname{target}(a)(z),\\ \\forall b\\in \\operatorname{HCChainComplexOf}(S),\\ \\operatorname{IsZero}(t)\\Rightarrow \\operatorname{IsZero}((w\\mapsto \\operatorname{SSetHomology}(y)(x)(w))(t))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceJE24.Proofs",
    "meaningful":
-   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (y z : LZSSetOf) (C : Type) [inst : SmallCategory C] [CategoryTheory.Abelian C] [HasCoproductsOf C] (t : C)\n      (a : y ⟶ z), CategoryTheory.Limits.IsZero t → isNat x",
+   "∀ (x : ℝ),\n  isInt x ∧ 0 ≤ x →\n    ∀ (y z : LZSSetOf) (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] [HasCoproductsOf C]\n      (t : C) (a : y ⟶ z) (b : HCChainComplexOf C), CategoryTheory.Limits.IsZero t → isNat x",
    "lean":
-   "∀ (n : ℝ),\n  isInt n ∧ 0 ≤ n →\n    ∀ (X Y : LZSSetOf) (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C]\n      [inst_2 : HasCoproductsOf C] (R : C) (f : X ⟶ Y),\n      CategoryTheory.Limits.IsZero R → CategoryTheory.Limits.IsZero (SSet.homology X R ⌊n⌋₊)",
+   "∀ (n : ℝ),\n  isInt n ∧ 0 ≤ n →\n    ∀ (X Y : LZSSetOf) (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C]\n      [inst_2 : HasCoproductsOf C] (R : C) (f : X ⟶ Y) (K : HCChainComplexOf C),\n      CategoryTheory.Limits.IsZero R → CategoryTheory.Limits.IsZero (SSet.homology X R ⌊n⌋₊)",
    "justification": "GapDeviceJE24.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,

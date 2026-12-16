@@ -146,7 +146,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDeviceVD6",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDeviceVD6.Proofs",
  "definitions": [],
  "claims":
@@ -205,15 +205,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ \\forall s\\in \\operatorname{HCChainComplexOf}(X),\\ \\operatorname{IsIso}((b\\in \\mathbb{R}\\,[b\\in \\mathbb{N}\\land \\operatorname{HasHomology}(s)(b)]\\mapsto \\operatorname{ExtendHomologyIso}(s)(y)(b))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ \\forall s\\in \\operatorname{HCChainComplexOf}(X),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{IsIso}((p\\in \\mathbb{R}\\,[p\\in \\mathbb{N}\\land \\operatorname{HasHomology}(s)(p)]\\mapsto \\operatorname{ExtendHomologyIso}(s)(y)(p))(z))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceVD6.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y →\n    ∀ (z : ℝ),\n      isInt z ∧ 0 ≤ z →\n        ∀ (s : HCChainComplexOf C),\n          (isNat z ∧ HomologicalComplex.HasHomology s ⌊z⌋₊) ∧ isInt y",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y →\n    ∀ (z : ℝ),\n      isInt z ∧ 0 ≤ z →\n        ∀ (s : HCChainComplexOf C) (t : UCochainComplexOf C),\n          (isNat z ∧ HomologicalComplex.HasHomology s ⌊z⌋₊) ∧ isInt y",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (n : ℝ),\n      isInt n ∧ 0 ≤ n →\n        ∀ (K : HCChainComplexOf C),\n          CategoryTheory.IsIso\n            (if h :\n                HCChainHasHomologyOf K n ∧\n                  HCCochainHasHomologyOf (VDExtendDownOf K p) (p - n) ∧\n                    (ComplexShape.embeddingUpIntLE ⌊p⌋).f ⌊n⌋₊ = ⌊p - n⌋ then\n              CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n                (CategoryTheory.CategoryStruct.comp\n                  (HomologicalComplex.extendHomologyIso K (ComplexShape.embeddingUpIntLE ⌊p⌋) ⋯).hom\n                  (CategoryTheory.eqToHom ⋯))\n            else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (n : ℝ),\n      isInt n ∧ 0 ≤ n →\n        ∀ (K : HCChainComplexOf C) (L : UCochainComplexOf C),\n          CategoryTheory.IsIso\n            (if h :\n                HCChainHasHomologyOf K n ∧\n                  HCCochainHasHomologyOf (VDExtendDownOf K p) (p - n) ∧\n                    (ComplexShape.embeddingUpIntLE ⌊p⌋).f ⌊n⌋₊ = ⌊p - n⌋ then\n              CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n                (CategoryTheory.CategoryStruct.comp\n                  (HomologicalComplex.extendHomologyIso K (ComplexShape.embeddingUpIntLE ⌊p⌋) ⋯).hom\n                  (CategoryTheory.eqToHom ⋯))\n            else 0)",
    "justification": "GapDeviceVD6.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,
@@ -228,15 +228,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ \\forall s\\in \\operatorname{HCChainComplexOf}(X),\\ \\operatorname{IsIso}((b\\in \\mathbb{R}\\,[b\\in \\mathbb{N}\\land \\operatorname{HasHomology}(s)(b)]\\mapsto \\operatorname{ExtendCyclesIso}(s)(y)(b))(z))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\mathbb{Z}\\text{ with }0\\le z,\\ \\forall s\\in \\operatorname{HCChainComplexOf}(X),\\ \\forall t\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{IsIso}((p\\in \\mathbb{R}\\,[p\\in \\mathbb{N}\\land \\operatorname{HasHomology}(s)(p)]\\mapsto \\operatorname{ExtendCyclesIso}(s)(y)(p))(z))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceVD6.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y →\n    ∀ (z : ℝ),\n      isInt z ∧ 0 ≤ z →\n        ∀ (s : HCChainComplexOf C),\n          (isNat z ∧ HomologicalComplex.HasHomology s ⌊z⌋₊) ∧ isInt y",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y →\n    ∀ (z : ℝ),\n      isInt z ∧ 0 ≤ z →\n        ∀ (s : HCChainComplexOf C) (t : UCochainComplexOf C),\n          (isNat z ∧ HomologicalComplex.HasHomology s ⌊z⌋₊) ∧ isInt y",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (n : ℝ),\n      isInt n ∧ 0 ≤ n →\n        ∀ (K : HCChainComplexOf C),\n          CategoryTheory.IsIso\n            (if h :\n                HCChainHasHomologyOf K n ∧\n                  HCCochainHasHomologyOf (VDExtendDownOf K p) (p - n) ∧\n                    (ComplexShape.embeddingUpIntLE ⌊p⌋).f ⌊n⌋₊ = ⌊p - n⌋ then\n              CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n                (CategoryTheory.CategoryStruct.comp\n                  (HomologicalComplex.extendCyclesIso K (ComplexShape.embeddingUpIntLE ⌊p⌋) ⋯).hom\n                  (CategoryTheory.eqToHom ⋯))\n            else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (n : ℝ),\n      isInt n ∧ 0 ≤ n →\n        ∀ (K : HCChainComplexOf C) (L : UCochainComplexOf C),\n          CategoryTheory.IsIso\n            (if h :\n                HCChainHasHomologyOf K n ∧\n                  HCCochainHasHomologyOf (VDExtendDownOf K p) (p - n) ∧\n                    (ComplexShape.embeddingUpIntLE ⌊p⌋).f ⌊n⌋₊ = ⌊p - n⌋ then\n              CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n                (CategoryTheory.CategoryStruct.comp\n                  (HomologicalComplex.extendCyclesIso K (ComplexShape.embeddingUpIntLE ⌊p⌋) ⋯).hom\n                  (CategoryTheory.eqToHom ⋯))\n            else 0)",
    "justification": "GapDeviceVD6.Proofs.proof3",
    "index": 3,
    "hypothesesOf": 2,
@@ -251,15 +251,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\operatorname{HCChainComplexOf}(X),\\ \\operatorname{IsStrictlyLE}(\\operatorname{ExtendDown}(z)(y))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\operatorname{HCChainComplexOf}(X),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{IsStrictlyLE}(\\operatorname{ExtendDown}(z)(y))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceVD6.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y → ∀ (z : HCChainComplexOf C), isInt y",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y → ∀ (z : HCChainComplexOf C) (s : UCochainComplexOf C), isInt y",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (K : HCChainComplexOf C),\n      CochainComplex.IsStrictlyLE (HomologicalComplex.extend K (ComplexShape.embeddingUpIntLE ⌊p⌋)) ⌊p⌋",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (K : HCChainComplexOf C) (L : UCochainComplexOf C),\n      CochainComplex.IsStrictlyLE (HomologicalComplex.extend K (ComplexShape.embeddingUpIntLE ⌊p⌋)) ⌊p⌋",
    "justification": "GapDeviceVD6.Proofs.proof4",
    "index": 4,
    "hypothesesOf": 4,
@@ -274,15 +274,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{IsStrictlyLE}(\\operatorname{StupidLE}(z)(y))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\operatorname{HCChainComplexOf}(X),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{IsStrictlyLE}(\\operatorname{StupidLE}(s)(y))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceVD6.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y → ∀ (z : UCochainComplexOf C), isInt y",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y → ∀ (z : HCChainComplexOf C) (s : UCochainComplexOf C), isInt y",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (L : UCochainComplexOf C),\n      CochainComplex.IsStrictlyLE (HomologicalComplex.stupidTrunc L (ComplexShape.embeddingUpIntLE ⌊p⌋)) ⌊p⌋",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (K : HCChainComplexOf C) (L : UCochainComplexOf C),\n      CochainComplex.IsStrictlyLE (HomologicalComplex.stupidTrunc L (ComplexShape.embeddingUpIntLE ⌊p⌋)) ⌊p⌋",
    "justification": "GapDeviceVD6.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 4,
@@ -297,15 +297,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{IsStrictlyGE}(\\operatorname{StupidGE}(z)(y))(y)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall y\\in \\mathbb{Z},\\ \\forall z\\in \\operatorname{HCChainComplexOf}(X),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(X),\\ \\operatorname{IsStrictlyGE}(\\operatorname{StupidGE}(s)(y))(y)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceVD6.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y → ∀ (z : UCochainComplexOf C), isInt y",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (y : ℝ),\n  isInt y → ∀ (z : HCChainComplexOf C) (s : UCochainComplexOf C), isInt y",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (L : UCochainComplexOf C),\n      CochainComplex.IsStrictlyGE (HomologicalComplex.stupidTrunc L (ComplexShape.embeddingUpIntGE ⌊p⌋)) ⌊p⌋",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (p : ℝ),\n  isInt p →\n    ∀ (K : HCChainComplexOf C) (L : UCochainComplexOf C),\n      CochainComplex.IsStrictlyGE (HomologicalComplex.stupidTrunc L (ComplexShape.embeddingUpIntGE ⌊p⌋)) ⌊p⌋",
    "justification": "GapDeviceVD6.Proofs.proof6",
    "index": 6,
    "hypothesesOf": 4,

@@ -59,7 +59,7 @@ theorem je_dernat {C D : Type} [CategoryTheory.Category.{0} C] [CategoryTheory.C
 
 /- dercocone -/
 theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; intro n hn C _ _ K L f
+  unfold claim0; intro n hn C _ _ K L f _
   let := HasDerivedCategory.standard C
   exact DerivedCategory.mappingCocone_triangle_distinguished f⟩
 /- derqsingle -/
@@ -86,7 +86,7 @@ theorem proof4 : obligation4 := ⟨by unfold meaningful4; je_m, by
   exact (HomologicalComplex.HomologySequence.snakeInput h.2 ⌊n⌋ (⌊n⌋ + 1) rfl).isIso_δ (hL _).isZero_homology (hL _).isZero_homology⟩
 /- dernat -/
 theorem proof5 : obligation5 := ⟨by unfold meaningful5; je_m, by
-  unfold claim5; intro C _ _ D _ _ F G τ X hF hG h
+  unfold claim5; intro C _ _ D _ _ F G τ X _ hF hG h
   rw [dite_eq_left ⟨hF, hG⟩]; have := hF.1; have := hF.2.1; have := hF.2.2; have := hG.1; have := hG.2.1; have := hG.2.2; have : @IsIso (_ ⥤ _) Functor.category _ _ τ := h
   let := HasDerivedCategory.standard C; let := HasDerivedCategory.standard D
   have : IsIso ((NatTrans.mapDerivedCategory τ).app X) := je_dernat τ X

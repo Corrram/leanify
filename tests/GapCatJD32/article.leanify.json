@@ -68,7 +68,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD32",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapCatJD32.Proofs",
  "definitions": [],
  "claims":
@@ -76,20 +76,20 @@
    "status": "companion",
    "sentence": 1,
    "satisfiable":
-   "∃ C inst inst_1 D inst_2 inst_3 z α inst_4 inst_5,\n  JDIsMonOf α C ∧\n    ∃ β inst_6 inst_7,\n      JDIsMonOf β D ∧ Nonempty (CategoryTheory.Functor.Monoidal z) ∧ CategoryTheory.Functor.IsEquivalence z",
+   "∃ C inst inst_1 D inst_2 inst_3 z s α inst_4 inst_5,\n  JDIsMonOf α C ∧\n    ∃ β inst_6 inst_7,\n      JDIsMonOf β D ∧ Nonempty (CategoryTheory.Functor.Monoidal z) ∧ CategoryTheory.Functor.IsEquivalence z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDMonOf}(X)(S)\\land \\operatorname{JDIsMon}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(Y)(T)\\land \\operatorname{JDIsMon}(T,Y)\\Rightarrow \\operatorname{FunctorMonoidal}(z)\\land \\operatorname{IsEquivalence}(z)\\Rightarrow \\operatorname{IsEquivalence}((p\\in T\\to \\mathrm{Prop}\\,[\\operatorname{JDMapMonDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDMapMon}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDMonOf}(X)(T)\\land \\operatorname{JDIsMon}(T,X)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDMonOf}(Y)(A)\\land \\operatorname{JDIsMon}(A,Y)\\Rightarrow \\operatorname{FunctorMonoidal}(z)\\land \\operatorname{IsEquivalence}(z)\\Rightarrow \\operatorname{IsEquivalence}((q\\in A\\to \\mathrm{Prop}\\,[\\operatorname{JDMapMonDom}(z)((b\\mapsto \\top))(q)]\\mapsto \\operatorname{JDMapMon}(z)((b\\mapsto \\top))(q))(b\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatJD32.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (D : Type)\n  [inst_2 : SmallCategory D] [inst_3 : CategoryTheory.CartesianMonoidalCategory D] (z : UFunctorOf C D),\n  Nonempty (CategoryTheory.Functor.Monoidal z) ∧ CategoryTheory.Functor.IsEquivalence z →\n    Nonempty (CategoryTheory.Functor.Monoidal z)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (D : Type)\n  [inst_2 : SmallCategory D] [inst_3 : CategoryTheory.CartesianMonoidalCategory D] (z : UFunctorOf C D)\n  (s : UFunctorOf D C),\n  Nonempty (CategoryTheory.Functor.Monoidal z) ∧ CategoryTheory.Functor.IsEquivalence z →\n    Nonempty (CategoryTheory.Functor.Monoidal z)",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (D : Type)\n  [inst_2 : SmallCategory D] [inst_3 : CategoryTheory.CartesianMonoidalCategory D] (F : UFunctorOf C D),\n  Nonempty (CategoryTheory.Functor.Monoidal F) ∧ CategoryTheory.Functor.IsEquivalence F →\n    CategoryTheory.Functor.IsEquivalence\n      (if h : Nonempty (CategoryTheory.Functor.Monoidal F) then\n        JDMonOf.toM.comp ((CategoryTheory.Functor.mapMon F).comp JDMonOf.ofM)\n      else (CategoryTheory.Functor.const (CategoryTheory.Mon C)).obj (JDMonOf.ofM.obj (CategoryTheory.Mon.trivial D)))",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (D : Type)\n  [inst_2 : SmallCategory D] [inst_3 : CategoryTheory.CartesianMonoidalCategory D] (F : UFunctorOf C D)\n  (G : UFunctorOf D C),\n  Nonempty (CategoryTheory.Functor.Monoidal F) ∧ CategoryTheory.Functor.IsEquivalence F →\n    CategoryTheory.Functor.IsEquivalence\n      (if h : Nonempty (CategoryTheory.Functor.Monoidal F) then\n        JDMonOf.toM.comp ((CategoryTheory.Functor.mapMon F).comp JDMonOf.ofM)\n      else (CategoryTheory.Functor.const (CategoryTheory.Mon C)).obj (JDMonOf.ofM.obj (CategoryTheory.Mon.trivial D)))",
    "justification": "GapCatJD32.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -124,20 +124,20 @@
    "status": "companion",
    "sentence": 3,
    "satisfiable":
-   "∃ C inst inst_1 D inst_2 inst_3 z γ inst_4 inst_5,\n  JDIsGrpOf γ C ∧\n    ∃ δ inst_6 inst_7,\n      JDIsGrpOf δ D ∧ Nonempty (CategoryTheory.Functor.Monoidal z) ∧ CategoryTheory.Functor.IsEquivalence z",
+   "∃ C inst inst_1 D inst_2 inst_3 z s γ inst_4 inst_5,\n  JDIsGrpOf γ C ∧\n    ∃ δ inst_6 inst_7,\n      JDIsGrpOf δ D ∧ Nonempty (CategoryTheory.Functor.Monoidal z) ∧ CategoryTheory.Functor.IsEquivalence z",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall S\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(S)\\land \\operatorname{JDGrpOf}(X)(S)\\land \\operatorname{JDIsGrp}(S,X)\\Rightarrow \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDGrpOf}(Y)(T)\\land \\operatorname{JDIsGrp}(T,Y)\\Rightarrow \\operatorname{FunctorMonoidal}(z)\\land \\operatorname{IsEquivalence}(z)\\Rightarrow \\operatorname{IsEquivalence}((p\\in T\\to \\mathrm{Prop}\\,[\\operatorname{JDMapGrpDom}(z)((a\\mapsto \\top))(p)]\\mapsto \\operatorname{JDMapGrp}(z)((a\\mapsto \\top))(p))(a\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.CartesianMonoidalCategory}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(Y)(X),\\ \\forall T\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(T)\\land \\operatorname{JDGrpOf}(X)(T)\\land \\operatorname{JDIsGrp}(T,X)\\Rightarrow \\forall A\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(A)\\land \\operatorname{JDGrpOf}(Y)(A)\\land \\operatorname{JDIsGrp}(A,Y)\\Rightarrow \\operatorname{FunctorMonoidal}(z)\\land \\operatorname{IsEquivalence}(z)\\Rightarrow \\operatorname{IsEquivalence}((q\\in A\\to \\mathrm{Prop}\\,[\\operatorname{JDMapGrpDom}(z)((b\\mapsto \\top))(q)]\\mapsto \\operatorname{JDMapGrp}(z)((b\\mapsto \\top))(q))(b\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatJD32.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (D : Type)\n  [inst_2 : SmallCategory D] [inst_3 : CategoryTheory.CartesianMonoidalCategory D] (z : UFunctorOf C D),\n  Nonempty (CategoryTheory.Functor.Monoidal z) ∧ CategoryTheory.Functor.IsEquivalence z →\n    Nonempty (CategoryTheory.Functor.Monoidal z)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (D : Type)\n  [inst_2 : SmallCategory D] [inst_3 : CategoryTheory.CartesianMonoidalCategory D] (z : UFunctorOf C D)\n  (s : UFunctorOf D C),\n  Nonempty (CategoryTheory.Functor.Monoidal z) ∧ CategoryTheory.Functor.IsEquivalence z →\n    Nonempty (CategoryTheory.Functor.Monoidal z)",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (D : Type)\n  [inst_2 : SmallCategory D] [inst_3 : CategoryTheory.CartesianMonoidalCategory D] (F : UFunctorOf C D),\n  Nonempty (CategoryTheory.Functor.Monoidal F) ∧ CategoryTheory.Functor.IsEquivalence F →\n    CategoryTheory.Functor.IsEquivalence\n      (if h : Nonempty (CategoryTheory.Functor.Monoidal F) then\n        JDGrpOf.toM.comp ((CategoryTheory.Functor.mapGrp F).comp JDGrpOf.ofM)\n      else (CategoryTheory.Functor.const (CategoryTheory.Grp C)).obj (JDGrpOf.ofM.obj (CategoryTheory.Grp.trivial D)))",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.CartesianMonoidalCategory C] (D : Type)\n  [inst_2 : SmallCategory D] [inst_3 : CategoryTheory.CartesianMonoidalCategory D] (F : UFunctorOf C D)\n  (G : UFunctorOf D C),\n  Nonempty (CategoryTheory.Functor.Monoidal F) ∧ CategoryTheory.Functor.IsEquivalence F →\n    CategoryTheory.Functor.IsEquivalence\n      (if h : Nonempty (CategoryTheory.Functor.Monoidal F) then\n        JDGrpOf.toM.comp ((CategoryTheory.Functor.mapGrp F).comp JDGrpOf.ofM)\n      else (CategoryTheory.Functor.const (CategoryTheory.Grp C)).obj (JDGrpOf.ofM.obj (CategoryTheory.Grp.trivial D)))",
    "justification": "GapCatJD32.Proofs.proof2",
    "index": 2,
    "hypothesesOf": 2,

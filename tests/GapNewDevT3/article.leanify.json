@@ -289,7 +289,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapNewDevT3",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapNewDevT3.Proofs",
  "definitions": [],
  "claims":

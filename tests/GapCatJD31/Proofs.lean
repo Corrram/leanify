@@ -20,13 +20,13 @@ theorem in_surj {G E C : Type} [Group G] [Leanify.Types.SmallCategory C] [TypeFa
 /- natone -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0
-  intro C _ _ E _ _ _ G _ a x ⟨F, m, i, h, _⟩
+  intro C _ _ E _ _ _ G _ a x _ ⟨F, m, i, h, _⟩
   obtain ⟨y, hy⟩ := in_surj (G := G) F i x
   rw [← hy, h, one_smul]⟩
 /- natmul -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1
-  intro C _ _ E _ _ _ G _ a x g h ⟨F, m, i, k, _⟩
+  intro C _ _ E _ _ _ G _ a x _ g h ⟨F, m, i, k, _⟩
   obtain ⟨y, hy⟩ := in_surj (G := G) F i x
   rw [← hy, k, k, k, mul_smul]⟩
 /- natfibre -/

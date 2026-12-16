@@ -1858,7 +1858,8 @@ Batch JD (categories built from a category, graded objects, actions, subgroupoid
 - Built types in `Type 1` (`FormalCoproduct`, `Mat_`, `Ind`), bicategories and pseudofunctors, the large categories (`Cat`, `Grpd`).
 - A defect of the reader: `Let $C$ be a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.` is
   read without `$E$`, since a bound type that the claim does not name is left out with its classes. The reading is stronger than
-  the sentence. Either the type stays in the claim, or the report names the letters that it left out.
+  the sentence. Either the type stays in the claim, or the report names the letters that it left out. (Done in 0.13.0,
+  agent RD: the type stays.)
 - Continuous actions: no change of the reader. (`Center(C)`, the free monoidal category, gluing data and the subobject classifier came with
   checkpoint 2; differential objects and fundamental groups of Galois categories wait for the reader, see integration 5.)
 
@@ -1897,7 +1898,7 @@ Batch JC (matroids, multigraphs, relations, partial maps, words, monomial orders
 - Reader: an adjective takes a formula as its argument, not a phrase (`$A$ is independent in the restriction of $M$ to $B$`; also named by JE).
 - Reader: the entries about two types at `[X, X]` without a map of `X` to itself, and at the triples of a chain of objects.
 - A defect of the reader: a hypothesis about letters that the conclusion does not name is left out without a message (`let $F$ be a quiver covering
-  on $V$ with values in $W$. Then $V$ is thin.`). It is the defect that batch JD found.
+  on $V$ with values in $W$. Then $V$ is thin.`). It is the defect that batch JD found. (Done in 0.13.0, agent RD.)
 - No change of the reader: truncations with an index in `ℤ ∪ {-∞, ∞}` (the t-structures of JE are there now), `Quiver.Symmetrify`,
   `SmallQuiver` with its arrows in `Type`.
 
@@ -1905,7 +1906,7 @@ Batch JE (simplicial objects, triangles, t-structures, derived categories, spect
 
 - Translator, before more entries have morphisms as values: `If $f$ is the first morphism of $T$` with `$f\colon A\to B$` is read, and its Lean
   statement is refused, since the ends differ. The equality of the two with their ends is the right statement. Until then the articles say
-  `is equal as a morphism to $f$`, which no author writes.
+  `is equal as a morphism to $f$`, which no author writes. (Done in 0.13.0, agent RD: `is`.)
 - Reader: `Elab.ensureBuiltSort` does not look for properties (`HasZeroObject`), so the derived category is not read as a triangulated
   category, and its triangles are a sort of their own. About ten lines.
 - Reader: triangles in `C^{\mathrm{op}}`; a family of objects of a sort; `$X_n$` with a letter `n` is read as a name.
@@ -1930,12 +1931,16 @@ units`, `$v$ is ramified as a place over $k$` (JA), `$I$ is proper as an order i
 
 # Unblock, round 1, integration 5 (2026-12-16): what the second checkpoints of JA, JB, JC, JD, JE and JF left open
 
-**A wrong reading, to be corrected first.** For elements of a type that the article binds, `$x(y+1)^2$` is read as `$(x(y+1))^2$`, without a
-warning: `Let $R$ be a commutative ring and let $x,y\in R$. Then $x(y+1)^2=0$.` The letter takes the parenthesis as its argument before the power.
-For real numbers it is read rightly, and so is `$x\cdot(y+1)^2$`. Found by JF, confirmed in the integration. When it is corrected, search the
-articles for this form: their statements may change.
+**A wrong reading, corrected in 0.13.0** (agent RD and its merge). For elements of a type that the article binds, `$x(y+1)^2$` was read as
+`$(x(y+1))^2$`, without a warning. No article had the form. The merge found four more of the same kind, also for real numbers, and corrected them:
+`$x(y(z+1))^2$` was `$xy(z+1)^2$`, `$\sqrt{x(y+1)}$` was `$x\sqrt{y+1}$`, `$\{x(y+1)\}^2$` was `$x(y+1)^2$`, and `$n(n+1)!$` was `$(n(n+1))!$`.
+Test: `tests/BracketPowers`.
 
 Reader, verbs and nouns of the vocabulary (the reason for most of the stiff phrases):
+(The first item is done in 0.13.0, agent RD: a verb says the adjective of the vocabulary that begins with its form on -ing. This integration had replaced
+those adjectives; the merge put seven of them back beside the new wordings, `vanishing at …`, `remaining bounded at …`, `tending to $c$ at …`, `containing the
+isomorphisms`, `generating $J$`. Still to do the same way: `touches the sphere …`, `covers the final object for $J$`, `admits a cech nerve` as `admitting`,
+`exhibits`.)
 
 - A verb of the vocabulary has at most three words, no article word and one object at the end. So these are not read: `$f$ vanishes at the infinite cusp`,
   `$f$ tends to $c$ at …`, `$A$ touches the sphere with …`, `$\nu$ has density $f$ with respect to $\mu$` (JB), `$R$ tends to $\mathcal{G}$ along $\mathcal{F}$` (JC),
@@ -1971,3 +1976,13 @@ action on each fibre too (JD); `the edge between $i$ and $j$ in dimension $n$ of
 Skipped, and still notions that an article states (to be opened again): the presentation of the simplex category by generators and relations (`SimplexCategoryGenRel`, 6 rows of JE),
 the inclusion of the normalized Moore complex into the alternating face map complex (`inclusionOfMooreComplex`, JE), the relative homology as a functor of the pair
 (`SSetPair.homologyFunctor`, JE).
+
+# Merge of RD (0.13.0): what the probes left open
+
+- `$fg(x)^2$` for two maps `f`, `g` of a type to itself is read as `$f(g(x)^2)$`, and `$fg(x)$` as `$f(g(x))$`: doubtful, since an author may mean the product of
+  the two maps. Older than 0.13.0. Refusing it would be safer.
+- `$x(2)^2$` and `$x(n+1)^2$` of a ring element are refused, as `$x\cdot2^2$` is: a power of a numeral is not read in a ring that the article binds.
+- `$P$ does not lie over $p$` is refused: the vocabulary has `lies over $v$` (ideals) and `lying over $v$` (objects), two first words for one verb.
+- `$[x(y+1)]^2$`: square brackets are not read as parentheses.
+- An object with a condition that is about nothing in the claim is left out without a message (`Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=2$.`).
+  The claim is stronger than the sentence. A line in the reports would help the author who cannot prove it.

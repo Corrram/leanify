@@ -11,8 +11,8 @@ namespace GapDeviceVD4.Proofs
 open GapDeviceVD4 Leanify.Types CategoryTheory
 
 /- functorsection -/
-theorem proof0 : obligation0 := ⟨by unfold meaningful0; intros; rename_i h; obtain ⟨u, hu, h⟩ := h; simp only [h]; exact VDIn_index _ _, by
-  unfold claim0; intros; rename_i X Y f s h; obtain ⟨u, hu, h⟩ := h; change VDTransportOf (s X) f = s Y; rw [h X, h Y]; exact (VDTransport_in (u X) f).trans (congrArg _ (hu f))⟩
+theorem proof0 : obligation0 := ⟨by unfold meaningful0; intros; rename_i h _; obtain ⟨u, hu, h⟩ := h; simp only [h]; exact VDIn_index _ _, by
+  unfold claim0; intros; rename_i X Y f s h _; obtain ⟨u, hu, h⟩ := h; change VDTransportOf (s X) f = s Y; rw [h X, h Y]; exact (VDTransport_in (u X) f).trans (congrArg _ (hu f))⟩
 /- eventualrange -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; intros; rename_i h; obtain ⟨y, _, rfl⟩ := h; exact VDIn_index _ _⟩

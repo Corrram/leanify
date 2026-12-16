@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.12.0"
+version = "0.13.0"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]
@@ -888,6 +888,28 @@ globs = ["TypeDefs.+"]
 name = "Verbs"
 srcDir = "tests"
 globs = ["Verbs.+"]
+
+[[lean_lib]]
+# A test article: verbs of a vocabulary field with their complements (`vanishes at the infinite
+# cusp`, `does not generate $J$`, `has good reduction over $R$`), with their Lean statements
+# compared with the ones written by hand.
+name = "VerbPhrases"
+srcDir = "tests"
+globs = ["VerbPhrases.+"]
+
+[[lean_lib]]
+# A test article: objects that a result binds and does not name again, and equations of morphisms
+# with different ends, with their Lean statements compared with the ones written by hand.
+name = "BoundObjects"
+srcDir = "tests"
+globs = ["BoundObjects.+"]
+
+[[lean_lib]]
+# A test article: exponents, roots and factorials of brackets (`x(y+1)^2`, `(x(y+1))^2`,
+# `\sqrt{x(y+1)}`, `n(n+1)!`), for numbers and for elements of a type.
+name = "BracketPowers"
+srcDir = "tests"
+globs = ["BracketPowers.+"]
 
 [[lean_lib]]
 # The field types with the field complex: vector, normed and inner product spaces over the

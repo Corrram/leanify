@@ -23,13 +23,13 @@ theorem proof1 : obligation1 := ⟨True.intro, by
 /- freeassoc -/
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2
-  intro I P Q R S T U V ⟨h1, h2, h3, h4⟩
+  intro I P Q R S T U V _ ⟨h1, h2, h3, h4⟩
   subst h1 h2 h3 h4
   exact ⟨MonoidalCategory.associator (C := FreeMonoidalCategory I) P Q R⟩⟩
 /- freeunit -/
 theorem proof3 : obligation3 := ⟨True.intro, by
   unfold claim3
-  intro I P S U i ⟨h1, h2, h3⟩
+  intro I P _ _ S _ U _ i ⟨h1, h2, h3⟩
   subst h3 h2
   exact ⟨MonoidalCategory.leftUnitor (C := FreeMonoidalCategory I) P⟩⟩
 /- freefaithful -/

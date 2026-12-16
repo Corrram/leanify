@@ -458,7 +458,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapDeviceJE18",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDeviceJE18.Proofs",
  "definitions": [],
  "claims":
@@ -470,14 +470,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(Y))\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\operatorname{DerivedDistinguished}(\\operatorname{CoconeTriangle}(t))",
+   "\\forall x\\in \\mathbb{Z},\\ \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall s\\in \\operatorname{UCochainComplexOf}(Y),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UCochainComplexOf}(Y))\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JEDerivedOf}(Y),\\ \\operatorname{DerivedDistinguished}(\\operatorname{CoconeTriangle}(t))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceJE18.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (n : ℝ),\n  isInt n →\n    ∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (K L : UCochainComplexOf C) (f : K ⟶ L),\n      DerivedCategory.Q.mapTriangle.obj (CochainComplex.mappingCocone.triangle f) ∈\n        CategoryTheory.Pretriangulated.distinguishedTriangles",
+   "∀ (n : ℝ),\n  isInt n →\n    ∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (K L : UCochainComplexOf C) (f : K ⟶ L)\n      (X : JEDerivedOf C),\n      DerivedCategory.Q.mapTriangle.obj (CochainComplex.mappingCocone.triangle f) ∈\n        CategoryTheory.Pretriangulated.distinguishedTriangles",
    "justification": "GapDeviceJE18.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,
@@ -584,20 +584,20 @@
    "status": "companion",
    "sentence": 34,
    "satisfiable":
-   "∃ C inst inst_1 D inst_2 inst_3 z s t a,\n  (CategoryTheory.Functor.Additive z ∧\n      CategoryTheory.Limits.PreservesFiniteLimits z ∧ CategoryTheory.Limits.PreservesFiniteColimits z) ∧\n    (CategoryTheory.Functor.Additive s ∧\n        CategoryTheory.Limits.PreservesFiniteLimits s ∧ CategoryTheory.Limits.PreservesFiniteColimits s) ∧\n      CategoryTheory.IsIso t",
+   "∃ C inst inst_1 D inst_2 inst_3 z s t a b,\n  (CategoryTheory.Functor.Additive z ∧\n      CategoryTheory.Limits.PreservesFiniteLimits z ∧ CategoryTheory.Limits.PreservesFiniteColimits z) ∧\n    (CategoryTheory.Functor.Additive s ∧\n        CategoryTheory.Limits.PreservesFiniteLimits s ∧ CategoryTheory.Limits.PreservesFiniteColimits s) ∧\n      CategoryTheory.IsIso t",
    "role": "statement",
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(Y))\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JEDerivedOf}(X),\\ \\operatorname{ExactFunctor}(z)\\Rightarrow \\operatorname{ExactFunctor}(s)\\Rightarrow \\operatorname{IsIso}(t)\\Rightarrow \\operatorname{IsIso}(\\operatorname{DerivedNat}(t)(a))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\land \\operatorname{CategoryTheory.Abelian}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{CategoryTheory.Abelian}(Y)\\Rightarrow \\forall z\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall s\\in \\operatorname{UFunctorOf}(X)(Y),\\ \\forall t\\in \\operatorname{ArrowsOf}(\\operatorname{UFunctorOf}(X)(Y))\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in \\operatorname{JEDerivedOf}(X),\\ \\forall b\\in \\operatorname{JEDerivedOf}(Y),\\ \\operatorname{ExactFunctor}(z)\\Rightarrow \\operatorname{ExactFunctor}(s)\\Rightarrow \\operatorname{IsIso}(t)\\Rightarrow \\operatorname{IsIso}(\\operatorname{DerivedNat}(t)(a))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceJE18.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (D : Type) [inst_2 : SmallCategory D]\n  [inst_3 : CategoryTheory.Abelian D] (z s : UFunctorOf C D) (t : CategoryTheory.NatTrans z s) (a : JEDerivedOf C),\n  CategoryTheory.Functor.Additive z ∧\n      CategoryTheory.Limits.PreservesFiniteLimits z ∧ CategoryTheory.Limits.PreservesFiniteColimits z →\n    CategoryTheory.Functor.Additive s ∧\n        CategoryTheory.Limits.PreservesFiniteLimits s ∧ CategoryTheory.Limits.PreservesFiniteColimits s →\n      CategoryTheory.IsIso t → JEExactFunctorOf z ∧ JEExactFunctorOf s",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (D : Type) [inst_2 : SmallCategory D]\n  [inst_3 : CategoryTheory.Abelian D] (z s : UFunctorOf C D) (t : CategoryTheory.NatTrans z s) (a : JEDerivedOf C)\n  (b : JEDerivedOf D),\n  CategoryTheory.Functor.Additive z ∧\n      CategoryTheory.Limits.PreservesFiniteLimits z ∧ CategoryTheory.Limits.PreservesFiniteColimits z →\n    CategoryTheory.Functor.Additive s ∧\n        CategoryTheory.Limits.PreservesFiniteLimits s ∧ CategoryTheory.Limits.PreservesFiniteColimits s →\n      CategoryTheory.IsIso t → JEExactFunctorOf z ∧ JEExactFunctorOf s",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (D : Type) [inst_2 : SmallCategory D]\n  [inst_3 : CategoryTheory.Abelian D] (F G : UFunctorOf C D) (τ : CategoryTheory.NatTrans F G) (X : JEDerivedOf C),\n  CategoryTheory.Functor.Additive F ∧\n      CategoryTheory.Limits.PreservesFiniteLimits F ∧ CategoryTheory.Limits.PreservesFiniteColimits F →\n    CategoryTheory.Functor.Additive G ∧\n        CategoryTheory.Limits.PreservesFiniteLimits G ∧ CategoryTheory.Limits.PreservesFiniteColimits G →\n      CategoryTheory.IsIso τ →\n        CategoryTheory.IsIso\n          (if h : JEExactFunctorOf F ∧ JEExactFunctorOf G then\n            CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n              (CategoryTheory.CategoryStruct.comp (τ.mapDerivedCategory.app X) (CategoryTheory.eqToHom ⋯))\n          else 0)",
+   "∀ (C : Type) [inst : SmallCategory C] [inst_1 : CategoryTheory.Abelian C] (D : Type) [inst_2 : SmallCategory D]\n  [inst_3 : CategoryTheory.Abelian D] (F G : UFunctorOf C D) (τ : CategoryTheory.NatTrans F G) (X : JEDerivedOf C)\n  (Y : JEDerivedOf D),\n  CategoryTheory.Functor.Additive F ∧\n      CategoryTheory.Limits.PreservesFiniteLimits F ∧ CategoryTheory.Limits.PreservesFiniteColimits F →\n    CategoryTheory.Functor.Additive G ∧\n        CategoryTheory.Limits.PreservesFiniteLimits G ∧ CategoryTheory.Limits.PreservesFiniteColimits G →\n      CategoryTheory.IsIso τ →\n        CategoryTheory.IsIso\n          (if h : JEExactFunctorOf F ∧ JEExactFunctorOf G then\n            CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom ⋯)\n              (CategoryTheory.CategoryStruct.comp (τ.mapDerivedCategory.app X) (CategoryTheory.eqToHom ⋯))\n          else 0)",
    "justification": "GapDeviceJE18.Proofs.proof5",
    "index": 5,
    "hypothesesOf": 5,

@@ -17,7 +17,7 @@ theorem proof1 : obligation1 := ⟨by
   unfold meaningful1; rintro R _ M _ _ A _ f hf g hg r x h0 h1 _; exact ⟨hf, hg, h0, fun a m => ⟨h1 a m, (h1 a m).trans (mul_comm _ _)⟩⟩, by
   unfold claim1; rintro R _ M _ _ A _ f hf g ⟨ψ, rfl⟩ r x h0 h1 rfl; simp⟩
 theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; rintro G _ x y g h ⟨rfl, rfl⟩; exact (WithZero.coe_mul g h).symm⟩
+  unfold claim2; rintro G _ _ _ _ _ x y g h ⟨rfl, rfl⟩; exact (WithZero.coe_mul g h).symm⟩
 theorem proof3 : obligation3 := ⟨by
   unfold meaningful3; rintro G _ H _ f ⟨φ, rfl⟩ _ _ _; exact ⟨φ, rfl⟩, by
   unfold claim3; rintro G _ H _ f ⟨φ, rfl⟩ x g rfl

@@ -21,6 +21,6 @@ theorem proof0 : obligation0 := ⟨by
     rfl
   exact e ▸ (SeparationQuotient.continuous_lift hc).comp i.equiv.continuous⟩
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro Z X _ Y _ i c f g z hz hg; subst hz hg; simp [JBInfinityOf]⟩
+  unfold claim1; intro Z X _ Y _ i c f _ g z hz hg; subst hz hg; simp [JBInfinityOf]⟩
 
 end GapUnblockJB16.Proofs

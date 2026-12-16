@@ -354,7 +354,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapDependentFamilies2",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDependentFamilies2.Proofs",
  "definitions": [],
  "claims":

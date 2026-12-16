@@ -39,7 +39,7 @@ theorem grp_equiv {C D : Type} [Category.{0} C] [Category.{0} D] [CartesianMonoi
 /- mapequivmon -/
 theorem proof0 : obligation0 := ⟨by unfold meaningful0; intros; rename_i h; exact h.1, by
   unfold claim0
-  intro C _ _ D _ _ F ⟨h, hf⟩
+  intro C _ _ D _ _ F _ ⟨h, hf⟩
   rw [dite_eq_left h]
   let _ := h.some
   have hF : Functor.IsEquivalence F := hf
@@ -56,7 +56,7 @@ theorem proof1 : obligation1 := ⟨by unfold meaningful1; intros; rename_i h; ex
 /- mapequivgrp -/
 theorem proof2 : obligation2 := ⟨by unfold meaningful2; intros; rename_i h; exact h.1, by
   unfold claim2
-  intro C _ _ D _ _ F ⟨h, hf⟩
+  intro C _ _ D _ _ F _ ⟨h, hf⟩
   rw [dite_eq_left h]
   let _ := h.some
   have hF : Functor.IsEquivalence F := hf

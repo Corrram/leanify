@@ -20,7 +20,7 @@ theorem proof0 : obligation0 := ⟨True.intro, by
   · simp⟩
 
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro R _ _ h ⟨ψ, e⟩; subst e; exact map_zero ψ⟩
+  unfold claim1; intro R _ _ _ _ _ _ _ h ⟨ψ, e⟩; subst e; exact map_zero ψ⟩
 
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; intro G _ H _ X _ Y _ φ f g x ⟨ψ, e⟩; subst e; exact ψ.map_smul' g x⟩

@@ -643,6 +643,23 @@ def topCommas : Nat → Int → List MTok → List MTok → List (List MTok) →
 name that no article writes (a command of LaTeX has no `@`). -/
 def intervalVar : Codes := (("\\@i").toList).map Char.toNat
 
+/-- A formula `x` as one factor. `x(y+1)` is an application or a product, which the parser does
+not know, and the exponent of `x(y+1)^2` is the bracket's where it is a product. In `(x(y+1))^2`
+and `\sqrt{x(y+1)}` it is of the whole: the marker `@paren` says so. -/
+def asFactor : MT → MT
+  -- (`(n(n+1)!)^2`, beside `n(n+1)!^2`)
+  | x@(.app (.id [64, 102, 97, 99, 116, 111, 114, 105, 97, 108]) [.app _ [_]]) => .app (.id w!"@paren") [x]
+  | x@(.app (.id (64 :: _)) _) => x
+  | x@(.app _ [_]) => .app (.id w!"@paren") [x]
+  | x => x
+
+/-- A formula `x` in parentheses or braces before the tokens `rest`: one factor (`asFactor`) for
+an exponent or a factorial that follows. -/
+def bracketed (x : MT) (rest : List MTok) : MT :=
+  match rest with
+  | .sym 94 :: _ | .sym 33 :: _ => asFactor x
+  | _ => x
+
 /-- One structurally recursive parser with explicit modes (kernel-reducible). -/
 def run : Nat → Mode → List MTok → R
   | 0, _, _ => none
@@ -784,7 +801,7 @@ def run : Nat → Mode → List MTok → R
       (do
         let (m, rest') ← run f (.list 41 []) rest
         match m with
-        | .conj [x] => some (x, rest')
+        | .conj [x] => some (bracketed x rest', rest')
         | .conj xs => some (.tuple xs, rest')
         | _ => none) <|>
       (do
@@ -869,7 +886,7 @@ def run : Nat → Mode → List MTok → R
         -- (braces around a pair are a set: `\{(0,0)\}`)
         match x with
         | .tuple [a, b] => some (.finset [.tuple [a, b]], r2)
-        | _ => some (x, r2))
+        | _ => some (bracketed x r2, r2))
     | .cmd n :: rest =>
       if n == w!"frac" then do
         let (a, r1) ← run f .group rest
@@ -890,10 +907,10 @@ def run : Nat → Mode → List MTok → R
           let (k, r1) ← run f (.additive false) r
           let r2 ← expect (.sym 93) r1
           let (a, r3) ← run f .group r2
-          some (.sup a (.frac (.num 1) k), r3)
+          some (.sup (asFactor a) (.frac (.num 1) k), r3)
         | _ => do
           let (a, r1) ← run f .group rest
-          some (.sup a (.frac (.num 1) (.num 2)), r1)
+          some (.sup (asFactor a) (.frac (.num 1) (.num 2)), r1)
       -- (`\deg_G(v)`: a name with a subscript is a symbol of the article, not the function)
       -- `\angle ABC`: the angle at `B`, of three points (letters)
       else if n == w!"angle" && (match rest with

@@ -27,7 +27,7 @@ theorem proof0 : obligation0 := ⟨True.intro, by
 /- gradediota -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1
-  intro C _ _ I J X Y f p i hp
+  intro C _ _ I J X Y f p _ i hp
   exact iso_iota X p i hp⟩
 /- gradedobj -/
 theorem proof2 : obligation2 := ⟨True.intro, by

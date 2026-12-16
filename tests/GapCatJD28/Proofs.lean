@@ -13,7 +13,7 @@ open GapCatJD28 Leanify.Types CategoryTheory
 /- gluepi -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0
-  intro C _ _ G
+  intro C _ _ _ _ _ _ G _ _ _
   exact (inferInstanceAs (Epi (GlueData.π G)))⟩
 /- glued -/
 theorem proof1 : obligation1 := ⟨by unfold meaningful1; intros; infer_instance, by

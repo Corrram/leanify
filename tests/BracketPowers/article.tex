@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% The exponent of $x(y+1)^2$ is of the bracket, for numbers and for the elements of a type alike;
+% the exponent of $(x(y+1))^2$ and the root of $\sqrt{x(y+1)}$ are of the whole product. The factorial
+% of $n(n+1)!$ is of the bracket too. Of a map and of a polynomial, $f(x)^2$ is the square of the value.
+
+\section{Exponents after a bracket}
+
+\begin{lemma}\label{rings}
+Let $X$ be a commutative ring and let $x,y\in X$. Then $x(y+1)^2=xy^2+2xy+x$. Then $(x(y+1))^2=x^2(y+1)^2$. Then $x(x(y+1))^2=x^3(y+1)^2$.
+\end{lemma}
+
+\begin{lemma}\label{numbers}
+Let $x$ and $y$ be real numbers. Then $x(y+1)^2=xy^2+2xy+x$. Then $(x(y+1))^2=x^2(y+1)^2$. Then $x(x(y+1))^2=x^3(y+1)^2$. Then $\{x(y+1)\}^2=x^2(y+1)^2$.
+\end{lemma}
+
+\begin{lemma}\label{roots}
+Let $x$ and $y$ be nonnegative real numbers. Then $\sqrt{x(y+1)}=\sqrt{x}\sqrt{y+1}$.
+\end{lemma}
+
+\begin{lemma}\label{factorials}
+Let $n$ be a positive integer. Then $n(n+1)!=n^2(n+1)(n-1)!$.
+\end{lemma}
+
+\begin{lemma}\label{inverses}
+Let $X$ be a group and let $a,b\in X$. Then $a(ba)^{-1}=b^{-1}$. Then $(a(ba))^{-1}=(ba)^{-1}a^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{values}
+Let $X$ be a commutative ring, let $f\colon X\to X$ be a map and let $x,y\in X$. If $f(x)=y$, then $f(x)^2=y^2$ and $f(x)(x+y)^2=y(x+y)^2$.
+\end{lemma}
+
+\begin{lemma}\label{polynomials}
+Let $X$ be a commutative ring, let $p$ be a polynomial over $X$ and let $x,y\in X$. If $p(x)=y$, then $p(x)^2=y^2$.
+\end{lemma}
+
+\end{document}

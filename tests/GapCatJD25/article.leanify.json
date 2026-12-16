@@ -107,7 +107,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCatJD25",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapCatJD25.Proofs",
  "definitions": [],
  "claims":
@@ -119,14 +119,14 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonadOf}(X)(Y)\\land \\operatorname{JDIsComonad}(Y,X)\\Rightarrow \\operatorname{IsTerminalObject}(\\operatorname{JDIdComonad}(z\\mapsto \\top))",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(Y)\\land \\operatorname{JDComonadOf}(X)(Y)\\land \\operatorname{JDIsComonad}(Y,X)\\Rightarrow \\forall z\\in Y,\\ \\operatorname{IsTerminalObject}(\\operatorname{JDIdComonad}(s\\mapsto \\top))",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapCatJD25.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C],\n  Nonempty (CategoryTheory.Limits.IsTerminal (JDComonadOf.ofM.obj (CategoryTheory.Comonad.id C)))",
+   "∀ (C : Type) [inst : SmallCategory C] (T : CategoryTheory.Comonad C),\n  Nonempty (CategoryTheory.Limits.IsTerminal (JDComonadOf.ofM.obj (CategoryTheory.Comonad.id C)))",
    "justification": "GapCatJD25.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,

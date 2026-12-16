@@ -48,10 +48,10 @@ theorem proof0 : obligation0 := ⟨by unfold meaningful0; je_m, by
   exact ⟨(Pretriangulated.Triangle.shiftFunctorAdd' C a b _ rfl).app T ≪≫ (Pretriangulated.Triangle.shiftFunctor C b).mapIso e ≪≫ k⟩⟩
 /- trishiftzero -/
 theorem proof1 : obligation1 := ⟨by unfold meaningful1; je_m, by
-  unfold claim1; intro C _ _ _ _ T; rw [Int.floor_zero]; exact ⟨(Pretriangulated.Triangle.shiftFunctorZero C).app T⟩⟩
+  unfold claim1; intro C _ _ _ _ T _ _; rw [Int.floor_zero]; exact ⟨(Pretriangulated.Triangle.shiftFunctorZero C).app T⟩⟩
 /- triinvrotrot -/
 theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; rintro C _ _ _ _ T S rfl; exact ⟨Pretriangulated.invRotCompRot.app T⟩⟩
+  unfold claim2; rintro C _ _ _ _ T S _ rfl; exact ⟨Pretriangulated.invRotCompRot.app T⟩⟩
 /- triisotwo -/
 theorem proof3 : obligation3 := ⟨True.intro, by
   unfold claim3; rintro C _ _ _ _ T hT S hS ⟨T', S', φ⟩ ⟨h1, h2⟩ i1 i2; obtain rfl : T' = T := h1; obtain rfl : S' = S := h2
