@@ -1,3 +1,21 @@
+import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
+import Mathlib.CategoryTheory.Join.Basic
+import Mathlib.Topology.Category.Stonean.Basic
+import Mathlib.Topology.Category.LightProfinite.Basic
+import Mathlib.Topology.Category.Profinite.Basic
+import Mathlib.Topology.Category.CompHaus.Basic
+import Mathlib.Topology.Category.CompHaus.Limits
+import Mathlib.Topology.Category.Profinite.CofilteredLimit
+import Mathlib.Topology.Category.TopCat.Limits.Basic
+import Mathlib.Algebra.Category.Grp.Abelian
+import Mathlib.Algebra.Category.ModuleCat.Abelian
+import Mathlib.Algebra.Category.ModuleCat.Colimits
+import Mathlib.Algebra.Category.Ring.Colimits
+import Mathlib.Algebra.Category.Ring.Limits
+import Mathlib.Algebra.Category.MonCat.Colimits
+import Mathlib.Algebra.Category.MonCat.Limits
+import Mathlib.Algebra.Category.Grp.Colimits
+import Mathlib.Algebra.Category.Grp.Limits
 import Mathlib.Order.Atoms
 import Mathlib.Order.SuccPred.Limit
 import Mathlib.Algebra.Regular.Defs
@@ -3643,19 +3661,19 @@ abbrev idOf.{u} (C : Type u) [SmallCategory C] (X : C) : X ⟶ X := CategoryTheo
 abbrev MonoOf.{u} {C : Type u} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Mono f
 abbrev EpiOf.{u} {C : Type u} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Epi f
 abbrev IsIsoOf.{u} {C : Type u} [SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsIso f
-noncomputable abbrev prodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : C := CategoryTheory.Limits.prod X Y
-noncomputable abbrev coprodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : C := CategoryTheory.Limits.coprod X Y
-noncomputable abbrev biprodObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : C := CategoryTheory.Limits.biprod X Y
-abbrev tensorObjOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : C := CategoryTheory.MonoidalCategoryStruct.tensorObj X Y
-abbrev tensorUnitOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : C := CategoryTheory.MonoidalCategoryStruct.tensorUnit C
-noncomputable abbrev terminalObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasTerminal C] (_ : Set C) : C := CategoryTheory.Limits.terminal C
-noncomputable abbrev initialObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasInitial C] (_ : Set C) : C := CategoryTheory.Limits.initial C
-abbrev IsZeroObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.Limits.IsZero X
-abbrev ProjectiveObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.Projective X
-abbrev InjectiveObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.Injective X
-abbrev SimpleObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.Simple X
-abbrev IsSeparatorObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsSeparator X
-abbrev IsCoseparatorObj {C : Type} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsCoseparator X
+noncomputable abbrev prodObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : C := CategoryTheory.Limits.prod X Y
+noncomputable abbrev coprodObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : C := CategoryTheory.Limits.coprod X Y
+noncomputable abbrev biprodObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : C := CategoryTheory.Limits.biprod X Y
+abbrev tensorObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : C := CategoryTheory.MonoidalCategoryStruct.tensorObj X Y
+abbrev tensorUnitOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : C := CategoryTheory.MonoidalCategoryStruct.tensorUnit C
+noncomputable abbrev terminalObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasTerminal C] (_ : Set C) : C := CategoryTheory.Limits.terminal C
+noncomputable abbrev initialObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasInitial C] (_ : Set C) : C := CategoryTheory.Limits.initial C
+abbrev IsZeroObj.{u₁} {C : Type u₁} [SmallCategory C] (X : C) : Prop := CategoryTheory.Limits.IsZero X
+abbrev ProjectiveObj.{u₁} {C : Type u₁} [SmallCategory C] (X : C) : Prop := CategoryTheory.Projective X
+abbrev InjectiveObj.{u₁} {C : Type u₁} [SmallCategory C] (X : C) : Prop := CategoryTheory.Injective X
+abbrev SimpleObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.Simple X
+abbrev IsSeparatorObj.{u₁} {C : Type u₁} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsSeparator X
+abbrev IsCoseparatorObj.{u₁} {C : Type u₁} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsCoseparator X
 abbrev LocallySmallOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.LocallySmall.{0, 0, 0} C
 abbrev HasCoproductsOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasCoproducts.{0, 0, 0} C
 abbrev HasProductsOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasProducts.{0, 0, 0} C
@@ -3676,65 +3694,65 @@ abbrev IsLocallyFinitelyPresentableOf (C : Type) [SmallCategory C]  : Prop := Ca
 abbrev WellPoweredOf (C : Type) [SmallCategory C] [Leanify.Types.LocallySmallOf C] : Prop := CategoryTheory.WellPowered.{0, 0, 0} C
 abbrev AB4Of (C : Type) [SmallCategory C] [Leanify.Types.HasCoproductsOf C] : Prop := CategoryTheory.AB4 C
 abbrev AB4StarOf (C : Type) [SmallCategory C] [Leanify.Types.HasProductsOf C] : Prop := CategoryTheory.AB4Star C
-abbrev PreGaloisIsConnectedObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.PreGaloisCategory.IsConnected X
-abbrev IsSubterminalObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsSubterminal X
+abbrev PreGaloisIsConnectedObj.{u₁} {C : Type u₁} [SmallCategory C]  (X : C) : Prop := CategoryTheory.PreGaloisCategory.IsConnected X
+abbrev IsSubterminalObj.{u₁} {C : Type u₁} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsSubterminal X
 abbrev IsFinitelyPresentableObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsFinitelyPresentable.{0, 0, 0} X
-abbrev IsArtinianObjectObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsArtinianObject X
-abbrev IsDetectorObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsDetector X
-abbrev IsCodetectorObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsCodetector X
-abbrev IsNoetherianObjectObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsNoetherianObject X
-abbrev InternallyProjectiveObj {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X : C) : Prop := CategoryTheory.InternallyProjective X
+abbrev IsArtinianObjectObj.{u₁} {C : Type u₁} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsArtinianObject X
+abbrev IsDetectorObj.{u₁} {C : Type u₁} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsDetector X
+abbrev IsCodetectorObj.{u₁} {C : Type u₁} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsCodetector X
+abbrev IsNoetherianObjectObj.{u₁} {C : Type u₁} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsNoetherianObject X
+abbrev InternallyProjectiveObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X : C) : Prop := CategoryTheory.InternallyProjective X
 abbrev IsPresentableObj {C : Type} [SmallCategory C]  (X : C) : Prop := CategoryTheory.IsPresentable.{0, 0, 0} X
-abbrev PreGaloisIsGaloisObj {C : Type} [SmallCategory C] [CategoryTheory.GaloisCategory C] (X : C) : Prop := CategoryTheory.PreGaloisCategory.IsGalois X
-abbrev HasInjectiveResolutionObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.HasInjectiveResolution X
-abbrev HasProjectiveResolutionObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.HasProjectiveResolution X
-abbrev IndecomposableObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X : C) : Prop := CategoryTheory.Indecomposable X
+abbrev PreGaloisIsGaloisObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.GaloisCategory C] (X : C) : Prop := CategoryTheory.PreGaloisCategory.IsGalois X
+abbrev HasInjectiveResolutionObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.HasInjectiveResolution X
+abbrev HasProjectiveResolutionObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : C) : Prop := CategoryTheory.HasProjectiveResolution X
+abbrev IndecomposableObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X : C) : Prop := CategoryTheory.Indecomposable X
 /-- A skeletal category, as a class (Mathlib's `CategoryTheory.Skeletal` is a definition). -/
 class SkeletalOf (C : Type) [SmallCategory C] : Prop where
   out : CategoryTheory.Skeletal C
 /-- A small groupoid: a small category whose morphisms are invertible (Mathlib `CategoryTheory.Groupoid`). -/
 class SmallGroupoid (C : Type) extends CategoryTheory.Groupoid.{0, 0} C
 instance (C : Type) [SmallGroupoid C] : SmallCategory C where
-abbrev IsFibrantObj {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] [CategoryTheory.Limits.HasTerminal C] (X : C) : Prop := HomotopicalAlgebra.IsFibrant X
-abbrev IsCofibrantObj {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [CategoryTheory.Limits.HasInitial C] (X : C) : Prop := HomotopicalAlgebra.IsCofibrant X
+abbrev IsFibrantObj.{u₁} {C : Type u₁} [SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] [CategoryTheory.Limits.HasTerminal C] (X : C) : Prop := HomotopicalAlgebra.IsFibrant X
+abbrev IsCofibrantObj.{u₁} {C : Type u₁} [SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [CategoryTheory.Limits.HasInitial C] (X : C) : Prop := HomotopicalAlgebra.IsCofibrant X
 abbrev IsIsomorphicObj.{u} {C : Type u} [SmallCategory.{u} C]  (X Y : C) : Prop := CategoryTheory.IsIsomorphic X Y
-abbrev ZagObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Zag X Y
-abbrev ZigzagObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Zigzag X Y
-abbrev HasBinaryProductObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryProduct X Y
-abbrev HasBinaryCoproductObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryCoproduct X Y
-abbrev HasBinaryBiproductObj {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryBiproduct X Y
-abbrev BinaryCoproductDisjointObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.BinaryCoproductDisjoint X Y
-abbrev ProjDimLTObj {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasProjectiveDimensionLT X ⌊n⌋₊
-abbrev ProjDimLEObj {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasProjectiveDimensionLE X ⌊n⌋₊
-abbrev InjDimLTObj {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasInjectiveDimensionLT X ⌊n⌋₊
-abbrev InjDimLEObj {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasInjectiveDimensionLE X ⌊n⌋₊
-noncomputable abbrev separatorOf {C : Type} [SmallCategory C] [CategoryTheory.HasSeparator C] (_ : Set C) : C := CategoryTheory.separator C
-noncomputable abbrev coseparatorOf {C : Type} [SmallCategory C] [CategoryTheory.HasCoseparator C] (_ : Set C) : C := CategoryTheory.coseparator C
-noncomputable abbrev detectorOf {C : Type} [SmallCategory C] [CategoryTheory.HasDetector C] (_ : Set C) : C := CategoryTheory.detector C
-noncomputable abbrev codetectorOf {C : Type} [SmallCategory C] [CategoryTheory.HasCodetector C] (_ : Set C) : C := CategoryTheory.codetector C
-noncomputable abbrev omegaOf {C : Type} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : C := CategoryTheory.HasSubobjectClassifier.Ω C
-noncomputable abbrev omega0Of {C : Type} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : C := CategoryTheory.HasSubobjectClassifier.Ω₀ C
-noncomputable abbrev filteredMaxOf {C : Type} [SmallCategory C] [CategoryTheory.IsFilteredOrEmpty C] (X Y : C) : C := CategoryTheory.IsFiltered.max X Y
-noncomputable abbrev cofilteredMinOf {C : Type} [SmallCategory C] [CategoryTheory.IsCofilteredOrEmpty C] (X Y : C) : C := CategoryTheory.IsCofiltered.min X Y
-noncomputable abbrev filteredMax3Of {C : Type} [SmallCategory C] [CategoryTheory.IsFilteredOrEmpty C] (X Y Z : C) : C := CategoryTheory.IsFiltered.max₃ X Y Z
-noncomputable abbrev injectiveUnderOf {C : Type} [SmallCategory C] [CategoryTheory.EnoughInjectives C] (X : C) : C := CategoryTheory.Injective.under X
-noncomputable abbrev projectiveOverOf {C : Type} [SmallCategory C] [CategoryTheory.EnoughProjectives C] (X : C) : C := CategoryTheory.Projective.over X
+abbrev ZagObj.{u₁} {C : Type u₁} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Zag X Y
+abbrev ZigzagObj.{u₁} {C : Type u₁} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Zigzag X Y
+abbrev HasBinaryProductObj.{u₁} {C : Type u₁} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryProduct X Y
+abbrev HasBinaryCoproductObj.{u₁} {C : Type u₁} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryCoproduct X Y
+abbrev HasBinaryBiproductObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryBiproduct X Y
+abbrev BinaryCoproductDisjointObj.{u₁} {C : Type u₁} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.BinaryCoproductDisjoint X Y
+abbrev ProjDimLTObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasProjectiveDimensionLT X ⌊n⌋₊
+abbrev ProjDimLEObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasProjectiveDimensionLE X ⌊n⌋₊
+abbrev InjDimLTObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasInjectiveDimensionLT X ⌊n⌋₊
+abbrev InjDimLEObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (X : C) : Prop := CategoryTheory.HasInjectiveDimensionLE X ⌊n⌋₊
+noncomputable abbrev separatorOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.HasSeparator C] (_ : Set C) : C := CategoryTheory.separator C
+noncomputable abbrev coseparatorOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.HasCoseparator C] (_ : Set C) : C := CategoryTheory.coseparator C
+noncomputable abbrev detectorOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.HasDetector C] (_ : Set C) : C := CategoryTheory.detector C
+noncomputable abbrev codetectorOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.HasCodetector C] (_ : Set C) : C := CategoryTheory.codetector C
+noncomputable abbrev omegaOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : C := CategoryTheory.HasSubobjectClassifier.Ω C
+noncomputable abbrev omega0Of.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : C := CategoryTheory.HasSubobjectClassifier.Ω₀ C
+noncomputable abbrev filteredMaxOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.IsFilteredOrEmpty C] (X Y : C) : C := CategoryTheory.IsFiltered.max X Y
+noncomputable abbrev cofilteredMinOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.IsCofilteredOrEmpty C] (X Y : C) : C := CategoryTheory.IsCofiltered.min X Y
+noncomputable abbrev filteredMax3Of.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.IsFilteredOrEmpty C] (X Y Z : C) : C := CategoryTheory.IsFiltered.max₃ X Y Z
+noncomputable abbrev injectiveUnderOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.EnoughInjectives C] (X : C) : C := CategoryTheory.Injective.under X
+noncomputable abbrev projectiveOverOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.EnoughProjectives C] (X : C) : C := CategoryTheory.Projective.over X
 noncomputable abbrev sigmaObjOf {ι C : Type} [SmallCategory C] [HasCoproductsOf C] (X : ι → C) : C := CategoryTheory.Limits.sigmaObj X
 noncomputable abbrev piObjOf {ι C : Type} [SmallCategory C] [HasProductsOf C] (X : ι → C) : C := CategoryTheory.Limits.piObj X
-noncomputable abbrev biproductObjOf {ι C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite ι] (X : ι → C) : C := CategoryTheory.Limits.biproduct X
-abbrev HasCoproductFam {ι C : Type} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.HasCoproduct X
-abbrev HasProductFam {ι C : Type} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.HasProduct X
-abbrev HasBiproductFam {ι C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : ι → C) : Prop := CategoryTheory.Limits.HasBiproduct X
-abbrev CoproductDisjointFam {ι C : Type} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.CoproductDisjoint X
-abbrev HomOrthogonalFam {ι C : Type} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.HomOrthogonal X
-abbrev HasLimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasLimitsOfShape J C
-abbrev HasColimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasColimitsOfShape J C
-abbrev HasWeakLimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasWeakLimitsOfShape J C
-abbrev HasProductsOfShapeRel (C J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.HasProductsOfShape J C
-abbrev HasCoproductsOfShapeRel (C J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.HasCoproductsOfShape J C
-abbrev HasBiproductsOfShapeRel (C J : Type) [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (_ : Set J) : Prop := CategoryTheory.Limits.HasBiproductsOfShape J C
-abbrev CoproductsOfShapeDisjointRel (C J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.CoproductsOfShapeDisjoint C J
-abbrev HasIterationOfShapeRel (C J : Type) [SmallCategory C] [LinearOrder J] : Prop := CategoryTheory.Limits.HasIterationOfShape J C
+noncomputable abbrev biproductObjOf.{u₁} {ι : Type} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite ι] (X : ι → C) : C := CategoryTheory.Limits.biproduct X
+abbrev HasCoproductFam.{u₁} {ι : Type} {C : Type u₁} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.HasCoproduct X
+abbrev HasProductFam.{u₁} {ι : Type} {C : Type u₁} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.HasProduct X
+abbrev HasBiproductFam.{u₁} {ι : Type} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (X : ι → C) : Prop := CategoryTheory.Limits.HasBiproduct X
+abbrev CoproductDisjointFam.{u₁} {ι : Type} {C : Type u₁} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.Limits.CoproductDisjoint X
+abbrev HomOrthogonalFam.{u₁} {ι : Type} {C : Type u₁} [SmallCategory C]  (X : ι → C) : Prop := CategoryTheory.HomOrthogonal X
+abbrev HasLimitsOfShapeRel.{u₁, u₂} (C : Type u₁) (J : Type u₂) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasLimitsOfShape J C
+abbrev HasColimitsOfShapeRel.{u₁, u₂} (C : Type u₁) (J : Type u₂) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasColimitsOfShape J C
+abbrev HasWeakLimitsOfShapeRel.{u₁, u₂} (C : Type u₁) (J : Type u₂) [SmallCategory C] [SmallCategory J] : Prop := CategoryTheory.Limits.HasWeakLimitsOfShape J C
+abbrev HasProductsOfShapeRel.{u₁} (C : Type u₁) (J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.HasProductsOfShape J C
+abbrev HasCoproductsOfShapeRel.{u₁} (C : Type u₁) (J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.HasCoproductsOfShape J C
+abbrev HasBiproductsOfShapeRel.{u₁} (C : Type u₁) (J : Type) [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (_ : Set J) : Prop := CategoryTheory.Limits.HasBiproductsOfShape J C
+abbrev CoproductsOfShapeDisjointRel.{u₁} (C : Type u₁) (J : Type) [SmallCategory C]  (_ : Set J) : Prop := CategoryTheory.Limits.CoproductsOfShapeDisjoint C J
+abbrev HasIterationOfShapeRel.{u₁} (C : Type u₁) (J : Type) [SmallCategory C] [LinearOrder J] : Prop := CategoryTheory.Limits.HasIterationOfShape J C
 abbrev MeromorphicNFAtOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (x : K) : Prop := MeromorphicNFAt f x
 abbrev MeromorphicNFOnOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (s : Set K) : Prop := MeromorphicNFOn f s
 noncomputable abbrev trailingCoeffAtOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (x : K) : E := meromorphicTrailingCoeffAt f x
@@ -3824,7 +3842,7 @@ abbrev UniqueAddOf {α : Type} [Add α] (s t : Set α) (a b : α) : Prop := Uniq
 abbrev polySupportOf {α : Type} [Ring α] (f : Polynomial α) : ℝ → Prop := fun x => ∃ n ∈ f.support, (n : ℝ) = x
 noncomputable abbrev birkhoffSumOf {α M : Type} [AddCommMonoid M] (f : α → α) (g : α → M) (n : ℝ) (x : α) : M := birkhoffSum f g ⌊n⌋₊ x
 abbrev gradeOf {α β : Type} [Preorder α] [Preorder β] [GradeOrder β α] (a : α) : β := grade β a
-abbrev HasShiftBy (A C : Type) [AddMonoid A] [SmallCategory C] : Type := CategoryTheory.HasShift C A
+abbrev HasShiftBy.{u₁} (A : Type) (C : Type u₁) [AddMonoid A] [SmallCategory C] : Type u₁ := CategoryTheory.HasShift C A
 abbrev HasGradientAtOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (g x : F) : Prop := HasGradientAt f g x
 abbrev HasGradientWithinAtOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (g : F) (s : Set F) (x : F) : Prop := HasGradientWithinAt f g s x
 noncomputable abbrev gradientOf {F : Type} [NormedAddCommGroup F] [InnerProductSpace ℝ F] [CompleteSpace F] (f : F → ℝ) (x : F) : F := gradient f x
@@ -3866,21 +3884,21 @@ abbrev ptsOfPeriodOf {α : Type} (f : α → α) (n : ℝ) : Set α := Function.
 abbrev fixedByOf {α G : Type} [Group G] [MulAction G α] (g : G) (_ : Set α) : Set α := MulAction.fixedBy α g
 abbrev MultiplyPretransitiveOf (α G : Type) [Group G] [MulAction G α] (n : ℝ) : Prop := MulAction.IsMultiplyPretransitive G α ⌊n⌋₊
 abbrev StrongConcaveOnOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (f : E → ℝ) (s : Set E) (m : ℝ) : Prop := StrongConcaveOn s m f
-abbrev MonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.MonObj X)
-abbrev AddMonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.AddMonObj X)
-abbrev ComonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.ComonObj X)
-abbrev GrpObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.GrpObj X)
-abbrev AddGrpObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.AddGrpObj X)
-abbrev BimonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.BimonObj X)
-abbrev HopfObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HopfObj X)
-abbrev HasRightDualOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HasRightDual X)
-abbrev HasLeftDualOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HasLeftDual X)
-abbrev ClosedOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.Closed X)
-abbrev RingObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.RingObj X)
-abbrev CommRingObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.CommRingObj X)
-abbrev CommGrpObjOn {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.CommGrpObj X)
-abbrev ExactPairingOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : Prop := Nonempty (CategoryTheory.ExactPairing X Y)
-abbrev OverClassOn {C : Type} [SmallCategory C]  (X Y : C) : Prop := Nonempty (CategoryTheory.OverClass X Y)
+abbrev MonObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.MonObj X)
+abbrev AddMonObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.AddMonObj X)
+abbrev ComonObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.ComonObj X)
+abbrev GrpObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.GrpObj X)
+abbrev AddGrpObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.AddGrpObj X)
+abbrev BimonObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.BimonObj X)
+abbrev HopfObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HopfObj X)
+abbrev HasRightDualOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HasRightDual X)
+abbrev HasLeftDualOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.HasLeftDual X)
+abbrev ClosedOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Prop := Nonempty (CategoryTheory.Closed X)
+abbrev RingObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.RingObj X)
+abbrev CommRingObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.CommRingObj X)
+abbrev CommGrpObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := Nonempty (CategoryTheory.CommGrpObj X)
+abbrev ExactPairingOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : Prop := Nonempty (CategoryTheory.ExactPairing X Y)
+abbrev OverClassOn.{u₁} {C : Type u₁} [SmallCategory C]  (X Y : C) : Prop := Nonempty (CategoryTheory.OverClass X Y)
 /-- A small bicategory (Mathlib `CategoryTheory.Bicategory`, objects, 1-morphisms and 2-morphisms in `Type`). -/
 class SmallBicategory (B : Type) extends CategoryTheory.Bicategory.{0, 0} B
 /-- A locally groupoidal bicategory, as a class. -/
@@ -4176,35 +4194,35 @@ class ReflQuiverOn (V : Type) [SmallQuiver V] where
   id : ∀ X : V, X ⟶ X
 instance (V : Type) [SmallQuiver V] [ReflQuiverOn V] : CategoryTheory.ReflQuiver V where
   id := ReflQuiverOn.id
-abbrev IsCommMonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.MonObj X, CategoryTheory.IsCommMonObj X
-abbrev IsCommAddMonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.AddMonObj X, CategoryTheory.IsCommAddMonObj X
-abbrev IsCommComonObjOn {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.ComonObj X, CategoryTheory.IsCommComonObj X
-abbrev leftActionObjOf {D C : Type} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (c : C) (d : D) : D := CategoryTheory.MonoidalCategory.MonoidalLeftActionStruct.actionObj c d
-abbrev rightActionObjOf {D C : Type} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalRightAction C D] (c : C) (d : D) : D := CategoryTheory.MonoidalCategory.MonoidalRightActionStruct.actionObj d c
-abbrev ModObjOn {D C : Type} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (M : C) (X : D) : Prop := ∃ _ : CategoryTheory.MonObj M, Nonempty (CategoryTheory.ModObj M X)
-abbrev AddModObjOn {D C : Type} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (M : C) (X : D) : Prop := ∃ _ : CategoryTheory.AddMonObj M, Nonempty (CategoryTheory.AddModObj M X)
-abbrev enrichedHomOf {C V : Type} [SmallCategory V] [CategoryTheory.MonoidalCategory V] [CategoryTheory.EnrichedCategory V C] (X Y : C) : V := CategoryTheory.EnrichedCategory.Hom X Y
-abbrev rightDualOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.RightRigidCategory C] (X : C) : C := CategoryTheory.HasRightDual.rightDual X
-abbrev leftDualOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.LeftRigidCategory C] (X : C) : C := CategoryTheory.HasLeftDual.leftDual X
-abbrev HasExactColimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := ∃ _ : CategoryTheory.Limits.HasColimitsOfShape J C, CategoryTheory.HasExactColimitsOfShape J C
-abbrev HasExactLimitsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := ∃ _ : CategoryTheory.Limits.HasLimitsOfShape J C, CategoryTheory.HasExactLimitsOfShape J C
-abbrev ChosenEndsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := Nonempty (CategoryTheory.Limits.ChosenEndsOfShape J C)
-abbrev ChosenCoendsOfShapeRel (C J : Type) [SmallCategory C] [SmallCategory J] : Prop := Nonempty (CategoryTheory.Limits.ChosenCoendsOfShape J C)
+abbrev IsCommMonObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.MonObj X, CategoryTheory.IsCommMonObj X
+abbrev IsCommAddMonObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.AddMonObj X, CategoryTheory.IsCommAddMonObj X
+abbrev IsCommComonObjOn.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Prop := ∃ _ : CategoryTheory.ComonObj X, CategoryTheory.IsCommComonObj X
+abbrev leftActionObjOf.{u₁, u₂} {D : Type u₁} {C : Type u₂} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (c : C) (d : D) : D := CategoryTheory.MonoidalCategory.MonoidalLeftActionStruct.actionObj c d
+abbrev rightActionObjOf.{u₁, u₂} {D : Type u₁} {C : Type u₂} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalRightAction C D] (c : C) (d : D) : D := CategoryTheory.MonoidalCategory.MonoidalRightActionStruct.actionObj d c
+abbrev ModObjOn.{u₁, u₂} {D : Type u₁} {C : Type u₂} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (M : C) (X : D) : Prop := ∃ _ : CategoryTheory.MonObj M, Nonempty (CategoryTheory.ModObj M X)
+abbrev AddModObjOn.{u₁, u₂} {D : Type u₁} {C : Type u₂} [SmallCategory D] [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory.MonoidalLeftAction C D] (M : C) (X : D) : Prop := ∃ _ : CategoryTheory.AddMonObj M, Nonempty (CategoryTheory.AddModObj M X)
+abbrev enrichedHomOf.{u₁} {C : Type} {V : Type u₁} [SmallCategory V] [CategoryTheory.MonoidalCategory V] [CategoryTheory.EnrichedCategory V C] (X Y : C) : V := CategoryTheory.EnrichedCategory.Hom X Y
+abbrev rightDualOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.RightRigidCategory C] (X : C) : C := CategoryTheory.HasRightDual.rightDual X
+abbrev leftDualOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.LeftRigidCategory C] (X : C) : C := CategoryTheory.HasLeftDual.leftDual X
+abbrev HasExactColimitsOfShapeRel.{u₁, u₂} (C : Type u₁) (J : Type u₂) [SmallCategory C] [SmallCategory J] : Prop := ∃ _ : CategoryTheory.Limits.HasColimitsOfShape J C, CategoryTheory.HasExactColimitsOfShape J C
+abbrev HasExactLimitsOfShapeRel.{u₁, u₂} (C : Type u₁) (J : Type u₂) [SmallCategory C] [SmallCategory J] : Prop := ∃ _ : CategoryTheory.Limits.HasLimitsOfShape J C, CategoryTheory.HasExactLimitsOfShape J C
+abbrev ChosenEndsOfShapeRel.{u₁, u₂} (C : Type u₁) (J : Type u₂) [SmallCategory C] [SmallCategory J] : Prop := Nonempty (CategoryTheory.Limits.ChosenEndsOfShape J C)
+abbrev ChosenCoendsOfShapeRel.{u₁, u₂} (C : Type u₁) (J : Type u₂) [SmallCategory C] [SmallCategory J] : Prop := Nonempty (CategoryTheory.Limits.ChosenCoendsOfShape J C)
 /-- A totally disconnected groupoid, as a class. -/
 class TotallyDisconnectedGroupoid (C : Type) [SmallGroupoid C] : Prop where
   out : CategoryTheory.Groupoid.IsTotallyDisconnected C
 abbrev IsIPCOf (C : Type) [SmallCategory C] [HasProductsOf C] [CategoryTheory.Limits.HasFilteredColimits C] : Prop := CategoryTheory.Limits.IsIPC.{0} C
-abbrev IsIPCOfShapeRel (C J : Type) [SmallCategory C] (_ : Set J) : Prop := ∃ _ : CategoryTheory.Limits.HasProductsOfShape J C, CategoryTheory.Limits.IsIPCOfShape.{0} J C
-noncomputable abbrev fibrantResolutionOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C := HomotopicalAlgebra.FibrantObject.HoCat.resolutionObj X
-noncomputable abbrev cofibrantResolutionOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C := HomotopicalAlgebra.CofibrantObject.HoCat.resolutionObj X
-abbrev FunctorialOf {C D : Type} [SmallCategory C] [SmallCategory D] (F : C → D) : Prop := Nonempty (CategoryTheory.Functorial F)
-abbrev HasConicalLimitsOf (V C : Type) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalLimits V C
-abbrev HasConicalProductsOf (V C : Type) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalProducts.{0} V C
-abbrev HasConicalTerminalOf (V C : Type) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalTerminal V C
-abbrev HasConicalPullbacksOf (V C : Type) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalPullbacks V C
-abbrev HasConicalProductFam {ι C V : Type} [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] (f : ι → C) : Prop := CategoryTheory.Enriched.HasConicalProduct V f
-abbrev CanonicallyOverClassOn {C : Type} [SmallCategory C] (X Y : C) : Prop := Nonempty (CategoryTheory.CanonicallyOverClass X Y)
-abbrev IsOverTowerOn {C : Type} [SmallCategory C] (X Y S : C) : Prop := ∃ (_ : CategoryTheory.OverClass X S) (_ : CategoryTheory.OverClass Y S) (_ : CategoryTheory.OverClass X Y), CategoryTheory.IsOverTower X Y S
+abbrev IsIPCOfShapeRel.{u₁} (C : Type u₁) (J : Type) [SmallCategory C] (_ : Set J) : Prop := ∃ _ : CategoryTheory.Limits.HasProductsOfShape J C, CategoryTheory.Limits.IsIPCOfShape.{0} J C
+noncomputable abbrev fibrantResolutionOf.{u₁} {C : Type u₁} [SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C := HomotopicalAlgebra.FibrantObject.HoCat.resolutionObj X
+noncomputable abbrev cofibrantResolutionOf.{u₁} {C : Type u₁} [SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C := HomotopicalAlgebra.CofibrantObject.HoCat.resolutionObj X
+abbrev FunctorialOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [SmallCategory C] [SmallCategory D] (F : C → D) : Prop := Nonempty (CategoryTheory.Functorial F)
+abbrev HasConicalLimitsOf.{u₁, u₂} (V : Type u₁) (C : Type u₂) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalLimits V C
+abbrev HasConicalProductsOf.{u₁, u₂} (V : Type u₁) (C : Type u₂) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalProducts.{0} V C
+abbrev HasConicalTerminalOf.{u₁, u₂} (V : Type u₁) (C : Type u₂) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalTerminal V C
+abbrev HasConicalPullbacksOf.{u₁, u₂} (V : Type u₁) (C : Type u₂) [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalPullbacks V C
+abbrev HasConicalProductFam.{u₁, u₂} {ι : Type} {C : Type u₁} {V : Type u₂} [SmallCategory V] [CategoryTheory.MonoidalCategory V] [SmallCategory C] [CategoryTheory.EnrichedOrdinaryCategory V C] (f : ι → C) : Prop := CategoryTheory.Enriched.HasConicalProduct V f
+abbrev CanonicallyOverClassOn.{u₁} {C : Type u₁} [SmallCategory C] (X Y : C) : Prop := Nonempty (CategoryTheory.CanonicallyOverClass X Y)
+abbrev IsOverTowerOn.{u₁} {C : Type u₁} [SmallCategory C] (X Y S : C) : Prop := ∃ (_ : CategoryTheory.OverClass X S) (_ : CategoryTheory.OverClass Y S) (_ : CategoryTheory.OverClass X Y), CategoryTheory.IsOverTower X Y S
 /-- A universally exact category: every equivalence relation is universally effective (Mathlib `CategoryTheory.IsUniversallyEffectiveEquivalenceRelationCategory`, for all its pairs of objects). -/
 class UniversallyExactCat (C : Type) [SmallCategory C] : Prop where
   out : ∀ R A : C, @CategoryTheory.IsUniversallyEffectiveEquivalenceRelationCategory C _ R A
@@ -4473,7 +4491,7 @@ abbrev ComplexModule (E : Type) [AddCommGroup E] : Type := Module ℂ E
 /-- Powers by the positive natural numbers, as a class of the type. -/
 abbrev PNatPow (M : Type) : Type := Pow M ℕ+
 abbrev xorPermOf {α : Type} [Zero α] [XorOp α] [LawfulXor α] (a : α) : α → α := ⇑(Equiv.xor a)
-abbrev HasConicalLimitsOfShapeOf (C J V : Type) [SmallCategory C] [SmallCategory J] [SmallCategory V] [CategoryTheory.MonoidalCategory V] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalLimitsOfShape J V C
+abbrev HasConicalLimitsOfShapeOf.{u₁, u₂, u₃} (C : Type u₁) (J : Type u₂) (V : Type u₃) [SmallCategory C] [SmallCategory J] [SmallCategory V] [CategoryTheory.MonoidalCategory V] [CategoryTheory.EnrichedOrdinaryCategory V C] : Prop := CategoryTheory.Enriched.HasConicalLimitsOfShape J V C
 /-- The action of a Lie ring on a commutative ring over which it is a module (the anchor of a Lie-Rinehart pair), as a class of the Lie ring over the ring. -/
 abbrev AnchorAction (A L : Type) [CommRing A] [LieRing L] : Type := LieRingModule L A
 /-- (The property `LieRinehartRing A L` is a part of the statement: a relation of types is read from the structures of the types, `Elab.typeRel`.) -/
@@ -4569,8 +4587,8 @@ abbrev GradedBracketFam {ι L κ M : Type} [AddMonoid ι] [LieRing L] [AddAction
 abbrev IsModuleFiltrationFam {ι R ιM M : Type} [AddMonoid ι] [PartialOrder ι] [Ring R] [PartialOrder ιM] [AddAction ι ιM] [AddCommGroup M] [Module R M] (F F_lt : ι → Set R) (G G_lt : ιM → Set M) : Prop := ∃ (𝒜 𝒜' : ι → AddSubmonoid R) (ℳ ℳ' : ιM → AddSubmonoid M) (_ : IsRingFiltration 𝒜 𝒜'), (∀ i, (𝒜 i : Set R) = F i) ∧ (∀ i, (𝒜' i : Set R) = F_lt i) ∧ (∀ j, (ℳ j : Set M) = G j) ∧ (∀ j, (ℳ' j : Set M) = G_lt j) ∧ IsModuleFiltration 𝒜 𝒜' ℳ ℳ'
 abbrev VanishesTriviallyOf {ι M N R : Type} [Fintype ι] [AddCommGroup M] [AddCommGroup N] [CommRing R] [Module R M] [Module R N] (m : ι → M) (n : ι → N) : Prop := TensorProduct.VanishesTrivially R m n
 abbrev IsBilinearMapOf {E F G R : Type} [AddCommGroup E] [AddCommGroup F] [AddCommGroup G] [CommRing R] [Module R E] [Module R F] [Module R G] (f : E → F → G) : Prop := IsBilinearMap R f
-abbrev HasLiftOf {C : Type} [SmallCategory C] {A B X Y : C} (f : A ⟶ X) (i : A ⟶ B) (p : X ⟶ Y) (g : B ⟶ Y) : Prop := ∃ sq : CategoryTheory.CommSq f i p g, sq.HasLift
-abbrev IsVanKampenOf {C : Type} [SmallCategory C] {W X Y Z : C} (f : W ⟶ X) (g : W ⟶ Y) (h : X ⟶ Z) (i : Y ⟶ Z) : Prop := ∃ H : CategoryTheory.IsPushout f g h i, H.IsVanKampen
+abbrev HasLiftOf.{u₁} {C : Type u₁} [SmallCategory C] {A B X Y : C} (f : A ⟶ X) (i : A ⟶ B) (p : X ⟶ Y) (g : B ⟶ Y) : Prop := ∃ sq : CategoryTheory.CommSq f i p g, sq.HasLift
+abbrev IsVanKampenOf.{u₁} {C : Type u₁} [SmallCategory C] {W X Y Z : C} (f : W ⟶ X) (g : W ⟶ Y) (h : X ⟶ Z) (i : Y ⟶ Z) : Prop := ∃ H : CategoryTheory.IsPushout f g h i, H.IsVanKampen
 abbrev slashOf {α G β : Type} [Monoid G] [AddMonoid α] [SlashAction β G α] (k : β) (g : G) (a : α) : α := SlashAction.map k g a
 abbrev boxAdjOf {γ α β : Type} [Pairs α β γ] (G : SimpleGraph α) (H : SimpleGraph β) (p q : γ) : Prop := (SimpleGraph.boxProd G H).Adj (@fstOf γ α β _ p, @sndOf γ α β _ p) (@fstOf γ α β _ q, @sndOf γ α β _ q)
 abbrev gameAddOf {γ α β : Type} [Pairs α β γ] (r : α → α → Prop) (s : β → β → Prop) : γ → γ → Prop := fun p q => Prod.GameAdd r s (@fstOf γ α β _ p, @sndOf γ α β _ p) (@fstOf γ α β _ q, @sndOf γ α β _ q)
@@ -5319,44 +5337,44 @@ noncomputable abbrev ZCommensuratorOf {α : Type} [Group α] (a : Set α) : Set 
 abbrev ZMatrixSpecialUnitaryOf {α ι : Type} [CommRing α] [StarRing α] [Fintype ι] [DecidableEq ι] (A : SqMatrix ι α) : Prop := A ∈ Matrix.specialUnitaryGroup ι α
 /-- The functors from a category `C` to a category `D` of an article: the sort that `Let $F\colon C\to D$
 be a functor.` binds (Mathlib `C ⥤ D`). -/
-abbrev UFunctorOf (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] : Type := CategoryTheory.Functor C D
-abbrev UFunctorObjOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (X : C) : D := F.obj X
-abbrev UFunctorMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {X Y : C} (F : UFunctorOf C D) (f : X ⟶ Y) : F.obj X ⟶ F.obj Y := F.map f
-abbrev UFunctorIdOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.Functor.id C
-abbrev UFunctorCompOf {C D E : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] (G : UFunctorOf D E) (F : UFunctorOf C D) : UFunctorOf C E := CategoryTheory.Functor.comp F G
-abbrev UFullOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Full
-abbrev UFaithfulOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Faithful
-abbrev UFullyFaithfulOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.FullyFaithful
-abbrev UEssSurjOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.EssSurj
-abbrev UIsEquivalenceOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsEquivalence
-abbrev UReflectsIsosOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsIsomorphisms
-abbrev UPreservesMonosOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesMonomorphisms
-abbrev UPreservesEpisOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesEpimorphisms
-abbrev UReflectsMonosOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsMonomorphisms
-abbrev UReflectsEpisOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsEpimorphisms
-abbrev UPreservesZeroOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : UFunctorOf C D) : Prop := F.PreservesZeroMorphisms
-abbrev UAdditiveOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] (F : UFunctorOf C D) : Prop := F.Additive
-abbrev UFinalOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Final
-abbrev UInitialOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Initial
-abbrev UIsLeftAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsLeftAdjoint
-abbrev UIsRightAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsRightAdjoint
-abbrev UHasLimitOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasLimit F
-abbrev UHasColimitOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasColimit F
-abbrev UPreservesFiniteLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteLimits F
-abbrev UPreservesFiniteColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteColimits F
-abbrev UPreservesLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesLimitsOfSize.{0, 0} F
-abbrev UPreservesColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesColimitsOfSize.{0, 0} F
-abbrev UReflectsLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsLimitsOfSize.{0, 0} F
-abbrev UReflectsColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsColimitsOfSize.{0, 0} F
-abbrev UPreservesFiniteProductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteProducts F
-abbrev UPreservesFiniteCoproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteCoproducts F
-abbrev UPreservesFilteredColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFilteredColimitsOfSize.{0, 0} F
-abbrev UReflectsFiniteLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteLimits F
-abbrev UAssociatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y Z : C) := (CategoryTheory.MonoidalCategoryStruct.associator X Y Z).hom
-abbrev ULeftUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) := (CategoryTheory.MonoidalCategoryStruct.leftUnitor X).hom
-abbrev URightUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) := (CategoryTheory.MonoidalCategoryStruct.rightUnitor X).hom
-abbrev UBraidingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X Y : C) := (CategoryTheory.BraidedCategory.braiding X Y).hom
-noncomputable abbrev UProdBraidingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) := (CategoryTheory.Limits.prod.braiding X Y).hom
+abbrev UFunctorOf.{u₁, u₂} (C : Type u₁) (D : Type u₂) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] : Type (max u₁ u₂) := CategoryTheory.Functor C D
+abbrev UFunctorObjOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (X : C) : D := F.obj X
+abbrev UFunctorMapOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {X Y : C} (F : UFunctorOf C D) (f : X ⟶ Y) : F.obj X ⟶ F.obj Y := F.map f
+abbrev UFunctorIdOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.Functor.id C
+abbrev UFunctorCompOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {E : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] (G : UFunctorOf D E) (F : UFunctorOf C D) : UFunctorOf C E := CategoryTheory.Functor.comp F G
+abbrev UFullOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Full
+abbrev UFaithfulOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Faithful
+abbrev UFullyFaithfulOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.FullyFaithful
+abbrev UEssSurjOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.EssSurj
+abbrev UIsEquivalenceOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsEquivalence
+abbrev UReflectsIsosOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsIsomorphisms
+abbrev UPreservesMonosOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesMonomorphisms
+abbrev UPreservesEpisOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesEpimorphisms
+abbrev UReflectsMonosOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsMonomorphisms
+abbrev UReflectsEpisOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsEpimorphisms
+abbrev UPreservesZeroOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : UFunctorOf C D) : Prop := F.PreservesZeroMorphisms
+abbrev UAdditiveOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] (F : UFunctorOf C D) : Prop := F.Additive
+abbrev UFinalOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Final
+abbrev UInitialOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.Initial
+abbrev UIsLeftAdjointOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsLeftAdjoint
+abbrev UIsRightAdjointOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsRightAdjoint
+abbrev UHasLimitOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasLimit F
+abbrev UHasColimitOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasColimit F
+abbrev UPreservesFiniteLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteLimits F
+abbrev UPreservesFiniteColimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteColimits F
+abbrev UPreservesLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesLimitsOfSize.{0, 0} F
+abbrev UPreservesColimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesColimitsOfSize.{0, 0} F
+abbrev UReflectsLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsLimitsOfSize.{0, 0} F
+abbrev UReflectsColimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsColimitsOfSize.{0, 0} F
+abbrev UPreservesFiniteProductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteProducts F
+abbrev UPreservesFiniteCoproductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFiniteCoproducts F
+abbrev UPreservesFilteredColimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesFilteredColimitsOfSize.{0, 0} F
+abbrev UReflectsFiniteLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteLimits F
+abbrev UAssociatorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y Z : C) := (CategoryTheory.MonoidalCategoryStruct.associator X Y Z).hom
+abbrev ULeftUnitorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) := (CategoryTheory.MonoidalCategoryStruct.leftUnitor X).hom
+abbrev URightUnitorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) := (CategoryTheory.MonoidalCategoryStruct.rightUnitor X).hom
+abbrev UBraidingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X Y : C) := (CategoryTheory.BraidedCategory.braiding X Y).hom
+noncomputable abbrev UProdBraidingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) := (CategoryTheory.Limits.prod.braiding X Y).hom
 /-- A category `O` with the objects and the morphisms of a category `C` reversed, given by functors
 to and from Mathlib's `Cᵒᵖ`. The reading binds `C^{\mathrm{op}}` as a type of the article with this
 class (`Doc.newOpposite`), and the translator states it as `Cᵒᵖ` itself (`uop_built`), where the
@@ -5380,24 +5398,24 @@ abbrev UUnopObjOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.Sm
 abbrev UHomOpOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [UOppositeOf C O] {X Y : C} (f : X ⟶ Y) : UOpObjOf (O := O) Y ⟶ UOpObjOf X := (UOppositeOf.ofOp (C := C)).map f.op
 abbrev UHomUnopOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [UOppositeOf C O] {X Y : O} (g : X ⟶ Y) : UUnopObjOf (C := C) Y ⟶ UUnopObjOf X := ((UOppositeOf.toOp (C := C)).map g).unop
 abbrev UFunctorOpOf {Cop Dop C D : Type} [Leanify.Types.SmallCategory Cop] [Leanify.Types.SmallCategory Dop] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [UOppositeOf C Cop] [UOppositeOf D Dop] (F : UFunctorOf C D) : UFunctorOf Cop Dop := CategoryTheory.Functor.comp (UOppositeOf.toOp (C := C)) (CategoryTheory.Functor.comp F.op (UOppositeOf.ofOp (C := D)))
-/-- The functors between two small categories make a small category (Mathlib `Functor.category`): its
-morphisms are the natural transformations. -/
-instance USmallFunctor (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] :
+/-- The functors from a small category make a category of the vocabulary (Mathlib `Functor.category`): its
+morphisms are the natural transformations, in `Type` since the objects of `C` are. -/
+instance USmallFunctor.{u} (C : Type) (D : Type u) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] :
     Leanify.Types.SmallCategory (UFunctorOf C D) where
   toCategory := CategoryTheory.Functor.category
 
 /-- The natural transformations from a functor `F` to a functor `G` (Mathlib `CategoryTheory.NatTrans F G`,
 the morphisms `F ⟶ G` of the functor category): the sort that `Let $\alpha\colon F\to G$ be a natural
 transformation.` binds. -/
-abbrev UNatHomOf (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F G : UFunctorOf C D) : Type :=
+abbrev UNatHomOf.{u₁, u₂} (C : Type u₁) (D : Type u₂) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F G : UFunctorOf C D) : Type u₁ :=
   CategoryTheory.NatTrans F G
 
 
-abbrev UNatAppOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {F G : UFunctorOf C D} (α : F ⟶ G) (X : C) : F.obj X ⟶ G.obj X := α.app X
-abbrev UNatIsIsoOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {F G : UFunctorOf C D} (α : F ⟶ G) : Prop := CategoryTheory.IsIso α
-abbrev UNatIsoRelOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F G : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Iso F G)
-abbrev UAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (G : UFunctorOf D C) : Prop := Nonempty (CategoryTheory.Adjunction F G)
-abbrev UEquivalentCatOf (C D : Type) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] : Prop := Nonempty (CategoryTheory.Equivalence C D)
+abbrev UNatAppOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {F G : UFunctorOf C D} (α : F ⟶ G) (X : C) : F.obj X ⟶ G.obj X := α.app X
+abbrev UNatIsIsoOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {F G : UFunctorOf C D} (α : F ⟶ G) : Prop := CategoryTheory.IsIso α
+abbrev UNatIsoRelOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F G : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Iso F G)
+abbrev UAdjointOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (G : UFunctorOf D C) : Prop := Nonempty (CategoryTheory.Adjunction F G)
+abbrev UEquivalentCatOf.{u₁, u₂} (C : Type u₁) (D : Type u₂) [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] : Prop := Nonempty (CategoryTheory.Equivalence C D)
 abbrev YIsLinearEquivOf {α β γ : Type} [Ring γ] [AddCommGroup α] [Module γ α] [AddCommGroup β] [Module γ β] (f : α → β) : Prop := ∃ e : α ≃ₗ[γ] β, ⇑e = f
 abbrev YIsContinuousLinearEquivOf {α β γ : Type} [Ring γ] [TopologicalSpace α] [AddCommGroup α] [Module γ α] [TopologicalSpace β] [AddCommGroup β] [Module γ β] (f : α → β) : Prop := ∃ e : α ≃L[γ] β, ⇑e = f
 abbrev YIsAddEquivOf {α β : Type} [Add α] [Add β] (f : α → β) : Prop := ∃ e : α ≃+ β, ⇑e = f
@@ -6090,79 +6108,79 @@ a power series; the set only names the ring; at the floor of a real `d`). -/
 noncomputable abbrev SPowerSeriesInvOneSubPowOf {α : Type} [CommRing α] (_ : Set α) (d : ℝ) : PowerSeries α := ↑(PowerSeries.invOneSubPow α ⌊d⌋₊)
 /-- The class of morphisms of a category (Mathlib `MorphismProperty C`) of a set of its morphisms with
 their ends: `f : X ⟶ Y` is in it where `⟨X, Y, f⟩` is in the set. -/
-def UMorphismPropertyOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : CategoryTheory.MorphismProperty C :=
+def UMorphismPropertyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : CategoryTheory.MorphismProperty C :=
   fun X Y f => (⟨X, ⟨Y, f⟩⟩ : Σ X Y : C, X ⟶ Y) ∈ W
 /-- The set of the morphisms with their ends of a class of morphisms of a category. -/
-def USetOfMorphisms {C : Type} [Leanify.Types.SmallCategory C] (P : CategoryTheory.MorphismProperty C) : Set (ArrowsOf C) :=
+def USetOfMorphisms.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (P : CategoryTheory.MorphismProperty C) : Set (ArrowsOf C) :=
   fun a => P a.2.2
-abbrev UIsMultiplicativeOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsMultiplicative
-abbrev URespectsIsoOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).RespectsIso
-abbrev UStableCompOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderComposition
-abbrev UContainsIdOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).ContainsIdentities
-abbrev UStableBaseChangeOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderBaseChange
-abbrev UStableCobaseChangeOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderCobaseChange
-abbrev UStableRetractsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderRetracts
-abbrev UTwoOutOfThreeOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasTwoOutOfThreeProperty
-abbrev ULeftFractionsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasLeftCalculusOfFractions
-abbrev URightFractionsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasRightCalculusOfFractions
-abbrev UMonomorphismsClassOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.monomorphisms C)
-abbrev UEpimorphismsClassOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.epimorphisms C)
-abbrev UIsomorphismsClassOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.isomorphisms C)
-abbrev UMorphIsoClosureOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).isoClosure
-abbrev URlpOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).rlp
-abbrev ULlpOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).llp
-abbrev UIsInvertedByOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := (UMorphismPropertyOf W).IsInvertedBy F
-abbrev UMorphInverseImageOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf D)) (F : UFunctorOf C D) : Set (ArrowsOf C) := USetOfMorphisms ((UMorphismPropertyOf W).inverseImage F)
-abbrev UIsLocalizationOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (L : UFunctorOf C D) (W : Set (ArrowsOf C)) : Prop := L.IsLocalization (UMorphismPropertyOf W)
-abbrev UIsoClosedOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms (fun X => X ∈ A)
-abbrev UObjIsoClosureOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Set C := fun X => CategoryTheory.ObjectProperty.isoClosure (fun X => X ∈ A) X
-abbrev UEssImageOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Set D := fun Y => F.essImage Y
-abbrev UIsSeparatingOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsSeparating (fun X => X ∈ A)
-abbrev UIsCoseparatingOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsCoseparating (fun X => X ∈ A)
-abbrev UIsLimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
+abbrev UIsMultiplicativeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsMultiplicative
+abbrev URespectsIsoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).RespectsIso
+abbrev UStableCompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderComposition
+abbrev UContainsIdOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).ContainsIdentities
+abbrev UStableBaseChangeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderBaseChange
+abbrev UStableCobaseChangeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderCobaseChange
+abbrev UStableRetractsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderRetracts
+abbrev UTwoOutOfThreeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasTwoOutOfThreeProperty
+abbrev ULeftFractionsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasLeftCalculusOfFractions
+abbrev URightFractionsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasRightCalculusOfFractions
+abbrev UMonomorphismsClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.monomorphisms C)
+abbrev UEpimorphismsClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.epimorphisms C)
+abbrev UIsomorphismsClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.isomorphisms C)
+abbrev UMorphIsoClosureOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).isoClosure
+abbrev URlpOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).rlp
+abbrev ULlpOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms (UMorphismPropertyOf W).llp
+abbrev UIsInvertedByOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := (UMorphismPropertyOf W).IsInvertedBy F
+abbrev UMorphInverseImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf D)) (F : UFunctorOf C D) : Set (ArrowsOf C) := USetOfMorphisms ((UMorphismPropertyOf W).inverseImage F)
+abbrev UIsLocalizationOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (L : UFunctorOf C D) (W : Set (ArrowsOf C)) : Prop := L.IsLocalization (UMorphismPropertyOf W)
+abbrev UIsoClosedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderIsomorphisms (fun X => X ∈ A)
+abbrev UObjIsoClosureOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Set C := fun X => CategoryTheory.ObjectProperty.isoClosure (fun X => X ∈ A) X
+abbrev UEssImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Set D := fun Y => F.essImage Y
+abbrev UIsSeparatingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsSeparating (fun X => X ∈ A)
+abbrev UIsCoseparatingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsCoseparating (fun X => X ∈ A)
+abbrev UIsLimitPointOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
   ∃ c : CategoryTheory.Limits.Cone F, c.pt = L ∧ Nonempty (CategoryTheory.Limits.IsLimit c)
-abbrev UIsColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
+abbrev UIsColimitPointOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
   ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ Nonempty (CategoryTheory.Limits.IsColimit c)
-abbrev UIsEqualizerOf {C : Type} [Leanify.Types.SmallCategory C] {E X Y : C} (e : E ⟶ X) (f g : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp e f = CategoryTheory.CategoryStruct.comp e g, Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.Fork.ofι e w))
-abbrev UIsCoequalizerOf {C : Type} [Leanify.Types.SmallCategory C] {X Y Q : C} (c : Y ⟶ Q) (f g : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f c = CategoryTheory.CategoryStruct.comp g c, Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.Cofork.ofπ c w))
-abbrev UIsKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K X Y : C} (k : K ⟶ X) (f : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp k f = 0, Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.KernelFork.ofι k w))
-abbrev UIsCokernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Q : C} (c : Y ⟶ Q) (f : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f c = 0, Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.CokernelCofork.ofπ c w))
-abbrev ZFunctorMonoidalOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.Monoidal
-abbrev ZFunctorLaxMonoidalOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.LaxMonoidal
-abbrev ZFunctorOplaxMonoidalOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.OplaxMonoidal
-abbrev ZFunctorBraidedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] [CategoryTheory.BraidedCategory C] [CategoryTheory.BraidedCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.Braided
-abbrev ZFunctorLaxBraidedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] [CategoryTheory.BraidedCategory C] [CategoryTheory.BraidedCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.LaxBraided
-abbrev ZReflectiveOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Reflective F)
-abbrev ZCoreflectiveOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Coreflective F)
-abbrev ZMonadicRightAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.MonadicRightAdjoint F)
-abbrev ZComonadicLeftAdjointOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.ComonadicLeftAdjoint F)
-abbrev ZCreatesLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesLimits F)
-abbrev ZCreatesColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesColimits F)
-abbrev ZCreatesFiniteLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteLimits F)
-abbrev ZCreatesFiniteColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteColimits F)
-abbrev ZCreatesFiniteProductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteProducts F)
-abbrev ZReflectsFiniteColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteColimits F
-abbrev ZFunctorIsDenseOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsDense
-abbrev ZRepresentablyFlatOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.RepresentablyFlat F
-abbrev ZRepresentablyCoflatOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.RepresentablyCoflat F
-abbrev ZPreservesEffectiveEpisOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesEffectiveEpis
-abbrev ZPreservesHomologyOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, F.PreservesHomology
-abbrev ZHasWeakLimitOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasWeakLimit F
-abbrev ZIsEventuallyConstantToOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (j : C) : Prop := F.IsEventuallyConstantTo j
-abbrev ZIsEventuallyConstantFromOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (j : C) : Prop := F.IsEventuallyConstantFrom j
-abbrev ZShiftFunctorOf {C A : Type} [Leanify.Types.SmallCategory C] [AddMonoid A] [Leanify.Types.HasShiftBy A C] (a : A) : UFunctorOf C C := CategoryTheory.shiftFunctor C a
-abbrev ZPreservesLimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesLimit K F
-abbrev ZPreservesColimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesColimit K F
-abbrev ZReflectsLimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsLimit K F
-abbrev ZReflectsColimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsColimit K F
-abbrev ZCreatesLimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesLimit K F)
-abbrev ZCreatesColimitOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesColimit K F)
-abbrev ZHasLeftKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasLeftKanExtension K F
-abbrev ZHasRightKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasRightKanExtension K F
-abbrev ZHasPointwiseLeftKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseLeftKanExtension K F
-abbrev ZHasPointwiseRightKanExtensionOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseRightKanExtension K F
-abbrev ZFunctorCommShiftOf {C D A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [AddMonoid A] [Leanify.Types.HasShiftBy A C] [Leanify.Types.HasShiftBy A D] (_ : Set A) (F : UFunctorOf C D) : Prop := Nonempty (F.CommShift A)
-abbrev ZFunctorLinearOf {C D A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Semiring A] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Linear A C] [CategoryTheory.Linear A D] (_ : Set A) (F : UFunctorOf C D) : Prop := ∃ _ : F.Additive, CategoryTheory.Functor.Linear A F
+abbrev UIsEqualizerOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {E X Y : C} (e : E ⟶ X) (f g : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp e f = CategoryTheory.CategoryStruct.comp e g, Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.Fork.ofι e w))
+abbrev UIsCoequalizerOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y Q : C} (c : Y ⟶ Q) (f g : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f c = CategoryTheory.CategoryStruct.comp g c, Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.Cofork.ofπ c w))
+abbrev UIsKernelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K X Y : C} (k : K ⟶ X) (f : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp k f = 0, Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.KernelFork.ofι k w))
+abbrev UIsCokernelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Q : C} (c : Y ⟶ Q) (f : X ⟶ Y) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f c = 0, Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.CokernelCofork.ofπ c w))
+abbrev ZFunctorMonoidalOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.Monoidal
+abbrev ZFunctorLaxMonoidalOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.LaxMonoidal
+abbrev ZFunctorOplaxMonoidalOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.OplaxMonoidal
+abbrev ZFunctorBraidedOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] [CategoryTheory.BraidedCategory C] [CategoryTheory.BraidedCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.Braided
+abbrev ZFunctorLaxBraidedOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalCategory D] [CategoryTheory.BraidedCategory C] [CategoryTheory.BraidedCategory D] (F : UFunctorOf C D) : Prop := Nonempty F.LaxBraided
+abbrev ZReflectiveOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Reflective F)
+abbrev ZCoreflectiveOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Coreflective F)
+abbrev ZMonadicRightAdjointOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.MonadicRightAdjoint F)
+abbrev ZComonadicLeftAdjointOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.ComonadicLeftAdjoint F)
+abbrev ZCreatesLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesLimits F)
+abbrev ZCreatesColimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesColimits F)
+abbrev ZCreatesFiniteLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteLimits F)
+abbrev ZCreatesFiniteColimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteColimits F)
+abbrev ZCreatesFiniteProductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteProducts F)
+abbrev ZReflectsFiniteColimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteColimits F
+abbrev ZFunctorIsDenseOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsDense
+abbrev ZRepresentablyFlatOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.RepresentablyFlat F
+abbrev ZRepresentablyCoflatOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.RepresentablyCoflat F
+abbrev ZPreservesEffectiveEpisOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesEffectiveEpis
+abbrev ZPreservesHomologyOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, F.PreservesHomology
+abbrev ZHasWeakLimitOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.HasWeakLimit F
+abbrev ZIsEventuallyConstantToOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (j : C) : Prop := F.IsEventuallyConstantTo j
+abbrev ZIsEventuallyConstantFromOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (j : C) : Prop := F.IsEventuallyConstantFrom j
+abbrev ZShiftFunctorOf.{u₁} {C : Type u₁} {A : Type} [Leanify.Types.SmallCategory C] [AddMonoid A] [Leanify.Types.HasShiftBy A C] (a : A) : UFunctorOf C C := CategoryTheory.shiftFunctor C a
+abbrev ZPreservesLimitOf.{u₁, u₂, u₃} {J : Type u₁} {C : Type u₂} {D : Type u₃} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesLimit K F
+abbrev ZPreservesColimitOf.{u₁, u₂, u₃} {J : Type u₁} {C : Type u₂} {D : Type u₃} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesColimit K F
+abbrev ZReflectsLimitOf.{u₁, u₂, u₃} {J : Type u₁} {C : Type u₂} {D : Type u₃} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsLimit K F
+abbrev ZReflectsColimitOf.{u₁, u₂, u₃} {J : Type u₁} {C : Type u₂} {D : Type u₃} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsColimit K F
+abbrev ZCreatesLimitOf.{u₁, u₂, u₃} {J : Type u₁} {C : Type u₂} {D : Type u₃} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesLimit K F)
+abbrev ZCreatesColimitOf.{u₁, u₂, u₃} {J : Type u₁} {C : Type u₂} {D : Type u₃} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : UFunctorOf J C) (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.CreatesColimit K F)
+abbrev ZHasLeftKanExtensionOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {J : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasLeftKanExtension K F
+abbrev ZHasRightKanExtensionOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {J : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasRightKanExtension K F
+abbrev ZHasPointwiseLeftKanExtensionOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {J : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseLeftKanExtension K F
+abbrev ZHasPointwiseRightKanExtensionOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {J : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseRightKanExtension K F
+abbrev ZFunctorCommShiftOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} {A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [AddMonoid A] [Leanify.Types.HasShiftBy A C] [Leanify.Types.HasShiftBy A D] (_ : Set A) (F : UFunctorOf C D) : Prop := Nonempty (F.CommShift A)
+abbrev ZFunctorLinearOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} {A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Semiring A] [CategoryTheory.Preadditive C] [CategoryTheory.Preadditive D] [CategoryTheory.Linear A C] [CategoryTheory.Linear A D] (_ : Set A) (F : UFunctorOf C D) : Prop := ∃ _ : F.Additive, CategoryTheory.Functor.Linear A F
 noncomputable abbrev XIdealAbsNormOf {S : Type} [CommRing S] [IsDedekindDomain S] [Infinite S] (I : Set S) : ℝ :=
   ((Ideal.absNorm (Ideal.span I) : ℕ) : ℝ)
 abbrev XIsPRadicalOf {R S : Type} [CommRing R] [CommRing S] (p : ℝ) (f : R → S) : Prop :=
@@ -6188,77 +6206,77 @@ abbrev XIsUniformizerOf {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G]
 abbrev XValuationRankLeOneOf {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G] (f : R → G) : Prop := ∃ ψ : Valuation R G, ⇑ψ = f ∧ Nonempty ψ.RankLeOne
 abbrev XAbsValueIsEuclideanOf {R : Type} [EuclideanDomain R] (v : R → ℝ) : Prop :=
   ∃ ψ : AbsoluteValue R ℝ, ⇑ψ = v ∧ ψ.IsEuclidean
-noncomputable abbrev YPullbackOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : C := CategoryTheory.Limits.pullback f g
-noncomputable abbrev YPushoutOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : C := CategoryTheory.Limits.pushout f g
-noncomputable abbrev YKernelObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.kernel f
-noncomputable abbrev YCokernelObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.cokernel f
-noncomputable abbrev YImageObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.image f
-noncomputable abbrev YEqualizerObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] {X Y : C} (f g : X ⟶ Y) : C := CategoryTheory.Limits.equalizer f g
-noncomputable abbrev YCoequalizerObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] {X Y : C} (f g : X ⟶ Y) : C := CategoryTheory.Limits.coequalizer f g
-noncomputable abbrev YAbelianImageOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Abelian.image f
-noncomputable abbrev YAbelianCoimageOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Abelian.coimage f
-noncomputable abbrev YPullbackDiagonalObjOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.pullback.diagonalObj f
-noncomputable abbrev YPullbackFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.pullback f g ⟶ X := CategoryTheory.Limits.pullback.fst f g
-noncomputable abbrev YPullbackSndOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.pullback f g ⟶ Y := CategoryTheory.Limits.pullback.snd f g
-noncomputable abbrev YPushoutInlOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Y ⟶ CategoryTheory.Limits.pushout f g := CategoryTheory.Limits.pushout.inl f g
-noncomputable abbrev YPushoutInrOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Z ⟶ CategoryTheory.Limits.pushout f g := CategoryTheory.Limits.pushout.inr f g
-noncomputable abbrev YKernelIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.kernel f ⟶ X := CategoryTheory.Limits.kernel.ι f
-noncomputable abbrev YCokernelPiOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y : C} (f : X ⟶ Y) : Y ⟶ CategoryTheory.Limits.cokernel f := CategoryTheory.Limits.cokernel.π f
-noncomputable abbrev YImageIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.image f ⟶ Y := CategoryTheory.Limits.image.ι f
-noncomputable abbrev YFactorThruImageOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Limits.image f := CategoryTheory.Limits.factorThruImage f
-noncomputable abbrev YEqualizerIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] {X Y : C} (f g : X ⟶ Y) : CategoryTheory.Limits.equalizer f g ⟶ X := CategoryTheory.Limits.equalizer.ι f g
-noncomputable abbrev YCoequalizerPiOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] {X Y : C} (f g : X ⟶ Y) : Y ⟶ CategoryTheory.Limits.coequalizer f g := CategoryTheory.Limits.coequalizer.π f g
-noncomputable abbrev YPullbackDiagonalOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Limits.pullback f f := CategoryTheory.Limits.pullback.diagonal f
-noncomputable abbrev YProdLiftOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] {W X Y : C} (f : W ⟶ X) (g : W ⟶ Y) : W ⟶ CategoryTheory.Limits.prod X Y := CategoryTheory.Limits.prod.lift f g
-noncomputable abbrev YCoprodDescOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] {W X Y : C} (f : X ⟶ W) (g : Y ⟶ W) : CategoryTheory.Limits.coprod X Y ⟶ W := CategoryTheory.Limits.coprod.desc f g
-noncomputable abbrev YProdMapOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.prod W X ⟶ CategoryTheory.Limits.prod Y Z := CategoryTheory.Limits.prod.map f g
-noncomputable abbrev YCoprodMapOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.coprod W X ⟶ CategoryTheory.Limits.coprod Y Z := CategoryTheory.Limits.coprod.map f g
-noncomputable abbrev YBiprodLiftOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y : C} (f : W ⟶ X) (g : W ⟶ Y) : W ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.lift f g
-noncomputable abbrev YBiprodDescOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y : C} (f : X ⟶ W) (g : Y ⟶ W) : CategoryTheory.Limits.biprod X Y ⟶ W := CategoryTheory.Limits.biprod.desc f g
-noncomputable abbrev YBiprodMapOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.biprod W X ⟶ CategoryTheory.Limits.biprod Y Z := CategoryTheory.Limits.biprod.map f g
-noncomputable abbrev YWhiskerLeftOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {Y₁ Y₂ : C} (f : Y₁ ⟶ Y₂) (X : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₁ ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₂ := CategoryTheory.MonoidalCategoryStruct.whiskerLeft X f
-noncomputable abbrev YWhiskerRightOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {X₁ X₂ : C} (f : X₁ ⟶ X₂) (Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ Y ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X₂ Y := CategoryTheory.MonoidalCategoryStruct.whiskerRight f Y
-noncomputable abbrev YTensorHomOf {C : Type} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {X₁ Y₁ X₂ Y₂ : C} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) : CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ X₂ ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj Y₁ Y₂ := CategoryTheory.MonoidalCategoryStruct.tensorHom f g
-noncomputable abbrev YCartesianLiftOf {C : Type} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {T X Y : C} (f : T ⟶ X) (g : T ⟶ Y) : T ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X Y := CategoryTheory.CartesianMonoidalCategory.lift f g
-noncomputable abbrev YProdFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : CategoryTheory.Limits.prod X Y ⟶ X := CategoryTheory.Limits.prod.fst
-noncomputable abbrev YProdSndOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : CategoryTheory.Limits.prod X Y ⟶ Y := CategoryTheory.Limits.prod.snd
-noncomputable abbrev YCoprodInlOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : X ⟶ CategoryTheory.Limits.coprod X Y := CategoryTheory.Limits.coprod.inl
-noncomputable abbrev YCoprodInrOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : Y ⟶ CategoryTheory.Limits.coprod X Y := CategoryTheory.Limits.coprod.inr
-noncomputable abbrev YBiprodInlOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : X ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.inl
-noncomputable abbrev YBiprodInrOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : Y ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.inr
-noncomputable abbrev YBiprodFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : CategoryTheory.Limits.biprod X Y ⟶ X := CategoryTheory.Limits.biprod.fst
-noncomputable abbrev YBiprodSndOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : CategoryTheory.Limits.biprod X Y ⟶ Y := CategoryTheory.Limits.biprod.snd
-noncomputable abbrev YTerminalFromOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasTerminal C] (X : C) : X ⟶ CategoryTheory.Limits.terminal C := CategoryTheory.Limits.terminal.from X
-noncomputable abbrev YInitialToOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasInitial C] (X : C) : CategoryTheory.Limits.initial C ⟶ X := CategoryTheory.Limits.initial.to X
-noncomputable abbrev YProdDiagOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X : C) : X ⟶ CategoryTheory.Limits.prod X X := CategoryTheory.Limits.diag X
-noncomputable abbrev YTensorFstOf {C : Type} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y ⟶ X := CategoryTheory.SemiCartesianMonoidalCategory.fst X Y
-noncomputable abbrev YTensorSndOf {C : Type} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y ⟶ Y := CategoryTheory.SemiCartesianMonoidalCategory.snd X Y
-noncomputable abbrev YToUnitOf {C : Type} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X : C) : X ⟶ CategoryTheory.MonoidalCategoryStruct.tensorUnit C := CategoryTheory.SemiCartesianMonoidalCategory.toUnit X
+noncomputable abbrev YPullbackOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : C := CategoryTheory.Limits.pullback f g
+noncomputable abbrev YPushoutOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : C := CategoryTheory.Limits.pushout f g
+noncomputable abbrev YKernelObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.kernel f
+noncomputable abbrev YCokernelObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.cokernel f
+noncomputable abbrev YImageObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.image f
+noncomputable abbrev YEqualizerObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] {X Y : C} (f g : X ⟶ Y) : C := CategoryTheory.Limits.equalizer f g
+noncomputable abbrev YCoequalizerObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] {X Y : C} (f g : X ⟶ Y) : C := CategoryTheory.Limits.coequalizer f g
+noncomputable abbrev YAbelianImageOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Abelian.image f
+noncomputable abbrev YAbelianCoimageOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Abelian.coimage f
+noncomputable abbrev YPullbackDiagonalObjOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.pullback.diagonalObj f
+noncomputable abbrev YPullbackFstOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.pullback f g ⟶ X := CategoryTheory.Limits.pullback.fst f g
+noncomputable abbrev YPullbackSndOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.pullback f g ⟶ Y := CategoryTheory.Limits.pullback.snd f g
+noncomputable abbrev YPushoutInlOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Y ⟶ CategoryTheory.Limits.pushout f g := CategoryTheory.Limits.pushout.inl f g
+noncomputable abbrev YPushoutInrOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Z ⟶ CategoryTheory.Limits.pushout f g := CategoryTheory.Limits.pushout.inr f g
+noncomputable abbrev YKernelIotaOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.kernel f ⟶ X := CategoryTheory.Limits.kernel.ι f
+noncomputable abbrev YCokernelPiOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y : C} (f : X ⟶ Y) : Y ⟶ CategoryTheory.Limits.cokernel f := CategoryTheory.Limits.cokernel.π f
+noncomputable abbrev YImageIotaOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.image f ⟶ Y := CategoryTheory.Limits.image.ι f
+noncomputable abbrev YFactorThruImageOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Limits.image f := CategoryTheory.Limits.factorThruImage f
+noncomputable abbrev YEqualizerIotaOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] {X Y : C} (f g : X ⟶ Y) : CategoryTheory.Limits.equalizer f g ⟶ X := CategoryTheory.Limits.equalizer.ι f g
+noncomputable abbrev YCoequalizerPiOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] {X Y : C} (f g : X ⟶ Y) : Y ⟶ CategoryTheory.Limits.coequalizer f g := CategoryTheory.Limits.coequalizer.π f g
+noncomputable abbrev YPullbackDiagonalOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Limits.pullback f f := CategoryTheory.Limits.pullback.diagonal f
+noncomputable abbrev YProdLiftOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] {W X Y : C} (f : W ⟶ X) (g : W ⟶ Y) : W ⟶ CategoryTheory.Limits.prod X Y := CategoryTheory.Limits.prod.lift f g
+noncomputable abbrev YCoprodDescOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] {W X Y : C} (f : X ⟶ W) (g : Y ⟶ W) : CategoryTheory.Limits.coprod X Y ⟶ W := CategoryTheory.Limits.coprod.desc f g
+noncomputable abbrev YProdMapOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.prod W X ⟶ CategoryTheory.Limits.prod Y Z := CategoryTheory.Limits.prod.map f g
+noncomputable abbrev YCoprodMapOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.coprod W X ⟶ CategoryTheory.Limits.coprod Y Z := CategoryTheory.Limits.coprod.map f g
+noncomputable abbrev YBiprodLiftOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y : C} (f : W ⟶ X) (g : W ⟶ Y) : W ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.lift f g
+noncomputable abbrev YBiprodDescOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y : C} (f : X ⟶ W) (g : Y ⟶ W) : CategoryTheory.Limits.biprod X Y ⟶ W := CategoryTheory.Limits.biprod.desc f g
+noncomputable abbrev YBiprodMapOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] {W X Y Z : C} (f : W ⟶ Y) (g : X ⟶ Z) : CategoryTheory.Limits.biprod W X ⟶ CategoryTheory.Limits.biprod Y Z := CategoryTheory.Limits.biprod.map f g
+noncomputable abbrev YWhiskerLeftOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {Y₁ Y₂ : C} (f : Y₁ ⟶ Y₂) (X : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₁ ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₂ := CategoryTheory.MonoidalCategoryStruct.whiskerLeft X f
+noncomputable abbrev YWhiskerRightOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {X₁ X₂ : C} (f : X₁ ⟶ X₂) (Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ Y ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X₂ Y := CategoryTheory.MonoidalCategoryStruct.whiskerRight f Y
+noncomputable abbrev YTensorHomOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.MonoidalCategory C] {X₁ Y₁ X₂ Y₂ : C} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₂) : CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ X₂ ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj Y₁ Y₂ := CategoryTheory.MonoidalCategoryStruct.tensorHom f g
+noncomputable abbrev YCartesianLiftOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {T X Y : C} (f : T ⟶ X) (g : T ⟶ Y) : T ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X Y := CategoryTheory.CartesianMonoidalCategory.lift f g
+noncomputable abbrev YProdFstOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : CategoryTheory.Limits.prod X Y ⟶ X := CategoryTheory.Limits.prod.fst
+noncomputable abbrev YProdSndOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : CategoryTheory.Limits.prod X Y ⟶ Y := CategoryTheory.Limits.prod.snd
+noncomputable abbrev YCoprodInlOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : X ⟶ CategoryTheory.Limits.coprod X Y := CategoryTheory.Limits.coprod.inl
+noncomputable abbrev YCoprodInrOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : Y ⟶ CategoryTheory.Limits.coprod X Y := CategoryTheory.Limits.coprod.inr
+noncomputable abbrev YBiprodInlOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : X ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.inl
+noncomputable abbrev YBiprodInrOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : Y ⟶ CategoryTheory.Limits.biprod X Y := CategoryTheory.Limits.biprod.inr
+noncomputable abbrev YBiprodFstOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : CategoryTheory.Limits.biprod X Y ⟶ X := CategoryTheory.Limits.biprod.fst
+noncomputable abbrev YBiprodSndOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) : CategoryTheory.Limits.biprod X Y ⟶ Y := CategoryTheory.Limits.biprod.snd
+noncomputable abbrev YTerminalFromOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasTerminal C] (X : C) : X ⟶ CategoryTheory.Limits.terminal C := CategoryTheory.Limits.terminal.from X
+noncomputable abbrev YInitialToOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasInitial C] (X : C) : CategoryTheory.Limits.initial C ⟶ X := CategoryTheory.Limits.initial.to X
+noncomputable abbrev YProdDiagOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X : C) : X ⟶ CategoryTheory.Limits.prod X X := CategoryTheory.Limits.diag X
+noncomputable abbrev YTensorFstOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y ⟶ X := CategoryTheory.SemiCartesianMonoidalCategory.fst X Y
+noncomputable abbrev YTensorSndOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X Y : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y ⟶ Y := CategoryTheory.SemiCartesianMonoidalCategory.snd X Y
+noncomputable abbrev YToUnitOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.SemiCartesianMonoidalCategory C] (X : C) : X ⟶ CategoryTheory.MonoidalCategoryStruct.tensorUnit C := CategoryTheory.SemiCartesianMonoidalCategory.toUnit X
 abbrev YGroupoidInvOf {C : Type} [SmallGroupoid C] {X Y : C} (f : X ⟶ Y) : Y ⟶ X := CategoryTheory.Groupoid.inv f
 noncomputable abbrev YSigmaIotaOf {ι C : Type} [SmallCategory C] [HasCoproductsOf C] (F : ι → C) (i : ι) : F i ⟶ CategoryTheory.Limits.sigmaObj F := CategoryTheory.Limits.Sigma.ι F i
 noncomputable abbrev YPiPiOf {ι C : Type} [SmallCategory C] [HasProductsOf C] (F : ι → C) (i : ι) : CategoryTheory.Limits.piObj F ⟶ F i := CategoryTheory.Limits.Pi.π F i
-abbrev YHasPullbackOf {C : Type} [SmallCategory C]  {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.Limits.HasPullback f g
-abbrev YHasPushoutOf {C : Type} [SmallCategory C]  {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Prop := CategoryTheory.Limits.HasPushout f g
-abbrev YHasKernelOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasKernel f
-abbrev YHasCokernelOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasCokernel f
-abbrev YHasImageOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasImage f
-abbrev YHasEqualizerOf {C : Type} [SmallCategory C]  {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.Limits.HasEqualizer f g
-abbrev YHasCoequalizerOf {C : Type} [SmallCategory C]  {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.Limits.HasCoequalizer f g
-abbrev YIsPullbackOf {C : Type} [SmallCategory C]  {P X Y Z : C} (h : P ⟶ X) (k : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.IsPullback h k f g
-abbrev YIsPushoutOf {C : Type} [SmallCategory C]  {X Y Z P : C} (h : Y ⟶ P) (i : Z ⟶ P) (f : X ⟶ Y) (g : X ⟶ Z) : Prop := CategoryTheory.IsPushout f g h i
-abbrev YIsSplitEpiOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsSplitEpi f
-abbrev YIsSplitMonoOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsSplitMono f
-abbrev YIsRegularEpiOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsRegularEpi f
-abbrev YIsRegularMonoOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsRegularMono f
-abbrev YStrongEpiOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.StrongEpi f
-abbrev YEffectiveEpiOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.EffectiveEpi f
-abbrev YWeakEquivalenceOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.WeakEquivalence f
-abbrev YFibrationOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.Fibration f
-abbrev YCofibrationOf {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.Cofibration f
-abbrev YHasLiftingPropertyOf {C : Type} [SmallCategory C]  {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y) : Prop := CategoryTheory.HasLiftingProperty i p
-abbrev YIsKernelPairOf {C : Type} [SmallCategory C]  {R X Y : C} (a b : R ⟶ X) (f : X ⟶ Y) : Prop := CategoryTheory.IsKernelPair f a b
-abbrev YIsReflexivePairOf {C : Type} [SmallCategory C]  {A B : C} (f g : A ⟶ B) : Prop := CategoryTheory.IsReflexivePair f g
-abbrev YHasPullbacksAlongOf {C : Type} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasPullbacksAlong f
+abbrev YHasPullbackOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.Limits.HasPullback f g
+abbrev YHasPushoutOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) : Prop := CategoryTheory.Limits.HasPushout f g
+abbrev YHasKernelOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasKernel f
+abbrev YHasCokernelOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasCokernel f
+abbrev YHasImageOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasImage f
+abbrev YHasEqualizerOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.Limits.HasEqualizer f g
+abbrev YHasCoequalizerOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.Limits.HasCoequalizer f g
+abbrev YIsPullbackOf.{u₁} {C : Type u₁} [SmallCategory C]  {P X Y Z : C} (h : P ⟶ X) (k : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.IsPullback h k f g
+abbrev YIsPushoutOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y Z P : C} (h : Y ⟶ P) (i : Z ⟶ P) (f : X ⟶ Y) (g : X ⟶ Z) : Prop := CategoryTheory.IsPushout f g h i
+abbrev YIsSplitEpiOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsSplitEpi f
+abbrev YIsSplitMonoOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsSplitMono f
+abbrev YIsRegularEpiOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsRegularEpi f
+abbrev YIsRegularMonoOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.IsRegularMono f
+abbrev YStrongEpiOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.StrongEpi f
+abbrev YEffectiveEpiOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.EffectiveEpi f
+abbrev YWeakEquivalenceOf.{u₁} {C : Type u₁} [SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.WeakEquivalence f
+abbrev YFibrationOf.{u₁} {C : Type u₁} [SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.Fibration f
+abbrev YCofibrationOf.{u₁} {C : Type u₁} [SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] {X Y : C} (f : X ⟶ Y) : Prop := HomotopicalAlgebra.Cofibration f
+abbrev YHasLiftingPropertyOf.{u₁} {C : Type u₁} [SmallCategory C]  {A B X Y : C} (i : A ⟶ B) (p : X ⟶ Y) : Prop := CategoryTheory.HasLiftingProperty i p
+abbrev YIsKernelPairOf.{u₁} {C : Type u₁} [SmallCategory C]  {R X Y : C} (a b : R ⟶ X) (f : X ⟶ Y) : Prop := CategoryTheory.IsKernelPair f a b
+abbrev YIsReflexivePairOf.{u₁} {C : Type u₁} [SmallCategory C]  {A B : C} (f g : A ⟶ B) : Prop := CategoryTheory.IsReflexivePair f g
+abbrev YHasPullbacksAlongOf.{u₁} {C : Type u₁} [SmallCategory C]  {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasPullbacksAlong f
 abbrev YSigmaFiniteOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.SigmaFinite μ
 abbrev YSFiniteOf {α : Type} [MeasurableSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.SFinite μ
 abbrev YIsLocallyFiniteMeasureOf {α : Type} [MeasurableSpace α] [TopologicalSpace α] (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.IsLocallyFiniteMeasure μ
@@ -6309,27 +6327,27 @@ abbrev YErgodicOf {α : Type} [MeasurableSpace α] (f : α → α) (μ : Measure
 abbrev YHasFiniteIntegralOf {α E : Type} [MeasurableSpace α] [NormedAddCommGroup E] (f : α → E) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.HasFiniteIntegral f μ
 abbrev YLocallyIntegrableOf {α E : Type} [MeasurableSpace α] [TopologicalSpace α] [NormedAddCommGroup E] (f : α → E) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.LocallyIntegrable f μ
 abbrev YLocallyIntegrableOnOf {α E : Type} [MeasurableSpace α] [TopologicalSpace α] [NormedAddCommGroup E] (f : α → E) (s : Set α) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.LocallyIntegrableOn f s μ
-abbrev ZCreatesFiniteCoproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteCoproducts F)
-abbrev ZReflectsFiniteProductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteProducts F
-abbrev ZReflectsFiniteCoproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteCoproducts F
-abbrev ZReflectsEffectiveEpisOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsEffectiveEpis
-abbrev ZPreservesFiniteEffectiveEpiFamiliesOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesFiniteEffectiveEpiFamilies
-abbrev ZReflectsFiniteEffectiveEpiFamiliesOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsFiniteEffectiveEpiFamilies
-abbrev ZPreservesProjectiveObjectsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesProjectiveObjects
-abbrev ZPreservesInjectiveObjectsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesInjectiveObjects
-abbrev ZFunctorIsIsoOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsIso
-abbrev ZExponentialIdealOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.CartesianMonoidalCategory D] [CategoryTheory.MonoidalClosed D] (F : UFunctorOf C D) : Prop := CategoryTheory.ExponentialIdeal F
-abbrev ZPreservesBinaryBiproductOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (X Y : C) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBinaryBiproduct X Y F
-abbrev ZPreservesBiproductOf {J C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (f : J → C) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBiproduct f F
-abbrev ZHasPointwiseLeftKanExtensionAtOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (Y : J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseLeftKanExtensionAt K F Y
-abbrev ZHasPointwiseRightKanExtensionAtOf {C D J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (Y : J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseRightKanExtensionAt K F Y
-abbrev ZTensorLeftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorLeft X
-abbrev ZTensorRightOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorRight X
-abbrev ZTensorUnitLeftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorUnitLeft C
-abbrev ZTensorUnitRightOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorUnitRight C
-abbrev UExactBeforeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+abbrev ZCreatesFiniteCoproductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := Nonempty (CategoryTheory.Limits.CreatesFiniteCoproducts F)
+abbrev ZReflectsFiniteProductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteProducts F
+abbrev ZReflectsFiniteCoproductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFiniteCoproducts F
+abbrev ZReflectsEffectiveEpisOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsEffectiveEpis
+abbrev ZPreservesFiniteEffectiveEpiFamiliesOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesFiniteEffectiveEpiFamilies
+abbrev ZReflectsFiniteEffectiveEpiFamiliesOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.ReflectsFiniteEffectiveEpiFamilies
+abbrev ZPreservesProjectiveObjectsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesProjectiveObjects
+abbrev ZPreservesInjectiveObjectsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.PreservesInjectiveObjects
+abbrev ZFunctorIsIsoOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsIso
+abbrev ZExponentialIdealOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.CartesianMonoidalCategory D] [CategoryTheory.MonoidalClosed D] (F : UFunctorOf C D) : Prop := CategoryTheory.ExponentialIdeal F
+abbrev ZPreservesBinaryBiproductOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (X Y : C) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBinaryBiproduct X Y F
+abbrev ZPreservesBiproductOf.{u₁, u₂} {J : Type} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (f : J → C) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBiproduct f F
+abbrev ZHasPointwiseLeftKanExtensionAtOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {J : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (Y : J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseLeftKanExtensionAt K F Y
+abbrev ZHasPointwiseRightKanExtensionAtOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {J : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] (K : UFunctorOf C J) (Y : J) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.HasPointwiseRightKanExtensionAt K F Y
+abbrev ZTensorLeftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorLeft X
+abbrev ZTensorRightOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorRight X
+abbrev ZTensorUnitLeftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorUnitLeft C
+abbrev ZTensorUnitRightOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (_ : Set C) : UFunctorOf C C := CategoryTheory.MonoidalCategory.tensorUnitRight C
+abbrev UExactBeforeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
   ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).Exact
-abbrev UShortExactBeforeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
+abbrev UShortExactBeforeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
   ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).ShortExact
 open Classical in
 /-- The family device (batch T): the value `G B` at the basis `B` whose vectors are the family `v`, and `d` where `v`
@@ -6436,12 +6454,12 @@ abbrev TIsImageOpenPartialHomeomorphOf {X Y : Type} [TopologicalSpace X] [Topolo
   ∃ e : OpenPartialHomeomorph X Y, ⇑e = f ∧ e.source = u ∧ e.target = v ∧ e.IsImage s t
 /-- The cochain complexes of a category with zero morphisms, indexed by the integers (Mathlib `CochainComplex C ℤ`,
 `HomologicalComplex C (ComplexShape.up ℤ)`): the sort that `Let $K$ be a cochain complex in $C$.` binds. -/
-abbrev UCochainComplexOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Type :=
+abbrev UCochainComplexOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Type u₁ :=
   CochainComplex C ℤ
-noncomputable abbrev UCochainObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C := K.X ⌊n⌋
-noncomputable abbrev UCochainDiffOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : K.X ⌊n⌋ ⟶ K.X ⌊n + 1⌋ := K.d ⌊n⌋ ⌊n + 1⌋
-abbrev UCochainExactAtOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.ExactAt ⌊n⌋
-abbrev UCochainAcyclicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) : Prop := K.Acyclic
+noncomputable abbrev UCochainObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C := K.X ⌊n⌋
+noncomputable abbrev UCochainDiffOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : K.X ⌊n⌋ ⟶ K.X ⌊n + 1⌋ := K.d ⌊n⌋ ⌊n + 1⌋
+abbrev UCochainExactAtOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.ExactAt ⌊n⌋
+abbrev UCochainAcyclicOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) : Prop := K.Acyclic
 noncomputable abbrev WZPowerSeriesMapOf {R S : Type} [CommRing R] [CommRing S] (g : PowerSeries R) (f : R → S) : PowerSeries S :=
   XAt (F := R →+* S) f (fun ψ => PowerSeries.map ψ g) 0
 abbrev WZPerfectionMapOf {P R : Type} [CommRing P] [CommRing R] (p : ℝ) (f : P → R) : Prop :=
@@ -6469,143 +6487,143 @@ abbrev WZComplexEmbeddingIsUnmixedOf {L K : Type} [Field K] [Field L] [Algebra K
 noncomputable abbrev WZRelDerivedSetOf {X : Type} [TopologicalSpace X] (A : Set X) : Set X :=
   relDerivedSet A
 /-- (batch VZ) The class of objects of a category (Mathlib `ObjectProperty C`) of a subset: `X` has it where `X ∈ A`. -/
-abbrev VZObjProp {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : CategoryTheory.ObjectProperty C := fun X => X ∈ A
-abbrev VZSCHasHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).HasHomology
-abbrev VZSCHasLeftHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).HasLeftHomology
-abbrev VZSCHasRightHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).HasRightHomology
-abbrev VZSCHomologyObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).homology ≅ H)
-abbrev VZSCCyclesObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasLeftHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).cycles ≅ H)
-abbrev VZSCOpcyclesObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasRightHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).opcycles ≅ H)
-abbrev VZSCLeftHomologyObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasLeftHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).leftHomology ≅ H)
-abbrev VZSCRightHomologyObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasRightHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).rightHomology ≅ H)
-abbrev VZPreservesLeftHomologyOfOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, F.PreservesLeftHomologyOf (CategoryTheory.ShortComplex.mk f g w)
-abbrev VZPreservesRightHomologyOfOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, F.PreservesRightHomologyOf (CategoryTheory.ShortComplex.mk f g w)
-abbrev VZWeakEquivalencesOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.weakEquivalences C)
-abbrev VZFibrationsOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.fibrations C)
-abbrev VZCofibrationsOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.cofibrations C)
-abbrev VZTrivialFibrationsOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.trivialFibrations C)
-abbrev VZTrivialCofibrationsOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.trivialCofibrations C)
-abbrev VZCofibrantObjectsOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [CategoryTheory.Limits.HasInitial C] (_ : Set C) : Set C := fun X => (HomotopicalAlgebra.cofibrantObjects C) X
-abbrev VZFibrantObjectsOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] [CategoryTheory.Limits.HasTerminal C] (_ : Set C) : Set C := fun X => (HomotopicalAlgebra.fibrantObjects C) X
-abbrev VZBifibrantObjectsOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [CategoryTheory.Limits.HasInitial C] [HomotopicalAlgebra.CategoryWithFibrations C] [CategoryTheory.Limits.HasTerminal C] (_ : Set C) : Set C := fun X => (HomotopicalAlgebra.bifibrantObjects C) X
-abbrev VZInjectiveObjectsOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set C := fun X => (CategoryTheory.isInjective C) X
-abbrev VZProjectiveObjectsOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set C := fun X => (CategoryTheory.isProjective C) X
-abbrev VZMorphIsMonoidalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsMonoidal
-abbrev VZMorphIsMonoidalStableOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsMonoidalStable
-abbrev VZHasOfPostcompPropertyOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasOfPostcompProperty (UMorphismPropertyOf V)
-abbrev VZHasOfPrecompPropertyOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasOfPrecompProperty (UMorphismPropertyOf V)
-abbrev VZHasFactorizationOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.HasFactorization (UMorphismPropertyOf W) (UMorphismPropertyOf V)
-abbrev VZIsWeakFactorizationSystemOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsWeakFactorizationSystem (UMorphismPropertyOf W) (UMorphismPropertyOf V)
-abbrev VZDescendsAlongOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).DescendsAlong (UMorphismPropertyOf V)
-abbrev VZCodescendsAlongOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).CodescendsAlong (UMorphismPropertyOf V)
-abbrev VZRespectsLeftOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).RespectsLeft (UMorphismPropertyOf V)
-abbrev VZRespectsRightOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).RespectsRight (UMorphismPropertyOf V)
-abbrev VZRespectsOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).Respects (UMorphismPropertyOf V)
-abbrev VZMorphRetractsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms ((UMorphismPropertyOf W).retracts)
-abbrev VZMorphMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Set (ArrowsOf D) := USetOfMorphisms ((UMorphismPropertyOf W).map F)
-abbrev VZObjMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (A : Set C) (F : UFunctorOf C D) : Set D := fun Y => ((VZObjProp A).map F) Y
-abbrev VZRelativelyRepresentableOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {X Y : D} (F : UFunctorOf C D) (f : X ⟶ Y) : Prop := F.relativelyRepresentable f
-abbrev VZSerreClassOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsSerreClass (VZObjProp A)
-abbrev VZClosedUnderSubobjectsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderSubobjects (VZObjProp A)
-abbrev VZClosedUnderQuotientsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderQuotients (VZObjProp A)
-abbrev VZClosedUnderExtensionsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderExtensions (VZObjProp A)
-abbrev VZClosedUnderKernelsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderKernels (VZObjProp A)
-abbrev VZClosedUnderCokernelsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderCokernels (VZObjProp A)
-abbrev VZContainsZeroOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.ContainsZero (VZObjProp A)
-abbrev VZObjStableRetractsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsStableUnderRetracts (VZObjProp A)
-abbrev VZObjIsMonoidalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsMonoidal (VZObjProp A)
-abbrev VZStrongGeneratorOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsStrongGenerator (VZObjProp A)
-abbrev VZDetectingOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsDetecting (VZObjProp A)
-abbrev VZCodetectingOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsCodetecting (VZObjProp A)
-abbrev VZObjRetractClosureOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Set C := fun X => ((VZObjProp A).retractClosure) X
+abbrev VZObjProp.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : CategoryTheory.ObjectProperty C := fun X => X ∈ A
+abbrev VZSCHasHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).HasHomology
+abbrev VZSCHasLeftHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).HasLeftHomology
+abbrev VZSCHasRightHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, (CategoryTheory.ShortComplex.mk f g w).HasRightHomology
+abbrev VZSCHomologyObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).homology ≅ H)
+abbrev VZSCCyclesObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasLeftHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).cycles ≅ H)
+abbrev VZSCOpcyclesObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasRightHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).opcycles ≅ H)
+abbrev VZSCLeftHomologyObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasLeftHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).leftHomology ≅ H)
+abbrev VZSCRightHomologyObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (H : C) : Prop := ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, ∃ _ : (CategoryTheory.ShortComplex.mk f g w).HasRightHomology, Nonempty ((CategoryTheory.ShortComplex.mk f g w).rightHomology ≅ H)
+abbrev VZPreservesLeftHomologyOfOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, F.PreservesLeftHomologyOf (CategoryTheory.ShortComplex.mk f g w)
+abbrev VZPreservesRightHomologyOfOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, ∃ w : CategoryTheory.CategoryStruct.comp f g = 0, F.PreservesRightHomologyOf (CategoryTheory.ShortComplex.mk f g w)
+abbrev VZWeakEquivalencesOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.weakEquivalences C)
+abbrev VZFibrationsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.fibrations C)
+abbrev VZCofibrationsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.cofibrations C)
+abbrev VZTrivialFibrationsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.trivialFibrations C)
+abbrev VZTrivialCofibrationsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (HomotopicalAlgebra.trivialCofibrations C)
+abbrev VZCofibrantObjectsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [CategoryTheory.Limits.HasInitial C] (_ : Set C) : Set C := fun X => (HomotopicalAlgebra.cofibrantObjects C) X
+abbrev VZFibrantObjectsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] [CategoryTheory.Limits.HasTerminal C] (_ : Set C) : Set C := fun X => (HomotopicalAlgebra.fibrantObjects C) X
+abbrev VZBifibrantObjectsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [CategoryTheory.Limits.HasInitial C] [HomotopicalAlgebra.CategoryWithFibrations C] [CategoryTheory.Limits.HasTerminal C] (_ : Set C) : Set C := fun X => (HomotopicalAlgebra.bifibrantObjects C) X
+abbrev VZInjectiveObjectsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set C := fun X => (CategoryTheory.isInjective C) X
+abbrev VZProjectiveObjectsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set C := fun X => (CategoryTheory.isProjective C) X
+abbrev VZMorphIsMonoidalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsMonoidal
+abbrev VZMorphIsMonoidalStableOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsMonoidalStable
+abbrev VZHasOfPostcompPropertyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasOfPostcompProperty (UMorphismPropertyOf V)
+abbrev VZHasOfPrecompPropertyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).HasOfPrecompProperty (UMorphismPropertyOf V)
+abbrev VZHasFactorizationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.HasFactorization (UMorphismPropertyOf W) (UMorphismPropertyOf V)
+abbrev VZIsWeakFactorizationSystemOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsWeakFactorizationSystem (UMorphismPropertyOf W) (UMorphismPropertyOf V)
+abbrev VZDescendsAlongOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).DescendsAlong (UMorphismPropertyOf V)
+abbrev VZCodescendsAlongOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).CodescendsAlong (UMorphismPropertyOf V)
+abbrev VZRespectsLeftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).RespectsLeft (UMorphismPropertyOf V)
+abbrev VZRespectsRightOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).RespectsRight (UMorphismPropertyOf V)
+abbrev VZRespectsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).Respects (UMorphismPropertyOf V)
+abbrev VZMorphRetractsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Set (ArrowsOf C) := USetOfMorphisms ((UMorphismPropertyOf W).retracts)
+abbrev VZMorphMapOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Set (ArrowsOf D) := USetOfMorphisms ((UMorphismPropertyOf W).map F)
+abbrev VZObjMapOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (A : Set C) (F : UFunctorOf C D) : Set D := fun Y => ((VZObjProp A).map F) Y
+abbrev VZRelativelyRepresentableOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] {X Y : D} (F : UFunctorOf C D) (f : X ⟶ Y) : Prop := F.relativelyRepresentable f
+abbrev VZSerreClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsSerreClass (VZObjProp A)
+abbrev VZClosedUnderSubobjectsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderSubobjects (VZObjProp A)
+abbrev VZClosedUnderQuotientsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderQuotients (VZObjProp A)
+abbrev VZClosedUnderExtensionsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderExtensions (VZObjProp A)
+abbrev VZClosedUnderKernelsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderKernels (VZObjProp A)
+abbrev VZClosedUnderCokernelsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderCokernels (VZObjProp A)
+abbrev VZContainsZeroOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.ContainsZero (VZObjProp A)
+abbrev VZObjStableRetractsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsStableUnderRetracts (VZObjProp A)
+abbrev VZObjIsMonoidalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsMonoidal (VZObjProp A)
+abbrev VZStrongGeneratorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsStrongGenerator (VZObjProp A)
+abbrev VZDetectingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsDetecting (VZObjProp A)
+abbrev VZCodetectingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsCodetecting (VZObjProp A)
+abbrev VZObjRetractClosureOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Set C := fun X => ((VZObjProp A).retractClosure) X
 abbrev VZTriangulatedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsTriangulated (VZObjProp A)
-abbrev VZIsoModSerreOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := ∃ _ : CategoryTheory.ObjectProperty.IsSerreClass (VZObjProp A), CategoryTheory.ObjectProperty.isoModSerre (VZObjProp A) f
-abbrev VZMonoModSerreOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := ∃ _ : CategoryTheory.ObjectProperty.IsSerreClass (VZObjProp A), CategoryTheory.ObjectProperty.monoModSerre (VZObjProp A) f
-abbrev VZEpiModSerreOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := ∃ _ : CategoryTheory.ObjectProperty.IsSerreClass (VZObjProp A), CategoryTheory.ObjectProperty.epiModSerre (VZObjProp A) f
-abbrev VZMorphIsLocalOf {C : Type} [Leanify.Types.SmallCategory C] (Z : C) (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).isLocal Z
-abbrev VZObjIsLocalOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := CategoryTheory.ObjectProperty.isLocal (VZObjProp A) f
-abbrev VZObjIsColocalOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := CategoryTheory.ObjectProperty.isColocal (VZObjProp A) f
-abbrev VZDeterministicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.CopyDiscardCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Deterministic f
-abbrev VZJointlyMonoOf {C : Type} [Leanify.Types.SmallCategory C] {R X₁ X₂ : C} (p₁ : R ⟶ X₁) (p₂ : R ⟶ X₂) : Prop := CategoryTheory.JointlyMono₂ p₁ p₂
-noncomputable abbrev VZCoimageImageComparisonOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Abelian.coimage f ⟶ CategoryTheory.Abelian.image f := CategoryTheory.Abelian.coimageImageComparison f
-noncomputable abbrev VZAbelianImageIotaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Abelian.image f ⟶ Y := CategoryTheory.Abelian.image.ι f
-noncomputable abbrev VZAbelianCoimagePiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Abelian.coimage f := CategoryTheory.Abelian.coimage.π f
-abbrev VZHasRightDerivedFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasRightDerivedFunctor (UMorphismPropertyOf W)
-abbrev VZHasLeftDerivedFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasLeftDerivedFunctor (UMorphismPropertyOf W)
-abbrev VZIdentitiesOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.identities C)
-abbrev VZExtremalEpiOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.ExtremalEpi f
-abbrev VZClosedUnderFiniteProductsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts (VZObjProp A)
-abbrev VZClosedUnderFiniteCoproductsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteCoproducts (VZObjProp A)
-abbrev VZObjStableShiftOf {C M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (A : Set C) (_ : Set M) : Prop := (VZObjProp A).IsStableUnderShift M
-abbrev VZObjStableShiftByOf {C M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (A : Set C) (a : M) : Prop := (VZObjProp A).IsStableUnderShiftBy a
-abbrev VZCompatibleShiftOf {C M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (W : Set (ArrowsOf C)) (_ : Set M) : Prop := (UMorphismPropertyOf W).IsCompatibleWithShift M
+abbrev VZIsoModSerreOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := ∃ _ : CategoryTheory.ObjectProperty.IsSerreClass (VZObjProp A), CategoryTheory.ObjectProperty.isoModSerre (VZObjProp A) f
+abbrev VZMonoModSerreOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := ∃ _ : CategoryTheory.ObjectProperty.IsSerreClass (VZObjProp A), CategoryTheory.ObjectProperty.monoModSerre (VZObjProp A) f
+abbrev VZEpiModSerreOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := ∃ _ : CategoryTheory.ObjectProperty.IsSerreClass (VZObjProp A), CategoryTheory.ObjectProperty.epiModSerre (VZObjProp A) f
+abbrev VZMorphIsLocalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (Z : C) (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).isLocal Z
+abbrev VZObjIsLocalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := CategoryTheory.ObjectProperty.isLocal (VZObjProp A) f
+abbrev VZObjIsColocalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := CategoryTheory.ObjectProperty.isColocal (VZObjProp A) f
+abbrev VZDeterministicOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.CopyDiscardCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Deterministic f
+abbrev VZJointlyMonoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {R X₁ X₂ : C} (p₁ : R ⟶ X₁) (p₂ : R ⟶ X₂) : Prop := CategoryTheory.JointlyMono₂ p₁ p₂
+noncomputable abbrev VZCoimageImageComparisonOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Abelian.coimage f ⟶ CategoryTheory.Abelian.image f := CategoryTheory.Abelian.coimageImageComparison f
+noncomputable abbrev VZAbelianImageIotaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Abelian.image f ⟶ Y := CategoryTheory.Abelian.image.ι f
+noncomputable abbrev VZAbelianCoimagePiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Abelian.coimage f := CategoryTheory.Abelian.coimage.π f
+abbrev VZHasRightDerivedFunctorOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasRightDerivedFunctor (UMorphismPropertyOf W)
+abbrev VZHasLeftDerivedFunctorOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasLeftDerivedFunctor (UMorphismPropertyOf W)
+abbrev VZIdentitiesOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.identities C)
+abbrev VZExtremalEpiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.ExtremalEpi f
+abbrev VZClosedUnderFiniteProductsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteProducts (VZObjProp A)
+abbrev VZClosedUnderFiniteCoproductsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteCoproducts (VZObjProp A)
+abbrev VZObjStableShiftOf.{u₁} {C : Type u₁} {M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (A : Set C) (_ : Set M) : Prop := (VZObjProp A).IsStableUnderShift M
+abbrev VZObjStableShiftByOf.{u₁} {C : Type u₁} {M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (A : Set C) (a : M) : Prop := (VZObjProp A).IsStableUnderShiftBy a
+abbrev VZCompatibleShiftOf.{u₁} {C : Type u₁} {M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (W : Set (ArrowsOf C)) (_ : Set M) : Prop := (UMorphismPropertyOf W).IsCompatibleWithShift M
 abbrev VZTrWOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] {X Y : C} (f : X ⟶ Y) (A : Set C) : Prop := CategoryTheory.ObjectProperty.trW (VZObjProp A) f
-abbrev OZHasPullbacksAgainstOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (V : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPullbacksAgainst (Leanify.Types.UMorphismPropertyOf V)
-abbrev OZHasPushoutsAgainstOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (V : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPushoutsAgainst (Leanify.Types.UMorphismPropertyOf V)
-abbrev OZStableBaseChangeAgainstOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (V : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderBaseChangeAgainst (Leanify.Types.UMorphismPropertyOf V)
-abbrev OZStableCobaseChangeAgainstOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (V : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderCobaseChangeAgainst (Leanify.Types.UMorphismPropertyOf V)
-abbrev OZStableBaseChangeAlongOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderBaseChangeAlong f
-abbrev OZStableCobaseChangeAlongOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderCobaseChangeAlong f
-abbrev OZHasPullbacksAlongOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPullbacksAlong f
-abbrev OZHasPushoutsAlongOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPushoutsAlong f
-abbrev OZHasPullbacksOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPullbacks
-abbrev OZHasPushoutsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPushouts
-abbrev OZStableColimitsOfShapeOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (_ : Set J) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderColimitsOfShape J
-abbrev OZStableLimitsOfShapeOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (_ : Set J) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderLimitsOfShape J
-abbrev OZStableCoproductsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsStableUnderCoproducts.{0} (Leanify.Types.UMorphismPropertyOf W)
-abbrev OZStableFiniteProductsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderFiniteProducts
-abbrev OZStableFiniteCoproductsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderFiniteCoproducts
-abbrev OZStableFilteredColimitsOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsStableUnderFilteredColimits.{0, 0} (Leanify.Types.UMorphismPropertyOf W)
-abbrev OZPushoutsClassOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms ((Leanify.Types.UMorphismPropertyOf W).pushouts)
-abbrev OZPullbacksClassOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms ((Leanify.Types.UMorphismPropertyOf W).pullbacks)
-abbrev OZCoproductsClassOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms (CategoryTheory.MorphismProperty.coproducts.{0} (Leanify.Types.UMorphismPropertyOf W))
-abbrev OZDiagonalClassOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms ((Leanify.Types.UMorphismPropertyOf W).diagonal)
-abbrev OZRegularEpiClassOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms (CategoryTheory.MorphismProperty.regularEpi C)
-abbrev OZRegularMonoClassOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms (CategoryTheory.MorphismProperty.regularMono C)
-abbrev OZUniversallyOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).universally f
-abbrev OZClosedLimitsOfShapeOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (A : Set C) (_ : Set J) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (fun X => X ∈ A) J
-abbrev OZClosedColimitsOfShapeOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (A : Set C) (_ : Set J) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape (fun X => X ∈ A) J
-abbrev OZNormalEpiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := Nonempty (CategoryTheory.NormalEpi f)
-abbrev OZNormalMonoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := Nonempty (CategoryTheory.NormalMono f)
-abbrev OZStrongMonoOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.StrongMono f
-abbrev OZIsCoreflexivePairOf {C : Type} [Leanify.Types.SmallCategory C] {A B : C} (f g : A ⟶ B) : Prop := CategoryTheory.IsCoreflexivePair f g
-abbrev OZHasWeakPullbackOf {C : Type} [Leanify.Types.SmallCategory C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.Limits.HasWeakPullback f g
-abbrev OZHasWeakEqualizerOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.Limits.HasWeakEqualizer f g
-abbrev OZHasWeakKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasWeakKernel f
-abbrev OZHasPushoutsAlongMorOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasPushoutsAlong f
-abbrev OZHasSplitEqualizerOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.HasSplitEqualizer f g
-abbrev OZHasSplitCoequalizerOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.HasSplitCoequalizer f g
-abbrev OZBicartesianSqOf {C : Type} [Leanify.Types.SmallCategory C] {P X Y Z : C} (h : P ⟶ X) (k : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.BicartesianSq h k f g
-abbrev OZVanKampenColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (L : C) : Prop := ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsVanKampenColimit c
-abbrev OZUniversalColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (L : C) : Prop := ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsUniversalColimit c
-abbrev OZNatEquifiberedOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] {F G : Leanify.Types.UFunctorOf J C} (α : F ⟶ G) : Prop := CategoryTheory.NatTrans.Equifibered α
-abbrev OZNatCoequifiberedOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] {F G : Leanify.Types.UFunctorOf J C} (α : F ⟶ G) : Prop := CategoryTheory.NatTrans.Coequifibered α
-noncomputable abbrev OZBiproductPiOf {ι C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite ι] (F : ι → C) (i : ι) : CategoryTheory.Limits.biproduct F ⟶ F i := CategoryTheory.Limits.biproduct.π F i
-noncomputable abbrev OZBiproductIotaOf {ι C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite ι] (F : ι → C) (i : ι) : F i ⟶ CategoryTheory.Limits.biproduct F := CategoryTheory.Limits.biproduct.ι F i
-noncomputable abbrev OZCodiagOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X : C) : CategoryTheory.Limits.coprod X X ⟶ X := CategoryTheory.Limits.codiag X
-noncomputable abbrev OZPushoutCodiagonalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.pushout f f ⟶ Y := CategoryTheory.Limits.pushout.codiagonal f
-noncomputable abbrev OZWeakPullbackOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : C := CategoryTheory.Limits.weakPullback f g
-noncomputable abbrev OZWeakPullbackFstOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.weakPullback f g ⟶ X := CategoryTheory.Limits.weakPullback.fst f g
-noncomputable abbrev OZWeakPullbackSndOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.weakPullback f g ⟶ Y := CategoryTheory.Limits.weakPullback.snd f g
-noncomputable abbrev OZWeakEqualizerOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) : C := CategoryTheory.Limits.weakEqualizer f g
-noncomputable abbrev OZWeakEqualizerIotaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) : CategoryTheory.Limits.weakEqualizer f g ⟶ X := CategoryTheory.Limits.weakEqualizer.ι f g
-noncomputable abbrev OZWeakKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.weakKernel f
-noncomputable abbrev OZWeakKernelIotaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.weakKernel f ⟶ X := CategoryTheory.Limits.weakKernel.ι f
-noncomputable abbrev OZCoprodBraidingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := (CategoryTheory.Limits.coprod.braiding X Y).hom
-noncomputable abbrev OZBiprodBraidingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) := (CategoryTheory.Limits.biprod.braiding X Y).hom
-noncomputable abbrev OZProdAssociatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y Z : C) := (CategoryTheory.Limits.prod.associator X Y Z).hom
-noncomputable abbrev OZCoprodAssociatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y Z : C) := (CategoryTheory.Limits.coprod.associator X Y Z).hom
-noncomputable abbrev OZBiprodAssociatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y Z : C) := (CategoryTheory.Limits.biprod.associator X Y Z).hom
-noncomputable abbrev OZProdLeftUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteProducts C] (X : C) := (CategoryTheory.Limits.prod.leftUnitor X).hom
-noncomputable abbrev OZProdRightUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteProducts C] (X : C) := (CategoryTheory.Limits.prod.rightUnitor X).hom
-noncomputable abbrev OZCoprodLeftUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteCoproducts C] (X : C) := (CategoryTheory.Limits.coprod.leftUnitor X).hom
-noncomputable abbrev OZCoprodRightUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteCoproducts C] (X : C) := (CategoryTheory.Limits.coprod.rightUnitor X).hom
-noncomputable abbrev OZPullbackAssocOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X₁ X₂ X₃ Y₁ Y₂ : C} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₁) (h : X₂ ⟶ Y₂) (k : X₃ ⟶ Y₂) := (CategoryTheory.Limits.pullbackAssoc f g h k).hom
-noncomputable abbrev OZPushoutAssocOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X₁ X₂ X₃ Z₁ Z₂ : C} (f : Z₁ ⟶ X₁) (g : Z₁ ⟶ X₂) (h : Z₂ ⟶ X₂) (k : Z₂ ⟶ X₃) := (CategoryTheory.Limits.pushoutAssoc f g h k).hom
-noncomputable abbrev OZPullbackLeftPastingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) (h : W ⟶ Y) := (CategoryTheory.Limits.pullbackLeftPullbackSndIso f g h).hom
-noncomputable abbrev OZPullbackRightPastingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) (h : W ⟶ X) := (CategoryTheory.Limits.pullbackRightPullbackFstIso f g h).hom
-noncomputable abbrev OZPushoutLeftPastingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {W X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) (h : Z ⟶ W) := (CategoryTheory.Limits.pushoutLeftPushoutInrIso f g h).hom
-noncomputable abbrev OZPushoutRightPastingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {W X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) (h : Y ⟶ W) := (CategoryTheory.Limits.pushoutRightPushoutInlIso f g h).hom
+abbrev OZHasPullbacksAgainstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (V : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPullbacksAgainst (Leanify.Types.UMorphismPropertyOf V)
+abbrev OZHasPushoutsAgainstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (V : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPushoutsAgainst (Leanify.Types.UMorphismPropertyOf V)
+abbrev OZStableBaseChangeAgainstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (V : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderBaseChangeAgainst (Leanify.Types.UMorphismPropertyOf V)
+abbrev OZStableCobaseChangeAgainstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (V : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderCobaseChangeAgainst (Leanify.Types.UMorphismPropertyOf V)
+abbrev OZStableBaseChangeAlongOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderBaseChangeAlong f
+abbrev OZStableCobaseChangeAlongOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderCobaseChangeAlong f
+abbrev OZHasPullbacksAlongOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPullbacksAlong f
+abbrev OZHasPushoutsAlongOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPushoutsAlong f
+abbrev OZHasPullbacksOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPullbacks
+abbrev OZHasPushoutsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).HasPushouts
+abbrev OZStableColimitsOfShapeOf.{u₁} {J : Type u₁} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (_ : Set J) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderColimitsOfShape J
+abbrev OZStableLimitsOfShapeOf.{u₁} {J : Type u₁} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) (_ : Set J) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderLimitsOfShape J
+abbrev OZStableCoproductsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsStableUnderCoproducts.{0} (Leanify.Types.UMorphismPropertyOf W)
+abbrev OZStableFiniteProductsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderFiniteProducts
+abbrev OZStableFiniteCoproductsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).IsStableUnderFiniteCoproducts
+abbrev OZStableFilteredColimitsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsStableUnderFilteredColimits.{0, 0} (Leanify.Types.UMorphismPropertyOf W)
+abbrev OZPushoutsClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms ((Leanify.Types.UMorphismPropertyOf W).pushouts)
+abbrev OZPullbacksClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms ((Leanify.Types.UMorphismPropertyOf W).pullbacks)
+abbrev OZCoproductsClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms (CategoryTheory.MorphismProperty.coproducts.{0} (Leanify.Types.UMorphismPropertyOf W))
+abbrev OZDiagonalClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] (W : Set (Leanify.Types.ArrowsOf C)) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms ((Leanify.Types.UMorphismPropertyOf W).diagonal)
+abbrev OZRegularEpiClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms (CategoryTheory.MorphismProperty.regularEpi C)
+abbrev OZRegularMonoClassOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (Leanify.Types.ArrowsOf C) := Leanify.Types.USetOfMorphisms (CategoryTheory.MorphismProperty.regularMono C)
+abbrev OZUniversallyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (W : Set (Leanify.Types.ArrowsOf C)) : Prop := (Leanify.Types.UMorphismPropertyOf W).universally f
+abbrev OZClosedLimitsOfShapeOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (A : Set C) (_ : Set J) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderLimitsOfShape (fun X => X ∈ A) J
+abbrev OZClosedColimitsOfShapeOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (A : Set C) (_ : Set J) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderColimitsOfShape (fun X => X ∈ A) J
+abbrev OZNormalEpiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := Nonempty (CategoryTheory.NormalEpi f)
+abbrev OZNormalMonoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := Nonempty (CategoryTheory.NormalMono f)
+abbrev OZStrongMonoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.StrongMono f
+abbrev OZIsCoreflexivePairOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {A B : C} (f g : A ⟶ B) : Prop := CategoryTheory.IsCoreflexivePair f g
+abbrev OZHasWeakPullbackOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.Limits.HasWeakPullback f g
+abbrev OZHasWeakEqualizerOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.Limits.HasWeakEqualizer f g
+abbrev OZHasWeakKernelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasWeakKernel f
+abbrev OZHasPushoutsAlongMorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop := CategoryTheory.Limits.HasPushoutsAlong f
+abbrev OZHasSplitEqualizerOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.HasSplitEqualizer f g
+abbrev OZHasSplitCoequalizerOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) : Prop := CategoryTheory.HasSplitCoequalizer f g
+abbrev OZBicartesianSqOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {P X Y Z : C} (h : P ⟶ X) (k : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) : Prop := CategoryTheory.BicartesianSq h k f g
+abbrev OZVanKampenColimitPointOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (L : C) : Prop := ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsVanKampenColimit c
+abbrev OZUniversalColimitPointOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (L : C) : Prop := ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsUniversalColimit c
+abbrev OZNatEquifiberedOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] {F G : Leanify.Types.UFunctorOf J C} (α : F ⟶ G) : Prop := CategoryTheory.NatTrans.Equifibered α
+abbrev OZNatCoequifiberedOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] {F G : Leanify.Types.UFunctorOf J C} (α : F ⟶ G) : Prop := CategoryTheory.NatTrans.Coequifibered α
+noncomputable abbrev OZBiproductPiOf.{u₁} {ι : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite ι] (F : ι → C) (i : ι) : CategoryTheory.Limits.biproduct F ⟶ F i := CategoryTheory.Limits.biproduct.π F i
+noncomputable abbrev OZBiproductIotaOf.{u₁} {ι : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite ι] (F : ι → C) (i : ι) : F i ⟶ CategoryTheory.Limits.biproduct F := CategoryTheory.Limits.biproduct.ι F i
+noncomputable abbrev OZCodiagOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X : C) : CategoryTheory.Limits.coprod X X ⟶ X := CategoryTheory.Limits.codiag X
+noncomputable abbrev OZPushoutCodiagonalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.pushout f f ⟶ Y := CategoryTheory.Limits.pushout.codiagonal f
+noncomputable abbrev OZWeakPullbackOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : C := CategoryTheory.Limits.weakPullback f g
+noncomputable abbrev OZWeakPullbackFstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.weakPullback f g ⟶ X := CategoryTheory.Limits.weakPullback.fst f g
+noncomputable abbrev OZWeakPullbackSndOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) : CategoryTheory.Limits.weakPullback f g ⟶ Y := CategoryTheory.Limits.weakPullback.snd f g
+noncomputable abbrev OZWeakEqualizerOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) : C := CategoryTheory.Limits.weakEqualizer f g
+noncomputable abbrev OZWeakEqualizerIotaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) : CategoryTheory.Limits.weakEqualizer f g ⟶ X := CategoryTheory.Limits.weakEqualizer.ι f g
+noncomputable abbrev OZWeakKernelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) : C := CategoryTheory.Limits.weakKernel f
+noncomputable abbrev OZWeakKernelIotaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Limits.weakKernel f ⟶ X := CategoryTheory.Limits.weakKernel.ι f
+noncomputable abbrev OZCoprodBraidingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := (CategoryTheory.Limits.coprod.braiding X Y).hom
+noncomputable abbrev OZBiprodBraidingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y : C) := (CategoryTheory.Limits.biprod.braiding X Y).hom
+noncomputable abbrev OZProdAssociatorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y Z : C) := (CategoryTheory.Limits.prod.associator X Y Z).hom
+noncomputable abbrev OZCoprodAssociatorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y Z : C) := (CategoryTheory.Limits.coprod.associator X Y Z).hom
+noncomputable abbrev OZBiprodAssociatorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryBiproducts C] (X Y Z : C) := (CategoryTheory.Limits.biprod.associator X Y Z).hom
+noncomputable abbrev OZProdLeftUnitorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteProducts C] (X : C) := (CategoryTheory.Limits.prod.leftUnitor X).hom
+noncomputable abbrev OZProdRightUnitorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteProducts C] (X : C) := (CategoryTheory.Limits.prod.rightUnitor X).hom
+noncomputable abbrev OZCoprodLeftUnitorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteCoproducts C] (X : C) := (CategoryTheory.Limits.coprod.leftUnitor X).hom
+noncomputable abbrev OZCoprodRightUnitorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteCoproducts C] (X : C) := (CategoryTheory.Limits.coprod.rightUnitor X).hom
+noncomputable abbrev OZPullbackAssocOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X₁ X₂ X₃ Y₁ Y₂ : C} (f : X₁ ⟶ Y₁) (g : X₂ ⟶ Y₁) (h : X₂ ⟶ Y₂) (k : X₃ ⟶ Y₂) := (CategoryTheory.Limits.pullbackAssoc f g h k).hom
+noncomputable abbrev OZPushoutAssocOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X₁ X₂ X₃ Z₁ Z₂ : C} (f : Z₁ ⟶ X₁) (g : Z₁ ⟶ X₂) (h : Z₂ ⟶ X₂) (k : Z₂ ⟶ X₃) := (CategoryTheory.Limits.pushoutAssoc f g h k).hom
+noncomputable abbrev OZPullbackLeftPastingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) (h : W ⟶ Y) := (CategoryTheory.Limits.pullbackLeftPullbackSndIso f g h).hom
+noncomputable abbrev OZPullbackRightPastingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {W X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) (h : W ⟶ X) := (CategoryTheory.Limits.pullbackRightPullbackFstIso f g h).hom
+noncomputable abbrev OZPushoutLeftPastingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {W X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) (h : Z ⟶ W) := (CategoryTheory.Limits.pushoutLeftPushoutInrIso f g h).hom
+noncomputable abbrev OZPushoutRightPastingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {W X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) (h : Y ⟶ W) := (CategoryTheory.Limits.pushoutRightPushoutInlIso f g h).hom
 noncomputable abbrev QNMeasureBindOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] (κ : α → MeasureTheory.Measure β) (μ : MeasureTheory.Measure α) : MeasureTheory.Measure β := μ.bind κ
 abbrev QNSMulInvariantOf {α G : Type} [Monoid G] [MulAction G α] [MeasurableSpace α] (μ : MeasureTheory.Measure α) (_ : Set G) : Prop := MeasureTheory.SMulInvariantMeasure G α μ
 abbrev QNVAddInvariantOf {α G : Type} [AddMonoid G] [AddAction G α] [MeasurableSpace α] (μ : MeasureTheory.Measure α) (_ : Set G) : Prop := MeasureTheory.VAddInvariantMeasure G α μ
@@ -6651,41 +6669,41 @@ abbrev QNIsPrefixFreeOf {α : Type} (S : Set (List α)) : Prop := InformationThe
 noncomputable abbrev QNPiNatResOf {α : Type} (n : ℝ) (x : ℝ → α) : List α := PiNat.res (fun k : ℕ => x k) ⌊n⌋₊
 abbrev QNIsDershowitzMannaLTOf {α : Type} [Preorder α] (s t : Multiset α) : Prop := Multiset.IsDershowitzMannaLT s t
 noncomputable abbrev QNListMultinomialOf (l : List ℝ) : ℝ := (List.multinomial (l.map fun x => ⌊x⌋₊) : ℝ)
-noncomputable abbrev ULimitOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.limit F
-noncomputable abbrev UColimitOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.colimit F
-noncomputable abbrev ULimitPiOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) (j : J) := CategoryTheory.Limits.limit.π F j
-noncomputable abbrev UColimitIotaOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) (j : J) := CategoryTheory.Limits.colimit.ι F j
-abbrev ZWhiskerLeftOf {C D E : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] {G H : UFunctorOf D E} (α : G ⟶ H) (F : UFunctorOf C D) : UFunctorCompOf G F ⟶ UFunctorCompOf H F := CategoryTheory.Functor.whiskerLeft F α
-abbrev ZWhiskerRightOf {C D E : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] {F G : UFunctorOf C D} (α : F ⟶ G) (H : UFunctorOf D E) : UFunctorCompOf H F ⟶ UFunctorCompOf H G := CategoryTheory.Functor.whiskerRight α H
-abbrev ZFunctorRightUnitorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : CategoryTheory.Functor.comp F (CategoryTheory.Functor.id D) ⟶ F := (CategoryTheory.Functor.rightUnitor F).hom
-abbrev ZFunctorLeftUnitorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : CategoryTheory.Functor.comp (CategoryTheory.Functor.id C) F ⟶ F := (CategoryTheory.Functor.leftUnitor F).hom
-noncomputable abbrev ZLimitObjOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.limit F
-noncomputable abbrev ZColimitObjOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.colimit F
-noncomputable abbrev ZLimMapOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] {F G : UFunctorOf J C} (α : F ⟶ G) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.limit G := CategoryTheory.Limits.limMap α
-noncomputable abbrev ZColimMapOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] {F G : UFunctorOf J C} (α : F ⟶ G) : CategoryTheory.Limits.colimit F ⟶ CategoryTheory.Limits.colimit G := CategoryTheory.Limits.colimMap α
-noncomputable abbrev ZLimitPreOf {K J C : Type} [Leanify.Types.SmallCategory K] [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) (E : UFunctorOf K J) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.limit (UFunctorCompOf F E) := CategoryTheory.Limits.limit.pre F E
-noncomputable abbrev ZColimitPreOf {K J C : Type} [Leanify.Types.SmallCategory K] [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) (E : UFunctorOf K J) : CategoryTheory.Limits.colimit (UFunctorCompOf F E) ⟶ CategoryTheory.Limits.colimit F := CategoryTheory.Limits.colimit.pre F E
-noncomputable abbrev ZLimitPostOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasLimits C] [CategoryTheory.Limits.HasLimits D] (F : UFunctorOf J C) (G : UFunctorOf C D) : G.obj (CategoryTheory.Limits.limit F) ⟶ CategoryTheory.Limits.limit (UFunctorCompOf G F) := CategoryTheory.Limits.limit.post F G
-abbrev ZPreservesCofilteredLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesCofilteredLimitsOfSize.{0, 0} F
-abbrev ZPreservesPullbacksOfInclusionsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] (F : UFunctorOf C D) : Prop := CategoryTheory.PreservesPullbacksOfInclusions F
-noncomputable abbrev YCoimageImageComparisonOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.coimageImageComparison f
-noncomputable abbrev YAbelianImageIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.image.ι f
-noncomputable abbrev YAbelianCoimagePiOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.coimage.π f
-noncomputable abbrev YAbelianFactorThruImageOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.factorThruImage f
-noncomputable abbrev YAbelianFactorThruCoimageOf {C : Type} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.factorThruCoimage f
-noncomputable abbrev YWeakPullbackOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback f g
-noncomputable abbrev YWeakPullbackFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback.fst f g
-noncomputable abbrev YWeakPullbackSndOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback.snd f g
-noncomputable abbrev YWeakEqualizerOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) := CategoryTheory.Limits.weakEqualizer f g
-noncomputable abbrev YWeakEqualizerIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) := CategoryTheory.Limits.weakEqualizer.ι f g
-noncomputable abbrev YWeakKernelOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.weakKernel f
-noncomputable abbrev YWeakKernelIotaOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.weakKernel.ι f
-noncomputable abbrev YPushoutCodiagonalOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.pushout.codiagonal f
-noncomputable abbrev YImagePreCompOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) := CategoryTheory.Limits.image.preComp f g
-noncomputable abbrev YCodiagOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X : C) := CategoryTheory.Limits.codiag X
-noncomputable abbrev YCoprodFstOf {C : Type} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := CategoryTheory.Limits.coprod.fst X Y
-noncomputable abbrev YInjectiveIotaOf {C : Type} [SmallCategory C] [CategoryTheory.EnoughInjectives C] (X : C) := CategoryTheory.Injective.ι X
-noncomputable abbrev YTruthOf {C : Type} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) := CategoryTheory.HasSubobjectClassifier.truth C
+noncomputable abbrev ULimitOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.limit F
+noncomputable abbrev UColimitOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.colimit F
+noncomputable abbrev ULimitPiOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) (j : J) := CategoryTheory.Limits.limit.π F j
+noncomputable abbrev UColimitIotaOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) (j : J) := CategoryTheory.Limits.colimit.ι F j
+abbrev ZWhiskerLeftOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {E : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] {G H : UFunctorOf D E} (α : G ⟶ H) (F : UFunctorOf C D) : UFunctorCompOf G F ⟶ UFunctorCompOf H F := CategoryTheory.Functor.whiskerLeft F α
+abbrev ZWhiskerRightOf.{u₁, u₂, u₃} {C : Type u₁} {D : Type u₂} {E : Type u₃} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory E] {F G : UFunctorOf C D} (α : F ⟶ G) (H : UFunctorOf D E) : UFunctorCompOf H F ⟶ UFunctorCompOf H G := CategoryTheory.Functor.whiskerRight α H
+abbrev ZFunctorRightUnitorOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : CategoryTheory.Functor.comp F (CategoryTheory.Functor.id D) ⟶ F := (CategoryTheory.Functor.rightUnitor F).hom
+abbrev ZFunctorLeftUnitorOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : CategoryTheory.Functor.comp (CategoryTheory.Functor.id C) F ⟶ F := (CategoryTheory.Functor.leftUnitor F).hom
+noncomputable abbrev ZLimitObjOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.limit F
+noncomputable abbrev ZColimitObjOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) : C := CategoryTheory.Limits.colimit F
+noncomputable abbrev ZLimMapOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] {F G : UFunctorOf J C} (α : F ⟶ G) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.limit G := CategoryTheory.Limits.limMap α
+noncomputable abbrev ZColimMapOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] {F G : UFunctorOf J C} (α : F ⟶ G) : CategoryTheory.Limits.colimit F ⟶ CategoryTheory.Limits.colimit G := CategoryTheory.Limits.colimMap α
+noncomputable abbrev ZLimitPreOf.{u₁} {K : Type} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory K] [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : UFunctorOf J C) (E : UFunctorOf K J) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.limit (UFunctorCompOf F E) := CategoryTheory.Limits.limit.pre F E
+noncomputable abbrev ZColimitPreOf.{u₁} {K : Type} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory K] [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : UFunctorOf J C) (E : UFunctorOf K J) : CategoryTheory.Limits.colimit (UFunctorCompOf F E) ⟶ CategoryTheory.Limits.colimit F := CategoryTheory.Limits.colimit.pre F E
+noncomputable abbrev ZLimitPostOf.{u₁, u₂} {J : Type} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasLimits C] [CategoryTheory.Limits.HasLimits D] (F : UFunctorOf J C) (G : UFunctorOf C D) : G.obj (CategoryTheory.Limits.limit F) ⟶ CategoryTheory.Limits.limit (UFunctorCompOf G F) := CategoryTheory.Limits.limit.post F G
+abbrev ZPreservesCofilteredLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesCofilteredLimitsOfSize.{0, 0} F
+abbrev ZPreservesPullbacksOfInclusionsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] (F : UFunctorOf C D) : Prop := CategoryTheory.PreservesPullbacksOfInclusions F
+noncomputable abbrev YCoimageImageComparisonOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.coimageImageComparison f
+noncomputable abbrev YAbelianImageIotaOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.image.ι f
+noncomputable abbrev YAbelianCoimagePiOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.coimage.π f
+noncomputable abbrev YAbelianFactorThruImageOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.factorThruImage f
+noncomputable abbrev YAbelianFactorThruCoimageOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Abelian.factorThruCoimage f
+noncomputable abbrev YWeakPullbackOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback f g
+noncomputable abbrev YWeakPullbackFstOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback.fst f g
+noncomputable abbrev YWeakPullbackSndOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) := CategoryTheory.Limits.weakPullback.snd f g
+noncomputable abbrev YWeakEqualizerOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) := CategoryTheory.Limits.weakEqualizer f g
+noncomputable abbrev YWeakEqualizerIotaOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {X Y : C} (f g : X ⟶ Y) := CategoryTheory.Limits.weakEqualizer.ι f g
+noncomputable abbrev YWeakKernelOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.weakKernel f
+noncomputable abbrev YWeakKernelIotaOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasWeakKernels C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.weakKernel.ι f
+noncomputable abbrev YPushoutCodiagonalOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y : C} (f : X ⟶ Y) := CategoryTheory.Limits.pushout.codiagonal f
+noncomputable abbrev YImagePreCompOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) := CategoryTheory.Limits.image.preComp f g
+noncomputable abbrev YCodiagOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X : C) := CategoryTheory.Limits.codiag X
+noncomputable abbrev YCoprodFstOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := CategoryTheory.Limits.coprod.fst X Y
+noncomputable abbrev YInjectiveIotaOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.EnoughInjectives C] (X : C) := CategoryTheory.Injective.ι X
+noncomputable abbrev YTruthOf.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) := CategoryTheory.HasSubobjectClassifier.truth C
 abbrev YFinStronglyMeasurableOf {α β : Type} [MeasurableSpace α] [TopologicalSpace β] [Zero β] (f : α → β) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.FinStronglyMeasurable f μ
 abbrev YNullMeasurableOf {α β : Type} [MeasurableSpace α] [MeasurableSpace β] (f : α → β) (μ : MeasureTheory.Measure α) : Prop := MeasureTheory.NullMeasurable f μ
 abbrev YPreErgodicOf {α : Type} [MeasurableSpace α] (f : α → α) (μ : MeasureTheory.Measure α) : Prop := PreErgodic f μ
@@ -6722,9 +6740,9 @@ noncomputable abbrev TAddRightQuotientEquivOf {α : Type} [AddGroup α] (x : α)
   if h : ∃ K : AddSubgroup α, (K : Set α) = s ∧ AddSubgroup.IsComplement (K : Set α) S then
     ((h.choose_spec.2.rightQuotientEquiv (Quotient.mk'' x : Quotient (QuotientAddGroup.rightRel h.choose)) : S) : α)
   else x
-abbrev XIsVanKampenColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
+abbrev XIsVanKampenColimitPointOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
   ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsVanKampenColimit c
-abbrev XIsUniversalColimitPointOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
+abbrev XIsUniversalColimitPointOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : UFunctorOf J C) (L : C) : Prop :=
   ∃ c : CategoryTheory.Limits.Cocone F, c.pt = L ∧ CategoryTheory.IsUniversalColimit c
 noncomputable abbrev QNFrattiniOf {α : Type} [Group α] : Set α := ((frattini α) : Set α)
 noncomputable abbrev QNSubmonoidSquareOf {α : Type} [CommMonoid α] : Set α := ((Submonoid.square α) : Set α)
@@ -6783,53 +6801,53 @@ noncomputable def QNWeierstrassPolyOf {α : Type} [CommRing α] [IsLocalRing α]
   @dite _ (IsAdicComplete (IsLocalRing.maximalIdeal α) α ∧ g.map (IsLocalRing.residue α) ≠ 0) (Classical.dec _) (fun h => haveI := h.1; g.weierstrassDistinguished h.2) (fun _ => 0)
 noncomputable def QNWeierstrassUnitOf {α : Type} [CommRing α] [IsLocalRing α] (g : PowerSeries α) : PowerSeries α :=
   @dite _ (IsAdicComplete (IsLocalRing.maximalIdeal α) α ∧ g.map (IsLocalRing.residue α) ≠ 0) (Classical.dec _) (fun h => haveI := h.1; g.weierstrassUnit h.2) (fun _ => 0)
-noncomputable abbrev OZPushoutProductOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] [CategoryTheory.MonoidalCategory C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) := ((CategoryTheory.MonoidalCategory.Arrow.pushoutProduct.obj (CategoryTheory.Arrow.mk f)).obj (CategoryTheory.Arrow.mk g)).hom
-noncomputable abbrev OZPullbackHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) := ((CategoryTheory.MonoidalCategory.Arrow.pullbackHom.obj (Opposite.op (CategoryTheory.Arrow.mk f))).obj (CategoryTheory.Arrow.mk g)).hom
-abbrev OZHasImageMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasImages C] {W X Y Z : C} (f : W ⟶ X) (g : Y ⟶ Z) (u : W ⟶ Y) (v : X ⟶ Z) : Prop := ∃ h : CategoryTheory.CategoryStruct.comp u g = CategoryTheory.CategoryStruct.comp f v, CategoryTheory.Limits.HasImageMap (CategoryTheory.Arrow.homMk (f := CategoryTheory.Arrow.mk f) (g := CategoryTheory.Arrow.mk g) u v h)
-abbrev OZLimitsOfShapeClassOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (_ : Set J) (A : Set C) : Set C := {X | CategoryTheory.ObjectProperty.limitsOfShape (fun Y => Y ∈ A) J X}
-noncomputable abbrev OZPullbackProdFstOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasBinaryProducts C] {X Y : C} (f : X ⟶ Y) (Z : C) := (CategoryTheory.Limits.pullbackProdFstIsoProd f Z).hom
-noncomputable abbrev OZPullbackProdSndOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasBinaryProducts C] {X Y : C} (f : X ⟶ Y) (Z : C) := (CategoryTheory.Limits.pullbackProdSndIsoProd f Z).hom
-noncomputable abbrev OZPullbackDiagonalMapIdOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y S T : C} (f : X ⟶ T) (g : Y ⟶ T) (i : T ⟶ S) := (CategoryTheory.Limits.pullbackDiagonalMapIdIso f g i).hom
-noncomputable abbrev OZPushoutComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasPushouts C] [CategoryTheory.Limits.HasPushouts D] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.pushoutComparison G f g
-noncomputable abbrev OZPullbackComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasPullbacks D] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.pullbackComparison G f g
-noncomputable abbrev OZEqualizerComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasEqualizers C] [CategoryTheory.Limits.HasEqualizers D] {X Y : C} (f g : X ⟶ Y) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.equalizerComparison f g G
-noncomputable abbrev OZCoequalizerComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasCoequalizers C] [CategoryTheory.Limits.HasCoequalizers D] {X Y : C} (f g : X ⟶ Y) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.coequalizerComparison f g G
-noncomputable abbrev OZInitialComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasInitial C] [CategoryTheory.Limits.HasInitial D] (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.initialComparison G
-noncomputable abbrev OZTerminalComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasTerminal C] [CategoryTheory.Limits.HasTerminal D] (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.terminalComparison G
-noncomputable abbrev OZBiprodComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasBinaryBiproducts C] [CategoryTheory.Limits.HasBinaryBiproducts D] (X Y : C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Functor.biprodComparison G X Y
-noncomputable abbrev OZBiprodCocomparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasBinaryBiproducts C] [CategoryTheory.Limits.HasBinaryBiproducts D] (X Y : C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Functor.biprodComparison' G X Y
+noncomputable abbrev OZPushoutProductOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] [CategoryTheory.MonoidalCategory C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) := ((CategoryTheory.MonoidalCategory.Arrow.pushoutProduct.obj (CategoryTheory.Arrow.mk f)).obj (CategoryTheory.Arrow.mk g)).hom
+noncomputable abbrev OZPullbackHomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) := ((CategoryTheory.MonoidalCategory.Arrow.pullbackHom.obj (Opposite.op (CategoryTheory.Arrow.mk f))).obj (CategoryTheory.Arrow.mk g)).hom
+abbrev OZHasImageMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasImages C] {W X Y Z : C} (f : W ⟶ X) (g : Y ⟶ Z) (u : W ⟶ Y) (v : X ⟶ Z) : Prop := ∃ h : CategoryTheory.CategoryStruct.comp u g = CategoryTheory.CategoryStruct.comp f v, CategoryTheory.Limits.HasImageMap (CategoryTheory.Arrow.homMk (f := CategoryTheory.Arrow.mk f) (g := CategoryTheory.Arrow.mk g) u v h)
+abbrev OZLimitsOfShapeClassOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (_ : Set J) (A : Set C) : Set C := {X | CategoryTheory.ObjectProperty.limitsOfShape (fun Y => Y ∈ A) J X}
+noncomputable abbrev OZPullbackProdFstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasBinaryProducts C] {X Y : C} (f : X ⟶ Y) (Z : C) := (CategoryTheory.Limits.pullbackProdFstIsoProd f Z).hom
+noncomputable abbrev OZPullbackProdSndOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasBinaryProducts C] {X Y : C} (f : X ⟶ Y) (Z : C) := (CategoryTheory.Limits.pullbackProdSndIsoProd f Z).hom
+noncomputable abbrev OZPullbackDiagonalMapIdOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y S T : C} (f : X ⟶ T) (g : Y ⟶ T) (i : T ⟶ S) := (CategoryTheory.Limits.pullbackDiagonalMapIdIso f g i).hom
+noncomputable abbrev OZPushoutComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasPushouts C] [CategoryTheory.Limits.HasPushouts D] {X Y Z : C} (f : X ⟶ Y) (g : X ⟶ Z) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.pushoutComparison G f g
+noncomputable abbrev OZPullbackComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasPullbacks D] {X Y Z : C} (f : X ⟶ Z) (g : Y ⟶ Z) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.pullbackComparison G f g
+noncomputable abbrev OZEqualizerComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasEqualizers C] [CategoryTheory.Limits.HasEqualizers D] {X Y : C} (f g : X ⟶ Y) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.equalizerComparison f g G
+noncomputable abbrev OZCoequalizerComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasCoequalizers C] [CategoryTheory.Limits.HasCoequalizers D] {X Y : C} (f g : X ⟶ Y) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.coequalizerComparison f g G
+noncomputable abbrev OZInitialComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasInitial C] [CategoryTheory.Limits.HasInitial D] (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.initialComparison G
+noncomputable abbrev OZTerminalComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasTerminal C] [CategoryTheory.Limits.HasTerminal D] (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.terminalComparison G
+noncomputable abbrev OZBiprodComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasBinaryBiproducts C] [CategoryTheory.Limits.HasBinaryBiproducts D] (X Y : C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Functor.biprodComparison G X Y
+noncomputable abbrev OZBiprodCocomparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasBinaryBiproducts C] [CategoryTheory.Limits.HasBinaryBiproducts D] (X Y : C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Functor.biprodComparison' G X Y
 noncomputable abbrev OZSigmaComparisonOf {J C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.HasCoproductsOf C] [Leanify.Types.HasCoproductsOf D] (f : J → C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.sigmaComparison G f
 noncomputable abbrev OZPiComparisonOf {J C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.HasProductsOf C] [Leanify.Types.HasProductsOf D] (f : J → C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.piComparison G f
-noncomputable abbrev OZBiproductComparisonOf {J C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasFiniteBiproducts C] [CategoryTheory.Limits.HasFiniteBiproducts D] [Finite J] (f : J → C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Functor.biproductComparison G f
-noncomputable abbrev OZBiproductCocomparisonOf {J C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasFiniteBiproducts C] [CategoryTheory.Limits.HasFiniteBiproducts D] [Finite J] (f : J → C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Functor.biproductComparison' G f
-noncomputable abbrev OZLimitComparisonOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasLimits C] [CategoryTheory.Limits.HasLimits D] (F : Leanify.Types.UFunctorOf J C) (G : Leanify.Types.UFunctorOf C D) : G.obj (CategoryTheory.Limits.limit F) ⟶ CategoryTheory.Limits.limit (CategoryTheory.Functor.comp F G) := CategoryTheory.Limits.limit.post F G
-noncomputable abbrev OZColimitComparisonOf {J C D : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasColimits C] [CategoryTheory.Limits.HasColimits D] (F : Leanify.Types.UFunctorOf J C) (G : Leanify.Types.UFunctorOf C D) : CategoryTheory.Limits.colimit (CategoryTheory.Functor.comp F G) ⟶ G.obj (CategoryTheory.Limits.colimit F) := CategoryTheory.Limits.colimit.post F G
-abbrev OZPreservesCofilteredLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : Leanify.Types.UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesCofilteredLimitsOfSize.{0, 0} F
-abbrev OZReflectsCofilteredLimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : Leanify.Types.UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsCofilteredLimitsOfSize.{0, 0} F
-abbrev OZReflectsFilteredColimitsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : Leanify.Types.UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFilteredColimitsOfSize.{0, 0} F
-abbrev OZPreservesBinaryBiproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : Leanify.Types.UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBinaryBiproducts F
-abbrev OZPreservesFiniteBiproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : Leanify.Types.UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesFiniteBiproducts F
-abbrev OZPreservesBiproductsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : Leanify.Types.UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBiproducts.{0} F
-noncomputable abbrev OZProdPullbackOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasTerminal C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) := (prodIsoPullback X Y).hom
-noncomputable abbrev OZCoprodPushoutOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasInitial C] [CategoryTheory.Limits.HasPushouts C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := (coprodIsoPushout X Y).hom
-noncomputable abbrev OZCoprodFstOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : CategoryTheory.Limits.coprod X Y ⟶ X := CategoryTheory.Limits.coprod.fst X Y
-noncomputable abbrev OZCoprodSndOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : CategoryTheory.Limits.coprod X Y ⟶ Y := CategoryTheory.Limits.coprod.snd X Y
-noncomputable abbrev OZProdInlOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : X ⟶ CategoryTheory.Limits.prod X Y := CategoryTheory.Limits.prod.inl X Y
-noncomputable abbrev OZProdInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : Y ⟶ CategoryTheory.Limits.prod X Y := CategoryTheory.Limits.prod.inr X Y
-noncomputable abbrev OZProdComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryProducts C] [CategoryTheory.Limits.HasBinaryProducts D] (X Y : C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.prodComparison G X Y
-noncomputable abbrev OZCoprodComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] [CategoryTheory.Limits.HasBinaryCoproducts D] (X Y : C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.coprodComparison G X Y
-noncomputable abbrev OZImagePreCompOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) := CategoryTheory.Limits.image.preComp f g
-noncomputable abbrev OZKernelFactorThruImageOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasImages C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) := (CategoryTheory.Limits.kernelFactorThruImage f).hom
-noncomputable abbrev OZPullbackZeroZeroOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) := (CategoryTheory.Limits.pullbackZeroZeroIso X Y).hom
-noncomputable abbrev OZPushoutZeroZeroOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := (CategoryTheory.Limits.pushoutZeroZeroIso X Y).hom
-noncomputable abbrev OZKernelComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasKernels C] [CategoryTheory.Limits.HasKernels D] {X Y : C} (f : X ⟶ Y) (G : Leanify.Types.UFunctorOf C D) : G.obj (CategoryTheory.Limits.kernel f) ⟶ CategoryTheory.Limits.kernel (G.map f) := @dite _ (G.PreservesZeroMorphisms) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.Limits.kernelComparison f G) (fun _ => 0)
-noncomputable abbrev OZCokernelComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasCokernels C] [CategoryTheory.Limits.HasCokernels D] {X Y : C} (f : X ⟶ Y) (G : Leanify.Types.UFunctorOf C D) : CategoryTheory.Limits.cokernel (G.map f) ⟶ G.obj (CategoryTheory.Limits.cokernel f) := @dite _ (G.PreservesZeroMorphisms) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.Limits.cokernelComparison f G) (fun _ => 0)
-noncomputable abbrev OZKernelCompMonoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.kernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.kernel f := @dite _ (CategoryTheory.Mono g) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.kernelCompMono f g).hom) (fun _ => 0)
-noncomputable abbrev OZKernelIsIsoCompOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.kernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.kernel g := @dite _ (CategoryTheory.IsIso f) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.kernelIsIsoComp f g).hom) (fun _ => 0)
-noncomputable abbrev OZCokernelCompIsIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.cokernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.cokernel f := @dite _ (CategoryTheory.IsIso g) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.cokernelCompIsIso f g).hom) (fun _ => 0)
-noncomputable abbrev OZCokernelEpiCompOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.cokernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.cokernel g := @dite _ (CategoryTheory.Epi f) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.cokernelEpiComp f g).hom) (fun _ => 0)
-noncomputable abbrev OZLimitProductOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : Leanify.Types.UFunctorOf J C) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.piObj (fun j => F.obj j) := CategoryTheory.Limits.limitSubobjectProduct F
-noncomputable abbrev OZCoproductColimitOf {J : Type} {C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : Leanify.Types.UFunctorOf J C) : CategoryTheory.Limits.sigmaObj (fun j => F.obj j) ⟶ CategoryTheory.Limits.colimit F := CategoryTheory.Limits.colimitQuotientCoproduct F
+noncomputable abbrev OZBiproductComparisonOf.{u₁, u₂} {J : Type} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasFiniteBiproducts C] [CategoryTheory.Limits.HasFiniteBiproducts D] [Finite J] (f : J → C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Functor.biproductComparison G f
+noncomputable abbrev OZBiproductCocomparisonOf.{u₁, u₂} {J : Type} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasFiniteBiproducts C] [CategoryTheory.Limits.HasFiniteBiproducts D] [Finite J] (f : J → C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Functor.biproductComparison' G f
+noncomputable abbrev OZLimitComparisonOf.{u₁, u₂} {J : Type} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasLimits C] [CategoryTheory.Limits.HasLimits D] (F : Leanify.Types.UFunctorOf J C) (G : Leanify.Types.UFunctorOf C D) : G.obj (CategoryTheory.Limits.limit F) ⟶ CategoryTheory.Limits.limit (CategoryTheory.Functor.comp F G) := CategoryTheory.Limits.limit.post F G
+noncomputable abbrev OZColimitComparisonOf.{u₁, u₂} {J : Type} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasColimits C] [CategoryTheory.Limits.HasColimits D] (F : Leanify.Types.UFunctorOf J C) (G : Leanify.Types.UFunctorOf C D) : CategoryTheory.Limits.colimit (CategoryTheory.Functor.comp F G) ⟶ G.obj (CategoryTheory.Limits.colimit F) := CategoryTheory.Limits.colimit.post F G
+abbrev OZPreservesCofilteredLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : Leanify.Types.UFunctorOf C D) : Prop := CategoryTheory.Limits.PreservesCofilteredLimitsOfSize.{0, 0} F
+abbrev OZReflectsCofilteredLimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : Leanify.Types.UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsCofilteredLimitsOfSize.{0, 0} F
+abbrev OZReflectsFilteredColimitsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : Leanify.Types.UFunctorOf C D) : Prop := CategoryTheory.Limits.ReflectsFilteredColimitsOfSize.{0, 0} F
+abbrev OZPreservesBinaryBiproductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : Leanify.Types.UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBinaryBiproducts F
+abbrev OZPreservesFiniteBiproductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : Leanify.Types.UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesFiniteBiproducts F
+abbrev OZPreservesBiproductsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (F : Leanify.Types.UFunctorOf C D) : Prop := ∃ _ : F.PreservesZeroMorphisms, CategoryTheory.Limits.PreservesBiproducts.{0} F
+noncomputable abbrev OZProdPullbackOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasTerminal C] [CategoryTheory.Limits.HasPullbacks C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) := (prodIsoPullback X Y).hom
+noncomputable abbrev OZCoprodPushoutOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasInitial C] [CategoryTheory.Limits.HasPushouts C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := (coprodIsoPushout X Y).hom
+noncomputable abbrev OZCoprodFstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : CategoryTheory.Limits.coprod X Y ⟶ X := CategoryTheory.Limits.coprod.fst X Y
+noncomputable abbrev OZCoprodSndOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) : CategoryTheory.Limits.coprod X Y ⟶ Y := CategoryTheory.Limits.coprod.snd X Y
+noncomputable abbrev OZProdInlOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : X ⟶ CategoryTheory.Limits.prod X Y := CategoryTheory.Limits.prod.inl X Y
+noncomputable abbrev OZProdInrOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) : Y ⟶ CategoryTheory.Limits.prod X Y := CategoryTheory.Limits.prod.inr X Y
+noncomputable abbrev OZProdComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryProducts C] [CategoryTheory.Limits.HasBinaryProducts D] (X Y : C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.prodComparison G X Y
+noncomputable abbrev OZCoprodComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] [CategoryTheory.Limits.HasBinaryCoproducts D] (X Y : C) (G : Leanify.Types.UFunctorOf C D) := CategoryTheory.Limits.coprodComparison G X Y
+noncomputable abbrev OZImagePreCompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) := CategoryTheory.Limits.image.preComp f g
+noncomputable abbrev OZKernelFactorThruImageOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasImages C] [CategoryTheory.Limits.HasKernels C] {X Y : C} (f : X ⟶ Y) := (CategoryTheory.Limits.kernelFactorThruImage f).hom
+noncomputable abbrev OZPullbackZeroZeroOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryProducts C] (X Y : C) := (CategoryTheory.Limits.pullbackZeroZeroIso X Y).hom
+noncomputable abbrev OZPushoutZeroZeroOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroObject C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasBinaryCoproducts C] (X Y : C) := (CategoryTheory.Limits.pushoutZeroZeroIso X Y).hom
+noncomputable abbrev OZKernelComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasKernels C] [CategoryTheory.Limits.HasKernels D] {X Y : C} (f : X ⟶ Y) (G : Leanify.Types.UFunctorOf C D) : G.obj (CategoryTheory.Limits.kernel f) ⟶ CategoryTheory.Limits.kernel (G.map f) := @dite _ (G.PreservesZeroMorphisms) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.Limits.kernelComparison f G) (fun _ => 0)
+noncomputable abbrev OZCokernelComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] [CategoryTheory.Limits.HasCokernels C] [CategoryTheory.Limits.HasCokernels D] {X Y : C} (f : X ⟶ Y) (G : Leanify.Types.UFunctorOf C D) : CategoryTheory.Limits.cokernel (G.map f) ⟶ G.obj (CategoryTheory.Limits.cokernel f) := @dite _ (G.PreservesZeroMorphisms) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.Limits.cokernelComparison f G) (fun _ => 0)
+noncomputable abbrev OZKernelCompMonoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.kernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.kernel f := @dite _ (CategoryTheory.Mono g) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.kernelCompMono f g).hom) (fun _ => 0)
+noncomputable abbrev OZKernelIsIsoCompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.kernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.kernel g := @dite _ (CategoryTheory.IsIso f) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.kernelIsIsoComp f g).hom) (fun _ => 0)
+noncomputable abbrev OZCokernelCompIsIsoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.cokernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.cokernel f := @dite _ (CategoryTheory.IsIso g) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.cokernelCompIsIso f g).hom) (fun _ => 0)
+noncomputable abbrev OZCokernelEpiCompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.cokernel (CategoryTheory.CategoryStruct.comp f g) ⟶ CategoryTheory.Limits.cokernel g := @dite _ (CategoryTheory.Epi f) (Classical.propDecidable _) (fun h => haveI := h; (CategoryTheory.Limits.cokernelEpiComp f g).hom) (fun _ => 0)
+noncomputable abbrev OZLimitProductOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasLimits C] (F : Leanify.Types.UFunctorOf J C) : CategoryTheory.Limits.limit F ⟶ CategoryTheory.Limits.piObj (fun j => F.obj j) := CategoryTheory.Limits.limitSubobjectProduct F
+noncomputable abbrev OZCoproductColimitOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasColimits C] (F : Leanify.Types.UFunctorOf J C) : CategoryTheory.Limits.sigmaObj (fun j => F.obj j) ⟶ CategoryTheory.Limits.colimit F := CategoryTheory.Limits.colimitQuotientCoproduct F
 abbrev WZDenomsClearableOf {R K : Type} [CommRing R] [CommRing K] (p : Polynomial R) (a : R) (b : R) (N : ℝ) (i : R → K) : Prop :=
   ∃ ψ : R →+* K, ⇑ψ = i ∧ DenomsClearable a b ⌊N⌋₊ p ψ
 abbrev WZIsFinitePlaceOf {K : Type} [Field K] [NumberField K] (v : K → ℝ) : Prop :=
@@ -6930,57 +6948,57 @@ noncomputable abbrev WZQuadraticAssociatedOf {V : Type} [AddCommGroup V] [Module
   open Classical in if h : ∃ φ : QuadraticForm ℝ V, ⇑φ = q then (letI : Invertible (2 : ℝ) := invertibleOfNonzero two_ne_zero; fun x y => QuadraticMap.associated h.choose x y) else fun _ _ => 0
 abbrev WZPosConvolvableOf  (g : ℝ → ℝ) (x : ℝ) (f : ℝ → ℝ) : Prop :=
   0 ≤ x ∧ IntervalIntegrable (fun t => f t * g (x - t)) MeasureTheory.volume 0 x
-noncomputable abbrev VZAbelianImageProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Abelian.image f := CategoryTheory.Abelian.factorThruImage f
-noncomputable abbrev VZAbelianCoimageInclOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Abelian.coimage f ⟶ Y := CategoryTheory.Abelian.factorThruCoimage f
-noncomputable abbrev VZSubobjectTruthOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : CategoryTheory.HasSubobjectClassifier.Ω₀ C ⟶ CategoryTheory.HasSubobjectClassifier.Ω C := CategoryTheory.HasSubobjectClassifier.truth C
-abbrev VZClosedUnderFiniteLimitsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteLimits (VZObjProp A)
-abbrev VZClosedUnderFiniteColimitsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteColimits (VZObjProp A)
-abbrev VZClosedUnderBinaryProductsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderBinaryProducts (VZObjProp A)
-abbrev VZClosedUnderBinaryCoproductsOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderBinaryCoproducts (VZObjProp A)
-abbrev VZObjContainsUnitOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.ContainsUnit (VZObjProp A)
-abbrev VZTensorLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (A B Q : Set C) : Prop := CategoryTheory.ObjectProperty.TensorLE (VZObjProp A) (VZObjProp B) (VZObjProp Q)
-abbrev VZObjMonoidalClosedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsMonoidalClosed (VZObjProp A)
-abbrev VZLeftOrthogonalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Set C := fun X => ((VZObjProp A).leftOrthogonal) X
-abbrev VZRightOrthogonalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Set C := fun X => ((VZObjProp A).rightOrthogonal) X
-abbrev VZInheritedFromSourceOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) (A : Set C) : Prop := CategoryTheory.ObjectProperty.InheritedFromSource (VZObjProp A) (UMorphismPropertyOf W)
-abbrev VZInheritedFromTargetOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) (A : Set C) : Prop := CategoryTheory.ObjectProperty.InheritedFromTarget (VZObjProp A) (UMorphismPropertyOf W)
-abbrev VZGeneratingMonosOf {C : Type} [Leanify.Types.SmallCategory C] (G : C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms G)
-abbrev VZStableUnderBraidingOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (W : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsStableUnderBraiding (UMorphismPropertyOf W)
-abbrev VZStableUnderUnitorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderUnitor
-abbrev VZStableUnderAssociatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderAssociator
-abbrev VZStableUnderInverseOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).StableUnderInverse
-abbrev VZHasFunctorialFactorizationOf {C : Type} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.HasFunctorialFactorization (UMorphismPropertyOf W) (UMorphismPropertyOf V)
-abbrev VZMorphIsColocalOf {C : Type} [Leanify.Types.SmallCategory C] (Z : C) (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).isColocal Z
-abbrev VZEqualizedByLocalizationOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) (W : Set (ArrowsOf C)) : Prop := CategoryTheory.AreEqualizedByLocalization (UMorphismPropertyOf W) f g
-abbrev VZPreservesPullbacksOfInclusionsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] (F : UFunctorOf C D) : Prop := CategoryTheory.PreservesPullbacksOfInclusions F
-abbrev VZIsFiberedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsFibered
-abbrev VZPreservesEffEpiFamiliesOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.PreservesEffectiveEpiFamilies.{0} F
-abbrev VZReflectsEffEpiFamiliesOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.ReflectsEffectiveEpiFamilies.{0} F
-abbrev VZHasPointwiseRightDerivedFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseRightDerivedFunctor (UMorphismPropertyOf W)
-abbrev VZHasPointwiseLeftDerivedFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseLeftDerivedFunctor (UMorphismPropertyOf W)
-abbrev VZHasPointwiseRightDerivedFunctorAtOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : C) (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseRightDerivedFunctorAt (UMorphismPropertyOf W) X
-abbrev VZHasPointwiseLeftDerivedFunctorAtOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : C) (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseLeftDerivedFunctorAt (UMorphismPropertyOf W) X
-abbrev VZHasCoeqOfSplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.HasCoequalizerOfIsSplitPair F
-abbrev VZPresCoeqOfSplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.PreservesColimitOfIsSplitPair F
-abbrev VZRefCoeqOfSplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.ReflectsColimitOfIsSplitPair F
-abbrev VZPresCoeqOfReflexivePairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.PreservesColimitOfIsReflexivePair F
-abbrev VZHasEqOfCosplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.HasEqualizerOfIsCosplitPair F
-abbrev VZPresEqOfCosplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.PreservesLimitOfIsCosplitPair F
-abbrev VZRefEqOfCosplitPairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.ReflectsLimitOfIsCosplitPair F
-abbrev VZPresEqOfCoreflexivePairOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.PreservesLimitOfIsCoreflexivePair F
-abbrev VZSolutionSetConditionOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.SolutionSetCondition.{0} F
-abbrev VZPreservesIsConnectedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.PreGaloisCategory.PreservesIsConnected F
-abbrev VZFunctorKernelOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Set C := fun X => (CategoryTheory.Functor.kernel F) X
-abbrev VZPresPointwiseLeftKansOf {B D A C : Type} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesPointwiseLeftKanExtensions G L
-abbrev VZPresLeftKansOf {B D A C : Type} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesLeftKanExtensions G L
-abbrev VZPresPointwiseRightKansOf {B D A C : Type} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesPointwiseRightKanExtensions G L
-abbrev VZPresRightKansOf {B D A C : Type} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesRightKanExtensions G L
-abbrev VZEpiWithInjectiveKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.Abelian.epiWithInjectiveKernel (C := C))
+noncomputable abbrev VZAbelianImageProjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : X ⟶ CategoryTheory.Abelian.image f := CategoryTheory.Abelian.factorThruImage f
+noncomputable abbrev VZAbelianCoimageInclOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.Abelian.coimage f ⟶ Y := CategoryTheory.Abelian.factorThruCoimage f
+noncomputable abbrev VZSubobjectTruthOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] (_ : Set C) : CategoryTheory.HasSubobjectClassifier.Ω₀ C ⟶ CategoryTheory.HasSubobjectClassifier.Ω C := CategoryTheory.HasSubobjectClassifier.truth C
+abbrev VZClosedUnderFiniteLimitsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteLimits (VZObjProp A)
+abbrev VZClosedUnderFiniteColimitsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderFiniteColimits (VZObjProp A)
+abbrev VZClosedUnderBinaryProductsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderBinaryProducts (VZObjProp A)
+abbrev VZClosedUnderBinaryCoproductsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsClosedUnderBinaryCoproducts (VZObjProp A)
+abbrev VZObjContainsUnitOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.ContainsUnit (VZObjProp A)
+abbrev VZTensorLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (A B Q : Set C) : Prop := CategoryTheory.ObjectProperty.TensorLE (VZObjProp A) (VZObjProp B) (VZObjProp Q)
+abbrev VZObjMonoidalClosedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsMonoidalClosed (VZObjProp A)
+abbrev VZLeftOrthogonalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Set C := fun X => ((VZObjProp A).leftOrthogonal) X
+abbrev VZRightOrthogonalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : Set C) : Set C := fun X => ((VZObjProp A).rightOrthogonal) X
+abbrev VZInheritedFromSourceOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) (A : Set C) : Prop := CategoryTheory.ObjectProperty.InheritedFromSource (VZObjProp A) (UMorphismPropertyOf W)
+abbrev VZInheritedFromTargetOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) (A : Set C) : Prop := CategoryTheory.ObjectProperty.InheritedFromTarget (VZObjProp A) (UMorphismPropertyOf W)
+abbrev VZGeneratingMonosOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (G : C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.IsGrothendieckAbelian.generatingMonomorphisms G)
+abbrev VZStableUnderBraidingOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (W : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.IsStableUnderBraiding (UMorphismPropertyOf W)
+abbrev VZStableUnderUnitorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderUnitor
+abbrev VZStableUnderAssociatorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderAssociator
+abbrev VZStableUnderInverseOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).StableUnderInverse
+abbrev VZHasFunctorialFactorizationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W V : Set (ArrowsOf C)) : Prop := CategoryTheory.MorphismProperty.HasFunctorialFactorization (UMorphismPropertyOf W) (UMorphismPropertyOf V)
+abbrev VZMorphIsColocalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (Z : C) (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).isColocal Z
+abbrev VZEqualizedByLocalizationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f g : X ⟶ Y) (W : Set (ArrowsOf C)) : Prop := CategoryTheory.AreEqualizedByLocalization (UMorphismPropertyOf W) f g
+abbrev VZPreservesPullbacksOfInclusionsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasBinaryCoproducts C] (F : UFunctorOf C D) : Prop := CategoryTheory.PreservesPullbacksOfInclusions F
+abbrev VZIsFiberedOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := F.IsFibered
+abbrev VZPreservesEffEpiFamiliesOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.PreservesEffectiveEpiFamilies.{0} F
+abbrev VZReflectsEffEpiFamiliesOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.ReflectsEffectiveEpiFamilies.{0} F
+abbrev VZHasPointwiseRightDerivedFunctorOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseRightDerivedFunctor (UMorphismPropertyOf W)
+abbrev VZHasPointwiseLeftDerivedFunctorOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseLeftDerivedFunctor (UMorphismPropertyOf W)
+abbrev VZHasPointwiseRightDerivedFunctorAtOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : C) (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseRightDerivedFunctorAt (UMorphismPropertyOf W) X
+abbrev VZHasPointwiseLeftDerivedFunctorAtOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : C) (W : Set (ArrowsOf C)) (F : UFunctorOf C D) : Prop := F.HasPointwiseLeftDerivedFunctorAt (UMorphismPropertyOf W) X
+abbrev VZHasCoeqOfSplitPairOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.HasCoequalizerOfIsSplitPair F
+abbrev VZPresCoeqOfSplitPairOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.PreservesColimitOfIsSplitPair F
+abbrev VZRefCoeqOfSplitPairOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.ReflectsColimitOfIsSplitPair F
+abbrev VZPresCoeqOfReflexivePairOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Monad.PreservesColimitOfIsReflexivePair F
+abbrev VZHasEqOfCosplitPairOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.HasEqualizerOfIsCosplitPair F
+abbrev VZPresEqOfCosplitPairOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.PreservesLimitOfIsCosplitPair F
+abbrev VZRefEqOfCosplitPairOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.ReflectsLimitOfIsCosplitPair F
+abbrev VZPresEqOfCoreflexivePairOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.Comonad.PreservesLimitOfIsCoreflexivePair F
+abbrev VZSolutionSetConditionOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.SolutionSetCondition.{0} F
+abbrev VZPreservesIsConnectedOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Prop := CategoryTheory.PreGaloisCategory.PreservesIsConnected F
+abbrev VZFunctorKernelOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) : Set C := fun X => (CategoryTheory.Functor.kernel F) X
+abbrev VZPresPointwiseLeftKansOf.{u₁, u₂, u₃, u₄} {B : Type u₁} {D : Type u₂} {A : Type u₃} {C : Type u₄} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesPointwiseLeftKanExtensions G L
+abbrev VZPresLeftKansOf.{u₁, u₂, u₃, u₄} {B : Type u₁} {D : Type u₂} {A : Type u₃} {C : Type u₄} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesLeftKanExtensions G L
+abbrev VZPresPointwiseRightKansOf.{u₁, u₂, u₃, u₄} {B : Type u₁} {D : Type u₂} {A : Type u₃} {C : Type u₄} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesPointwiseRightKanExtensions G L
+abbrev VZPresRightKansOf.{u₁, u₂, u₃, u₄} {B : Type u₁} {D : Type u₂} {A : Type u₃} {C : Type u₄} [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] (L : UFunctorOf A C) (G : UFunctorOf B D) : Prop := CategoryTheory.Functor.PreservesRightKanExtensions G L
+abbrev VZEpiWithInjectiveKernelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.Abelian.epiWithInjectiveKernel (C := C))
 abbrev VZConcInjectiveOf {C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.injective C)
 abbrev VZConcSurjectiveOf {C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.surjective C)
 abbrev VZConcBijectiveOf {C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.bijective C)
-abbrev VZFinPresMorphismsOf {C : Type} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.isFinitelyPresentable.{0} C)
-abbrev VZStableUnderInfiniteCompositionOf {C : Type} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderInfiniteComposition
+abbrev VZFinPresMorphismsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (_ : Set C) : Set (ArrowsOf C) := USetOfMorphisms (CategoryTheory.MorphismProperty.isFinitelyPresentable.{0} C)
+abbrev VZStableUnderInfiniteCompositionOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (W : Set (ArrowsOf C)) : Prop := (UMorphismPropertyOf W).IsStableUnderInfiniteComposition
 abbrev KNSym2MemOf {α : Type} (e : Sym2 α) (x : α) : Prop := x ∈ e
 abbrev KNSym2MkOf {α : Type} (x y : α) : Sym2 α := s(x, y)
 abbrev KNSym2IsDiagOf {α : Type} (e : Sym2 α) : Prop := e.IsDiag
@@ -7273,37 +7291,37 @@ with `m ∈ p` (Mathlib `Submodule.baseChange A p`). -/
 noncomputable abbrev MNsubBaseChangeOf {T R A M : Type} [CommRing R] [Ring A] [Algebra R A] [AddCommGroup M] [Module R M]
     [AddCommGroup T] [Module R T] [MNTensorOf R A M T] (p : Set M) : Set T :=
   MNTensorOf.ofTP (R := R) (M := A) (N := M) '' (Submodule.baseChange A (Submodule.span R p) : Set (TensorProduct R A M))
-noncomputable abbrev OZCoequalizerDescOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] {X Y W : C} (k : Y ⟶ W) (f g : X ⟶ Y) (w : (CategoryTheory.CategoryStruct.comp f k) = (CategoryTheory.CategoryStruct.comp g k)) : CategoryTheory.Limits.coequalizer f g ⟶ W := CategoryTheory.Limits.coequalizer.desc k w
-noncomputable abbrev OZEqualizerLiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] {W X Y : C} (k : W ⟶ X) (f g : X ⟶ Y) (w : (CategoryTheory.CategoryStruct.comp k f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ CategoryTheory.Limits.equalizer f g := CategoryTheory.Limits.equalizer.lift k w
-noncomputable abbrev OZKernelMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y X' Y' : C} (f : X ⟶ Y) (f' : X' ⟶ Y') (p : X ⟶ X') (q : Y ⟶ Y') (w : (CategoryTheory.CategoryStruct.comp f q) = (CategoryTheory.CategoryStruct.comp p f')) : CategoryTheory.Limits.kernel f ⟶ CategoryTheory.Limits.kernel f' := CategoryTheory.Limits.kernel.map f f' p q w
-noncomputable abbrev OZCokernelMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y X' Y' : C} (f : X ⟶ Y) (f' : X' ⟶ Y') (p : X ⟶ X') (q : Y ⟶ Y') (w : (CategoryTheory.CategoryStruct.comp f q) = (CategoryTheory.CategoryStruct.comp p f')) : CategoryTheory.Limits.cokernel f ⟶ CategoryTheory.Limits.cokernel f' := CategoryTheory.Limits.cokernel.map f f' p q w
-noncomputable abbrev OZPullbackMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) (g₁ : Y ⟶ T) (g₂ : Z ⟶ T) (i₁ : W ⟶ Y) (i₂ : X ⟶ Z) (i₃ : S ⟶ T) (eq₁ : (CategoryTheory.CategoryStruct.comp f₁ i₃) = (CategoryTheory.CategoryStruct.comp i₁ g₁)) (eq₂ : (CategoryTheory.CategoryStruct.comp f₂ i₃) = (CategoryTheory.CategoryStruct.comp i₂ g₂)) : CategoryTheory.Limits.pullback f₁ f₂ ⟶ CategoryTheory.Limits.pullback g₁ g₂ := CategoryTheory.Limits.pullback.map f₁ f₂ g₁ g₂ i₁ i₂ i₃ eq₁ eq₂
-noncomputable abbrev OZPushoutMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {W X Y Z S T : C} (f₁ : S ⟶ W) (f₂ : S ⟶ X) (g₁ : T ⟶ Y) (g₂ : T ⟶ Z) (i₁ : W ⟶ Y) (i₂ : X ⟶ Z) (i₃ : S ⟶ T) (eq₁ : (CategoryTheory.CategoryStruct.comp f₁ i₁) = (CategoryTheory.CategoryStruct.comp i₃ g₁)) (eq₂ : (CategoryTheory.CategoryStruct.comp f₂ i₂) = (CategoryTheory.CategoryStruct.comp i₃ g₂)) : CategoryTheory.Limits.pushout f₁ f₂ ⟶ CategoryTheory.Limits.pushout g₁ g₂ := CategoryTheory.Limits.pushout.map f₁ f₂ g₁ g₂ i₁ i₂ i₃ eq₁ eq₂
-noncomputable abbrev OZPullbackMapDescOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y S T : C} (f : X ⟶ S) (g : Y ⟶ S) (i : S ⟶ T) : CategoryTheory.Limits.pullback f g ⟶ CategoryTheory.Limits.pullback ((CategoryTheory.CategoryStruct.comp f i)) ((CategoryTheory.CategoryStruct.comp g i)) := CategoryTheory.Limits.pullback.mapDesc f g i
-noncomputable abbrev OZPushoutMapLiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y S T : C} (f : T ⟶ X) (g : T ⟶ Y) (i : S ⟶ T) : CategoryTheory.Limits.pushout ((CategoryTheory.CategoryStruct.comp i f)) ((CategoryTheory.CategoryStruct.comp i g)) ⟶ CategoryTheory.Limits.pushout f g := CategoryTheory.Limits.pushout.mapLift f g i
-noncomputable abbrev OZIsPullbackLiftOf {C : Type} [Leanify.Types.SmallCategory C] {P X Y Z W : C} (h : W ⟶ X) (k : W ⟶ Y) (fst : P ⟶ X) (snd : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) (hP : CategoryTheory.IsPullback fst snd f g) (w : (CategoryTheory.CategoryStruct.comp h f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ P := hP.lift h k w
-noncomputable abbrev OZIsPushoutDescOf {C : Type} [Leanify.Types.SmallCategory C] {P X Y Z W : C} (h : X ⟶ W) (k : Y ⟶ W) (inl : X ⟶ P) (inr : Y ⟶ P) (f : Z ⟶ X) (g : Z ⟶ Y) (hP : CategoryTheory.IsPushout f g inl inr) (w : (CategoryTheory.CategoryStruct.comp f h) = (CategoryTheory.CategoryStruct.comp g k)) : P ⟶ W := hP.desc h k w
-noncomputable abbrev OZIsKernelPairLiftOf {C : Type} [Leanify.Types.SmallCategory C] {R X Y S : C} (p q : S ⟶ X) (a b : R ⟶ X) (f : X ⟶ Y) (hK : CategoryTheory.IsKernelPair f a b) (w : (CategoryTheory.CategoryStruct.comp p f) = (CategoryTheory.CategoryStruct.comp q f)) : S ⟶ R := hK.lift p q w
-noncomputable abbrev OZImageMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasImages C] [CategoryTheory.Limits.HasImageMaps C] {X Y P Q : C} (f : X ⟶ Y) (g : P ⟶ Q) (u : X ⟶ P) (v : Y ⟶ Q) (w : (CategoryTheory.CategoryStruct.comp u g) = (CategoryTheory.CategoryStruct.comp f v)) : CategoryTheory.Limits.image f ⟶ CategoryTheory.Limits.image g := CategoryTheory.Limits.image.map (CategoryTheory.Arrow.homMk' u v w)
-noncomputable abbrev OZImageCompIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (w : CategoryTheory.IsIso g) : CategoryTheory.Limits.image f ⟶ CategoryTheory.Limits.image ((CategoryTheory.CategoryStruct.comp f g)) := haveI := w; (CategoryTheory.Limits.image.compIso f g).hom
-noncomputable abbrev OZImageStrongEpiMonoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasStrongEpiMonoFactorisations C] {X I Y : C} (e : X ⟶ I) (m : I ⟶ Y) (w₁ : CategoryTheory.StrongEpi e) (w₂ : CategoryTheory.Mono m) : I ⟶ CategoryTheory.Limits.image ((CategoryTheory.CategoryStruct.comp e m)) := haveI := w₁; haveI := w₂; (CategoryTheory.Limits.image.isoStrongEpiMono e m rfl).hom
-noncomputable abbrev OZWeakEqualizerLiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {W X Y : C} (k : W ⟶ X) (f g : X ⟶ Y) (w : (CategoryTheory.CategoryStruct.comp k f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ CategoryTheory.Limits.weakEqualizer f g := CategoryTheory.Limits.weakEqualizer.lift k w
-noncomputable abbrev OZWeakPullbackLiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {W X Y Z : C} (h : W ⟶ X) (k : W ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) (w : (CategoryTheory.CategoryStruct.comp h f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ CategoryTheory.Limits.weakPullback f g := CategoryTheory.Limits.weakPullback.lift h k w
-noncomputable abbrev OZWeakLimitOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (w : CategoryTheory.Limits.HasWeakLimit F) : C := haveI := w; CategoryTheory.Limits.weakLimit F
-noncomputable abbrev OZWeakLimitPiOf {J C : Type} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (j : J) (w : CategoryTheory.Limits.HasWeakLimit F) : (haveI := w; CategoryTheory.Limits.weakLimit F) ⟶ F.obj j := haveI := w; CategoryTheory.Limits.weakLimit.π F j
+noncomputable abbrev OZCoequalizerDescOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasCoequalizers C] {X Y W : C} (k : Y ⟶ W) (f g : X ⟶ Y) (w : (CategoryTheory.CategoryStruct.comp f k) = (CategoryTheory.CategoryStruct.comp g k)) : CategoryTheory.Limits.coequalizer f g ⟶ W := CategoryTheory.Limits.coequalizer.desc k w
+noncomputable abbrev OZEqualizerLiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] {W X Y : C} (k : W ⟶ X) (f g : X ⟶ Y) (w : (CategoryTheory.CategoryStruct.comp k f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ CategoryTheory.Limits.equalizer f g := CategoryTheory.Limits.equalizer.lift k w
+noncomputable abbrev OZKernelMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] {X Y X' Y' : C} (f : X ⟶ Y) (f' : X' ⟶ Y') (p : X ⟶ X') (q : Y ⟶ Y') (w : (CategoryTheory.CategoryStruct.comp f q) = (CategoryTheory.CategoryStruct.comp p f')) : CategoryTheory.Limits.kernel f ⟶ CategoryTheory.Limits.kernel f' := CategoryTheory.Limits.kernel.map f f' p q w
+noncomputable abbrev OZCokernelMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasCokernels C] {X Y X' Y' : C} (f : X ⟶ Y) (f' : X' ⟶ Y') (p : X ⟶ X') (q : Y ⟶ Y') (w : (CategoryTheory.CategoryStruct.comp f q) = (CategoryTheory.CategoryStruct.comp p f')) : CategoryTheory.Limits.cokernel f ⟶ CategoryTheory.Limits.cokernel f' := CategoryTheory.Limits.cokernel.map f f' p q w
+noncomputable abbrev OZPullbackMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {W X Y Z S T : C} (f₁ : W ⟶ S) (f₂ : X ⟶ S) (g₁ : Y ⟶ T) (g₂ : Z ⟶ T) (i₁ : W ⟶ Y) (i₂ : X ⟶ Z) (i₃ : S ⟶ T) (eq₁ : (CategoryTheory.CategoryStruct.comp f₁ i₃) = (CategoryTheory.CategoryStruct.comp i₁ g₁)) (eq₂ : (CategoryTheory.CategoryStruct.comp f₂ i₃) = (CategoryTheory.CategoryStruct.comp i₂ g₂)) : CategoryTheory.Limits.pullback f₁ f₂ ⟶ CategoryTheory.Limits.pullback g₁ g₂ := CategoryTheory.Limits.pullback.map f₁ f₂ g₁ g₂ i₁ i₂ i₃ eq₁ eq₂
+noncomputable abbrev OZPushoutMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {W X Y Z S T : C} (f₁ : S ⟶ W) (f₂ : S ⟶ X) (g₁ : T ⟶ Y) (g₂ : T ⟶ Z) (i₁ : W ⟶ Y) (i₂ : X ⟶ Z) (i₃ : S ⟶ T) (eq₁ : (CategoryTheory.CategoryStruct.comp f₁ i₁) = (CategoryTheory.CategoryStruct.comp i₃ g₁)) (eq₂ : (CategoryTheory.CategoryStruct.comp f₂ i₂) = (CategoryTheory.CategoryStruct.comp i₃ g₂)) : CategoryTheory.Limits.pushout f₁ f₂ ⟶ CategoryTheory.Limits.pushout g₁ g₂ := CategoryTheory.Limits.pushout.map f₁ f₂ g₁ g₂ i₁ i₂ i₃ eq₁ eq₂
+noncomputable abbrev OZPullbackMapDescOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPullbacks C] {X Y S T : C} (f : X ⟶ S) (g : Y ⟶ S) (i : S ⟶ T) : CategoryTheory.Limits.pullback f g ⟶ CategoryTheory.Limits.pullback ((CategoryTheory.CategoryStruct.comp f i)) ((CategoryTheory.CategoryStruct.comp g i)) := CategoryTheory.Limits.pullback.mapDesc f g i
+noncomputable abbrev OZPushoutMapLiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasPushouts C] {X Y S T : C} (f : T ⟶ X) (g : T ⟶ Y) (i : S ⟶ T) : CategoryTheory.Limits.pushout ((CategoryTheory.CategoryStruct.comp i f)) ((CategoryTheory.CategoryStruct.comp i g)) ⟶ CategoryTheory.Limits.pushout f g := CategoryTheory.Limits.pushout.mapLift f g i
+noncomputable abbrev OZIsPullbackLiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {P X Y Z W : C} (h : W ⟶ X) (k : W ⟶ Y) (fst : P ⟶ X) (snd : P ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) (hP : CategoryTheory.IsPullback fst snd f g) (w : (CategoryTheory.CategoryStruct.comp h f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ P := hP.lift h k w
+noncomputable abbrev OZIsPushoutDescOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {P X Y Z W : C} (h : X ⟶ W) (k : Y ⟶ W) (inl : X ⟶ P) (inr : Y ⟶ P) (f : Z ⟶ X) (g : Z ⟶ Y) (hP : CategoryTheory.IsPushout f g inl inr) (w : (CategoryTheory.CategoryStruct.comp f h) = (CategoryTheory.CategoryStruct.comp g k)) : P ⟶ W := hP.desc h k w
+noncomputable abbrev OZIsKernelPairLiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {R X Y S : C} (p q : S ⟶ X) (a b : R ⟶ X) (f : X ⟶ Y) (hK : CategoryTheory.IsKernelPair f a b) (w : (CategoryTheory.CategoryStruct.comp p f) = (CategoryTheory.CategoryStruct.comp q f)) : S ⟶ R := hK.lift p q w
+noncomputable abbrev OZImageMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasImages C] [CategoryTheory.Limits.HasImageMaps C] {X Y P Q : C} (f : X ⟶ Y) (g : P ⟶ Q) (u : X ⟶ P) (v : Y ⟶ Q) (w : (CategoryTheory.CategoryStruct.comp u g) = (CategoryTheory.CategoryStruct.comp f v)) : CategoryTheory.Limits.image f ⟶ CategoryTheory.Limits.image g := CategoryTheory.Limits.image.map (CategoryTheory.Arrow.homMk' u v w)
+noncomputable abbrev OZImageCompIsoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasEqualizers C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) (w : CategoryTheory.IsIso g) : CategoryTheory.Limits.image f ⟶ CategoryTheory.Limits.image ((CategoryTheory.CategoryStruct.comp f g)) := haveI := w; (CategoryTheory.Limits.image.compIso f g).hom
+noncomputable abbrev OZImageStrongEpiMonoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasStrongEpiMonoFactorisations C] {X I Y : C} (e : X ⟶ I) (m : I ⟶ Y) (w₁ : CategoryTheory.StrongEpi e) (w₂ : CategoryTheory.Mono m) : I ⟶ CategoryTheory.Limits.image ((CategoryTheory.CategoryStruct.comp e m)) := haveI := w₁; haveI := w₂; (CategoryTheory.Limits.image.isoStrongEpiMono e m rfl).hom
+noncomputable abbrev OZWeakEqualizerLiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakEqualizers C] {W X Y : C} (k : W ⟶ X) (f g : X ⟶ Y) (w : (CategoryTheory.CategoryStruct.comp k f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ CategoryTheory.Limits.weakEqualizer f g := CategoryTheory.Limits.weakEqualizer.lift k w
+noncomputable abbrev OZWeakPullbackLiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasWeakPullbacks C] {W X Y Z : C} (h : W ⟶ X) (k : W ⟶ Y) (f : X ⟶ Z) (g : Y ⟶ Z) (w : (CategoryTheory.CategoryStruct.comp h f) = (CategoryTheory.CategoryStruct.comp k g)) : W ⟶ CategoryTheory.Limits.weakPullback f g := CategoryTheory.Limits.weakPullback.lift h k w
+noncomputable abbrev OZWeakLimitOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (w : CategoryTheory.Limits.HasWeakLimit F) : C := haveI := w; CategoryTheory.Limits.weakLimit F
+noncomputable abbrev OZWeakLimitPiOf.{u₁, u₂} {J : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory J] [Leanify.Types.SmallCategory C] (F : Leanify.Types.UFunctorOf J C) (j : J) (w : CategoryTheory.Limits.HasWeakLimit F) : (haveI := w; CategoryTheory.Limits.weakLimit F) ⟶ F.obj j := haveI := w; CategoryTheory.Limits.weakLimit.π F j
 open CategoryTheory in
-noncomputable abbrev VZChosenRetractionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Y ⟶ X :=
+noncomputable abbrev VZChosenRetractionOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Y ⟶ X :=
   @dite _ (CategoryTheory.IsSplitMono f) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.retraction f) (fun _ => 0)
 open CategoryTheory in
-noncomputable abbrev VZChosenSectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Y ⟶ X :=
+noncomputable abbrev VZChosenSectionOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Y ⟶ X :=
   @dite _ (CategoryTheory.IsSplitEpi f) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.section_ f) (fun _ => 0)
 open CategoryTheory in
-noncomputable abbrev VZClassifyingMorphismOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] {U X : C} (m : U ⟶ X) : X ⟶ CategoryTheory.HasSubobjectClassifier.Ω C :=
+noncomputable abbrev VZClassifyingMorphismOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.HasSubobjectClassifier C] {U X : C} (m : U ⟶ X) : X ⟶ CategoryTheory.HasSubobjectClassifier.Ω C :=
   @dite _ (CategoryTheory.Mono m) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.HasSubobjectClassifier.χ m) (fun _ => CategoryTheory.HasSubobjectClassifier.χ (CategoryTheory.CategoryStruct.id X))
 /-- (batch VZ) The chosen cycles object of the short complex of `f` and `g` where it exists (Mathlib
 `(ShortComplex.mk f g w).cycles`), else `Y`: an object with a domain, said only through the morphisms of the entries that
 ask the condition. -/
-noncomputable def VZSCCyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+noncomputable def VZSCCyclesObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
   @dite _ (VZSCHasLeftHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).cycles) (fun _ => Y)
 theorem VZSCCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasLeftHomologyOf f g) :
     (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).cycles) = VZSCCyclesObj f g := by
@@ -7311,7 +7329,7 @@ theorem VZSCCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryThe
 /-- (batch VZ) The chosen opcycles object of the short complex of `f` and `g` where it exists (Mathlib
 `(ShortComplex.mk f g w).opcycles`), else `Y`: an object with a domain, said only through the morphisms of the entries that
 ask the condition. -/
-noncomputable def VZSCOpcyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+noncomputable def VZSCOpcyclesObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
   @dite _ (VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).opcycles) (fun _ => Y)
 theorem VZSCOpcyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasRightHomologyOf f g) :
     (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).opcycles) = VZSCOpcyclesObj f g := by
@@ -7319,7 +7337,7 @@ theorem VZSCOpcyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryT
 /-- (batch VZ) The chosen homology object of the short complex of `f` and `g` where it exists (Mathlib
 `(ShortComplex.mk f g w).homology`), else `Y`: an object with a domain, said only through the morphisms of the entries that
 ask the condition. -/
-noncomputable def VZSCHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+noncomputable def VZSCHomologyObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
   @dite _ (VZSCHasHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).homology) (fun _ => Y)
 theorem VZSCHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasHomologyOf f g) :
     (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).homology) = VZSCHomologyObj f g := by
@@ -7327,7 +7345,7 @@ theorem VZSCHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryT
 /-- (batch VZ) The chosen leftHomology object of the short complex of `f` and `g` where it exists (Mathlib
 `(ShortComplex.mk f g w).leftHomology`), else `Y`: an object with a domain, said only through the morphisms of the entries that
 ask the condition. -/
-noncomputable def VZSCLeftHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+noncomputable def VZSCLeftHomologyObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
   @dite _ (VZSCHasLeftHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).leftHomology) (fun _ => Y)
 theorem VZSCLeftHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasLeftHomologyOf f g) :
     (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).leftHomology) = VZSCLeftHomologyObj f g := by
@@ -7335,7 +7353,7 @@ theorem VZSCLeftHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [Categ
 /-- (batch VZ) The chosen rightHomology object of the short complex of `f` and `g` where it exists (Mathlib
 `(ShortComplex.mk f g w).rightHomology`), else `Y`: an object with a domain, said only through the morphisms of the entries that
 ask the condition. -/
-noncomputable def VZSCRightHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
+noncomputable def VZSCRightHomologyObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : C :=
   @dite _ (VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).rightHomology) (fun _ => Y)
 theorem VZSCRightHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} {f : X ⟶ Y} {g : Y ⟶ Z} (h : VZSCHasRightHomologyOf f g) :
     (haveI := h.2; (CategoryTheory.ShortComplex.mk f g h.1).rightHomology) = VZSCRightHomologyObj f g := by
@@ -7362,7 +7380,7 @@ noncomputable abbrev VZInducedCyclesMorphismOf {C : Type} [Leanify.Types.SmallCa
 open CategoryTheory in
 noncomputable abbrev VZInducedOpcyclesMorphismOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCOpcyclesObj f g ⟶ Z :=
   @dite _ (VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.2; CategoryTheory.eqToHom (VZSCOpcyclesObj_eq (h)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1).fromOpcycles) (fun _ => 0)
-abbrev VZComposesToZeroOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := CategoryTheory.CategoryStruct.comp f g = 0
+abbrev VZComposesToZeroOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : Prop := CategoryTheory.CategoryStruct.comp f g = 0
 open CategoryTheory in
 noncomputable abbrev VZCyclesLiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A X Y Z : C} (k : A ⟶ Y) (f : X ⟶ Y) (g : Y ⟶ Z) : A ⟶ VZSCCyclesObj f g :=
   @dite _ (VZSCHasLeftHomologyOf f g ∧ CategoryTheory.CategoryStruct.comp k g = 0) (Classical.propDecidable _) (fun h => haveI := h.1.2; (CategoryTheory.ShortComplex.mk f g h.1.1).liftCycles k h.2 ≫ CategoryTheory.eqToHom (VZSCCyclesObj_eq (h.1))) (fun _ => 0)
@@ -7373,13 +7391,13 @@ open CategoryTheory in
 noncomputable abbrev VZLeftRightHomologyComparisonOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : VZSCLeftHomologyObj f g ⟶ VZSCRightHomologyObj f g :=
   @dite _ (VZSCHasLeftHomologyOf f g ∧ VZSCHasRightHomologyOf f g) (Classical.propDecidable _) (fun h => haveI := h.1.2; haveI := h.2.2; CategoryTheory.eqToHom (VZSCLeftHomologyObj_eq (h.1)).symm ≫ (CategoryTheory.ShortComplex.mk f g h.1.1).leftRightHomologyComparison ≫ CategoryTheory.eqToHom (VZSCRightHomologyObj_eq (h.2))) (fun _ => 0)
 open CategoryTheory in
-noncomputable abbrev VZAbelianImageToKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Abelian.image f ⟶ CategoryTheory.Limits.kernel g :=
+noncomputable abbrev VZAbelianImageToKernelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Abelian.image f ⟶ CategoryTheory.Limits.kernel g :=
   @dite _ (CategoryTheory.CategoryStruct.comp f g = 0) (Classical.propDecidable _) (fun h => (CategoryTheory.ShortComplex.mk f g h).abelianImageToKernel) (fun _ => 0)
 open CategoryTheory in
-noncomputable abbrev VZCokernelToAbelianCoimageOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.cokernel f ⟶ CategoryTheory.Abelian.coimage g :=
+noncomputable abbrev VZCokernelToAbelianCoimageOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.cokernel f ⟶ CategoryTheory.Abelian.coimage g :=
   @dite _ (CategoryTheory.CategoryStruct.comp f g = 0) (Classical.propDecidable _) (fun h => (CategoryTheory.ShortComplex.mk f g h).cokernelToAbelianCoimage) (fun _ => 0)
 open CategoryTheory in
-noncomputable abbrev VZImageToKernelOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.image f ⟶ CategoryTheory.Limits.kernel g :=
+noncomputable abbrev VZImageToKernelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasKernels C] [CategoryTheory.Limits.HasImages C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : CategoryTheory.Limits.image f ⟶ CategoryTheory.Limits.kernel g :=
   @dite _ (CategoryTheory.CategoryStruct.comp f g = 0) (Classical.propDecidable _) (fun h => imageToKernel' f g h) (fun _ => 0)
 abbrev WZEventuallyConstSeqOf {α : Type} (s : ℝ → α) : Prop :=
   ∃ m : ℕ, ∀ n : ℕ, m ≤ n → s n = s m
@@ -7554,7 +7572,7 @@ abbrev VZProdHomPairOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.T
   (VZProdCatOf.ofProd (P := P)).map (X := (a, b)) (Y := (a', b')) (f, g)
 abbrev VZFunctorProdOf {P Q A B C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory Q] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf A B P] [VZProdCatOf C D Q] (F : UFunctorOf A C) (G : UFunctorOf B D) : UFunctorOf P Q :=
   CategoryTheory.Functor.comp VZProdCatOf.toProd (CategoryTheory.Functor.comp (CategoryTheory.Functor.prod F G) VZProdCatOf.ofProd)
-abbrev VZFunctorPairOf {P C D A : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [VZProdCatOf C D P] (F : UFunctorOf A C) (G : UFunctorOf A D) : UFunctorOf A P :=
+abbrev VZFunctorPairOf.{u₁} {P : Type} {C : Type} {D : Type} {A : Type u₁} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory A] [VZProdCatOf C D P] (F : UFunctorOf A C) (G : UFunctorOf A D) : UFunctorOf A P :=
   CategoryTheory.Functor.comp (CategoryTheory.Functor.prod' F G) VZProdCatOf.ofProd
 abbrev VZProdFstFunctorOf {P C D : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZProdCatOf C D P] (_ : Set P) : UFunctorOf P C :=
   CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := D)) (CategoryTheory.Prod.fst C D)
@@ -7997,9 +8015,9 @@ abbrev VYSwapOf {P C D S : Type} [Pairs C D P] [Leanify.Types.SmallCategory P] [
   CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := D) (P := P)) (CategoryTheory.Functor.comp (CategoryTheory.Prod.swap C D) (VZProdCatOf.ofProd (C := D) (D := C) (P := S)))
 abbrev VYEvalUncurriedOf {P C O D : Type} [Pairs C O P] [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory D] [VZProdCatOf C O P] [VZFunctorCatOf C D O] (_ : Set P) : UFunctorOf P D :=
   CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := O) (P := P)) (CategoryTheory.Functor.comp (CategoryTheory.Functor.prod (CategoryTheory.Functor.id C) (VZFunctorCatOf.toFun (D := C) (E := D) (O := O))) (CategoryTheory.evaluationUncurried C D))
-abbrev VYPreservesLimitClassOf {O C D J : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O] (_ : Set O) (K : UFunctorOf J C) : Set O :=
+abbrev VYPreservesLimitClassOf.{u₁} {O : Type} {C : Type} {D : Type} {J : Type u₁} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O] (_ : Set O) (K : UFunctorOf J C) : Set O :=
   {X : O | CategoryTheory.ObjectProperty.preservesLimit K ((VZFunctorCatOf.toFun (D := C) (E := D) (O := O)).obj X)}
-abbrev VYPreservesLimitsOfShapeClassOf {O C D J : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O] (_ : Set O) (_ : Set J) : Set O :=
+abbrev VYPreservesLimitsOfShapeClassOf.{u₁} {O : Type} {C : Type} {D : Type} {J : Type u₁} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O] (_ : Set O) (_ : Set J) : Set O :=
   {X : O | CategoryTheory.ObjectProperty.preservesLimitsOfShape J ((VZFunctorCatOf.toFun (D := C) (E := D) (O := O)).obj X)}
 abbrev VYIsInvertedBy₂Of {O C D J : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [Leanify.Types.SmallCategory J] [VZFunctorCatOf C D O]
     (W₁ : Set (ArrowsOf J)) (W₂ : Set (ArrowsOf C)) (F : UFunctorOf J O) : Prop :=
@@ -8009,110 +8027,110 @@ abbrev VYNatProdOf {P Q A B C D : Type} [Leanify.Types.SmallCategory P] [Leanify
   CategoryTheory.Functor.whiskerLeft VZProdCatOf.toProd (CategoryTheory.Functor.whiskerRight (CategoryTheory.NatTrans.prod α β) VZProdCatOf.ofProd)
 /-- (VY) The monoid structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYMonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.MonObj X`. -/
-def VYMonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.MonObj X
+def VYMonoidStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type u₁ := Σ X : C, CategoryTheory.MonObj X
 /-- The monoid structures on the object `X` (Mathlib `CategoryTheory.MonObj X`, the data). -/
-abbrev VYMonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.MonObj X
+abbrev VYMonoidStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.MonObj X
 /-- (VY) The additive monoid structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYAdditiveMonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.AddMonObj X`. -/
-def VYAdditiveMonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.AddMonObj X
+def VYAdditiveMonoidStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type u₁ := Σ X : C, CategoryTheory.AddMonObj X
 /-- The additive monoid structures on the object `X` (Mathlib `CategoryTheory.AddMonObj X`, the data). -/
-abbrev VYAdditiveMonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.AddMonObj X
+abbrev VYAdditiveMonoidStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.AddMonObj X
 /-- (VY) The comonoid structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYComonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.ComonObj X`. -/
-def VYComonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.ComonObj X
+def VYComonoidStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type u₁ := Σ X : C, CategoryTheory.ComonObj X
 /-- The comonoid structures on the object `X` (Mathlib `CategoryTheory.ComonObj X`, the data). -/
-abbrev VYComonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.ComonObj X
+abbrev VYComonoidStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.ComonObj X
 /-- (VY) The group structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYGroupStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.GrpObj X`. -/
-def VYGroupStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] : Type := Σ X : C, CategoryTheory.GrpObj X
+def VYGroupStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] : Type u₁ := Σ X : C, CategoryTheory.GrpObj X
 /-- The group structures on the object `X` (Mathlib `CategoryTheory.GrpObj X`, the data). -/
-abbrev VYGroupStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Type := CategoryTheory.GrpObj X
+abbrev VYGroupStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Type := CategoryTheory.GrpObj X
 /-- (VY) The additive group structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYAdditiveGroupStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.AddGrpObj X`. -/
-def VYAdditiveGroupStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] : Type := Σ X : C, CategoryTheory.AddGrpObj X
+def VYAdditiveGroupStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] : Type u₁ := Σ X : C, CategoryTheory.AddGrpObj X
 /-- The additive group structures on the object `X` (Mathlib `CategoryTheory.AddGrpObj X`, the data). -/
-abbrev VYAdditiveGroupStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Type := CategoryTheory.AddGrpObj X
+abbrev VYAdditiveGroupStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] (X : C) : Type := CategoryTheory.AddGrpObj X
 /-- (VY) The bimonoid structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYBimonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.BimonObj X`. -/
-def VYBimonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] : Type := Σ X : C, CategoryTheory.BimonObj X
+def VYBimonoidStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] : Type u₁ := Σ X : C, CategoryTheory.BimonObj X
 /-- The bimonoid structures on the object `X` (Mathlib `CategoryTheory.BimonObj X`, the data). -/
-abbrev VYBimonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Type := CategoryTheory.BimonObj X
+abbrev VYBimonoidStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Type := CategoryTheory.BimonObj X
 /-- (VY) The Hopf monoid structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYHopfMonoidStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.HopfObj X`. -/
-def VYHopfMonoidStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] : Type := Σ X : C, CategoryTheory.HopfObj X
+def VYHopfMonoidStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] : Type u₁ := Σ X : C, CategoryTheory.HopfObj X
 /-- The Hopf monoid structures on the object `X` (Mathlib `CategoryTheory.HopfObj X`, the data). -/
-abbrev VYHopfMonoidStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Type := CategoryTheory.HopfObj X
+abbrev VYHopfMonoidStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X : C) : Type := CategoryTheory.HopfObj X
 /-- (VY) The left dual structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYLeftDualStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.HasLeftDual X`. -/
-def VYLeftDualStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.HasLeftDual X
+def VYLeftDualStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type u₁ := Σ X : C, CategoryTheory.HasLeftDual X
 /-- The left dual structures on the object `X` (Mathlib `CategoryTheory.HasLeftDual X`, the data). -/
-abbrev VYLeftDualStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.HasLeftDual X
+abbrev VYLeftDualStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type u₁ := CategoryTheory.HasLeftDual X
 /-- (VY) The right dual structures on the objects of a category, each with its object: a sort over the category, indexed by
 the object (`VYRightDualStructureAt`, the guard of role `guard1`); a claim binds a variable of it at `CategoryTheory.HasRightDual X`. -/
-def VYRightDualStructuresOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X : C, CategoryTheory.HasRightDual X
+def VYRightDualStructuresOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type u₁ := Σ X : C, CategoryTheory.HasRightDual X
 /-- The right dual structures on the object `X` (Mathlib `CategoryTheory.HasRightDual X`, the data). -/
-abbrev VYRightDualStructureAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type := CategoryTheory.HasRightDual X
+abbrev VYRightDualStructureAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X : C) : Type u₁ := CategoryTheory.HasRightDual X
 /-- (VY) The exact pairings of two objects of a category, each with its objects: a sort over the category, indexed by
 the two objects (`VYExactPairingAt`, the guards of roles `guard` and `guard2`); a claim binds a variable of it at `CategoryTheory.ExactPairing X Y`. -/
-def VYExactPairingsOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type := Σ X Y : C, CategoryTheory.ExactPairing X Y
+def VYExactPairingsOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] : Type u₁ := Σ X Y : C, CategoryTheory.ExactPairing X Y
 /-- The exact pairings of the objects `X` and `Y` (Mathlib `CategoryTheory.ExactPairing X Y`, the data). -/
-abbrev VYExactPairingAt {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : Type := CategoryTheory.ExactPairing X Y
+abbrev VYExactPairingAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] (X Y : C) : Type := CategoryTheory.ExactPairing X Y
 /-- (VY) The structure morphisms of two objects of a category, each with its objects: a sort over the category, indexed by
 the two objects (`VYStructureMorphismAt`, the guards of roles `guard` and `guard2`); a claim binds a variable of it at `CategoryTheory.OverClass X Y`. -/
-def VYStructureMorphismsOf (C : Type) [Leanify.Types.SmallCategory C] : Type := Σ X Y : C, CategoryTheory.OverClass X Y
+def VYStructureMorphismsOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Type u₁ := Σ X Y : C, CategoryTheory.OverClass X Y
 /-- The structure morphisms of the objects `X` and `Y` (Mathlib `CategoryTheory.OverClass X Y`, the data). -/
-abbrev VYStructureMorphismAt {C : Type} [Leanify.Types.SmallCategory C] (X Y : C) : Type := CategoryTheory.OverClass X Y
-abbrev VYMonMulOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.MonObj X) :=
+abbrev VYStructureMorphismAt.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X Y : C) : Type := CategoryTheory.OverClass X Y
+abbrev VYMonMulOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.MonObj X) :=
   s.mul
-abbrev VYMonOneOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.MonObj X) :=
+abbrev VYMonOneOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.MonObj X) :=
   s.one
-abbrev VYAddMonAddOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.AddMonObj X) :=
+abbrev VYAddMonAddOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.AddMonObj X) :=
   s.add
-abbrev VYAddMonZeroOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.AddMonObj X) :=
+abbrev VYAddMonZeroOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.AddMonObj X) :=
   s.zero
-abbrev VYComonComulOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.ComonObj X) :=
+abbrev VYComonComulOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.ComonObj X) :=
   s.comul
-abbrev VYComonCounitOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.ComonObj X) :=
+abbrev VYComonCounitOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (s : CategoryTheory.ComonObj X) :=
   s.counit
-abbrev VYGrpInvOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
+abbrev VYGrpInvOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
   s.inv
-abbrev VYAddGrpNegOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
+abbrev VYAddGrpNegOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
   s.neg
-abbrev VYGrpCommutatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
+abbrev VYGrpCommutatorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
   @CategoryTheory.GrpObj.commutator C _ _ X s
-abbrev VYGrpConjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
+abbrev VYGrpConjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.GrpObj X) :=
   @CategoryTheory.GrpObj.conj C _ _ X s
-abbrev VYAddGrpCommutatorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
+abbrev VYAddGrpCommutatorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
   @CategoryTheory.AddGrpObj.addCommutator C _ _ X s
-abbrev VYAddGrpConjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
+abbrev VYAddGrpConjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X : C} (s : CategoryTheory.AddGrpObj X) :=
   @CategoryTheory.AddGrpObj.addConj C _ _ X s
-abbrev VYHopfAntipodeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] {X : C} (s : CategoryTheory.HopfObj X) :=
+abbrev VYHopfAntipodeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] {X : C} (s : CategoryTheory.HopfObj X) :=
   s.antipode
-abbrev VYOverHomOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (s : CategoryTheory.OverClass X Y) :=
+abbrev VYOverHomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (s : CategoryTheory.OverClass X Y) :=
   s.hom
-abbrev VYCoevaluationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ExactPairing X Y) :=
+abbrev VYCoevaluationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ExactPairing X Y) :=
   s.coevaluation'
-abbrev VYEvaluationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ExactPairing X Y) :=
+abbrev VYEvaluationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ExactPairing X Y) :=
   s.evaluation'
-abbrev VYIsMonHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.MonObj X) (t : CategoryTheory.MonObj Y) (f : X ⟶ Y) : Prop :=
+abbrev VYIsMonHomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.MonObj X) (t : CategoryTheory.MonObj Y) (f : X ⟶ Y) : Prop :=
   @CategoryTheory.IsMonHom C _ _ X Y s t f
-abbrev VYIsAddMonHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.AddMonObj X) (t : CategoryTheory.AddMonObj Y) (f : X ⟶ Y) : Prop :=
+abbrev VYIsAddMonHomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.AddMonObj X) (t : CategoryTheory.AddMonObj Y) (f : X ⟶ Y) : Prop :=
   @CategoryTheory.IsAddMonHom C _ _ X Y s t f
-abbrev VYIsComonHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ComonObj X) (t : CategoryTheory.ComonObj Y) (f : X ⟶ Y) : Prop :=
+abbrev VYIsComonHomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (s : CategoryTheory.ComonObj X) (t : CategoryTheory.ComonObj Y) (f : X ⟶ Y) : Prop :=
   @CategoryTheory.IsComonHom C _ _ X Y s t f
-abbrev VYIsBimonHomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] {X Y : C} (s : CategoryTheory.BimonObj X) (t : CategoryTheory.BimonObj Y) (f : X ⟶ Y) : Prop :=
+abbrev VYIsBimonHomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] {X Y : C} (s : CategoryTheory.BimonObj X) (t : CategoryTheory.BimonObj Y) (f : X ⟶ Y) : Prop :=
   @CategoryTheory.IsBimonHom C _ _ _ X Y s t f
-abbrev VYHomIsOverOf {C : Type} [Leanify.Types.SmallCategory C] {X Y S : C} (s : CategoryTheory.OverClass X S) (t : CategoryTheory.OverClass Y S) (f : X ⟶ Y) : Prop :=
+abbrev VYHomIsOverOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y S : C} (s : CategoryTheory.OverClass X S) (t : CategoryTheory.OverClass Y S) (f : X ⟶ Y) : Prop :=
   @CategoryTheory.HomIsOver C _ X Y f S s t
-abbrev VYIsMonHomNormalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X Y : C} (s : CategoryTheory.GrpObj X) (t : CategoryTheory.GrpObj Y) (f : X ⟶ Y) : Prop :=
+abbrev VYIsMonHomNormalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X Y : C} (s : CategoryTheory.GrpObj X) (t : CategoryTheory.GrpObj Y) (f : X ⟶ Y) : Prop :=
   @CategoryTheory.IsMonHom.Normal C _ _ Y X t s f
-abbrev VYIsAddMonHomNormalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X Y : C} (s : CategoryTheory.AddGrpObj X) (t : CategoryTheory.AddGrpObj Y) (f : X ⟶ Y) : Prop :=
+abbrev VYIsAddMonHomNormalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] {X Y : C} (s : CategoryTheory.AddGrpObj X) (t : CategoryTheory.AddGrpObj Y) (f : X ⟶ Y) : Prop :=
   @CategoryTheory.IsAddMonHom.Normal C _ _ Y X t s f
-abbrev VYIsStableUnderComonoidOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (W : Set (ArrowsOf C)) (s : CategoryTheory.ComonObj X) : Prop :=
+abbrev VYIsStableUnderComonoidOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X : C} (W : Set (ArrowsOf C)) (s : CategoryTheory.ComonObj X) : Prop :=
   @CategoryTheory.MorphismProperty.IsStableUnderComonoid C _ _ (UMorphismPropertyOf W) X s
-abbrev VYLeftAdjointMateOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (f : X ⟶ Y) (s : CategoryTheory.HasLeftDual X) (t : CategoryTheory.HasLeftDual Y) :=
+abbrev VYLeftAdjointMateOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (f : X ⟶ Y) (s : CategoryTheory.HasLeftDual X) (t : CategoryTheory.HasLeftDual Y) :=
   @CategoryTheory.leftAdjointMate C _ _ X Y s t f
-abbrev VYRightAdjointMateOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (f : X ⟶ Y) (s : CategoryTheory.HasRightDual X) (t : CategoryTheory.HasRightDual Y) :=
+abbrev VYRightAdjointMateOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {X Y : C} (f : X ⟶ Y) (s : CategoryTheory.HasRightDual X) (t : CategoryTheory.HasRightDual Y) :=
   @CategoryTheory.rightAdjointMate C _ _ X Y s t f
 noncomputable abbrev MPMvConstantCoeffOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : α := MvPolynomial.constantCoeff p
 noncomputable abbrev MPMvExpandOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (n : ℝ) : MvPolynomial β α := MvPolynomial.expand ⌊n⌋₊ p
@@ -8249,7 +8267,7 @@ noncomputable abbrev OPOptionNoneOf {α : Type} (_ : Set α) : Option α := none
 noncomputable abbrev OPOptionMapOf {α β : Type} (a : Option α) (f : α → β) : Option β := a.map f
 /-- (batch HC) The chain complexes of a category with zero morphisms, indexed by the natural numbers (Mathlib
 `ChainComplex C ℕ`, `HomologicalComplex C (ComplexShape.down ℕ)`): the sort that `Let $K$ be a chain complex in $C$.` binds. -/
-abbrev HCChainComplexOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Type :=
+abbrev HCChainComplexOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Type u₁ :=
   HomologicalComplex C (ComplexShape.down ℕ)
 /-- (batch HC) The cochain complexes of a category with zero morphisms make a small category (Mathlib's: its morphisms are
 the chain maps): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
@@ -8265,14 +8283,14 @@ instance HCChainCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.L
 /-- (batch HC) The zero morphisms of the category of chain complexes (Mathlib's). -/
 instance HCChainZero (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : CategoryTheory.Limits.HasZeroMorphisms (HCChainComplexOf C) :=
   inferInstanceAs (CategoryTheory.Limits.HasZeroMorphisms (HomologicalComplex C (ComplexShape.down ℕ)))
-noncomputable abbrev HCChainObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C := K.X ⌊n⌋₊
-noncomputable abbrev HCChainDiffOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : K.X ⌊n⌋₊ ⟶ K.X (⌊n⌋₊ - 1) := K.d ⌊n⌋₊ (⌊n⌋₊ - 1)
-abbrev HCChainExactAtOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : Prop := K.ExactAt ⌊n⌋₊
-abbrev HCChainAcyclicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) : Prop := K.Acyclic
-abbrev HCCochainHasHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.HasHomology ⌊n⌋
+noncomputable abbrev HCChainObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C := K.X ⌊n⌋₊
+noncomputable abbrev HCChainDiffOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : K.X ⌊n⌋₊ ⟶ K.X (⌊n⌋₊ - 1) := K.d ⌊n⌋₊ (⌊n⌋₊ - 1)
+abbrev HCChainExactAtOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : Prop := K.ExactAt ⌊n⌋₊
+abbrev HCChainAcyclicOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) : Prop := K.Acyclic
+abbrev HCCochainHasHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.HasHomology ⌊n⌋
 /-- (batch HC) The chosen homology object of a cochain complex in degree `n` where it has the homology there (Mathlib
 `K.homology n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HCCochainHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
+noncomputable def HCCochainHomologyObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
   @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.homology ⌊n⌋) (fun _ => K.X ⌊n⌋)
 theorem HCCochainHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : UCochainComplexOf C} {n : ℝ} (h : HCCochainHasHomologyOf K n) :
     (haveI := h; K.homology ⌊n⌋) = HCCochainHomologyObj K n := by
@@ -8280,7 +8298,7 @@ theorem HCCochainHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [Cate
 noncomputable abbrev HCCochainHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C := HCCochainHomologyObj K n
 /-- (batch HC) The chosen cycles object of a cochain complex in degree `n` where it has the homology there (Mathlib
 `K.cycles n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HCCochainCyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
+noncomputable def HCCochainCyclesObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
   @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.cycles ⌊n⌋) (fun _ => K.X ⌊n⌋)
 theorem HCCochainCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : UCochainComplexOf C} {n : ℝ} (h : HCCochainHasHomologyOf K n) :
     (haveI := h; K.cycles ⌊n⌋) = HCCochainCyclesObj K n := by
@@ -8288,7 +8306,7 @@ theorem HCCochainCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [Catego
 noncomputable abbrev HCCochainCyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C := HCCochainCyclesObj K n
 /-- (batch HC) The chosen opcycles object of a cochain complex in degree `n` where it has the homology there (Mathlib
 `K.opcycles n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HCCochainOpcyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
+noncomputable def HCCochainOpcyclesObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : C :=
   @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.opcycles ⌊n⌋) (fun _ => K.X ⌊n⌋)
 theorem HCCochainOpcyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : UCochainComplexOf C} {n : ℝ} (h : HCCochainHasHomologyOf K n) :
     (haveI := h; K.opcycles ⌊n⌋) = HCCochainOpcyclesObj K n := by
@@ -8312,8 +8330,8 @@ noncomputable abbrev HCCochainToCyclesOf {C : Type} [Leanify.Types.SmallCategory
 open CategoryTheory in
 noncomputable abbrev HCCochainFromOpcyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : HCCochainOpcyclesObj K n ⟶ K.X (⌊n⌋ + 1) :=
   @dite _ (HCCochainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCCochainOpcyclesObj_eq h).symm ≫ K.fromOpcycles ⌊n⌋ (⌊n⌋ + 1)) (fun _ => 0)
-noncomputable abbrev HCCochainComponentOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.X ⌊n⌋ ⟶ L.X ⌊n⌋ := f.f ⌊n⌋
-abbrev HCCochainBothHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (_ : K ⟶ L) (n : ℝ) : Prop := K.HasHomology ⌊n⌋ ∧ L.HasHomology ⌊n⌋
+noncomputable abbrev HCCochainComponentOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.X ⌊n⌋ ⟶ L.X ⌊n⌋ := f.f ⌊n⌋
+abbrev HCCochainBothHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (_ : K ⟶ L) (n : ℝ) : Prop := K.HasHomology ⌊n⌋ ∧ L.HasHomology ⌊n⌋
 open CategoryTheory in
 noncomputable abbrev HCCochainHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCCochainHomologyObj K n ⟶ HCCochainHomologyObj L n :=
   @dite _ (HCCochainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCCochainHomologyObj_eq h.1).symm ≫ HomologicalComplex.homologyMap f ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainHomologyObj_eq h.2)) (fun _ => 0)
@@ -8323,17 +8341,17 @@ noncomputable abbrev HCCochainCyclesMapOf {C : Type} [Leanify.Types.SmallCategor
 open CategoryTheory in
 noncomputable abbrev HCCochainOpcyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCCochainOpcyclesObj K n ⟶ HCCochainOpcyclesObj L n :=
   @dite _ (HCCochainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCCochainOpcyclesObj_eq h.1).symm ≫ HomologicalComplex.opcyclesMap f ⌊n⌋ ≫ CategoryTheory.eqToHom (HCCochainOpcyclesObj_eq h.2)) (fun _ => 0)
-abbrev HCCochainQuasiIsoAtOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : Prop :=
+abbrev HCCochainQuasiIsoAtOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : Prop :=
   ∃ (_ : K.HasHomology ⌊n⌋) (_ : L.HasHomology ⌊n⌋), QuasiIsoAt f ⌊n⌋
-abbrev HCCochainQuasiIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) : Prop :=
+abbrev HCCochainQuasiIsoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) : Prop :=
   ∃ (_ : ∀ i, K.HasHomology i) (_ : ∀ i, L.HasHomology i), QuasiIso f
-abbrev HCCochainHomotopicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f g : K ⟶ L) : Prop := Nonempty (Homotopy f g)
-noncomputable abbrev HCCochainSingleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (A : C) (n : ℝ) : UCochainComplexOf C :=
+abbrev HCCochainHomotopicOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f g : K ⟶ L) : Prop := Nonempty (Homotopy f g)
+noncomputable abbrev HCCochainSingleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (A : C) (n : ℝ) : UCochainComplexOf C :=
   (HomologicalComplex.single C (ComplexShape.up ℤ) ⌊n⌋).obj A
-abbrev HCChainHasHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : Prop := K.HasHomology ⌊n⌋₊
+abbrev HCChainHasHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : Prop := K.HasHomology ⌊n⌋₊
 /-- (batch HC) The chosen homology object of a chain complex in degree `n` where it has the homology there (Mathlib
 `K.homology n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HCChainHomologyObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
+noncomputable def HCChainHomologyObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
   @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.homology ⌊n⌋₊) (fun _ => K.X ⌊n⌋₊)
 theorem HCChainHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : HCChainComplexOf C} {n : ℝ} (h : HCChainHasHomologyOf K n) :
     (haveI := h; K.homology ⌊n⌋₊) = HCChainHomologyObj K n := by
@@ -8341,7 +8359,7 @@ theorem HCChainHomologyObj_eq {C : Type} [Leanify.Types.SmallCategory C] [Catego
 noncomputable abbrev HCChainHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C := HCChainHomologyObj K n
 /-- (batch HC) The chosen cycles object of a chain complex in degree `n` where it has the homology there (Mathlib
 `K.cycles n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HCChainCyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
+noncomputable def HCChainCyclesObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
   @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.cycles ⌊n⌋₊) (fun _ => K.X ⌊n⌋₊)
 theorem HCChainCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : HCChainComplexOf C} {n : ℝ} (h : HCChainHasHomologyOf K n) :
     (haveI := h; K.cycles ⌊n⌋₊) = HCChainCyclesObj K n := by
@@ -8349,7 +8367,7 @@ theorem HCChainCyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [Category
 noncomputable abbrev HCChainCyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C := HCChainCyclesObj K n
 /-- (batch HC) The chosen opcycles object of a chain complex in degree `n` where it has the homology there (Mathlib
 `K.opcycles n`), else `K.X n`: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HCChainOpcyclesObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
+noncomputable def HCChainOpcyclesObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : C :=
   @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; K.opcycles ⌊n⌋₊) (fun _ => K.X ⌊n⌋₊)
 theorem HCChainOpcyclesObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K : HCChainComplexOf C} {n : ℝ} (h : HCChainHasHomologyOf K n) :
     (haveI := h; K.opcycles ⌊n⌋₊) = HCChainOpcyclesObj K n := by
@@ -8373,8 +8391,8 @@ noncomputable abbrev HCChainToCyclesOf {C : Type} [Leanify.Types.SmallCategory C
 open CategoryTheory in
 noncomputable abbrev HCChainFromOpcyclesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) (n : ℝ) : HCChainOpcyclesObj K n ⟶ K.X (⌊n⌋₊ - 1) :=
   @dite _ (HCChainHasHomologyOf K n) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.eqToHom (HCChainOpcyclesObj_eq h).symm ≫ K.fromOpcycles ⌊n⌋₊ (⌊n⌋₊ - 1)) (fun _ => 0)
-noncomputable abbrev HCChainComponentOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.X ⌊n⌋₊ ⟶ L.X ⌊n⌋₊ := f.f ⌊n⌋₊
-abbrev HCChainBothHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (_ : K ⟶ L) (n : ℝ) : Prop := K.HasHomology ⌊n⌋₊ ∧ L.HasHomology ⌊n⌋₊
+noncomputable abbrev HCChainComponentOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.X ⌊n⌋₊ ⟶ L.X ⌊n⌋₊ := f.f ⌊n⌋₊
+abbrev HCChainBothHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (_ : K ⟶ L) (n : ℝ) : Prop := K.HasHomology ⌊n⌋₊ ∧ L.HasHomology ⌊n⌋₊
 open CategoryTheory in
 noncomputable abbrev HCChainHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCChainHomologyObj K n ⟶ HCChainHomologyObj L n :=
   @dite _ (HCChainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCChainHomologyObj_eq h.1).symm ≫ HomologicalComplex.homologyMap f ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainHomologyObj_eq h.2)) (fun _ => 0)
@@ -8384,22 +8402,22 @@ noncomputable abbrev HCChainCyclesMapOf {C : Type} [Leanify.Types.SmallCategory 
 open CategoryTheory in
 noncomputable abbrev HCChainOpcyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : HCChainOpcyclesObj K n ⟶ HCChainOpcyclesObj L n :=
   @dite _ (HCChainBothHomologyOf f n) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; CategoryTheory.eqToHom (HCChainOpcyclesObj_eq h.1).symm ≫ HomologicalComplex.opcyclesMap f ⌊n⌋₊ ≫ CategoryTheory.eqToHom (HCChainOpcyclesObj_eq h.2)) (fun _ => 0)
-abbrev HCChainQuasiIsoAtOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : Prop :=
+abbrev HCChainQuasiIsoAtOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : Prop :=
   ∃ (_ : K.HasHomology ⌊n⌋₊) (_ : L.HasHomology ⌊n⌋₊), QuasiIsoAt f ⌊n⌋₊
-abbrev HCChainQuasiIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) : Prop :=
+abbrev HCChainQuasiIsoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : HCChainComplexOf C} (f : K ⟶ L) : Prop :=
   ∃ (_ : ∀ i, K.HasHomology i) (_ : ∀ i, L.HasHomology i), QuasiIso f
-abbrev HCChainHomotopicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : HCChainComplexOf C} (f g : K ⟶ L) : Prop := Nonempty (Homotopy f g)
-noncomputable abbrev HCChainSingleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (A : C) (n : ℝ) : HCChainComplexOf C :=
+abbrev HCChainHomotopicOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : HCChainComplexOf C} (f g : K ⟶ L) : Prop := Nonempty (Homotopy f g)
+noncomputable abbrev HCChainSingleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (A : C) (n : ℝ) : HCChainComplexOf C :=
   (HomologicalComplex.single C (ComplexShape.down ℕ) ⌊n⌋₊).obj A
 /-- (batch HC) The cochain complex `F(K)` of a functor `F` preserving zero morphisms, degreewise (Mathlib
 `(F.mapHomologicalComplex _).obj K`); where `F` does not preserve zero morphisms, the objects `F(K^n)` with zero
 differentials: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HCCochainMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (K : UCochainComplexOf C) (F : UFunctorOf C D) : UCochainComplexOf D :=
+noncomputable def HCCochainMapOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (K : UCochainComplexOf C) (F : UFunctorOf C D) : UCochainComplexOf D :=
   @dite _ (F.PreservesZeroMorphisms) (Classical.propDecidable _) (fun h => (F.mapHomologicalComplex _).obj K) (fun _ => { X := fun i => F.obj (K.X i), d := fun _ _ => 0, shape := fun _ _ _ => rfl, d_comp_d' := fun _ _ _ _ _ => by simp })
-abbrev HCCochainHasCofiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyCofiber f
+abbrev HCCochainHasCofiberOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyCofiber f
 /-- (batch HC) The homotopy cofiber of a morphism of cochain complexes where it exists (Mathlib `homotopyCofiber f`), else the
 target: never the meaning of a use. -/
-noncomputable def HCCochainCofiberObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C :=
+noncomputable def HCCochainCofiberObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C :=
   @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.homotopyCofiber f) (fun _ => G)
 theorem HCCochainCofiberObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} {f : F ⟶ G} (h : HCCochainHasCofiberOf f) :
     (haveI := h; HomologicalComplex.homotopyCofiber f) = HCCochainCofiberObj f := by
@@ -8408,16 +8426,16 @@ noncomputable abbrev HCCochainCofiberOf {C : Type} [Leanify.Types.SmallCategory 
 open CategoryTheory in
 noncomputable abbrev HCCochainCofiberInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : G ⟶ HCCochainCofiberObj f :=
   @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.homotopyCofiber.inr f ≫ CategoryTheory.eqToHom (HCCochainCofiberObj_eq h)) (fun _ => 0)
-abbrev HCCochainHomotopyEquivOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f : K ⟶ L) : Prop := HomologicalComplex.homotopyEquivalences C _ f
+abbrev HCCochainHomotopyEquivOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f : K ⟶ L) : Prop := HomologicalComplex.homotopyEquivalences C _ f
 /-- (batch HC) The chain complex `F(K)` of a functor `F` preserving zero morphisms, degreewise (Mathlib
 `(F.mapHomologicalComplex _).obj K`); where `F` does not preserve zero morphisms, the objects `F(K^n)` with zero
 differentials: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HCChainMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (K : HCChainComplexOf C) (F : UFunctorOf C D) : HCChainComplexOf D :=
+noncomputable def HCChainMapOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] (K : HCChainComplexOf C) (F : UFunctorOf C D) : HCChainComplexOf D :=
   @dite _ (F.PreservesZeroMorphisms) (Classical.propDecidable _) (fun h => (F.mapHomologicalComplex _).obj K) (fun _ => { X := fun i => F.obj (K.X i), d := fun _ _ => 0, shape := fun _ _ _ => rfl, d_comp_d' := fun _ _ _ _ _ => by simp })
-abbrev HCChainHasCofiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyCofiber f
+abbrev HCChainHasCofiberOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyCofiber f
 /-- (batch HC) The homotopy cofiber of a morphism of chain complexes where it exists (Mathlib `homotopyCofiber f`), else the
 target: never the meaning of a use. -/
-noncomputable def HCChainCofiberObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : HCChainComplexOf C :=
+noncomputable def HCChainCofiberObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : HCChainComplexOf C :=
   @dite _ (HCChainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.homotopyCofiber f) (fun _ => G)
 theorem HCChainCofiberObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} {f : F ⟶ G} (h : HCChainHasCofiberOf f) :
     (haveI := h; HomologicalComplex.homotopyCofiber f) = HCChainCofiberObj f := by
@@ -8426,8 +8444,8 @@ noncomputable abbrev HCChainCofiberOf {C : Type} [Leanify.Types.SmallCategory C]
 open CategoryTheory in
 noncomputable abbrev HCChainCofiberInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : G ⟶ HCChainCofiberObj f :=
   @dite _ (HCChainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.homotopyCofiber.inr f ≫ CategoryTheory.eqToHom (HCChainCofiberObj_eq h)) (fun _ => 0)
-abbrev HCChainHomotopyEquivOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : HCChainComplexOf C} (f : K ⟶ L) : Prop := HomologicalComplex.homotopyEquivalences C _ f
-noncomputable def HCMappingConeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C :=
+abbrev HCChainHomotopyEquivOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : HCChainComplexOf C} (f : K ⟶ L) : Prop := HomologicalComplex.homotopyEquivalences C _ f
+noncomputable def HCMappingConeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C :=
   @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; CochainComplex.mappingCone f) (fun _ => G)
 theorem HCMappingCone_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} {f : F ⟶ G} (h : HCCochainHasCofiberOf f) :
     (haveI := h; CochainComplex.mappingCone f) = HCMappingConeOf f := by
@@ -8435,12 +8453,12 @@ theorem HCMappingCone_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryThe
 open CategoryTheory in
 noncomputable abbrev HCMappingConeInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : G ⟶ HCMappingConeOf f :=
   @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; CochainComplex.mappingCone.inr f ≫ CategoryTheory.eqToHom (HCMappingCone_eq h)) (fun _ => 0)
-noncomputable abbrev HCShiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := (CochainComplex.shiftFunctor C ⌊n⌋).obj K
-abbrev HCStrictlyGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsStrictlyGE ⌊n⌋
-abbrev HCStrictlyLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsStrictlyLE ⌊n⌋
-abbrev HCGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsGE ⌊n⌋
-abbrev HCLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsLE ⌊n⌋
-abbrev HCPlusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) : Prop := CochainComplex.plus C K
+noncomputable abbrev HCShiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := (CochainComplex.shiftFunctor C ⌊n⌋).obj K
+abbrev HCStrictlyGEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsStrictlyGE ⌊n⌋
+abbrev HCStrictlyLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsStrictlyLE ⌊n⌋
+abbrev HCGEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsGE ⌊n⌋
+abbrev HCLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : Prop := K.IsLE ⌊n⌋
+abbrev HCPlusOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) : Prop := CochainComplex.plus C K
 /-- (batch HD) The functor of two variables `C ⥤ C ⥤ D` of a functor `F : C ⥤ O` into a category
 `O = Fun(C, D)` of functors (Mathlib's bifunctors are functors into `C ⥤ D`). -/
 abbrev HDBifOf (C D : Type) {O : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [VZFunctorCatOf C D O]
@@ -8475,10 +8493,10 @@ noncomputable abbrev HDCochainTotalIncOf {O C D : Type} [Leanify.Types.SmallCate
   @dite _ (HDCochainHasTotalOf (D := D) K L F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; CochainComplex.ιMapBifunctor K L (HDBifOf C D F) ⌊p⌋ ⌊q⌋ (⌊p⌋ + ⌊q⌋) rfl ≫ eqToHom (congrArg (fun M : UCochainComplexOf D => M.X (⌊p⌋ + ⌊q⌋)) (HDCochainTotalObj_eq h))) (fun _ => 0)
 /-- (batch HD) Two cochain complexes of a monoidal preadditive category have a tensor product: the coproducts of the objects
 `K^p ⊗ L^q` with `p + q = n` exist (Mathlib `HomologicalComplex.HasTensor K L`). -/
-abbrev HDCochainHasTensorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) : Prop := HomologicalComplex.HasTensor K L
+abbrev HDCochainHasTensorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) : Prop := HomologicalComplex.HasTensor K L
 /-- (batch HD) The tensor product of two cochain complexes where it exists (Mathlib `HomologicalComplex.tensorObj K L`), else
 `K`: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HDCochainTensorObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) : UCochainComplexOf C :=
+noncomputable def HDCochainTensorObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) : UCochainComplexOf C :=
   @dite _ (HDCochainHasTensorOf K L) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.tensorObj K L) (fun _ => K)
 theorem HDCochainTensorObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K L : UCochainComplexOf C} (h : HDCochainHasTensorOf K L) :
     (haveI := h; HomologicalComplex.tensorObj K L) = HDCochainTensorObj K L := by
@@ -8488,7 +8506,7 @@ open CategoryTheory MonoidalCategory in
 noncomputable abbrev HDCochainTensorIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : UCochainComplexOf C) (p q : ℝ) :
     K.X ⌊p⌋ ⊗ L.X ⌊q⌋ ⟶ (HDCochainTensorObj K L).X (⌊p⌋ + ⌊q⌋) :=
   @dite _ (HDCochainHasTensorOf K L) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.ιTensorObj K L ⌊p⌋ ⌊q⌋ (⌊p⌋ + ⌊q⌋) rfl ≫ eqToHom (congrArg (fun M : UCochainComplexOf C => M.X (⌊p⌋ + ⌊q⌋)) (HDCochainTensorObj_eq h))) (fun _ => 0)
-abbrev HDCochainHasTensorMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : UCochainComplexOf C} (_ : K₁ ⟶ L₁) (_ : K₂ ⟶ L₂) : Prop :=
+abbrev HDCochainHasTensorMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : UCochainComplexOf C} (_ : K₁ ⟶ L₁) (_ : K₂ ⟶ L₂) : Prop :=
   HDCochainHasTensorOf K₁ K₂ ∧ HDCochainHasTensorOf L₁ L₂
 open CategoryTheory in
 noncomputable abbrev HDCochainTensorMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : UCochainComplexOf C} (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) :
@@ -8519,10 +8537,10 @@ noncomputable abbrev HDChainTotalIncOf {O C D : Type} [Leanify.Types.SmallCatego
   @dite _ (HDChainHasTotalOf (D := D) K L F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; HomologicalComplex.ιMapBifunctor K L (HDBifOf C D F) (ComplexShape.down ℕ) ⌊p⌋₊ ⌊q⌋₊ (⌊p⌋₊ + ⌊q⌋₊) rfl ≫ eqToHom (congrArg (fun M : HCChainComplexOf D => M.X (⌊p⌋₊ + ⌊q⌋₊)) (HDChainTotalObj_eq h))) (fun _ => 0)
 /-- (batch HD) Two chain complexes of a monoidal preadditive category have a tensor product: the coproducts of the objects
 `K^p ⊗ L^q` with `p + q = n` exist (Mathlib `HomologicalComplex.HasTensor K L`). -/
-abbrev HDChainHasTensorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) : Prop := HomologicalComplex.HasTensor K L
+abbrev HDChainHasTensorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) : Prop := HomologicalComplex.HasTensor K L
 /-- (batch HD) The tensor product of two chain complexes where it exists (Mathlib `HomologicalComplex.tensorObj K L`), else
 `K`: never the meaning of a use, each of which asks the condition. -/
-noncomputable def HDChainTensorObj {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) : HCChainComplexOf C :=
+noncomputable def HDChainTensorObj.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) : HCChainComplexOf C :=
   @dite _ (HDChainHasTensorOf K L) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.tensorObj K L) (fun _ => K)
 theorem HDChainTensorObj_eq {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K L : HCChainComplexOf C} (h : HDChainHasTensorOf K L) :
     (haveI := h; HomologicalComplex.tensorObj K L) = HDChainTensorObj K L := by
@@ -8532,7 +8550,7 @@ open CategoryTheory MonoidalCategory in
 noncomputable abbrev HDChainTensorIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] (K L : HCChainComplexOf C) (p q : ℝ) :
     K.X ⌊p⌋₊ ⊗ L.X ⌊q⌋₊ ⟶ (HDChainTensorObj K L).X (⌊p⌋₊ + ⌊q⌋₊) :=
   @dite _ (HDChainHasTensorOf K L) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex.ιTensorObj K L ⌊p⌋₊ ⌊q⌋₊ (⌊p⌋₊ + ⌊q⌋₊) rfl ≫ eqToHom (congrArg (fun M : HCChainComplexOf C => M.X (⌊p⌋₊ + ⌊q⌋₊)) (HDChainTensorObj_eq h))) (fun _ => 0)
-abbrev HDChainHasTensorMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : HCChainComplexOf C} (_ : K₁ ⟶ L₁) (_ : K₂ ⟶ L₂) : Prop :=
+abbrev HDChainHasTensorMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : HCChainComplexOf C} (_ : K₁ ⟶ L₁) (_ : K₂ ⟶ L₂) : Prop :=
   HDChainHasTensorOf K₁ K₂ ∧ HDChainHasTensorOf L₁ L₂
 open CategoryTheory in
 noncomputable abbrev HDChainTensorMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalPreadditive C] [CategoryTheory.Limits.HasZeroObject C] {K₁ L₁ K₂ L₂ : HCChainComplexOf C} (f : K₁ ⟶ L₁) (g : K₂ ⟶ L₂) :
@@ -8540,47 +8558,47 @@ noncomputable abbrev HDChainTensorMapOf {C : Type} [Leanify.Types.SmallCategory 
   @dite _ (HDChainHasTensorMapOf f g) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; eqToHom (HDChainTensorObj_eq h.1).symm ≫ HomologicalComplex.tensorHom f g ≫ eqToHom (HDChainTensorObj_eq h.2)) (fun _ => 0)
 /-- (batch HD) A cochain complex of a preadditive category has the biproducts `K^i ⊞ K^i` and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib
 `K.HasCylinder`). -/
-abbrev HDCochainHasCylinderOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) : Prop :=
+abbrev HDCochainHasCylinderOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) : Prop :=
   ∃ _ : ∀ i, CategoryTheory.Limits.HasBinaryBiproduct (K.X i) (K.X i), HomologicalComplex.HasCylinder K
 /-- (batch HD) A cochain complex of a preadditive category has the biproducts `K^i ⊞ K^i` and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib
 `K.HasPathObject`). -/
-abbrev HDCochainHasPathObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) : Prop :=
+abbrev HDCochainHasPathObjectOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : UCochainComplexOf C) : Prop :=
   ∃ _ : ∀ i, CategoryTheory.Limits.HasBinaryBiproduct (K.X i) (K.X i), HomologicalComplex.HasPathObject K
-noncomputable abbrev HDCochainCylinderOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : UCochainComplexOf C := HomologicalComplex.cylinder K
-noncomputable abbrev HDCochainPathObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : UCochainComplexOf C := HomologicalComplex.pathObject K
-noncomputable abbrev HDCochainCylinderInlOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₀ K
-noncomputable abbrev HDCochainCylinderInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₁ K
-noncomputable abbrev HDCochainCylinderProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.cylinder ⟶ K := HomologicalComplex.cylinder.π K
-noncomputable abbrev HDCochainPathFstOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₀ K
-noncomputable abbrev HDCochainPathSndOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₁ K
-noncomputable abbrev HDCochainPathIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.pathObject := HomologicalComplex.pathObject.ι K
-abbrev HDCochainHasFiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyFiber f
-noncomputable abbrev HDCochainFiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C := HomologicalComplex.homotopyFiber f
+noncomputable abbrev HDCochainCylinderOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : UCochainComplexOf C := HomologicalComplex.cylinder K
+noncomputable abbrev HDCochainPathObjectOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : UCochainComplexOf C := HomologicalComplex.pathObject K
+noncomputable abbrev HDCochainCylinderInlOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₀ K
+noncomputable abbrev HDCochainCylinderInrOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₁ K
+noncomputable abbrev HDCochainCylinderProjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.cylinder ⟶ K := HomologicalComplex.cylinder.π K
+noncomputable abbrev HDCochainPathFstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₀ K
+noncomputable abbrev HDCochainPathSndOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₁ K
+noncomputable abbrev HDCochainPathIncOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : UCochainComplexOf C) : K ⟶ K.pathObject := HomologicalComplex.pathObject.ι K
+abbrev HDCochainHasFiberOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : UCochainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyFiber f
+noncomputable abbrev HDCochainFiberOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C := HomologicalComplex.homotopyFiber f
 /-- (batch HD) A chain complex of a preadditive category has the biproducts `K^i ⊞ K^i` and the morphism `(𝟙, -𝟙) : K ⟶ K ⊞ K` has a homotopy cofiber, the cylinder of `K` (Mathlib
 `K.HasCylinder`). -/
-abbrev HDChainHasCylinderOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : HCChainComplexOf C) : Prop :=
+abbrev HDChainHasCylinderOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : HCChainComplexOf C) : Prop :=
   ∃ _ : ∀ i, CategoryTheory.Limits.HasBinaryBiproduct (K.X i) (K.X i), HomologicalComplex.HasCylinder K
 /-- (batch HD) A chain complex of a preadditive category has the biproducts `K^i ⊞ K^i` and the morphism `(𝟙, -𝟙) : K ⊞ K ⟶ K` has a homotopy fiber, the path object of `K` (Mathlib
 `K.HasPathObject`). -/
-abbrev HDChainHasPathObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : HCChainComplexOf C) : Prop :=
+abbrev HDChainHasPathObjectOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : HCChainComplexOf C) : Prop :=
   ∃ _ : ∀ i, CategoryTheory.Limits.HasBinaryBiproduct (K.X i) (K.X i), HomologicalComplex.HasPathObject K
-noncomputable abbrev HDChainCylinderOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : HCChainComplexOf C := HomologicalComplex.cylinder K
-noncomputable abbrev HDChainPathObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : HCChainComplexOf C := HomologicalComplex.pathObject K
-noncomputable abbrev HDChainCylinderInlOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₀ K
-noncomputable abbrev HDChainCylinderInrOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₁ K
-noncomputable abbrev HDChainCylinderProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.cylinder ⟶ K := HomologicalComplex.cylinder.π K
-noncomputable abbrev HDChainPathFstOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₀ K
-noncomputable abbrev HDChainPathSndOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₁ K
-noncomputable abbrev HDChainPathIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.pathObject := HomologicalComplex.pathObject.ι K
-abbrev HDChainHasFiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyFiber f
-noncomputable abbrev HDChainFiberOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : HCChainComplexOf C} (f : F ⟶ G) : HCChainComplexOf C := HomologicalComplex.homotopyFiber f
-noncomputable abbrev HDCoconeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C := CochainComplex.mappingCocone f
-noncomputable abbrev HDTruncGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := K.truncGE ⌊n⌋
-noncomputable abbrev HDTruncLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := K.truncLE ⌊n⌋
-noncomputable abbrev HDTruncGEProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : K ⟶ K.truncGE ⌊n⌋ := K.πTruncGE ⌊n⌋
-noncomputable abbrev HDTruncLEIncOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : K.truncLE ⌊n⌋ ⟶ K := K.ιTruncLE ⌊n⌋
-noncomputable abbrev HDTruncGEMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.truncGE ⌊n⌋ ⟶ L.truncGE ⌊n⌋ := CochainComplex.truncGEMap f ⌊n⌋
-noncomputable abbrev HDTruncLEMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.truncLE ⌊n⌋ ⟶ L.truncLE ⌊n⌋ := CochainComplex.truncLEMap f ⌊n⌋
+noncomputable abbrev HDChainCylinderOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : HCChainComplexOf C := HomologicalComplex.cylinder K
+noncomputable abbrev HDChainPathObjectOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : HCChainComplexOf C := HomologicalComplex.pathObject K
+noncomputable abbrev HDChainCylinderInlOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₀ K
+noncomputable abbrev HDChainCylinderInrOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.cylinder := HomologicalComplex.cylinder.ι₁ K
+noncomputable abbrev HDChainCylinderProjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.cylinder ⟶ K := HomologicalComplex.cylinder.π K
+noncomputable abbrev HDChainPathFstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₀ K
+noncomputable abbrev HDChainPathSndOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K.pathObject ⟶ K := HomologicalComplex.pathObject.π₁ K
+noncomputable abbrev HDChainPathIncOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] (K : HCChainComplexOf C) : K ⟶ K.pathObject := HomologicalComplex.pathObject.ι K
+abbrev HDChainHasFiberOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {F G : HCChainComplexOf C} (f : F ⟶ G) : Prop := HomologicalComplex.HasHomotopyFiber f
+noncomputable abbrev HDChainFiberOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : HCChainComplexOf C} (f : F ⟶ G) : HCChainComplexOf C := HomologicalComplex.homotopyFiber f
+noncomputable abbrev HDCoconeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasBinaryBiproducts C] {F G : UCochainComplexOf C} (f : F ⟶ G) : UCochainComplexOf C := CochainComplex.mappingCocone f
+noncomputable abbrev HDTruncGEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := K.truncGE ⌊n⌋
+noncomputable abbrev HDTruncLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C := K.truncLE ⌊n⌋
+noncomputable abbrev HDTruncGEProjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : K ⟶ K.truncGE ⌊n⌋ := K.πTruncGE ⌊n⌋
+noncomputable abbrev HDTruncLEIncOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : K.truncLE ⌊n⌋ ⟶ K := K.ιTruncLE ⌊n⌋
+noncomputable abbrev HDTruncGEMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.truncGE ⌊n⌋ ⟶ L.truncGE ⌊n⌋ := CochainComplex.truncGEMap f ⌊n⌋
+noncomputable abbrev HDTruncLEMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.truncLE ⌊n⌋ ⟶ L.truncLE ⌊n⌋ := CochainComplex.truncLEMap f ⌊n⌋
 /-! Agent FM, batch bFM1: families of morphisms `f : (j : J) → X j ⟶ Y j` (a family bound by
 `Let $(f_i\colon X_i\to Y_i)_{i\in I}$ be a family of morphisms`), their products, coproducts and
 biproducts, wide pullbacks, pushouts, equalizers and coequalizers. Each constant takes the family
@@ -8589,11 +8607,11 @@ noncomputable abbrev FMPiLiftOf {J C : Type} [Leanify.Types.SmallCategory C] [Le
 noncomputable abbrev FMSigmaDescOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasCoproductsOf C] {X : C} {Y : J → C} (f : (j : J) → Y j ⟶ X) : CategoryTheory.Limits.sigmaObj Y ⟶ X := CategoryTheory.Limits.Sigma.desc f
 noncomputable abbrev FMPiMapOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasProductsOf C] {X Y : J → C} (f : (j : J) → X j ⟶ Y j) : CategoryTheory.Limits.piObj X ⟶ CategoryTheory.Limits.piObj Y := CategoryTheory.Limits.Pi.map f
 noncomputable abbrev FMSigmaMapOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasCoproductsOf C] {X Y : J → C} (f : (j : J) → X j ⟶ Y j) : CategoryTheory.Limits.sigmaObj X ⟶ CategoryTheory.Limits.sigmaObj Y := CategoryTheory.Limits.Sigma.map f
-noncomputable abbrev FMBiproductLiftOf {J C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X : C} {Y : J → C} (f : (j : J) → X ⟶ Y j) : X ⟶ CategoryTheory.Limits.biproduct Y := CategoryTheory.Limits.biproduct.lift f
-noncomputable abbrev FMBiproductDescOf {J C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X : C} {Y : J → C} (f : (j : J) → Y j ⟶ X) : CategoryTheory.Limits.biproduct Y ⟶ X := CategoryTheory.Limits.biproduct.desc f
-noncomputable abbrev FMBiproductMapOf {J C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X Y : J → C} (f : (j : J) → X j ⟶ Y j) : CategoryTheory.Limits.biproduct X ⟶ CategoryTheory.Limits.biproduct Y := CategoryTheory.Limits.biproduct.map f
-abbrev FMHasWidePullbackOf {J C : Type} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : Prop := CategoryTheory.Limits.HasWidePullback B Y f
-abbrev FMHasWidePushoutOf {J C : Type} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → B ⟶ Y j) : Prop := CategoryTheory.Limits.HasWidePushout B Y f
+noncomputable abbrev FMBiproductLiftOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X : C} {Y : J → C} (f : (j : J) → X ⟶ Y j) : X ⟶ CategoryTheory.Limits.biproduct Y := CategoryTheory.Limits.biproduct.lift f
+noncomputable abbrev FMBiproductDescOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X : C} {Y : J → C} (f : (j : J) → Y j ⟶ X) : CategoryTheory.Limits.biproduct Y ⟶ X := CategoryTheory.Limits.biproduct.desc f
+noncomputable abbrev FMBiproductMapOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasFiniteBiproducts C] [Finite J] {X Y : J → C} (f : (j : J) → X j ⟶ Y j) : CategoryTheory.Limits.biproduct X ⟶ CategoryTheory.Limits.biproduct Y := CategoryTheory.Limits.biproduct.map f
+abbrev FMHasWidePullbackOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : Prop := CategoryTheory.Limits.HasWidePullback B Y f
+abbrev FMHasWidePushoutOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → B ⟶ Y j) : Prop := CategoryTheory.Limits.HasWidePushout B Y f
 noncomputable abbrev FMWidePullbackOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePullbacksOf C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : C := CategoryTheory.Limits.widePullback B Y f
 noncomputable abbrev FMWidePushoutOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePushoutsOf C] {B : C} {Y : J → C} (f : (j : J) → B ⟶ Y j) : C := CategoryTheory.Limits.widePushout B Y f
 noncomputable abbrev FMWidePullbackPiOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePullbacksOf C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) (j : J) : CategoryTheory.Limits.widePullback B Y f ⟶ Y j := CategoryTheory.Limits.WidePullback.π f j
@@ -8602,73 +8620,73 @@ noncomputable abbrev FMWidePullbackBaseOf {J C : Type} [Leanify.Types.SmallCateg
 noncomputable abbrev FMWidePushoutHeadOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePushoutsOf C] {B : C} {Y : J → C} (f : (j : J) → B ⟶ Y j) : B ⟶ CategoryTheory.Limits.widePushout B Y f := CategoryTheory.Limits.WidePushout.head f
 /-- The condition of the factorization through a wide pullback: the family `g` and the morphism `h`
 form a cone over the family `f`. -/
-abbrev FMWidePullbackLiftDomOf {J C : Type} [Leanify.Types.SmallCategory C] {B W : C} {Y : J → C} (g : (j : J) → W ⟶ Y j) (h : W ⟶ B) (f : (j : J) → Y j ⟶ B) : Prop := ∀ j, CategoryTheory.CategoryStruct.comp (g j) (f j) = h
+abbrev FMWidePullbackLiftDomOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {B W : C} {Y : J → C} (g : (j : J) → W ⟶ Y j) (h : W ⟶ B) (f : (j : J) → Y j ⟶ B) : Prop := ∀ j, CategoryTheory.CategoryStruct.comp (g j) (f j) = h
 noncomputable abbrev FMWidePullbackLiftOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePullbacksOf C] {B W : C} {Y : J → C} (g : (j : J) → W ⟶ Y j) (h : W ⟶ B) (f : (j : J) → Y j ⟶ B) (w : ∀ j, CategoryTheory.CategoryStruct.comp (g j) (f j) = h) : W ⟶ CategoryTheory.Limits.widePullback B Y f := CategoryTheory.Limits.WidePullback.lift h g w
-abbrev FMWidePushoutDescDomOf {J C : Type} [Leanify.Types.SmallCategory C] {B W : C} {Y : J → C} (g : (j : J) → Y j ⟶ W) (h : B ⟶ W) (f : (j : J) → B ⟶ Y j) : Prop := ∀ j, CategoryTheory.CategoryStruct.comp (f j) (g j) = h
+abbrev FMWidePushoutDescDomOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {B W : C} {Y : J → C} (g : (j : J) → Y j ⟶ W) (h : B ⟶ W) (f : (j : J) → B ⟶ Y j) : Prop := ∀ j, CategoryTheory.CategoryStruct.comp (f j) (g j) = h
 noncomputable abbrev FMWidePushoutDescOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWidePushoutsOf C] {B W : C} {Y : J → C} (g : (j : J) → Y j ⟶ W) (h : B ⟶ W) (f : (j : J) → B ⟶ Y j) (w : ∀ j, CategoryTheory.CategoryStruct.comp (f j) (g j) = h) : CategoryTheory.Limits.widePushout B Y f ⟶ W := CategoryTheory.Limits.WidePushout.desc h g w
-abbrev FMHasWideEqualizerOf {J C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : J → (X ⟶ Y)) : Prop := CategoryTheory.Limits.HasWideEqualizer f
-abbrev FMHasWideCoequalizerOf {J C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : J → (X ⟶ Y)) : Prop := CategoryTheory.Limits.HasWideCoequalizer f
+abbrev FMHasWideEqualizerOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : J → (X ⟶ Y)) : Prop := CategoryTheory.Limits.HasWideEqualizer f
+abbrev FMHasWideCoequalizerOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : J → (X ⟶ Y)) : Prop := CategoryTheory.Limits.HasWideCoequalizer f
 noncomputable abbrev FMWideEqualizerOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWideEqualizersOf C] {X Y : C} (f : J → (X ⟶ Y)) : C := CategoryTheory.Limits.wideEqualizer f
 noncomputable abbrev FMWideCoequalizerOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWideCoequalizersOf C] {X Y : C} (f : J → (X ⟶ Y)) : C := CategoryTheory.Limits.wideCoequalizer f
 noncomputable abbrev FMWideEqualizerIotaOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWideEqualizersOf C] {X Y : C} (f : J → (X ⟶ Y)) : CategoryTheory.Limits.wideEqualizer f ⟶ X := CategoryTheory.Limits.wideEqualizer.ι f
 noncomputable abbrev FMWideCoequalizerPiOf {J C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasWideCoequalizersOf C] {X Y : C} (f : J → (X ⟶ Y)) : Y ⟶ CategoryTheory.Limits.wideCoequalizer f := CategoryTheory.Limits.wideCoequalizer.π f
-abbrev FMEffectiveEpiFamilyOf {J C : Type} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : Prop := CategoryTheory.EffectiveEpiFamily Y f
-noncomputable abbrev MOWhiskerLeftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {Y₁ Y₂ : C} (X : C) (g : Y₁ ⟶ Y₂) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₁ ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₂ :=
+abbrev FMEffectiveEpiFamilyOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {B : C} {Y : J → C} (f : (j : J) → Y j ⟶ B) : Prop := CategoryTheory.EffectiveEpiFamily Y f
+noncomputable abbrev MOWhiskerLeftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] {Y₁ Y₂ : C} (X : C) (g : Y₁ ⟶ Y₂) : CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₁ ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj X Y₂ :=
   CategoryTheory.MonoidalCategoryStruct.whiskerLeft X g
-abbrev MOIhomOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (A : C) : UFunctorOf C C := CategoryTheory.ihom A
-abbrev MOIhomObjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (A X : C) : C := (CategoryTheory.ihom A).obj X
-abbrev MOCurryOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {A Y X : C} (f : CategoryTheory.MonoidalCategoryStruct.tensorObj A Y ⟶ X) : Y ⟶ (CategoryTheory.ihom A).obj X := CategoryTheory.MonoidalClosed.curry f
-abbrev MOUncurryOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {A Y X : C} (g : Y ⟶ (CategoryTheory.ihom A).obj X) : CategoryTheory.MonoidalCategoryStruct.tensorObj A Y ⟶ X := CategoryTheory.MonoidalClosed.uncurry g
-abbrev MOCurry1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.MonoidalCategoryStruct.tensorUnit C ⟶ (CategoryTheory.ihom X).obj Y := CategoryTheory.MonoidalClosed.curry' f
-abbrev MOUncurry1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {X Y : C} (g : CategoryTheory.MonoidalCategoryStruct.tensorUnit C ⟶ (CategoryTheory.ihom X).obj Y) : X ⟶ Y := CategoryTheory.MonoidalClosed.uncurry' g
-abbrev MOInternalIdOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X : C) : CategoryTheory.MonoidalCategoryStruct.tensorUnit C ⟶ (CategoryTheory.ihom X).obj X := CategoryTheory.MonoidalClosed.id X
-abbrev MOInternalCompOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X Y Z : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj ((CategoryTheory.ihom X).obj Y) ((CategoryTheory.ihom Y).obj Z) ⟶ (CategoryTheory.ihom X).obj Z := CategoryTheory.MonoidalClosed.comp X Y Z
-abbrev MOUnitIsoSelfOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X : C) : (CategoryTheory.ihom (CategoryTheory.MonoidalCategoryStruct.tensorUnit C)).obj X ⟶ X := (CategoryTheory.MonoidalClosed.unitIsoSelf X).hom
-abbrev MOIhomCurryOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X Y Z : C) : (CategoryTheory.ihom (CategoryTheory.MonoidalCategoryStruct.tensorObj X Y)).obj Z ⟶ (CategoryTheory.ihom Y).obj ((CategoryTheory.ihom X).obj Z) := CategoryTheory.MonoidalClosed.ihomCurry X Y Z
-abbrev MOIhomUncurryOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X Y Z : C) : (CategoryTheory.ihom Y).obj ((CategoryTheory.ihom X).obj Z) ⟶ (CategoryTheory.ihom (CategoryTheory.MonoidalCategoryStruct.tensorObj X Y)).obj Z := CategoryTheory.MonoidalClosed.ihomUncurry X Y Z
-abbrev MOTensorMuOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X₁ X₂ Y₁ Y₂ : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj (CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ X₂) (CategoryTheory.MonoidalCategoryStruct.tensorObj Y₁ Y₂) ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj (CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ Y₁) (CategoryTheory.MonoidalCategoryStruct.tensorObj X₂ Y₂) := CategoryTheory.MonoidalCategory.tensorμ X₁ X₂ Y₁ Y₂
-abbrev MOTensorDeltaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X₁ X₂ Y₁ Y₂ : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj (CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ Y₁) (CategoryTheory.MonoidalCategoryStruct.tensorObj X₂ Y₂) ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj (CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ X₂) (CategoryTheory.MonoidalCategoryStruct.tensorObj Y₁ Y₂) := CategoryTheory.MonoidalCategory.tensorδ X₁ X₂ Y₁ Y₂
-abbrev MOProdComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.CartesianMonoidalCategory D] (F : UFunctorOf C D) (A B : C) : F.obj (CategoryTheory.MonoidalCategoryStruct.tensorObj A B) ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj (F.obj A) (F.obj B) := CategoryTheory.CartesianMonoidalCategory.prodComparison F A B
-abbrev MOTerminalComparisonOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.CartesianMonoidalCategory D] (F : UFunctorOf C D) : F.obj (CategoryTheory.MonoidalCategoryStruct.tensorUnit C) ⟶ CategoryTheory.MonoidalCategoryStruct.tensorUnit D := CategoryTheory.CartesianMonoidalCategory.terminalComparison F
+abbrev MOIhomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (A : C) : UFunctorOf C C := CategoryTheory.ihom A
+abbrev MOIhomObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (A X : C) : C := (CategoryTheory.ihom A).obj X
+abbrev MOCurryOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {A Y X : C} (f : CategoryTheory.MonoidalCategoryStruct.tensorObj A Y ⟶ X) : Y ⟶ (CategoryTheory.ihom A).obj X := CategoryTheory.MonoidalClosed.curry f
+abbrev MOUncurryOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {A Y X : C} (g : Y ⟶ (CategoryTheory.ihom A).obj X) : CategoryTheory.MonoidalCategoryStruct.tensorObj A Y ⟶ X := CategoryTheory.MonoidalClosed.uncurry g
+abbrev MOCurry1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {X Y : C} (f : X ⟶ Y) : CategoryTheory.MonoidalCategoryStruct.tensorUnit C ⟶ (CategoryTheory.ihom X).obj Y := CategoryTheory.MonoidalClosed.curry' f
+abbrev MOUncurry1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] {X Y : C} (g : CategoryTheory.MonoidalCategoryStruct.tensorUnit C ⟶ (CategoryTheory.ihom X).obj Y) : X ⟶ Y := CategoryTheory.MonoidalClosed.uncurry' g
+abbrev MOInternalIdOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X : C) : CategoryTheory.MonoidalCategoryStruct.tensorUnit C ⟶ (CategoryTheory.ihom X).obj X := CategoryTheory.MonoidalClosed.id X
+abbrev MOInternalCompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X Y Z : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj ((CategoryTheory.ihom X).obj Y) ((CategoryTheory.ihom Y).obj Z) ⟶ (CategoryTheory.ihom X).obj Z := CategoryTheory.MonoidalClosed.comp X Y Z
+abbrev MOUnitIsoSelfOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X : C) : (CategoryTheory.ihom (CategoryTheory.MonoidalCategoryStruct.tensorUnit C)).obj X ⟶ X := (CategoryTheory.MonoidalClosed.unitIsoSelf X).hom
+abbrev MOIhomCurryOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X Y Z : C) : (CategoryTheory.ihom (CategoryTheory.MonoidalCategoryStruct.tensorObj X Y)).obj Z ⟶ (CategoryTheory.ihom Y).obj ((CategoryTheory.ihom X).obj Z) := CategoryTheory.MonoidalClosed.ihomCurry X Y Z
+abbrev MOIhomUncurryOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.MonoidalClosed C] (X Y Z : C) : (CategoryTheory.ihom Y).obj ((CategoryTheory.ihom X).obj Z) ⟶ (CategoryTheory.ihom (CategoryTheory.MonoidalCategoryStruct.tensorObj X Y)).obj Z := CategoryTheory.MonoidalClosed.ihomUncurry X Y Z
+abbrev MOTensorMuOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X₁ X₂ Y₁ Y₂ : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj (CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ X₂) (CategoryTheory.MonoidalCategoryStruct.tensorObj Y₁ Y₂) ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj (CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ Y₁) (CategoryTheory.MonoidalCategoryStruct.tensorObj X₂ Y₂) := CategoryTheory.MonoidalCategory.tensorμ X₁ X₂ Y₁ Y₂
+abbrev MOTensorDeltaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] (X₁ X₂ Y₁ Y₂ : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj (CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ Y₁) (CategoryTheory.MonoidalCategoryStruct.tensorObj X₂ Y₂) ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj (CategoryTheory.MonoidalCategoryStruct.tensorObj X₁ X₂) (CategoryTheory.MonoidalCategoryStruct.tensorObj Y₁ Y₂) := CategoryTheory.MonoidalCategory.tensorδ X₁ X₂ Y₁ Y₂
+abbrev MOProdComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.CartesianMonoidalCategory D] (F : UFunctorOf C D) (A B : C) : F.obj (CategoryTheory.MonoidalCategoryStruct.tensorObj A B) ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj (F.obj A) (F.obj B) := CategoryTheory.CartesianMonoidalCategory.prodComparison F A B
+abbrev MOTerminalComparisonOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.CartesianMonoidalCategory D] (F : UFunctorOf C D) : F.obj (CategoryTheory.MonoidalCategoryStruct.tensorUnit C) ⟶ CategoryTheory.MonoidalCategoryStruct.tensorUnit D := CategoryTheory.CartesianMonoidalCategory.terminalComparison F
 abbrev MOCurriedTensorOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [VZFunctorCatOf C C O] (_ : Set C) : UFunctorOf C O :=
   CategoryTheory.Functor.comp (CategoryTheory.MonoidalCategory.curriedTensor C) VZFunctorCatOf.ofFun
 abbrev MOTensorFunctorOf {P C : Type} [Leanify.Types.SmallCategory P] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [VZProdCatOf C C P] (_ : Set P) : UFunctorOf P C :=
   CategoryTheory.Functor.comp (VZProdCatOf.toProd (C := C) (D := C) (P := P)) (CategoryTheory.MonoidalCategory.tensor C)
 section VD1
 open scoped CategoryTheory
-abbrev VDIsTerminalObjectOf {C : Type} [Leanify.Types.SmallCategory C] (X : C) : Prop :=
+abbrev VDIsTerminalObjectOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : C) : Prop :=
   Nonempty (CategoryTheory.Limits.IsTerminal X)
-abbrev VDIsInitialObjectOf {C : Type} [Leanify.Types.SmallCategory C] (X : C) : Prop :=
+abbrev VDIsInitialObjectOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : C) : Prop :=
   Nonempty (CategoryTheory.Limits.IsInitial X)
-abbrev VDProductLegsOf {C : Type} [Leanify.Types.SmallCategory C] {W X Y : C} (p : W ⟶ X) (q : W ⟶ Y) : Prop :=
+abbrev VDProductLegsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {W X Y : C} (p : W ⟶ X) (q : W ⟶ Y) : Prop :=
   Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.BinaryFan.mk p q))
-abbrev VDCoproductLegsOf {C : Type} [Leanify.Types.SmallCategory C] {W X Y : C} (i : X ⟶ W) (j : Y ⟶ W) : Prop :=
+abbrev VDCoproductLegsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {W X Y : C} (i : X ⟶ W) (j : Y ⟶ W) : Prop :=
   Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.BinaryCofan.mk i j))
-abbrev VDProductFamilyOf {J C : Type} [Leanify.Types.SmallCategory C] {X : C} {Y : J → C} (p : (j : J) → X ⟶ Y j) : Prop :=
+abbrev VDProductFamilyOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {X : C} {Y : J → C} (p : (j : J) → X ⟶ Y j) : Prop :=
   Nonempty (CategoryTheory.Limits.IsLimit (CategoryTheory.Limits.Fan.mk X p))
-abbrev VDCoproductFamilyOf {J C : Type} [Leanify.Types.SmallCategory C] {X : C} {Y : J → C} (i : (j : J) → Y j ⟶ X) : Prop :=
+abbrev VDCoproductFamilyOf.{u₁} {J : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {X : C} {Y : J → C} (i : (j : J) → Y j ⟶ X) : Prop :=
   Nonempty (CategoryTheory.Limits.IsColimit (CategoryTheory.Limits.Cofan.mk X i))
 abbrev VDBiproductLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {W X Y : C} (p : W ⟶ X) (q : W ⟶ Y) (i : X ⟶ W) (j : Y ⟶ W) : Prop :=
   ∃ (h₁ : i ≫ p = 𝟙 X) (h₂ : i ≫ q = 0) (h₃ : j ≫ p = 0) (h₄ : j ≫ q = 𝟙 Y), Nonempty (CategoryTheory.Limits.BinaryBicone.IsBilimit ⟨W, p, q, i, j, h₁, h₂, h₃, h₄⟩)
 abbrev VDBiproductFamilyOf {J C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X : C} {Y : J → C} (p : (j : J) → X ⟶ Y j) (i : (j : J) → Y j ⟶ X) : Prop :=
   ∃ b : CategoryTheory.Limits.Bicone Y, ∃ h : b.pt = X, (∀ j, b.π j = CategoryTheory.eqToHom h ≫ p j) ∧ (∀ j, b.ι j = i j ≫ CategoryTheory.eqToHom h.symm) ∧ Nonempty b.IsBilimit
 /-- A relation of morphisms with the same source and target as Mathlib's `HomRel C`. -/
-def VDHomRel {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : HomRel C := fun X Y f g => r ⟨X, Y, f⟩ ⟨X, Y, g⟩
-abbrev VDIsHomRelOf {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+def VDHomRel.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : HomRel C := fun X Y f g => r ⟨X, Y, f⟩ ⟨X, Y, g⟩
+abbrev VDIsHomRelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
   ∀ a b : ArrowsOf C, r a b → a.1 = b.1 ∧ a.2.1 = b.2.1
-abbrev VDRelatedOf {C : Type} [Leanify.Types.SmallCategory C] {X Y X' Y' : C} (g : X ⟶ Y) (f : X' ⟶ Y') (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+abbrev VDRelatedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y X' Y' : C} (g : X ⟶ Y) (f : X' ⟶ Y') (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
   r ⟨X', Y', f⟩ ⟨X, Y, g⟩
-abbrev VDHomRelStablePostcompOf {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+abbrev VDHomRelStablePostcompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
   CategoryTheory.HomRel.IsStableUnderPostcomp (VDHomRel r)
-abbrev VDHomRelStablePrecompOf {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+abbrev VDHomRelStablePrecompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
   CategoryTheory.HomRel.IsStableUnderPrecomp (VDHomRel r)
-abbrev VDCongruenceOf {C : Type} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
+abbrev VDCongruenceOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (r : ArrowsOf C → ArrowsOf C → Prop) : Prop :=
   CategoryTheory.Congruence (VDHomRel r)
-abbrev VDHomRelShiftOf {C M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (r : ArrowsOf C → ArrowsOf C → Prop) (_ : Set M) : Prop :=
+abbrev VDHomRelShiftOf.{u₁} {C : Type u₁} {M : Type} [Leanify.Types.SmallCategory C] [AddMonoid M] [Leanify.Types.HasShiftBy M C] (r : ArrowsOf C → ArrowsOf C → Prop) (_ : Set M) : Prop :=
   HomRel.IsCompatibleWithShift (VDHomRel r) M
-abbrev VDLeftHomotopyRelOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (g f : X ⟶ Y) : Prop :=
+abbrev VDLeftHomotopyRelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (g f : X ⟶ Y) : Prop :=
   HomotopicalAlgebra.LeftHomotopyRel f g
-abbrev VDRightHomotopyRelOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (g f : X ⟶ Y) : Prop :=
+abbrev VDRightHomotopyRelOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.CategoryWithWeakEquivalences C] {X Y : C} (g f : X ⟶ Y) : Prop :=
   HomotopicalAlgebra.RightHomotopyRel f g
 /-- A functor `F : J ⥤ Type`, given as the disjoint union `E` of its sets (Mathlib `Σ j, F.obj j`) with the maps
 `F.map f` between the fibres. -/
@@ -8781,9 +8799,9 @@ abbrev VDRightHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [Category
   ∃ (X₁ Z₁ X₂ Z₂ : C) (f₁ : X₁ ⟶ Y₁) (g₁ : Y₁ ⟶ Z₁) (f₂ : X₂ ⟶ Y₂) (g₂ : Y₂ ⟶ Z₂) (h₁ : VDRightHomologyLegsOf p₁ ι₁ f₁ g₁) (h₂ : VDRightHomologyLegsOf p₂ ι₂ f₂ g₂) (φ : CategoryTheory.ShortComplex.mk f₁ g₁ h₁.1 ⟶ CategoryTheory.ShortComplex.mk f₂ g₂ h₂.1), φ.τ₂ = b ∧ u = CategoryTheory.ShortComplex.rightHomologyMap' φ (VDRHD h₁) (VDRHD h₂)
 abbrev VDOpcyclesMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {Q₁ H₁ Y₁ Q₂ H₂ Y₂ : C} (b : Y₁ ⟶ Y₂) (p₁ : Y₁ ⟶ Q₁) (ι₁ : H₁ ⟶ Q₁) (p₂ : Y₂ ⟶ Q₂) (ι₂ : H₂ ⟶ Q₂) (u : Q₁ ⟶ Q₂) : Prop :=
   ∃ (X₁ Z₁ X₂ Z₂ : C) (f₁ : X₁ ⟶ Y₁) (g₁ : Y₁ ⟶ Z₁) (f₂ : X₂ ⟶ Y₂) (g₂ : Y₂ ⟶ Z₂) (h₁ : VDRightHomologyLegsOf p₁ ι₁ f₁ g₁) (h₂ : VDRightHomologyLegsOf p₂ ι₂ f₂ g₂) (φ : CategoryTheory.ShortComplex.mk f₁ g₁ h₁.1 ⟶ CategoryTheory.ShortComplex.mk f₂ g₂ h₂.1), φ.τ₂ = b ∧ u = CategoryTheory.ShortComplex.opcyclesMap' φ (VDRHD h₁) (VDRHD h₂)
-abbrev VDLeftDataPreservedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {K H X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop :=
+abbrev VDLeftDataPreservedOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {K H X Y Z : C} (i : K ⟶ Y) (π : K ⟶ H) (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop :=
   ∃ (h : VDLeftHomologyLegsOf i π f g) (_ : F.PreservesZeroMorphisms), (VDLHD h).IsPreservedBy F
-abbrev VDRightDataPreservedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {Q H X Y Z : C} (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop :=
+abbrev VDRightDataPreservedOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroMorphisms D] {Q H X Y Z : C} (p : Y ⟶ Q) (ι : H ⟶ Q) (f : X ⟶ Y) (g : Y ⟶ Z) (F : UFunctorOf C D) : Prop :=
   ∃ (h : VDRightHomologyLegsOf p ι f g) (_ : F.PreservesZeroMorphisms), (VDRHD h).IsPreservedBy F
 abbrev VDSplittingLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y Z : C} (r : Y ⟶ X) (s : Z ⟶ Y) (f : X ⟶ Y) (g : Y ⟶ Z) : Prop :=
   ∃ (w : f ≫ g = 0) (h : (CategoryTheory.ShortComplex.mk f g w).Splitting), h.r = r ∧ h.s = s
@@ -8799,19 +8817,19 @@ abbrev VDBoundaryGEOf {I J : Type} (i : I) (f : I → J) (R : I → I → Prop) 
   ∃ (c : ComplexShape I) (c' : ComplexShape J) (e : c.Embedding c'), c.Rel = R ∧ c'.Rel = S ∧ e.f = f ∧ e.BoundaryGE i
 abbrev VDBoundaryLEOf {I J : Type} (i : I) (f : I → J) (R : I → I → Prop) (S : J → J → Prop) : Prop :=
   ∃ (c : ComplexShape I) (c' : ComplexShape J) (e : c.Embedding c'), c.Rel = R ∧ c'.Rel = S ∧ e.f = f ∧ e.BoundaryLE i
-noncomputable abbrev VDExtendDownOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : HCChainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
+noncomputable abbrev VDExtendDownOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : HCChainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
   K.extend (ComplexShape.embeddingUpIntLE ⌊n⌋)
-noncomputable abbrev VDExtendDownMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.extend (ComplexShape.embeddingUpIntLE ⌊n⌋) ⟶ L.extend (ComplexShape.embeddingUpIntLE ⌊n⌋) :=
+noncomputable abbrev VDExtendDownMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] {K L : HCChainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.extend (ComplexShape.embeddingUpIntLE ⌊n⌋) ⟶ L.extend (ComplexShape.embeddingUpIntLE ⌊n⌋) :=
   HomologicalComplex.extendMap f (ComplexShape.embeddingUpIntLE ⌊n⌋)
-noncomputable abbrev VDRestrictDownOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : HCChainComplexOf C :=
+noncomputable abbrev VDRestrictDownOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : HCChainComplexOf C :=
   K.restriction (ComplexShape.embeddingUpIntLE ⌊n⌋)
-noncomputable abbrev VDRestrictDownMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.restriction (ComplexShape.embeddingUpIntLE ⌊n⌋) ⟶ L.restriction (ComplexShape.embeddingUpIntLE ⌊n⌋) :=
+noncomputable abbrev VDRestrictDownMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : K.restriction (ComplexShape.embeddingUpIntLE ⌊n⌋) ⟶ L.restriction (ComplexShape.embeddingUpIntLE ⌊n⌋) :=
   HomologicalComplex.restrictionMap f (ComplexShape.embeddingUpIntLE ⌊n⌋)
-noncomputable abbrev VDStupidLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
+noncomputable abbrev VDStupidLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
   K.stupidTrunc (ComplexShape.embeddingUpIntLE ⌊n⌋)
-noncomputable abbrev VDStupidGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
+noncomputable abbrev VDStupidGEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : UCochainComplexOf C) (n : ℝ) : UCochainComplexOf C :=
   K.stupidTrunc (ComplexShape.embeddingUpIntGE ⌊n⌋)
-noncomputable abbrev VDChainTruncLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : HCChainComplexOf C :=
+noncomputable abbrev VDChainTruncLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) (n : ℝ) : HCChainComplexOf C :=
   K.truncLE' (ComplexShape.embeddingUpIntLE ⌊n⌋)
 noncomputable abbrev VDExtendHomologyIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] [CategoryTheory.Limits.HasZeroObject C] (K : HCChainComplexOf C) (n m : ℝ) : HCCochainHomologyObj (VDExtendDownOf K n) (n - m) ⟶ HCChainHomologyObj K m :=
   @dite _ (HCChainHasHomologyOf K m ∧ HCCochainHasHomologyOf (VDExtendDownOf K n) (n - m) ∧ (ComplexShape.embeddingUpIntLE ⌊n⌋).f ⌊m⌋₊ = ⌊n - m⌋) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; CategoryTheory.eqToHom (HCCochainHomologyObj_eq h.2.1).symm ≫ (HomologicalComplex.extendHomologyIso K (ComplexShape.embeddingUpIntLE ⌊n⌋) h.2.2).hom ≫ CategoryTheory.eqToHom (HCChainHomologyObj_eq h.1)) (fun _ => 0)
@@ -9509,18 +9527,18 @@ noncomputable abbrev QCSubfieldRelrankOf {α : Type} [Field α] (s : Set α) (t 
 open Classical in
 noncomputable abbrev QCMatrixCRankOf {α β : Type} [Ring α] (A : Matrix β β α) : QCCardinalOf ℝ := Matrix.cRank A
 abbrev QCCardinalInterFilterOf {α : Type} (c : QCCardinalOf ℝ) (F : Set (Set α)) : Prop := ∃ G : Filter α, G.sets = F ∧ CardinalInterFilter G c
-abbrev QCCatCardinalFilteredOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalFiltered C c
-abbrev QCCatCardinalFilteredColimitsOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.HasCardinalFilteredColimits.{0} C c
-abbrev QCCatCardinalFilteredGeneratorOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.HasCardinalFilteredGenerator.{0} C c
-abbrev QCCatCardinalAccessibleOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalAccessibleCategory.{0} C c
-abbrev QCCatCardinalLocallyPresentableOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalLocallyPresentable.{0} C c
-abbrev QCCardinalPresentableOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (X : C) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalPresentable X c
-abbrev QCFunctorCardinalAccessibleOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (c : QCCardinalOf ℝ) (F : UFunctorOf C D) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.Functor.IsCardinalAccessible F c
-abbrev QCFunctorPreservesCardinalPresentableOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (c : QCCardinalOf ℝ) (F : UFunctorOf C D) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.Functor.PreservesCardinalPresentable F c
-abbrev QCCardinalFilteredGeneratorOf {C : Type} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (A : Set C) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.ObjectProperty.IsCardinalFilteredGenerator (fun X : C => X ∈ A) c
-abbrev QCCardinalPureOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (c : QCCardinalOf ℝ) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalPure c f
+abbrev QCCatCardinalFilteredOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalFiltered C c
+abbrev QCCatCardinalFilteredColimitsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.HasCardinalFilteredColimits.{0} C c
+abbrev QCCatCardinalFilteredGeneratorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.HasCardinalFilteredGenerator.{0} C c
+abbrev QCCatCardinalAccessibleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalAccessibleCategory.{0} C c
+abbrev QCCatCardinalLocallyPresentableOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (s : Set C) : Prop := s = Set.univ ∧ ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalLocallyPresentable.{0} C c
+abbrev QCCardinalPresentableOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (X : C) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalPresentable X c
+abbrev QCFunctorCardinalAccessibleOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (c : QCCardinalOf ℝ) (F : UFunctorOf C D) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.Functor.IsCardinalAccessible F c
+abbrev QCFunctorPreservesCardinalPresentableOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (c : QCCardinalOf ℝ) (F : UFunctorOf C D) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.Functor.PreservesCardinalPresentable F c
+abbrev QCCardinalFilteredGeneratorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (c : QCCardinalOf ℝ) (A : Set C) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.ObjectProperty.IsCardinalFilteredGenerator (fun X : C => X ∈ A) c
+abbrev QCCardinalPureOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) (c : QCCardinalOf ℝ) : Prop := ∃ h : c.IsRegular, haveI := Fact.mk h; CategoryTheory.IsCardinalPure c f
 open Classical in
-noncomputable abbrev QCColimitsCardinalClosureOf {C : Type} [Leanify.Types.SmallCategory C] (A : Set C) (c : QCCardinalOf ℝ) : Set C := {X | CategoryTheory.ObjectProperty.colimitsCardinalClosure.{0} (fun X : C => X ∈ A) c X}
+noncomputable abbrev QCColimitsCardinalClosureOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : Set C) (c : QCCardinalOf ℝ) : Set C := {X | CategoryTheory.ObjectProperty.colimitsCardinalClosure.{0} (fun X : C => X ∈ A) c X}
 open Classical in
 noncomputable abbrev QCOrderTypeOf {α : Type} [LinearOrder α] [WellFoundedLT α] (s : Set α) : QCOrdinalOf ℝ := Ordinal.type (fun x y : s => x < y)
 abbrev QCIsWellOrderRelOf {α : Type} (r : α → α → Prop) : Prop := IsWellOrder α r
@@ -10612,26 +10630,26 @@ abbrev JDSqRightOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.S
 abbrev JDSqBottomOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [JDSqOf C A] (S : A) : ((JDSqOf.toM (C := C) (A := A)).obj S).X₃ ⟶ ((JDSqOf.toM (C := C) (A := A)).obj S).X₄ := ((JDSqOf.toM (C := C) (A := A)).obj S).f₃₄
 abbrev JDComonadFOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [JDComonadOf C A] (T : A) : Leanify.Types.UFunctorOf C C := ((JDComonadOf.toM (C := C) (A := A)).obj T).toFunctor
 noncomputable abbrev JDProdComonadOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasBinaryProducts C] [JDComonadOf C A] (X : C) (_ : Set A) : A := (JDComonadOf.ofM (C := C) (A := A)).obj (CategoryTheory.prodComonad X)
-abbrev JDAdjComonadOf {A C D : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [JDComonadOf C A] (L : Leanify.Types.UFunctorOf D C) (R : Leanify.Types.UFunctorOf C D) (T : A) : Prop := ∃ h : L ⊣ R, (JDComonadOf.toM (C := C) (A := A)).obj T = h.toComonad
+abbrev JDAdjComonadOf.{u₁} {A : Type} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [JDComonadOf C A] (L : Leanify.Types.UFunctorOf D C) (R : Leanify.Types.UFunctorOf C D) (T : A) : Prop := ∃ h : L ⊣ R, (JDComonadOf.toM (C := C) (A := A)).obj T = h.toComonad
 abbrev JDCoreLiftOf {G C A : Type} [Leanify.Types.SmallGroupoid G] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory A] [JDCoreOf C A] (F : Leanify.Types.UFunctorOf G C) (_ : Set A) : Leanify.Types.UFunctorOf G A := (CategoryTheory.Functor.comp (CategoryTheory.Core.functorToCore F) (JDCoreOf.ofM (C := C) (A := A)))
 abbrev JDFreeGpdLiftOf {A C G : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallGroupoid G] [JDFreeGpdOf C A] (F : Leanify.Types.UFunctorOf C G) (_ : Set A) : Leanify.Types.UFunctorOf A G := (CategoryTheory.Functor.comp (JDFreeGpdOf.toM (C := C) (A := A)) (CategoryTheory.FreeGroupoid.lift F))
-abbrev JDHasMapOf {I C J : Type} [Leanify.Types.SmallCategory C] (p : I → J) (X : I → C) : Prop := CategoryTheory.GradedObject.HasMap (C := C) X p
+abbrev JDHasMapOf.{u₁} {I : Type} {C : Type u₁} {J : Type} [Leanify.Types.SmallCategory C] (p : I → J) (X : I → C) : Prop := CategoryTheory.GradedObject.HasMap (C := C) X p
 noncomputable abbrev JDMapObjOf {I C J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasCoproductsOf C] (X : I → C) (p : I → J) (j : J) : C := CategoryTheory.GradedObject.mapObj (C := C) X p j
 noncomputable abbrev JDIotaMapObjOf {I C J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasCoproductsOf C] (X : I → C) (i : I) (p : I → J) : X i ⟶ CategoryTheory.GradedObject.mapObj (C := C) X p (p i) := CategoryTheory.GradedObject.ιMapObj (C := C) X p i (p i) rfl
 noncomputable abbrev JDMapMapOf {I C J : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.HasCoproductsOf C] {X Y : I → C} (f : (i : I) → X i ⟶ Y i) (p : I → J) (j : J) : CategoryTheory.GradedObject.mapObj (C := C) X p j ⟶ CategoryTheory.GradedObject.mapObj (C := C) Y p j := CategoryTheory.GradedObject.mapMap (C := C) (X := X) (Y := Y) f p j
 open Classical in
 noncomputable abbrev JDSingleOf {I C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasInitial C] (i : I) (X : C) : I → C := (CategoryTheory.GradedObject.single (C := C) i).obj X
-abbrev JDHasTensorOf {I C : Type} [Leanify.Types.SmallCategory C] [AddMonoid I] [CategoryTheory.MonoidalCategory C] (Y X : I → C) : Prop := CategoryTheory.GradedObject.HasTensor (I := I) (C := C) X Y
+abbrev JDHasTensorOf.{u₁} {I : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] [AddMonoid I] [CategoryTheory.MonoidalCategory C] (Y X : I → C) : Prop := CategoryTheory.GradedObject.HasTensor (I := I) (C := C) X Y
 noncomputable abbrev JDTensorObjOf {I C : Type} [Leanify.Types.SmallCategory C] [AddMonoid I] [CategoryTheory.MonoidalCategory C] [Leanify.Types.HasCoproductsOf C] (X Y : I → C) : I → C := CategoryTheory.GradedObject.Monoidal.tensorObj (I := I) (C := C) X Y
 noncomputable abbrev JDTensorObjAtOf {I C : Type} [Leanify.Types.SmallCategory C] [AddMonoid I] [CategoryTheory.MonoidalCategory C] [Leanify.Types.HasCoproductsOf C] (X Y : I → C) (n : I) : C := CategoryTheory.GradedObject.Monoidal.tensorObj (I := I) (C := C) X Y n
 noncomputable abbrev JDIotaTensorOf {I C : Type} [Leanify.Types.SmallCategory C] [AddMonoid I] [CategoryTheory.MonoidalCategory C] [Leanify.Types.HasCoproductsOf C] (i j : I) (X Y : I → C) : CategoryTheory.MonoidalCategoryStruct.tensorObj (X i) (Y j) ⟶ CategoryTheory.GradedObject.Monoidal.tensorObj (I := I) (C := C) X Y (i + j) := CategoryTheory.GradedObject.Monoidal.ιTensorObj (I := I) (C := C) X Y i j (i + j) rfl
 noncomputable abbrev JDTensorHomOf {I C : Type} [Leanify.Types.SmallCategory C] [AddMonoid I] [CategoryTheory.MonoidalCategory C] [Leanify.Types.HasCoproductsOf C] {X Y X' Y' : I → C} (f : (i : I) → X i ⟶ Y i) (g : (i : I) → X' i ⟶ Y' i) (n : I) : CategoryTheory.GradedObject.Monoidal.tensorObj (I := I) (C := C) X X' n ⟶ CategoryTheory.GradedObject.Monoidal.tensorObj (I := I) (C := C) Y Y' n := CategoryTheory.GradedObject.Monoidal.tensorHom (I := I) (C := C) (X₁ := X) (X₂ := Y) (Y₁ := X') (Y₂ := Y') f g n
 open Classical in
 noncomputable abbrev JDTensorUnitOf {I C : Type} [Leanify.Types.SmallCategory C] [AddMonoid I] [CategoryTheory.MonoidalCategory C] [CategoryTheory.Limits.HasInitial C] (_ : Set C) (_ : Set I) : I → C := CategoryTheory.GradedObject.Monoidal.tensorUnit (I := I) (C := C)
-abbrev JDActionOnOf {G C : Type} [Leanify.Types.SmallCategory C] [Monoid G] {Y Z : G → C} (X : C) (r : (g : G) → Y g ⟶ Z g) : Prop := ∃ A : Action C G, A.V = X ∧ ∀ g, (⟨Y g, Z g, r g⟩ : Leanify.Types.ArrowsOf C) = ⟨A.V, A.V, A.ρ g⟩
-abbrev JDIntertwinesOf {G C : Type} [Leanify.Types.SmallCategory C] {Y Z Y' Z' : G → C} {A B : C} (r : (g : G) → Y g ⟶ Z g) (s : (g : G) → Y' g ⟶ Z' g) (f : A ⟶ B) : Prop :=
+abbrev JDActionOnOf.{u₁} {G : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] [Monoid G] {Y Z : G → C} (X : C) (r : (g : G) → Y g ⟶ Z g) : Prop := ∃ A : Action C G, A.V = X ∧ ∀ g, (⟨Y g, Z g, r g⟩ : Leanify.Types.ArrowsOf C) = ⟨A.V, A.V, A.ρ g⟩
+abbrev JDIntertwinesOf.{u₁} {G : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] {Y Z Y' Z' : G → C} {A B : C} (r : (g : G) → Y g ⟶ Z g) (s : (g : G) → Y' g ⟶ Z' g) (f : A ⟶ B) : Prop :=
   ∃ (h1 : ∀ g, Y g = A) (h2 : ∀ g, Z g = A) (h3 : ∀ g, Y' g = B) (h4 : ∀ g, Z' g = B), ∀ g, CategoryTheory.CategoryStruct.comp (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom (h1 g).symm) (CategoryTheory.CategoryStruct.comp (r g) (CategoryTheory.eqToHom (h2 g)))) f = CategoryTheory.CategoryStruct.comp f (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom (h3 g).symm) (CategoryTheory.CategoryStruct.comp (s g) (CategoryTheory.eqToHom (h4 g))))
-abbrev JDTrivActionOf {G C : Type} [Leanify.Types.SmallCategory C] [Monoid G] (_ : Set G) (X : C) : (_ : G) → (X ⟶ X) := fun g => (Action.trivial G X).ρ g
+abbrev JDTrivActionOf.{u₁} {G : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] [Monoid G] (_ : Set G) (X : C) : (_ : G) → (X ⟶ X) := fun g => (Action.trivial G X).ρ g
 /-- The class `S` of morphisms of a groupoid is the subgroupoid `T`. -/
 def JDIsSubgroupoidAs {C : Type} [Leanify.Types.SmallGroupoid C] (S : Leanify.Types.ArrowsOf C → Prop) (T : CategoryTheory.Subgroupoid C) : Prop := ∀ (X Y : C) (f : X ⟶ Y), S ⟨X, Y, f⟩ ↔ f ∈ T.arrows X Y
 abbrev JDSubgroupoidOf {C : Type} [Leanify.Types.SmallGroupoid C] (A : Set C) (S : Leanify.Types.ArrowsOf C → Prop) : Prop := (∀ f, S f → f.1 ∈ A ∧ f.2.1 ∈ A) ∧ ∃ T : CategoryTheory.Subgroupoid C, JDIsSubgroupoidAs S T
@@ -11874,7 +11892,7 @@ instance JESimplexCat : Leanify.Types.SmallCategory JESimplexCategoryOf where
 /-- JE: `f : X ⟶ Y` and `g : Z ⟶ W` are the same morphism: `X = Z`, `Y = W`, and `f` is `g`. -/
 abbrev JEArrowEqOf.{u} {C : Type u} [Leanify.Types.SmallCategory C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) : Prop :=
   (⟨X, Y, f⟩ : ArrowsOf C) = ⟨Z, W, g⟩
-abbrev JEIsZeroMorphismOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop :=
+abbrev JEIsZeroMorphismOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop :=
   f = 0
 noncomputable abbrev JESimplicialObjOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (n : ℝ) : C :=
   X.obj (op (SimplexCategory.mk ⌊n⌋₊))
@@ -12068,7 +12086,7 @@ noncomputable abbrev JETruncGELTOf {C : Type} [Leanify.Types.SmallCategory C] [C
   (t.truncGELT ⌊m⌋ ⌊n⌋).obj X
 /-- JE: the derived category of an abelian category, with its constructed localization (Mathlib `DerivedCategory C`, with
 `HasDerivedCategory.standard C`): the sort that `Let $X$ be an object of the derived category of $C$.` binds. -/
-noncomputable abbrev JEDerivedOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type :=
+noncomputable abbrev JEDerivedOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type u₁ :=
   @DerivedCategory C _ _ (HasDerivedCategory.standard C)
 attribute [local instance] HasDerivedCategory.standard
 noncomputable instance JEDerivedCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Leanify.Types.SmallCategory (JEDerivedOf C) where
@@ -12122,7 +12140,7 @@ noncomputable abbrev JESingleTriangleOf {C : Type} [Leanify.Types.SmallCategory 
   @dite _ (UShortExactBeforeOf f g) (Classical.propDecidable _) (fun h => ShortComplex.ShortExact.singleTriangle h.2) (fun _ => contractibleTriangle (0 : DerivedCategory C))
 noncomputable abbrev JEDerivedDeltaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) (n : ℝ) : (DerivedCategory.homologyFunctor C ⌊n⌋).obj (Triangle.obj₃ T) ⟶ (DerivedCategory.homologyFunctor C (⌊n⌋ + 1)).obj (Triangle.obj₁ T) :=
   DerivedCategory.HomologySequence.δ T ⌊n⌋ (⌊n⌋ + 1) rfl
-abbrev JEExactFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (F : UFunctorOf C D) : Prop :=
+abbrev JEExactFunctorOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (F : UFunctorOf C D) : Prop :=
   F.Additive ∧ PreservesFiniteLimits F ∧ PreservesFiniteColimits F
 noncomputable abbrev JEDerivedMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (X : JEDerivedOf C) (F : UFunctorOf C D) : JEDerivedOf D :=
   @dite _ (JEExactFunctorOf F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; F.mapDerivedCategory.obj X) (fun _ => (0 : DerivedCategory D))
@@ -12210,7 +12228,7 @@ noncomputable abbrev JESnakeDeltaOf {C : Type} [Leanify.Types.SmallCategory C] [
   S.δ
 noncomputable abbrev JESnakeOfCompositeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : JESnakeInputOf C :=
   kernelCokernelCompSequence.snakeInput f g
-noncomputable abbrev JEBifibrantResolutionOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C :=
+noncomputable abbrev JEBifibrantResolutionOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C :=
   @dite _ (HomotopicalAlgebra.IsCofibrant X) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, h⟩).obj) (fun _ => X)
 noncomputable abbrev JEBifibrantInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : X ⟶ JEBifibrantResolutionOf X :=
   @dite _ (HomotopicalAlgebra.IsCofibrant X) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.iBifibrantResolutionObj ⟨X, h⟩).hom ≫ eqToHom (by simp [JEBifibrantResolutionOf, h])) (fun h => eqToHom (by simp [JEBifibrantResolutionOf, h]))
@@ -12338,20 +12356,20 @@ abbrev JFMorLocalTargetOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (
 abbrev JFMorLocalSourceOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) (W : Set (ArrowsOf C)) : Prop := (JFMorPropertyOf W).IsLocalAtSource K
 abbrev JFObjLocalOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsLocal (fun X => X ∈ A) K
 open Classical in
-noncomputable abbrev JFPreComapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : JFPrecoverageOf D) (F : UFunctorOf C D) : JFPrecoverageOf C := K.comap F
-abbrev JFFunContinuousOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsContinuous J K
-abbrev JFFunCocontinuousOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsCocontinuous J K
-abbrev JFCoverPreservingOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := CategoryTheory.CoverPreserving J K F
-abbrev JFFunDenseSubsiteOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsDenseSubsite J K
-abbrev JFCompatiblePreservingOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := CategoryTheory.CompatiblePreserving.{0} K F
-abbrev JFFunCoverDenseOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsCoverDense K
-abbrev JFFunLocallyFullOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsLocallyFull K
-abbrev JFFunLocallyFaithfulOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsLocallyFaithful K
-abbrev JFFunLocallyCoverDenseOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.LocallyCoverDense K
+noncomputable abbrev JFPreComapOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : JFPrecoverageOf D) (F : UFunctorOf C D) : JFPrecoverageOf C := K.comap F
+abbrev JFFunContinuousOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsContinuous J K
+abbrev JFFunCocontinuousOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsCocontinuous J K
+abbrev JFCoverPreservingOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := CategoryTheory.CoverPreserving J K F
+abbrev JFFunDenseSubsiteOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsDenseSubsite J K
+abbrev JFCompatiblePreservingOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := CategoryTheory.CompatiblePreserving.{0} K F
+abbrev JFFunCoverDenseOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsCoverDense K
+abbrev JFFunLocallyFullOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsLocallyFull K
+abbrev JFFunLocallyFaithfulOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsLocallyFaithful K
+abbrev JFFunLocallyCoverDenseOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.LocallyCoverDense K
 open Classical in
-noncomputable abbrev JFInducedTopologyOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : LZGrothendieckTopologyOf C := F.inducedTopology K
+noncomputable abbrev JFInducedTopologyOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : LZGrothendieckTopologyOf C := F.inducedTopology K
 open Classical in
-noncomputable abbrev JFRestrictedTopologyOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : LZGrothendieckTopologyOf C := F.restrictedTopology K
+noncomputable abbrev JFRestrictedTopologyOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : LZGrothendieckTopologyOf C := F.restrictedTopology K
 abbrev JFLocalSiteOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (J : LZGrothendieckTopologyOf C) : Prop := J.IsLocalSite
 open Classical in
 noncomputable abbrev JFCoherentTopologyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] [CategoryTheory.Precoherent C] (_s : Set C) : LZGrothendieckTopologyOf C := CategoryTheory.coherentTopology C
@@ -12361,22 +12379,22 @@ open Classical in
 noncomputable abbrev JFExtensiveTopologyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] [CategoryTheory.FinitaryPreExtensive C] (_s : Set C) : LZGrothendieckTopologyOf C := CategoryTheory.extensiveTopology C
 open Classical in
 noncomputable abbrev JFOverTopologyOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] (J : LZGrothendieckTopologyOf C) (_s : Set O) : LZGrothendieckTopologyOf O := CategoryTheory.Functor.restrictedTopology (OYOverOf.toOver (C := C) (O := O)) (J.over (OYOverOf.base (C := C) (O := O)))
-abbrev JFCoversTopOf {I C : Type} [Leanify.Types.SmallCategory C] (J : LZGrothendieckTopologyOf C) (Y : I → C) : Prop := J.CoversTop Y
+abbrev JFCoversTopOf.{u₁} {I : Type} {C : Type u₁} [Leanify.Types.SmallCategory C] (J : LZGrothendieckTopologyOf C) (Y : I → C) : Prop := J.CoversTop Y
 /-- JF: a presheaf of the article on a category `C` with values in `A`, a functor from the opposite `O` of `C`, as a functor
 from Mathlib's `Cᵒᵖ` (where the article writes `C^{op}`, `O` is `Cᵒᵖ` and this is the functor itself). -/
-abbrev JFPre {O A : Type} (C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) : CategoryTheory.Functor Cᵒᵖ A :=
+abbrev JFPre.{u₁} {O : Type} {A : Type u₁} (C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) : CategoryTheory.Functor Cᵒᵖ A :=
   CategoryTheory.Functor.comp (UOppositeOf.ofOp (C := C) (O := O)) F
 /-- JF: a morphism of presheaves of the article as a morphism of functors from Mathlib's `Cᵒᵖ`. -/
-abbrev JFPreMap {O A : Type} (C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) : JFPre C F ⟶ JFPre C G :=
+abbrev JFPreMap.{u₁} {O : Type} {A : Type u₁} (C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) : JFPre C F ⟶ JFPre C G :=
   CategoryTheory.Functor.whiskerLeft (UOppositeOf.ofOp (C := C) (O := O)) f
-abbrev JFPresheafIsSheafOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (J : LZGrothendieckTopologyOf C) (F : UFunctorOf O A) : Prop := CategoryTheory.Presheaf.IsSheaf J (JFPre C F)
-abbrev JFHasWeakSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
-abbrev JFHasSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasSheafify J A
-abbrev JFHasGlobalSectionsOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := ∃ _ : CategoryTheory.HasWeakSheafify J A, CategoryTheory.HasGlobalSectionsFunctor J A
-abbrev JFInvertedBySheafificationOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := J.W (JFPreMap C f)
+abbrev JFPresheafIsSheafOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (J : LZGrothendieckTopologyOf C) (F : UFunctorOf O A) : Prop := CategoryTheory.Presheaf.IsSheaf J (JFPre C F)
+abbrev JFHasWeakSheafifyOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
+abbrev JFHasSheafifyOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasSheafify J A
+abbrev JFHasGlobalSectionsOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := ∃ _ : CategoryTheory.HasWeakSheafify J A, CategoryTheory.HasGlobalSectionsFunctor J A
+abbrev JFInvertedBySheafificationOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := J.W (JFPreMap C f)
 abbrev JFPreLocallyInjectiveOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory A] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.Presheaf.IsLocallyInjective J (JFPreMap C f)
 abbrev JFPreLocallySurjectiveOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory A] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.Presheaf.IsLocallySurjective J (JFPreMap C f)
-abbrev JFSheafifyDomOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
+abbrev JFSheafifyDomOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
 open Classical in
 noncomputable abbrev JFSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : UFunctorOf O A := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.Functor.comp (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.sheafify J (JFPre C F)) else F
 open Classical in
@@ -13107,12 +13125,12 @@ noncomputable abbrev JDToCenterOf {A C : Type} [Leanify.Types.SmallCategory A] [
 noncomputable abbrev JDCenterUnitOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [JDCenterOf C A] (_ : Set A) : A := (JDCenterOf.ofM (C := C) (A := A)).obj (CategoryTheory.Center.tensorUnit (C := C))
 noncomputable abbrev JDCenterTensorOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [JDCenterOf C A] (X Y : A) (_ : Set A) : A := (JDCenterOf.ofM (C := C) (A := A)).obj (CategoryTheory.Center.tensorObj ((JDCenterOf.toM (C := C) (A := A)).obj X) ((JDCenterOf.toM (C := C) (A := A)).obj Y))
 noncomputable abbrev JDHalfBraidOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [JDCenterOf C A] (X : A) (V : C) : CategoryTheory.MonoidalCategoryStruct.tensorObj ((JDCenterOf.toM (C := C) (A := A)).obj X).1 V ⟶ CategoryTheory.MonoidalCategoryStruct.tensorObj V ((JDCenterOf.toM (C := C) (A := A)).obj X).1 := (((JDCenterOf.toM (C := C) (A := A)).obj X).2.β V).hom
-noncomputable abbrev JDDiscFunOf {I C A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory A] [JDDiscOf I A] (X : I → C) (_ : Set A) (_ : Set C) : Leanify.Types.UFunctorOf A C := (CategoryTheory.Functor.comp (JDDiscOf.toM (C := I) (A := A)) (CategoryTheory.Discrete.functor X))
+noncomputable abbrev JDDiscFunOf.{u₁} {I : Type} {C : Type u₁} {A : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory A] [JDDiscOf I A] (X : I → C) (_ : Set A) (_ : Set C) : Leanify.Types.UFunctorOf A C := (CategoryTheory.Functor.comp (JDDiscOf.toM (C := I) (A := A)) (CategoryTheory.Discrete.functor X))
 noncomputable abbrev JDDiscMapOf {I J A B : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [JDDiscOf I A] [JDDiscOf J B] (f : I → J) (_ : Set A) (_ : Set B) : Leanify.Types.UFunctorOf A B := (CategoryTheory.Functor.comp (JDDiscOf.toM (C := I) (A := A)) (CategoryTheory.Functor.comp (CategoryTheory.Discrete.functor (fun i => CategoryTheory.Discrete.mk (f i))) (JDDiscOf.ofM (C := J) (A := B))))
 noncomputable abbrev JDFreeGenOf {A I : Type} [Leanify.Types.SmallCategory A] [JDFreeMonCatOf I A] (x : I) (_ : Set A) : A := (JDFreeMonCatOf.ofM (C := I) (A := A)).obj (CategoryTheory.FreeMonoidalCategory.of x)
 noncomputable abbrev JDFreeUnitOf {A I : Type} [Leanify.Types.SmallCategory A] [JDFreeMonCatOf I A] (_ : Set A) : A := (JDFreeMonCatOf.ofM (C := I) (A := A)).obj CategoryTheory.FreeMonoidalCategory.unit
 noncomputable abbrev JDFreeTensorOf {A I : Type} [Leanify.Types.SmallCategory A] [JDFreeMonCatOf I A] (X Y : A) (_ : Set A) : A := (JDFreeMonCatOf.ofM (C := I) (A := A)).obj (CategoryTheory.FreeMonoidalCategory.tensor ((JDFreeMonCatOf.toM (C := I) (A := A)).obj X) ((JDFreeMonCatOf.toM (C := I) (A := A)).obj Y))
-noncomputable abbrev JDFreeProjectOf {I C A : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [Leanify.Types.SmallCategory A] [JDFreeMonCatOf I A] (X : I → C) (_ : Set A) (_ : Set C) : Leanify.Types.UFunctorOf A C := (CategoryTheory.Functor.comp (JDFreeMonCatOf.toM (C := I) (A := A)) (CategoryTheory.FreeMonoidalCategory.project X))
+noncomputable abbrev JDFreeProjectOf.{u₁} {I : Type} {C : Type u₁} {A : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [Leanify.Types.SmallCategory A] [JDFreeMonCatOf I A] (X : I → C) (_ : Set A) (_ : Set C) : Leanify.Types.UFunctorOf A C := (CategoryTheory.Functor.comp (JDFreeMonCatOf.toM (C := I) (A := A)) (CategoryTheory.FreeMonoidalCategory.project X))
 noncomputable abbrev JDTrivGrpOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [JDGrpOf C A] (_ : Set A) : A := (JDGrpOf.ofM (C := C) (A := A)).obj (CategoryTheory.Grp.trivial C)
 noncomputable abbrev JDTrivAddGrpOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [JDAddGrpOf C A] (_ : Set A) : A := (JDAddGrpOf.ofM (C := C) (A := A)).obj (CategoryTheory.AddGrp.trivial C)
 noncomputable abbrev JDTrivCommMonOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.MonoidalCategory C] [CategoryTheory.BraidedCategory C] [JDCommMonOf C A] (_ : Set A) : A := (JDCommMonOf.ofM (C := C) (A := A)).obj (CategoryTheory.CommMon.trivial C)
@@ -13123,13 +13141,13 @@ noncomputable abbrev JDIdComonadOf {A C : Type} [Leanify.Types.SmallCategory A] 
 noncomputable abbrev JDDiagonalOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.CartesianMonoidalCategory C] [JDComonOf C A] (_ : Set C) (_ : Set A) : Leanify.Types.UFunctorOf C A := (CategoryTheory.Functor.comp (CategoryTheory.cartesianComon C) (JDComonOf.ofM (C := C) (A := A)))
 noncomputable abbrev JDToCommGrpOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.CartesianMonoidalCategory C] [CategoryTheory.BraidedCategory C] [JDCommGrpOf C A] (_ : Set C) (_ : Set A) : Leanify.Types.UFunctorOf C A := (CategoryTheory.Functor.comp (CategoryTheory.Preadditive.toCommGrp C) (JDCommGrpOf.ofM (C := C) (A := A)))
 abbrev JDSqFlipFunOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [JDSqOf C A] (_ : Set A) : Leanify.Types.UFunctorOf A A := (CategoryTheory.Functor.comp (JDSqOf.toM (C := C) (A := A)) (CategoryTheory.Functor.comp CategoryTheory.Square.flipFunctor (JDSqOf.ofM (C := C) (A := A))))
-abbrev JDLiftLConeDomOf {A C D : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [JDLConeOf C A] (_ : Leanify.Types.UFunctorOf C D) (_ : Set A) (Z : D) : Prop := Nonempty (CategoryTheory.Limits.IsInitial Z)
+abbrev JDLiftLConeDomOf.{u₁} {A : Type} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [JDLConeOf C A] (_ : Leanify.Types.UFunctorOf C D) (_ : Set A) (Z : D) : Prop := Nonempty (CategoryTheory.Limits.IsInitial Z)
 open Classical in
 /-- The extension of `F` with the initial object `Z` at the cone point; where `Z` is not initial, a constant functor, which no article meets:
 the entry asks for the condition. -/
 noncomputable abbrev JDLiftLConeOf {A C D : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [JDLConeOf C A] (F : Leanify.Types.UFunctorOf C D) (_ : Set A) (Z : D) : Leanify.Types.UFunctorOf A D :=
   if h : Nonempty (CategoryTheory.Limits.IsInitial Z) then (CategoryTheory.Functor.comp (JDLConeOf.toM (C := C) (A := A)) (CategoryTheory.WithInitial.liftToInitial F h.some)) else (CategoryTheory.Functor.const A).obj Z
-abbrev JDLiftRConeDomOf {A C D : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [JDRConeOf C A] (_ : Leanify.Types.UFunctorOf C D) (_ : Set A) (Z : D) : Prop := Nonempty (CategoryTheory.Limits.IsTerminal Z)
+abbrev JDLiftRConeDomOf.{u₁} {A : Type} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [JDRConeOf C A] (_ : Leanify.Types.UFunctorOf C D) (_ : Set A) (Z : D) : Prop := Nonempty (CategoryTheory.Limits.IsTerminal Z)
 open Classical in
 /-- The extension of `F` with the terminal object `Z` at the cone point; where `Z` is not terminal, a constant functor, which no article meets:
 the entry asks for the condition. -/
@@ -13164,7 +13182,7 @@ open Classical in
 meets: the entry asks for the condition. -/
 noncomputable abbrev JDMapGlueOf {C C' : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory C'] (D : JDGlueDataOf C) (F : Leanify.Types.UFunctorOf C C') : JDGlueDataOf C' :=
   if h : ∀ i j k, CategoryTheory.Limits.PreservesLimit (CategoryTheory.Limits.cospan (D.f i j) (D.f i k)) F then (haveI := h; D.mapGlueData F) else JDEmptyGlue C'
-abbrev JDClassifierArrowOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (t : X ⟶ Y) : Prop := ∃ K : CategoryTheory.Subobject.Classifier C, (⟨K.Ω₀, K.Ω, K.truth⟩ : Leanify.Types.ArrowsOf C) = ⟨X, Y, t⟩
+abbrev JDClassifierArrowOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (t : X ⟶ Y) : Prop := ∃ K : CategoryTheory.Subobject.Classifier C, (⟨K.Ω₀, K.Ω, K.truth⟩ : Leanify.Types.ArrowsOf C) = ⟨X, Y, t⟩
 open Classical in
 /-- The subgroupoid with the morphisms `S`, where `S` is one; else the subgroupoid that `S` generates. -/
 noncomputable def JDSub {C : Type} [Leanify.Types.SmallGroupoid C] (S : Leanify.Types.ArrowsOf C → Prop) : CategoryTheory.Subgroupoid C :=
@@ -13186,7 +13204,7 @@ open Classical in
 /-- The image of a subgroupoid under a functor that is injective on objects; else the empty class, which no article meets. -/
 noncomputable abbrev JDSubMapOf {C D : Type} [Leanify.Types.SmallGroupoid C] [Leanify.Types.SmallGroupoid D] (S : Leanify.Types.ArrowsOf C → Prop) (F : Leanify.Types.UFunctorOf C D) : Set (Leanify.Types.ArrowsOf D) :=
   if h : Function.Injective F.obj then JDClassOf (CategoryTheory.Subgroupoid.map F h (JDSub S)) else (∅ : Set _)
-abbrev JDInjObjOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : Leanify.Types.UFunctorOf C D) : Prop := Function.Injective F.obj
+abbrev JDInjObjOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : Leanify.Types.UFunctorOf C D) : Prop := Function.Injective F.obj
 abbrev JDSubImDomOf {C D : Type} [Leanify.Types.SmallGroupoid C] [Leanify.Types.SmallGroupoid D] (F : Leanify.Types.UFunctorOf C D) : Prop := Function.Injective F.obj
 open Classical in
 /-- The image of a functor that is injective on objects; else the empty class, which no article meets. -/
@@ -13203,7 +13221,7 @@ end JD2
 section JE2
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 open scoped ZeroObject
-abbrev JEHomologicalFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (F : UFunctorOf C D) : Prop :=
+abbrev JEHomologicalFunctorOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (F : UFunctorOf C D) : Prop :=
   F.IsHomological
 noncomputable abbrev JEHomologyDeltaOf {C D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (F : UFunctorOf C D) (T : JETriangleOf C) (n : ℝ) : F.obj ((shiftFunctor C ⌊n⌋).obj T.obj₃) ⟶ F.obj ((shiftFunctor C (⌊n⌋ + 1)).obj T.obj₁) :=
   letI := Functor.ShiftSequence.tautological F ℤ; F.homologySequenceδ T ⌊n⌋ (⌊n⌋ + 1) rfl
@@ -13231,7 +13249,7 @@ abbrev JETStrBoundedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheor
 attribute [local instance] HasDerivedCategory.standard
 noncomputable abbrev JECoconeTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEDerivedTriangleOf C :=
   (DerivedCategory.Q (C := C)).mapTriangle.obj (CochainComplex.mappingCocone.triangle (C := C) f)
-abbrev JEExactEndsOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] {F G : UFunctorOf C D} (_ : F ⟶ G) : Prop :=
+abbrev JEExactEndsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] {F G : UFunctorOf C D} (_ : F ⟶ G) : Prop :=
   JEExactFunctorOf F ∧ JEExactFunctorOf G
 noncomputable abbrev JEDerivedNatOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] {F G : UFunctorOf C D} (τ : F ⟶ G) (X : JEDerivedOf C) : JEDerivedMapOf X F ⟶ JEDerivedMapOf X G :=
   @dite _ (JEExactFunctorOf F ∧ JEExactFunctorOf G) (Classical.propDecidable _) (fun h => haveI := h.1.1; haveI := h.1.2.1; haveI := h.1.2.2; haveI := h.2.1; haveI := h.2.2.1; haveI := h.2.2.2; eqToHom (dite_eq_left h.1) ≫ (NatTrans.mapDerivedCategory τ).app X ≫ eqToHom (by symm; exact dite_eq_left h.2)) (fun _ => 0)
@@ -13245,7 +13263,7 @@ abbrev JEPreradicalRadicalOf {C : Type} [Leanify.Types.SmallCategory C] [Categor
   Abelian.Preradical.isRadical C Φ
 noncomputable abbrev JESnakeOfComplexesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) (n : ℝ) : JESnakeInputOf C :=
   @dite _ (JESESComplexesOf f g) (Classical.propDecidable _) (fun h => HomologicalComplex.HomologySequence.snakeInput h.2 ⌊n⌋ (⌊n⌋ + 1) rfl) (fun _ => kernelCokernelCompSequence.snakeInput (𝟙 (0 : C)) (𝟙 (0 : C)))
-abbrev JECofibrantEndsOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (_ : X ⟶ Y) : Prop :=
+abbrev JECofibrantEndsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (_ : X ⟶ Y) : Prop :=
   HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y
 noncomputable abbrev JEBifibrantMapOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (f : X ⟶ Y) : (@dite C (HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, h.1⟩).obj) (fun _ => X) : C) ⟶ (@dite C (HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨Y, h.2⟩).obj) (fun _ => Y) : C) :=
   @dite _ (HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; eqToHom (dite_eq_left h) ≫ (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionMap (X₁ := ⟨X, h.1⟩) (X₂ := ⟨Y, h.2⟩) (HomotopicalAlgebra.CofibrantObject.homMk f)).hom ≫ eqToHom (by symm; exact dite_eq_left h)) (fun h => eqToHom (dite_eq_right h) ≫ f ≫ eqToHom (by symm; exact dite_eq_right h))
@@ -13432,11 +13450,11 @@ noncomputable abbrev JFExtensiveCoverageOf.{u} {C : Type u} [Leanify.Types.Small
 open Classical in
 noncomputable abbrev JFOverPrecoverageOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] (K : JFPrecoverageOf C) (_s : Set O) : JFPrecoverageOf O := (CategoryTheory.Precoverage.over (OYOverOf.base (C := C) (O := O)) K).comap (OYOverOf.toOver (C := C) (O := O))
 abbrev JFPreRespectsIsoOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : Prop := K.RespectsIso
-abbrev JFPrePullbacksPreservedOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (K : JFPrecoverageOf C) : Prop := K.PullbacksPreservedBy F
-abbrev JFEnoughPointsOf {C : Type} [Leanify.Types.SmallCategory C] (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.GrothendieckTopology.HasEnoughPoints.{0} J
-abbrev JFOneHypercoverDenseOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.IsOneHypercoverDense.{0} F J K
+abbrev JFPrePullbacksPreservedOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (K : JFPrecoverageOf C) : Prop := K.PullbacksPreservedBy F
+abbrev JFEnoughPointsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.GrothendieckTopology.HasEnoughPoints.{0} J
+abbrev JFOneHypercoverDenseOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := CategoryTheory.Functor.IsOneHypercoverDense.{0} F J K
 abbrev JFPresheafSeparatedOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory A] [Leanify.Types.UOppositeOf C O] (J : LZGrothendieckTopologyOf C) (F : UFunctorOf O A) : Prop := CategoryTheory.Presheaf.IsSeparated J (JFPre C F)
-abbrev JFSheafifyMapDomOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (_f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
+abbrev JFSheafifyMapDomOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (_f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
 open Classical in
 noncomputable abbrev JFSheafifyMapOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : JFSheafifyOf F J ⟶ JFSheafifyOf G J := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) ≫ CategoryTheory.Functor.whiskerLeft (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.sheafifyMap J (JFPreMap C f)) ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) else CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h]) ≫ f ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h])
 open Classical in
@@ -15342,5 +15360,255 @@ open Classical in noncomputable abbrev JAOrthocenterOf {α : Type} [NormedAddCom
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)
+
+-- (reader work RD: more categories whose objects are of a sort of the vocabulary, and the forgetful functors between such categories)
+/-- RD: a category with all small limits, as a property that a category of the vocabulary has. -/
+class RDCompleteOf.{u} (C : Type u) [SmallCategory C] : Prop where
+  out : CategoryTheory.Limits.HasLimits C
+/-- RD: a category with all small colimits, as a property that a category of the vocabulary has. -/
+class RDCocompleteOf.{u} (C : Type u) [SmallCategory C] : Prop where
+  out : CategoryTheory.Limits.HasColimits C
+/-- RD: modules over `R` form an abelian category (Mathlib). -/
+noncomputable instance RDModuleCatAbelian (R : Type) [Ring R] : CategoryTheory.Abelian (JFModuleCatOf R) := inferInstanceAs (CategoryTheory.Abelian (ModuleCat.{0} R))
+/-- RD: a complete category has the limits that Mathlib's classes of limits ask for. -/
+instance (priority := 50) RDCompleteOf.hasLimits.{u} (C : Type u) [SmallCategory C] [h : RDCompleteOf C] : CategoryTheory.Limits.HasLimits C := h.out
+/-- RD: a cocomplete category has the colimits that Mathlib's classes of colimits ask for. -/
+instance (priority := 50) RDCocompleteOf.hasColimits.{u} (C : Type u) [SmallCategory C] [h : RDCocompleteOf C] : CategoryTheory.Limits.HasColimits C := h.out
+instance RDModuleCatComplete (R : Type) [Ring R] : RDCompleteOf (JFModuleCatOf R) := ⟨inferInstanceAs (CategoryTheory.Limits.HasLimits (ModuleCat.{0} R))⟩
+instance RDModuleCatCocomplete (R : Type) [Ring R] : RDCocompleteOf (JFModuleCatOf R) := ⟨inferInstanceAs (CategoryTheory.Limits.HasColimits (ModuleCat.{0} R))⟩
+/-- RD: abelian groups form an abelian category (Mathlib). -/
+noncomputable instance RDAddCommGrpAbelian : CategoryTheory.Abelian LZAddCommGrpCatOf := inferInstanceAs (CategoryTheory.Abelian AddCommGrpCat.{0})
+instance RDCommRingComplete : RDCompleteOf LZCommRingCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits CommRingCat.{0})⟩
+instance RDCommRingCocomplete : RDCocompleteOf LZCommRingCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasColimits CommRingCat.{0})⟩
+instance RDRingComplete : RDCompleteOf LZRingCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits RingCat.{0})⟩
+instance RDRingCocomplete : RDCocompleteOf LZRingCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasColimits RingCat.{0})⟩
+instance RDTopComplete : RDCompleteOf LZTopCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits TopCat.{0})⟩
+instance RDTopCocomplete : RDCocompleteOf LZTopCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasColimits TopCat.{0})⟩
+instance RDGrpComplete : RDCompleteOf LZGrpCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits GrpCat.{0})⟩
+instance RDAddCommGrpComplete : RDCompleteOf LZAddCommGrpCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits AddCommGrpCat.{0})⟩
+instance RDAddCommGrpCocomplete : RDCocompleteOf LZAddCommGrpCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasColimits AddCommGrpCat.{0})⟩
+instance RDMonComplete : RDCompleteOf JFMonCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits MonCat.{0})⟩
+instance RDMonCocomplete : RDCocompleteOf JFMonCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasColimits MonCat.{0})⟩
+instance RDCommMonComplete : RDCompleteOf JFCommMonCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits CommMonCat.{0})⟩
+instance RDCommGrpComplete : RDCompleteOf JFCommGrpCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits CommGrpCat.{0})⟩
+unseal JFSetCatOf in
+instance RDSetComplete : RDCompleteOf JFSetCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits Type)⟩
+unseal JFSetCatOf in
+instance RDSetCocomplete : RDCocompleteOf JFSetCatOf := ⟨(inferInstance : CategoryTheory.Limits.HasColimits Type)⟩
+instance RDCompHausComplete : RDCompleteOf JBCompHausOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits CompHaus.{0})⟩
+instance RDCompHausCocomplete : RDCocompleteOf JBCompHausOf := ⟨(inferInstance : CategoryTheory.Limits.HasColimits CompHaus.{0})⟩
+instance RDProfiniteComplete : RDCompleteOf JBProfiniteOf := ⟨(inferInstance : CategoryTheory.Limits.HasLimits Profinite.{0})⟩
+instance RDProfiniteCocomplete : RDCocompleteOf JBProfiniteOf := ⟨(inferInstance : CategoryTheory.Limits.HasColimits Profinite.{0})⟩
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `CommRingCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetCommRingToSetOf (_ : Set LZCommRingCatOf) (_ : Set JFSetCatOf) : UFunctorOf LZCommRingCatOf JFSetCatOf :=
+  (CategoryTheory.forget CommRingCat.{0} : CategoryTheory.Functor CommRingCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `RingCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetRingToSetOf (_ : Set LZRingCatOf) (_ : Set JFSetCatOf) : UFunctorOf LZRingCatOf JFSetCatOf :=
+  (CategoryTheory.forget RingCat.{0} : CategoryTheory.Functor RingCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `TopCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetTopToSetOf (_ : Set LZTopCatOf) (_ : Set JFSetCatOf) : UFunctorOf LZTopCatOf JFSetCatOf :=
+  (CategoryTheory.forget TopCat.{0} : CategoryTheory.Functor TopCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `GrpCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetGrpToSetOf (_ : Set LZGrpCatOf) (_ : Set JFSetCatOf) : UFunctorOf LZGrpCatOf JFSetCatOf :=
+  (CategoryTheory.forget GrpCat.{0} : CategoryTheory.Functor GrpCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `AddCommGrpCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetAddCommGrpToSetOf (_ : Set LZAddCommGrpCatOf) (_ : Set JFSetCatOf) : UFunctorOf LZAddCommGrpCatOf JFSetCatOf :=
+  (CategoryTheory.forget AddCommGrpCat.{0} : CategoryTheory.Functor AddCommGrpCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `MonCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetMonToSetOf (_ : Set JFMonCatOf) (_ : Set JFSetCatOf) : UFunctorOf JFMonCatOf JFSetCatOf :=
+  (CategoryTheory.forget MonCat.{0} : CategoryTheory.Functor MonCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `CommMonCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetCommMonToSetOf (_ : Set JFCommMonCatOf) (_ : Set JFSetCatOf) : UFunctorOf JFCommMonCatOf JFSetCatOf :=
+  (CategoryTheory.forget CommMonCat.{0} : CategoryTheory.Functor CommMonCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `AddMonCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetAddMonToSetOf (_ : Set JFAddMonCatOf) (_ : Set JFSetCatOf) : UFunctorOf JFAddMonCatOf JFSetCatOf :=
+  (CategoryTheory.forget AddMonCat.{0} : CategoryTheory.Functor AddMonCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `AddCommMonCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetAddCommMonToSetOf (_ : Set JFAddCommMonCatOf) (_ : Set JFSetCatOf) : UFunctorOf JFAddCommMonCatOf JFSetCatOf :=
+  (CategoryTheory.forget AddCommMonCat.{0} : CategoryTheory.Functor AddCommMonCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `AddGrpCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetAddGrpToSetOf (_ : Set JFAddGrpCatOf) (_ : Set JFSetCatOf) : UFunctorOf JFAddGrpCatOf JFSetCatOf :=
+  (CategoryTheory.forget AddGrpCat.{0} : CategoryTheory.Functor AddGrpCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `CommGrpCat` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetCommGrpToSetOf (_ : Set JFCommGrpCatOf) (_ : Set JFSetCatOf) : UFunctorOf JFCommGrpCatOf JFSetCatOf :=
+  (CategoryTheory.forget CommGrpCat.{0} : CategoryTheory.Functor CommGrpCat.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `CompHaus` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetCompHausToSetOf (_ : Set JBCompHausOf) (_ : Set JFSetCatOf) : UFunctorOf JBCompHausOf JFSetCatOf :=
+  (CategoryTheory.forget CompHaus.{0} : CategoryTheory.Functor CompHaus.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `Profinite` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetProfiniteToSetOf (_ : Set JBProfiniteOf) (_ : Set JFSetCatOf) : UFunctorOf JBProfiniteOf JFSetCatOf :=
+  (CategoryTheory.forget Profinite.{0} : CategoryTheory.Functor Profinite.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `LightProfinite` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetLightProfiniteToSetOf (_ : Set JBLightProfiniteOf) (_ : Set JFSetCatOf) : UFunctorOf JBLightProfiniteOf JFSetCatOf :=
+  (CategoryTheory.forget LightProfinite.{0} : CategoryTheory.Functor LightProfinite.{0} Type)
+unseal JFSetCatOf in
+/-- RD: the forgetful functor from `Stonean` to the sets (Mathlib `CategoryTheory.forget`). -/
+noncomputable abbrev RDForgetStoneanToSetOf (_ : Set JBStoneanOf) (_ : Set JFSetCatOf) : UFunctorOf JBStoneanOf JFSetCatOf :=
+  (CategoryTheory.forget Stonean.{0} : CategoryTheory.Functor Stonean.{0} Type)
+/-- RD: the forgetful functor from `CommRingCat` to `RingCat` (Mathlib `CategoryTheory.forget₂ CommRingCat RingCat`). -/
+noncomputable abbrev RDForgetCommRingToRingOf (_ : Set LZCommRingCatOf) (_ : Set LZRingCatOf) : UFunctorOf LZCommRingCatOf LZRingCatOf :=
+  (CategoryTheory.forget₂ CommRingCat.{0} RingCat.{0} : CategoryTheory.Functor CommRingCat.{0} RingCat.{0})
+/-- RD: the forgetful functor from `RingCat` to `AddCommGrpCat` (Mathlib `CategoryTheory.forget₂ RingCat AddCommGrpCat`). -/
+noncomputable abbrev RDForgetRingToAddCommGrpOf (_ : Set LZRingCatOf) (_ : Set LZAddCommGrpCatOf) : UFunctorOf LZRingCatOf LZAddCommGrpCatOf :=
+  (CategoryTheory.forget₂ RingCat.{0} AddCommGrpCat.{0} : CategoryTheory.Functor RingCat.{0} AddCommGrpCat.{0})
+/-- RD: the forgetful functor from `CommRingCat` to `CommMonCat` (Mathlib `CategoryTheory.forget₂ CommRingCat CommMonCat`). -/
+noncomputable abbrev RDForgetCommRingToCommMonOf (_ : Set LZCommRingCatOf) (_ : Set JFCommMonCatOf) : UFunctorOf LZCommRingCatOf JFCommMonCatOf :=
+  (CategoryTheory.forget₂ CommRingCat.{0} CommMonCat.{0} : CategoryTheory.Functor CommRingCat.{0} CommMonCat.{0})
+/-- RD: the forgetful functor from `GrpCat` to `MonCat` (Mathlib `CategoryTheory.forget₂ GrpCat MonCat`). -/
+noncomputable abbrev RDForgetGrpToMonOf (_ : Set LZGrpCatOf) (_ : Set JFMonCatOf) : UFunctorOf LZGrpCatOf JFMonCatOf :=
+  (CategoryTheory.forget₂ GrpCat.{0} MonCat.{0} : CategoryTheory.Functor GrpCat.{0} MonCat.{0})
+/-- RD: the forgetful functor from `CommMonCat` to `MonCat` (Mathlib `CategoryTheory.forget₂ CommMonCat MonCat`). -/
+noncomputable abbrev RDForgetCommMonToMonOf (_ : Set JFCommMonCatOf) (_ : Set JFMonCatOf) : UFunctorOf JFCommMonCatOf JFMonCatOf :=
+  (CategoryTheory.forget₂ CommMonCat.{0} MonCat.{0} : CategoryTheory.Functor CommMonCat.{0} MonCat.{0})
+/-- RD: the forgetful functor from `CommGrpCat` to `GrpCat` (Mathlib `CategoryTheory.forget₂ CommGrpCat GrpCat`). -/
+noncomputable abbrev RDForgetCommGrpToGrpOf (_ : Set JFCommGrpCatOf) (_ : Set LZGrpCatOf) : UFunctorOf JFCommGrpCatOf LZGrpCatOf :=
+  (CategoryTheory.forget₂ CommGrpCat.{0} GrpCat.{0} : CategoryTheory.Functor CommGrpCat.{0} GrpCat.{0})
+/-- RD: the forgetful functor from `CommGrpCat` to `CommMonCat` (Mathlib `CategoryTheory.forget₂ CommGrpCat CommMonCat`). -/
+noncomputable abbrev RDForgetCommGrpToCommMonOf (_ : Set JFCommGrpCatOf) (_ : Set JFCommMonCatOf) : UFunctorOf JFCommGrpCatOf JFCommMonCatOf :=
+  (CategoryTheory.forget₂ CommGrpCat.{0} CommMonCat.{0} : CategoryTheory.Functor CommGrpCat.{0} CommMonCat.{0})
+/-- RD: the forgetful functor from `AddGrpCat` to `AddMonCat` (Mathlib `CategoryTheory.forget₂ AddGrpCat AddMonCat`). -/
+noncomputable abbrev RDForgetAddGrpToAddMonOf (_ : Set JFAddGrpCatOf) (_ : Set JFAddMonCatOf) : UFunctorOf JFAddGrpCatOf JFAddMonCatOf :=
+  (CategoryTheory.forget₂ AddGrpCat.{0} AddMonCat.{0} : CategoryTheory.Functor AddGrpCat.{0} AddMonCat.{0})
+/-- RD: the forgetful functor from `AddCommMonCat` to `AddMonCat` (Mathlib `CategoryTheory.forget₂ AddCommMonCat AddMonCat`). -/
+noncomputable abbrev RDForgetAddCommMonToAddMonOf (_ : Set JFAddCommMonCatOf) (_ : Set JFAddMonCatOf) : UFunctorOf JFAddCommMonCatOf JFAddMonCatOf :=
+  (CategoryTheory.forget₂ AddCommMonCat.{0} AddMonCat.{0} : CategoryTheory.Functor AddCommMonCat.{0} AddMonCat.{0})
+/-- RD: the forgetful functor from `AddCommGrpCat` to `AddGrpCat` (Mathlib `CategoryTheory.forget₂ AddCommGrpCat AddGrpCat`). -/
+noncomputable abbrev RDForgetAddCommGrpToAddGrpOf (_ : Set LZAddCommGrpCatOf) (_ : Set JFAddGrpCatOf) : UFunctorOf LZAddCommGrpCatOf JFAddGrpCatOf :=
+  (CategoryTheory.forget₂ AddCommGrpCat.{0} AddGrpCat.{0} : CategoryTheory.Functor AddCommGrpCat.{0} AddGrpCat.{0})
+/-- RD: the forgetful functor from `AddCommGrpCat` to `AddCommMonCat` (Mathlib `CategoryTheory.forget₂ AddCommGrpCat AddCommMonCat`). -/
+noncomputable abbrev RDForgetAddCommGrpToAddCommMonOf (_ : Set LZAddCommGrpCatOf) (_ : Set JFAddCommMonCatOf) : UFunctorOf LZAddCommGrpCatOf JFAddCommMonCatOf :=
+  (CategoryTheory.forget₂ AddCommGrpCat.{0} AddCommMonCat.{0} : CategoryTheory.Functor AddCommGrpCat.{0} AddCommMonCat.{0})
+/-- RD: the forgetful functor from `CompHaus` to `TopCat` (Mathlib `compHausToTop`). -/
+noncomputable abbrev RDForgetCompHausToTopOf (_ : Set JBCompHausOf) (_ : Set LZTopCatOf) : UFunctorOf JBCompHausOf LZTopCatOf :=
+  (compHausToTop : CategoryTheory.Functor CompHaus.{0} TopCat.{0})
+/-- RD: the forgetful functor from `Profinite` to `TopCat` (Mathlib `Profinite.toTopCat`). -/
+noncomputable abbrev RDForgetProfiniteToTopOf (_ : Set JBProfiniteOf) (_ : Set LZTopCatOf) : UFunctorOf JBProfiniteOf LZTopCatOf :=
+  (Profinite.toTopCat : CategoryTheory.Functor Profinite.{0} TopCat.{0})
+/-- RD: the forgetful functor from `LightProfinite` to `TopCat` (Mathlib `LightProfinite.toTopCat`). -/
+noncomputable abbrev RDForgetLightProfiniteToTopOf (_ : Set JBLightProfiniteOf) (_ : Set LZTopCatOf) : UFunctorOf JBLightProfiniteOf LZTopCatOf :=
+  (LightProfinite.toTopCat : CategoryTheory.Functor LightProfinite.{0} TopCat.{0})
+/-- RD: the forgetful functor from `Stonean` to `TopCat` (Mathlib `CategoryTheory.Functor.comp Stonean.toCompHaus compHausToTop`). -/
+noncomputable abbrev RDForgetStoneanToTopOf (_ : Set JBStoneanOf) (_ : Set LZTopCatOf) : UFunctorOf JBStoneanOf LZTopCatOf :=
+  (CategoryTheory.Functor.comp Stonean.toCompHaus compHausToTop : CategoryTheory.Functor Stonean.{0} TopCat.{0})
+/-- RD: the forgetful functor from `Profinite` to `CompHaus` (Mathlib `profiniteToCompHaus`). -/
+noncomputable abbrev RDForgetProfiniteToCompHausOf (_ : Set JBProfiniteOf) (_ : Set JBCompHausOf) : UFunctorOf JBProfiniteOf JBCompHausOf :=
+  (profiniteToCompHaus : CategoryTheory.Functor Profinite.{0} CompHaus.{0})
+/-- RD: the forgetful functor from `LightProfinite` to `CompHaus` (Mathlib `CategoryTheory.Functor.comp lightToProfinite profiniteToCompHaus`). -/
+noncomputable abbrev RDForgetLightProfiniteToCompHausOf (_ : Set JBLightProfiniteOf) (_ : Set JBCompHausOf) : UFunctorOf JBLightProfiniteOf JBCompHausOf :=
+  (CategoryTheory.Functor.comp lightToProfinite profiniteToCompHaus : CategoryTheory.Functor LightProfinite.{0} CompHaus.{0})
+/-- RD: the forgetful functor from `LightProfinite` to `Profinite` (Mathlib `lightToProfinite`). -/
+noncomputable abbrev RDForgetLightProfiniteToProfiniteOf (_ : Set JBLightProfiniteOf) (_ : Set JBProfiniteOf) : UFunctorOf JBLightProfiniteOf JBProfiniteOf :=
+  (lightToProfinite : CategoryTheory.Functor LightProfinite.{0} Profinite.{0})
+/-- RD: the forgetful functor from `Stonean` to `CompHaus` (Mathlib `Stonean.toCompHaus`). -/
+noncomputable abbrev RDForgetStoneanToCompHausOf (_ : Set JBStoneanOf) (_ : Set JBCompHausOf) : UFunctorOf JBStoneanOf JBCompHausOf :=
+  (Stonean.toCompHaus : CategoryTheory.Functor Stonean.{0} CompHaus.{0})
+/-- RD: the forgetful functor from `Stonean` to `Profinite` (Mathlib `Stonean.toProfinite`). -/
+noncomputable abbrev RDForgetStoneanToProfiniteOf (_ : Set JBStoneanOf) (_ : Set JBProfiniteOf) : UFunctorOf JBStoneanOf JBProfiniteOf :=
+  (Stonean.toProfinite : CategoryTheory.Functor Stonean.{0} Profinite.{0})
+
+/-! Types that the reading builds from several types or objects (`Doc.newBuiltN`): comma categories, categories of
+arrows from or to an object, joins. Each class has the functors, or the object, that the type is built from, and functors to and from
+Mathlib's type; the constant of the role says that they are those of the formula and that the two functors are inverse to each other. -/
+
+/-- A small category `O` that is the comma category of two functors `left : A ⥤ C` and `right : B ⥤ C`, given by functors to and from
+Mathlib's `CategoryTheory.Comma left right`. The reading binds `\mathrm{Comma}(F,G)` as a type of the article with this class, and the
+translator states it as `Comma F G` itself (`rdcomma_built`), where the functors are identities. -/
+class RDCommaOf (A B C : Type) [SmallCategory A] [SmallCategory B] [SmallCategory C] (O : Type) [SmallCategory O] where
+  left : UFunctorOf A C
+  right : UFunctorOf B C
+  toM : CategoryTheory.Functor O (CategoryTheory.Comma left right)
+  ofM : CategoryTheory.Functor (CategoryTheory.Comma left right) O
+/-- The category of the morphisms `base ⟶ functor.obj Y`, for an object `base` of `D` and a functor from `C` to `D` (Mathlib's
+`StructuredArrow base functor`), as `RDCommaOf`. -/
+class RDStructuredArrowOf (C D : Type) [SmallCategory C] [SmallCategory D] (O : Type) [SmallCategory O] where
+  base : D
+  functor : UFunctorOf C D
+  toM : CategoryTheory.Functor O (CategoryTheory.StructuredArrow base functor)
+  ofM : CategoryTheory.Functor (CategoryTheory.StructuredArrow base functor) O
+/-- The category of the morphisms `functor.obj Y ⟶ base` (Mathlib's `CostructuredArrow functor base`), as `RDStructuredArrowOf`. -/
+class RDCostructuredArrowOf (C D : Type) [SmallCategory C] [SmallCategory D] (O : Type) [SmallCategory O] where
+  base : D
+  functor : UFunctorOf C D
+  toM : CategoryTheory.Functor O (CategoryTheory.CostructuredArrow functor base)
+  ofM : CategoryTheory.Functor (CategoryTheory.CostructuredArrow functor base) O
+/-- A small category `O` that is the join of two categories (Mathlib's `CategoryTheory.Join C D`). -/
+class RDJoinOf (C D : Type) [SmallCategory C] [SmallCategory D] (O : Type) [SmallCategory O] where
+  toM : CategoryTheory.Functor O (CategoryTheory.Join C D)
+  ofM : CategoryTheory.Functor (CategoryTheory.Join C D) O
+instance RDSmallComma {A B C : Type} [SmallCategory A] [SmallCategory B] [SmallCategory C] (F : UFunctorOf A C) (G : UFunctorOf B C) :
+    SmallCategory (CategoryTheory.Comma F G) where
+  toCategory := inferInstance
+instance RDSmallStructuredArrow {C D : Type} [SmallCategory C] [SmallCategory D] (X : D) (F : UFunctorOf C D) :
+    SmallCategory (CategoryTheory.StructuredArrow X F) where
+  toCategory := inferInstance
+instance RDSmallCostructuredArrow {C D : Type} [SmallCategory C] [SmallCategory D] (F : UFunctorOf C D) (X : D) :
+    SmallCategory (CategoryTheory.CostructuredArrow F X) where
+  toCategory := inferInstance
+instance RDSmallJoin {C D : Type} [SmallCategory C] [SmallCategory D] : SmallCategory (CategoryTheory.Join C D) where
+  toCategory := inferInstance
+@[reducible] instance RDCommaOf.instM {A B C : Type} [SmallCategory A] [SmallCategory B] [SmallCategory C] (F : UFunctorOf A C) (G : UFunctorOf B C) :
+    RDCommaOf A B C (CategoryTheory.Comma F G) := ⟨F, G, CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+@[reducible] instance RDStructuredArrowOf.instM {C D : Type} [SmallCategory C] [SmallCategory D] (X : D) (F : UFunctorOf C D) :
+    RDStructuredArrowOf C D (CategoryTheory.StructuredArrow X F) := ⟨X, F, CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+@[reducible] instance RDCostructuredArrowOf.instM {C D : Type} [SmallCategory C] [SmallCategory D] (F : UFunctorOf C D) (X : D) :
+    RDCostructuredArrowOf C D (CategoryTheory.CostructuredArrow F X) := ⟨X, F, CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+@[reducible] instance RDJoinOf.instM (C D : Type) [SmallCategory C] [SmallCategory D] : RDJoinOf C D (CategoryTheory.Join C D) :=
+  ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+/-- The type `O` is the comma category of `F` and `G`. -/
+abbrev RDIsCommaOf (O A B C : Type) [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (F : UFunctorOf A C) (G : UFunctorOf B C) : Prop :=
+  RDCommaOf.left B O = F ∧ RDCommaOf.right A O = G ∧ CategoryTheory.Functor.comp (RDCommaOf.ofM (A := A) (B := B) (C := C) (O := O)) RDCommaOf.toM = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)) RDCommaOf.ofM = CategoryTheory.Functor.id _
+/-- The type `O` is the category of the morphisms from `X` to the values of `F`. -/
+abbrev RDIsStructuredArrowOf (O C D : Type) [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDStructuredArrowOf C D O] (X : D) (F : UFunctorOf C D) : Prop :=
+  RDStructuredArrowOf.base C O = X ∧ RDStructuredArrowOf.functor O = F ∧ CategoryTheory.Functor.comp (RDStructuredArrowOf.ofM (C := C) (D := D) (O := O)) RDStructuredArrowOf.toM = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (RDStructuredArrowOf.toM (C := C) (D := D) (O := O)) RDStructuredArrowOf.ofM = CategoryTheory.Functor.id _
+/-- The type `O` is the category of the morphisms from the values of `F` to `X`. -/
+abbrev RDIsCostructuredArrowOf (O C D : Type) [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDCostructuredArrowOf C D O] (F : UFunctorOf C D) (X : D) : Prop :=
+  RDCostructuredArrowOf.base C O = X ∧ RDCostructuredArrowOf.functor O = F ∧ CategoryTheory.Functor.comp (RDCostructuredArrowOf.ofM (C := C) (D := D) (O := O)) RDCostructuredArrowOf.toM = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (RDCostructuredArrowOf.toM (C := C) (D := D) (O := O)) RDCostructuredArrowOf.ofM = CategoryTheory.Functor.id _
+/-- The type `O` is the join of `C` and `D`. -/
+abbrev RDIsJoinOf (O C D : Type) [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDJoinOf C D O] : Prop :=
+  CategoryTheory.Functor.comp (RDJoinOf.ofM (C := C) (D := D) (O := O)) RDJoinOf.toM = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (RDJoinOf.toM (C := C) (D := D) (O := O)) RDJoinOf.ofM = CategoryTheory.Functor.id _
+theorem rdcomma_built {A B C : Type} [SmallCategory A] [SmallCategory B] [SmallCategory C] (F : UFunctorOf A C) (G : UFunctorOf B C) :
+    RDIsCommaOf (CategoryTheory.Comma F G) A B C F G := ⟨rfl, rfl, rfl, rfl⟩
+theorem rdstructuredarrow_built {C D : Type} [SmallCategory C] [SmallCategory D] (X : D) (F : UFunctorOf C D) :
+    RDIsStructuredArrowOf (CategoryTheory.StructuredArrow X F) C D X F := ⟨rfl, rfl, rfl, rfl⟩
+theorem rdcostructuredarrow_built {C D : Type} [SmallCategory C] [SmallCategory D] (F : UFunctorOf C D) (X : D) :
+    RDIsCostructuredArrowOf (CategoryTheory.CostructuredArrow F X) C D F X := ⟨rfl, rfl, rfl, rfl⟩
+theorem rdjoin_built (C D : Type) [SmallCategory C] [SmallCategory D] : RDIsJoinOf (CategoryTheory.Join C D) C D := ⟨rfl, rfl⟩
+abbrev RDCommaFstOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (_ : Set O) : UFunctorOf O A :=
+  CategoryTheory.Functor.comp (RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)) (CategoryTheory.Comma.fst _ _)
+abbrev RDCommaSndOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (_ : Set O) : UFunctorOf O B :=
+  CategoryTheory.Functor.comp (RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)) (CategoryTheory.Comma.snd _ _)
+abbrev RDCommaLeftOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (X : O) : A :=
+  ((RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)).obj X).left
+abbrev RDCommaRightOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (X : O) : B :=
+  ((RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)).obj X).right
+abbrev RDCommaHomOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (X : O) :
+    (RDCommaOf.left (A := A) (C := C) B O).obj (RDCommaLeftOf (A := A) (B := B) (C := C) X) ⟶ (RDCommaOf.right (B := B) (C := C) A O).obj (RDCommaRightOf (A := A) (B := B) (C := C) X) :=
+  ((RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)).obj X).hom
+abbrev RDStructuredProjOf {O C D : Type} [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDStructuredArrowOf C D O] (_ : Set O) : UFunctorOf O C :=
+  CategoryTheory.Functor.comp (RDStructuredArrowOf.toM (C := C) (D := D) (O := O)) (CategoryTheory.StructuredArrow.proj _ _)
+abbrev RDCostructuredProjOf {O C D : Type} [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDCostructuredArrowOf C D O] (_ : Set O) : UFunctorOf O C :=
+  CategoryTheory.Functor.comp (RDCostructuredArrowOf.toM (C := C) (D := D) (O := O)) (CategoryTheory.CostructuredArrow.proj _ _)
+abbrev RDJoinLeftOf {O C D : Type} [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDJoinOf C D O] (_ : Set O) : UFunctorOf C O :=
+  CategoryTheory.Functor.comp (CategoryTheory.Join.inclLeft C D) (RDJoinOf.ofM (C := C) (D := D) (O := O))
+abbrev RDJoinRightOf {O C D : Type} [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDJoinOf C D O] (_ : Set O) : UFunctorOf D O :=
+  CategoryTheory.Functor.comp (CategoryTheory.Join.inclRight C D) (RDJoinOf.ofM (C := C) (D := D) (O := O))
 
 end Leanify.Types

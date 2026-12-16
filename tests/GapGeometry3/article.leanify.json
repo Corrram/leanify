@@ -523,7 +523,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapGeometry3",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapGeometry3.Proofs",
  "definitions": [],
  "claims":

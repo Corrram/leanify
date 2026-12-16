@@ -419,7 +419,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "TypeSeqs",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "TypeSeqs.Proofs",
  "definitions": [],
  "claims":

@@ -1852,9 +1852,8 @@ Batch QT (manifolds, filtrations, cones, distributions, completions):
 
 Batch JD (categories built from a category, graded objects, actions, subgroupoids):
 
-- Reader, the smallest change: a built category in the signature of a functor (`Let $T\colon\mathrm{Kar}(C)\to C$ be a functor.`). Where
-  the reading of a signature calls `sliceTerm`, it would also call `builtTerm`. It also opens the functors of `\mathrm{Arr}(C)`.
-- Reader: built types of two arguments and of built types (`C\star D`, `\mathrm{Kar}(\mathrm{Kar}(C))`, `\mathrm{Mon}(C^{\mathrm{op}})`).
+- Done in 0.14.0: a built category at an end of a functor (`Let $T\colon\mathrm{Kar}(C)\to C$ be a functor.`), built types of two
+  arguments and of built types (`\mathrm{Join}(C,D)`, `\mathrm{Kar}(\mathrm{Kar}(C))`; not `C\star D`).
 - Built types in `Type 1` (`FormalCoproduct`, `Mat_`, `Ind`), bicategories and pseudofunctors, the large categories (`Cat`, `Grpd`).
 - A defect of the reader: `Let $C$ be a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.` is
   read without `$E$`, since a bound type that the claim does not name is left out with its classes. The reading is stronger than
@@ -2153,3 +2152,26 @@ adjunction of $F$ with $G$` (`by the adjunction $F\dashv G$`), `$\alpha$ is indu
 (JD); `the canonical morphism of $E$ from $f$ to the composite with $g$ in degree $n$`, `a model category with initial object with terminal object`, `the first inclusion into the ordinal sum of $a$ and $b$`, `the coface
 generator from dimension $n$ with index $i$`, `the normalized summand inclusion at $x$ with coefficients in $R$`, `a composite of codegeneracy generators`, `equal as a morphism to` (JE). `exhibits … as the comma category of $F$ and $G$`,
 `$F$ is left adjoint to $G$`, `proper coloring`, `hypergraph`, `cylinder object`, `split simplicial object` and `left-homotopic` are as authors write them.
+
+
+# Named categories and categories built from several arguments (0.14.0, agent RD)
+
+What reads now: `docs/writing.md`, `tests/ConcreteCategories`, `tests/NamedCategories`, `tests/CommaCategories`, `tests/JoinCategories`. What is left open:
+
+- A natural transformation between two functors that start at a named category: `$a(X)$` and `$a=b$` are read, a word about it as a morphism
+  (`$a$ is an isomorphism`) is refused. These natural transformations are in `Type 1`, and `SmallCategory` has its morphisms in `Type`: it needs a second universe.
+  From a category of the article to a named one it is read.
+- `TypesModel.lean` still has definitions about one category that take it in `Type` only. A claim that says one of them of a named category is read, but
+  its Lean statement cannot be written, and the build stops with a message. Of 115 claims of existing articles with one end of the functor replaced
+  by the category of abelian groups, one did this (`the augmentation point` of an augmented simplicial object, `JEAugPointOf`).
+- Counted at the merge: about 500 of the definitions of the last batches (JE 274, JD 223, JB 16, JF 13) and 240 older ones take a category in
+  `Type` only (`.{0,0}`). They need a universe for the objects to be said of a named category.
+- `We write $\mathbf{Top}$ for the category of topological spaces.` gives a symbol for the set of the objects (`$X\in\mathbf{Top}$`). The symbol is
+  refused at an end of a functor (`$F\colon C\to\mathbf{Top}$`, the warning says `unknown noun: functor`).
+- `Let $X$ be an object of $C$.` of a category of the article is not read (`$X\in C$` is). Older than 0.14.0, and what most authors write.
+- `Let $F$ be the forgetful functor from … to ….` is not read: the sentence has to say something of the functor. The same for `Let $P$ be the first
+  projection of $\mathrm{Comma}(F,G)$.`
+- `$F\downarrow G$` and `$X\downarrow F$` are not read for the comma category: write `\mathrm{Comma}(F,G)`, `\mathrm{StructuredArrow}(X,F)`.
+- `$\mathrm{StructuredArrow}(X,F)^{\mathrm{op}}$`, and `\mathrm{Comma}(F,G)` of functors to a named category, are refused.
+- `\mathrm{Rep}_K(G)` and `\mathrm{Act}(G,C)` are in `Type 1` and are built from a group and a field (a category): they need a named category with two
+  arguments (`Elab.categoryName` has one letter). The reading of the arguments is there (`Elab.builtArgs`).

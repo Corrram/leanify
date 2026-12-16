@@ -224,7 +224,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapCatJD17",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapCatJD17.Proofs",
  "definitions": [],
  "claims":

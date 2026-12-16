@@ -1056,7 +1056,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapCuratedQT5",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapCuratedQT5.Proofs",
  "definitions": [],
  "claims":

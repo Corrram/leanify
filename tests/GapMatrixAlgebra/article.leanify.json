@@ -315,7 +315,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapMatrixAlgebra",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapMatrixAlgebra.Proofs",
  "definitions": [],
  "claims":

@@ -315,7 +315,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapOptOP1",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapOptOP1.Proofs",
  "definitions": [],
  "claims":

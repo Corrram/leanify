@@ -826,7 +826,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "GapTopology3",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapTopology3.Proofs",
  "definitions": [],
  "claims":

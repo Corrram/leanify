@@ -1552,7 +1552,9 @@ def entriesAfter (V W : Vocab) : Vocab :=
     methodTys := W.methodTys.drop V.methodTys.length
     symbols := W.symbols.drop V.symbols.length
     generic := V.generic.entriesAfter W.generic
-    globNeeds := W.globNeeds.drop V.globNeeds.length }
+    globNeeds := W.globNeeds.drop V.globNeeds.length
+    -- (a category of the vocabulary that a sentence names, `Elab.ensureCategory`)
+    tyClasses := W.tyClasses.drop V.tyClasses.length }
 
 /-- The vocabulary with entries that the article writes for every type (a notion that it
 defines for the elements of a group `G` is one of the elements of every group): they are

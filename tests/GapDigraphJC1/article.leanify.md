@@ -1,6 +1,6 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.13.0 for the article with pin `fnv1a64:af0b072e4b4e7a80`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.14.0 for the article with pin `fnv1a64:af0b072e4b4e7a80`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 

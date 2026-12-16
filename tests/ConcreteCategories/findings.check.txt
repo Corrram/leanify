@@ -1,0 +1,11 @@
+tests/ConcreteCategories/findings.tex:11:1: warning: `the category of nilpotent groups` names no category of the vocabulary that can be an end of a functor: the glossary lists them (`object of the category of`); or let the end be a category of the article (Let $C$ be a category): sentence not checked; F is then undefined at line 11
+tests/ConcreteCategories/findings.tex:15:21: warning: the category that this sentence names is one only over a type with more structure than the article gives it: sentence not checked; F is then undefined at line 15
+tests/ConcreteCategories/findings.tex:19:1: warning: `the category of modules` names no category of the vocabulary that can be an end of a functor: the glossary lists them (`object of the category of`); or let the end be a category of the article (Let $C$ be a category): sentence not checked; F is then undefined at line 19
+tests/ConcreteCategories/findings.tex:23:24: warning: a map between sets or structures of the article is bound with its signature: write $f\colon X\to Y$, or `a map $f$ from $X$ to $Y$`: sentence not checked; F is then undefined at line 23
+tests/ConcreteCategories/findings.tex:27:1: warning: a map between sets or structures of the article is bound with its signature: write $f\colon X\to Y$, or `a map $f$ from $X$ to $Y$`: sentence not checked; F is then undefined at line 27
+tests/ConcreteCategories/findings.tex:31:122: warning: type mismatch: a structure where a structure is expected: sentence not checked
+tests/ConcreteCategories/findings.tex:35:82: warning: unknown notation \circ: sentence not checked
+tests/ConcreteCategories/findings.tex:40:138: warning: the natural transformations between functors that start at a category of the vocabulary (the category of groups) are too many for a type of the vocabulary: let the functors start at a category of the article (Let $C$ be a category): sentence not checked
+tests/ConcreteCategories/findings.tex: 0 definitions, 0 claims
+  results: 6 compiled, 13 failed, 0 prose (of 19)
+  all: 6 compiled, 13 failed, 0 prose (of 19)

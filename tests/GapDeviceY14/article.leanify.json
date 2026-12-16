@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDeviceY14",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapDeviceY14.Proofs",
  "definitions": [],
  "claims":

@@ -510,7 +510,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "TypeBuilt",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "TypeBuilt.Proofs",
  "definitions":
  [{"wellDefined": "True",

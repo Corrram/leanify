@@ -9,6 +9,8 @@
 #   GapUnblockJA46, GapUnblockJA49, GapUnblockJA50, GapUnblockJA53, GapUnblockJA54.
 tests/BoundObjects/article.tex 705 5270
 tests/BracketPowers/article.tex 688 3625
+tests/CommaCategories/article.tex 189 4451
+tests/ConcreteCategories/article.tex 240 6303
 tests/Default/article.tex 434 4609
 tests/GapCalculus2/article.tex 466 3594
 tests/GapCatFM1/article.tex 545 3009
@@ -17,7 +19,7 @@ tests/GapCatJD21/article.tex 745 7168
 tests/GapCatJD36/article.tex 258 7405
 tests/GapCatJD41/article.tex 927 5134
 tests/GapCatOZ8/article.tex 538 3500
-tests/GapCatU8/article.tex 49 2345
+tests/GapCatU8/article.tex 47 2341
 tests/GapCatVZ9/article.tex 456 3113
 tests/GapCuratedQT2/article.tex 813 6531
 tests/GapCuratedQT8/article.tex 539 3811
@@ -87,5 +89,7 @@ tests/GapUnblockJB26/article.tex 829 3786
 tests/GapUnblockJB4/article.tex 667 4028
 tests/GapUnblockQA8/article.tex 118 4081
 tests/Graphs/article.tex 86 1450
+tests/JoinCategories/article.tex 195 4871
+tests/NamedCategories/article.tex 275 6929
 tests/Scopes/article.tex 49 1174
 tests/VerbPhrases/article.tex 897 6613

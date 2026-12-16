@@ -952,7 +952,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapCuratedQT6",
- "leanify": "0.13.0",
+ "leanify": "0.14.0",
  "justifications": "GapCuratedQT6.Proofs",
  "definitions": [],
  "claims":
