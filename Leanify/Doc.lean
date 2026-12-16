@@ -7743,7 +7743,7 @@ def tvarsIn (t : Tm) : List Nat :=
   (go t).eraseDups
 
 /-- The Lean classes of a type that has an element for a reason other than its numerals (`1`
-of a group): `tests/VerbPhrases/Statements.lean` proves it of each. -/
+of a group): `tests/BoundObjects/Statements.lean` proves it of each. -/
 def classesWithElement : List Codes :=
   [w!"Nonempty", w!"Nontrivial", w!"Infinite", w!"ConnectedSpace", w!"OrderBot", w!"OrderTop", w!"CompleteLattice",
     w!"CategoryTheory.MonoidalCategory", w!"CategoryTheory.Limits.HasZeroObject",

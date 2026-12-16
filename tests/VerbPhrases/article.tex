@@ -5,15 +5,22 @@
 \begin{document}
 
 % Verbs of the vocabulary with their complements (docs/writing.md, "Verbs"): a field has the
-% phrase `vanishing at the infinite cusp`, and the article says `vanishes`. Objects that a result
-% binds and does not name again stay in its claims. An equation of two morphisms is one of
-% morphisms with their ends. The exponent of $x(y+1)^2$ is of the bracket, for numbers and for the
-% elements of a type alike.
+% phrase `vanishing at the infinite cusp`, and the article says `vanishes`.
+% The results that bind several types come first, and the letters of the types are the same in
+% every result: so the kernel's audit stays small.
 
 \section{Verbs with complements}
 
+\begin{lemma}\label{curves}
+Let $X$ be a discrete valuation ring, let $Y$ be a fraction field of $X$ and let $W$ be a Weierstrass curve over $Y$. If $W$ has additive reduction over $X$, then $W$ does not have good reduction over $X$.
+\end{lemma}
+
+\begin{lemma}\label{representations}
+Let $X$ be a monoid, let $Y$ be a field and let $Z$ be a vector space over $Y$. Let $(r_g)_{g\in X}$ be a family of maps from $Z$ to $Z$. Suppose that $r$ is a linear representation of $X$ on $Z$. Let $g\in X$ and let $v\in Z$. If $r$ acts trivially, then $r_g(v)=v$.
+\end{lemma}
+
 \begin{lemma}\label{conjugates}
-Let $G$ be a group and let $a,b\in G$. If $a$ does not commute with $b$, then $b$ does not commute with $a$.
+Let $X$ be a group and let $a,b\in X$. If $a$ does not commute with $b$, then $b$ does not commute with $a$.
 \end{lemma}
 
 \begin{lemma}\label{cusps}
@@ -21,57 +28,11 @@ Let $f,g\colon\mathbb{C}\to\mathbb{C}$ be maps. If $f$ vanishes at the infinite 
 \end{lemma}
 
 \begin{lemma}\label{sites}
-Let $C$ be a category, let $K$ and $L$ be coverages on $C$ and let $J$ be a grothendieck topology on $C$. If $K$ generates $J$ and $L$ does not generate $J$, then $K\neq L$.
+Let $X$ be a category, let $K$ and $L$ be coverages on $X$ and let $J$ be a grothendieck topology on $X$. If $K$ generates $J$ and $L$ does not generate $J$, then $K\neq L$.
 \end{lemma}
 
 \begin{lemma}\label{isomorphisms}
-Let $C$ be a category and let $K$ be a coverage on $C$ that contains the isomorphisms. Let $L$ be a coverage on $C$. If $L$ does not contain the isomorphisms, then $K\neq L$.
-\end{lemma}
-
-\begin{lemma}\label{representations}
-Let $G$ be a monoid, let $K$ be a field and let $V$ be a vector space over $K$. Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $g\in G$ and let $v\in V$. If $r$ acts trivially, then $r_g(v)=v$.
-\end{lemma}
-
-\begin{lemma}\label{curves}
-Let $R$ be a discrete valuation ring, let $K$ be a fraction field of $R$ and let $W$ be a Weierstrass curve over $K$. If $W$ has additive reduction over $R$, then $W$ does not have good reduction over $R$.
-\end{lemma}
-
-\section{Objects that a result binds}
-
-\begin{lemma}\label{galois}
-Let $C$ be a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.
-\end{lemma}
-
-\begin{lemma}\label{coverings}
-Let $V$ be a quiver, let $W$ be a thin quiver and let $F$ be a quiver covering on $V$ with values in $W$. Then $V$ is thin.
-\end{lemma}
-
-\begin{lemma}\label{constants}
-Let $X$ and $Y$ be sets, let $x\in X$ and let $y,z\in Y$. Suppose that $f(t)=y$ for every map $f\colon X\to Y$ and every $t\in X$. Then $y=z$.
-\end{lemma}
-
-\section{Equations of morphisms}
-
-\begin{lemma}\label{triangles}
-Let $C$ be a pretriangulated preadditive category with zero object. Let $T$ be a distinguished triangle in $C$. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is the first morphism of $T$ and $g$ is the second morphism of $T$, then $g\circ f$ is a zero morphism.
-\end{lemma}
-
-\section{Exponents after a bracket}
-
-\begin{lemma}\label{rings}
-Let $R$ be a commutative ring and let $x,y\in R$. Then $x(y+1)^2=xy^2+2xy+x$. Then $(x(y+1))^2=x^2(y+1)^2$.
-\end{lemma}
-
-\begin{lemma}\label{numbers}
-Let $x$ and $y$ be real numbers. Then $x(y+1)^2=xy^2+2xy+x$. Then $(x(y+1))^2=x^2(y+1)^2$.
-\end{lemma}
-
-\begin{lemma}\label{inverses}
-Let $G$ be a group and let $a,b\in G$. Then $a(ba)^{-1}=b^{-1}$. Then $(a(ba))^{-1}=(ba)^{-1}a^{-1}$.
-\end{lemma}
-
-\begin{lemma}\label{values}
-Let $R$ be a commutative ring, let $f\colon R\to R$ be a map and let $x,y\in R$. If $f(x)=y$, then $f(x)^2=y^2$ and $f(x)(x+y)^2=y(x+y)^2$.
+Let $X$ be a category and let $K$ be a coverage on $X$ that contains the isomorphisms. Let $L$ be a coverage on $X$. If $L$ does not contain the isomorphisms, then $K\neq L$.
 \end{lemma}
 
 \end{document}

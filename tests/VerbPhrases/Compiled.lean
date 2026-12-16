@@ -3,8 +3,7 @@ import Leanify.Library.Fields
 
 /-! # `article.tex`, compiled
 
-Verbs of the vocabulary with their complements, objects that a result binds and does not name
-again, and equations of two morphisms. Regenerate the pin with
+Verbs of the vocabulary with their complements. Regenerate the pin with
 
     lake exe leanify prepare tests/VerbPhrases/article.tex --lean tests/VerbPhrases/Compiled.lean
 
@@ -17,4 +16,4 @@ set_option maxHeartbeats 0
 def VerbPhrases.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types", "complex"]
 
-#leanify_article VerbPhrases "article.tex" "fnv1a64:c5ee17c31985224e" with VerbPhrases.vocabulary
+#leanify_article VerbPhrases "article.tex" "fnv1a64:35266d3841b85fad" with VerbPhrases.vocabulary

@@ -1,0 +1,51 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Objects that a result binds and does not name again stay in its claims. An equation of two
+% morphisms is one of morphisms with their ends. The exponent of $x(y+1)^2$ is of the bracket, for
+% numbers and for the elements of a type alike.
+% The results that bind several types come first, and the letters of the types are the same in
+% every result: so the kernel's audit stays small.
+
+\section{Objects that a result binds}
+
+\begin{lemma}\label{coverings}
+Let $X$ be a quiver, let $Y$ be a thin quiver and let $F$ be a quiver covering on $X$ with values in $Y$. Then $X$ is thin.
+\end{lemma}
+
+\begin{lemma}\label{constants}
+Let $X$ and $Y$ be sets, let $x\in X$ and let $y,z\in Y$. Suppose that $f(t)=y$ for every map $f\colon X\to Y$ and every $t\in X$. Then $y=z$.
+\end{lemma}
+
+\begin{lemma}\label{galois}
+Let $X$ be a pre-galois category and let $Y$ be a fibre functor over $X$. Then $X$ is a galois category.
+\end{lemma}
+
+\section{Equations of morphisms}
+
+\begin{lemma}\label{triangles}
+Let $X$ be a pretriangulated preadditive category with zero object. Let $T$ be a distinguished triangle in $X$. Let $P,Q,R\in X$. Let $f\colon P\to Q$ and $g\colon Q\to R$ be morphisms. If $f$ is the first morphism of $T$ and $g$ is the second morphism of $T$, then $g\circ f$ is a zero morphism.
+\end{lemma}
+
+\section{Exponents after a bracket}
+
+\begin{lemma}\label{rings}
+Let $X$ be a commutative ring and let $x,y\in X$. Then $x(y+1)^2=xy^2+2xy+x$. Then $(x(y+1))^2=x^2(y+1)^2$.
+\end{lemma}
+
+\begin{lemma}\label{numbers}
+Let $x$ and $y$ be real numbers. Then $x(y+1)^2=xy^2+2xy+x$. Then $(x(y+1))^2=x^2(y+1)^2$.
+\end{lemma}
+
+\begin{lemma}\label{inverses}
+Let $X$ be a group and let $a,b\in X$. Then $a(ba)^{-1}=b^{-1}$. Then $(a(ba))^{-1}=(ba)^{-1}a^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{values}
+Let $X$ be a commutative ring, let $f\colon X\to X$ be a map and let $x,y\in X$. If $f(x)=y$, then $f(x)^2=y^2$ and $f(x)(x+y)^2=y(x+y)^2$.
+\end{lemma}
+
+\end{document}

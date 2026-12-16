@@ -891,12 +891,19 @@ globs = ["Verbs.+"]
 
 [[lean_lib]]
 # A test article: verbs of a vocabulary field with their complements (`vanishes at the infinite
-# cusp`, `does not generate $J$`, `has good reduction over $R$`), objects that a result binds and
-# does not name again, and equations of morphisms with different ends, with their Lean statements
+# cusp`, `does not generate $J$`, `has good reduction over $R$`), with their Lean statements
 # compared with the ones written by hand.
 name = "VerbPhrases"
 srcDir = "tests"
 globs = ["VerbPhrases.+"]
+
+[[lean_lib]]
+# A test article: objects that a result binds and does not name again, equations of morphisms with
+# different ends, and exponents after a bracket (`x(y+1)^2` in a ring), with their Lean statements
+# compared with the ones written by hand.
+name = "BoundObjects"
+srcDir = "tests"
+globs = ["BoundObjects.+"]
 
 [[lean_lib]]
 # The field types with the field complex: vector, normed and inner product spaces over the
