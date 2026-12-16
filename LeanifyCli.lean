@@ -881,8 +881,12 @@ def auditCommand (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let auditDir := root / ".lake" / "leanify-audit"
   IO.FS.createDirAll auditDir
   let file := auditDir / (ns ++ ".lean")
+  -- (the vocabulary that most articles of this field read, as a literal that the kernel has checked
+  -- where this module was built: then it is not evaluated again for this article)
+  let vocabulary := if ((← IO.FS.readFile compiled).splitOn "Leanify.Fields.select [\"types\"]").length > 1 then
+    "import LeanifyAudited.Types\n" else ""
   IO.FS.writeFile file s!"import {module}
-
+{vocabulary}
 /-! The audit of `{path}`, written by `leanify audit`: the kernel evaluates the compiler. -/
 
 set_option maxRecDepth 100000

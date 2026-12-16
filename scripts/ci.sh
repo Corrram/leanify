@@ -225,6 +225,8 @@ for a in articles:
     compiled = os.path.join(os.path.dirname(a), 'Compiled.lean')
     vocab = hashes.get(lists[a]) if lists[a] else None
     seen = set(); imports(compiled, seen, library=vocab is None)
+    # (the vocabulary as a checked literal, which `leanify audit` imports)
+    if lists[a] == 'types': seen.add('LeanifyAudited/Types.lean')
     h = hashlib.sha256()
     for f in ['lean-toolchain', 'lake-manifest.json', 'LeanifyCli.lean', a, compiled] + sorted(seen):
         h.update(f.encode() + b'\0' + open(f, 'rb').read() + b'\0')
@@ -508,6 +510,12 @@ audit() {
   # With AUDIT_ALL=1, on a machine that is meant to hold every audit, it fails the audit.
   local list key skipped=0 left=0 big=0 deadline=$(( SECONDS + ${AUDIT_MINUTES:-100000} * 60 ))
   list=$(audit_keys $(articles_by_cost | sample | shard) | tr -d '\r')  # (Python on Windows ends lines with \r\n)
+  # The audits of the articles of the field `types` import its vocabulary as a literal that the
+  # kernel has checked (`LeanifyAudited`): it is built once, before them, and not by the first
+  # of them under its limit of memory.
+  if cut -d' ' -f2 <<< "$list" | sed 's|article\.tex$|Compiled.lean|' | xargs grep -ls 'Leanify\.Fields\.select \["types"\]' | grep -q .; then
+    lake build LeanifyAudited || fail "the vocabulary of the field types was not checked"
+  fi
   while read -r key a; do
     [ -n "$a" ] || continue
     if [ -n "${AUDIT_CACHE:-}" ] && [ -e "$AUDIT_CACHE/$key" ]; then skipped=$((skipped + 1)); continue; fi
