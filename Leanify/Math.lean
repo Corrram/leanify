@@ -643,6 +643,15 @@ def topCommas : Nat → Int → List MTok → List MTok → List (List MTok) →
 name that no article writes (a command of LaTeX has no `@`). -/
 def intervalVar : Codes := (("\\@i").toList).map Char.toNat
 
+/-- A formula `x` in parentheses before the tokens `rest`. `x(y+1)` is an application or a
+product, which the parser does not know, and the exponent of `x(y+1)^2` is the bracket's where it
+is a product. In `(x(y+1))^2` it is of the whole: the marker `@paren` says so. -/
+def bracketed (x : MT) (rest : List MTok) : MT :=
+  match x, rest with
+  | .app (.id (64 :: _)) _, _ => x
+  | .app _ [_], .sym 94 :: _ => .app (.id w!"@paren") [x]
+  | _, _ => x
+
 /-- One structurally recursive parser with explicit modes (kernel-reducible). -/
 def run : Nat → Mode → List MTok → R
   | 0, _, _ => none
@@ -784,7 +793,7 @@ def run : Nat → Mode → List MTok → R
       (do
         let (m, rest') ← run f (.list 41 []) rest
         match m with
-        | .conj [x] => some (x, rest')
+        | .conj [x] => some (bracketed x rest', rest')
         | .conj xs => some (.tuple xs, rest')
         | _ => none) <|>
       (do
