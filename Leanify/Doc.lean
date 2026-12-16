@@ -2595,6 +2595,30 @@ def matchPhrase (ps : Phrase) (cs : List Chunk) : Option (Option (List MTok) × 
   | true => none
   | false => matchPhraseGo ps cs
 
+/-- The entries of `all`, in their order, that may have a phrase that begins at `cs`: those that are
+left out have none (`matchPhrase`). `t` are the entries by their words (`Generic.phrases`) without
+those of `more`, which come after them. -/
+def mayBegin {α : Type} (t : PhraseTree α) (more all : List α) : List Chunk → List α
+  | .w w :: _ => t.beginning w ++ more
+  | .m _ :: _ | [] => t.noWord.map (·.2) ++ more
+  | _ => all
+
+/-- The entries of `G.kinds` that may begin at `cs` (`mayBegin`). -/
+def kindsAt (G : Generic) (cs : List Chunk) : List Noun :=
+  match G.phrases with | some P => mayBegin P.kinds P.moreKinds G.kinds cs | none => G.kinds
+
+/-- The entries of `G.kindMods` that may begin at `cs` (`mayBegin`). -/
+def kindModsAt (G : Generic) (cs : List Chunk) : List Modifier :=
+  match G.phrases with | some P => mayBegin P.kindMods P.moreKindMods G.kindMods cs | none => G.kindMods
+
+/-- The entries of `G.nouns` that may begin at `cs` (`mayBegin`). -/
+def nounsAt (G : Generic) (cs : List Chunk) : List Noun :=
+  match G.phrases with | some P => mayBegin P.nouns P.moreNouns G.nouns cs | none => G.nouns
+
+/-- The entries of `G.mods` that may begin at `cs` (`mayBegin`). -/
+def modsAt (G : Generic) (cs : List Chunk) : List Modifier :=
+  match G.phrases with | some P => mayBegin P.mods P.moreMods G.mods cs | none => G.mods
+
 /-- The words `ws` joined by spaces, in quotes. -/
 def quoted (ws : List Codes) : Codes :=
   -- (a hyphen joins the words around it: `$C^*$-algebra`)
@@ -3501,9 +3525,9 @@ def lacksClass (cs : List Chunk) (subj : Option Ty) (tys : List Nat) : M Unit :=
   -- (the entries that begin here, from one walk through them: this is asked at every phrase that
   -- is not read, also where another reading of the sentence is then found)
   let entries : List (Ty × Tm × Phrase) :=
-    V.generic.mods.filterMap (fun m => match starts m.phrase with
+    (modsAt V.generic cs).filterMap (fun m => match starts m.phrase with
       | true => some (m.ty, m.pred, m.phrase) | false => none) ++
-    V.generic.nouns.flatMap (fun n =>
+    (nounsAt V.generic cs).flatMap (fun n =>
       (match starts n.sing with | true => [(n.ty, n.pred, n.sing)] | false => []) ++
       (match starts n.plural with | true => [(n.ty, n.pred, n.plural)] | false => []))
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
@@ -3754,6 +3778,8 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   let V := (← get).vocab
   let G := V.generic
   if G.kinds.isEmpty then return none
+  -- (the words before the other type of a noun: `over`)
+  let preps : List Codes := G.kindPreps
   -- (`a given group`, `an arbitrary ring`: the words say how the type is chosen, not what it is)
   let np := match np with
     | .w w :: c :: rest =>
@@ -3767,7 +3793,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       -- (`an act $X$ with zero over $M$`: the other type of the noun comes after its words)
       let overTail : List Chunk := match tail.reverse with
         | .m [.id k] :: .w p :: _ =>
-          if G.kinds.any (fun n => ((n.arg.map (·.1)).getD []).contains p) then [.w p, .m [.id k]] else []
+          if preps.contains p then [.w p, .m [.id k]] else []
         | _ => []
       let tail := tail.take (tail.length - overTail.length)
       let moved := np.take i ++ tail
@@ -3780,7 +3806,6 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
     | none => np
   -- a noun of types over another type of the article (`a vector space $V$ over $K$`, `a
   -- $K$-vector space $V$`, `an $R$-module $M$`): the letter of the other type, apart
-  let preps : List Codes := (G.kinds.flatMap fun n => (n.arg.map (·.1)).getD []).eraseDups
   let st0 ← get
   let isTyName (k : Codes) : Bool := match Elab.lookupLocal outer k with
     | some (_, .kind _) => true
@@ -3795,11 +3820,11 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
     let rec noun2 : Nat → List Chunk → List Modifier → Option (List Modifier × Noun)
       | 0, _, _ => none
       | f + 1, cs, acc =>
-        match G.kinds.find? fun n => n.arg.isSome && wordsOnly n.sing &&
+        match (kindsAt G cs).find? fun n => n.arg.isSome && wordsOnly n.sing &&
             (match matchPhrase n.sing cs with | some (none, []) => true | _ => false) with
         | some n => some (acc, n)
         | none =>
-          let cands := G.kindMods.filterMap fun m => if !m.prenominal || !wordsOnly m.phrase then none else
+          let cands := (kindModsAt G cs).filterMap fun m => if !m.prenominal || !wordsOnly m.phrase then none else
             match matchPhrase m.phrase cs with
             | some (none, r) => some (m, r)
             | _ => none
@@ -3855,7 +3880,8 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   -- (a word that the article defines is the article's, before one of the vocabulary)
   let own {α : Type} (field : α → Codes) (xs : List α) : List α :=
     xs.filter (field · == w!"this article") ++ xs.filter (field · != w!"this article")
-  let G : Generic := { G with kinds := own (·.field) G.kinds, kindMods := own (·.field) G.kindMods }
+  let kindsAt (cs : List Chunk) : List Noun := own (·.field) (kindsAt G cs)
+  let kindModsAt (cs : List Chunk) : List Modifier := own (·.field) (kindModsAt G cs)
   -- (words, and a formula that is a part of the name: `$C^*$-algebra`)
   let noSlot (ph : Phrase) : Bool := ph.all fun i => match i with | .w _ | .m _ => true | _ => false
   -- the modifiers after the noun, to the end of the phrase (or to its variable)
@@ -3866,7 +3892,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       match cs with
       | [] | [.m _] => some (acc, cs)
       | _ =>
-        match G.kindMods.findSome? fun m => if m.prenominal then none else
+        match (kindModsAt cs).findSome? fun m => if m.prenominal then none else
             match matchPhrase m.phrase cs with
             | some (none, r) => if noSlot m.phrase then some (m, none, r) else none
             -- (a number, or a set of objects of another type: `nums` below)
@@ -3878,7 +3904,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
         | none => none
   -- the noun at the start of `cs`, with what follows it: the variable and modifiers
   let nounAt (cs : List Chunk) : Option (Noun × List MTok × List (Modifier × Option (List MTok))) :=
-    let cands := G.kinds.filterMap fun n =>
+    let cands := (kindsAt cs).filterMap fun n =>
       [n.sing, n.plural].findSome? fun ph => if !noSlot ph then none else
         match matchPhrase ph cs with
         | some (none, .m v :: r) => (post 8 r []).bind fun (ms, r') => if r'.isEmpty then some (n, v, ms, ph.length) else none
@@ -3899,7 +3925,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   -- say that $R$ is boolean if …`, as a word that the article defines is the article's)
   let ownAdj (n : Noun) (cs : List Chunk) : Option (Modifier × List Chunk) :=
     if n.field == w!"this article" then none else
-    G.kindMods.findSome? fun m =>
+    (kindModsAt cs).findSome? fun m =>
       if m.field != w!"this article" || !m.prenominal || !noSlot m.phrase then none else
       let k := m.phrase.length
       if !(n.sing.take k == m.phrase || n.plural.take k == m.phrase) then none else
@@ -3916,7 +3942,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
         | none => some (acc, n, v, ms)
       | none =>
         -- (the adjective with the most words: `finite-dimensional` before `finite`)
-        let cands := G.kindMods.filterMap fun m => if !m.prenominal || !noSlot m.phrase then none else
+        let cands := (kindModsAt cs).filterMap fun m => if !m.prenominal || !noSlot m.phrase then none else
             match matchPhrase m.phrase cs with
             | some (none, r) => some (m, r)
             | _ => none
@@ -3931,7 +3957,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   let nounCls : List Ty := ((kindParts n.pred).map (·.1)).getD []
   let pick (m : Modifier) : Modifier :=
     if kindModFits V nounCls (.par 0) [.par 1] m then m else
-    ((G.kindMods.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
+    ((own (·.field) G.kindMods |>.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
       (kindModFits V nounCls (.par 0) [.par 1])).getD m
   let pres := pres.map pick
   -- (the number of a modifier is read in the scope of the phrase: a number bound before)
@@ -4014,7 +4040,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       let nounCls2 : List Ty := ((kindParts n2.pred).map (·.1)).getD []
       let ms2 := ms2.map fun m =>
         if kindModFits V nounCls2 (.par 0) [.par 1] m then m else
-        ((G.kindMods.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
+        ((own (·.field) G.kindMods |>.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
           (kindModFits V nounCls2 (.par 0) [.par 1])).getD m
       let some said2 := ([n2.pred] ++ ms2.map (·.pred)).mapM kindParts | fail E.unsupported
       let cls2 := (said2.flatMap (·.1)).map (Ty.instPars [.par 0, .tvar m2])
@@ -9295,6 +9321,20 @@ def npVars (np : List Chunk) : List Codes :=
     | some v => [v]
     | none => ((Grammar.binderMath ts).map (·.1)).getD []
 
+/-- Whether `f` holds of the chunks from some place on. -/
+def anyTail (f : List Chunk → Bool) : List Chunk → Bool
+  | [] => false
+  | c :: cs => f (c :: cs) || anyTail f cs
+
+/-- The places, from `k` on, of the words of which `f` holds and after which a formula stands; not
+the place 0. -/
+def wordsBeforeMath (f : Codes → Bool) : Nat → List Chunk → List Nat
+  | _, [] => []
+  | k, c :: cs =>
+    match c, cs with
+    | .w p, .m _ :: _ => if k > 0 && f p then k :: wordsBeforeMath f (k + 1) cs else wordsBeforeMath f (k + 1) cs
+    | _, _ => wordsBeforeMath f (k + 1) cs
+
 /-- A noun phrase without the formulas that are values of the variables of its modifiers
 (`$n$` in `a graph $G$ on $n$ vertices`): those are not variables that it binds. -/
 def withoutSlotArgs (V : Vocab) (np : List Chunk) : List Chunk := Id.run do
@@ -9304,33 +9344,26 @@ def withoutSlotArgs (V : Vocab) (np : List Chunk) : List Chunk := Id.run do
   -- (with the modifiers of the nouns of types, `a group $G$ of order $n$`)
   -- (each list is filtered by itself: the kernel keeps what it computed of a list of the
   -- vocabulary for the next call, and of an appended list it does not)
-  let slots (ms : List Modifier) : List Modifier := ms.filter fun m => Notation.hasSlots m.phrase
-  let mods : List (List Modifier) := [slots V.mods, slots V.generic.kindMods, slots V.generic.mods]
+  let mods : List (List Modifier) := [Generic.slotsOf V.mods, V.generic.kindSlots, V.generic.slots]
   -- (the object a noun's complement names, `subgroup of $G$`, `a vector space $V$ over $K$`)
-  let firsts (ns : List Noun) : List (List Codes) := ns.filterMap fun n => n.arg.map (·.1)
-  let lasts (ns : List Noun) : List Codes := ns.filterMap fun n => n.arg2.bind (·.1.getLast?)
-  let preps : List Codes := (firsts V.nouns ++ firsts V.generic.kinds ++ firsts V.generic.nouns).flatten.eraseDups ++
+  let preps : List Codes := Generic.prepsOf V.nouns ++ V.generic.kindPreps ++ V.generic.nounPreps ++
     -- (and the last word of a second complement, `… indexed by $I$`)
-    (lasts V.nouns ++ lasts V.generic.nouns)
+    (Generic.lastsOf V.nouns ++ V.generic.nounLasts)
   -- (the two types of the maps of a set or family of maps, `a set of maps $F$ from $X$ to $Y$`:
   -- types that the article has bound, which the phrase uses; were they counted as its own
   -- variables, the binder would come before the types of the result that it is about)
-  let ofMaps : Bool := (List.range np.length).any fun j =>
-    match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk), (np[j + 2]? : Option Chunk) with
+  let ofMaps : Bool := anyTail (fun cs => match cs with
     -- (and of a sequence of maps, `a sequence of maps $(f_n)$ from $X$ to $Y$`)
-    | some (.w a), some (.w b), some (.w c) => (a == w!"set" || a == w!"sequence") && b == w!"of" && (c == w!"maps" || c == w!"functions")
-    | _, _, _ => false
+    | .w a :: .w b :: .w c :: _ => (a == w!"set" || a == w!"sequence") && b == w!"of" && (c == w!"maps" || c == w!"functions")
+    | _ => false) np
   -- (and the three types of a function of maps, `a functional of maps $G$ from $X$ to $Y$ with
   -- values in $Z$`)
-  let ofFunc : Bool := (List.range np.length).any fun j =>
-    match (np[j]? : Option Chunk), (np[j + 1]? : Option Chunk), (np[j + 2]? : Option Chunk) with
-    | some (.w a), some (.w b), some (.w c) => a == w!"functional" && b == w!"of" && c == w!"maps"
-    | _, _, _ => false
-  let argIdx : List Nat := (List.range np.length).filter fun k => match (np[k]? : Option Chunk), (np[k + 1]? : Option Chunk) with
-    | some (Chunk.w p), some (Chunk.m _) => k > 0 && (preps.contains (Grammar.lower p) ||
-        (ofMaps && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to")) ||
-        (ofFunc && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to" || Grammar.lower p == w!"in")))
-    | _, _ => false
+  let ofFunc : Bool := anyTail (fun cs => match cs with
+    | .w a :: .w b :: .w c :: _ => a == w!"functional" && b == w!"of" && c == w!"maps"
+    | _ => false) np
+  let argIdx : List Nat := wordsBeforeMath (fun p => preps.contains (Grammar.lower p) ||
+      (ofMaps && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to")) ||
+      (ofFunc && (Grammar.lower p == w!"from" || Grammar.lower p == w!"to" || Grammar.lower p == w!"in"))) 0 np
   if mods.all List.isEmpty && argIdx.isEmpty then return np
   -- (the modifiers that begin with a word start at no formula, and those that begin with no word
   -- of the phrase at no word: a set of words is a number, a bit for their first two letters, so
@@ -10231,7 +10264,7 @@ def knownStart (st : St) (np : List Chunk) : Bool :=
       -- (a notion of the article before a noun: `$B$ is a full subset of $X$`)
       st.notions.any (fun (ws, _) => ws.head? == some w) ||
       -- (the nouns and adjectives of types: `$K$ is a domain`, `$X$ is Hausdorff`)
-      V.generic.kinds.any (fun n => starts n.sing) || V.generic.kindMods.any (fun m => starts m.phrase)
+      (kindsAt V.generic [.w w]).any (fun n => starts n.sing) || (kindModsAt V.generic [.w w]).any (fun m => starts m.phrase)
   -- (`$1$-Lipschitz`, `$2$-regular`: a modifier that starts with its variable)
   | .m _ :: _ => V.mods.any fun m => match m.phrase.head? with | some .v | some (.f _) => true | _ => false
   | _ => false

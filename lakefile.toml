@@ -482,6 +482,12 @@ roots = [
 # <<< the libraries of the checker
 
 [[lean_lib]]
+# Vocabularies as literals that the kernel has checked: the audits of the articles with one of
+# them import it (`leanify audit`).
+name = "LeanifyAudited"
+globs = ["LeanifyAudited.Types"]
+
+[[lean_lib]]
 # A short paper on the harmonic, geometric and arithmetic mean: definitions inside a
 # result, in a claim and after it.
 name = "Means"

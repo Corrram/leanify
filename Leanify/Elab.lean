@@ -1031,15 +1031,15 @@ def bindType (name : Codes) (cls : List Ty) (props : List Ty := []) : M Nat := d
     | some (_, n) => pure n
     | none =>
       let n := st.tyVars.length
-      let V := st.vocab.collecting fun V =>
-        let V := V.instancesAt (.tvar n) (at_ n)
+      let V := st.vocab
+      let classes := (st.tyVars.map (·.2)) ++ [at_ n]
+      let V := V.withAdded ([V.addedFor V.generic [.tvar n] (at_ n)] ++
         -- (and the entries about types built from two types, `Matrix I I R`, at the pairs of
         -- this type with each type bound before it)
-        let V := V.pairsAt ((st.tyVars.map (·.2)) ++ [at_ n]) n
+        V.pairsAt classes n ++
         -- (and the entries about a matrix and a map, with this type as the third for the maps
         -- read before it)
-        st.tyMaps.foldl (fun (V : Vocab) e =>
-          V.pairMapsAt ((st.tyVars.map (·.2)) ++ [at_ n]) e.2.1 e.2.2 [n]) V
+        st.tyMaps.flatMap fun e => V.pairMapsAt classes e.2.1 e.2.2 [n])
       set { st with tyVars := st.tyVars ++ [(name, at_ n)], vocab := V }
       pure n
   -- (the properties are those of this binder: another binder of the letter states its own)
@@ -1064,8 +1064,9 @@ def ensureMaps (t : Ty) : M Unit := do
   if !(bound b || st.vocab.tyClasses.any fun e => e.1 == b) then return
   if st.tyMaps.any fun e => e.2.1 == a && e.2.2 == b then return
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
-  let V := st.vocab.collecting fun V =>
-    let V := V.withMaps classes a b
+  let V := st.vocab
+  let added : List Vocab.Added :=
+    let maps := [V.mapsAt classes a b]
     -- (two modules over the same ring or field: the entries about the maps between them that
     -- name the scalars, a third type, are read with it)
     let scalars (t : Ty) : List Ty := (V.classesAt classes t).filterMap fun c => match c.conApp with
@@ -1074,29 +1075,29 @@ def ensureMaps (t : Ty) : M Unit := do
     -- (also the scalars of one of them alone: a family of vectors `ι → V` over `K`, a map
     -- from a field to a normed space over it)
     let common := ((scalars a) ++ (scalars b)).eraseDups.filter fun s => s != a && s != b
-    let V := common.foldl (fun (V : Vocab) s =>
-      V.instancesFor [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)) V
+    let overScalars := common.map fun s =>
+      V.addedFor V.generic [a, b, s] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes s)
     -- (two maps from one type: the entries about a map that name a second map from its domain
     -- are read with the target of the other as the third type, `$f$ is monovarying with $g$`)
     let others := ((st.tyMaps.filter fun e => e.2.1 == a && e.2.2 != b).map (·.2.2)).eraseDups.filter fun c =>
       c != a && !common.contains c
-    let V := others.foldl (fun (V : Vocab) c =>
+    let fromOne := others.flatMap fun c =>
       let cl := V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c
-      (V.instancesFor [a, b, c] cl).instancesFor [a, c, b] cl) V
+      [V.addedFor V.generic [a, b, c] cl, V.addedFor V.generic [a, c, b] cl]
     -- (two maps one after the other, `$f\colon X\to Y$` and `$g\colon Y\to Z$`: the entries
     -- about a map that name a map from its target are read with the target of that map as the
     -- third type, `$f$ is exact before $g$`)
     let after := ((st.tyMaps.filter fun e => e.2.1 == b && e.2.2 != a && e.2.2 != b).map (·.2.2)).eraseDups.filter fun c =>
       !common.contains c && !others.contains c
-    let V := after.foldl (fun (V : Vocab) c =>
-      V.instancesFor [a, b, c] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)) V
+    let afterThis := after.map fun c =>
+      V.addedFor V.generic [a, b, c] (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)
     let before := ((st.tyMaps.filter fun e => e.2.2 == a && e.2.1 != a && e.2.1 != b).map (·.2.1)).eraseDups.filter fun z =>
       (match z with | .tvar _ => true | _ => false)
-    let V := before.foldl (fun (V : Vocab) z =>
-      V.instancesFor [z, a, b] (V.classesAt classes z ++ V.classesAt classes a ++ V.classesAt classes b)) V
+    let beforeThis := before.map fun z =>
+      V.addedFor V.generic [z, a, b] (V.classesAt classes z ++ V.classesAt classes a ++ V.classesAt classes b)
     -- (a map and a matrix: the entries about a matrix that name a map of its coefficients or of
     -- its indices, with each other type as the third, `Vocab.pairMapsAt`)
-    let V := V.pairMapsAt classes a b (List.range classes.length)
+    let matrices := V.pairMapsAt classes a b (List.range classes.length)
     -- (entries of four types, `Vocab.foursAt`: two maps between four types that the article
     -- binds, `$f\colon X\to Y$` and `$g\colon Z\to W$`, in both orders; and two maps from one
     -- type into two types over the same scalars, with the scalars as the fourth,
@@ -1109,8 +1110,8 @@ def ensureMaps (t : Ty) : M Unit := do
     let withScalars : List (List Ty) := others.flatMap fun c =>
       ((scalars b).filter fun s => (scalars c).contains s && s != a && s != b && s != c).flatMap fun s =>
         [[a, b, c, s], [a, c, b, s]]
-    V.foursAt classes (two ++ withScalars)
-  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V }
+    maps ++ overScalars ++ fromOne ++ afterThis ++ beforeThis ++ matrices ++ V.foursAt classes (two ++ withScalars)
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, a, b)], vocab := V.withAdded added }
 
 /-- A family of maps from `a` to `b` indexed by `i` is read (`Let $(f_i)_{i\in I}$ be a family
 of maps from $X$ to $Y$.`): the entries of the vocabulary written for three types, a family
@@ -1124,8 +1125,9 @@ def ensureMapFamily (i a b : Ty) : M Unit := do
   if a == b || b == .real then ensureMaps (.fn i a)
   let st ← get
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
-  let V := st.vocab.collecting fun V =>
-    let V := V.instancesFor [i, a, b] (V.classesAt classes i ++ V.classesAt classes a ++ V.classesAt classes b)
+  let V := st.vocab
+  let added : List Vocab.Added :=
+    let family := V.addedFor V.generic [i, a, b] (V.classesAt classes i ++ V.classesAt classes a ++ V.classesAt classes b)
     -- (a family of maps between types over the same scalars as its indices, a map of two
     -- arguments `E → F → G` of three modules over `R`: the entries of four types about it are
     -- read with the scalars as the fourth, `Vocab.foursAt`)
@@ -1134,8 +1136,8 @@ def ensureMapFamily (i a b : Ty) : M Unit := do
       | _ => none
     let ss := ((scalars i).filter fun s => (scalars a).contains s && (scalars b).contains s &&
       s != i && s != a && s != b).eraseDups
-    V.foursAt classes (ss.map fun s => [i, a, b, s])
-  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, Ty.fn i a, b)], vocab := V }
+    [family] ++ V.foursAt classes (ss.map fun s => [i, a, b, s])
+  set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, Ty.fn i a, b)], vocab := V.withAdded added }
 
 /-- Two objects of sorts that the constructor `k` builds from two types are composed, the
 second from `a` to `b` and the first from `b` to `c` (two functors `F\colon C\to D` and
@@ -1149,9 +1151,9 @@ def ensureBuiltTriple (k : Nat) (a b c : Ty) : M Unit := do
   if st.genericAt.contains mark then return
   let classes := st.tyVars.map fun (e : Codes × List Ty) => e.2
   let V := st.vocab
-  let D := (V.emptiedFor (V.generic.pairPart k)).instancesFor [a, b, c]
+  let D := V.addedFor (V.generic.pairPart k) [a, b, c]
     (V.classesAt classes a ++ V.classesAt classes b ++ V.classesAt classes c)
-  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withAdded [D] }
 
 /-- The composition of the sorts that the constructor `k` builds from two types (`C ⥤ D`): the
 constant of a method `\circ` of the vocabulary written for three types, on the sort of `(Q, R)`
@@ -1313,7 +1315,7 @@ def ensureProductFours (p a b : Ty) : M Unit := do
       | some (c', [c, d, _]) => if c' == tc && c != p && d != p then some [s, c, d, p] else none
       | _ => none
     | _ => none
-  set { st with vocab := V.productFoursAt classes pc (ss.map (fun s => [p, a, b, s]) ++ rs) }
+  set { st with vocab := V.withAdded (V.productFoursAt classes pc (ss.map (fun s => [p, a, b, s]) ++ rs)) }
 
 /-- The structures that the product of the types `ta` and `tb` has from them: each as its
 class at the new type (`par 0`), with the constant that says so of the projections, and
@@ -1489,7 +1491,7 @@ def ensureTensorEntries (k : Nat) : M Unit := do
   let tuples := tuples ++ three
   let st ← get
   let classes := st.tyVars.map (·.2)
-  set { st with vocab := st.vocab.tensorsAt classes tc tuples.eraseDups }
+  set { st with vocab := st.vocab.withAdded (st.vocab.tensorsAt classes tc tuples.eraseDups) }
 
 /-- The constants of the opposite of a category, by their roles in the vocabulary
 (`Vocab.constIncl`): the object `op X` of an object, the object `unop Y` of an object of the
@@ -1598,9 +1600,8 @@ def ensureClassEntries (fc : Nat) (o d e : Ty) : M Unit := do
     (fun m => need m.pred) (fun n => need n.value) (fun m => needC m.const) (Vocab.mayNeed fc)
   let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
   let cl := V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e
-  let D := (V.emptiedFor P).instancesFor [o, d, e] cl
-  let D := if d == e then D.instancesFor [o, d] cl else D
-  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+  let D := [V.addedFor P [o, d, e] cl] ++ if d == e then [V.addedFor P [o, d] cl] else []
+  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withAdded D }
 
 /-- The entries of the vocabulary about the category `o` of the functors from `d` to `e`: those
 whose constants need the class of such a category (`functorCatClass`, `ensureClassEntries`). -/
@@ -1626,11 +1627,11 @@ def ensureFunctorCatEntries (o d e : Ty) : M Unit := do
   let ss := ((List.range st.tyVars.length).map Ty.tvar).filter fun s =>
     s != o && s != d && s != e && !st.genericAt.contains (.fn o (.fn d (.fn e (.fn s (.tcon fc)))))
   if ss.isEmpty then return
-  let D := ss.foldl (fun (D : Vocab) s =>
-    D.instancesFor [o, d, e, s] (V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e ++
-      V.classesAt classes s)) (V.emptiedFor P)
+  let D := ss.map fun s =>
+    V.addedFor P [o, d, e, s] (V.classesAt classes o ++ V.classesAt classes d ++ V.classesAt classes e ++
+      V.classesAt classes s)
   set { st with genericAt := st.genericAt ++ ss.map (fun s => Ty.fn o (.fn d (.fn e (.fn s (.tcon fc))))),
-                vocab := V.withInstancesOf D }
+                vocab := V.withAdded D }
 
 /-- The constant of the role `product category` in the vocabulary (`Vocab.constIncl`): the
 statement that a product of two categories (`$C\times D$`, `Doc.newProduct`) is their product
@@ -1737,8 +1738,8 @@ def ensureSliceTuples (n : Nat) : M Unit := do
       else if c' == c then [[.tvar m, .tvar n, c], [.tvar n, .tvar m, c], [.tvar m, .tvar n, c, c],
         [.tvar n, .tvar m, c, c]]
       else [[.tvar m, .tvar n, c', c], [.tvar n, .tvar m, c, c']]
-    let V := st.vocab.collecting fun V =>
-      tss.foldl (fun (V : Vocab) ts => V.instancesFor ts (ts.flatMap (V.classesAt classes))) V
+    let V := st.vocab
+    let V := V.withAdded (tss.map fun ts => V.addedFor V.generic ts (ts.flatMap (V.classesAt classes)))
     set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, mark, Ty.prop)], vocab := V }
     ensureMaps (.fn (.tvar m) (.tvar n))
     ensureMaps (.fn (.tvar n) (.tvar m))
@@ -1823,8 +1824,8 @@ def ensureBuiltTuples (n : Nat) : M Unit := do
       else if c' == c then [[.tvar m, .tvar n, c], [.tvar n, .tvar m, c], [.tvar m, .tvar n, c, c],
         [.tvar n, .tvar m, c, c]]
       else [[.tvar m, .tvar n, c', c], [.tvar n, .tvar m, c, c']]
-    let V := st.vocab.collecting fun V =>
-      tss.foldl (fun (V : Vocab) ts => V.instancesFor ts (ts.flatMap (V.classesAt classes))) V
+    let V := st.vocab
+    let V := V.withAdded (tss.map fun ts => V.addedFor V.generic ts (ts.flatMap (V.classesAt classes)))
     set { st with tyMaps := st.tyMaps ++ [(st.tyVars.length, mark, Ty.prop)], vocab := V }
     ensureMaps (.fn (.tvar m) (.tvar n))
     ensureMaps (.fn (.tvar n) (.tvar m))

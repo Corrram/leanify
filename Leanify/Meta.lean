@@ -26,9 +26,11 @@ sentences: `Foo.run{i} : compileAll Foo.envs Foo.cstate{i} Foo.sents{i} = Foo.cs
 Each chunk is an independent kernel computation. The chunks start from the vocabulary as a
 literal, `Foo.vocabValue`, which the kernel checks once against `Foo.vocab` (`Foo.vocabEq`):
 the kernel keeps nothing from one step to the next, and would otherwise evaluate the vocabulary
-again in every chunk. It is checked field by field and long lists in parts (`kernelFields`,
-`kernelList`), and a vocabulary of fields in the stages of `Vocab.prepare`, each from the literal
-of the stage before. -/
+again in every chunk. It is checked field by field, and a long list in the pieces from which it is
+put together (`kernelFields`, `kernelPieces`), and a vocabulary of fields in the stages of
+`Vocab.prepare`, each from the literal of the stage before. A vocabulary that a module has as a
+checked literal (`#leanify_vocabulary`, `LeanifyAudited/Types.lean`) is not checked again where
+that module is imported: the audit uses its theorem. -/
 namespace Leanify
 open Lean Elab Term Meta Command
 
@@ -115,10 +117,20 @@ def defineExpr (n : Name) (ty val : Expr) : CommandElabM Unit :=
 
 /-- The literals of an audit: each subterm once in memory (`shareCommon`; the vocabulary has ten
 times as many without it, and the kernel compares two of them by their address), and the constants
-that stand for the literals of lists and structures so far. -/
+that stand for the literals of lists and structures so far. `values` has for such a constant a
+term that Lean's evaluator can run (the constants of an audit are not compiled): the one whose
+value the literal is. -/
 structure Literals where
   shared : ShareCommon.State ShareCommon.objectFactory := default
   names : Std.HashMap ExprStructEq Name := {}
+  values : Std.HashMap Name Expr := {}
+  /-- Long lists are checked in the pieces that they are put together from (`kernelPieces`). Not
+  those of a selection of many fields (`kernelSelected`). -/
+  pieces : Bool := true
+
+/-- `e` with the constants of the audit replaced by terms that Lean's evaluator can run. -/
+def Literals.runnable (l : Literals) (e : Expr) : Expr :=
+  e.replace fun | .const c _ => l.values[c]? | _ => none
 
 /-- `e` with each of its subterms once in memory, also those of the literals before it. -/
 def share (L : IO.Ref Literals) (e : Expr) : CommandElabM Expr :=
@@ -138,9 +150,9 @@ def defineOnce (L : IO.Ref Literals) (n : Name) (ty val : Expr) : CommandElabM B
 
 /-- The structures of a vocabulary whose fields are constants of their own in an audit. -/
 def vocabStructures : List Name :=
-  [``Vocab, ``Generic, ``GenericInfo, ``GenericParts, ``GenericPart, ``VocabIndex]
+  [``Vocab, ``Generic, ``GenericInfo, ``GenericParts, ``GenericPart, ``GenericPhrases, ``VocabIndex]
 
-attribute [ext] GenericInfo GenericPart GenericParts Generic VocabIndex Vocab
+attribute [ext] GenericInfo GenericPart GenericParts GenericPhrases Generic VocabIndex Vocab
 
 /-- A list from a place on, from its next `k` values and the list after them (`kernelList`). -/
 theorem dropEq {α : Type} {l p r n : List α} {i k : Nat} (h₁ : (l.drop i).take k = p)
@@ -181,6 +193,265 @@ def kernelList (size : Nat) (n : Name) (lhs ty α : Expr) (xs : List Expr)
   addEq (n ++ `eq) lhs (Lean.mkConst n) <|
     mkAppN (Lean.mkConst ``dropZeroEq) #[α, lhs, Lean.mkConst n, Lean.mkConst (n ++ `dropEq)]
 
+/-! ### Long lists in pieces
+
+A long list of the vocabulary is an append of many (`SegA1.mods ++ … ++ modsJF21`), or a map or
+a filter of such a list. The kernel has no short way to its `i`-th entry: it walks every append
+from the start, for the first entries through as many as there are lists. So a list is checked piece
+by piece, each piece a step that evaluates this piece alone, and lemmas put the pieces together
+(`kernelPieces`): the cost grows with the entries, and not with the entries times the lists. -/
+
+/-- A list `e` before the list `r` is `x`, where `e` is `a ++ b`. -/
+theorem piecesAppend {α : Type} {e a b r x y : List α} (h : e = a ++ b) (hb : b ++ r = y) (ha : a ++ y = x) :
+    e ++ r = x := by rw [h, List.append_assoc, hb, ha]
+
+theorem piecesEnd {α : Type} {e x : List α} (h : e ++ [] = x) : e = x := by rw [← h, List.append_nil]
+
+theorem mapPieces {α β : Type} (f : α → β) (a b : List α) : (a ++ b).map f = a.map f ++ b.map f := List.map_append
+
+theorem filterPieces {α : Type} (p : α → Bool) (a b : List α) : (a ++ b).filter p = a.filter p ++ b.filter p :=
+  List.filter_append a b
+
+theorem zipPieces {α β : Type} {a a' : List α} {b b' : List β} {k : Nat} (h : a.length = k) (h' : b.length = k) :
+    (a ++ a').zip (b ++ b') = a.zip b ++ a'.zip b' := List.zip_append (h.trans h'.symm)
+
+theorem rangePieces (s m n : Nat) : List.range' s (m + n) = List.range' s m ++ List.range' (s + m) n := by
+  simp
+
+theorem zipIdxPieces {α : Type} {a b : List α} {s k : Nat} (h : a.length = k) :
+    (a ++ b).zipIdx s = a.zipIdx s ++ b.zipIdx (s + k) := by rw [List.zipIdx_append, h]
+
+theorem zipIdxLiteral {α : Type} {l x : List α} {s : Nat} (h : l = x) : l.zipIdx s = x.zipIdx s ++ [] := by
+  rw [h, List.append_nil]
+
+/-- A function of lists that takes an append to the append of its values: `map f`, `filter p`. -/
+structure PieceMap where
+  dom : Expr
+  cod : Expr
+  /-- `List.map` (else `List.filter`). -/
+  isMap : Bool
+  fn : Expr
+  deriving Inhabited
+
+def PieceMap.app (m : PieceMap) (e : Expr) : Expr :=
+  if m.isMap then mkApp4 (Lean.mkConst ``List.map [Level.zero, Level.zero]) m.dom m.cod m.fn e
+  else mkApp3 (Lean.mkConst ``List.filter [Level.zero]) m.dom m.fn e
+
+/-- `m (a ++ b) = m a ++ m b`. -/
+def PieceMap.hom (m : PieceMap) (a b : Expr) : Expr :=
+  if m.isMap then mkAppN (Lean.mkConst ``mapPieces) #[m.dom, m.cod, m.fn, a, b]
+  else mkAppN (Lean.mkConst ``filterPieces) #[m.dom, m.fn, a, b]
+
+def listTy (α : Expr) : Expr := mkApp (Lean.mkConst ``List [Level.zero]) α
+
+def appendE (α a b : Expr) : Expr :=
+  mkAppN (Lean.mkConst ``HAppend.hAppend [Level.zero, Level.zero, Level.zero]) #[listTy α, listTy α, listTy α,
+    mkApp2 (Lean.mkConst ``instHAppendOfAppend [Level.zero]) (listTy α) (mkApp (Lean.mkConst ``List.instAppend [Level.zero]) α), a, b]
+
+/-- The maps `ms`, the innermost first, applied to `e`. -/
+def applyMaps (ms : List PieceMap) (e : Expr) : Expr := ms.foldl (fun e m => m.app e) e
+
+/-- How a list is made of pieces. -/
+inductive Pieces where
+  /-- `applyMaps ms e`, where `e : List α` has `count` values (`none`: to be computed). It stands in
+  the list `root`, after the pieces before it with the same root. -/
+  | piece (ms : List PieceMap) (α root e : Expr) (count : Option Nat)
+  /-- `applyMaps ms e`, where `pf : e = a ++ b` (`none`: by evaluation). -/
+  | app (ms : List PieceMap) (α e a b : Expr) (pf : Option Expr) (left right : Pieces)
+  deriving Inhabited
+
+/-- The first (at most) `k` values of a list that is written out, through the constants that stand
+for its rest, and the rest. -/
+partial def takeCells (α : Expr) : Nat → Expr → MetaM (List Expr × Expr)
+  | 0, e => pure ([], e)
+  | k + 1, e => do
+    match e.getAppFnArgs with
+    | (``List.cons, #[_, x, t]) => let (xs, r) ← takeCells α k t; pure (x :: xs, r)
+    | (``List.nil, _) => pure ([], e)
+    | _ => match ← unfoldDefinition? e with
+      | some e' => takeCells α (k + 1) e'
+      | none => pure ([], e)
+
+/-- One step of the evaluation of a list: a field of a structure, or a definition (not one of the
+functions of lists) unfolded. -/
+def stepList? (e : Expr) : MetaM (Option Expr) := do
+  let e' := e.headBeta
+  if e' != e then return some e'
+  let e ← whnfCore e
+  if e != e' then return some e
+  let .const f _ := e.getAppFn | return none
+  if (`List).isPrefixOf f then return none
+  if let some info ← getProjectionFnInfo? f then
+    if e.getAppNumArgs == info.numParams + 1 then
+      let s ← whnf e.appArg!
+      if let .const c _ := s.getAppFn then
+        if let some (.ctorInfo ci) := (← getEnv).find? c then
+          if s.getAppNumArgs == ci.numParams + ci.numFields then return some s.getAppArgs[ci.numParams + info.i]!
+      return none
+  unfoldDefinition? e
+
+/-- The value of the list `e : List α` as a literal, computed by Lean's evaluator. -/
+def listValue (α e : Expr) : MetaM (Array Expr) := do
+  let toE ← mkAppM ``ToExpr.toExpr #[e]
+  let v ← unsafe Meta.evalExpr Expr (Lean.mkConst ``Expr) toE
+  let some (_, xs) := v.listLit? | throwError "{α}: no list literal"
+  pure xs.toArray
+
+/-- The pieces of the list `applyMaps ms e`, where a piece has at most `size` values of `e`.
+`literal l` gives, for a list `l : List α`, the constant of its literal and the equation. -/
+partial def piecesOf (l₀ : Literals) (literal : Expr → Expr → CommandElabM (Option (Expr × Expr))) (size : Nat)
+    (ms : List PieceMap) (α root e : Expr) : CommandElabM Pieces := do
+  let pieces := piecesOf l₀ literal size
+  let piece (e : Expr) (c : Option Nat) : Pieces := .piece ms α root e c
+  let nil := listExpr α []
+  match e.getAppFnArgs with
+  | (``HAppend.hAppend, #[_, _, _, _, a, b]) => return .app ms α e a b none (← pieces ms α root a) (← pieces ms α root b)
+  | (``List.append, #[_, a, b]) => return .app ms α e a b none (← pieces ms α root a) (← pieces ms α root b)
+  | (``List.map, #[β, _, f, l]) => pieces ({ dom := β, cod := α, isMap := true, fn := f } :: ms) β l l
+  | (``List.filter, #[_, p, l]) => pieces ({ dom := α, cod := α, isMap := false, fn := p } :: ms) α l l
+  | (``List.nil, _) => return piece e (some 0)
+  | (``List.cons, _) =>
+    let (xs, r) ← liftTermElabM <| takeCells α size e
+    if r.isAppOf ``List.nil then return piece e (some xs.length)
+    let a := listExpr α xs
+    return .app ms α e a r none (piece a (some xs.length)) (← pieces ms α root r)
+  | (``List.range, #[n]) =>
+    let k ← liftTermElabM <| unsafe Meta.evalExpr Nat (Lean.mkConst ``Nat) (l₀.runnable n)
+    let r := mkApp3 (Lean.mkConst ``List.range') (mkRawNatLit 0) (mkRawNatLit k) (mkRawNatLit 1)
+    return .app ms α e r nil none (← pieces ms α root r) (piece nil (some 0))
+  | (``List.range', #[.lit (.natVal s), .lit (.natVal k), o]) =>
+    if k ≤ size then return piece e (some k)
+    let r (s k : Nat) : Expr := mkApp3 (Lean.mkConst ``List.range') (mkRawNatLit s) (mkRawNatLit k) o
+    let pf := mkApp3 (Lean.mkConst ``rangePieces) (mkRawNatLit s) (mkRawNatLit size) (mkRawNatLit (k - size))
+    return .app ms α e (r s size) (r (s + size) (k - size)) (some pf) (piece (r s size) (some size))
+      (← pieces ms α root (r (s + size) (k - size)))
+  | (``List.zip, #[β, γ, a, b]) =>
+    let (xs, a') ← liftTermElabM <| takeCells β size a
+    let (ys, b') ← liftTermElabM <| takeCells γ size b
+    if xs.length != ys.length || xs.isEmpty then return piece e none
+    if a'.isAppOf ``List.nil then return piece e (some xs.length)
+    let zip (a b : Expr) : Expr := mkApp4 (Lean.mkConst ``List.zip [Level.zero, Level.zero]) β γ a b
+    let a₀ := listExpr β xs; let b₀ := listExpr γ ys
+    let k := mkRawNatLit xs.length
+    let refl := mkApp2 (Lean.mkConst ``Eq.refl [Level.one]) (Lean.mkConst ``Nat) k
+    let pf := mkAppN (Lean.mkConst ``zipPieces) #[β, γ, a₀, a', b₀, b', k, refl, refl]
+    return .app ms α e (zip a₀ b₀) (zip a' b') (some pf) (piece (zip a₀ b₀) (some xs.length)) (← pieces ms α root (zip a' b'))
+  | (``List.zipIdx, #[β, l, .lit (.natVal s)]) =>
+    let zip (a : Expr) (s : Nat) : Expr := mkApp3 (Lean.mkConst ``List.zipIdx [Level.zero]) β a (mkRawNatLit s)
+    let (xs, l') ← liftTermElabM <| takeCells β size l
+    if xs.length == size || l'.isAppOf ``List.nil then
+      if l'.isAppOf ``List.nil then return piece e (some xs.length)
+      let a₀ := listExpr β xs
+      let refl := mkApp2 (Lean.mkConst ``Eq.refl [Level.one]) (Lean.mkConst ``Nat) (mkRawNatLit size)
+      let pf := mkAppN (Lean.mkConst ``zipIdxPieces) #[β, a₀, l', mkRawNatLit s, mkRawNatLit size, refl]
+      return .app ms α e (zip a₀ s) (zip l' (s + size)) (some pf) (piece (zip a₀ s) (some size))
+        (← pieces ms α root (zip l' (s + size)))
+    -- (a list that is not written out: its literal first)
+    let some (x, h) ← literal β l | return piece e none
+    let pf := mkAppN (Lean.mkConst ``zipIdxLiteral) #[β, l, x, mkRawNatLit s, h]
+    return .app ms α e (zip x s) nil (some pf) (← pieces ms α root (zip x s)) (piece nil (some 0))
+  | (``List.zipIdx, #[β, l, s]) =>
+    let k ← liftTermElabM <| unsafe Meta.evalExpr Nat (Lean.mkConst ``Nat) (l₀.runnable s)
+    pieces ms α root (mkApp3 (Lean.mkConst ``List.zipIdx [Level.zero]) β l (mkRawNatLit k))
+  | _ => match ← liftTermElabM <| stepList? e with
+    | some e' => pieces ms α root e'
+    | none => return piece e none
+
+/-- The pieces in order: the maps, the type, the root, the list and its count. -/
+def Pieces.leaves : Pieces → Array (List PieceMap × Expr × Expr × Expr × Option Nat)
+  | .piece ms α root e c => #[(ms, α, root, e, c)]
+  | .app _ _ _ _ _ _ l r => l.leaves ++ r.leaves
+
+/-- How many values each of the pieces has after its maps. Lean's evaluator computes what is not
+counted: the length of a list that is not written out, and for a list with a filter how many values
+each of its values gives. (What it says is not trusted: the kernel checks the values of each piece.) -/
+def countPieces (l : Literals) (ps : Array (List PieceMap × Expr × Expr × Expr × Option Nat)) : MetaM (Array Nat) := do
+  let nat := Lean.mkConst ``Nat
+  let len (α e : Expr) : Expr := mkApp2 (Lean.mkConst ``List.length [Level.zero]) α e
+  let evalNats (es : Array Expr) (ty : Expr) : MetaM (Array (List Nat)) := do
+    if es.isEmpty then return #[]
+    let v ← unsafe Meta.evalExpr (List (List Nat)) (listTy (listTy nat)) (l.runnable (listExpr ty es.toList))
+    pure v.toArray
+  let lens ← evalNats ((ps.filter (·.2.2.2.2.isNone)).map fun (_, α, _, e, _) => listExpr nat [len α e]) (listTy nat)
+  let filtered (ms : List PieceMap) : Bool := ms.any (!·.isMap)
+  -- the lists with filters, each once
+  let mut roots : Array (Expr × Expr) := #[]
+  for (ms, α, root, _, _) in ps do
+    if filtered ms && !(roots.any fun r => r.1 == applyMaps ms root) then
+      let cod := (ms.getLast?.map (·.cod)).getD α
+      let one ← withLocalDeclD `x α fun x => mkLambdaFVars #[x] (len cod (applyMaps ms (listExpr α [x])))
+      roots := roots.push (applyMaps ms root, mkApp4 (Lean.mkConst ``List.map [Level.zero, Level.zero]) α nat one root)
+  let mut given := (← evalNats (roots.map (·.2)) (listTy nat)).map (·.toArray)
+  let mut lens := lens.toList
+  let mut at_ : Array Nat := roots.map fun _ => 0
+  let mut out := #[]
+  for (ms, _, root, _, c) in ps do
+    let mut k := c.getD 0
+    if c.isNone then
+      k := (lens.headD []).headD 0
+      lens := lens.tail
+    if let some j := roots.findIdx? fun r => r.1 == applyMaps ms root then
+      let i := at_[j]!
+      out := out.push ((given[j]!.extract i (i + k)).foldl (· + ·) 0)
+      at_ := at_.set! j (i + k)
+    else out := out.push k
+  pure out
+
+/-- The literal of the list `lhs : List α` with the values `xs` as the constant `n`, and
+`n.eq : lhs = n`, where the kernel evaluates a piece of the list in a step (`piecesOf`). `false`:
+the list does not come apart into pieces, and nothing is added. -/
+partial def kernelPieces (L : IO.Ref Literals) (size : Nat) (n : Name) (lhs α : Expr) (xs : Array Expr)
+    (step : Name → CommandElabM Unit → CommandElabM Unit) : CommandElabM Bool := do
+  let ty := listTy α
+  let l₀ ← L.get
+  let literal (β l : Expr) : CommandElabM (Option (Expr × Expr)) := do
+    let m := n ++ `list
+    if (← getEnv).contains m then return none
+    L.modify fun l₁ => { l₁ with values := l₁.values.insert m (l₀.runnable l) }
+    if ← kernelPieces L size m l β (← liftTermElabM <| listValue β (l₀.runnable l)) step then
+      return some (Lean.mkConst m, Lean.mkConst (m ++ `eq))
+    return none
+  let tree ← piecesOf l₀ literal size [] α lhs lhs
+  let leaves := tree.leaves
+  if leaves.size ≤ 1 then return false
+  let counts ← liftTermElabM <| countPieces l₀ leaves
+  unless counts.foldl (· + ·) 0 == xs.size do
+    throwError "{n}: the pieces have {counts.foldl (· + ·) 0} values, the list has {xs.size}"
+  let run := l₀.runnable lhs
+  let ((x, pf), _) ← ((go run counts tree (listExpr α [])).run (leaves.size, xs.size))
+  defineExpr n ty x
+  liftCoreM <| addDecl <| Declaration.thmDecl
+    { name := n ++ `eq, levelParams := [], type := mkApp3 (Lean.mkConst ``Eq [Level.one]) ty lhs (Lean.mkConst n)
+      value := mkApp4 (Lean.mkConst ``piecesEnd) α lhs (Lean.mkConst n) pf }
+  return true
+where
+  /-- The literal of the pieces `t` before the literal `r`, and the proof of `t ++ r = literal`, from
+  the last piece on (the state: the number of pieces and of values that are left). -/
+  go (run : Expr) (counts : Array Nat) (t : Pieces) (r : Expr) : StateT (Nat × Nat) CommandElabM (Expr × Expr) := do
+    match t with
+    | .piece ms _ _ e _ =>
+      let (k, i) ← get
+      let c := counts[k - 1]!
+      set (k - 1, i - c)
+      let name := n ++ .mkSimple s!"piece{k - 1}"
+      let x ← if c == 0 then pure r else do
+        let rest := mkApp3 (Lean.mkConst ``List.drop [Level.zero]) α (mkRawNatLit (i - c)) run
+        L.modify fun l => { l with values := l.values.insert name rest }
+        defineExpr name (listTy α)
+          ((xs.extract (i - c) i).foldr (fun x acc => mkApp3 (Lean.mkConst ``List.cons [Level.zero]) α x acc) r)
+        pure (Lean.mkConst name)
+      step name <| kernelRefl (name ++ `eq) (listTy α) (appendE α (applyMaps ms e) r) x
+      pure (x, Lean.mkConst (name ++ `eq))
+    | .app ms β e a b pf left right =>
+      let (y, hb) ← go run counts right r
+      let (x, ha) ← go run counts left y
+      -- `applyMaps ms (a ++ b) = applyMaps ms a ++ applyMaps ms b`
+      let h := pf.getD (mkApp2 (Lean.mkConst ``Eq.refl [Level.one]) (listTy β) (appendE β a b))
+      let (a', b', h) ← ms.foldlM (init := (a, b, h)) fun (a, b, h) m => liftTermElabM do
+        let f ← withLocalDeclD `l (listTy m.dom) fun l => mkLambdaFVars #[l] (m.app l)
+        pure (m.app a, m.app b, ← mkEqTrans (← mkCongrArg f h) (m.hom a b))
+      pure (x, mkAppN (Lean.mkConst ``piecesAppend) #[α, applyMaps ms e, a', b', r, x, y, h, hb, ha])
+
 /-- The literal `val` as the constant `n`, and `n.eq : lhs = n`, which the kernel checks by
 evaluating `lhs`. Where `val` is a structure of `vocabStructures` (or `some` of one), each of its
 fields is a constant of its own and its equation a step of its own, and a long list is checked in
@@ -188,6 +459,7 @@ parts (`kernelList`): the kernel keeps nothing from one step to the next, so its
 the costliest step and not of them all. -/
 partial def kernelFields (L : IO.Ref Literals) (n : Name) (lhs val : Expr)
     (step : Name → CommandElabM Unit → CommandElabM Unit) : CommandElabM Unit := do
+  L.modify fun l => { l with values := l.values.insert n (l.runnable lhs) }
   let ty ← liftTermElabM <| Meta.inferType val
   let addThm (n : Name) (lhs rhs pf : Expr) : CommandElabM Unit := do
     let eqTy ← liftTermElabM <| mkEq lhs rhs
@@ -220,6 +492,13 @@ partial def kernelFields (L : IO.Ref Literals) (n : Name) (lhs val : Expr)
   -- (a literal that a step before has checked: the constant of that step)
   if ty.isAppOfArity ``List 1 && !(← L.get).names.contains ⟨val⟩ then
     if let some (α, xs) := val.listLit? then
+      -- (the parts of the type constructors, `GenericParts.pairs`, one by one: each is a search
+      -- through all entries)
+      let large := α.isAppOf ``Prod && α.appArg!.isConstOf ``GenericPart
+      if (← L.get).pieces && (xs.length > 100 || large) then
+        if ← kernelPieces L (if large then 1 else 500) n lhs α xs.toArray step then
+          L.modify fun l => { l with names := l.names.insert ⟨val⟩ n }
+          return
       if xs.length > 1000 then
         L.modify fun l => { l with names := l.names.insert ⟨val⟩ n }
         kernelList 700 n lhs ty α xs step
@@ -247,27 +526,167 @@ partial def defineFields (L : IO.Ref Literals) (n : Name) (val : Expr) : Command
         return
   discard <| defineOnce L n ty val
 
+/-- The values of a list literal, through the constants that stand for its rest (`kernelPieces`);
+`none` for any other term. -/
+partial def literalCells (env : Environment) (e : Expr) (acc : Array Expr := #[]) : Option (Array Expr) :=
+  match e.getAppFn, e.getAppArgs with
+  | .const ``List.cons _, #[_, x, t] => literalCells env t (acc.push x)
+  | .const ``List.nil _, #[_] => some acc
+  | .const c _, #[] => match env.find? c with
+    | some (.defnInfo d) => literalCells env d.value acc
+    | _ => none
+  | _, _ => none
+
 /-- The literal of the vocabulary of a compiler state as the constant `n`: the one of the state
 before, `m`, with the fields that have more entries now (`added`, `Vocab.entriesAfter`) written
 again. A step then reads every vocabulary as it stands, and does not put together again what the
 steps before it have added. -/
 def defineNext (L : IO.Ref Literals) (n m : Name) (V added : Vocab) : CommandElabM Unit := do
   let fields := getStructureFields (← getEnv) ``Vocab
-  let changed : List (Name × Expr) :=
-    (if added.adjectives.isEmpty then [] else [(`adjectives, toExpr V.adjectives)]) ++
-    (if added.nouns.isEmpty then [] else [(`nouns, toExpr V.nouns)]) ++
-    (if added.mods.isEmpty then [] else [(`mods, toExpr V.mods)]) ++
-    (if added.notions.isEmpty then [] else [(`notions, toExpr V.notions)]) ++
-    (if added.methods.isEmpty then [] else [(`methods, toExpr V.methods)]) ++
-    (if added.methodTys.isEmpty then [] else [(`methodTys, toExpr V.methodTys)]) ++
-    (if added.symbols.isEmpty then [] else [(`symbols, toExpr V.symbols)]) ++
-    (if added.globNeeds.isEmpty then [] else [(`globNeeds, toExpr V.globNeeds)]) ++
-    (if added.generic == {} then [] else [(`generic, toExpr V.generic)])
-  for (f, e) in changed do defineFields L (n ++ f) (← share L e)
   let some (.defnInfo d) := (← getEnv).find? m | throwError "{m} is not defined"
-  let args := d.value.getAppArgs
-  defineExpr n (Lean.mkConst ``Vocab) (mkAppN d.value.getAppFn (fields.zipIdx.map fun (f, i) =>
-    if changed.any (·.1 == f) then Lean.mkConst (n ++ f) else args[i]!))
+  let mut args := d.value.getAppArgs
+  let lists : List (Name × Bool × Expr × (Unit → Expr)) := [
+    (`adjectives, added.adjectives.isEmpty, toExpr added.adjectives, fun _ => toExpr V.adjectives),
+    (`nouns, added.nouns.isEmpty, toExpr added.nouns, fun _ => toExpr V.nouns),
+    (`mods, added.mods.isEmpty, toExpr added.mods, fun _ => toExpr V.mods),
+    (`notions, added.notions.isEmpty, toExpr added.notions, fun _ => toExpr V.notions),
+    (`methods, added.methods.isEmpty, toExpr added.methods, fun _ => toExpr V.methods),
+    (`methodTys, added.methodTys.isEmpty, toExpr added.methodTys, fun _ => toExpr V.methodTys),
+    (`symbols, added.symbols.isEmpty, toExpr added.symbols, fun _ => toExpr V.symbols),
+    (`globNeeds, added.globNeeds.isEmpty, toExpr added.globNeeds, fun _ => toExpr V.globNeeds),
+    (`tyClasses, added.tyClasses.isEmpty, toExpr added.tyClasses, fun _ => toExpr V.tyClasses)]
+  for (f, none_, more, all) in lists do
+    unless none_ do
+      let some i := fields.findIdx? (· == f) | throwError "no field {f}"
+      let some (α, xs) := more.listLit? | throwError "{n}: no list"
+      -- (the entries before are those of the literal before: the same terms in memory, and what the
+      -- sentence adds is all that is written)
+      let e := match literalCells (← getEnv) args[i]! with
+        | some ys => listExpr α (ys.toList ++ xs)
+        | none => all ()
+      defineExpr (n ++ f) (listTy α) e
+      args := args.set! i (Lean.mkConst (n ++ f))
+  unless added.generic == {} do
+    let some i := fields.findIdx? (· == `generic) | throwError "no field generic"
+    defineFields L (n ++ `generic) (← share L (toExpr V.generic))
+    args := args.set! i (Lean.mkConst (n ++ `generic))
+  defineExpr n (Lean.mkConst ``Vocab) (mkAppN d.value.getAppFn args)
+
+/-- For `sel`, `Fields.selected ["f"]`, where `f` is a field that builds on no other: the
+vocabulary of the field after the core, and the proof that `sel` is this one (`Fields.selected_one`). -/
+def selectedAlone? (sel : Expr) : MetaM (Option (Expr × Expr)) := do
+  let fields : Name := `Leanify ++ `Fields
+  let some (_, [f]) := sel.appArg!.listLit? | return none
+  let .lit (.strVal name) := f | return none
+  let some (.defnInfo all) := (← getEnv).find? (fields ++ `all) | return none
+  let some (_, entries) := all.value.listLit? | return none
+  let some e := entries.find? fun e => e.isAppOfArity ``Prod.mk 4 && e.appFn!.appArg! == f | return none
+  let isAlone := mkApp (Lean.mkConst (fields ++ `alone)) f
+  unless ← unsafe Meta.evalExpr Bool (Lean.mkConst ``Bool) isAlone do return none
+  let W := e.appArg!
+  let c := toExpr (name.toList.map Char.toNat)
+  let refl (α a : Expr) : Expr := mkApp2 (Lean.mkConst ``Eq.refl [.one]) α a
+  let V := mkApp (Lean.mkConst (`Leanify ++ `Vocab.afterCore)) (mkApp2 (Lean.mkConst ``Vocab.tag) c W)
+  let some' := mkApp2 (Lean.mkConst ``Option.some [.zero]) (Lean.mkConst ``Vocab) W
+  return some (V, mkAppN (Lean.mkConst (fields ++ `selected_one)) #[f, c, W,
+    refl (Lean.mkConst ``Bool) (Lean.mkConst ``Bool.true),
+    refl (mkApp (Lean.mkConst ``Option [.zero]) (Lean.mkConst ``Vocab)) some',
+    refl (toTypeExpr Codes) c])
+
+/-- For `sel`, `Fields.select fs` with the value `V₀`: its literal as the constant `base`, and
+`base.eq : sel = base`. The kernel checks it in the stages of `Vocab.prepare`: what is computed of
+the entries is computed from their literal. -/
+def kernelSelected (L : IO.Ref Literals) (base : Name) (sel : Expr) (V₀ : Vocab)
+    (step : Name → CommandElabM Unit → CommandElabM Unit) : CommandElabM Unit := do
+  let selected := mkApp (Lean.mkConst (`Leanify ++ `Fields.selected)) sel.appArg!
+  let W₀ : Vocab := { V₀ with needsT := none, index := none, generic := { V₀.generic with info := none, parts := none, phrases := none } }
+  let W₁ := W₀.withLookups
+  let W₂ := W₁.withInfo
+  let n₀ := base ++ `selected; let n₁ := base ++ `lookups; let n₂ := base ++ `info; let n₃ := base ++ `parts
+  let app (f : Name) (e : Expr) : Expr := mkApp (Lean.mkConst f) e
+  -- (one field alone: what it says itself, and not through the fields before it)
+  let alone ← liftTermElabM <| selectedAlone? selected
+  -- (a list of a selection of many fields, every field of `math`, has a piece or more for each field,
+  -- and the kernel finds the place of a field from all the fields before it: each of some hundred
+  -- pieces of a list would cost nearly as much as the whole list)
+  let fields ← liftTermElabM <| unsafe Meta.evalExpr Nat (Lean.mkConst ``Nat)
+    (mkApp2 (Lean.mkConst ``List.length [.zero]) (Lean.mkConst ``String)
+      (mkApp (Lean.mkConst (`Leanify ++ `Fields.expand)) sel.appArg!))
+  L.modify fun l => { l with pieces := fields ≤ 8 }
+  kernelFields L n₀ ((alone.map (·.1)).getD selected) (← share L (toExpr W₀)) step
+  L.modify fun l => { l with pieces := true }
+  kernelFields L n₁ (app ``Vocab.withLookups (Lean.mkConst n₀)) (← share L (toExpr W₁)) step
+  kernelFields L n₂ (app ``Vocab.withInfo (Lean.mkConst n₁)) (← share L (toExpr W₂)) step
+  kernelFields L n₃ (app ``Vocab.withParts (Lean.mkConst n₂)) (← share L (toExpr V₀)) step
+  let some (.defnInfo d) := (← getEnv).find? n₃ | throwError "no literal"
+  defineExpr base (Lean.mkConst ``Vocab) d.value
+  let pf ← liftTermElabM do
+    let c (f : Name) (h : Expr) : MetaM Expr := mkCongrArg (Lean.mkConst f) h
+    let h₀ := Lean.mkConst (n₀ ++ `eq)
+    let h₀ ← match alone with | some (_, h) => mkEqTrans h h₀ | none => pure h₀
+    let h₁ ← mkEqTrans (← c ``Vocab.withLookups h₀) (Lean.mkConst (n₁ ++ `eq))
+    let h₂ ← mkEqTrans (← c ``Vocab.withInfo h₁) (Lean.mkConst (n₂ ++ `eq))
+    mkEqTrans (← c ``Vocab.withParts h₂) (Lean.mkConst (n₃ ++ `eq))
+  let ty ← liftTermElabM <| mkEq sel (Lean.mkConst base)
+  liftCoreM <| addDecl <| Declaration.thmDecl { name := base ++ `eq, levelParams := [], type := ty, value := pf }
+
+/-- The vocabularies that a module has as literals with their equations (`#leanify_vocabulary`). -/
+initialize knownVocabs : SimplePersistentEnvExtension Name (Array Name) ←
+  registerSimplePersistentEnvExtension
+    { addEntryFn := Array.push, addImportedFn := fun as => as.flatten }
+
+/-- Make the literal `e` of a vocabulary of a module (`knownVocab?`), with the value `val`, known to
+`L`: each of its constants, with the term `run` that Lean's evaluator can run in its place, and
+with the literal that it stands for. A vocabulary that an article adds its words to is then
+checked against the constants of the module where a field did not change. -/
+partial def learnLiteral (L : IO.Ref Literals) (e run val : Expr) : CommandElabM Unit := do
+  let env ← getEnv
+  match e with
+  | .const c _ =>
+    if (← L.get).values.contains c then return
+    let some (.defnInfo d) := env.find? c | return
+    L.modify fun l => { l with values := l.values.insert c run }
+    let isStructure := val.isAppOf ``Option.some || val.getAppFn.constName?.any fun m => vocabStructures.contains m.getPrefix
+    unless isStructure do
+      L.modify fun l => if l.names.contains ⟨val⟩ then l else { l with names := l.names.insert ⟨val⟩ c }
+    learnLiteral L d.value run val
+  | _ =>
+    match e.getAppFn.constName?, e.getAppArgs, val.getAppArgs with
+    | some ``Option.some, #[α, a], #[_, v] =>
+      if α.constName?.any vocabStructures.contains then
+        let dflt ← liftTermElabM <| mkDefault α
+        learnLiteral L a (mkApp3 (Lean.mkConst ``Option.getD [Level.zero]) α run dflt) v
+    | some ``List.cons, #[α, _, _], _ =>
+      -- (a list whose rest is a constant, `kernelPieces`)
+      let mut k := 0
+      let mut t := e
+      while t.isAppOfArity ``List.cons 3 do
+        k := k + 1
+        t := t.appArg!
+      if let .const c _ := t then
+        unless (← L.get).values.contains c do
+          let rest := mkApp3 (Lean.mkConst ``List.drop [Level.zero]) α (mkRawNatLit k) run
+          L.modify fun l => { l with values := l.values.insert c rest }
+          if let some (.defnInfo d) := env.find? c then learnLiteral L d.value rest val
+    | some m, args, vals =>
+      if vocabStructures.contains m.getPrefix then
+        for f in getStructureFields env m.getPrefix, a in args, v in vals do
+          learnLiteral L a (mkApp (Lean.mkConst (m.getPrefix ++ f)) run) v
+    | _, _, _ => return
+
+/-- The constant `N` of the environment with `N.eq : sel = N`, if a module that is imported has
+one. The statement of that theorem is what counts, not who registered it. -/
+def knownVocab? (sel : Expr) : CommandElabM (Option Name) := do
+  let env ← getEnv
+  return (knownVocabs.getState env).find? fun n => match env.find? (n ++ `eq) with
+    | some (.thmInfo t) => t.type == mkApp3 (Lean.mkConst ``Eq [.one]) (Lean.mkConst ``Vocab) sel (Lean.mkConst n)
+    | _ => false
+
+/-- `#leanify_vocabulary N (Fields.select ["types"])` adds the literal of this vocabulary as the
+constant `N` and the theorem `N.eq : Fields.select ["types"] = N`, which the kernel checks by
+evaluating the vocabulary. An audit that imports the module with it uses the theorem
+(`knownVocab?`) and does not evaluate the vocabulary once more for every article. -/
+syntax (name := leanifyVocabulary) "#leanify_vocabulary " ident term : command
 
 /-- Right-nested appends `x₀ ++ (x₁ ++ …)`. -/
 partial def chainT (xs : List Term) : CommandElabM Term := do
@@ -289,20 +708,46 @@ register_option leanify.timing : String := {
   defValue := ""
   descr := "append the time taken by each stage of #leanify_article to this file" }
 
-/-- Run a stage and report its time when `leanify.timing` is set. -/
+/-- With `leanify.timing` and `diagnostics`: of how many definitions, those that the kernel
+unfolded most often in a step, the counts are written. -/
+register_option leanify.names : Nat := { defValue := 10, descr := "how many definitions the timing of a step counts" }
+
+/-- Run a stage and report its time when `leanify.timing` is set; with `diagnostics` too, also how
+many definitions the kernel unfolded in it, and those that it unfolded most often (memory follows
+these numbers). -/
 def timed {α : Type} (label : String) (k : CommandElabM α) : CommandElabM α := do
+  let file := leanify.timing.get (← getOptions)
+  let count := !file.isEmpty && Lean.diagnostics.get (← getOptions)
+  if count then modifyEnv Kernel.resetDiag
   let t0 ← IO.monoMsNow
   let a ← k
-  let file := leanify.timing.get (← getOptions)
   if !file.isEmpty then
     let h ← IO.FS.Handle.mk file .append
     h.putStrLn s!"{label}: {(← IO.monoMsNow) - t0} ms"
+    if count then
+      let cs := (Kernel.getDiagnostics (← getEnv)).unfoldCounter.toArray
+      let all := cs.foldl (fun n c => n + c.2) 0
+      let most (cs : Array (Name × Nat)) (n : Nat) : String :=
+        ", ".intercalate (((cs.qsort fun a b => a.2 > b.2).toList.take n).map fun c => s!"{c.1} {c.2}")
+      h.putStrLn s!"  unfolded {all}: {most cs (leanify.names.get (← getOptions))}"
     h.flush
   pure a
+
+@[command_elab leanifyVocabulary] def elabLeanifyVocabulary : CommandElab := fun stx => do
+  let n := stx[1].getId
+  let (sel, _) ← elabClosed ⟨stx[2]⟩
+  unless sel.isAppOfArity (`Leanify ++ `Fields.select) 1 do throwError "expected a vocabulary `Leanify.Fields.select [...]`"
+  let V ← liftTermElabM <| unsafe Meta.evalExpr Vocab (Lean.mkConst ``Vocab) sel
+  kernelSelected (← IO.mkRef {}) n sel V fun m k => timed s!"vocabulary {m}" k
+  modifyEnv (knownVocabs.addEntry · n)
 
 register_option leanify.stages : Nat := {
   defValue := 100
   descr := "debugging: stop #leanify_article after this many stages" }
+
+register_option leanify.sentence : Nat := {
+  defValue := 0
+  descr := "debugging: of the chunks of sentences, check only the one with this number (from 1), and stop" }
 
 /-- The audit: the kernel evaluates the compiler as well. -/
 register_option leanify.kernel : Bool := {
@@ -489,35 +934,20 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   let value : Name := ns ++ `vocabValue
   let step (n : Name) (k : CommandElabM Unit) : CommandElabM Unit :=
     timed s!"vocabulary {n.replacePrefix ns .anonymous}" k
-  -- (a vocabulary of fields, `Fields.select`, in the stages of `Vocab.prepare`: what is computed
-  -- of the entries is computed from their literal)
   let selected : Option Expr := match (← getEnv).find? vocabName with
-    | some (.defnInfo d) =>
-      if d.value.isAppOfArity (`Leanify ++ `Fields.select) 1 then
-        some (mkApp (Lean.mkConst (`Leanify ++ `Fields.selected)) d.value.appArg!) else none
+    | some (.defnInfo d) => if d.value.isAppOfArity (`Leanify ++ `Fields.select) 1 then some d.value else none
     | _ => none
-  let V₀ ← liftCoreM <| evalVocab vocabName
-  let base : Name := ns ++ `vocabBase
-  match selected with
-  | some sel =>
-    let W₀ : Vocab := { V₀ with needsT := none, index := none, generic := { V₀.generic with info := none, parts := none } }
-    let W₁ := W₀.withLookups
-    let W₂ := W₁.withInfo
-    let n₀ := base ++ `selected; let n₁ := base ++ `lookups; let n₂ := base ++ `info; let n₃ := base ++ `parts
-    let app (f : Name) (e : Expr) : Expr := mkApp (Lean.mkConst f) e
-    kernelFields L n₀ sel (← share L (toExpr W₀)) step
-    kernelFields L n₁ (app ``Vocab.withLookups (Lean.mkConst n₀)) (← share L (toExpr W₁)) step
-    kernelFields L n₂ (app ``Vocab.withInfo (Lean.mkConst n₁)) (← share L (toExpr W₂)) step
-    kernelFields L n₃ (app ``Vocab.withParts (Lean.mkConst n₂)) (← share L (toExpr V₀)) step
-    defineExpr base (Lean.mkConst ``Vocab) (Lean.mkConst n₃)
-    let pf ← liftTermElabM do
-      let c (f : Name) (h : Expr) : MetaM Expr := mkCongrArg (Lean.mkConst f) h
-      let h₁ ← mkEqTrans (← c ``Vocab.withLookups (Lean.mkConst (n₀ ++ `eq))) (Lean.mkConst (n₁ ++ `eq))
-      let h₂ ← mkEqTrans (← c ``Vocab.withInfo h₁) (Lean.mkConst (n₂ ++ `eq))
-      mkEqTrans (← c ``Vocab.withParts h₂) (Lean.mkConst (n₃ ++ `eq))
-    let ty ← liftTermElabM <| mkEq (Lean.mkConst vocabName) (Lean.mkConst base)
-    liftCoreM <| addDecl <| Declaration.thmDecl { name := base ++ `eq, levelParams := [], type := ty, value := pf }
-  | none => kernelFields L base (Lean.mkConst vocabName) (← share L (toExpr V₀)) step
+  -- (the literal and its equation from a module that is imported, `#leanify_vocabulary`)
+  let known ← match selected with
+    | some sel => knownVocab? sel
+    | none => pure none
+  let base : Name := known.getD (ns ++ `vocabBase)
+  if known.isNone then
+    let V₀ ← liftCoreM <| evalVocab vocabName
+    match selected with
+    | some sel => kernelSelected L base sel V₀ step
+    | none => kernelFields L base (Lean.mkConst vocabName) (← share L (toExpr V₀)) step
+  let baseEq ← liftTermElabM <| mkEq (Lean.mkConst vocabName) (Lean.mkConst base)
   -- (the notions that the article declares, after it)
   let ofArticle : Option Expr := if declared.isEmpty && negs.isEmpty && own.isEmpty then none else
     some (.lam `v (Lean.mkConst ``Vocab) (mkApp2 (Lean.mkConst ``Vocab.declare)
@@ -525,15 +955,19 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
           (mkApp2 (Lean.mkConst ``Vocab.declare) (.bvar 0) (Lean.mkConst (ns ++ `declared)))
           (Lean.mkConst (ns ++ `negations)))
         (Lean.mkConst (ns ++ `defined))) .default)
+  liftCoreM <| addDecl <| Declaration.thmDecl
+    { name := ns ++ `vocabBaseEq, levelParams := [], type := baseEq, value := Lean.mkConst (base ++ `eq) }
   let pf ← match ofArticle with
     | none =>
       -- (the literal itself, with its fields: `defineNext` reads them)
-      let some (.defnInfo d) := (← getEnv).find? (if selected.isSome then base ++ `parts else base) | throwError "no literal"
+      let some (.defnInfo d) := (← getEnv).find? base | throwError "no literal"
       defineExpr value (Lean.mkConst ``Vocab) d.value
-      pure (Lean.mkConst (base ++ `eq))
+      pure (Lean.mkConst (ns ++ `vocabBaseEq))
     | some f =>
+      if let some sel := known.bind fun _ => selected then
+        learnLiteral L (Lean.mkConst base) sel (← share L (toExpr (← liftCoreM <| evalVocab vocabName)))
       kernelFields L value (f.beta #[Lean.mkConst base]) (← share L (toExpr V)) step
-      liftTermElabM do mkEqTrans (← mkCongrArg f (Lean.mkConst (base ++ `eq))) (Lean.mkConst (value ++ `eq))
+      liftTermElabM do mkEqTrans (← mkCongrArg f (Lean.mkConst (ns ++ `vocabBaseEq))) (Lean.mkConst (value ++ `eq))
   let eqName := ns ++ `vocabEq
   let ty ← liftTermElabM <| mkEq (Lean.mkConst (ns ++ `vocab)) (Lean.mkConst value)
   liftCoreM <| addDecl <| Declaration.thmDecl { name := eqName, levelParams := [], type := ty, value := pf }
@@ -544,6 +978,7 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
   -- (the vocabulary of the states: the article's, and once sentences have bound types or read
   -- maps between them, a constant with the entries read at them after the others, `defineNext`)
   let mut vocabNow : Name := value
+  let only := leanify.sentence.get (← getOptions)
   for i in [0:m] do
     let part := (ss.drop (i * size)).take size
     defineLiteral (ns ++ nm s!"sents{i}") part
@@ -554,10 +989,12 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
       defineNext L (ns ++ nm s!"vocab{i+1}") vocabNow cs.st.vocab added
       vocabNow := ns ++ nm s!"vocab{i+1}"
     defineExpr (ns ++ nm s!"cstate{i+1}") cstateTy (← share L (cstateExpr (Lean.mkConst vocabNow) cs))
+    unless only == 0 || only == i + 1 do continue
     timed s!"sentences chunk {i}" do
       kernelEq (ns ++ nm s!"run{i}")
         (← `(compileAll $(id `envs) $(id (nm s!"cstate{i}")) $(id (nm s!"sents{i}"))))
         (← `($(id (nm s!"cstate{i+1}"))))
+  unless only == 0 do return
   let sentParts := (List.range m).map fun i => id (nm s!"sents{i}")
   kernelEq (ns ++ `sentsSplit) (← `($(id `sentences))) (← chainT sentParts)
   -- the composition of the chunks, as an explicit proof term (no unification on literals)
