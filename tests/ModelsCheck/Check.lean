@@ -6701,6 +6701,18 @@ example : ((Leanify.Types.RDLightProfiniteOf → Prop) → ((Leanify.Types.RDCom
 example : ((Leanify.Types.RDLightProfiniteOf → Prop) → ((Leanify.Types.RDProfiniteOf → Prop) → ((Leanify.Types.UFunctorOf Leanify.Types.RDLightProfiniteOf) Leanify.Types.RDProfiniteOf))) := Leanify.Types.RDForgetLightProfiniteToProfiniteOf
 example : ((Leanify.Types.RDStoneanOf → Prop) → ((Leanify.Types.RDCompHausOf → Prop) → ((Leanify.Types.UFunctorOf Leanify.Types.RDStoneanOf) Leanify.Types.RDCompHausOf))) := Leanify.Types.RDForgetStoneanToCompHausOf
 example : ((Leanify.Types.RDStoneanOf → Prop) → ((Leanify.Types.RDProfiniteOf → Prop) → ((Leanify.Types.UFunctorOf Leanify.Types.RDStoneanOf) Leanify.Types.RDProfiniteOf))) := Leanify.Types.RDForgetStoneanToProfiniteOf
+example : ∀ {α : Type} {β : Type} {γ : Type} {α3 : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(Leanify.Types.SmallCategory α3)] [((((Leanify.Types.RDCommaOf β) γ) α3) α)], (((Leanify.Types.UFunctorOf β) α3) → (((Leanify.Types.UFunctorOf γ) α3) → Prop)) := @Leanify.Types.RDIsCommaOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(((Leanify.Types.RDStructuredArrowOf β) γ) α)], (γ → (((Leanify.Types.UFunctorOf β) γ) → Prop)) := @Leanify.Types.RDIsStructuredArrowOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(((Leanify.Types.RDCostructuredArrowOf β) γ) α)], (((Leanify.Types.UFunctorOf β) γ) → (γ → Prop)) := @Leanify.Types.RDIsCostructuredArrowOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(((Leanify.Types.RDJoinOf β) γ) α)], Prop := @Leanify.Types.RDIsJoinOf
+example : ∀ {α : Type} {β : Type} {γ : Type} {α3 : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(Leanify.Types.SmallCategory α3)] [((((Leanify.Types.RDCommaOf β) γ) α3) α)], ((α → Prop) → ((Leanify.Types.UFunctorOf α) β)) := @Leanify.Types.RDCommaFstOf
+example : ∀ {α : Type} {β : Type} {γ : Type} {α3 : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(Leanify.Types.SmallCategory α3)] [((((Leanify.Types.RDCommaOf β) γ) α3) α)], ((α → Prop) → ((Leanify.Types.UFunctorOf α) γ)) := @Leanify.Types.RDCommaSndOf
+example : ∀ {α : Type} {β : Type} {γ : Type} {α3 : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(Leanify.Types.SmallCategory α3)] [((((Leanify.Types.RDCommaOf β) γ) α3) α)], (α → β) := @Leanify.Types.RDCommaLeftOf
+example : ∀ {α : Type} {β : Type} {γ : Type} {α3 : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(Leanify.Types.SmallCategory α3)] [((((Leanify.Types.RDCommaOf β) γ) α3) α)], (α → γ) := @Leanify.Types.RDCommaRightOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(((Leanify.Types.RDStructuredArrowOf β) γ) α)], ((α → Prop) → ((Leanify.Types.UFunctorOf α) β)) := @Leanify.Types.RDStructuredProjOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(((Leanify.Types.RDCostructuredArrowOf β) γ) α)], ((α → Prop) → ((Leanify.Types.UFunctorOf α) β)) := @Leanify.Types.RDCostructuredProjOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(((Leanify.Types.RDJoinOf β) γ) α)], ((α → Prop) → ((Leanify.Types.UFunctorOf β) α)) := @Leanify.Types.RDJoinLeftOf
+example : ∀ {α : Type} {β : Type} {γ : Type} [(Leanify.Types.SmallCategory α)] [(Leanify.Types.SmallCategory β)] [(Leanify.Types.SmallCategory γ)] [(((Leanify.Types.RDJoinOf β) γ) α)], ((α → Prop) → ((Leanify.Types.UFunctorOf γ) α)) := @Leanify.Types.RDJoinRightOf
 example {α : Type}  : Type _ := Mul α
 example {α : Type}  : Type _ := One α
 example {α : Type} [One α] : α := 1
@@ -8954,6 +8966,10 @@ example {α : Type} [Leanify.Types.SmallCategory α] [Leanify.Types.RDCocomplete
 example {α : Type} [Leanify.Types.SmallCategory α] [Leanify.Types.RDCocompleteOf α] : CategoryTheory.Limits.HasCountableColimits α := inferInstance
 example {α : Type} [Leanify.Types.SmallCategory α] [Leanify.Types.RDCocompleteOf α] : CategoryTheory.Limits.HasFilteredColimits α := inferInstance
 example {α : Type} [Ring α] : Type _ := Leanify.Types.RDModuleCatOf α
+example {α : Type} {β : Type} {γ : Type} {α3 : Type} [Leanify.Types.SmallCategory β] [Leanify.Types.SmallCategory γ] [Leanify.Types.SmallCategory α3] [Leanify.Types.SmallCategory α] : Type _ := Leanify.Types.RDCommaOf β γ α3 α
+example {α : Type} {β : Type} {γ : Type} [Leanify.Types.SmallCategory β] [Leanify.Types.SmallCategory γ] [Leanify.Types.SmallCategory α] : Type _ := Leanify.Types.RDStructuredArrowOf β γ α
+example {α : Type} {β : Type} {γ : Type} [Leanify.Types.SmallCategory β] [Leanify.Types.SmallCategory γ] [Leanify.Types.SmallCategory α] : Type _ := Leanify.Types.RDCostructuredArrowOf β γ α
+example {α : Type} {β : Type} {γ : Type} [Leanify.Types.SmallCategory β] [Leanify.Types.SmallCategory γ] [Leanify.Types.SmallCategory α] : Type _ := Leanify.Types.RDJoinOf β γ α
 example : (Field ℝ) := inferInstance
 example : (MetricSpace ℝ) := inferInstance
 example : (RCLike ℝ) := inferInstance
@@ -9015,6 +9031,10 @@ example := @Leanify.Types.jdcomonad_built
 example := @Leanify.Types.jdcenter_built
 example := @Leanify.Types.jddisc_built
 example := @Leanify.Types.jdfreemoncat_built
+example := @Leanify.Types.rdcomma_built
+example := @Leanify.Types.rdstructuredarrow_built
+example := @Leanify.Types.rdcostructuredarrow_built
+example := @Leanify.Types.rdjoin_built
 
 /-! ## `orthogonalpolynomials` -/
 

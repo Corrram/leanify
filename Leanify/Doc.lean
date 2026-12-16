@@ -7384,6 +7384,72 @@ def ensureBuilts (ms : List MT) (known : List BindInfo) : M (List BindInfo) := d
     | _ => pure ()
   pure out
 
+/-- The formulas `$\mathrm{N}(a_1,\ldots,a_m)$` in a formula, for the names `nms`, the innermost first. -/
+def builtAppNodes (nms : List Codes) : Nat → MT → List MT
+  | 0, _ => []
+  | f + 1, m =>
+    let inner := (mtChildren m).flatMap (builtAppNodes nms f)
+    match m with
+    | .app (.id nm) _ => if nms.contains nm then inner ++ [m] else inner
+    | _ => inner
+
+/-- A new type that the vocabulary builds from the arguments `b` by its role `built:N` (`newBuilt`, for
+several types, for a type that the reading has built, and for objects of sorts of the types: the
+comma category of two functors): its binder, with the class of the role at the types and the
+statement of the role about the objects. None of types that do not have what the statement needs. -/
+def newBuiltN (nm : Codes) (b : Elab.BuiltArgs) : M (Option BindInfo) := do
+  let V := (← get).vocab
+  let some tcon := V.tycon? b.con | return none
+  unless b.tys.all fun t => match t with | .tvar _ => true | _ => false do return none
+  let names := (← get).tyVars.map (·.1)
+  let nameOf (t : Ty) : Codes := match t with | .tvar k => names.getD k [63] | _ => [63]
+  let classes := (← get).tyVars.map fun (x : Codes × List Ty) => x.2
+  let have_ := b.tys.flatMap (V.classesAt classes)
+  -- (what the statement of the role needs of the types that it is about)
+  let asks := ((V.needs b.const).filter fun c => !c.hasParAt 0).map (Ty.instPars (.par 0 :: b.tys))
+  unless asks.all (V.givesClass have_) do return none
+  let asks1 := if b.tys.length == 1 then tcon.argNeeds.flatMap fun c => b.tys.map fun t => Ty.tapp (.tcon c) t else []
+  unless asks1.all (V.givesClass have_) do return none
+  let name := Elab.builtName nm (((if b.objs.isEmpty then b.tys.map nameOf else b.objs.map (·.1)).intersperse [44]).flatten)
+  let cls : Ty := .tapp (b.tys.foldl (fun f t => .tapp f t) (.tcon b.con)) (.par 0)
+  let own : List Ty := tcon.needs.map fun c => Ty.tapp (.tcon c) (.par 0)
+  let n ← Elab.bindType name (own ++ [cls])
+  let O := Ty.tvar n
+  for t in b.tys.eraseDups do
+    Elab.ensureMaps (.fn O t)
+    Elab.ensureMaps (.fn t O)
+  if b.tys.length == 1 && b.objs.isEmpty then Elab.ensureBuiltTuples n
+  else Elab.ensureBuiltEntries b.con O b.tys
+  let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [O])
+  -- (the predicate of a binder is applied under the binder, `wrap`: the objects are two binders
+  -- further out)
+  let stmt : Tm := b.objs.foldl (fun f o => .app f (shift 2 0 o.2)) (.constAt b.const (O :: b.tys))
+  pure (some ⟨name, .kind n, some (.lam (.kind n) .tt (says.foldr Tm.and stmt))⟩)
+
+/-- The binders of the types that the formulas `ms` build from several arguments, or from a type that
+the reading has built, by a role `built:N` (`newBuiltN`), and that the binders `known` do not have
+yet: each in the scope of `known` and of those before it, the innermost first
+(`\mathrm{Kar}(\mathrm{Kar}(C))` after `\mathrm{Kar}(C)`). -/
+def ensureBuiltsN (ms : List MT) (known : List BindInfo) : M (List BindInfo) := do
+  let nms ← Elab.builtNames
+  let nodes := ms.flatMap (builtAppNodes nms 32)
+  if nodes.isEmpty then return []
+  let mut out : List BindInfo := []
+  for m in nodes do
+    let .app (.id nm) _ := m | continue
+    let sc : Scope := ((known ++ out).map fun (b : BindInfo) => (b.name, b.ty)).reverse
+    -- (one letter of a category, or of an object of one: `ensureBuilts` has bound it)
+    let st0 ← get
+    let one ← Elab.builtTerm sc m
+    let b? ← if one.isSome then pure none else Elab.builtArgs (Elab.term 100000) sc none m
+    set st0
+    let some b := b? | continue
+    -- (the objects are variables of `known`, whose places are those of the scope)
+    if b.objs.any fun o => (Elab.lookupLocal sc o.1).isNone then continue
+    if (← Elab.builtInN sc nm b).isNone then
+      if let some bi ← newBuiltN nm b then out := out ++ [bi]
+  pure out
+
 /-- Whether the letters of the formulas among the tokens contain the letters of the name `nm` in a
 row (`Arr` of `$\mathrm{Arr}(C)$`): a cheap test before the formulas are parsed. -/
 def lettersIn (nm : Codes) (toks : List PTok) : Bool :=
@@ -7498,6 +7564,8 @@ def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
         (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
     let new ← ensureBuilts ms (← get).envBinders
     if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
+    let new ← ensureBuiltsN ms (← get).envBinders
+    if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
   if !(toks.any fun (p : PTok) => p.tok == .cmd w!"times") then return
   let fs := Notation.formulas (toks.length + 1) toks []
   -- (also the domain of a list of variables, `$p,q\in X\times Y$`)
@@ -7604,6 +7672,7 @@ def binderInfosRaw (b : Bind) (before : List BindInfo := []) : M (List BindInfo)
         out := out ++ (← ensureFunctorCats [d] (before ++ out))
         out := out ++ (← ensureSlices [d] (before ++ out))
         out := out ++ (← ensureBuilts [d] (before ++ out))
+        out := out ++ (← ensureBuiltsN [d] (before ++ out))
         out := out ++ (← ensureProducts [d] (before ++ out))
         out := out ++ (← everyAfter (before ++ out) vs d)
       -- `For every $x\in A$ with $φ$`: a condition on the variables bound before it,
@@ -7820,7 +7889,10 @@ def usedBinders (bs : List BindInfo) (used0 : List Codes) (inh : Ty → Bool) (o
   -- with $\operatorname{char}(K)=p>0$` says what `p` is; not the binder that a claim opened,
   -- `For every $y\ge0$ with $h(y)=1$, …`, which a later sentence has only where it names `y`)
   let mentions (j i : Nat) : Bool := match bs[j]? with
-    | some b => !opening.contains b && b.pred.any fun p => Tm.subst (.num 0) (j - i) p != Tm.subst (.num 1) (j - i) p
+    -- (what a type that the vocabulary builds from objects, `$\mathrm{Comma}(F,G)$`, is built from says
+    -- nothing about them: there always is such a type, and a claim has it where it names it)
+    | some b => !opening.contains b && !((match b.ty with | .kind _ => true | _ => false) && (w!"\\@B").isPrefixOf b.name) &&
+      b.pred.any fun p => Tm.subst (.num 0) (j - i) p != Tm.subst (.num 1) (j - i) p
     | none => false
   let step (u : List Codes) : List Codes :=
     u ++ ((bs.zipIdx.filter fun (b, j) => !u.contains b.name &&
@@ -7917,6 +7989,7 @@ def bindersInfos (binds : List Bind) (before : List BindInfo := []) : M (List Bi
     out := out ++ (← ensureFunctorCats maths (before ++ out))
     out := out ++ (← ensureSlices maths (before ++ out))
     out := out ++ (← ensureBuilts maths (before ++ out))
+    out := out ++ (← ensureBuiltsN maths (before ++ out))
     out := out ++ (← ensureProducts maths (before ++ out))
     match b with
     | .every vs d =>

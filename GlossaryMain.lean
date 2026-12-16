@@ -306,7 +306,9 @@ def modelsFile : List String :=
                 if x.args == [.par 1] then
                   some (" ".intercalate ((x.needs.filterMap fun h => (V.tycons[h]?).map fun z =>
                     "[" ++ Codes.toString z.lean ++ " " ++ y ++ "]") ++ ["[" ++ Codes.toString x.lean ++ " β " ++ y ++ "]"]))
-                else none) ++ " ")
+                -- (no class over the first is asked: the three are categories, `RDCommaOf β γ α3 α`)
+                else if c.argNeeds.any fun h => (V.tycons[h]?).any fun z => z.args == [.par 1] then none
+                else some ("[" ++ Codes.toString x.lean ++ " " ++ y ++ "]")) ++ " ")
         else ""
       -- (what it needs, with what that needs: `Module.Finite β α` needs `Module β α`, which
       -- needs `AddCommGroup α`)

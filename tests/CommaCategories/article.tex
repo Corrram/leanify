@@ -1,0 +1,45 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Categories that the vocabulary builds from several categories, from functors and objects of
+% them, or from a category that it has built. The letters of the types are the same in every
+% result: so the kernel's audit stays small.
+
+\section{Built from two categories}
+
+\begin{lemma}\label{join}
+Let $C$ and $D$ be categories. The left inclusion of $\mathrm{Join}(C,D)$ is fully faithful. The right inclusion of $\mathrm{Join}(C,D)$ is fully faithful.
+\end{lemma}
+
+\section{Built from functors and objects}
+
+\begin{lemma}\label{arrows}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$. The projection of $\mathrm{StructuredArrow}(X,F)$ is faithful and conservative. The projection of $\mathrm{CostructuredArrow}(F,X)$ is faithful and conservative.
+\end{lemma}
+
+\begin{lemma}\label{final}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$. If $F$ is final, then $\mathrm{StructuredArrow}(X,F)$ is connected.
+\end{lemma}
+
+\begin{lemma}\label{comma}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be functors, let $X,Y\in\mathrm{Comma}(F,G)$ and let $f\colon X\to Y$ be a morphism. Let $P$ be a functor from $\mathrm{Comma}(F,G)$ to $C$. If $f$ is an isomorphism, then $P(f)$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{objects}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be functors and let $X,Y\in\mathrm{Comma}(F,G)$. If $X=Y$, then the left object of $X$ is equal to the left object of $Y$. If $X=Y$, then the right object of $X$ is equal to the right object of $Y$.
+\end{lemma}
+
+\begin{lemma}\label{limits}
+Let $C$ and $D$ be categories with finite limits, and let $F\colon C\to D$ and $G\colon C\to D$ be functors. If $G$ preserves finite limits, then $\mathrm{Comma}(F,G)$ has finite limits.
+\end{lemma}
+
+\section{Built from a category that is built}
+
+\begin{lemma}\label{twice}
+Let $C$ be a category. The canonical functor from $\mathrm{Kar}(C)$ to $\mathrm{Kar}(\mathrm{Kar}(C))$ is an equivalence of categories.
+\end{lemma}
+
+\end{document}

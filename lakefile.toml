@@ -913,6 +913,14 @@ srcDir = "tests"
 globs = ["ConcreteCategories.+"]
 
 [[lean_lib]]
+# A test article: categories that the vocabulary builds from several arguments (comma categories,
+# joins) or from a category that it has built (`Kar(Kar(C))`), with their Lean statements
+# compared with the ones written by hand.
+name = "CommaCategories"
+srcDir = "tests"
+globs = ["CommaCategories.+"]
+
+[[lean_lib]]
 # A test article: exponents, roots and factorials of brackets (`x(y+1)^2`, `(x(y+1))^2`,
 # `\sqrt{x(y+1)}`, `n(n+1)!`), for numbers and for elements of a type.
 name = "BracketPowers"

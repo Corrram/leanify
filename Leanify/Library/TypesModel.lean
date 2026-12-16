@@ -1,3 +1,5 @@
+import Mathlib.CategoryTheory.Comma.StructuredArrow.Basic
+import Mathlib.CategoryTheory.Join.Basic
 import Mathlib.Topology.Category.Stonean.Basic
 import Mathlib.Topology.Category.LightProfinite.Basic
 import Mathlib.Topology.Category.Profinite.Basic
@@ -13546,5 +13548,96 @@ noncomputable abbrev RDForgetStoneanToCompHausOf (_ : Set RDStoneanOf) (_ : Set 
 /-- RD: the forgetful functor from `Stonean` to `Profinite` (Mathlib `Stonean.toProfinite`). -/
 noncomputable abbrev RDForgetStoneanToProfiniteOf (_ : Set RDStoneanOf) (_ : Set RDProfiniteOf) : UFunctorOf RDStoneanOf RDProfiniteOf :=
   (Stonean.toProfinite : CategoryTheory.Functor Stonean.{0} Profinite.{0})
+
+/-! Types that the reading builds from several types or objects (`Doc.newBuiltN`): comma categories, categories of
+arrows from or to an object, joins. Each class has the functors, or the object, that the type is built from, and functors to and from
+Mathlib's type; the constant of the role says that they are those of the formula and that the two functors are inverse to each other. -/
+
+/-- A small category `O` that is the comma category of two functors `left : A ⥤ C` and `right : B ⥤ C`, given by functors to and from
+Mathlib's `CategoryTheory.Comma left right`. The reading binds `\mathrm{Comma}(F,G)` as a type of the article with this class, and the
+translator states it as `Comma F G` itself (`rdcomma_built`), where the functors are identities. -/
+class RDCommaOf (A B C : Type) [SmallCategory A] [SmallCategory B] [SmallCategory C] (O : Type) [SmallCategory O] where
+  left : UFunctorOf A C
+  right : UFunctorOf B C
+  toM : CategoryTheory.Functor O (CategoryTheory.Comma left right)
+  ofM : CategoryTheory.Functor (CategoryTheory.Comma left right) O
+/-- The category of the morphisms `base ⟶ functor.obj Y`, for an object `base` of `D` and a functor from `C` to `D` (Mathlib's
+`StructuredArrow base functor`), as `RDCommaOf`. -/
+class RDStructuredArrowOf (C D : Type) [SmallCategory C] [SmallCategory D] (O : Type) [SmallCategory O] where
+  base : D
+  functor : UFunctorOf C D
+  toM : CategoryTheory.Functor O (CategoryTheory.StructuredArrow base functor)
+  ofM : CategoryTheory.Functor (CategoryTheory.StructuredArrow base functor) O
+/-- The category of the morphisms `functor.obj Y ⟶ base` (Mathlib's `CostructuredArrow functor base`), as `RDStructuredArrowOf`. -/
+class RDCostructuredArrowOf (C D : Type) [SmallCategory C] [SmallCategory D] (O : Type) [SmallCategory O] where
+  base : D
+  functor : UFunctorOf C D
+  toM : CategoryTheory.Functor O (CategoryTheory.CostructuredArrow functor base)
+  ofM : CategoryTheory.Functor (CategoryTheory.CostructuredArrow functor base) O
+/-- A small category `O` that is the join of two categories (Mathlib's `CategoryTheory.Join C D`). -/
+class RDJoinOf (C D : Type) [SmallCategory C] [SmallCategory D] (O : Type) [SmallCategory O] where
+  toM : CategoryTheory.Functor O (CategoryTheory.Join C D)
+  ofM : CategoryTheory.Functor (CategoryTheory.Join C D) O
+instance RDSmallComma {A B C : Type} [SmallCategory A] [SmallCategory B] [SmallCategory C] (F : UFunctorOf A C) (G : UFunctorOf B C) :
+    SmallCategory (CategoryTheory.Comma F G) where
+  toCategory := inferInstance
+instance RDSmallStructuredArrow {C D : Type} [SmallCategory C] [SmallCategory D] (X : D) (F : UFunctorOf C D) :
+    SmallCategory (CategoryTheory.StructuredArrow X F) where
+  toCategory := inferInstance
+instance RDSmallCostructuredArrow {C D : Type} [SmallCategory C] [SmallCategory D] (F : UFunctorOf C D) (X : D) :
+    SmallCategory (CategoryTheory.CostructuredArrow F X) where
+  toCategory := inferInstance
+instance RDSmallJoin {C D : Type} [SmallCategory C] [SmallCategory D] : SmallCategory (CategoryTheory.Join C D) where
+  toCategory := inferInstance
+@[reducible] instance RDCommaOf.instM {A B C : Type} [SmallCategory A] [SmallCategory B] [SmallCategory C] (F : UFunctorOf A C) (G : UFunctorOf B C) :
+    RDCommaOf A B C (CategoryTheory.Comma F G) := ⟨F, G, CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+@[reducible] instance RDStructuredArrowOf.instM {C D : Type} [SmallCategory C] [SmallCategory D] (X : D) (F : UFunctorOf C D) :
+    RDStructuredArrowOf C D (CategoryTheory.StructuredArrow X F) := ⟨X, F, CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+@[reducible] instance RDCostructuredArrowOf.instM {C D : Type} [SmallCategory C] [SmallCategory D] (F : UFunctorOf C D) (X : D) :
+    RDCostructuredArrowOf C D (CategoryTheory.CostructuredArrow F X) := ⟨X, F, CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+@[reducible] instance RDJoinOf.instM (C D : Type) [SmallCategory C] [SmallCategory D] : RDJoinOf C D (CategoryTheory.Join C D) :=
+  ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+/-- The type `O` is the comma category of `F` and `G`. -/
+abbrev RDIsCommaOf (O A B C : Type) [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (F : UFunctorOf A C) (G : UFunctorOf B C) : Prop :=
+  RDCommaOf.left B O = F ∧ RDCommaOf.right A O = G ∧ CategoryTheory.Functor.comp (RDCommaOf.ofM (A := A) (B := B) (C := C) (O := O)) RDCommaOf.toM = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)) RDCommaOf.ofM = CategoryTheory.Functor.id _
+/-- The type `O` is the category of the morphisms from `X` to the values of `F`. -/
+abbrev RDIsStructuredArrowOf (O C D : Type) [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDStructuredArrowOf C D O] (X : D) (F : UFunctorOf C D) : Prop :=
+  RDStructuredArrowOf.base C O = X ∧ RDStructuredArrowOf.functor O = F ∧ CategoryTheory.Functor.comp (RDStructuredArrowOf.ofM (C := C) (D := D) (O := O)) RDStructuredArrowOf.toM = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (RDStructuredArrowOf.toM (C := C) (D := D) (O := O)) RDStructuredArrowOf.ofM = CategoryTheory.Functor.id _
+/-- The type `O` is the category of the morphisms from the values of `F` to `X`. -/
+abbrev RDIsCostructuredArrowOf (O C D : Type) [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDCostructuredArrowOf C D O] (F : UFunctorOf C D) (X : D) : Prop :=
+  RDCostructuredArrowOf.base C O = X ∧ RDCostructuredArrowOf.functor O = F ∧ CategoryTheory.Functor.comp (RDCostructuredArrowOf.ofM (C := C) (D := D) (O := O)) RDCostructuredArrowOf.toM = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (RDCostructuredArrowOf.toM (C := C) (D := D) (O := O)) RDCostructuredArrowOf.ofM = CategoryTheory.Functor.id _
+/-- The type `O` is the join of `C` and `D`. -/
+abbrev RDIsJoinOf (O C D : Type) [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDJoinOf C D O] : Prop :=
+  CategoryTheory.Functor.comp (RDJoinOf.ofM (C := C) (D := D) (O := O)) RDJoinOf.toM = CategoryTheory.Functor.id _ ∧
+    CategoryTheory.Functor.comp (RDJoinOf.toM (C := C) (D := D) (O := O)) RDJoinOf.ofM = CategoryTheory.Functor.id _
+theorem rdcomma_built {A B C : Type} [SmallCategory A] [SmallCategory B] [SmallCategory C] (F : UFunctorOf A C) (G : UFunctorOf B C) :
+    RDIsCommaOf (CategoryTheory.Comma F G) A B C F G := ⟨rfl, rfl, rfl, rfl⟩
+theorem rdstructuredarrow_built {C D : Type} [SmallCategory C] [SmallCategory D] (X : D) (F : UFunctorOf C D) :
+    RDIsStructuredArrowOf (CategoryTheory.StructuredArrow X F) C D X F := ⟨rfl, rfl, rfl, rfl⟩
+theorem rdcostructuredarrow_built {C D : Type} [SmallCategory C] [SmallCategory D] (F : UFunctorOf C D) (X : D) :
+    RDIsCostructuredArrowOf (CategoryTheory.CostructuredArrow F X) C D F X := ⟨rfl, rfl, rfl, rfl⟩
+theorem rdjoin_built (C D : Type) [SmallCategory C] [SmallCategory D] : RDIsJoinOf (CategoryTheory.Join C D) C D := ⟨rfl, rfl⟩
+abbrev RDCommaFstOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (_ : Set O) : UFunctorOf O A :=
+  CategoryTheory.Functor.comp (RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)) (CategoryTheory.Comma.fst _ _)
+abbrev RDCommaSndOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (_ : Set O) : UFunctorOf O B :=
+  CategoryTheory.Functor.comp (RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)) (CategoryTheory.Comma.snd _ _)
+abbrev RDCommaLeftOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (X : O) : A :=
+  ((RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)).obj X).left
+abbrev RDCommaRightOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (X : O) : B :=
+  ((RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)).obj X).right
+abbrev RDCommaHomOf {O A B C : Type} [SmallCategory O] [SmallCategory A] [SmallCategory B] [SmallCategory C] [RDCommaOf A B C O] (X : O) :
+    (RDCommaOf.left (A := A) (C := C) B O).obj (RDCommaLeftOf (A := A) (B := B) (C := C) X) ⟶ (RDCommaOf.right (B := B) (C := C) A O).obj (RDCommaRightOf (A := A) (B := B) (C := C) X) :=
+  ((RDCommaOf.toM (A := A) (B := B) (C := C) (O := O)).obj X).hom
+abbrev RDStructuredProjOf {O C D : Type} [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDStructuredArrowOf C D O] (_ : Set O) : UFunctorOf O C :=
+  CategoryTheory.Functor.comp (RDStructuredArrowOf.toM (C := C) (D := D) (O := O)) (CategoryTheory.StructuredArrow.proj _ _)
+abbrev RDCostructuredProjOf {O C D : Type} [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDCostructuredArrowOf C D O] (_ : Set O) : UFunctorOf O C :=
+  CategoryTheory.Functor.comp (RDCostructuredArrowOf.toM (C := C) (D := D) (O := O)) (CategoryTheory.CostructuredArrow.proj _ _)
+abbrev RDJoinLeftOf {O C D : Type} [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDJoinOf C D O] (_ : Set O) : UFunctorOf C O :=
+  CategoryTheory.Functor.comp (CategoryTheory.Join.inclLeft C D) (RDJoinOf.ofM (C := C) (D := D) (O := O))
+abbrev RDJoinRightOf {O C D : Type} [SmallCategory O] [SmallCategory C] [SmallCategory D] [RDJoinOf C D O] (_ : Set O) : UFunctorOf D O :=
+  CategoryTheory.Functor.comp (CategoryTheory.Join.inclRight C D) (RDJoinOf.ofM (C := C) (D := D) (O := O))
 
 end Leanify.Types

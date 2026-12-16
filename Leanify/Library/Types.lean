@@ -5228,6 +5228,11 @@ def classesJD21 : List TyCon := [
   { name := w!"discrete category", lean := w!"Leanify.Types.JDDiscOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [] },  -- K0 + 330
   { name := w!"free monoidal category", lean := w!"Leanify.Types.JDFreeMonCatOf", args := [.par 1], needs := [SegA4.K0 + 3], argNeeds := [] },  -- K0 + 331
   { name := w!"gluing datum", lean := w!"Leanify.Types.JDGlueDataOf", needs := [SegA4.K0 + 3] }]  -- K0 + 332
+def classesRD21 : List TyCon := [
+  { name := w!"comma category", lean := w!"Leanify.Types.RDCommaOf", args := [.par 1, .par 2, .par 3], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 340
+  { name := w!"category of arrows from an object", lean := w!"Leanify.Types.RDStructuredArrowOf", args := [.par 1, .par 2], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 341
+  { name := w!"category of arrows to an object", lean := w!"Leanify.Types.RDCostructuredArrowOf", args := [.par 1, .par 2], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] },  -- K0 + 342
+  { name := w!"join of two categories", lean := w!"Leanify.Types.RDJoinOf", args := [.par 1, .par 2], needs := [SegA4.K0 + 3], argNeeds := [SegA4.K0 + 3] }]  -- K0 + 343
 def classesRD11 : List TyCon := [
   { name := w!"a compact Hausdorff space as an object of a category", lean := w!"Leanify.Types.RDCompHausOf" },  -- K0 + 333
   { name := w!"a profinite space as an object of a category", lean := w!"Leanify.Types.RDProfiniteOf" },  -- K0 + 334
@@ -5560,6 +5565,7 @@ def classes : List TyCon := [
   ++ classesJA21
   ++ classesJD21
   ++ classesRD11
+  ++ classesRD21
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ .prop, w!"\\operatorname{Reachable}", w!"Leanify.Types.QuiverReachableOf", [cls (K0 + 1)]),  -- C0 + 0
@@ -10553,7 +10559,20 @@ def table52 : List (Ty × Codes × Codes × List Ty) := [
   (((.tcon (K0 + 335)) ⟶ .prop) ⟶ ((.tcon (K0 + 334)) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.tcon (K0 + 335))) (.tcon (K0 + 334))), w!"\\operatorname{ForgetLightProfiniteProfinite}", w!"Leanify.Types.RDForgetLightProfiniteToProfiniteOf", []),  -- C0 + 4923
   (((.tcon (K0 + 336)) ⟶ .prop) ⟶ ((.tcon (K0 + 333)) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.tcon (K0 + 336))) (.tcon (K0 + 333))), w!"\\operatorname{ForgetStoneanCompHaus}", w!"Leanify.Types.RDForgetStoneanToCompHausOf", []),  -- C0 + 4924
   (((.tcon (K0 + 336)) ⟶ .prop) ⟶ ((.tcon (K0 + 334)) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.tcon (K0 + 336))) (.tcon (K0 + 334))), w!"\\operatorname{ForgetStoneanProfinite}", w!"Leanify.Types.RDForgetStoneanToProfiniteOf", [])]  -- C0 + 4925
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28 ++ table29 ++ table30 ++ table31 ++ table32 ++ table33 ++ table34 ++ table35 ++ table36 ++ table37 ++ table38 ++ table39 ++ table40 ++ table41 ++ table42 ++ table43 ++ table44 ++ table45 ++ table46 ++ table47 ++ table48 ++ table49 ++ table50 ++ table51 ++ table52
+def table53 : List (Ty × Codes × Codes × List Ty) := [
+  ((.tapp (.tapp (.tcon (K0 + 146)) (.par 1)) (.par 3)) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 2)) (.par 3)) ⟶ .prop, w!"\\operatorname{RDIsComma}", w!"Leanify.Types.RDIsCommaOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 3) (.par 3), .tapp (.tapp (.tapp (.tapp (.tcon (K0 + 340)) (.par 1)) (.par 2)) (.par 3)) (.par 0)]),  -- C0 + 4926
+  ((.par 2) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 1)) (.par 2)) ⟶ .prop, w!"\\operatorname{RDIsStructuredArrow}", w!"Leanify.Types.RDIsStructuredArrowOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 341)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 4927
+  ((.tapp (.tapp (.tcon (K0 + 146)) (.par 1)) (.par 2)) ⟶ (.par 2) ⟶ .prop, w!"\\operatorname{RDIsCostructuredArrow}", w!"Leanify.Types.RDIsCostructuredArrowOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 342)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 4928
+  (.prop, w!"\\operatorname{RDIsJoin}", w!"Leanify.Types.RDIsJoinOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 343)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 4929
+  (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), w!"\\operatorname{CommaFst}", w!"Leanify.Types.RDCommaFstOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 3) (.par 3), .tapp (.tapp (.tapp (.tapp (.tcon (K0 + 340)) (.par 1)) (.par 2)) (.par 3)) (.par 0)]),  -- C0 + 4930
+  (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 2)), w!"\\operatorname{CommaSnd}", w!"Leanify.Types.RDCommaSndOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 3) (.par 3), .tapp (.tapp (.tapp (.tapp (.tcon (K0 + 340)) (.par 1)) (.par 2)) (.par 3)) (.par 0)]),  -- C0 + 4931
+  ((.par 0) ⟶ (.par 1), w!"\\operatorname{left}", w!"Leanify.Types.RDCommaLeftOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 3) (.par 3), .tapp (.tapp (.tapp (.tapp (.tcon (K0 + 340)) (.par 1)) (.par 2)) (.par 3)) (.par 0)]),  -- C0 + 4932
+  ((.par 0) ⟶ (.par 2), w!"\\operatorname{right}", w!"Leanify.Types.RDCommaRightOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), cls (SegA4.K0 + 3) (.par 3), .tapp (.tapp (.tapp (.tapp (.tcon (K0 + 340)) (.par 1)) (.par 2)) (.par 3)) (.par 0)]),  -- C0 + 4933
+  (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), w!"\\operatorname{proj}", w!"Leanify.Types.RDStructuredProjOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 341)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 4934
+  (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), w!"\\operatorname{proj}", w!"Leanify.Types.RDCostructuredProjOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 342)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 4935
+  (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 1)) (.par 0)), w!"\\operatorname{inclLeft}", w!"Leanify.Types.RDJoinLeftOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 343)) (.par 1)) (.par 2)) (.par 0)]),  -- C0 + 4936
+  (((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 2)) (.par 0)), w!"\\operatorname{inclRight}", w!"Leanify.Types.RDJoinRightOf", [cls (SegA4.K0 + 3) (.par 0), cls (SegA4.K0 + 3) (.par 1), cls (SegA4.K0 + 3) (.par 2), .tapp (.tapp (.tapp (.tcon (K0 + 343)) (.par 1)) (.par 2)) (.par 0)])]  -- C0 + 4937
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28 ++ table29 ++ table30 ++ table31 ++ table32 ++ table33 ++ table34 ++ table35 ++ table36 ++ table37 ++ table38 ++ table39 ++ table40 ++ table41 ++ table42 ++ table43 ++ table44 ++ table45 ++ table46 ++ table47 ++ table48 ++ table49 ++ table50 ++ table51 ++ table52 ++ table53
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
@@ -11230,6 +11249,10 @@ def productStructures : List (Nat × Codes) := [
 -- (`opposite`, the statement that a type is one; `op`, `unop`, `hom op`, `hom unop`, `functor op`,
 -- its maps: `Doc.newOpposite`, `Elab.oppositeTerm`)
 def roles : List (Nat × Codes) := [
+  (C0 + 4926, w!"built:Comma"),
+  (C0 + 4927, w!"built:StructuredArrow"),
+  (C0 + 4928, w!"built:CostructuredArrow"),
+  (C0 + 4929, w!"built:Join"),
   (C0 + 4702, w!"built:Center"),
   (C0 + 4703, w!"built:Disc"),
   (C0 + 4704, w!"built:FreeMonCat"),
@@ -11367,6 +11390,10 @@ def roles : List (Nat × Codes) := [
 -- «SegA: built» the theorems of the model that say what a type that the reading builds is, of
 -- Mathlib's type (`Vocab.constBuilt`: `Translate.builtOpposite`)
 def builtThms : List (Nat × Codes) := [
+  (C0 + 4926, w!"Leanify.Types.rdcomma_built"),
+  (C0 + 4927, w!"Leanify.Types.rdstructuredarrow_built"),
+  (C0 + 4928, w!"Leanify.Types.rdcostructuredarrow_built"),
+  (C0 + 4929, w!"Leanify.Types.rdjoin_built"),
   (C0 + 4702, w!"Leanify.Types.jdcenter_built"),
   (C0 + 4703, w!"Leanify.Types.jddisc_built"),
   (C0 + 4704, w!"Leanify.Types.jdfreemoncat_built"),
@@ -21850,6 +21877,23 @@ def notionsJE21 : List Notion := [
     doc := "the simplex of dimension `0` of the nerve of the walking isomorphism that is the target of the isomorphism (Mathlib `SSet.coherentIso.x₁`)" },
   { name := phrase!"opposite simplicial set of $v$", ty := ((.tcon (K0 + 170))) ⟶ ((.tcon (K0 + 170))), value := close <| lamT ((.tcon (K0 + 170))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4813) [])) x0),
     doc := "of a simplicial set `X`: the simplicial set with the same simplices and the vertices of each of them in the reverse order (Mathlib `X.op`)" }]
+def notionsRD21 : List Notion := [
+  { name := phrase!"first projection of $v$", ty := ((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), value := .constAt (C0 + 4930) [.par 0, .par 1, .par 2, .par 3],
+    doc := "of the comma category `Comma(F,G)` of two functors `F : A → C` and `G : B → C` (its objects are the morphisms `F(a) → G(b)`): the functor to `A` that takes the morphism to `a` (Mathlib `CategoryTheory.Comma.fst F G`)" },
+  { name := phrase!"second projection of $v$", ty := ((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 2)), value := .constAt (C0 + 4931) [.par 0, .par 1, .par 2, .par 3],
+    doc := "of the comma category `Comma(F,G)` of two functors `F : A → C` and `G : B → C` (its objects are the morphisms `F(a) → G(b)`): the functor to `B` that takes the morphism to `b` (Mathlib `CategoryTheory.Comma.snd F G`)" },
+  { name := phrase!"left object of $v$", ty := (.par 0) ⟶ (.par 1), value := .constAt (C0 + 4932) [.par 0, .par 1, .par 2, .par 3],
+    doc := "of an object of the comma category `Comma(F,G)` of two functors `F : A → C` and `G : B → C`, a morphism `F(a) → G(b)`: the object `a` of `A` (Mathlib `Comma.left`)" },
+  { name := phrase!"right object of $v$", ty := (.par 0) ⟶ (.par 2), value := .constAt (C0 + 4933) [.par 0, .par 1, .par 2, .par 3],
+    doc := "of an object of the comma category `Comma(F,G)` of two functors `F : A → C` and `G : B → C`, a morphism `F(a) → G(b)`: the object `b` of `B` (Mathlib `Comma.right`)" },
+  { name := phrase!"projection of $v$", ty := ((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), value := .constAt (C0 + 4934) [.par 0, .par 1, .par 2],
+    doc := "of the category of the morphisms from an object to the values of a functor `F : C → D` (`StructuredArrow(X,F)`): the functor to `C` that takes the morphism `X → F(c)` to `c` (Mathlib `CategoryTheory.StructuredArrow.proj X F`)" },
+  { name := phrase!"projection of $v$", ty := ((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 0)) (.par 1)), value := .constAt (C0 + 4935) [.par 0, .par 1, .par 2],
+    doc := "of the category of the morphisms from the values of a functor `F : C → D` to an object (`CostructuredArrow(F,X)`): the functor to `C` that takes the morphism `F(c) → X` to `c` (Mathlib `CategoryTheory.CostructuredArrow.proj F X`)" },
+  { name := phrase!"left inclusion of $v$", ty := ((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 1)) (.par 0)), value := .constAt (C0 + 4936) [.par 0, .par 1, .par 2],
+    doc := "of the join `Join(C,D)` of two categories (the objects of both, the morphisms of both and one morphism from each object of `C` to each object of `D`): the functor from `C` to it (Mathlib `CategoryTheory.Join.inclLeft C D`)" },
+  { name := phrase!"right inclusion of $v$", ty := ((.par 0) ⟶ .prop) ⟶ (.tapp (.tapp (.tcon (K0 + 146)) (.par 2)) (.par 0)), value := .constAt (C0 + 4937) [.par 0, .par 1, .par 2],
+    doc := "of the join `Join(C,D)` of two categories (the objects of both, the morphisms of both and one morphism from each object of `C` to each object of `D`): the functor from `D` to it (Mathlib `CategoryTheory.Join.inclRight C D`)" }]
 def notionsRD11 : List Notion := [
   { name := phrase!"object of the category of compact Hausdorff spaces given by $v$", ty := (SP) ⟶ (.tcon (K0 + 333)), value := .constAt (C0 + 4888) [P],
     doc := "of a topological space with these properties, named as the whole set of its points: the space as an object of the category of compact Hausdorff spaces (Mathlib `CompHaus.of X`)" },
@@ -22928,7 +22972,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31 ++ notionsFM11 ++ notionsMO11 ++ notionsVD11 ++ notionsVA11 ++ notionsQA11 ++ notionsQA12 ++ notionsQC11 ++ notionsQC12 ++ notionsQT11 ++ notionsJD11 ++ notionsJB11 ++ notionsJB12 ++ notionsJA11 ++ notionsJA12 ++ notionsJC11 ++ notionsJC12 ++ notionsJE11 ++ notionsJE12 ++ notionsJF11 ++ notionsJA21 ++ notionsJB21 ++ notionsJC21 ++ notionsJD21 ++ notionsJE21 ++ notionsJF21 ++ notionsRD11
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31 ++ notionsFM11 ++ notionsMO11 ++ notionsVD11 ++ notionsVA11 ++ notionsQA11 ++ notionsQA12 ++ notionsQC11 ++ notionsQC12 ++ notionsQT11 ++ notionsJD11 ++ notionsJB11 ++ notionsJB12 ++ notionsJA11 ++ notionsJA12 ++ notionsJC11 ++ notionsJC12 ++ notionsJE11 ++ notionsJE12 ++ notionsJF11 ++ notionsJA21 ++ notionsJB21 ++ notionsJC21 ++ notionsJD21 ++ notionsJE21 ++ notionsJF21 ++ notionsRD11 ++ notionsRD21
 def methodsQC11 : List Method := [
   { ty := (.tapp (.tcon (K0 + 205)) .real), op := .add, const := C0 + 3062, doc := "`\\kappa+\\lambda` of two cardinals: the cardinal of the disjoint union (Mathlib `κ + μ`)" },
   { ty := (.tapp (.tcon (K0 + 205)) .real), op := .mul, const := C0 + 3063, doc := "`\\kappa\\lambda` of two cardinals: the cardinal of the product (Mathlib `κ * μ`)" },

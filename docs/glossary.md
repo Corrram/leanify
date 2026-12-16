@@ -4863,6 +4863,10 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | built class | `Leanify.Types.RDCompHausCocomplete` |  |
 | built class | `Leanify.Types.RDProfiniteComplete` |  |
 | built class | `Leanify.Types.RDProfiniteCocomplete` |  |
+| built:Comma | `Leanify.Types.RDIsCommaOf` | `Leanify.Types.rdcomma_built` |
+| built:StructuredArrow | `Leanify.Types.RDIsStructuredArrowOf` | `Leanify.Types.rdstructuredarrow_built` |
+| built:CostructuredArrow | `Leanify.Types.RDIsCostructuredArrowOf` | `Leanify.Types.rdcostructuredarrow_built` |
+| built:Join | `Leanify.Types.RDIsJoinOf` | `Leanify.Types.rdjoin_built` |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -10362,6 +10366,14 @@ maps `α → β`, between two such types (or from one into the numbers):
 | forgetful functor from $a$ to $b$ | (Leanify.Types.RDLightProfiniteOf → Prop) → (Leanify.Types.RDProfiniteOf → Prop) → Leanify.Types.UFunctorOf Leanify.Types.RDLightProfiniteOf Leanify.Types.RDProfiniteOf | from the category of light profinite spaces to the category of profinite spaces: the functor that forgets the structure, or the properties, that the second does not have (Mathlib `lightToProfinite`) |
 | forgetful functor from $a$ to $b$ | (Leanify.Types.RDStoneanOf → Prop) → (Leanify.Types.RDCompHausOf → Prop) → Leanify.Types.UFunctorOf Leanify.Types.RDStoneanOf Leanify.Types.RDCompHausOf | from the category of extremally disconnected compact Hausdorff spaces to the category of compact Hausdorff spaces: the functor that forgets the structure, or the properties, that the second does not have (Mathlib `Stonean.toCompHaus`) |
 | forgetful functor from $a$ to $b$ | (Leanify.Types.RDStoneanOf → Prop) → (Leanify.Types.RDProfiniteOf → Prop) → Leanify.Types.UFunctorOf Leanify.Types.RDStoneanOf Leanify.Types.RDProfiniteOf | from the category of extremally disconnected compact Hausdorff spaces to the category of profinite spaces: the functor that forgets the structure, or the properties, that the second does not have (Mathlib `Stonean.toProfinite`) |
+| first projection of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of the comma category `Comma(F,G)` of two functors `F : A → C` and `G : B → C` (its objects are the morphisms `F(a) → G(b)`): the functor to `A` that takes the morphism to `a` (Mathlib `CategoryTheory.Comma.fst F G`) |
+| second projection of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α γ | of the comma category `Comma(F,G)` of two functors `F : A → C` and `G : B → C` (its objects are the morphisms `F(a) → G(b)`): the functor to `B` that takes the morphism to `b` (Mathlib `CategoryTheory.Comma.snd F G`) |
+| left object of $a$ | α → β | of an object of the comma category `Comma(F,G)` of two functors `F : A → C` and `G : B → C`, a morphism `F(a) → G(b)`: the object `a` of `A` (Mathlib `Comma.left`) |
+| right object of $a$ | α → γ | of an object of the comma category `Comma(F,G)` of two functors `F : A → C` and `G : B → C`, a morphism `F(a) → G(b)`: the object `b` of `B` (Mathlib `Comma.right`) |
+| projection of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of the category of the morphisms from an object to the values of a functor `F : C → D` (`StructuredArrow(X,F)`): the functor to `C` that takes the morphism `X → F(c)` to `c` (Mathlib `CategoryTheory.StructuredArrow.proj X F`) |
+| projection of $a$ | (α → Prop) → Leanify.Types.UFunctorOf α β | of the category of the morphisms from the values of a functor `F : C → D` to an object (`CostructuredArrow(F,X)`): the functor to `C` that takes the morphism `F(c) → X` to `c` (Mathlib `CategoryTheory.CostructuredArrow.proj F X`) |
+| left inclusion of $a$ | (α → Prop) → Leanify.Types.UFunctorOf β α | of the join `Join(C,D)` of two categories (the objects of both, the morphisms of both and one morphism from each object of `C` to each object of `D`): the functor from `C` to it (Mathlib `CategoryTheory.Join.inclLeft C D`) |
+| right inclusion of $a$ | (α → Prop) → Leanify.Types.UFunctorOf γ α | of the join `Join(C,D)` of two categories (the objects of both, the morphisms of both and one morphism from each object of `C` to each object of `D`): the functor from `D` to it (Mathlib `CategoryTheory.Join.inclRight C D`) |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -11691,6 +11703,10 @@ maps `α → β`, between two such types (or from one into the numbers):
 | complete category | `Leanify.Types.RDCompleteOf` | `CategoryTheory.Limits.HasLimits`, `CategoryTheory.Limits.HasFiniteLimits`, `CategoryTheory.Limits.HasPullbacks`, `CategoryTheory.Limits.HasTerminal`, `CategoryTheory.Limits.HasFiniteProducts`, `CategoryTheory.Limits.HasEqualizers`, `CategoryTheory.Limits.HasBinaryProducts`, `CategoryTheory.Limits.HasCountableProducts`, `CategoryTheory.Limits.HasCountableLimits` |  |
 | cocomplete category | `Leanify.Types.RDCocompleteOf` | `CategoryTheory.Limits.HasColimits`, `CategoryTheory.Limits.HasFiniteColimits`, `CategoryTheory.Limits.HasPushouts`, `CategoryTheory.Limits.HasInitial`, `CategoryTheory.Limits.HasFiniteCoproducts`, `CategoryTheory.Limits.HasCoequalizers`, `CategoryTheory.Limits.HasBinaryCoproducts`, `CategoryTheory.Limits.HasCountableCoproducts`, `CategoryTheory.Limits.HasCountableColimits`, `CategoryTheory.Limits.HasFilteredColimits` |  |
 | module as an object of a category | `Leanify.Types.RDModuleCatOf` |  |  |
+| comma category | `Leanify.Types.RDCommaOf` |  |  |
+| category of arrows from an object | `Leanify.Types.RDStructuredArrowOf` |  |  |
+| category of arrows to an object | `Leanify.Types.RDCostructuredArrowOf` |  |  |
+| join of two categories | `Leanify.Types.RDJoinOf` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

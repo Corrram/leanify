@@ -4312,6 +4312,116 @@ def wholeTypeOf (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF
     set st0
     return none
 
+/-- The role `built:N` of a type that the vocabulary builds from several types of the article, or from
+objects of sorts of them (`$\mathrm{Comma}(F,G)$` of two functors): its constant, the constructor of the
+class that the role asks of the type and the types `par 1`, …, `par n` that it is built from, their
+number, and the sorts of the objects that the constant takes. The types come first in the class, in
+their order, then the type built (`[par 1, …, par n, par 0]`). -/
+def builtRoleN (nm : Codes) : M (Option (Nat × Nat × Nat × List Ty)) := do
+  let V := (← get).vocab
+  let some cH := V.role? (w!"built:" ++ nm) | return none
+  let some (oc, n) := (V.needs cH).findSome? (fun c => match c.conApp with
+    | some (k, as) =>
+      let n := as.length - 1
+      if 1 ≤ n && as == ((List.range n).map fun i => Ty.par (i + 1)) ++ [.par 0] then some (k, n) else none
+    | none => none) | return none
+  let rec doms : Ty → List Ty
+    | .fn a b => a :: doms b
+    | _ => []
+  pure (some (cH, oc, n, doms ((V.const? cH).getD .prop)))
+
+/-- What `$\mathrm{N}(a_1,\ldots,a_m)$` is built from (`builtArgs`): the constant and the constructor of
+the role, the types in the order of the role, and the objects with their letters. -/
+structure BuiltArgs where
+  const : Nat
+  con : Nat
+  tys : List Ty
+  objs : List (Codes × Tm)
+
+/-- The arguments of `$\mathrm{N}(a_1,\ldots,a_m)$` for a role `built:N`, read by `T`: each is a type of the
+article as a whole (a letter, or a type that the reading has built, `\mathrm{Kar}(C)`, `C^{\mathrm{op}}`), or
+the letter of an object of the scope. The objects are those that the constant of the role takes, in
+their order, and their sorts say of which types they are; the types are the others, in their order.
+`none` where this does not determine each of the types, or where the article gives `N` a meaning of
+its own. -/
+def builtArgs (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option BuiltArgs) := do
+  let .app (.id nm) args := m | return none
+  if (lookupLocal sc nm).isSome then return none
+  let some (cH, oc, n, doms) ← builtRoleN nm | return none
+  if (← lookupGlob nm).isSome then return none
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  let mut tys : List Ty := []
+  let mut objs : List (Codes × Tm × Ty) := []
+  for a in args do
+    let obj : Option (Codes × Tm × Ty) := match a with
+      | .id x => match lookupLocal sc x <|> lookupLocal env x with
+        | some (_, .kind _) | none => none
+        | some (j, t) => some (x, .loc j, t)
+      | _ => none
+    if let some o := obj then objs := objs ++ [o] else
+    if let .id x := a then
+      if let some (_, .kind k) := lookupLocal sc x <|> lookupLocal env x then
+        tys := tys ++ [.tvar k]
+        continue
+    let some t ← wholeTypeOf T sc pf a | return none
+    tys := tys ++ [t]
+  unless objs.length == doms.length do return none
+  let some σ := (doms.zip (objs.map (·.2.2))).foldl (fun (acc : Option (List (Nat × Ty))) (d, t) =>
+      acc.bind (Ty.parsAt d t)) (some []) | return none
+  let open_ := ((List.range n).map (· + 1)).filter fun i => (σ.lookup i).isNone
+  unless open_.length == tys.length do return none
+  let σ := σ ++ open_.zip tys
+  pure (some ⟨cH, oc, (List.range n).map fun i => (σ.lookup (i + 1)).getD (.par (i + 1)), objs.map fun o => (o.1, o.2.1)⟩)
+
+/-- The type of the scope that the binder of `$\mathrm{N}(a_1,\ldots,a_m)$` has bound (`Doc.newBuiltN`), for
+its arguments `b`: the type with the class of the role at the types of `b`. Where it is built from
+objects, the innermost binder with their letters in its name, bound after the binders of these
+letters, so that a later binder of a letter is another object. -/
+def builtInN (sc : Scope) (nm : Codes) (b : BuiltArgs) : M (Option Nat) := do
+  let is (k : Nat) : M Bool := do
+    pure ((← classesOf k).any fun cl => cl.conApp == some (b.con, b.tys ++ [.tvar k]))
+  let env : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+  if b.objs.isEmpty then
+    for (_, t) in sc ++ env do
+      if let .kind k := t then
+        if ← is k then return some k
+    return none
+  let name := builtName nm ((b.objs.map (·.1)).intersperse [44]).flatten
+  let find (s : Scope) : Option Nat := match lookupLocal s name with
+    | some (i, .kind k) =>
+      if b.objs.any fun o => (lookupLocal s o.1).any (·.1 < i) then none else some k
+    | _ => none
+  let some k := find sc <|> find env | return none
+  if ← is k then return some k
+  return none
+
+/-- The entries of the vocabulary whose constants need the class `oc` of a type that the reading builds
+from several types (`builtArgs`), read at that type `o` and the types `tys` that it is built from, in
+the order of the class: `[o, t_1, …, t_n]` (`ensureClassEntries`, for any number of types). Once for
+each type `o`. -/
+def ensureBuiltEntries (oc : Nat) (o : Ty) (tys : List Ty) : M Unit := do
+  let st ← get
+  let mark : Ty := .fn o (.tcon oc)
+  if st.genericAt.contains mark then return
+  let V := st.vocab
+  let isOc (c : Ty) : Bool := (c.conApp.map (·.1)) == some oc
+  let need (t : Tm) : Bool := (V.needsOf t).any isOc
+  let P : Generic := V.generic.keep (fun a => need a.pred) (fun n => need n.pred || (n.arg.any fun a => need a.2.2))
+    (fun m => need m.pred) (fun n => need n.value) (fun m => (V.needs m.const).any isOc) (Vocab.mayNeed oc)
+  let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
+  let D := (V.emptiedFor P).instancesFor (o :: tys) ((o :: tys).flatMap (V.classesAt classes))
+  set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+
+/-- `$\mathrm{N}(a_1,\ldots,a_m)$` of several arguments, or of one that is no letter, read by `T`, where the
+scope has bound the type that it builds (`Doc.newBuiltN`): all of that type, as `builtTerm`. -/
+def builtTermN (T : Scope → PF → MT → M (Tm × Ty)) (sc : Scope) (pf : PF) (m : MT) : M (Option (Tm × Ty)) := do
+  let .app (.id nm) args := m | return none
+  let some b ← builtArgs T sc pf m
+    | if args.length < 2 || (lookupLocal sc nm).isSome || (← builtRoleN nm).isNone || (← lookupGlob nm).isSome then return none
+      fail E.finding (w!"$\\mathrm{" ++ nm ++ w!"}(…)$ does not fit its arguments: the vocabulary builds it from two categories (Join), from two functors to the same category (Comma), from an object and a functor to its category (StructuredArrow, the object first; CostructuredArrow, the functor first)")
+  let some k ← builtInN sc nm b | return none
+  return some (.lam (.tvar k) .tt .tt, .fn (.tvar k) .prop)
+
 /-- `\mathrm{Fun}(D,E)` (`\operatorname{Fun}(D,E)`), read by `T`, where the scope has bound the
 category of the functors from `D` to `E` (`Doc.newFunctorCat`): all of it (a domain, `$X\in
 \mathrm{Fun}(D,E)$`, the target of a functor `$F\colon C\to\mathrm{Fun}(D,E)$`). `none` for
@@ -4348,6 +4458,8 @@ def term : Nat → Scope → PF → MT → M (Tm × Ty)
     if let some r ← functorCatTerm (term f) sc pf m0 then return r
     -- (a type that the reading builds from a category or an object, `$\mathrm{Arr}(C)$`, `builtTerm`)
     if let some r ← builtTerm sc m0 then return r
+    -- (and one that it builds from several, `$\mathrm{Comma}(F,G)$`, or from such a type)
+    if let some r ← builtTermN (term f) sc pf m0 then return r
     -- `Q(\nu)` for the `Q` of `there is $Q=Q(\nu)$`
     let als : List (Codes × List Codes × MT) := (← get).aliases
     let m : MT := match m0 with
