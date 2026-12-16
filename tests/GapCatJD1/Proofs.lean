@@ -13,17 +13,17 @@ open GapCatJD1 Leanify.Types CategoryTheory
 /- karfull -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0
-  intro C _
+  intro C _ _
   exact (inferInstanceAs ((Idempotents.toKaroubi C).Full))⟩
 /- karfaithful -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1
-  intro C _
+  intro C _ _
   exact (inferInstanceAs ((Idempotents.toKaroubi C).Faithful))⟩
 /- karequiv -/
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2
-  intro C _ h
+  intro C _ _ h
   exact (Idempotents.toKaroubi_isEquivalence C : (Idempotents.toKaroubi C).IsEquivalence)⟩
 /- karidem -/
 theorem proof3 : obligation3 := ⟨True.intro, by

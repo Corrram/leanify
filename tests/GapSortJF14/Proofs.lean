@@ -16,7 +16,7 @@ theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0; intros; exact (CategoryTheory.Functor.obj _ _ : TopologicalSpace.Opens _).2⟩
 /- openssub -/
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro X _ O _ inst
+  unfold claim1; intro X _ O _ inst _
   let F := JFOpensCategoryOf.toOpens (X := X) (O := O)
   let G := JFOpensCategoryOf.ofOpens (X := X) (O := O)
   let e : O ≌ TopologicalSpace.Opens X := CategoryTheory.Equivalence.mk F G (CategoryTheory.eqToIso JFOpensCategoryOf.to_of.symm) (CategoryTheory.eqToIso JFOpensCategoryOf.of_to)

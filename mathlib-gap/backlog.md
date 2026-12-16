@@ -1858,7 +1858,8 @@ Batch JD (categories built from a category, graded objects, actions, subgroupoid
 - Built types in `Type 1` (`FormalCoproduct`, `Mat_`, `Ind`), bicategories and pseudofunctors, the large categories (`Cat`, `Grpd`).
 - A defect of the reader: `Let $C$ be a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.` is
   read without `$E$`, since a bound type that the claim does not name is left out with its classes. The reading is stronger than
-  the sentence. Either the type stays in the claim, or the report names the letters that it left out.
+  the sentence. Either the type stays in the claim, or the report names the letters that it left out. (Done in 0.13.0, agent RD: the
+  type stays.)
 - No change of the reader: `Center(C)`, the free monoidal category of a set, glue data, differential objects, the subobject
   classifier, continuous actions, fundamental groups of Galois categories.
 
@@ -1877,7 +1878,8 @@ Batch JB (upper half plane, periods, angles, spheres, vector measures, outer mea
 
 Both: some phrases use a participle where an author writes a verb (`$X$ is admitting coproducts over …`, `$f$ is vanishing at the infinite
 cusp`, `$f$ is remaining bounded at …`, `$r$ is acting on the object $X$`, `$f$ is commuting with the actions …`). The vocabulary has
-verbs (`$a$ commutes with $b$`, `docs/writing.md`): try these phrases as verbs, so that the article can say `$f$ vanishes at …`.
+verbs (`$a$ commutes with $b$`, `docs/writing.md`): try these phrases as verbs, so that the article can say `$f$ vanishes at …`. (Done
+in 0.13.0, agent RD: `$f$ vanishes at …`, `$K$ contains the isomorphisms`, `$W$ has good reduction over $R$`.)
 
 # Unblock, round 1, integration 4 (2026-12-16): what the batches JA, JC, JE and JF left open
 
@@ -1905,7 +1907,7 @@ Batch JC (matroids, multigraphs, relations, partial maps, words, monomial orders
 - Reader: an adjective takes a formula as its argument, not a phrase (`$A$ is independent in the restriction of $M$ to $B$`; also named by JE).
 - Reader: the entries about two types at `[X, X]` without a map of `X` to itself, and at the triples of a chain of objects.
 - A defect of the reader: a hypothesis about letters that the conclusion does not name is left out without a message (`let $F$ be a quiver covering
-  on $V$ with values in $W$. Then $V$ is thin.`). It is the defect that batch JD found.
+  on $V$ with values in $W$. Then $V$ is thin.`). It is the defect that batch JD found. (Done in 0.13.0, agent RD.)
 - No change of the reader: truncations with an index in `ℤ ∪ {-∞, ∞}` (the t-structures of JE are there now), `Quiver.Symmetrify`,
   `SmallQuiver` with its arrows in `Type`, 350 rows used fewer than ten times.
 
@@ -1913,7 +1915,7 @@ Batch JE (simplicial objects, triangles, t-structures, derived categories, spect
 
 - Translator, before more entries have morphisms as values: `If $f$ is the first morphism of $T$` with `$f\colon A\to B$` is read, and its Lean
   statement is refused, since the ends differ. The equality of the two with their ends is the right statement. Until then the articles say
-  `is equal as a morphism to $f$`, which no author writes.
+  `is equal as a morphism to $f$`, which no author writes. (Done in 0.13.0, agent RD: `is`.)
 - Reader: `Elab.ensureBuiltSort` does not look for properties (`HasZeroObject`), so the derived category is not read as a triangulated
   category, and its triangles are a sort of their own. About ten lines.
 - Reader: triangles in `C^{\mathrm{op}}`; a family of objects of a sort; `$X_n$` with a letter `n` is read as a name.

@@ -23,7 +23,7 @@ theorem proof3 : obligation3 := ⟨True.intro, by
 theorem proof4 : obligation4 := ⟨True.intro, by
   unfold claim4; intros; subst_vars; rfl⟩
 theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; intros; rename_i α β h; obtain ⟨h₁, h₂⟩ := h; have e1 := (CategoryTheory.NatTrans.isIso_iff_isIso_app α).mp h₁; have e2 := (CategoryTheory.NatTrans.isIso_iff_isIso_app β).mp h₂; have e : ∀ Z, CategoryTheory.IsIso ((CategoryTheory.NatTrans.prod α β).app Z) := fun Z => (CategoryTheory.isIso_prod_iff _ _).mpr ⟨e1 _, e2 _⟩; rw [CategoryTheory.NatTrans.isIso_iff_isIso_app]; intro Y; dsimp; infer_instance⟩
+  unfold claim5; intros; rename_i α β _ h; obtain ⟨h₁, h₂⟩ := h; have e1 := (CategoryTheory.NatTrans.isIso_iff_isIso_app α).mp h₁; have e2 := (CategoryTheory.NatTrans.isIso_iff_isIso_app β).mp h₂; have e : ∀ Z, CategoryTheory.IsIso ((CategoryTheory.NatTrans.prod α β).app Z) := fun Z => (CategoryTheory.isIso_prod_iff _ _).mpr ⟨e1 _, e2 _⟩; rw [CategoryTheory.NatTrans.isIso_iff_isIso_app]; intro Y; dsimp; infer_instance⟩
 
 theorem proof6 : obligation6 := ⟨True.intro, by
   unfold claim6; intros; rename_i K X h; exact @CategoryTheory.Limits.PreservesLimitsOfShape.preservesLimit _ _ _ _ _ _ _ h K⟩

@@ -25,7 +25,7 @@ theorem proof1 : obligation1 := ⟨True.intro, by
 /- freesurj -/
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2
-  intro C _
+  intro C _ _ _ _
   exact ⟨fun X => ⟨X.as.as, ⟨Iso.refl _⟩⟩⟩⟩
 /- freelift -/
 theorem proof3 : obligation3 := ⟨True.intro, by

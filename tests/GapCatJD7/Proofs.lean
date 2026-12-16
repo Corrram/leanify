@@ -13,12 +13,12 @@ open GapCatJD7 Leanify.Types CategoryTheory
 /- thinfull -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0
-  intro C _
+  intro C _ _ _ _
   exact ⟨fun {X Y} f => ⟨(show Nonempty (X ⟶ Y) from leOfHom f).some, Subsingleton.elim _ _⟩⟩⟩
 /- thinsurj -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1
-  intro C _
+  intro C _ _ _ _
   exact ⟨fun X => Quotient.inductionOn X fun c => ⟨c, ⟨Iso.refl _⟩⟩⟩⟩
 /- thinmap -/
 theorem proof2 : obligation2 := ⟨True.intro, by

@@ -12,7 +12,7 @@ open GapDeviceVD5 Leanify.Types CategoryTheory
 
 /- presheafid -/
 theorem proof0 : obligation0 := ⟨by unfold meaningful0; intros; assumption, by
-  unfold claim0; intros; rename_i x h; subst h; exact (dite_eq_left rfl).trans ((congrArg (VDIn _) (by simp; rfl)).trans (VDIn_self x))⟩
+  unfold claim0; intros; rename_i x _ h; subst h; exact (dite_eq_left rfl).trans ((congrArg (VDIn _) (by simp; rfl)).trans (VDIn_self x))⟩
 /- truncgerel -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; intros; rename_i h; obtain ⟨c, c', e, rfl, rfl, rfl, h⟩ := h; exact ⟨c, c', e, rfl, rfl, rfl, h.toIsRelIff⟩⟩

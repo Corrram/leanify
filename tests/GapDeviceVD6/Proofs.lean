@@ -17,13 +17,13 @@ theorem proof0 : obligation0 := ⟨by unfold meaningful0; intros; rename_i h _; 
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; intros; rename_i h; obtain ⟨⟨_, hF⟩, h⟩ := h; exact ⟨h, _, inferInstance⟩⟩
 /- extendhomology -/
-theorem proof2 : obligation2 := ⟨by unfold meaningful2; intros; rename_i hn K; obtain ⟨⟨a, rfl⟩, h⟩ := hn; lift a to ℕ using (by exact_mod_cast h); exact ⟨⟨⟨a, by simp⟩, inferInstance⟩, by assumption⟩, by
-  unfold claim2; intros; rename_i p hp n hn K; obtain ⟨⟨a, rfl⟩, hn⟩ := hn; obtain ⟨b, rfl⟩ := hp; lift a to ℕ using (by exact_mod_cast hn)
+theorem proof2 : obligation2 := ⟨by unfold meaningful2; intros; rename_i hn K _; obtain ⟨⟨a, rfl⟩, h⟩ := hn; lift a to ℕ using (by exact_mod_cast h); exact ⟨⟨⟨a, by simp⟩, inferInstance⟩, by assumption⟩, by
+  unfold claim2; intros; rename_i p hp n hn K _; obtain ⟨⟨a, rfl⟩, hn⟩ := hn; obtain ⟨b, rfl⟩ := hp; lift a to ℕ using (by exact_mod_cast hn)
   have hz : HCChainHasHomologyOf K ((a : ℤ) : ℝ) ∧ HCCochainHasHomologyOf (VDExtendDownOf K (b : ℝ)) ((b : ℝ) - ((a : ℤ) : ℝ)) ∧ (ComplexShape.embeddingUpIntLE ⌊(b : ℝ)⌋).f ⌊((a : ℤ) : ℝ)⌋₊ = ⌊(b : ℝ) - ((a : ℤ) : ℝ)⌋ := ⟨inferInstance, inferInstance, by rw [← Int.cast_sub, Int.floor_intCast, Int.floor_intCast]; simp⟩
   exact VDDite (fun u => IsIso u) hz (IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' (Iso.isIso_hom _) inferInstance))⟩
 /- extendcycles -/
-theorem proof3 : obligation3 := ⟨by unfold meaningful3; intros; rename_i hn K; obtain ⟨⟨a, rfl⟩, h⟩ := hn; lift a to ℕ using (by exact_mod_cast h); exact ⟨⟨⟨a, by simp⟩, inferInstance⟩, by assumption⟩, by
-  unfold claim3; intros; rename_i p hp n hn K; obtain ⟨⟨a, rfl⟩, hn⟩ := hn; obtain ⟨b, rfl⟩ := hp; lift a to ℕ using (by exact_mod_cast hn)
+theorem proof3 : obligation3 := ⟨by unfold meaningful3; intros; rename_i hn K _; obtain ⟨⟨a, rfl⟩, h⟩ := hn; lift a to ℕ using (by exact_mod_cast h); exact ⟨⟨⟨a, by simp⟩, inferInstance⟩, by assumption⟩, by
+  unfold claim3; intros; rename_i p hp n hn K _; obtain ⟨⟨a, rfl⟩, hn⟩ := hn; obtain ⟨b, rfl⟩ := hp; lift a to ℕ using (by exact_mod_cast hn)
   have hz : HCChainHasHomologyOf K ((a : ℤ) : ℝ) ∧ HCCochainHasHomologyOf (VDExtendDownOf K (b : ℝ)) ((b : ℝ) - ((a : ℤ) : ℝ)) ∧ (ComplexShape.embeddingUpIntLE ⌊(b : ℝ)⌋).f ⌊((a : ℤ) : ℝ)⌋₊ = ⌊(b : ℝ) - ((a : ℤ) : ℝ)⌋ := ⟨inferInstance, inferInstance, by rw [← Int.cast_sub, Int.floor_intCast, Int.floor_intCast]; simp⟩
   exact VDDite (fun u => IsIso u) hz (IsIso.comp_isIso' inferInstance (IsIso.comp_isIso' (Iso.isIso_hom _) inferInstance))⟩
 /- extendzero -/

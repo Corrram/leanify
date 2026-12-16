@@ -13,17 +13,17 @@ open GapCatJD6 Leanify.Types CategoryTheory
 /- rightconefull -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0
-  intro C _
+  intro C _ _ _ _
   exact (inferInstanceAs ((WithTerminal.incl (C := C)).Full))⟩
 /- rightconefaithful -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1
-  intro C _
+  intro C _ _ _ _
   exact (inferInstanceAs ((WithTerminal.incl (C := C)).Faithful))⟩
 /- rightconepoint -/
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2
-  intro C _
+  intro C _ _ _ _
   exact ⟨WithTerminal.starTerminal⟩⟩
 /- rightconemap -/
 theorem proof3 : obligation3 := ⟨True.intro, by
