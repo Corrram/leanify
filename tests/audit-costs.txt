@@ -5,6 +5,8 @@
 # the runner has for one. An article without a line is estimated (`costs` of scripts/ci.sh).
 tests/BoundObjects/article.tex 705 5270
 tests/BracketPowers/article.tex 688 3625
+tests/CommaCategories/article.tex 831 4887
+tests/ConcreteCategories/article.tex 780 6175
 tests/Default/article.tex 454 4587
 tests/GapCalculus2/article.tex 466 3594
 tests/GapCatFM1/article.tex 545 3009
@@ -45,5 +47,7 @@ tests/GapUnblockJB12/article.tex 945 4376
 tests/GapUnblockJB4/article.tex 667 4028
 tests/GapUnblockQA8/article.tex 436 6358
 tests/Graphs/article.tex 97 1936
+tests/JoinCategories/article.tex 761 6017
+tests/NamedCategories/article.tex 806 6860
 tests/Scopes/article.tex 52 1815
 tests/VerbPhrases/article.tex 897 6613
