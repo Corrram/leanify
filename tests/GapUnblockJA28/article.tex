@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Formal sums and balls of archimedean classes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Formal sums and balls of archimedean classes}
+
+Throughout, let $X$ and $Y$ be sets.
+
+\begin{lemma}\label{famap}
+Let $g\colon X\to Y$ be a map and let $x\in X$. Let $c$ be a formal integral sum over $X$. If $c$ is the formal generator of $x$, then the termwise image of the formal integral sum $c$ under $g$ is the formal generator of $g(x)$.
+\end{lemma}
+
+\begin{lemma}\label{fgnorm}
+Let $c$ be an ordered formal sum over $X$. Let $d$ be an ordered formal sum over $X$. Let $m,n\in\mathbb{N}$. If $m$ is the number of terms of the ordered formal sum $c$ and $n$ is the number of terms of the ordered formal sum $d$, then the number of terms of the ordered formal sum $c+d$ is at most $m+n$.
+\end{lemma}
+
+\begin{lemma}\label{fgsum}
+Let $A$ be an additive abelian group. Let $c$ be an ordered formal sum over $A$. Let $d$ be an ordered formal sum over $A$. Let $a,b\in A$. If $a$ is the total of the ordered formal sum $c$ and $b$ is the total of the ordered formal sum $d$, then the total of the ordered formal sum $c+d$ is $a+b$.
+\end{lemma}
+
+\begin{lemma}\label{archball}
+Let $A$ be a linearly ordered additive abelian group. Let $a,b\in A$ and let $n\in\mathbb{N}$. Suppose that $a>0$. Let $C$ be the archimedean class of $a$. If $b$ lies in the open ball of the archimedean class $C$, then $nb\le a$.
+\end{lemma}
+
+\begin{lemma}\label{archclosed}
+Let $A$ be a linearly ordered additive abelian group. Let $a\in A$. Suppose that $a\ne 0$. Let $C$ be the archimedean class of $a$. Then $a$ lies in the closed ball of the archimedean class $C$.
+\end{lemma}
+
+\begin{lemma}\label{mulball}
+Let $G$ be a linearly ordered commutative group. Let $a,b\in G$. Suppose that $a\ne 1$. Let $C$ be the multiplicative archimedean class of $a$. If $b$ lies in the open ball of the multiplicative archimedean class $C$, then $b$ lies in the closed ball of the multiplicative archimedean class $C$.
+\end{lemma}
+
+\begin{lemma}\label{mulballmem}
+Let $G$ be a linearly ordered commutative group. Let $a,b\in G$. Suppose that $a\ne 1$. Let $C$ be the multiplicative archimedean class of $a$. If $b$ lies in the open ball of the multiplicative archimedean class $C$, then $b\ne a$.
+\end{lemma}
+
+\end{document}

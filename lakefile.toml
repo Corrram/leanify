@@ -4602,6 +4602,438 @@ name = "GapSortJF19"
 srcDir = "tests"
 globs = ["GapSortJF19.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Valuation rings.
+name = "GapUnblockJA18"
+srcDir = "tests"
+globs = ["GapUnblockJA18.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Absolute values at primes.
+name = "GapUnblockJA19"
+srcDir = "tests"
+globs = ["GapUnblockJA19.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Infinite places over a place and the mixed space.
+name = "GapUnblockJA20"
+srcDir = "tests"
+globs = ["GapUnblockJA20.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Evaluations of group algebras.
+name = "GapUnblockJA21"
+srcDir = "tests"
+globs = ["GapUnblockJA21.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skew group algebras.
+name = "GapUnblockJA22"
+srcDir = "tests"
+globs = ["GapUnblockJA22.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Unitizations.
+name = "GapUnblockJA23"
+srcDir = "tests"
+globs = ["GapUnblockJA23.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Polynomials with coefficients in a module.
+name = "GapUnblockJA24"
+srcDir = "tests"
+globs = ["GapUnblockJA24.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Trivial extensions and monoids with a zero adjoined.
+name = "GapUnblockJA25"
+srcDir = "tests"
+globs = ["GapUnblockJA25.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Hahn series of power series and Laurent polynomials.
+name = "GapUnblockJA26"
+srcDir = "tests"
+globs = ["GapUnblockJA26.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Independent projective points and continued fractions.
+name = "GapUnblockJA27"
+srcDir = "tests"
+globs = ["GapUnblockJA27.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Formal sums and balls of archimedean classes.
+name = "GapUnblockJA28"
+srcDir = "tests"
+globs = ["GapUnblockJA28.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Associates, invariant subsets and star subalgebras.
+name = "GapUnblockJA29"
+srcDir = "tests"
+globs = ["GapUnblockJA29.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Complex numbers as quaternions.
+name = "GapUnblockJA30"
+srcDir = "tests"
+globs = ["GapUnblockJA30.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Evaluations of group algebras in an algebra.
+name = "GapUnblockJA31"
+srcDir = "tests"
+globs = ["GapUnblockJA31.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB11"
+srcDir = "tests"
+globs = ["GapUnblockJB11.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB12"
+srcDir = "tests"
+globs = ["GapUnblockJB12.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB13"
+srcDir = "tests"
+globs = ["GapUnblockJB13.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB14"
+srcDir = "tests"
+globs = ["GapUnblockJB14.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB15"
+srcDir = "tests"
+globs = ["GapUnblockJB15.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB16"
+srcDir = "tests"
+globs = ["GapUnblockJB16.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB17"
+srcDir = "tests"
+globs = ["GapUnblockJB17.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bases, bonds and words, batch JC2.
+name = "GapBaseJC1"
+srcDir = "tests"
+globs = ["GapBaseJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bases, bonds and words, batch JC2.
+name = "GapBaseJC2"
+srcDir = "tests"
+globs = ["GapBaseJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bases, bonds and words, batch JC2.
+name = "GapBaseJC3"
+srcDir = "tests"
+globs = ["GapBaseJC3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bases, bonds and words, batch JC2.
+name = "GapBaseJC4"
+srcDir = "tests"
+globs = ["GapBaseJC4.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Bases, bonds and words, batch JC2.
+name = "GapBaseJC5"
+srcDir = "tests"
+globs = ["GapBaseJC5.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lower sets and monomial orders, batch JC2.
+name = "GapLowerJC1"
+srcDir = "tests"
+globs = ["GapLowerJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lower sets and monomial orders, batch JC2.
+name = "GapLowerJC2"
+srcDir = "tests"
+globs = ["GapLowerJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Lower sets and monomial orders, batch JC2.
+name = "GapLowerJC3"
+srcDir = "tests"
+globs = ["GapLowerJC3.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Partial maps and Turing reducibility, batch JC2.
+name = "GapPartialJC1"
+srcDir = "tests"
+globs = ["GapPartialJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Partial maps and Turing reducibility, batch JC2.
+name = "GapPartialJC2"
+srcDir = "tests"
+globs = ["GapPartialJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Duals of a relation and filters, batch JC2.
+name = "GapDualJC1"
+srcDir = "tests"
+globs = ["GapDualJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Duals of a relation and filters, batch JC2.
+name = "GapDualJC2"
+srcDir = "tests"
+globs = ["GapDualJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of sets, batch JC2.
+name = "GapClassJC1"
+srcDir = "tests"
+globs = ["GapClassJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the Drinfeld centre.
+name = "GapCatJD19"
+srcDir = "tests"
+globs = ["GapCatJD19.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the free monoidal category.
+name = "GapCatJD20"
+srcDir = "tests"
+globs = ["GapCatJD20.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: discrete categories.
+name = "GapCatJD21"
+srcDir = "tests"
+globs = ["GapCatJD21.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: trivial group objects.
+name = "GapCatJD23"
+srcDir = "tests"
+globs = ["GapCatJD23.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: trivial monoid, comonoid and bimonoid objects.
+name = "GapCatJD24"
+srcDir = "tests"
+globs = ["GapCatJD24.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the identity comonad, comonoids in cartesian categories, group objects in preadditive categories.
+name = "GapCatJD25"
+srcDir = "tests"
+globs = ["GapCatJD25.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: the transposition of squares, functors from cones.
+name = "GapCatJD26"
+srcDir = "tests"
+globs = ["GapCatJD26.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: complements of retracts, paths in a class of morphisms.
+name = "GapCatJD27"
+srcDir = "tests"
+globs = ["GapCatJD27.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: gluing data.
+name = "GapCatJD28"
+srcDir = "tests"
+globs = ["GapCatJD28.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: subobject classifiers.
+name = "GapCatJD29"
+srcDir = "tests"
+globs = ["GapCatJD29.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: kernels, images and preimages of subgroupoids.
+name = "GapCatJD30"
+srcDir = "tests"
+globs = ["GapCatJD30.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: actions on fibre functors.
+name = "GapCatJD31"
+srcDir = "tests"
+globs = ["GapCatJD31.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: equivalences and adjunctions between monoid objects and group objects.
+name = "GapCatJD32"
+srcDir = "tests"
+globs = ["GapCatJD32.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: equivalences and adjunctions between additive monoid objects and additive group objects.
+name = "GapCatJD33"
+srcDir = "tests"
+globs = ["GapCatJD33.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories built from a category, batch JD: equivalences and adjunctions between commutative monoid objects and commutative group objects.
+name = "GapCatJD34"
+srcDir = "tests"
+globs = ["GapCatJD34.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: homological functors and images of spectral objects.
+name = "GapDeviceJE15"
+srcDir = "tests"
+globs = ["GapDeviceJE15.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: shifts, rotations and images of triangles.
+name = "GapDeviceJE16"
+srcDir = "tests"
+globs = ["GapDeviceJE16.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: truncations of a t-structure.
+name = "GapDeviceJE17"
+srcDir = "tests"
+globs = ["GapDeviceJE17.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: triangles of the derived category and snake diagrams of complexes.
+name = "GapDeviceJE18"
+srcDir = "tests"
+globs = ["GapDeviceJE18.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: terms of a spectral object.
+name = "GapDeviceJE19"
+srcDir = "tests"
+globs = ["GapDeviceJE19.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: idempotent preradicals, radicals and bifibrant resolutions.
+name = "GapDeviceJE20"
+srcDir = "tests"
+globs = ["GapDeviceJE20.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: iterated face and degeneracy morphisms.
+name = "GapDeviceJE21"
+srcDir = "tests"
+globs = ["GapDeviceJE21.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: augmented simplicial objects.
+name = "GapDeviceJE22"
+srcDir = "tests"
+globs = ["GapDeviceJE22.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: Cech nerves and complexes of simplicial objects.
+name = "GapDeviceJE23"
+srcDir = "tests"
+globs = ["GapDeviceJE23.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: the homology of simplicial sets.
+name = "GapDeviceJE24"
+srcDir = "tests"
+globs = ["GapDeviceJE24.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: faces, degeneracies and images of simplices.
+name = "GapDeviceJE25"
+srcDir = "tests"
+globs = ["GapDeviceJE25.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: horns, opposite simplicial sets and the walking isomorphism.
+name = "GapDeviceJE26"
+srcDir = "tests"
+globs = ["GapDeviceJE26.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: The topologies on the category of schemes.
+name = "GapSortJF20"
+srcDir = "tests"
+globs = ["GapSortJF20.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: The precoverages on the category of schemes.
+name = "GapSortJF21"
+srcDir = "tests"
+globs = ["GapSortJF21.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: The open covers of topological spaces.
+name = "GapSortJF22"
+srcDir = "tests"
+globs = ["GapSortJF22.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: The finest and the coarsest topologies of a category.
+name = "GapSortJF23"
+srcDir = "tests"
+globs = ["GapSortJF23.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: The coverages of particular categories.
+name = "GapSortJF24"
+srcDir = "tests"
+globs = ["GapSortJF24.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: Isomorphisms, slices and pullbacks of precoverages (1).
+name = "GapSortJF25"
+srcDir = "tests"
+globs = ["GapSortJF25.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: Isomorphisms, slices and pullbacks of precoverages (2).
+name = "GapSortJF26"
+srcDir = "tests"
+globs = ["GapSortJF26.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: Separated presheaves and morphisms of sheafifications (1).
+name = "GapSortJF27"
+srcDir = "tests"
+globs = ["GapSortJF27.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: Separated presheaves and morphisms of sheafifications (2).
+name = "GapSortJF28"
+srcDir = "tests"
+globs = ["GapSortJF28.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: Polynomials, normal forms and models of Weierstrass curves (1).
+name = "GapSortJF29"
+srcDir = "tests"
+globs = ["GapSortJF29.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Further rows of sites, sheaves and curves, batch JF: Polynomials, normal forms and models of Weierstrass curves (2).
+name = "GapSortJF30"
+srcDir = "tests"
+globs = ["GapSortJF30.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

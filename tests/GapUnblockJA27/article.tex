@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Independent projective points and continued fractions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Independent projective points and continued fractions}
+
+Throughout, let $K$ be a field and let $V$ be a vector space over $K$.
+
+\begin{lemma}\label{pvrep}
+Let $p$ be a projective point of $V$ over $K$. Let $v\in V$. If $v$ is the chosen representative vector of $p$, then $p$ is spanned by the vector $v$.
+\end{lemma}
+
+\begin{lemma}\label{pvindep}
+Let $A$ be a set of projective points of $V$ over $K$. If $A$ is not projectively independent, then $A$ is projectively dependent.
+\end{lemma}
+
+\begin{lemma}\label{pvdep}
+Let $A$ be a set of projective points of $V$ over $K$ and let $B\subseteq A$. If $A$ is collinear, then $B$ is collinear.
+\end{lemma}
+
+\begin{lemma}\label{pvnot}
+Let $A$ be a set of projective points of $V$ over $K$ and let $B\subseteq A$. If $A$ is projectively independent, then $B$ is projectively independent.
+\end{lemma}
+
+\begin{lemma}\label{cfend}
+Let $K$ be a field. Let $g$ be a generalized continued fraction over $K$ and let $n\in\mathbb{N}$. If $g$ is terminated at index $n$, then $g$ is terminating.
+\end{lemma}
+
+\begin{lemma}\label{cfsimple}
+Let $K$ be a field. Let $g$ be a simple continued fraction over $K$. Let $a,b\in K$. Suppose that $g$ is not terminated at index $0$. If $b$ is the partial denominator of $g$ at index $0$, then the continued fraction denominator of $g$ at index $1$ is $b$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): subobject classifiers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: subobject classifiers}
+
+\begin{lemma}\label{classifiers}
+Let $C$ be a category, let $A,B,X,Y\in C$, let $t\colon A\to B$, $s\colon X\to Y$ and $e\colon B\to Y$ be morphisms. If $t$ is a subobject classifier, then $t$ is a monomorphism. If $t$ is a subobject classifier, then $A$ is a terminal object of $C$. If $t$ is a subobject classifier and $s$ is a subobject classifier, then $B$ is isomorphic as an object to $Y$. If $t$ is a subobject classifier and $e$ is an isomorphism, then $e\circ t$ is a subobject classifier.
+\end{lemma}
+
+\begin{lemma}\label{classifierequivalence}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $A,B\in C$ and let $t\colon A\to B$ be a morphism. If $F$ is an equivalence of categories and $t$ is a subobject classifier, then $F(t)$ is a subobject classifier.
+\end{lemma}
+
+\end{document}

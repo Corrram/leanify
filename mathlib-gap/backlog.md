@@ -1859,8 +1859,8 @@ Batch JD (categories built from a category, graded objects, actions, subgroupoid
 - A defect of the reader: `Let $C$ be a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.` is
   read without `$E$`, since a bound type that the claim does not name is left out with its classes. The reading is stronger than
   the sentence. Either the type stays in the claim, or the report names the letters that it left out.
-- No change of the reader: `Center(C)`, the free monoidal category of a set, glue data, differential objects, the subobject
-  classifier, continuous actions, fundamental groups of Galois categories.
+- Continuous actions: no change of the reader. (`Center(C)`, the free monoidal category, gluing data and the subobject classifier came with
+  checkpoint 2; differential objects and fundamental groups of Galois categories wait for the reader, see integration 5.)
 
 Batch JB (upper half plane, periods, angles, spheres, vector measures, outer measures, seminorms, compactifications, boxes):
 
@@ -1870,14 +1870,6 @@ Batch JB (upper half plane, periods, angles, spheres, vector measures, outer mea
 - Reader: a notion whose value is a measure is not read in `Let $\mu$ be the …`; the article binds a measure and supposes the equation.
 - No change of the reader: cusps of a group with the projective real line as a sort, vector measures with a scalar density, the sort of
   `RCLike` fields, the sorts with a category (`Profinite`, `LightProfinite`, `CompHaus`, `ProfiniteGrp`, `SemiNormedGrp`, `TopPair`).
-- `$\nu$ is the signed measure with density $f$ with respect to $\mu$` is an equation of functions on all subsets, also those that are
-  not measurable, where the value is not specified. As a hypothesis it does no harm; as a conclusion it cannot be proved. The
-  relation would compare the two on the measurable sets only.
-- 293 rows are readable or nearly so and not written yet (`open.tsv` of the checkpoint).
-
-Both: some phrases use a participle where an author writes a verb (`$X$ is admitting coproducts over …`, `$f$ is vanishing at the infinite
-cusp`, `$f$ is remaining bounded at …`, `$r$ is acting on the object $X$`, `$f$ is commuting with the actions …`). The vocabulary has
-verbs (`$a$ commutes with $b$`, `docs/writing.md`): try these phrases as verbs, so that the article can say `$f$ vanishes at …`.
 
 # Unblock, round 1, integration 4 (2026-12-16): what the batches JA, JC, JE and JF left open
 
@@ -1891,8 +1883,8 @@ Batch JA (monoid algebras, Hahn series, free products, infinite places, continue
 - Reader: `Fin n` and `K^n` as types of the article; entries about four types (`KaehlerDifferential.map`); a binder for a tuple whose parts
   make one structure (`WeakFEPair`, `Algebra.Extension`).
 - Reader: `If A, B and C, then` with commas is not read, `If A and B and C` is. The plural of a noun with two complements is not read.
-- No change of the reader: Hahn series with partially ordered exponents; `ValuationSubring`, `Unitization`, `SkewMonoidAlgebra`,
-  `PolynomialModule`, `FreeSemigroup`; 1049 rows of `rows-left.tsv`, 47 of them used ten times or more.
+- No change of the reader: Hahn series with partially ordered exponents; nonempty words as a sort (`FreeSemigroup`); 863 rows of
+  `rows-left.tsv` of checkpoint 2, all used fewer than ten times.
 
 Batch JC (matroids, multigraphs, relations, partial maps, words, monomial orders, quivers):
 
@@ -1907,7 +1899,7 @@ Batch JC (matroids, multigraphs, relations, partial maps, words, monomial orders
 - A defect of the reader: a hypothesis about letters that the conclusion does not name is left out without a message (`let $F$ be a quiver covering
   on $V$ with values in $W$. Then $V$ is thin.`). It is the defect that batch JD found.
 - No change of the reader: truncations with an index in `ℤ ∪ {-∞, ∞}` (the t-structures of JE are there now), `Quiver.Symmetrify`,
-  `SmallQuiver` with its arrows in `Type`, 350 rows used fewer than ten times.
+  `SmallQuiver` with its arrows in `Type`.
 
 Batch JE (simplicial objects, triangles, t-structures, derived categories, spectral objects, preradicals, snake diagrams):
 
@@ -1918,8 +1910,7 @@ Batch JE (simplicial objects, triangles, t-structures, derived categories, spect
   category, and its triangles are a sort of their own. About ten lines.
 - Reader: triangles in `C^{\mathrm{op}}`; a family of objects of a sort; `$X_n$` with a letter `n` is read as a name.
 - Reader: an entry whose domain uses a constant that needs a class of the sort is left out without a message.
-- No change of the reader: homological functors with a shift sequence, `σ₀Iter`, `δ₀Iter`, the chain complex of a simplicial set, homotopy
-  categories as sorts.
+- No change of the reader: homotopy categories as sorts.
 
 Batch JF (sites, sheaves, Weierstrass curves, more large categories):
 
@@ -1928,11 +1919,55 @@ Batch JF (sites, sheaves, Weierstrass curves, more large categories):
 - Reader: the words about a morphism of a large category are read only after a morphism of it was bound. So an earlier lemma decides
   whether a sentence is read, which the author cannot see.
 - Reader: entries about three types where no map leads to the third (`HasSheafCompose`); values that exist only under a condition (`sheafifyLift`).
-- No change of the reader: a gluing datum over a type of indices; 333 rows used fewer than ten times were not looked at.
+- No change of the reader: a gluing datum over a type of indices; 158 rows about the concrete large categories were not looked at.
 
-Wording that no author uses and that should change before more articles have it: `$K$ is containing the isomorphisms`, `$K$ is generating $J$`,
-`$A$ is covering $B$ up to $U$` and `$S$ is dynamically covering …` (JF, JC: verbs, as `$K$ contains …`), `$f$ is admitting a cech nerve` (JE), `$p$ is with
+Wording that no author uses and that should change before more articles have it:
+`$A$ is covering $B$ up to $U$` and `$S$ is dynamically covering …` (JC: verbs), `$f$ is admitting a cech nerve` (JE), `$p$ is with
 the representative vector $v$` (JA), `is equal as a morphism to`, `is isomorphic as a triangle to` (JE), `$S$ is of maximal rank as a system of
-units`, `$v$ is ramified as a place over $k$` (JA), `$I$ is proper as an order ideal`, `$e$ is attached as a loop to $x$ in $G$` (JC), `$C$ is local as a site`,
+units`, `$v$ is ramified as a place over $k$` (JA), `$I$ is proper as an order ideal`, `$e$ is attached as a loop to $x$ in $G$` (JC),
 `$F$ is dense as a subsite for $J$ and $K$`, `with a weak sheafification in $A$` (JF), `free product element`, `trivial extension element`, `mixed vector`
 (JA). `Let $M$ be a matroid on $X$` and the words of the curves, of the triangles and of the simplicial objects are as authors write them.
+
+# Unblock, round 1, integration 5 (2026-12-16): what the second checkpoints of JA, JB, JC, JD, JE and JF left open
+
+**A wrong reading, to be corrected first.** For elements of a type that the article binds, `$x(y+1)^2$` is read as `$(x(y+1))^2$`, without a
+warning: `Let $R$ be a commutative ring and let $x,y\in R$. Then $x(y+1)^2=0$.` The letter takes the parenthesis as its argument before the power.
+For real numbers it is read rightly, and so is `$x\cdot(y+1)^2$`. Found by JF, confirmed in the integration. When it is corrected, search the
+articles for this form: their statements may change.
+
+Reader, verbs and nouns of the vocabulary (the reason for most of the stiff phrases):
+
+- A verb of the vocabulary has at most three words, no article word and one object at the end. So these are not read: `$f$ vanishes at the infinite cusp`,
+  `$f$ tends to $c$ at …`, `$A$ touches the sphere with …`, `$\nu$ has density $f$ with respect to $\mu$` (JB), `$R$ tends to $\mathcal{G}$ along $\mathcal{F}$` (JC),
+  `$K$ contains all isomorphisms`, `$X$ covers the final object for $J$` (JF), `$a$ exhibits $G$ as a fundamental group of $C$` (JD). Change: after the
+  subject, try the longest phrase of the vocabulary that begins with the verb, with its words and formulas in their places. The base form (`does not contain`)
+  should come with the first entry; JF wrote it as a second entry.
+- `$f$ admits a cech nerve`: the reader looks for the noun after `admits` first (JE). `$K$ generates $J$` is taken by the rule for generating sets (JF);
+  `$F$ is injective on objects` by the rule for `injective on $A$`, `$f$ commutes with the actions $r$ and $s$` by that for `commutes with` (JD).
+- `Let $p$ be the uniform probability mass function on $A$.` is refused, since `function on $A$` is a noun of the core. The longest phrase should win (JB; JC has the same
+  defect with `partial function on $X$`).
+- A noun whose complement is of a type over two types (`a bond $F$ of $G$`) is not read: `pairEntries` looks only at the type of its objects (JC).
+- `Let $f\colon A\to B$ be an augmentation of $X$.`: a noun of morphisms with a complement, in the binding of a map (JE).
+- The complement of a noun may not have a word that ends other nouns: an entry with `of the group $G$` made every noun that ends in `group` unreadable in all
+  articles of the field. `glossary --bundles` could refuse such an entry (JA).
+
+Reader, other:
+
+- `$x\in y$` for two ZFC sets: `y is not defined: sentence not checked`, though `y` was bound. The article says `$x$ is belonging to $y$` (JC, QC).
+- `Doc.newBuilt` asks for the classes of a built type without the properties (`HasZeroObject`): one line, then `\mathrm{Diff}(C)` (differential objects) is there;
+  its entries, article and proofs are in JD's checkpoint 2, switched off (`GapCatJD22`).
+- A phrase as the subject of a verb, or on the right of `is left adjoint to`: the six claims `mapadj…` of JD say only that a functor is a left adjoint, not of which functor.
+- Morphisms with different ends (14 rows wait for `$f$ is the first morphism of $T$`), families of objects of a sort, functors between categories of spaces (29 rows).
+- The vocabulary about morphisms of a sort, and about classes and topologies of schemes, is read only after a letter of the sort was bound (JE, JF).
+
+Wording that no author uses (second checkpoints): `the value with zero at $x$ of $f$`, `the zero-extended copy of $g$`, `the total of the ordered formal sum $c$`, `the laurent value of $v$ at $x$ under $f$`,
+`equivalent as an additive valuation to`, `a ring with a compatible action of $G$`, `module coefficient`, `module monomial` (JA); `$f$ is zero at the infinite cusp` and `$f$ is convergent to $c$ at …`
+(better than the participles, but an author writes `vanishes` and `tends to`), `at the point of external tangency of …`, `uniform convex weights` (JB); `the largest lower subset of $A$ without $x$`,
+`top-reducible modulo $B$ for $\preceq$`, `the diagonal line over $s$ with coordinates in $A$` (JC); `$a$ is compatible with the morphisms of $C$`, which says more than its words: `a` is an
+action on each fibre too (JD); `the edge between $i$ and $j$ in dimension $n$ of the simplex category`, `iterated zeroth face morphism`, `the augmentation of $X$ over the terminal object`,
+`isomorphic as an object to` (JE); `the Weierstrass curve with coefficients $a$ and $b$ and $c$ and $d$ and $e$` (commas are not read), `the finest Grothendieck topology with $F$ as a sheaf`
+(JF). `cech` has no accent.
+
+Skipped, and still notions that an article states (to be opened again): the presentation of the simplex category by generators and relations (`SimplexCategoryGenRel`, 6 rows of JE),
+the inclusion of the normalized Moore complex into the alternating face map complex (`inclusionOfMooreComplex`, JE), the relative homology as a functor of the pair
+(`SSetPair.homologyFunctor`, JE).

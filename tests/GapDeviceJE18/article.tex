@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): triangles of the derived category and snake diagrams of complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: triangles of the derived category and snake diagrams of complexes}
+
+\begin{lemma}\label{dercocone}
+Let $C$ be an abelian category. Let $K$ and $L$ be cochain complexes in $C$. Let $f\colon K\to L$ be a morphism. Let $A\in C$. Let $X$ be an object of the derived category of $C$. Let $n$ be an integer. Then the cocone triangle of $f$ in the derived category is distinguished. If $K$ is the single cochain complex of $A$ in degree $n$ and $X$ is the stalk object of $A$ in degree $n$ of the derived category, then the image of $K$ in the derived category is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{dersingledelta}
+Let $C$ be an abelian category. Let $T$ be a triangle in the derived category of $C$. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Suppose that $f$ is short exact before $g$. If $T$ is the triangle in the derived category of the short exact sequence $f$ and $g$ and $Y$ is a zero object, then the third morphism of $T$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{dersesdelta}
+Let $C$ be an abelian category. Let $K$, $L$ and $M$ be cochain complexes in $C$. Let $u\colon K\to L$ and $v\colon L\to M$ be morphisms. Suppose that $u$ is short exact before $v$. Let $T$ be a triangle in the derived category of $C$. If $T$ is the triangle in the derived category of the short exact sequence of complexes $u$ and $v$ and $L$ is acyclic, then the third morphism of $T$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{snakecomplex}
+Let $C$ be an abelian category. Let $K$, $L$ and $M$ be cochain complexes in $C$. Let $u\colon K\to L$ and $v\colon L\to M$ be morphisms. Suppose that $u$ is short exact before $v$. Let $S$ be a snake diagram in $C$. Let $n$ be an integer. If $S$ is the snake diagram of the short exact sequence of complexes $u$ and $v$ from degree $n$ and $L$ is acyclic, then the connecting morphism of $S$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{dernat}
+Let $C$ and $D$ be abelian categories. Let $F$ and $G$ be functors from $C$ to $D$. Let $\tau\colon F\to G$ be a natural transformation. Let $X$ be an object of the derived category of $C$. Let $Y$ be an object of the derived category of $D$. Suppose that $F$ is exact between abelian categories. Suppose that $G$ is exact between abelian categories. If $\tau$ is an isomorphism, then the morphism induced by $\tau$ at $X$ in the derived category is an isomorphism.
+\end{lemma}
+
+\end{document}

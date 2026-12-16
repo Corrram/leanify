@@ -1,0 +1,4 @@
+tests/GapUnblockJA30/article.tex:17:48: info: claim 0: \forall x\in \mathbb{C},\ \forall y\in \mathbb{C}\text{ with }\operatorname{JAQuatOfComplex}(x)=\operatorname{JAQuatOfComplex}(y),\ x=y
+tests/GapUnblockJA30/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

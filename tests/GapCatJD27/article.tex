@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): complements of retracts, paths in a class of morphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: complements of retracts, paths in a class of morphisms}
+
+\begin{lemma}\label{complements}
+Let $C$ be a preadditive category and let $P,Q\in\mathrm{Kar}(C)$. If $Q$ is the complement of the retract $P$, then the complement of the retract $Q$ is equal to $P$. If the idempotent of $P$ is a monomorphism and $Q$ is the complement of the retract $P$, then $Q$ is an initial object of $\mathrm{Kar}(C)$.
+\end{lemma}
+
+\begin{lemma}\label{pathsin}
+Let $C$ be a category, let $W$ be a class of morphisms of $C$, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $f$ belongs to $W$ if and only if the one-step path of $f$ in $\mathrm{Path}(C)$ belongs to the class of paths of $W$ in $\mathrm{Path}(C)$.
+\end{lemma}
+
+\end{document}

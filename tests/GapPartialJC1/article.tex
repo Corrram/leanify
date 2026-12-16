@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): restrictions and ranges of partial maps, continuity, Turing reducibility.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Partial maps and Turing reducibility, batch JC2}
+
+\begin{lemma}\label{p2res}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $A$ be a subset of $X$. Then the domain of definition of the partial map given by $f$ on $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{p2restrict}
+Let $X$ and $Y$ be sets, let $f$ be a partial map on $X$ with values in $Y$ and let $D$ be the domain of definition of $f$. Let $A$ be a subset of $D$. Then the domain of definition of the restriction of $f$ to $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{p2ran}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $A$ be a subset of $X$. Then the range of the partial map given by $f$ on $A$ equals the image of $A$ under $f$.
+\end{lemma}
+
+\begin{lemma}\label{p2cont}
+Let $X$ and $Y$ be topological spaces and let $f$ be a partial map on $X$ with values in $Y$. If $f$ is continuous, then the domain of definition of $f$ is open.
+\end{lemma}
+
+\begin{lemma}\label{p2turing}
+Let $f$, $g$ and $h$ be number-theoretic partial functions. If $f$ is Turing reducible to $g$ and $g$ is Turing reducible to $h$, then $f$ is Turing reducible to $h$.
+\end{lemma}
+
+\begin{lemma}\label{p2turingrec}
+Let $f$ and $g$ be number-theoretic partial functions. If $f$ is partial recursive, then $f$ is Turing reducible to $g$.
+\end{lemma}
+
+\begin{lemma}\label{p2turingeq}
+Let $f$ and $g$ be number-theoretic partial functions. Then $f$ is Turing equivalent to $g$ if and only if $f$ is Turing reducible to $g$ and $g$ is Turing reducible to $f$.
+\end{lemma}
+
+\end{document}

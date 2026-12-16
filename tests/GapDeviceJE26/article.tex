@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): horns, opposite simplicial sets and the walking isomorphism.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: horns, opposite simplicial sets and the walking isomorphism}
+
+\begin{lemma}\label{hornone}
+Let $X$ and $Y$ be simplicial sets. Let $f,g\colon Y\to X$ be morphisms. Let $n$ be a nonnegative integer. If $X$ is the horn of dimension $1$ with index $0$, then $f=g$. If $Y$ is the opposite simplicial set of $X$, then the opposite simplicial set of $Y$ is isomorphic as an object to $X$. If $X$ is the standard simplex of dimension $n$, then the opposite simplicial set of $X$ is isomorphic as an object to $X$.
+\end{lemma}
+
+\begin{lemma}\label{hornface}
+Let $i$, $j$ and $n$ be nonnegative integers. Let $X$ be a simplicial set. Let $x$ be a simplex of $X$. Suppose that $i\le n+1$ and $j\le n+1$ and $j\ne i$. If $x$ is the face with index $j$ of the horn of dimension $n+1$ with index $i$, then $x$ is nondegenerate.
+\end{lemma}
+
+\begin{lemma}\label{walkto}
+Let $X$ be a simplicial set. Let $x$ and $y$ be simplices of $X$. Suppose that $x$ is the source vertex of the walking isomorphism. Suppose that $y$ is the target vertex of the walking isomorphism. Then $x$ is joined to $y$ by an edge. Then $y$ is joined to $x$ by an edge. Then $x\ne y$.
+\end{lemma}
+
+\end{document}

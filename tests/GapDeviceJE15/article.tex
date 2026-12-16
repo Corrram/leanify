@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): homological functors and images of spectral objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: homological functors and images of spectral objects}
+
+\begin{lemma}\label{homdelta}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $D$ be an abelian category. Let $F\colon C\to D$ be a homological functor. Let $T$ be a distinguished triangle in $C$. Let $X,Y\in C$. Let $n$ be an integer. If $X$ is the second object of $T$ and the shift of the object $X$ by $n$ is isomorphic as an object to $Y$ and $F(Y)$ is a zero object, then the connecting morphism of $F$ at $T$ from degree $n$ is a monomorphism. If $X$ is the second object of $T$ and the shift of the object $X$ by $n+1$ is isomorphic as an object to $Y$ and $F(Y)$ is a zero object, then the connecting morphism of $F$ at $T$ from degree $n$ is an epimorphism. If the first morphism of $T$ is a split monomorphism, then the connecting morphism of $F$ at $T$ from degree $n$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{homspectral}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $D$ be an abelian category. Let $F\colon C\to D$ be a homological functor. Let $I$ be a category. Let $E$ be a triangulated spectral object in $C$ indexed by $I$. Let $S$ be a spectral object in $D$ indexed by $I$. Let $i,j\in I$. Let $f\colon i\to j$ be a morphism. Let $X,Y\in C$. Let $n$ be an integer. If $S$ is the image of $E$ under $F$ and $X$ is the object of $E$ at $f$ and the shift of the object $X$ by $n$ is isomorphic as an object to $Y$, then the object of $S$ at $f$ in degree $n$ is isomorphic as an object to $F(Y)$.
+\end{lemma}
+
+\begin{lemma}\label{trispectral}
+Let $C$ and $D$ be pretriangulated preadditive categories with zero object. Let $F\colon C\to D$ be a triangulated functor. Let $G\colon C\to D$ be a functor. Let $I$ be a category. Let $E$ be a triangulated spectral object in $C$ indexed by $I$. Let $S$ be a triangulated spectral object in $D$ indexed by $I$. Let $i,j\in I$. Let $f\colon i\to j$ be a morphism. Let $X\in C$. If $S$ is the image of $E$ under $F$ and $G$ is the underlying functor of $F$ and $X$ is the object of $E$ at $f$, then the object of $S$ at $f$ is equal to $G(X)$.
+\end{lemma}
+
+\end{document}

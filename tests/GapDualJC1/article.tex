@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): the duals of sets under a relation, filters along relations and partial maps, limits along ultrafilters.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Duals of a relation and filters, batch JC2}
+
+\begin{lemma}\label{r2symm}
+Let $X$ be a set, let $R$ be a symmetric relation on $X$ and let $S$ be a relation on $X$. If $S$ equals the largest symmetric relation contained in $R$, then $S=R$.
+\end{lemma}
+
+\begin{lemma}\label{r2wf}
+Let $X$ be a set and let $R$ be a relation on $X$. If $R$ is well-founded, then $R$ is irreflexive.
+\end{lemma}
+
+\begin{lemma}\label{r2dual}
+Let $X$ and $Y$ be sets, let $R$ be a relation from $X$ to $Y$ and let $A$ be a subset of $X$. Let $B$ be the left dual of $A$ under $R$ and let $C$ be the right dual of $B$ under $R$. Then $A\subseteq C$.
+\end{lemma}
+
+\begin{lemma}\label{f2rmap}
+Let $X$ and $Y$ be sets, let $R$ be a relation from $X$ to $Y$, let $\mathcal{F}$ be a filter on $X$ and let $B$ be a subset of $Y$. Let $\mathcal{H}$ be the image filter of $\mathcal{F}$ under $R$ and let $D$ be the relational core of $B$ under $R$. Then $B\in\mathcal{H}$ if and only if $D\in\mathcal{F}$.
+\end{lemma}
+
+\end{document}

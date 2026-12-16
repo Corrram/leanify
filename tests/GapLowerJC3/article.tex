@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): largest lower and upper subsets, the graded lexicographic order, top reductions, diagonal lines.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lower sets and monomial orders, batch JC2}
+
+\begin{lemma}\label{o2deglex}
+Let $X$ be a finite linearly ordered set, let $R$ be a commutative ring and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Let $q$ be a multivariate polynomial over $R$ with variables in $X$ and let $m$ be a monomial order on $X$. If $m$ equals the graded lexicographic monomial order on $X$ and $q$ equals the tail of $p$ for $m$, then the total degree of $q$ is at most the total degree of $p$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Hahn series of power series and Laurent polynomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Hahn series of power series and Laurent polynomials}
+
+Throughout, let $R$ be a commutative ring and let $\Gamma$ be an ordered field.
+
+\begin{lemma}\label{hpower}
+Let $f$ be a power series over $R$. Let $x$ be a Hahn series over $R$ with exponents in $\Gamma$. If $x$ is the Hahn series of the power series $f$ with exponents in $\Gamma$, then $x(0)$ is the constant coefficient of $f$.
+\end{lemma}
+
+\begin{lemma}\label{hnegative}
+Let $f$ be a power series over $R$. Let $a\in\Gamma$. Let $x$ be a Hahn series over $R$ with exponents in $\Gamma$. If $x$ is the Hahn series of the power series $f$ with exponents in $\Gamma$ and $a<0$, then $x(a)=0$.
+\end{lemma}
+
+\begin{lemma}\label{heval}
+Let $R$ be a commutative ring and let $G$ be a linearly ordered additive abelian group. Let $f$ and $g$ be power series over $R$. Let $x$ be a Hahn series over $R$ with exponents in $G$. Let $y$ be a Hahn series over $R$ with exponents in $G$. Let $z$ be a Hahn series over $R$ with exponents in $G$. Suppose that $x(a)=0$ for all $a\in G$ with $a\le 0$. If $y$ is the value of the power series $f$ at the Hahn series $x$ and $z$ is the value of the power series $g$ at the Hahn series $x$, then the value of the power series $fg$ at the Hahn series $x$ is $yz$.
+\end{lemma}
+
+\begin{lemma}\label{hcard}
+Let $R$ be a commutative ring and let $G$ be a linearly ordered additive abelian group. Let $x$ be a Hahn series over $R$ with exponents in $G$. Let $y$ be a Hahn series over $R$ with exponents in $G$. Let $\kappa$ and $\lambda$ be cardinals. Let $S\subseteq G$ and let $T\subseteq G$. If $S$ is the support of the Hahn series $x$ and $T$ is the support of the Hahn series $y$ and $\kappa$ equals the cardinal of $S$ and $\lambda$ equals the cardinal of $T$, then the cardinal of the support of the Hahn series $x+y$ is at most $\kappa+\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{levaltwo}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. Let $p$ be a laurent polynomial over $R$. Let $n\in\mathbb{N}$ and let $u\in S$. Suppose that $u$ is invertible. If $p$ is the laurent monomial of degree $n$ over $R$, then the laurent value of $p$ at $u$ under $f$ is $u^n$.
+\end{lemma}
+
+\begin{lemma}\label{linvert}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. Let $p$ be a laurent polynomial over $R$. Let $q$ be a laurent polynomial over $R$. Let $n\in\mathbb{Z}$. If $q$ is the laurent polynomial $p$ with the variable inverted, then the laurent coefficient of $q$ at $n$ is the laurent coefficient of $p$ at $-n$.
+\end{lemma}
+
+\begin{lemma}\label{ltrunc}
+Let $R$ and $S$ be commutative rings and let $f\colon R\to S$ be a ring homomorphism. Let $g$ be a polynomial over $R$. Let $p$ be a laurent polynomial over $R$. If $p$ is the laurent form of $g$, then the polynomial part of the laurent polynomial $p$ is $g$.
+\end{lemma}
+
+\end{document}

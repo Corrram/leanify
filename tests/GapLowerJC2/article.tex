@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): largest lower and upper subsets, the graded lexicographic order, top reductions, diagonal lines.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lower sets and monomial orders, batch JC2}
+
+\begin{lemma}\label{l2diag}
+Let $X$ be a set, let $I$ be a nonempty set, let $x\in X$ and let $i\in I$. Let $\ell$ be a combinatorial line over $X$ with coordinates in $I$ and let $f$ be the point of $\ell$ at $x$. If $\ell$ equals the diagonal line over $X$ with coordinates in $I$, then $f(i)=x$.
+\end{lemma}
+
+\begin{lemma}\label{o2tail}
+Let $X$ be a set, let $m$ be a monomial order on $X$, let $R$ be a commutative ring and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Let $q$ be a multivariate polynomial over $R$ with variables in $X$ and let $r$ be a multivariate polynomial over $R$ with variables in $X$. Let $x\colon X\to R$ be a map. Let $a$ be the value of $q$ at $x$ and let $b$ be the value of $r$ at $x$. If $q$ equals the leading term of $p$ for $m$ and $r$ equals the tail of $p$ for $m$, then the value of $p$ at $x$ equals $a+b$.
+\end{lemma}
+
+\begin{lemma}\label{o2reduce}
+Let $X$ be a set, let $m$ be a monomial order on $X$, let $R$ be a commutative ring and let $p$ be a multivariate polynomial over $R$ with variables in $X$. Let $q$ be a multivariate polynomial over $R$ with variables in $X$ and let $r$ be a multivariate polynomial over $R$ with variables in $X$. Let $x\colon X\to R$ be a map. If $p$ is top-reducible modulo $q$ for $m$, $r$ equals the top reduction of $p$ modulo $q$ for $m$, the value of $p$ at $x$ equals $0$ and the value of $q$ at $x$ equals $0$, then the value of $r$ at $x$ equals $0$.
+\end{lemma}
+
+\end{document}

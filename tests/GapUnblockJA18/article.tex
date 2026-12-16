@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Valuation rings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Valuation rings}
+
+Throughout, let $K$ be a field and let $G$ be a linearly ordered commutative group with zero.
+
+\begin{lemma}\label{valring}
+Let $v\colon K\to G$ be a valuation. Then the valuation ring of $v$ is a valuation subring of $K$.
+\end{lemma}
+
+\begin{lemma}\label{valmem}
+Let $v\colon K\to G$ be a valuation. Let $x\in K$. If $x$ lies in the valuation ring of $v$, then $v(x)\le 1$.
+\end{lemma}
+
+\begin{lemma}\label{valunits}
+Let $v\colon K\to G$ be a valuation. Let $A$ be a valuation subring of $K$ and let $x\in K$. If $A$ is the valuation ring of $v$ and $x$ lies in the unit group of the valuation ring $A$, then $v(x)=1$.
+\end{lemma}
+
+\begin{lemma}\label{valmax}
+Let $v\colon K\to G$ be a valuation. Let $A$ be a valuation subring of $K$ and let $x\in K$. If $A$ is the valuation ring of $v$ and $x$ lies in the maximal ideal of the valuation ring $A$, then $v(x)<1$.
+\end{lemma}
+
+\begin{lemma}\label{valinv}
+Let $K$ be a field. Let $A$ be a valuation subring of $K$. Let $x\in K$. If $x\notin A$, then $x^{-1}$ lies in the maximal ideal of the valuation ring $A$.
+\end{lemma}
+
+\begin{lemma}\label{valprincipal}
+Let $K$ be a field. Let $A$ be a valuation subring of $K$. Let $x\in K$. If $x$ lies in the principal unit group of the valuation ring $A$, then $x$ lies in the unit group of the valuation ring $A$.
+\end{lemma}
+
+\begin{lemma}\label{valloc}
+Let $K$ be a field. Let $A$ be a valuation subring of $K$. Let $P\subseteq K$. If $P$ is the maximal ideal of the valuation ring $A$, then the localization of the valuation ring $A$ at the prime ideal $P$ is $A$.
+\end{lemma}
+
+\begin{lemma}\label{addval}
+Let $R$ be a ring and let $G$ be a linearly ordered additive commutative monoid with top. Let $v\colon R\to G$ be an additive valuation and let $x,y\in R$. Then $v(xy)=v(x)+v(y)$.
+\end{lemma}
+
+\begin{lemma}\label{addvalequiv}
+Let $R$ be a ring and let $G$ be a linearly ordered additive commutative monoid with top. Let $v\colon R\to G$ be an additive valuation, let $w\colon R\to G$ be an additive valuation and let $x,y\in R$. If $v$ is equivalent as an additive valuation to $w$ and $v(x)\le v(y)$, then $w(x)\le w(y)$.
+\end{lemma}
+
+\end{document}

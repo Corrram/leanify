@@ -21,7 +21,7 @@ theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; intro C _ A K X Y h hX; have := h; exact CategoryTheory.ObjectProperty.prop_of_iso (fun X => X ∈ A) hX.2.some hX.1⟩
 /- comapisos -/
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intros; rename_i h; have := h; exact inferInstanceAs (CategoryTheory.Precoverage.HasIsos _)⟩
+  unfold claim3; intro C _ D _ K L F h; obtain ⟨h, rfl⟩ := h; have := h; exact inferInstanceAs (CategoryTheory.Precoverage.HasIsos _)⟩
 /- coverstop -/
 theorem proof4 : obligation4 := ⟨True.intro, by
   unfold claim4; intros; rename_i h hX; exact fun W => h _ (hX W)⟩

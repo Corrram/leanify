@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Evaluations of group algebras.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Evaluations of group algebras}
+
+Throughout, let $k$ and $R$ be commutative rings, let $G$ be a group, and let $f\colon k\to R$ be a ring homomorphism.
+
+\begin{lemma}\label{liftnc}
+Let $\varphi\colon G\to R$ be a map, let $g\in G$ and let $a\in k$. Let $x$ be an element of the group algebra of $G$ over $k$. If $x$ is the group algebra term at $g$ with coefficient $a$, then the group algebra evaluation of $x$ under $f$ and $\varphi$ is $f(a)\varphi(g)$.
+\end{lemma}
+
+\begin{lemma}\label{aliftnc}
+Let $k$ and $R$ be commutative rings, let $M$ be an additive abelian group and let $f\colon k\to R$ be a ring homomorphism. Let $\varphi\colon M\to R$ be a map, let $a\in M$ and let $r\in k$. Let $x$ be a generalized polynomial over $k$ with exponents in $M$. If $x$ is the term of exponent $a$ with coefficient $r$, then the value of the generalized polynomial $x$ under $f$ and $\varphi$ is $f(r)\varphi(a)$.
+\end{lemma}
+
+\end{document}

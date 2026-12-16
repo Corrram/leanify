@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): discrete categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: discrete categories}
+
+\begin{lemma}\label{discrete}
+Let $I$ be a set, let $X,Y\in\mathrm{Disc}(I)$ and let $f\colon X\to Y$ be a morphism. Then $f$ is an isomorphism. Then $X=Y$.
+\end{lemma}
+
+\begin{lemma}\label{discretemaps}
+Let $I$ and $J$ be sets and let $e\colon I\to J$ be a map. If $e$ is bijective, then the functor induced by $e$ from $\mathrm{Disc}(I)$ to $\mathrm{Disc}(J)$ is an equivalence of categories. If the functor induced by $e$ from $\mathrm{Disc}(I)$ to $\mathrm{Disc}(J)$ is essentially surjective, then $e$ is surjective. If $e$ is injective, then the functor induced by $e$ from $\mathrm{Disc}(I)$ to $\mathrm{Disc}(J)$ is full.
+\end{lemma}
+
+\begin{lemma}\label{discretefamily}
+Let $C$ be a category, let $I$ be a set and let $(X_i)_{i\in I}$ be a family of elements of $C$. If $X$ is surjective, then the functor induced by $X$ from $\mathrm{Disc}(I)$ to $C$ is essentially surjective. Then the functor induced by $X$ from $\mathrm{Disc}(I)$ to $C$ is faithful.
+\end{lemma}
+
+\end{document}

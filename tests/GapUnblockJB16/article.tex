@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB2)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{kolmogorovmap}
+Let $X$ and $Z$ be topological spaces. Let $Y$ be a Kolmogorov quotient of $X$ and let $W$ be a Kolmogorov quotient of $Z$. Let $f\colon X\to Z$ be a continuous map. Let $g\colon Y\to W$ be a map. Suppose that $g$ is the map induced by $f$ from the Kolmogorov quotient $Y$ to the Kolmogorov quotient $W$. Then $g$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{onepointvalue}
+Let $X$ be a topological space. Let $Y$ be a one-point compactification of $X$. Let $Z$ be a set. Let $c\in Z$. Let $f\colon X\to Z$ be a map. Let $q\colon X\to Y$ be a map. Let $g\colon Y\to Z$ be a map. Suppose that $g$ is the extension of $f$ to the one-point compactification $Y$ with the value $c$ at infinity. Let $z$ be the point at infinity of $Y$ over $X$. Then $g(z)=c$.
+\end{lemma}
+
+\end{document}

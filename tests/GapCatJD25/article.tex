@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): the identity comonad, comonoids in cartesian categories, group objects in preadditive categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: the identity comonad, comonoids in cartesian categories, group objects in preadditive categories}
+
+\begin{lemma}\label{identitycomonad}
+Let $C$ be a category and let $T\in\mathrm{Comonad}(C)$. Then the identity comonad of $\mathrm{Comonad}(C)$ is a terminal object of $\mathrm{Comonad}(C)$. If $T$ is the identity comonad of $\mathrm{Comonad}(C)$, then the underlying functor of $T$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{cartesiancomonoids}
+Let $C$ be a cartesian monoidal category. Then the diagonal functor from $C$ to $\mathrm{Comon}(C)$ is an equivalence of categories. Then the forgetful functor from $\mathrm{Comon}(C)$ to $C$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{preadditivegroups}
+Let $C$ be a preadditive braided cartesian monoidal category. Then the canonical functor from $C$ to $\mathrm{CommGrp}(C)$ is an equivalence of categories.
+\end{lemma}
+
+\end{document}

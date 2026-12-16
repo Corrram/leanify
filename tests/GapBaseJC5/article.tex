@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): matroids given by their bases or independent sets, direct sums, bonds and bridges, cyclically reduced words, cyclic words, binary trees.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases, bonds and words, batch JC2}
+
+\begin{lemma}\label{c2set}
+Let $X$ be a set, let $c$ be a cyclic word over $X$ and let $x\in X$. Let $A$ be a subset of $X$. If $A$ equals the set of the letters of $c$, then $x$ is a letter of $c$ if and only if $x\in A$.
+\end{lemma}
+
+\begin{lemma}\label{c2multi}
+Let $X$ be a set and let $c$ be a cyclic word over $X$. Then the cardinality of the multiset of the letters of $c$ equals the length of $c$.
+\end{lemma}
+
+\begin{lemma}\label{c2notation}
+Let $X$ be a finite set and let $f\colon X\to X$ be a map. If $f$ is a cyclic permutation, then the cycle notation of $f$ is without repeated letters.
+\end{lemma}
+
+\end{document}

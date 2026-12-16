@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows with fewer uses about sites, sheaves, schemes and elliptic curves (agent JF, checkpoint 2): Polynomials, normal forms and models of Weierstrass curves (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Further rows of sites, sheaves and curves, batch JF: Polynomials, normal forms and models of Weierstrass curves (1)}
+
+\begin{lemma}\label{xderivative}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. Let $V$ be a Weierstrass curve over $R$. If the x-derivative of the affine polynomial of $W$ equals the x-derivative of the affine polynomial of $V$, then the Weierstrass coefficient of index $4$ of $W$ equals the Weierstrass coefficient of index $4$ of $V$. If the y-derivative of the affine polynomial of $W$ equals the y-derivative of the affine polynomial of $V$, then the Weierstrass coefficient of index $3$ of $W$ equals the Weierstrass coefficient of index $3$ of $V$. If the negation polynomial of $W$ equals the negation polynomial of $V$, then the y-derivative of the affine polynomial of $W$ equals the y-derivative of the affine polynomial of $V$.
+\end{lemma}
+
+\begin{lemma}\label{phineg}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. Let $n$ be an integer. Then the bivariate multiplication numerator of $W$ of index $-n$ equals the bivariate multiplication numerator of $W$ of index $n$.
+\end{lemma}
+
+\begin{lemma}\label{threenonzero}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. If $W$ is in normal form for characteristic three with nonzero j-invariant, then $W$ is in normal form for characteristic three. If $W$ is in short normal form, then $W$ is in normal form for characteristic three. If $W$ is in normal form for characteristic three, then $W$ is in normal form for characteristic different from two. If $W$ is in normal form for characteristic two with zero j-invariant, then $W$ is in normal form for characteristic two. If $W$ is in normal form for characteristic two, then the Weierstrass coefficient of index $1$ of $W$ equals $0$ or the Weierstrass coefficient of index $3$ of $W$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{jzero}
+Let $R$ be a commutative ring and let $j\in R$. If $j$ equals the discriminant of the Weierstrass curve with coefficients $0$ and $0$ and $1$ and $0$ and $0$, then $j+27=0$. If $j$ equals the discriminant of the Weierstrass curve with coefficients $0$ and $0$ and $0$ and $1$ and $0$, then $j+64=0$. Then the c-invariant of index $4$ of the Weierstrass curve with coefficients $j-1728$ and $0$ and $0$ and $-36\cdot(j-1728)^3$ and $-(j-1728)^5$ equals $j\cdot(j-1728)^3$.
+\end{lemma}
+
+\begin{lemma}\label{standardelliptic}
+Let $K$ be a field and let $j\in K$. Then the standard Weierstrass curve with j-invariant $j$ is elliptic. Then the j-invariant of the standard Weierstrass curve with j-invariant $j$ equals $j$.
+\end{lemma}
+
+\end{document}

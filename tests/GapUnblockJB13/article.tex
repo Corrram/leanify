@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB2)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{measuremass}
+Let $X$ be a countable measurable space with measurable singletons. Let $\mu$ be a probability measure on $X$. Let $p$ be the probability mass function of the measure $\mu$. Let $x\in X$ and let $A$ be a subset of $X$ with $A=\{x\}$. Then $p(x)$ is the real measure of $A$ under $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{uniformweights}
+Let $I$ be a set. Let $A$ be a finite subset of $I$ and let $i\in A$. Let $w$ be the uniform convex weights on $A$. Then $w$ is a system of convex weights on $I$.
+\end{lemma}
+
+\begin{lemma}\label{restrictedweights}
+Let $I$ be a set. Let $w$ be a system of convex weights on $I$. Let $A$ be a subset of $I$ and let $a\in A$ with $w(a)\ne0$. Let $u$ be the normalized restriction of the convex weights $w$ to $A$. Let $i\in I$ with $i\notin A$. Then $u(i)=0$.
+\end{lemma}
+
+\begin{lemma}\label{affinebarycenter}
+Let $V$ be a real vector space and let $P$ be an affine space over $V$. Let $p\in P$. Let $A$ be a subset of $P$ with $A=\{p\}$. Let $w$ be the uniform convex weights on $A$. Then the barycenter in the affine space $P$ of the convex weights $w$ is $p$.
+\end{lemma}
+
+\begin{lemma}\label{metricouter}
+Let $X$ be a metric space. Let $\mu$ be a metric outer measure on $X$. Then $\mu$ is an outer measure on $X$.
+\end{lemma}
+
+\begin{lemma}\label{metricouterconstructed}
+Let $X$ be a metric space. Let $m$ be an outer measure on $X$. Let $\mu$ be the metric outer measure constructed from $m$. Then $\mu$ is a metric outer measure on $X$.
+\end{lemma}
+
+\begin{lemma}\label{metricouteropen}
+Let $X$ be a metric space. Let $\mu$ be a metric outer measure on $X$. Let $U$ be an open subset of $X$. Then $U$ is Caratheodory measurable for $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{outerscale}
+Let $X$ be a metric space. Let $m$ be an outer measure on $X$. Let $r\in[0,\infty]$ with $r>0$. Let $\mu$ be the metric outer measure constructed from $m$ and let $\rho$ be the outer measure constructed from $m$ at scale $r$. Let $A$ be a subset of $X$. Then $\rho(A)\le\mu(A)$.
+\end{lemma}
+
+\begin{lemma}\label{diracouter}
+Let $X$ be a set. Let $x\in X$ and let $A$ be a subset of $X$ with $x\in A$. Let $\mu$ be the Dirac outer measure at $x$. Then $\mu(A)=1$.
+\end{lemma}
+
+\begin{lemma}\label{stieltjesouter}
+Let $f$ be a Stieltjes function. Let $a$ and $b$ be real numbers. Let $\mu$ be the Stieltjes outer measure of $f$. Let $c$ be the Stieltjes measure of $(a,b]$ for $f$. Then $\mu((a,b])=c$.
+\end{lemma}
+
+\end{document}

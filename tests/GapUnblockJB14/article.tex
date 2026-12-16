@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB2)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{signeddensityconverse}
+Let $X$ be a measurable space. Let $\nu$ be a signed measure on $X$. Let $\mu$ be a sigma-finite measure on $X$. Let $f$ be the Radon-Nikodym derivative of the signed measure $\nu$ with respect to $\mu$. If $\nu$ is absolutely continuous with respect to the measure $\mu$, then $\nu$ is absolutely continuous with respect to the measure $\mu$ with density $f$.
+\end{lemma}
+
+\begin{lemma}\label{vectordensity}
+Let $X$ be a measurable space. Let $E$ be a Banach space. Let $\mu$ be a measure on $X$ and let $f\colon X\to E$ be a map. Let $\nu$ be a vector measure on $X$ with values in $E$. If $\nu$ is absolutely continuous with respect to the measure $\mu$ with density $f$, then $\nu$ is absolutely continuous with respect to the measure $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{vectorimage}
+Let $X$ be a measurable space. Let $E$ and $F$ be normed spaces. Let $\nu$ be a vector measure on $X$ with values in $E$. Let $f\colon E\to F$ be a continuous linear map. Let $\rho$ be a vector measure on $X$ with values in $F$. Suppose that the image of the vector measure $\nu$ under $f$ is $\rho$. Let $A$ be a measurable subset of $X$. Then $\rho(A)=f(\nu(A))$.
+\end{lemma}
+
+\begin{lemma}\label{boxinterior}
+Let $I$ be a set. Let $B$ be a half-open box over $I$. Let $C$ be the interior of the box $B$. Then $C\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{unitpartition}
+Let $I$ be a finite index set. Let $B$ be a half-open box over $I$. Suppose that $B$ has integral vertices. Let $n$ be a positive integer. Let $p$ be a tagged box prepartition over $I$. Suppose that the unit partition of the box $B$ of scale $n$ is $p$. Then the covered region of $p$ is $B$.
+\end{lemma}
+
+\end{document}

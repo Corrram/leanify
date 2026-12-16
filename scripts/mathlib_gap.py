@@ -363,7 +363,7 @@ for _d, _hs in {
     # (a graded object of `C` is a family of objects `$(X_i)_{i\in I}$`, a morphism of them a family of morphisms)
     "family": "CategoryTheory.GradedObject",
     # (an object of `Action V G` is an object `X` of `V` with a family of morphisms `$(r_g\colon X\to X)_{g\in G}$` that
-    # is acting on the object `X`; a morphism is one that commutes with the two actions)
+    # acts on `X`; a morphism is one that is equivariant for the two actions)
     "family of endomorphisms": "Action",
     # (a subgroupoid is the class of its morphisms)
     "class of morphisms": "CategoryTheory.Subgroupoid",
@@ -422,6 +422,18 @@ for _d, _hs in {
         MulAction.orbitRel.Quotient""",
     # (a word is a list of its letters)
     "list": "FreeMonoid FreeAddMonoid",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JA, checkpoint 2 (batch JA2): `Let $x$ be an element of the unitization of $A$ over $R$`, `an element of the skew group algebra of
+# $G$ over $R$`, `a module polynomial over $R$ with coefficients in $M$`
+READABLE |= {"Unitization", "SkewMonoidAlgebra", "PolynomialModule"}
+for _d, _hs in {
+    # (a valuation ring of `K` and a star subalgebra are subsets)
+    "subset": "ValuationSubring NonUnitalStarSubalgebra",
+    # (an additive valuation is its map)
+    "map": "AddValuation",
+    # (a nonempty word is a list of its letters)
+    "list": "FreeSemigroup FreeAddSemigroup",
 }.items():
     DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
 # JA: end
@@ -491,6 +503,13 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
 # JF: end
+# JD: categories built from a category or a set, and gluing data as a sort (`$P\in\mathrm{Center}(C)$`, `$X\in\mathrm{Disc}(I)$`,
+# `Let $D$ be a gluing datum in $C$.`; batch JD2)
+READABLE |= {"CategoryTheory.Center", "CategoryTheory.FreeMonoidalCategory",
+             "CategoryTheory.Discrete", "CategoryTheory.GlueData"}
+# (a subobject classifier is its morphism `true`)
+DEVICES["arrow"] += " CategoryTheory.Subobject.Classifier"
+# JD: end (batch JD2)
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

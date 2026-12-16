@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB2)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{semiconjugacy}
+Let $T$ be a topological additive group. Let $X$ be a topological space. Let $Y$ be a topological space. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $X$. Suppose that $f$ is a continuous flow of $T$ on $X$. Let $(g_t)_{t\in T}$ be a family of maps from $Y$ to $Y$. Suppose that $g$ is a continuous flow of $T$ on $Y$. Let $h\colon X\to Y$ be a map. Suppose that $f$ is semiconjugate to the flow $g$ via $h$. Let $t\in T$ and $x\in X$. Then $h(f_t(x))=g_t(h(x))$.
+\end{lemma}
+
+\begin{lemma}\label{flowfactor}
+Let $T$ be a topological additive group. Let $X$ be a topological space. Let $Y$ be a topological space. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $X$. Suppose that $f$ is a continuous flow of $T$ on $X$. Let $(g_t)_{t\in T}$ be a family of maps from $Y$ to $Y$. Suppose that $g$ is a continuous flow of $T$ on $Y$. Let $h\colon X\to Y$ be a map. If $f$ is semiconjugate to the flow $g$ via $h$, then $f$ is semiconjugate to the flow $g$.
+\end{lemma}
+
+\begin{lemma}\label{forwardorbit}
+Let $T$ be an ordered topological additive group. Let $X$ be a topological space. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $X$. Suppose that $f$ is a continuous flow of $T$ on $X$. Let $x\in X$ and let $A\subseteq X$. Suppose that $A$ is the forward orbit of $x$ under the flow $f$. Then $x\in A$.
+\end{lemma}
+
+\begin{lemma}\label{timereversal}
+Let $T$ be a topological additive group. Let $X$ be a topological space. Let $(f_t)_{t\in T}$ be a family of maps from $X$ to $X$. Suppose that $f$ is a continuous flow of $T$ on $X$. Let $(g_t)_{t\in T}$ be a family of maps from $X$ to $X$. Suppose that $g$ is the time reversal of the flow $f$. Let $t\in T$ and $x\in X$. Then $g_t(f_t(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{uniformmass}
+Let $X$ be a set. Let $A$ be a finite subset of $X$ and let $x\in A$ and $y\in A$. Let $p$ be the uniform probability mass function of the set $A$. Then $p(x)=p(y)$.
+\end{lemma}
+
+\begin{lemma}\label{multisetmass}
+Let $X$ be a set. Let $m$ be a multiset of elements of $X$. Let $p\colon X\to\mathbb{R}$ be a map. Let $x\in X$. Suppose that $x$ is an element of $m$. Suppose that $p$ is the empirical probability mass function of the multiset $m$. Then $p(x)>0$.
+\end{lemma}
+
+\begin{lemma}\label{conditionalmass}
+Let $X$ be a set. Let $p\colon X\to\mathbb{R}$ be a probability mass function. Let $A$ be a subset of $X$ and let $a\in A$ with $p(a)\ne0$. Let $q$ be the conditional probability mass function of $p$ given $A$. Let $x\in X$ with $x\notin A$. Then $q(x)=0$.
+\end{lemma}
+
+\begin{lemma}\label{proportionalmass}
+Let $X$ be a nonempty finite set. Let $f\colon X\to[0,\infty]$ be a map with $f(y)=1$ for every $y\in X$. Then the probability mass function proportional to $f$ is the uniform probability mass function of the set $X$.
+\end{lemma}
+
+\end{document}

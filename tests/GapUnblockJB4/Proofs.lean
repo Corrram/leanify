@@ -49,10 +49,11 @@ theorem proof7 : obligation7 := ⟨by
   · rw [MeasureTheory.Measure.toENNRealVectorMeasure_apply_measurable hm] at hs
     rw [MeasureTheory.withDensityᵥ_apply ((MeasureTheory.AEEqFun.integrable_mk hf).1 h) hm, MeasureTheory.setIntegral_measure_zero _ hs]
   · exact MeasureTheory.VectorMeasure.not_measurable _ hm⟩
-theorem proof8 : obligation8 := ⟨by
-  unfold meaningful8; exact fun X _ y z s _ h => h, by
-  unfold claim8; intro X _ μ f ν hν hf h
-  rw [h]; exact ⟨JBOfVM_is _, by rw [JBVM_of]; exact MeasureTheory.Measure.withDensityᵥ_absolutelyContinuous _ _⟩⟩
+theorem proof8 : obligation8 := ⟨True.intro, by
+  unfold claim8; intro X _ μ f ν hν _ h
+  refine ⟨hν, ?_⟩
+  rw [show JBVM ν = μ.withDensityᵥ f from MeasureTheory.VectorMeasure.ext fun A hA => by rw [JBVM_apply hν hA, h.2.2 A hA]]
+  exact MeasureTheory.Measure.withDensityᵥ_absolutelyContinuous _ _⟩
 theorem proof9 : obligation9 := ⟨by
   unfold meaningful9; exact fun E _ _ X _ z s t _ a h _ => h.1, by
   unfold claim9; intro E _ _ X _ x y v _ A hA h; subst h; exact MeasureTheory.VectorMeasure.dirac_apply_of_mem hA.1 hA.2⟩
@@ -71,11 +72,10 @@ theorem proof14 : obligation14 := ⟨by
   unfold meaningful14; exact fun X _ y hy z _ _ _ => ⟨hy, leb _ _⟩, by
   unfold claim14; intro X _ ν _ μ _ f hf; rw [funext hf]; exact MeasureTheory.SignedMeasure.integrable_rnDeriv _ _⟩
 theorem proof15 : obligation15 := ⟨by
-  unfold meaningful15; intro X _ y hy z _ s; refine ⟨fun _ => ⟨hy, leb _ _⟩, fun hs t => ⟨fun _ => ⟨hy, leb _ _⟩, fun _ _ _ => ?_⟩⟩
-  rw [funext hs]; exact MeasureTheory.SignedMeasure.integrable_rnDeriv _ _, by
-  unfold claim15; intro X _ ν hν μ _ f hf σ hσ ρ hρ A hA
+  unfold meaningful15; exact fun X _ y hy z _ s => ⟨fun _ => ⟨hy, leb _ _⟩, fun _ t _ => ⟨hy, leb _ _⟩⟩, by
+  unfold claim15; intro X _ ν hν μ _ f hf σ hσ ρ _ A hA hρ
   have := leb (JBVM ν) μ
-  rw [hσ, hρ, JBOfVM_apply _ hA, JBOfVM_apply _ hA, funext hf, ← JBVM_apply hν hA]
+  rw [hσ, hρ.2.2 A hA, JBOfVM_apply _ hA, funext hf, ← JBVM_apply hν hA]
   conv_lhs => rw [← MeasureTheory.SignedMeasure.singularPart_add_withDensity_rnDeriv_eq (s := JBVM ν) (μ := μ)]
   rfl⟩
 theorem proof16 : obligation16 := ⟨True.intro, by

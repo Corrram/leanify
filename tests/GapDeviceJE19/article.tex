@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): terms of a spectral object.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: terms of a spectral object}
+
+\begin{lemma}\label{specoptoe}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l\in I$. Let $f\colon i\to j$, $g\colon j\to k$ and $h\colon k\to l$ be morphisms. Let $A\in C$. Let $n$ be an integer. Then the projection from the opcycles to the spectral sequence term of $E$ at $f$, $g$ and $h$ in degree $n$ is an epimorphism. Then the inclusion into the cycles of $E$ of the spectral sequence term at $f$, $g$ and $h$ in degree $n$ is a monomorphism. If $A$ is the object of $E$ at $f$ in degree $n$, then the object of opcycles of $E$ at $f$ and $\mathrm{id}_j$ in degree $n$ is isomorphic as an object to $A$.
+\end{lemma}
+
+\begin{lemma}\label{specmapone}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l,p\in I$. Let $f\colon i\to j$, $g\colon j\to k$, $h\colon k\to l$ and $q\colon l\to p$ be morphisms. Let $A\in C$. Let $n$ be an integer. If the object of $E$ at $f$ in degree $n+1$ is a zero object and $A$ is the spectral sequence term of $E$ at $g$, $h$ and $q$ in degree $n$, then the spectral sequence term of $E$ at $g\circ f$, $h$ and $q$ in degree $n$ is isomorphic as an object to $A$. If the object of $E$ at $q$ in degree $n-1$ is a zero object and $A$ is the spectral sequence term of $E$ at $f$, $g$ and $h$ in degree $n$, then the spectral sequence term of $E$ at $f$, $g$ and $q\circ h$ in degree $n$ is isomorphic as an object to $A$.
+\end{lemma}
+
+\end{document}

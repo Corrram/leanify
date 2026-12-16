@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 2): faces, degeneracies and images of simplices.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: faces, degeneracies and images of simplices}
+
+\begin{lemma}\label{simpimagedim}
+Let $X$ and $Y$ be simplicial sets. Let $f\colon X\to Y$ be a morphism. Let $x$ be a simplex of $X$. Let $y$ be a simplex of $Y$. Suppose that $y$ is the image of $x$ under $f$. Then the dimension of $y$ is equal to the dimension of $x$. If $x$ is degenerate, then $y$ is degenerate. If $f$ is a monomorphism and $x$ is nondegenerate, then $y$ is nondegenerate.
+\end{lemma}
+
+\begin{lemma}\label{simpdegface}
+Let $X$ be a simplicial set. Let $x$ and $y$ be simplices of $X$. Let $n$ and $i$ be nonnegative integers. Suppose that $x$ is of dimension $n$ and $i\le n$. Suppose that $y$ is the degeneracy of $x$ with index $i$. Then the face of $y$ with index $i$ is equal to $x$. Then $y$ is degenerate.
+\end{lemma}
+
+\begin{lemma}\label{simpfacedim}
+Let $X$ be a simplicial set. Let $x$ and $y$ be simplices of $X$. Let $n$ and $i$ be nonnegative integers. Suppose that $x$ is of dimension $n+1$ and $i\le n+1$. If $y$ is the face of $x$ with index $i$, then the dimension of $y$ is equal to $n$.
+\end{lemma}
+
+\begin{lemma}\label{simpjoined}
+Let $X$ be a simplicial set. Let $x$, $y$ and $e$ be simplices of $X$. If $e$ is of dimension $1$ and $x$ is the face of $e$ with index $1$ and $y$ is the face of $e$ with index $0$, then $x$ is joined to $y$ by an edge.
+\end{lemma}
+
+\begin{lemma}\label{stdedgeface}
+Let $i$, $j$, $k$, $m$ and $n$ be nonnegative integers. Let $X$ be a simplicial set. Let $x$ be a simplex of $X$. Suppose that $i\le j$ and $j\le k$ and $k\le n$. If $x$ is the edge between $i$ and $j$ of the standard simplex of dimension $n$, then the face of $x$ with index $0$ is the constant simplex of dimension $0$ at the vertex $j$ of the standard simplex of dimension $n$. If $x$ is the edge between $i$ and $j$ of the standard simplex of dimension $n$ and $i=j$, then $x$ is degenerate. If $x$ is the triangle with vertices $i$, $j$ and $k$ of the standard simplex of dimension $n$, then the face of $x$ with index $1$ is the edge between $i$ and $k$ of the standard simplex of dimension $n$. If $x$ is the constant simplex of dimension $m+1$ at the vertex $i$ of the standard simplex of dimension $n$, then $x$ is degenerate.
+\end{lemma}
+
+\end{document}

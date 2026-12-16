@@ -1,0 +1,9 @@
+tests/GapSortJF24/article.tex:15:35: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preregular}(X)\Rightarrow \operatorname{PreToGrothendieck}(\operatorname{RegularCoverage}(y\mapsto \top))=\operatorname{RegularTopology}(y\mapsto \top)
+tests/GapSortJF24/article.tex:15:143: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preregular}(X)\Rightarrow \operatorname{IsCoverage}(\operatorname{RegularCoverage}(y\mapsto \top))
+tests/GapSortJF24/article.tex:19:36: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Precoherent}(X)\Rightarrow \operatorname{PreToGrothendieck}(\operatorname{CoherentCoverage}(y\mapsto \top))=\operatorname{CoherentTopology}(y\mapsto \top)
+tests/GapSortJF24/article.tex:19:146: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Precoherent}(X)\Rightarrow \operatorname{IsCoverage}(\operatorname{CoherentCoverage}(y\mapsto \top))
+tests/GapSortJF24/article.tex:23:47: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.FinitaryPreExtensive}(X)\Rightarrow \operatorname{PreToGrothendieck}(\operatorname{ExtensiveCoverage}(y\mapsto \top))=\operatorname{ExtensiveTopology}(y\mapsto \top)
+tests/GapSortJF24/article.tex:23:159: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.FinitaryPreExtensive}(X)\Rightarrow \operatorname{IsCoverage}(\operatorname{ExtensiveCoverage}(y\mapsto \top))
+tests/GapSortJF24/article.tex: 0 definitions, 6 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

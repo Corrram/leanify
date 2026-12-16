@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (round 1, batch JB2)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{hurwitzentire}
+Let $a$ be a real number and let $s$ be a complex number. Then the entire part of the completed even Hurwitz zeta function of $a$ at $1-s$ is the entire part of the completed cosine zeta function of $a$ at $s$.
+\end{lemma}
+
+\begin{lemma}\label{eisensteinlevel}
+Let $\tau$ be a complex number with $\operatorname{Im}(\tau)>0$. Let $N$ be a positive integer and let $a$, $b$ and $k$ be integers with $k\ge3$. Then the Eisenstein series of weight $k$ and level $N$ for the residues $a$ and $b$ at $\tau+1$ is the Eisenstein series of weight $k$ and level $N$ for the residues $a$ and $a+b$ at $\tau$.
+\end{lemma}
+
+\begin{lemma}\label{gelfandproduct}
+Let $A$ be a complex Banach algebra. Let $x,y\in A$. Let $f\colon A\to\mathbb{C}$ be a continuous character. Let $u$ be the Gelfand transform of $x$ at $f$ and let $v$ be the Gelfand transform of $y$ at $f$. Then the Gelfand transform of $xy$ at $f$ is $uv$.
+\end{lemma}
+
+\begin{lemma}\label{kernelcharacter}
+Let $A$ be a commutative complex Banach algebra. Let $M$ be a maximal ideal of $A$. Let $f$ be the character with kernel $M$. Let $x\in M$. Then $f(x)=0$.
+\end{lemma}
+
+\end{document}

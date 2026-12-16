@@ -35,8 +35,8 @@ theorem proof1 : obligation1 := ⟨True.intro, by
 /- acttriv -/
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2
-  intro C _ G _ X Y r s f
-  exact ⟨Action.trivial G X, rfl, fun _ => rfl⟩⟩
+  intro C _ G _ X Y r s f h
+  exact ⟨Action.trivial G X, rfl, fun g => by subst h; rfl⟩⟩
 /- actinter -/
 theorem proof3 : obligation3 := ⟨True.intro, by
   unfold claim3

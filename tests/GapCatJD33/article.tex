@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 2): equivalences and adjunctions between additive monoid objects and additive group objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories built from a category, batch JD: equivalences and adjunctions between additive monoid objects and additive group objects}
+
+\begin{lemma}\label{inducedaddmon}
+Let $C$ and $D$ be cartesian monoidal categories, let $F\colon C\to D$ be a functor and let $G\colon D\to C$ be a functor. If $F$ is monoidal and $F$ is an equivalence of categories, then the functor induced by $F$ from $\mathrm{AddMon}(C)$ to $\mathrm{AddMon}(D)$ is an equivalence of categories. If $F$ is monoidal, $G$ is monoidal and $F$ is left adjoint to $G$, then the functor induced by $F$ from $\mathrm{AddMon}(C)$ to $\mathrm{AddMon}(D)$ is a left adjoint. If $F$ is monoidal and $F$ is an equivalence of categories, then the functor induced by $F$ from $\mathrm{AddGrp}(C)$ to $\mathrm{AddGrp}(D)$ is an equivalence of categories. If $F$ is monoidal, $G$ is monoidal and $F$ is left adjoint to $G$, then the functor induced by $F$ from $\mathrm{AddGrp}(C)$ to $\mathrm{AddGrp}(D)$ is a left adjoint.
+\end{lemma}
+
+\end{document}

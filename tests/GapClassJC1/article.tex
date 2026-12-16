@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC2): unions, intersections and power classes of ZFC classes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Classes of sets, batch JC2}
+
+\begin{lemma}\label{z2union}
+Let $K$ and $L$ be ZFC classes and let $x$ be a ZFC set. Let $y$ be a ZFC set. Suppose that $y\in K$ and that $x$ is belonging to $y$. If $L$ equals the class union of $K$, then $x\in L$.
+\end{lemma}
+
+\begin{lemma}\label{z2inter}
+Let $K$ and $L$ be ZFC classes and let $x$ be a ZFC set. Let $y$ be a ZFC set. Suppose that $y\in K$ and $x\in L$. If $L$ equals the class intersection of $K$, then $x$ is belonging to $y$.
+\end{lemma}
+
+\begin{lemma}\label{z2power}
+Let $K$ and $L$ be ZFC classes and let $x$ be a ZFC set. Let $y$ be a ZFC set. Suppose that $x\in L$ and that $y$ is belonging to $x$. If $L$ equals the power class of $K$, then $y\in K$.
+\end{lemma}
+
+\end{document}

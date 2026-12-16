@@ -1,0 +1,4 @@
+tests/GapLowerJC3/article.tex:15:254: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{LinearOrder}(X)\land \operatorname{Finite}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{MvPolynomial}(X)(Y),\ \forall s\in \operatorname{MvPolynomial}(X)(Y),\ \forall t\in \operatorname{JCMonomialOrderOf}(X)\text{ with }t=\operatorname{DegLexOrder}(a\mapsto \top)\land s=\operatorname{MonomialTail}(z)(t),\ \operatorname{totalDegree}(s)\le \operatorname{totalDegree}(z)
+tests/GapLowerJC3/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

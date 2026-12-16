@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 2): Polynomials with coefficients in a module.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Polynomials with coefficients in a module}
+
+Throughout, let $R$ be a commutative ring and let $M$ be a module over $R$.
+
+\begin{lemma}\label{mpeval}
+Let $p$ be a module polynomial over $R$ with coefficients in $M$. Let $n\in\mathbb{N}$, let $m\in M$ and let $r\in R$. If $p$ is the module monomial of degree $n$ with coefficient $m$ over $R$, then the value of the module polynomial $p$ at $r$ is $r^nm$.
+\end{lemma}
+
+\begin{lemma}\label{mpcoeff}
+Let $p$ be a module polynomial over $R$ with coefficients in $M$. Let $n\in\mathbb{N}$ and let $m\in M$. If $p$ is the module monomial of degree $n$ with coefficient $m$ over $R$, then the module coefficient of degree $n$ of $p$ is $m$.
+\end{lemma}
+
+\begin{lemma}\label{mpcomp}
+Let $p$ be a module polynomial over $R$ with coefficients in $M$. Let $q$ be a module polynomial over $R$ with coefficients in $M$. Let $f$ be a polynomial over $R$ and let $r\in R$. If $q$ is the composition of the module polynomial $p$ with $f$, then the value of the module polynomial $q$ at $r$ is the value of the module polynomial $p$ at $f(r)$.
+\end{lemma}
+
+\begin{lemma}\label{mpmap}
+Let $R$ be a commutative ring, let $M$ be a module over $R$ and let $N$ be a module over $R$. Let $p$ be a module polynomial over $R$ with coefficients in $M$. Let $q$ be a module polynomial over $R$ with coefficients in $N$. Let $f\colon M\to N$ be a linear map, let $r\in R$ and let $m\in M$. If $m$ is the value of the module polynomial $p$ at $r$ and $q$ is the image of the module polynomial $p$ under $f$, then the value of the module polynomial $q$ at $r$ is $f(m)$.
+\end{lemma}
+
+\end{document}
