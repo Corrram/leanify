@@ -3,6 +3,7 @@
 # artifact `audit-costs-K` of each audit job); `scripts/ci.sh` orders and divides the audits by
 # them, and leaves out of the sample of a pull request the audits that need more memory than
 # the runner has for one. An article without a line is estimated (`costs` of scripts/ci.sh).
+tests/BoundObjects/article.tex 681 7185
 tests/Default/article.tex 454 4587
 tests/GapCalculus2/article.tex 466 3594
 tests/GapCatFM1/article.tex 545 3009
@@ -38,3 +39,4 @@ tests/GapUnblockJB4/article.tex 667 4028
 tests/GapUnblockQA8/article.tex 436 6358
 tests/Graphs/article.tex 101 1885
 tests/Scopes/article.tex 56 1920
+tests/VerbPhrases/article.tex 834 9488
