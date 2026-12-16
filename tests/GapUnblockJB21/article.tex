@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{completioniso}
+Let $G$ and $H$ be objects of the category of groups. Let $f\colon G\to H$ be a morphism. If $f$ is an isomorphism, then the morphism of profinite completions induced by $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pgrpspacefinite}
+Let $G$ be an object of the category of profinite groups. If the underlying profinite space of $G$ is finite, then the underlying profinite space of the limit of the finite quotients of $G$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{cokernelprojsurj}
+Let $V$ and $W$ be objects of the category of seminormed groups. Let $f\colon V\to W$ be a morphism. Then the projection onto the cokernel of $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{cokernelprojnoninc}
+Let $V$ and $W$ be objects of the category of seminormed groups. Let $f\colon V\to W$ be a morphism. Then the projection onto the cokernel of $f$ is norm-nonincreasing.
+\end{lemma}
+
+\begin{lemma}\label{cokernelfactor}
+Let $U$, $V$ and $W$ be objects of the category of seminormed groups. Let $f\colon U\to V$ be a morphism. Let $g\colon V\to W$ be a morphism. Suppose that $g\circ f$ is a zero morphism. Then the norm of the factorization of $g$ through the cokernel of $f$ is at most the norm of $g$.
+\end{lemma}
+
+\begin{lemma}\label{cokernelfactorzero}
+Let $U$, $V$ and $W$ be objects of the category of seminormed groups. Let $f\colon U\to V$ be a morphism. Let $g\colon V\to W$ be a morphism. Suppose that $g\circ f$ is a zero morphism. If $g$ is surjective, then the factorization of $g$ through the cokernel of $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{seminormednorm}
+Let $V$ and $W$ be objects of the category of seminormed groups. Let $f\colon V\to W$ be a morphism. Then $f$ is norm-nonincreasing if and only if the norm of $f$ is at most $1$.
+\end{lemma}
+
+\begin{lemma}\label{completioncomplete}
+Let $V$ be an object of the category of seminormed groups. Then the completion of $V$ is complete.
+\end{lemma}
+
+\begin{lemma}\label{completionseparated}
+Let $V$ be an object of the category of seminormed groups. Then the completion of $V$ is separated.
+\end{lemma}
+
+\begin{lemma}\label{completionisometric}
+Let $V$ be an object of the category of seminormed groups. Then the canonical morphism of $V$ to its completion is isometric.
+\end{lemma}
+
+\begin{lemma}\label{completioninduced}
+Let $V$ and $W$ be objects of the category of seminormed groups. Let $f\colon V\to W$ be a morphism. Then the norm of the morphism of completions induced by $f$ is the norm of $f$.
+\end{lemma}
+
+\begin{lemma}\label{completionextension}
+Let $V$ and $W$ be objects of the category of seminormed groups. Let $f\colon V\to W$ be a morphism. Suppose that $W$ is complete and $W$ is separated. If $f$ is surjective, then the extension of $f$ to the completion is surjective.
+\end{lemma}
+
+\begin{lemma}\label{seminormedgiven}
+Let $E$ and $F$ be seminormed groups. Let $f\colon E\to F$ be a normed group homomorphism. If $f$ is surjective, then the morphism of seminormed groups given by $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{pairiso}
+Let $X$ and $Y$ be topological pairs. Let $f\colon X\to Y$ be a morphism. If the component of $f$ on the first spaces is an isomorphism and the component of $f$ on the second spaces is an isomorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pairmono}
+Let $X$ be a topological pair. Then the embedding of $X$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pairj}
+Let $X$ be a topological pair. Then the canonical morphism to $X$ from the pair of its first space and the empty space is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pairdiag}
+Let $X$ be an object of the category of topological spaces. Then the embedding of the topological pair of $X$ and itself is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pairsubset}
+Let $X$ be a topological space. Let $A$ be a subset of $X$. If $A=X$, then the embedding of the topological pair of the whole space and its subset $A$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pairhomotopic}
+Let $X$ and $Y$ be topological pairs. Let $f\colon X\to Y$ and $g\colon X\to Y$ be morphisms. If $f$ is homotopic to $g$, then $g$ is homotopic to $f$.
+\end{lemma}
+
+\begin{lemma}\label{pairhomotopictrans}
+Let $X$ and $Y$ be topological pairs. Let $f\colon X\to Y$, $g\colon X\to Y$ and $h\colon X\to Y$ be morphisms. If $f$ is homotopic to $g$ and $g$ is homotopic to $h$, then $f$ is homotopic to $h$.
+\end{lemma}
+
+\end{document}

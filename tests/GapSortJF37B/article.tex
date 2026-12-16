@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Free objects, exterior powers and tensor algebras (1).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Free objects, exterior powers and tensor algebras (1)}
+
+\begin{lemma}\label{freealgebra}
+Let $R$ be a commutative ring. Let $M$ be a module over $R$. Let $N$ be a module over $R$. Let $f\colon M\to N$ be a map. Let $X$ and $Y$ be objects of the category of algebras over $R$. If $f$ is bijective, $X$ is the free object of the category of algebras over $R$ on $M$ and $Y$ is the free object of the category of algebras over $R$ on $N$, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\end{document}

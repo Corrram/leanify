@@ -1915,7 +1915,7 @@ Batch JE (simplicial objects, triangles, t-structures, derived categories, spect
 
 Batch JF (sites, sheaves, Weierstrass curves, more large categories):
 
-- Reader, small: `$W$ has good reduction over $R$` is not read; `is of good reduction over $R$` is.
+- Reader, small: `$W$ has good reduction over $R$` is not read; `is of good reduction over $R$` is. (Done in 0.13.0: `has` is read.)
 - Reader: functors between large categories (most of the rows left of `MonCat`, `AddMonCat`, `AddGrpCat`, `TopModuleCat`).
 - Reader: the words about a morphism of a large category are read only after a morphism of it was bound. So an earlier lemma decides
   whether a sentence is read, which the author cannot see.
@@ -1986,3 +1986,57 @@ the inclusion of the normalized Moore complex into the alternating face map comp
 - `$[x(y+1)]^2$`: square brackets are not read as parentheses.
 - An object with a condition that is about nothing in the claim is left out without a message (`Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=2$.`).
   The claim is stronger than the sentence. A line in the reports would help the author who cannot prove it.
+  JF met it with a hypothesis: `Let $f\colon R\to R$ be a map. Suppose that $f$ is bijective. Then $X$ is isomorphic as an object to $Y$.`
+
+# Unblock, round 1, integration 6 (2026-12-16): what the third checkpoints of JB and JF left open
+
+**A wrong reading, not corrected** (JF, confirmed at the integration). `Let $R$ be a commutative ring and let $M$ be a finitely generated module over $R$.` is
+read with `AddMonoid.FG M`, generated as an additive monoid, and not with `Module.Finite R M`. `Let $M$ be a finite module over $R$.` is read with `Finite M`, a
+finite set. There is no warning. The adjectives of an additive monoid and of a type are taken before the noun `module`. `finite-dimensional module over $R$`
+gives `Module.Finite`. No test article has the sentence. This one comes before all others below, since the statement is another one.
+
+Reader (JB, defects R1 to R9 of its designs; each sentence is refused if nothing else is said):
+
+- R2, to repair first, and more general than the item of JF in integration 4: `isomorphism`, `epimorphism` and `monomorphism` at a built sort are read only after a
+  sentence of the article has bound a morphism of this sort (`Elab.ensureBuiltSort`). `Let $M$ and $N$ be smooth manifolds. Let $f\colon M\to N$ be a diffeomorphism. Then the
+  morphism of locally ringed spaces of smooth functions induced by $f$ is an isomorphism.` is refused in an article that binds no locally ringed space. `is an
+  open immersion` is read. So an earlier result decides whether a sentence is read.
+- R4, a fault of the checker: `Suppose that $f$ is a split epimorphism.` at a built category is read, and then the Lean file fails (`YIsSplitEpiOf is not stated for the type …`).
+  The checker has to refuse it. (Reported by JB, not repeated.)
+- R1. A letter for an object or a morphism of a built category that a phrase gives: `Let $T$ be the Stone-Cech compactification of $X$.`, `Let $p$ be the projection of $S$
+  onto its finite quotient of level $n$.` The articles say the phrase where it is used, or `If $X$ equals the …`.
+- R9, the same with a property: `Let $g$ be the morphism to $H$ from the profinite completion of $G$ that extends $f$.`
+- R3. Arithmetic and order at a built field: `Let $x$ and $y$ be hyperreal numbers. Then $xy=yx$.`, `$x<y$`, `$-x$`, `$x^{-1}$`. JB found `$x+y$` read; `Then $x+y=y+x$.`
+  was refused at the integration.
+- R5. `and` inside a phrase of a hypothesis splits the sentence: `If $P$ equals the topological pair of the whole space and its subset $A$, then …`.
+- R6. A set that a phrase or a formula gives, on the right of an inclusion: `$A$ is contained in the skeleton of dimension $n$ of $K$` and
+  `$A\subseteq\bigcup_{i\in I}U_i$`. `Let $B$ be the skeleton …. Then $A\subseteq B$.` is read.
+- R7. `Let $(\rho_i)_{i\in I}$ be a family of maps from $X$ to $\mathbb{R}$.` is refused (a family of maps into a type of the article is read);
+  `Let $\rho_i\colon X\to\mathbb{R}$ be a map for every $i\in I$.` is read.
+- R8. `Suppose that $\lim_{n\to\infty}a_n=0$.` gives a meaningfulness that nobody can prove: the existence of the limit should be part of the hypothesis. `Suppose that
+  $a_n\to0$ as $n\to\infty$.` is read well.
+
+Reader (JF, designs 14):
+
+- `Let $X$ be an object of the category of groups with zero.`: the noun ends before `with`. So the sort of `GrpWithZero` was left out.
+- `If $D$ is the base change of $C$ along $f$, then …` is not read for a change of variables `$C$`; `$D$ equals the base change of $C$ along $f$` is. Two entries
+  have the phrase.
+- A phrase after `to` or `under`: `$X$ is isomorphic as an object to the restriction of scalars of $Y$ along $f$`, `the image of $W$ under the product of the changes of variables
+  $C$ and $D$`. Only a letter is read there. (The adjective of JC and JE in integration 4, for two more forms.)
+- A commutative ring that a sentence binds is not a semiring for the entries about semirings, and an additive abelian group is no additive semigroup: `Let $M$ and $N$ be commutative
+  rings. … $g\colon X\to Y$ in the category of commutative semirings is induced by the homomorphism $f\colon M\to N$.` The articles bind commutative semirings apart.
+- `Let $X$ be an object of the category of modules over $R$. Then $X$ is a zero object.` (also `terminal object`, `the image of $f$`): the constants about a category at universe 1,
+  and the entries of the parameter `P` read at the sorts that have a category (JF, design 12; 111 stuck rows).
+
+Rows with a mark that should be looked at again (found in a sample of 40 skips; the marks are not changed):
+
+- `Topology.RelCWComplex.map` and `Topology.CWComplex.map` (JB, skip): it is the characteristic map of a cell, which every article on CW complexes names. The note takes it for an image of the complex.
+- `TopologicalSpace.IrreducibleCloseds.orderIsoOfIsOpenEmbedding` (JB, skip): the correspondence of the irreducible closed subsets of an open subspace is a statement of
+  articles. The note is about sets with two adjectives.
+- The notes of `Profinite.Nobeling.ι` (an embedding in one proof) and `Complex.UnitDisc.mk` (a constructor) give the reason of another row; the skip is right.
+
+Wording that no author uses (third checkpoints): `the covering map of the canonical extremally disconnected cover of $S$`, `coequalizer object of $f$ and $g$`,
+`object of the category of norm-nonincreasing homomorphisms of seminormed groups` (a category named by its morphisms), `image point of $x$ under $f$`, `the topological pair of
+the whole space and its subset $A$`, `the hyperreal number of the sequence of natural numbers`, `cell boundary of $K$`, `the canonical morphism to $P$ from the pair of its first space and the empty space` (JB); `object of the category of … given by $M$` (both),
+`the free object of the category of modules over $R$ on $M$` (an author writes `the free module on $M$`), `$X$ is isomorphic as an object to $Y$`, `the admissible change of variables with parameters $u$, $r$, $s$ and $t$`,
+`class of morphisms determined by $P$ over affine targets`, `class of morphisms in $P$ with affine target`, `the change of variables that takes $W$ to normal form for characteristic three` (JF).

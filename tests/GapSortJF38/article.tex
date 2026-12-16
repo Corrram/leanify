@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Free objects, exterior powers and tensor algebras (2).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Free objects, exterior powers and tensor algebras (2)}
+
+\begin{lemma}\label{exteriorone}
+Let $R$ be a commutative ring, let $X$ and $Y$ be objects of the category of modules over $R$ and let $g\colon X\to Y$ be a morphism. Let $n$ be a nonnegative integer. If $Y$ is the exterior power of $X$ of degree $1$, then $Y$ is isomorphic as an object to $X$. If $g$ is an isomorphism, then the exterior power of $g$ of degree $n$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{tensoralgebramap}
+Let $R$ be a commutative ring, let $X$ and $Y$ be objects of the category of modules over $R$ and let $Z$ and $T$ be objects of the category of algebras over $R$. Let $g\colon X\to Y$ be a morphism. If $g$ is an isomorphism, then the morphism of tensor algebras induced by $g$ is an isomorphism. If $X$ is isomorphic as an object to $Y$, $Z$ is the tensor algebra of $X$ and $T$ is the tensor algebra of $Y$, then $Z$ is isomorphic as an object to $T$.
+\end{lemma}
+
+\end{document}

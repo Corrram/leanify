@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Morphisms of schemes over affine targets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Morphisms of schemes over affine targets}
+
+\begin{lemma}\label{affinelocal}
+Let $W$ and $V$ be classes of morphisms of schemes. If $W$ is local on affine targets and $V$ is the class of morphisms that belong to $W$ over every affine open subset of the target, then $V$ is determined by $W$ over affine targets. If $W$ is stable under affine base change and $V$ is the class of morphisms in $W$ with affine target, then $V$ is stable under affine base change.
+\end{lemma}
+
+\begin{lemma}\label{affinetarget}
+Let $W$ and $V$ be classes of morphisms of schemes. Let $X$ and $Y$ be schemes and let $f\colon X\to Y$ be a morphism. If $V$ is the class of morphisms in $W$ with affine target, then $f\in V$ if and only if $f\in W$ and $Y$ is affine. If $V$ is determined by $W$ over affine targets and $Y$ is affine, then $f\in V$ if and only if $f\in W$.
+\end{lemma}
+
+\end{document}

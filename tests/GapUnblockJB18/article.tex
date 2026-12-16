@@ -1,0 +1,94 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{signeddensityverb}
+Let $X$ be a measurable space. Let $\mu$ be a measure on $X$ and let $f\colon X\to\mathbb{R}$ be a map. Let $\nu$ be a signed measure on $X$. Let $A$ be a measurable subset of $X$. Suppose that the measure of $A$ under $\mu$ is $0$. If $\nu$ has density $f$ with respect to $\mu$, then $\nu(A)=0$.
+\end{lemma}
+
+\begin{lemma}\label{vectordensityverb}
+Let $X$ be a measurable space. Let $E$ be a Banach space. Let $\mu$ be a measure on $X$ and let $f\colon X\to E$ be a map. Let $\nu$ be a vector measure on $X$ with values in $E$. Let $A$ be a measurable subset of $X$. Suppose that the measure of $A$ under $\mu$ is $0$. If $\nu$ has density $f$ with respect to $\mu$, then $\nu(A)=0$.
+\end{lemma}
+
+\begin{lemma}\label{profepisurj}
+Let $S$ and $T$ be objects of the category of profinite spaces. Let $f\colon S\to T$ be a morphism. Then $f$ is an epimorphism if and only if $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{chausepisurj}
+Let $S$ and $T$ be objects of the category of compact Hausdorff spaces. Let $f\colon S\to T$ be a morphism. Then $f$ is an epimorphism if and only if $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{lightepisurj}
+Let $S$ and $T$ be light profinite spaces. Let $f\colon S\to T$ be a morphism. Then $f$ is an epimorphism if and only if $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{stoneanepisurj}
+Let $S$ and $T$ be objects of the category of extremally disconnected spaces. Let $f\colon S\to T$ be a morphism. Then $f$ is an epimorphism if and only if $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{profmonoinj}
+Let $S$ and $T$ be objects of the category of profinite spaces. Let $f\colon S\to T$ be a morphism. If $f$ is injective, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chausbij}
+Let $S$ and $T$ be objects of the category of compact Hausdorff spaces. Let $f\colon S\to T$ be a morphism. If $f$ is injective and $f$ is surjective, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lightbij}
+Let $S$ and $T$ be light profinite spaces. Let $f\colon S\to T$ be a morphism. If $f$ is injective and $f$ is surjective, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{proftotopiso}
+Let $S$ and $T$ be objects of the category of profinite spaces. Let $f\colon S\to T$ be a morphism. If the underlying continuous map of $f$ is an isomorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{chaustotopiso}
+Let $S$ and $T$ be objects of the category of compact Hausdorff spaces. Let $f\colon S\to T$ be a morphism. If the underlying continuous map of $f$ is an isomorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{lighttotopiso}
+Let $S$ and $T$ be light profinite spaces. Let $f\colon S\to T$ be a morphism. If $f$ is an isomorphism, then the underlying continuous map of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{stoneantotopiso}
+Let $S$ and $T$ be objects of the category of extremally disconnected spaces. Let $f\colon S\to T$ be a morphism. If $f$ is an isomorphism, then the underlying continuous map of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{proftochaus}
+Let $S$ and $T$ be objects of the category of profinite spaces. Let $f\colon S\to T$ be a morphism. If the morphism of compact Hausdorff spaces underlying $f$ is surjective, then $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{lighttochaus}
+Let $S$ and $T$ be light profinite spaces. Let $f\colon S\to T$ be a morphism. If the morphism of compact Hausdorff spaces underlying $f$ is injective, then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{stoneantochaus}
+Let $S$ and $T$ be objects of the category of extremally disconnected spaces. Let $f\colon S\to T$ be a morphism. If $f$ is surjective, then the morphism of compact Hausdorff spaces underlying $f$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{lighttoprof}
+Let $S$ and $T$ be light profinite spaces. Let $f\colon S\to T$ be a morphism. If the morphism of profinite spaces underlying $f$ is an isomorphism, then $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{stoneantoprof}
+Let $S$ be an object of the category of extremally disconnected spaces. If the underlying profinite space of $S$ is finite, then $S$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{componentsfinite}
+Let $S$ be an object of the category of compact Hausdorff spaces. If $S$ is finite, then the profinite space of connected components of $S$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{componentssurj}
+Let $S$ and $T$ be objects of the category of compact Hausdorff spaces. Let $f\colon S\to T$ be a morphism. If $f$ is surjective, then the morphism of connected components induced by $f$ is surjective.
+\end{lemma}
+
+\end{document}

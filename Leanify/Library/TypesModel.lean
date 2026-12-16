@@ -615,6 +615,61 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.Category.Semigrp.Basic
+import Mathlib.Algebra.Category.Grp.FiniteGrp
+import Mathlib.Algebra.Category.BoolRing
+import Mathlib.Algebra.Category.AlgCat.Basic
+import Mathlib.Algebra.Category.AlgCat.TensorAlgebra
+import Mathlib.Algebra.Category.BialgCat.Basic
+import Mathlib.Algebra.Category.HopfAlgCat.Basic
+import Mathlib.Algebra.Category.CommHopfAlgCat
+import Mathlib.Algebra.Category.ModuleCat.ChangeOfRings
+import Mathlib.Algebra.Category.ModuleCat.Adjunctions
+import Mathlib.Algebra.Category.ModuleCat.ExteriorPower
+import Mathlib.Algebra.Category.ModuleCat.Differentials.Basic
+import Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality
+import Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality
+import Mathlib.RepresentationTheory.Homological.TateCohomology.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange
+import Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology
+import Mathlib.AlgebraicGeometry.Morphisms.Basic
+import Mathlib.Analysis.Real.Hyperreal
+import Mathlib.Geometry.Manifold.Diffeomorph
+import Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.HasColimits
+import Mathlib.Geometry.RingedSpace.LocallyRingedSpace.ResidueField
+import Mathlib.Geometry.RingedSpace.OpenImmersion
+import Mathlib.AlgebraicGeometry.GammaSpecAdjunction
+import Mathlib.AlgebraicGeometry.Scheme
+import Mathlib.MeasureTheory.Category.MeasCat
+import Mathlib.Topology.Category.TopPair
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion
+import Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits
+import Mathlib.FieldTheory.Galois.Profinite
+import Mathlib.Topology.Category.LightProfinite.AsLimit
+import Mathlib.Topology.Category.LightProfinite.Sequence
+import Mathlib.Topology.Category.Stonean.Basic
+import Mathlib.Topology.Category.Stonean.Adjunctions
+import Mathlib.Topology.Category.CompHaus.Limits
+import Mathlib.Topology.Category.Profinite.Limits
+import Mathlib.Topology.Category.Profinite.Projective
+import Mathlib.Topology.Category.Compactum
+import Mathlib.Topology.Category.CompHaus.Projective
+import Mathlib.Topology.Category.Sequential
+import Mathlib.Topology.Category.CompactlyGenerated
+import Mathlib.Topology.Order.Category.AlexDisc
+import Mathlib.Topology.Category.UniformSpace
+import Mathlib.Analysis.Normed.Group.SemiNormedGrp
+import Mathlib.Topology.CWComplex.Classical.Basic
+import Mathlib.Topology.CWComplex.Classical.Subcomplex
+import Mathlib.MeasureTheory.Measure.Content
+import Mathlib.Topology.PartitionOfUnity
+import Mathlib.Analysis.Normed.Module.Bases
+import Mathlib.Analysis.AperiodicOrder.Delone.Basic
+import Mathlib.Analysis.Normed.Affine.Isometry
+import Mathlib.Analysis.Normed.Group.Seminorm
 import Mathlib.AlgebraicGeometry.Sites.Etale
 import Mathlib.AlgebraicGeometry.Sites.Fpqc
 import Mathlib.AlgebraicGeometry.Sites.Proetale
@@ -13330,6 +13385,831 @@ abbrev JFWSplitReductionOf {K A : Type} [Field K] [CommRing A] [IsDomain A] [IsD
 open Classical in
 noncomputable abbrev JFWMinimalOf {K A : Type} [Field K] [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A K] [IsFractionRing A K] (W : JFWeierstrassCurveOf K) (_s : Set A) : JFWeierstrassCurveOf K := WeierstrassCurve.minimal A W
 end JF2
+/-- JB: compact Hausdorff space as an object of a category (Mathlib `CompHaus.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBCompHausOf : Type 1 := CompHaus.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBCompHausCat : SmallCategory.{1} JBCompHausOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (CompHaus.{0}))
+/-- JB: profinite space as an object of a category (Mathlib `Profinite.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBProfiniteOf : Type 1 := Profinite.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBProfiniteCat : SmallCategory.{1} JBProfiniteOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (Profinite.{0}))
+/-- JB: light profinite space as an object of a category (Mathlib `LightProfinite.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBLightProfiniteOf : Type 1 := LightProfinite.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBLightProfiniteCat : SmallCategory.{1} JBLightProfiniteOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (LightProfinite.{0}))
+/-- JB: extremally disconnected compact Hausdorff space as an object of a category (Mathlib `Stonean.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBStoneanOf : Type 1 := Stonean.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBStoneanCat : SmallCategory.{1} JBStoneanOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (Stonean.{0}))
+/-- of a compact Hausdorff space, named as the whole set of its elements: the space as an object of the category of compact hausdorff spaces (Mathlib `CompHaus.of X`) -/
+noncomputable abbrev JBCompHausMkOf {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X] (_s : Set X) : JBCompHausOf := CompHaus.of X
+/-- of a profinite space (compact, Hausdorff, totally disconnected), named as the whole set of its elements: the space as an object of the category of profinite spaces (Mathlib `Profinite.of X`) -/
+noncomputable abbrev JBProfiniteMkOf {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X] (_s : Set X) : JBProfiniteOf := Profinite.of X
+/-- of a compact, Hausdorff, totally disconnected space with a countable basis, named as the whole set of its elements: the space as an object of the category of light profinite spaces (Mathlib `LightProfinite.of X`) -/
+noncomputable abbrev JBLightProfiniteMkOf {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X] [TotallyDisconnectedSpace X] [SecondCountableTopology X] (_s : Set X) : JBLightProfiniteOf := LightProfinite.of X
+/-- of a compact Hausdorff extremally disconnected space, named as the whole set of its elements: the space as an object of the category of extremally disconnected spaces (Mathlib `Stonean.of X`) -/
+noncomputable abbrev JBStoneanMkOf {X : Type} [TopologicalSpace X] [CompactSpace X] [T2Space X] [ExtremallyDisconnected X] (_s : Set X) : JBStoneanOf := Stonean.of X
+/-- of an object `X` of the category of compact Hausdorff spaces: the topological space, as an object of the category of topological spaces (the forgetful functor, Mathlib `compHausToTop`) -/
+noncomputable abbrev JBCompHausToTopObjOf  (X : JBCompHausOf) : LZTopCatOf := (compHausToTop).obj X
+/-- of a morphism of compact Hausdorff spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `(compHausToTop).map f`) -/
+noncomputable abbrev JBCompHausToTopMapOf  {X Y : JBCompHausOf} (f : X ⟶ Y) : JBCompHausToTopObjOf X ⟶ JBCompHausToTopObjOf Y := (compHausToTop).map f
+/-- of an object `X` of the category of profinite spaces: the topological space, as an object of the category of topological spaces (the forgetful functor, Mathlib `Profinite.toTopCat`) -/
+noncomputable abbrev JBProfiniteToTopObjOf  (X : JBProfiniteOf) : LZTopCatOf := (Profinite.toTopCat).obj X
+/-- of a morphism of profinite spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `(Profinite.toTopCat).map f`) -/
+noncomputable abbrev JBProfiniteToTopMapOf  {X Y : JBProfiniteOf} (f : X ⟶ Y) : JBProfiniteToTopObjOf X ⟶ JBProfiniteToTopObjOf Y := (Profinite.toTopCat).map f
+/-- of a light profinite space `X`: the topological space, as an object of the category of topological spaces (the forgetful functor, Mathlib `LightProfinite.toTopCat`) -/
+noncomputable abbrev JBLightProfiniteToTopObjOf  (X : JBLightProfiniteOf) : LZTopCatOf := (LightProfinite.toTopCat).obj X
+/-- of a morphism of light profinite spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `(LightProfinite.toTopCat).map f`) -/
+noncomputable abbrev JBLightProfiniteToTopMapOf  {X Y : JBLightProfiniteOf} (f : X ⟶ Y) : JBLightProfiniteToTopObjOf X ⟶ JBLightProfiniteToTopObjOf Y := (LightProfinite.toTopCat).map f
+/-- of an object `X` of the category of extremally disconnected spaces: the topological space, as an object of the category of topological spaces (the forgetful functor, Mathlib `CategoryTheory.Functor.comp Stonean.toCompHaus compHausToTop`) -/
+noncomputable abbrev JBStoneanToTopObjOf  (X : JBStoneanOf) : LZTopCatOf := (CategoryTheory.Functor.comp Stonean.toCompHaus compHausToTop).obj X
+/-- of a morphism of extremally disconnected spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `(CategoryTheory.Functor.comp Stonean.toCompHaus compHausToTop).map f`) -/
+noncomputable abbrev JBStoneanToTopMapOf  {X Y : JBStoneanOf} (f : X ⟶ Y) : JBStoneanToTopObjOf X ⟶ JBStoneanToTopObjOf Y := (CategoryTheory.Functor.comp Stonean.toCompHaus compHausToTop).map f
+/-- of an object `X` of the category of profinite spaces: the same space as an object of the category of compact Hausdorff spaces (the inclusion functor, Mathlib `profiniteToCompHaus`) -/
+noncomputable abbrev JBProfiniteToCompHausObjOf  (X : JBProfiniteOf) : JBCompHausOf := (profiniteToCompHaus).obj X
+/-- of a morphism of profinite spaces: the same continuous map as a morphism of compact Hausdorff spaces (Mathlib `(profiniteToCompHaus).map f`) -/
+noncomputable abbrev JBProfiniteToCompHausMapOf  {X Y : JBProfiniteOf} (f : X ⟶ Y) : JBProfiniteToCompHausObjOf X ⟶ JBProfiniteToCompHausObjOf Y := (profiniteToCompHaus).map f
+/-- of a light profinite space `X`: the same space as an object of the category of compact Hausdorff spaces (the inclusion functor, Mathlib `lightProfiniteToCompHaus`) -/
+noncomputable abbrev JBLightProfiniteToCompHausObjOf  (X : JBLightProfiniteOf) : JBCompHausOf := (lightProfiniteToCompHaus).obj X
+/-- of a morphism of light profinite spaces: the same continuous map as a morphism of compact Hausdorff spaces (Mathlib `(lightProfiniteToCompHaus).map f`) -/
+noncomputable abbrev JBLightProfiniteToCompHausMapOf  {X Y : JBLightProfiniteOf} (f : X ⟶ Y) : JBLightProfiniteToCompHausObjOf X ⟶ JBLightProfiniteToCompHausObjOf Y := (lightProfiniteToCompHaus).map f
+/-- of an object `X` of the category of extremally disconnected spaces: the same space as an object of the category of compact Hausdorff spaces (the inclusion functor, Mathlib `Stonean.toCompHaus`) -/
+noncomputable abbrev JBStoneanToCompHausObjOf  (X : JBStoneanOf) : JBCompHausOf := (Stonean.toCompHaus).obj X
+/-- of a morphism of extremally disconnected spaces: the same continuous map as a morphism of compact Hausdorff spaces (Mathlib `(Stonean.toCompHaus).map f`) -/
+noncomputable abbrev JBStoneanToCompHausMapOf  {X Y : JBStoneanOf} (f : X ⟶ Y) : JBStoneanToCompHausObjOf X ⟶ JBStoneanToCompHausObjOf Y := (Stonean.toCompHaus).map f
+/-- of a light profinite space `X`: the same space as an object of the category of profinite spaces (the inclusion functor, Mathlib `lightToProfinite`) -/
+noncomputable abbrev JBLightProfiniteToProfiniteObjOf  (X : JBLightProfiniteOf) : JBProfiniteOf := (lightToProfinite).obj X
+/-- of a morphism of light profinite spaces: the same continuous map as a morphism of profinite spaces (Mathlib `(lightToProfinite).map f`) -/
+noncomputable abbrev JBLightProfiniteToProfiniteMapOf  {X Y : JBLightProfiniteOf} (f : X ⟶ Y) : JBLightProfiniteToProfiniteObjOf X ⟶ JBLightProfiniteToProfiniteObjOf Y := (lightToProfinite).map f
+/-- of an object `X` of the category of extremally disconnected spaces: the same space as an object of the category of profinite spaces (the inclusion functor, Mathlib `Stonean.toProfinite`) -/
+noncomputable abbrev JBStoneanToProfiniteObjOf  (X : JBStoneanOf) : JBProfiniteOf := (Stonean.toProfinite).obj X
+/-- of a morphism of extremally disconnected spaces: the same continuous map as a morphism of profinite spaces (Mathlib `(Stonean.toProfinite).map f`) -/
+noncomputable abbrev JBStoneanToProfiniteMapOf  {X Y : JBStoneanOf} (f : X ⟶ Y) : JBStoneanToProfiniteObjOf X ⟶ JBStoneanToProfiniteObjOf Y := (Stonean.toProfinite).map f
+/-- of an object `X` of the category of compact Hausdorff spaces: the space of its connected components with the quotient topology, as an object of the category of profinite spaces (Mathlib `CompHaus.toProfinite.obj X`, the left adjoint of the inclusion) -/
+noncomputable abbrev JBConnCompObjOf  (X : JBCompHausOf) : JBProfiniteOf := (CompHaus.toProfinite).obj X
+/-- of a morphism `f : X → Y` of compact Hausdorff spaces: the morphism of profinite spaces that sends the component of `x` to the component of `f(x)` (Mathlib `CompHaus.toProfinite.map f`) -/
+noncomputable abbrev JBConnCompMapOf  {X Y : JBCompHausOf} (f : X ⟶ Y) : JBConnCompObjOf X ⟶ JBConnCompObjOf Y := (CompHaus.toProfinite).map f
+/-- of an object `X` of the category of topological spaces: its Stone-Čech compactification, as an object of the category of compact Hausdorff spaces (Mathlib `topToCompHaus.obj X`, the left adjoint of the forgetful functor) -/
+noncomputable abbrev JBStoneCechObjOf  (X : LZTopCatOf) : JBCompHausOf := (topToCompHaus).obj X
+/-- of a morphism `f : X → Y` of topological spaces: the morphism of their Stone-Čech compactifications that extends `f` (Mathlib `topToCompHaus.map f`) -/
+noncomputable abbrev JBStoneCechMapOf  {X Y : LZTopCatOf} (f : X ⟶ Y) : JBStoneCechObjOf X ⟶ JBStoneCechObjOf Y := (topToCompHaus).map f
+/-- of a set `X` of the article, named as the whole set of its elements: the Stone-Čech compactification of `X` with the discrete topology, as an object of the category of extremally disconnected spaces (Mathlib `typeToStonean.obj X`) -/
+noncomputable abbrev JBStoneanOfSetOf {X : Type} (_s : Set X) : JBStoneanOf := typeToStonean.obj X
+/-- of an object `X` of the category of compact Hausdorff spaces: the Stone-Čech compactification of the set `X` with the discrete topology, which maps onto `X` (Mathlib `CompHaus.presentation X`) -/
+noncomputable abbrev JBCompHausCoverOf  (X : JBCompHausOf) : JBStoneanOf := CompHaus.presentation X
+/-- of an object `X` of the category of compact Hausdorff spaces: the morphism from its canonical extremally disconnected cover to `X` that extends the identity of the set `X` (Mathlib `CompHaus.presentation.π X`) -/
+noncomputable abbrev JBCompHausCoverMapOf  (X : JBCompHausOf) : JBStoneanToCompHausObjOf (JBCompHausCoverOf X) ⟶ X := CompHaus.presentation.π X
+/-- of an object `X` of the category of profinite spaces: the Stone-Čech compactification of the set `X` with the discrete topology, which maps onto `X` (Mathlib `Profinite.presentation X`) -/
+noncomputable abbrev JBProfiniteCoverOf  (X : JBProfiniteOf) : JBStoneanOf := Profinite.presentation X
+/-- of an object `X` of the category of profinite spaces: the morphism from its canonical extremally disconnected cover to `X` that extends the identity of the set `X` (Mathlib `Profinite.presentation.π X`) -/
+noncomputable abbrev JBProfiniteCoverMapOf  (X : JBProfiniteOf) : JBStoneanToProfiniteObjOf (JBProfiniteCoverOf X) ⟶ X := Profinite.presentation.π X
+/-- of a morphism between two compact Hausdorff spaces: surjective as a map of the points (Mathlib `Function.Surjective f`) -/
+abbrev JBCompHausSurjectiveOf  {X Y : JBCompHausOf} (f : X ⟶ Y) : Prop := Function.Surjective (CategoryTheory.ConcreteCategory.hom (C := CompHaus.{0}) f)
+/-- of a morphism between two compact Hausdorff spaces: injective as a map of the points (Mathlib `Function.Injective f`) -/
+abbrev JBCompHausInjectiveOf  {X Y : JBCompHausOf} (f : X ⟶ Y) : Prop := Function.Injective (CategoryTheory.ConcreteCategory.hom (C := CompHaus.{0}) f)
+/-- of an object `X` of the category of compact Hausdorff spaces: it has finitely many points (Mathlib `Finite X`) -/
+abbrev JBCompHausFiniteOf  (X : JBCompHausOf) : Prop := Finite (X : CompHaus.{0})
+/-- of a morphism between two profinite spaces: surjective as a map of the points (Mathlib `Function.Surjective f`) -/
+abbrev JBProfiniteSurjectiveOf  {X Y : JBProfiniteOf} (f : X ⟶ Y) : Prop := Function.Surjective (CategoryTheory.ConcreteCategory.hom (C := Profinite.{0}) f)
+/-- of a morphism between two profinite spaces: injective as a map of the points (Mathlib `Function.Injective f`) -/
+abbrev JBProfiniteInjectiveOf  {X Y : JBProfiniteOf} (f : X ⟶ Y) : Prop := Function.Injective (CategoryTheory.ConcreteCategory.hom (C := Profinite.{0}) f)
+/-- of an object `X` of the category of profinite spaces: it has finitely many points (Mathlib `Finite X`) -/
+abbrev JBProfiniteFiniteOf  (X : JBProfiniteOf) : Prop := Finite (X : Profinite.{0})
+/-- of a morphism between two light profinite spaces: surjective as a map of the points (Mathlib `Function.Surjective f`) -/
+abbrev JBLightProfiniteSurjectiveOf  {X Y : JBLightProfiniteOf} (f : X ⟶ Y) : Prop := Function.Surjective (CategoryTheory.ConcreteCategory.hom (C := LightProfinite.{0}) f)
+/-- of a morphism between two light profinite spaces: injective as a map of the points (Mathlib `Function.Injective f`) -/
+abbrev JBLightProfiniteInjectiveOf  {X Y : JBLightProfiniteOf} (f : X ⟶ Y) : Prop := Function.Injective (CategoryTheory.ConcreteCategory.hom (C := LightProfinite.{0}) f)
+/-- of a light profinite space `X`: it has finitely many points (Mathlib `Finite X`) -/
+abbrev JBLightProfiniteFiniteOf  (X : JBLightProfiniteOf) : Prop := Finite (X : LightProfinite.{0})
+/-- of a morphism between two extremally disconnected spaces: surjective as a map of the points (Mathlib `Function.Surjective f`) -/
+abbrev JBStoneanSurjectiveOf  {X Y : JBStoneanOf} (f : X ⟶ Y) : Prop := Function.Surjective (CategoryTheory.ConcreteCategory.hom (C := Stonean.{0}) f)
+/-- of a morphism between two extremally disconnected spaces: injective as a map of the points (Mathlib `Function.Injective f`) -/
+abbrev JBStoneanInjectiveOf  {X Y : JBStoneanOf} (f : X ⟶ Y) : Prop := Function.Injective (CategoryTheory.ConcreteCategory.hom (C := Stonean.{0}) f)
+/-- of an object `X` of the category of extremally disconnected spaces: it has finitely many points (Mathlib `Finite X`) -/
+abbrev JBStoneanFiniteOf  (X : JBStoneanOf) : Prop := Finite (X : Stonean.{0})
+/-- of a finite set `X` of the article, named as the whole set of its elements: `X` with the discrete topology, as a profinite space (Mathlib `FintypeCat.toProfinite.obj X`) -/
+noncomputable abbrev JBFiniteToProfiniteOf {X : Type} [Finite X] (_s : Set X) : JBProfiniteOf := (FintypeCat.toProfinite.obj (FintypeCat.of X) : Profinite.{0})
+/-- of a map `f : X → Y` between two finite sets of the article: `f` as a morphism of the discrete profinite spaces on `X` and `Y` (Mathlib `FintypeCat.toProfinite.map f`) -/
+noncomputable abbrev JBFiniteToProfiniteMapOf {X Y : Type} [Finite X] [Finite Y] (f : X → Y) : JBFiniteToProfiniteOf (Set.univ : Set X) ⟶ JBFiniteToProfiniteOf (Set.univ : Set Y) := FintypeCat.toProfinite.map (FintypeCat.homMk f)
+/-- of a finite set `X` of the article, named as the whole set of its elements: `X` with the discrete topology, as a light profinite space (Mathlib `FintypeCat.toLightProfinite.obj X`) -/
+noncomputable abbrev JBFiniteToLightProfiniteOf {X : Type} [Finite X] (_s : Set X) : JBLightProfiniteOf := (FintypeCat.toLightProfinite.obj (FintypeCat.of X) : LightProfinite.{0})
+/-- of a map `f : X → Y` between two finite sets of the article: `f` as a morphism of the discrete light profinite spaces on `X` and `Y` (Mathlib `FintypeCat.toLightProfinite.map f`) -/
+noncomputable abbrev JBFiniteToLightProfiniteMapOf {X Y : Type} [Finite X] [Finite Y] (f : X → Y) : JBFiniteToLightProfiniteOf (Set.univ : Set X) ⟶ JBFiniteToLightProfiniteOf (Set.univ : Set Y) := FintypeCat.toLightProfinite.map (FintypeCat.homMk f)
+/-- JB: there is a morphism from a light profinite space to another that has points if the first has. -/
+theorem jblight_nonempty (A B : LightProfinite.{0}) (h : Nonempty A → Nonempty B) : Nonempty (A ⟶ B) := by
+  by_cases hA : Nonempty A
+  · obtain ⟨y⟩ := h hA
+    exact ⟨CompHausLike.ofHom _ (ContinuousMap.const _ y)⟩
+  · exact ⟨CompHausLike.ofHom _ ⟨fun x => (hA ⟨x⟩).elim, continuous_iff_continuousAt.mpr fun x => (hA ⟨x⟩).elim⟩⟩
+/-- JB: there is a morphism from one finite quotient of a light profinite space to another. -/
+theorem jblevel_nonempty (S : LightProfinite.{0}) (m n : ℕ) : Nonempty (S.component m ⟶ S.component n) :=
+  jblight_nonempty _ _ fun ⟨x⟩ => ⟨S.proj n (S.proj_surjective m x).choose⟩
+/-- The condition under which the JBLightLevelOf is defined. -/
+abbrev JBLightLevelNatOf  (_S : JBLightProfiniteOf) (n : ℝ) : Prop := ∃ k : ℕ, n = k
+/-- of a light profinite space `S` and a natural number `n`: the `n`-th of its finite quotients; every light profinite space is the limit of a sequence of finite discrete quotients, which Mathlib chooses once for every space (Mathlib `S.component n`) -/
+noncomputable abbrev JBLightLevelOf  (S : JBLightProfiniteOf) (n : ℝ) : JBLightProfiniteOf := LightProfinite.component S ⌊n⌋₊
+/-- The condition under which the JBLightProjOf is defined. -/
+abbrev JBLightProjNatOf  (_S : JBLightProfiniteOf) (n : ℝ) : Prop := ∃ k : ℕ, n = k
+/-- of a light profinite space `S` and a natural number `n`: the morphism from `S` onto its `n`-th finite quotient; every light profinite space is the limit of a sequence of finite discrete quotients, which Mathlib chooses once for every space (Mathlib `S.proj n`) -/
+noncomputable abbrev JBLightProjOf  (S : JBLightProfiniteOf) (n : ℝ) : S ⟶ JBLightLevelOf S n := LightProfinite.proj S ⌊n⌋₊
+/-- The condition under which the JBLightTransitionOf is defined. -/
+abbrev JBLightTransitionNatOf  (_S : JBLightProfiniteOf) (m n : ℝ) : Prop := (∃ k : ℕ, m = k) ∧ (∃ k : ℕ, n = k) ∧ n ≤ m
+/-- of a light profinite space `S` and natural numbers `m ≥ n`: the morphism from the `m`-th finite quotient of `S` onto the `n`-th; every light profinite space is the limit of a sequence of finite discrete quotients, which Mathlib chooses once for every space (Mathlib `S.transitionMapLE`) -/
+noncomputable abbrev JBLightTransitionOf  (S : JBLightProfiniteOf) (m n : ℝ) : JBLightLevelOf S m ⟶ JBLightLevelOf S n := open Classical in if h : ⌊n⌋₊ ≤ ⌊m⌋₊ then LightProfinite.transitionMapLE S h else Classical.choice (jblevel_nonempty S _ _)
+/-- JB: the one-point compactification of the natural numbers. -/
+noncomputable abbrev JBNatInftyOf   : JBLightProfiniteOf := LightProfinite.NatUnionInfty
+/-- JB: a functor from a category `J` to a large category: a diagram of shape `J`. -/
+abbrev JBDiagramOf.{w} (J : Type) (C : Type w) [SmallCategory J] [SmallCategory.{w} C] : Type w := CategoryTheory.Functor J C
+/-- of a diagram `F` of profinite spaces and an object `j` of its shape: the object `F(j)` (Mathlib `F.obj j`) -/
+noncomputable abbrev JBProfiniteDiagObjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteOf) (j : J) : JBProfiniteOf := F.obj j
+/-- of a diagram `F` of profinite spaces and a morphism `u : i → j` of its shape: the morphism `F(u) : F(i) → F(j)` (Mathlib `F.map u`) -/
+noncomputable abbrev JBProfiniteDiagMapOf {J : Type} [SmallCategory J] {i j : J} (F : JBDiagramOf J JBProfiniteOf) (u : i ⟶ j) : JBProfiniteDiagObjOf F i ⟶ JBProfiniteDiagObjOf F j := F.map u
+/-- of a diagram `F` of profinite spaces: its limit, the space of the families of points `x(j)` of the `F(j)` with `F(u)(x(i)) = x(j)` for every morphism `u : i → j` (Mathlib `Profinite.limitCone`) -/
+noncomputable abbrev JBProfiniteLimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteOf) : JBProfiniteOf := (Profinite.limitCone F).pt
+/-- of a diagram `F` of profinite spaces and an object `j` of its shape: the morphism from the limit of `F` to `F(j)` (Mathlib `(Profinite.limitCone F).π.app j`) -/
+noncomputable abbrev JBProfiniteLimitProjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteOf) (j : J) : JBProfiniteLimitOf F ⟶ JBProfiniteDiagObjOf F j := (Profinite.limitCone F).π.app j
+/-- of a diagram `F` of compact hausdorff spaces and an object `j` of its shape: the object `F(j)` (Mathlib `F.obj j`) -/
+noncomputable abbrev JBCompHausDiagObjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBCompHausOf) (j : J) : JBCompHausOf := F.obj j
+/-- of a diagram `F` of compact hausdorff spaces and a morphism `u : i → j` of its shape: the morphism `F(u) : F(i) → F(j)` (Mathlib `F.map u`) -/
+noncomputable abbrev JBCompHausDiagMapOf {J : Type} [SmallCategory J] {i j : J} (F : JBDiagramOf J JBCompHausOf) (u : i ⟶ j) : JBCompHausDiagObjOf F i ⟶ JBCompHausDiagObjOf F j := F.map u
+/-- of a diagram `F` of compact hausdorff spaces: its limit, the space of the families of points `x(j)` of the `F(j)` with `F(u)(x(i)) = x(j)` for every morphism `u : i → j` (Mathlib `CompHaus.limitCone`) -/
+noncomputable abbrev JBCompHausLimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBCompHausOf) : JBCompHausOf := (CompHaus.limitCone F).pt
+/-- of a diagram `F` of compact hausdorff spaces and an object `j` of its shape: the morphism from the limit of `F` to `F(j)` (Mathlib `(CompHaus.limitCone F).π.app j`) -/
+noncomputable abbrev JBCompHausLimitProjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBCompHausOf) (j : J) : JBCompHausLimitOf F ⟶ JBCompHausDiagObjOf F j := (CompHaus.limitCone F).π.app j
+/-- JB: profinite group as an object of a category (Mathlib `ProfiniteGrp.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBProfiniteGrpOf : Type 1 := ProfiniteGrp.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBProfiniteGrpCat : SmallCategory.{1} JBProfiniteGrpOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (ProfiniteGrp.{0}))
+/-- JB: additive profinite group as an object of a category (Mathlib `ProfiniteAddGrp.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBProfiniteAddGrpOf : Type 1 := ProfiniteAddGrp.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBProfiniteAddGrpCat : SmallCategory.{1} JBProfiniteAddGrpOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (ProfiniteAddGrp.{0}))
+/-- JB: the category of additive groups, for the additive versions below. -/
+abbrev JBAddGrpOf : Type 1 := JFAddGrpCatOf
+/-- of a compact, totally disconnected topological group, named as the whole set of its elements: the group as an object of the category of profinite groups (Mathlib `ProfiniteGrp.of G`) -/
+noncomputable abbrev JBProfiniteGrpMkOf {α : Type} [Group α] [TopologicalSpace α] [IsTopologicalGroup α] [CompactSpace α] [TotallyDisconnectedSpace α] (_s : Set α) : JBProfiniteGrpOf := ProfiniteGrp.of α
+/-- The condition under which the JBProfiniteGrpHomOf is defined. -/
+abbrev JBProfiniteGrpIsHomOf {α β : Type} [Group α] [TopologicalSpace α] [IsTopologicalGroup α] [CompactSpace α] [TotallyDisconnectedSpace α] [Group β] [TopologicalSpace β] [IsTopologicalGroup β] [CompactSpace β] [TotallyDisconnectedSpace β] (f : α → β) : Prop := ∃ g : α →ₜ* β, ⇑g = f
+/-- of a continuous homomorphism `f : G → H` between two profinite groups of the article: `f` as a morphism of the category of profinite groups (Mathlib `ProfiniteGrp.ofHom f`); defined for a continuous homomorphism -/
+noncomputable abbrev JBProfiniteGrpHomOf {α β : Type} [Group α] [TopologicalSpace α] [IsTopologicalGroup α] [CompactSpace α] [TotallyDisconnectedSpace α] [Group β] [TopologicalSpace β] [IsTopologicalGroup β] [CompactSpace β] [TotallyDisconnectedSpace β] (f : α → β) : JBProfiniteGrpMkOf (Set.univ : Set α) ⟶ JBProfiniteGrpMkOf (Set.univ : Set β) := open Classical in ProfiniteGrp.ofHom (if h : ∃ g : α →ₜ* β, ⇑g = f then Classical.choose h else 1)
+/-- of an object `G` of the category of profinite groups: the group without its topology, as an object of the category of groups (Mathlib `(forget₂ ProfiniteGrp GrpCat).obj G`) -/
+noncomputable abbrev JBProfiniteGrpToGrpObjOf  (G : JBProfiniteGrpOf) : LZGrpCatOf := (CategoryTheory.forget₂ ProfiniteGrp.{0} GrpCat.{0}).obj G
+/-- of a morphism of profinite groups: the homomorphism of the groups, as a morphism of the category of groups (Mathlib `(forget₂ ProfiniteGrp GrpCat).map f`) -/
+noncomputable abbrev JBProfiniteGrpToGrpMapOf  {G H : JBProfiniteGrpOf} (f : G ⟶ H) : JBProfiniteGrpToGrpObjOf G ⟶ JBProfiniteGrpToGrpObjOf H := (CategoryTheory.forget₂ ProfiniteGrp.{0} GrpCat.{0}).map f
+/-- of an object `G` of the category of profinite groups: the space of `G`, as an object of the category of profinite spaces (Mathlib `(forget₂ ProfiniteGrp Profinite).obj G`) -/
+noncomputable abbrev JBProfiniteGrpToProfiniteObjOf  (G : JBProfiniteGrpOf) : JBProfiniteOf := (CategoryTheory.forget₂ ProfiniteGrp.{0} Profinite.{0}).obj G
+/-- of an object `G` of the category of groups: the limit of its finite quotients, as an object of the category of profinite groups (Mathlib `ProfiniteGrp.ProfiniteCompletion.completion G`) -/
+noncomputable abbrev JBProfiniteGrpCompletionOf  (G : LZGrpCatOf) : JBProfiniteGrpOf := ProfiniteGrp.ProfiniteCompletion.completion G
+/-- of an object `G` of the category of groups: the homomorphism from `G` to the group of its profinite completion that sends `x` to the family of its classes (Mathlib `ProfiniteGrp.ProfiniteCompletion.eta G`) -/
+noncomputable abbrev JBProfiniteGrpCompletionEtaOf  (G : LZGrpCatOf) : G ⟶ JBProfiniteGrpToGrpObjOf (JBProfiniteGrpCompletionOf G) := ProfiniteGrp.ProfiniteCompletion.eta G
+/-- of a morphism `f : G → H` of the category of groups: the morphism between the profinite completions that `f` induces (Mathlib `ProfiniteGrp.profiniteCompletion.map f`) -/
+noncomputable abbrev JBProfiniteGrpCompletionMapOf  {G H : LZGrpCatOf} (f : G ⟶ H) : JBProfiniteGrpCompletionOf G ⟶ JBProfiniteGrpCompletionOf H := ProfiniteGrp.profiniteCompletion.map f
+/-- of an object `G` of the category of profinite groups: the limit of the quotients of `G` by its open normal subgroups (Mathlib `ProfiniteGrp.limit (ProfiniteGrp.diagram G)`) -/
+noncomputable abbrev JBProfiniteGrpQuotLimitOf  (G : JBProfiniteGrpOf) : JBProfiniteGrpOf := ProfiniteGrp.limit (ProfiniteGrp.diagram G)
+/-- of an object `G` of the category of profinite groups: the morphism that sends `x` to the family of its classes (Mathlib `ProfiniteGrp.toLimit G`) -/
+noncomputable abbrev JBProfiniteGrpToQuotLimitOf  (G : JBProfiniteGrpOf) : G ⟶ JBProfiniteGrpQuotLimitOf G := ProfiniteGrp.toLimit G
+/-- of a morphism between two profinite groups: surjective as a map of the elements (Mathlib `Function.Surjective f`) -/
+abbrev JBProfiniteGrpSurjectiveOf  {X Y : JBProfiniteGrpOf} (f : X ⟶ Y) : Prop := Function.Surjective (CategoryTheory.ConcreteCategory.hom (C := ProfiniteGrp.{0}) f)
+/-- of a morphism between two profinite groups: injective as a map of the elements (Mathlib `Function.Injective f`) -/
+abbrev JBProfiniteGrpInjectiveOf  {X Y : JBProfiniteGrpOf} (f : X ⟶ Y) : Prop := Function.Injective (CategoryTheory.ConcreteCategory.hom (C := ProfiniteGrp.{0}) f)
+/-- of a diagram `F` of profinite groups and an object `j` of its shape: the object `F(j)` (Mathlib `F.obj j`) -/
+noncomputable abbrev JBProfiniteGrpDiagObjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteGrpOf) (j : J) : JBProfiniteGrpOf := F.obj j
+/-- of a diagram `F` of profinite groups and a morphism `u : i → j` of its shape: the morphism `F(u) : F(i) → F(j)` (Mathlib `F.map u`) -/
+noncomputable abbrev JBProfiniteGrpDiagMapOf {J : Type} [SmallCategory J] {i j : J} (F : JBDiagramOf J JBProfiniteGrpOf) (u : i ⟶ j) : JBProfiniteGrpDiagObjOf F i ⟶ JBProfiniteGrpDiagObjOf F j := F.map u
+/-- of a diagram `F` of profinite groups: its limit, the space of the families of points `x(j)` of the `F(j)` with `F(u)(x(i)) = x(j)` for every morphism `u : i → j` (Mathlib `ProfiniteGrp.limitCone`) -/
+noncomputable abbrev JBProfiniteGrpLimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteGrpOf) : JBProfiniteGrpOf := ProfiniteGrp.limit F
+/-- of a diagram `F` of profinite groups and an object `j` of its shape: the morphism from the limit of `F` to `F(j)` (Mathlib `(ProfiniteGrp.limitCone F).π.app j`) -/
+noncomputable abbrev JBProfiniteGrpLimitProjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteGrpOf) (j : J) : JBProfiniteGrpLimitOf F ⟶ JBProfiniteGrpDiagObjOf F j := (ProfiniteGrp.limitCone F).π.app j
+/-- of a compact, totally disconnected topological group, named as the whole set of its elements: the group as an object of the category of additive profinite groups (Mathlib `ProfiniteAddGrp.of G`) -/
+noncomputable abbrev JBProfiniteAddGrpMkOf {α : Type} [AddGroup α] [TopologicalSpace α] [IsTopologicalAddGroup α] [CompactSpace α] [TotallyDisconnectedSpace α] (_s : Set α) : JBProfiniteAddGrpOf := ProfiniteAddGrp.of α
+/-- The condition under which the JBProfiniteAddGrpHomOf is defined. -/
+abbrev JBProfiniteAddGrpIsHomOf {α β : Type} [AddGroup α] [TopologicalSpace α] [IsTopologicalAddGroup α] [CompactSpace α] [TotallyDisconnectedSpace α] [AddGroup β] [TopologicalSpace β] [IsTopologicalAddGroup β] [CompactSpace β] [TotallyDisconnectedSpace β] (f : α → β) : Prop := ∃ g : α →ₜ+ β, ⇑g = f
+/-- of a continuous homomorphism `f : G → H` between two additive profinite groups of the article: `f` as a morphism of the category of additive profinite groups (Mathlib `ProfiniteAddGrp.ofHom f`); defined for a continuous homomorphism -/
+noncomputable abbrev JBProfiniteAddGrpHomOf {α β : Type} [AddGroup α] [TopologicalSpace α] [IsTopologicalAddGroup α] [CompactSpace α] [TotallyDisconnectedSpace α] [AddGroup β] [TopologicalSpace β] [IsTopologicalAddGroup β] [CompactSpace β] [TotallyDisconnectedSpace β] (f : α → β) : JBProfiniteAddGrpMkOf (Set.univ : Set α) ⟶ JBProfiniteAddGrpMkOf (Set.univ : Set β) := open Classical in ProfiniteAddGrp.ofHom (if h : ∃ g : α →ₜ+ β, ⇑g = f then Classical.choose h else 0)
+/-- of an object `G` of the category of additive groups: the limit of its finite quotients, as an object of the category of additive profinite groups (Mathlib `ProfiniteAddGrp.ProfiniteCompletion.completion G`) -/
+noncomputable abbrev JBProfiniteAddGrpCompletionOf  (G : JFAddGrpCatOf) : JBProfiniteAddGrpOf := ProfiniteAddGrp.ProfiniteCompletion.completion G
+/-- of an object `G` of the category of additive profinite groups: the limit of the quotients of `G` by its open normal subgroups (Mathlib `ProfiniteAddGrp.limit (ProfiniteAddGrp.diagram G)`) -/
+noncomputable abbrev JBProfiniteAddGrpQuotLimitOf  (G : JBProfiniteAddGrpOf) : JBProfiniteAddGrpOf := ProfiniteAddGrp.limit (ProfiniteAddGrp.diagram G)
+/-- of an object `G` of the category of additive profinite groups: the morphism that sends `x` to the family of its classes (Mathlib `ProfiniteAddGrp.toLimit G`) -/
+noncomputable abbrev JBProfiniteAddGrpToQuotLimitOf  (G : JBProfiniteAddGrpOf) : G ⟶ JBProfiniteAddGrpQuotLimitOf G := ProfiniteAddGrp.toLimit G
+/-- of a morphism between two additive profinite groups: surjective as a map of the elements (Mathlib `Function.Surjective f`) -/
+abbrev JBProfiniteAddGrpSurjectiveOf  {X Y : JBProfiniteAddGrpOf} (f : X ⟶ Y) : Prop := Function.Surjective (CategoryTheory.ConcreteCategory.hom (C := ProfiniteAddGrp.{0}) f)
+/-- of a morphism between two additive profinite groups: injective as a map of the elements (Mathlib `Function.Injective f`) -/
+abbrev JBProfiniteAddGrpInjectiveOf  {X Y : JBProfiniteAddGrpOf} (f : X ⟶ Y) : Prop := Function.Injective (CategoryTheory.ConcreteCategory.hom (C := ProfiniteAddGrp.{0}) f)
+/-- of a diagram `F` of additive profinite groups and an object `j` of its shape: the object `F(j)` (Mathlib `F.obj j`) -/
+noncomputable abbrev JBProfiniteAddGrpDiagObjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteAddGrpOf) (j : J) : JBProfiniteAddGrpOf := F.obj j
+/-- of a diagram `F` of additive profinite groups and a morphism `u : i → j` of its shape: the morphism `F(u) : F(i) → F(j)` (Mathlib `F.map u`) -/
+noncomputable abbrev JBProfiniteAddGrpDiagMapOf {J : Type} [SmallCategory J] {i j : J} (F : JBDiagramOf J JBProfiniteAddGrpOf) (u : i ⟶ j) : JBProfiniteAddGrpDiagObjOf F i ⟶ JBProfiniteAddGrpDiagObjOf F j := F.map u
+/-- of a diagram `F` of additive profinite groups: its limit, the space of the families of points `x(j)` of the `F(j)` with `F(u)(x(i)) = x(j)` for every morphism `u : i → j` (Mathlib `ProfiniteAddGrp.limitCone`) -/
+noncomputable abbrev JBProfiniteAddGrpLimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteAddGrpOf) : JBProfiniteAddGrpOf := ProfiniteAddGrp.limit F
+/-- of a diagram `F` of additive profinite groups and an object `j` of its shape: the morphism from the limit of `F` to `F(j)` (Mathlib `(ProfiniteAddGrp.limitCone F).π.app j`) -/
+noncomputable abbrev JBProfiniteAddGrpLimitProjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteAddGrpOf) (j : J) : JBProfiniteAddGrpLimitOf F ⟶ JBProfiniteAddGrpDiagObjOf F j := (ProfiniteAddGrp.limitCone F).π.app j
+/-- of a Galois extension `K` of a field `k`, each named as the whole set of its elements: the group of the automorphisms of `K` over `k` with the Krull topology, as an object of the category of profinite groups (Mathlib `InfiniteGalois.profiniteGalGrp k K`) -/
+noncomputable abbrev JBProfiniteGaloisOf {K k : Type} [Field K] [Field k] [Algebra k K] [IsGalois k K] (_s : Set K) (_t : Set k) : JBProfiniteGrpOf := InfiniteGalois.profiniteGalGrp k K
+/-- JB: seminormed group as an object of a category (Mathlib `SemiNormedGrp.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBSemiNormedGrpOf : Type 1 := SemiNormedGrp.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+noncomputable instance JBSemiNormedGrpCat : SmallCategory.{1} JBSemiNormedGrpOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (SemiNormedGrp.{0}))
+/-- of a seminormed group, named as the whole set of its elements: the group as an object of the category of seminormed groups (Mathlib `SemiNormedGrp.of V`) -/
+noncomputable abbrev JBSemiNormedGrpMkOf {α : Type} [SeminormedAddCommGroup α] (_s : Set α) : JBSemiNormedGrpOf := SemiNormedGrp.of α
+/-- The condition under which the JBSemiNormedGrpHomOf is defined. -/
+abbrev JBIsSemiNormedGrpHomOf {α β : Type} [SeminormedAddCommGroup α] [SeminormedAddCommGroup β] (f : α → β) : Prop := ∃ g : NormedAddGroupHom α β, ⇑g = f
+/-- of a bounded homomorphism `f : V → W` between two seminormed groups of the article: `f` as a morphism of their category (Mathlib `SemiNormedGrp.ofHom f`); defined for a bounded homomorphism -/
+noncomputable abbrev JBSemiNormedGrpHomOf {α β : Type} [SeminormedAddCommGroup α] [SeminormedAddCommGroup β] (f : α → β) : JBSemiNormedGrpMkOf (Set.univ : Set α) ⟶ JBSemiNormedGrpMkOf (Set.univ : Set β) := open Classical in SemiNormedGrp.ofHom (if h : ∃ g : NormedAddGroupHom α β, ⇑g = f then Classical.choose h else 0)
+/-- of a morphism `f : V → W` of seminormed groups: the least `C ≥ 0` with `‖f(v)‖ ≤ C ‖v‖` for all `v` (Mathlib `‖f‖`) -/
+noncomputable abbrev JBSemiNormedGrpHomNormOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : ℝ := (‖(SemiNormedGrp.Hom.hom f : NormedAddGroupHom _ _)‖ : ℝ)
+/-- of a morphism `f : V → W` of seminormed groups: `‖f(v)‖ ≤ ‖v‖` for all `v` (Mathlib `f.hom.NormNoninc`) -/
+abbrev JBSemiNormedGrpNormNonincOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : Prop := (SemiNormedGrp.Hom.hom f).NormNoninc
+/-- of a morphism `f : V → W` of seminormed groups: surjective as a map of the elements (Mathlib `Function.Surjective f`) -/
+abbrev JBSemiNormedGrpSurjectiveOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : Prop := Function.Surjective (CategoryTheory.ConcreteCategory.hom (C := SemiNormedGrp.{0}) f)
+/-- of a morphism `f : V → W` of seminormed groups: it keeps the distances (Mathlib `Isometry f`) -/
+abbrev JBSemiNormedGrpIsometryOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : Prop := Isometry (CategoryTheory.ConcreteCategory.hom (C := SemiNormedGrp.{0}) f)
+/-- of a morphism `f : V → W` of seminormed groups: `f(v) = 0` for all `v` (Mathlib `f = 0`) -/
+abbrev JBSemiNormedGrpZeroOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : Prop := f = 0
+/-- of an object `V` of the category of seminormed groups: every Cauchy sequence converges (Mathlib `CompleteSpace V`) -/
+abbrev JBSemiNormedGrpCompleteOf  (V : JBSemiNormedGrpOf) : Prop := CompleteSpace (V : SemiNormedGrp.{0})
+/-- of an object `V` of the category of seminormed groups: its seminorm is a norm, `‖v‖ = 0` only for `v = 0` (Mathlib `T0Space V`) -/
+abbrev JBSemiNormedGrpSeparatedOf  (V : JBSemiNormedGrpOf) : Prop := T0Space (V : SemiNormedGrp.{0})
+/-- of a morphism `f : V → W` of seminormed groups: the quotient of `W` by the image of `f`, with the quotient seminorm (Mathlib `SemiNormedGrp.explicitCokernel f`) -/
+noncomputable abbrev JBSemiNormedCokernelOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : JBSemiNormedGrpOf := SemiNormedGrp.explicitCokernel f
+/-- of a morphism `f : V → W` of seminormed groups: the morphism from `W` onto the cokernel of `f` (Mathlib `SemiNormedGrp.explicitCokernelπ f`) -/
+noncomputable abbrev JBSemiNormedCokernelProjOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : W ⟶ JBSemiNormedCokernelOf f := SemiNormedGrp.explicitCokernelπ f
+/-- The condition under which the JBSemiNormedCokernelDescOf is defined. -/
+abbrev JBSemiNormedCompZeroOf  {V W Z : JBSemiNormedGrpOf} (g : W ⟶ Z) (f : V ⟶ W) : Prop := CategoryTheory.CategoryStruct.comp f g = 0
+/-- of morphisms `g : W → Z` and `f : V → W` of seminormed groups with `g ∘ f = 0`: the only morphism from the cokernel of `f` to `Z` whose composition with the projection is `g` (Mathlib `SemiNormedGrp.explicitCokernelDesc`); defined where `g ∘ f = 0` -/
+noncomputable abbrev JBSemiNormedCokernelDescOf  {V W Z : JBSemiNormedGrpOf} (g : W ⟶ Z) (f : V ⟶ W) : JBSemiNormedCokernelOf f ⟶ Z := open Classical in if h : CategoryTheory.CategoryStruct.comp f g = 0 then SemiNormedGrp.explicitCokernelDesc h else 0
+/-- of an object `V` of the category of seminormed groups: its Hausdorff completion (Mathlib `SemiNormedGrp.completion.obj V`) -/
+noncomputable abbrev JBSemiNormedCompletionOf  (V : JBSemiNormedGrpOf) : JBSemiNormedGrpOf := SemiNormedGrp.completion.obj V
+/-- of a morphism `f : V → W` of seminormed groups: the morphism between the completions that extends `f` (Mathlib `SemiNormedGrp.completion.map f`) -/
+noncomputable abbrev JBSemiNormedCompletionMapOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : JBSemiNormedCompletionOf V ⟶ JBSemiNormedCompletionOf W := SemiNormedGrp.completion.map f
+/-- of an object `V` of the category of seminormed groups: the morphism from `V` to its completion (Mathlib `SemiNormedGrp.completion.incl`) -/
+noncomputable abbrev JBSemiNormedCompletionInclOf  (V : JBSemiNormedGrpOf) : V ⟶ JBSemiNormedCompletionOf V := SemiNormedGrp.completion.incl
+/-- The condition under which the JBSemiNormedCompletionLiftOf is defined. -/
+abbrev JBSemiNormedLiftableOf  {V W : JBSemiNormedGrpOf} (_f : V ⟶ W) : Prop := CompleteSpace (W : SemiNormedGrp.{0}) ∧ T0Space (W : SemiNormedGrp.{0})
+/-- of a morphism `f : V → W` of seminormed groups, where `W` is complete and separated: the only morphism from the completion of `V` to `W` whose composition with the canonical morphism of `V` is `f` (Mathlib `SemiNormedGrp.completion.lift f`) -/
+noncomputable abbrev JBSemiNormedCompletionLiftOf  {V W : JBSemiNormedGrpOf} (f : V ⟶ W) : JBSemiNormedCompletionOf V ⟶ W := open Classical in if h : CompleteSpace (W : SemiNormedGrp.{0}) ∧ T0Space (W : SemiNormedGrp.{0}) then (haveI := h.1; haveI := h.2; SemiNormedGrp.completion.lift f) else 0
+/-- JB: topological pair as an object of a category (Mathlib `TopPair.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBTopPairOf : Type 1 := TopPair.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBTopPairCat : SmallCategory.{1} JBTopPairOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (TopPair.{0}))
+/-- of a topological pair `(X, A)`: the space `X`, as an object of the category of topological spaces (Mathlib `X.fst`) -/
+noncomputable abbrev JBTopPairFstOf  (X : JBTopPairOf) : LZTopCatOf := TopPair.fst (X := X)
+/-- of a topological pair `(X, A)`: the space `A`, as an object of the category of topological spaces (Mathlib `X.snd`) -/
+noncomputable abbrev JBTopPairSndOf  (X : JBTopPairOf) : LZTopCatOf := TopPair.snd (X := X)
+/-- of a topological pair `(X, A)`: the embedding of `A` into `X` (Mathlib `X.map`) -/
+noncomputable abbrev JBTopPairMapOf  (X : JBTopPairOf) : JBTopPairSndOf X ⟶ JBTopPairFstOf X := TopPair.map (X := X)
+/-- of a morphism `f : (X, A) → (Y, B)` of topological pairs: the continuous map from `X` to `Y` (Mathlib `Hom.fst f`) -/
+noncomputable abbrev JBTopPairHomFstOf  {X Y : JBTopPairOf} (f : X ⟶ Y) : JBTopPairFstOf X ⟶ JBTopPairFstOf Y := TopPair.Hom.fst (X := X) (Y := Y) f
+/-- of a morphism `f : (X, A) → (Y, B)` of topological pairs: the continuous map from `A` to `B` (Mathlib `Hom.snd f`) -/
+noncomputable abbrev JBTopPairHomSndOf  {X Y : JBTopPairOf} (f : X ⟶ Y) : JBTopPairSndOf X ⟶ JBTopPairSndOf Y := TopPair.Hom.snd (X := X) (Y := Y) f
+/-- of an object `X` of the category of topological spaces: the pair `(X, ∅)` (Mathlib `TopPair.ofTopCat X`) -/
+noncomputable abbrev JBTopPairEmptyOf  (X : LZTopCatOf) : JBTopPairOf := TopPair.ofTopCat X
+/-- of an object `X` of the category of topological spaces: the pair `(X, X)` (Mathlib `TopPair.diag.obj X`) -/
+noncomputable abbrev JBTopPairDiagOf  (X : LZTopCatOf) : JBTopPairOf := TopPair.diag.obj X
+/-- of a subset `A` of a topological space `X` of the article: the pair `(X, A)` (Mathlib `TopPair.ofSubset A`) -/
+noncomputable abbrev JBTopPairOfSubsetOf {α : Type} [TopologicalSpace α] (A : Set α) : JBTopPairOf := TopPair.ofSubset (X := TopCat.of α) A
+/-- of a topological pair `(X, A)`: the morphism `(X, ∅) → (X, A)` that is the identity of `X` (Mathlib `TopPair.j X`) -/
+noncomputable abbrev JBTopPairJOf  (X : JBTopPairOf) : JBTopPairEmptyOf (JBTopPairFstOf X) ⟶ X := TopPair.j X
+/-- of two morphisms `f, g : (X, A) → (Y, B)` of topological pairs: there is a homotopy from `f` to `g` on `X` that restricts to one on `A` (Mathlib `TopPair.Homotopic f g`) -/
+abbrev JBTopPairHomotopicOf  {X Y : JBTopPairOf} (g f : X ⟶ Y) : Prop := TopPair.Homotopic f g
+/-- JB: locally ringed space (Mathlib `AlgebraicGeometry.LocallyRingedSpace.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBLocallyRingedSpaceOf : Type 1 := AlgebraicGeometry.LocallyRingedSpace.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBLocallyRingedSpaceCat : SmallCategory.{1} JBLocallyRingedSpaceOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (AlgebraicGeometry.LocallyRingedSpace.{0}))
+/-- of a locally ringed space `X`: its topological space, as an object of the category of topological spaces (Mathlib `X.toTopCat`) -/
+noncomputable abbrev JBLRSToTopOf  (X : JBLocallyRingedSpaceOf) : LZTopCatOf := AlgebraicGeometry.LocallyRingedSpace.toTopCat X
+/-- of a morphism `f : X → Y` of locally ringed spaces: its continuous map, as a morphism of the category of topological spaces (Mathlib `LocallyRingedSpace.forgetToTop.map f`) -/
+noncomputable abbrev JBLRSToTopMapOf  {X Y : JBLocallyRingedSpaceOf} (f : X ⟶ Y) : JBLRSToTopOf X ⟶ JBLRSToTopOf Y := AlgebraicGeometry.LocallyRingedSpace.forgetToTop.map f
+/-- of a locally ringed space `X`: the ring of the sections of its sheaf over `X`, as an object of the category of commutative rings (Mathlib `LocallyRingedSpace.Γ.obj (op X)`) -/
+noncomputable abbrev JBLRSGammaOf  (X : JBLocallyRingedSpaceOf) : LZCommRingCatOf := AlgebraicGeometry.LocallyRingedSpace.Γ.obj (Opposite.op X)
+/-- of a morphism `f : X → Y` of locally ringed spaces: the ring homomorphism from the global sections of `Y` to those of `X` (Mathlib `LocallyRingedSpace.Γ.map f.op`) -/
+noncomputable abbrev JBLRSGammaMapOf  {X Y : JBLocallyRingedSpaceOf} (f : X ⟶ Y) : JBLRSGammaOf Y ⟶ JBLRSGammaOf X := AlgebraicGeometry.LocallyRingedSpace.Γ.map f.op
+/-- of an object `R` of the category of commutative rings: the spectrum of `R` with its structure sheaf, as a locally ringed space (Mathlib `AlgebraicGeometry.Spec.locallyRingedSpaceObj R`) -/
+noncomputable abbrev JBSpecLRSOf  (R : LZCommRingCatOf) : JBLocallyRingedSpaceOf := AlgebraicGeometry.Spec.locallyRingedSpaceObj R
+/-- of a morphism `f : R → S` of the category of commutative rings: the morphism from the spectrum of `S` to the spectrum of `R` that sends a prime ideal to its preimage (Mathlib `AlgebraicGeometry.Spec.locallyRingedSpaceMap f`) -/
+noncomputable abbrev JBSpecLRSMapOf  {R S : LZCommRingCatOf} (f : R ⟶ S) : JBSpecLRSOf S ⟶ JBSpecLRSOf R := AlgebraicGeometry.Spec.locallyRingedSpaceMap f
+/-- of a scheme `X`: the scheme as a locally ringed space (Mathlib `X.toLocallyRingedSpace`) -/
+noncomputable abbrev JBSchemeToLRSOf  (X : LZSchemeOf) : JBLocallyRingedSpaceOf := AlgebraicGeometry.Scheme.toLocallyRingedSpace X
+/-- of a morphism of schemes: the same morphism as one of locally ringed spaces (Mathlib `f.toLRSHom`) -/
+noncomputable abbrev JBSchemeToLRSMapOf  {X Y : LZSchemeOf} (f : X ⟶ Y) : JBSchemeToLRSOf X ⟶ JBSchemeToLRSOf Y := AlgebraicGeometry.Scheme.Hom.toLRSHom f
+/-- of a locally ringed space `X`: the morphism from `X` to the spectrum of its ring of global sections that sends a point `x` to the prime ideal of the sections that vanish at `x` (Mathlib `X.toΓSpec`) -/
+noncomputable abbrev JBLRSToSpecOf  (X : JBLocallyRingedSpaceOf) : X ⟶ JBSpecLRSOf (JBLRSGammaOf X) := AlgebraicGeometry.LocallyRingedSpace.toΓSpec X
+/-- the locally ringed space without points. -/
+noncomputable abbrev JBLRSEmptyOf  : JBLocallyRingedSpaceOf := (∅ : AlgebraicGeometry.LocallyRingedSpace.{0})
+/-- of a morphism `f : X → Y` of locally ringed spaces: a homeomorphism onto an open subset that is an isomorphism on the sheaves (Mathlib `AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion f`) -/
+abbrev JBLRSOpenImmersionOf  {X Y : JBLocallyRingedSpaceOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion f
+/-- of two morphisms `f, g : X → Y` of locally ringed spaces: the quotient of `Y` by `f(x) ∼ g(x)` with the sections `s` with `f^*s = g^*s` (Mathlib `LocallyRingedSpace.coequalizer f g`) -/
+noncomputable abbrev JBLRSCoequalizerOf  {X Y : JBLocallyRingedSpaceOf} (f g : X ⟶ Y) : JBLocallyRingedSpaceOf := AlgebraicGeometry.LocallyRingedSpace.coequalizer f g
+/-- of two morphisms `f, g : X → Y` of locally ringed spaces: the morphism from `Y` onto their coequalizer (Mathlib `(coequalizerCofork f g).π`) -/
+noncomputable abbrev JBLRSCoequalizerProjOf  {X Y : JBLocallyRingedSpaceOf} (f g : X ⟶ Y) : Y ⟶ JBLRSCoequalizerOf f g := (CategoryTheory.Limits.Cofork.π (AlgebraicGeometry.LocallyRingedSpace.coequalizerCofork f g))
+/-- JB: the points of the locally ringed spaces, each with its object: a sort in `Type 1`, indexed by the object (`JBLRSPointAt`, the guard of role `guard1`). -/
+def JBLRSPointsOf : Type 1 := Σ X : JBLocallyRingedSpaceOf, (X : AlgebraicGeometry.LocallyRingedSpace.{0})
+/-- JB: the points of the locally ringed spaces, of the object `X`. -/
+abbrev JBLRSPointAt (X : JBLocallyRingedSpaceOf) : Type := (X : AlgebraicGeometry.LocallyRingedSpace.{0})
+/-- of a point `x` of a locally ringed space `X` and a morphism `f : X → Y`: the point `f(x)` of `Y` (Mathlib `f.base x`) -/
+noncomputable abbrev JBLRSImagePointOf  {X Y : JBLocallyRingedSpaceOf} (x : JBLRSPointAt X) (f : X ⟶ Y) : JBLRSPointAt Y := f.base x
+/-- of a point `x` of a locally ringed space `X`: the local ring of `X` at `x`, as an object of the category of commutative rings (Mathlib `X.presheaf.stalk x`) -/
+noncomputable abbrev JBLRSStalkOf  {X : JBLocallyRingedSpaceOf} (x : JBLRSPointAt X) : LZCommRingCatOf := X.presheaf.stalk x
+/-- of a point `x` of a locally ringed space `X`: the residue field of the stalk at `x`, as an object of the category of commutative rings (Mathlib `X.residueField x`) -/
+noncomputable abbrev JBLRSResidueFieldOf  {X : JBLocallyRingedSpaceOf} (x : JBLRSPointAt X) : LZCommRingCatOf := AlgebraicGeometry.LocallyRingedSpace.residueField X x
+/-- of a point `x` of a locally ringed space `X`: the homomorphism from the stalk at `x` onto the residue field at `x` (Mathlib `X.residue x`) -/
+noncomputable abbrev JBLRSResidueOf  {X : JBLocallyRingedSpaceOf} (x : JBLRSPointAt X) : JBLRSStalkOf x ⟶ JBLRSResidueFieldOf x := AlgebraicGeometry.LocallyRingedSpace.residue X x
+/-- of a point `x` of a locally ringed space `X`: the homomorphism from the ring of global sections to the residue field at `x` (Mathlib `X.Γevaluation x`) -/
+noncomputable abbrev JBLRSEvaluationOf  {X : JBLocallyRingedSpaceOf} (x : JBLRSPointAt X) : JBLRSGammaOf X ⟶ JBLRSResidueFieldOf x := AlgebraicGeometry.LocallyRingedSpace.Γevaluation X x
+/-- of a morphism `f : X → Y` of locally ringed spaces and a point `x` of `X`: the homomorphism from the stalk of `Y` at `f(x)` to the stalk of `X` at `x` (Mathlib `f.stalkMap x`) -/
+noncomputable abbrev JBLRSStalkMapOf  {X Y : JBLocallyRingedSpaceOf} (f : X ⟶ Y) (x : JBLRSPointAt X) : JBLRSStalkOf (JBLRSImagePointOf x f) ⟶ JBLRSStalkOf x := AlgebraicGeometry.LocallyRingedSpace.Hom.stalkMap f x
+/-- of a morphism `f : X → Y` of locally ringed spaces and a point `x` of `X`: the homomorphism from the residue field of `Y` at `f(x)` to the residue field of `X` at `x` (Mathlib `LocallyRingedSpace.residueFieldMap f x`) -/
+noncomputable abbrev JBLRSResidueFieldMapOf  {X Y : JBLocallyRingedSpaceOf} (f : X ⟶ Y) (x : JBLRSPointAt X) : JBLRSResidueFieldOf (JBLRSImagePointOf x f) ⟶ JBLRSResidueFieldOf x := AlgebraicGeometry.LocallyRingedSpace.residueFieldMap f x
+/-- JB: the open subsets of the locally ringed spaces, each with its object: a sort in `Type 1`, indexed by the object (`JBLRSOpenAt`, the guard of role `guard1`). -/
+def JBLRSOpensOf : Type 1 := Σ X : JBLocallyRingedSpaceOf, TopologicalSpace.Opens (X : AlgebraicGeometry.LocallyRingedSpace.{0})
+/-- JB: the open subsets of the locally ringed spaces, of the object `X`. -/
+abbrev JBLRSOpenAt (X : JBLocallyRingedSpaceOf) : Type := TopologicalSpace.Opens (X : AlgebraicGeometry.LocallyRingedSpace.{0})
+/-- of an open subset `U` of a locally ringed space `X`: `U` with the restriction of the sheaf, as a locally ringed space (Mathlib `X.restrict U.isOpenEmbedding`) -/
+noncomputable abbrev JBLRSRestrictOf  {X : JBLocallyRingedSpaceOf} (U : JBLRSOpenAt X) : JBLocallyRingedSpaceOf := AlgebraicGeometry.LocallyRingedSpace.restrict X (TopologicalSpace.Opens.isOpenEmbedding U)
+/-- of an open subset `U` of a locally ringed space `X`: the morphism from `U` to `X` (Mathlib `X.ofRestrict U.isOpenEmbedding`) -/
+noncomputable abbrev JBLRSOfRestrictOf  {X : JBLocallyRingedSpaceOf} (U : JBLRSOpenAt X) : JBLRSRestrictOf U ⟶ X := AlgebraicGeometry.LocallyRingedSpace.ofRestrict X (TopologicalSpace.Opens.isOpenEmbedding U)
+/-- of a locally ringed space `X`: the space itself as an open subset (Mathlib `⊤ : Opens X`) -/
+noncomputable abbrev JBLRSWholeOf  (X : JBLocallyRingedSpaceOf) : JBLRSOpenAt X := (⊤ : TopologicalSpace.Opens (X : AlgebraicGeometry.LocallyRingedSpace.{0}))
+/-- of a manifold with corners, named as the whole set of its points: the manifold with the sheaf of its smooth real functions, as a locally ringed space (Mathlib `ChartedSpace.locallyRingedSpace I M`) -/
+noncomputable abbrev JBManifoldLRSOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] (_s : Set M) : JBLocallyRingedSpaceOf := ChartedSpace.locallyRingedSpace (QTModelOf M) M
+/-- JB: a smooth map between two manifolds where `f` is one; a constant map where it is not, and the map of an empty manifold. -/
+theorem jbsmooth_nonempty {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : ∃ g : M → N, ContMDiff (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) g := by
+  by_cases h : Nonempty M
+  · obtain ⟨x⟩ := h
+    exact ⟨fun _ => f x, contMDiff_const⟩
+  · exact ⟨f, fun x => (h ⟨x⟩).elim⟩
+/-- The condition under which the JBManifoldLRSMapOf is defined. -/
+abbrev JBIsSmoothMapOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : Prop := ContMDiff (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f
+/-- of a smooth map `f : M → N` between two manifolds with corners: the morphism of locally ringed spaces that composes the smooth functions on open subsets of `N` with `f` (Mathlib `ChartedSpace.locallyRingedSpaceMap f`) -/
+noncomputable abbrev JBManifoldLRSMapOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : JBManifoldLRSOf (Set.univ : Set M) ⟶ JBManifoldLRSOf (Set.univ : Set N) := open Classical in if h : ContMDiff (QTModelOf M) (QTModelOf N) ((⊤ : ℕ∞) : WithTop ℕ∞) f then ChartedSpace.locallyRingedSpaceMap f h else ChartedSpace.locallyRingedSpaceMap _ (jbsmooth_nonempty f).choose_spec
+/-- of a map between two manifolds with corners: a smooth bijection whose inverse is smooth (Mathlib `Diffeomorph I J M N ∞`, the bundled map with these values) -/
+abbrev JBDiffeomorphismOf {M N : Type} [TopologicalSpace M] [QTManifoldOf M] [TopologicalSpace N] [QTManifoldOf N] (f : M → N) : Prop := ∃ e : Diffeomorph (QTModelOf M) (QTModelOf N) M N ((⊤ : ℕ∞) : WithTop ℕ∞), ⇑e = f
+/-- JB: space with a presheaf of commutative rings (Mathlib `AlgebraicGeometry.PresheafedSpace.{0} CommRingCat.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBPresheafedSpaceOf : Type 1 := AlgebraicGeometry.PresheafedSpace.{0} CommRingCat.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBPresheafedSpaceCat : SmallCategory.{1} JBPresheafedSpaceOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (AlgebraicGeometry.PresheafedSpace.{0} CommRingCat.{0}))
+/-- of a space `X` with a presheaf of commutative rings: its topological space, as an object of the category of topological spaces (Mathlib `(PresheafedSpace.forget CommRingCat).obj X`) -/
+noncomputable abbrev JBPShToTopOf  (X : JBPresheafedSpaceOf) : LZTopCatOf := (AlgebraicGeometry.PresheafedSpace.forget CommRingCat.{0}).obj X
+/-- of a morphism `f : X → Y` of spaces with presheaves of commutative rings: its continuous map, as a morphism of the category of topological spaces (Mathlib `(PresheafedSpace.forget CommRingCat).map f`) -/
+noncomputable abbrev JBPShToTopMapOf  {X Y : JBPresheafedSpaceOf} (f : X ⟶ Y) : JBPShToTopOf X ⟶ JBPShToTopOf Y := (AlgebraicGeometry.PresheafedSpace.forget CommRingCat.{0}).map f
+/-- of a space `X` with a presheaf of commutative rings: the ring of the sections of its presheaf over `X`, as an object of the category of commutative rings (Mathlib `PresheafedSpace.Γ.obj (op X)`) -/
+noncomputable abbrev JBPShGammaOf  (X : JBPresheafedSpaceOf) : LZCommRingCatOf := AlgebraicGeometry.PresheafedSpace.Γ.obj (Opposite.op X)
+/-- of a morphism `f : X → Y` of spaces with presheaves of commutative rings: the ring homomorphism from the global sections of `Y` to those of `X` (Mathlib `PresheafedSpace.Γ.map f.op`) -/
+noncomputable abbrev JBPShGammaMapOf  {X Y : JBPresheafedSpaceOf} (f : X ⟶ Y) : JBPShGammaOf Y ⟶ JBPShGammaOf X := AlgebraicGeometry.PresheafedSpace.Γ.map f.op
+/-- of objects `X` of the category of topological spaces and `R` of the category of commutative rings: `X` with the presheaf whose sections over every open subset are `R` (Mathlib `PresheafedSpace.const X R`) -/
+noncomputable abbrev JBPShConstOf  (X : LZTopCatOf) (R : LZCommRingCatOf) : JBPresheafedSpaceOf := AlgebraicGeometry.PresheafedSpace.const X R
+/-- of a locally ringed space `X`: the space with its sheaf as a presheaf (Mathlib `X.toPresheafedSpace`) -/
+noncomputable abbrev JBLRSToPShOf  (X : JBLocallyRingedSpaceOf) : JBPresheafedSpaceOf := X.toPresheafedSpace
+/-- of a morphism `f : X → Y` of locally ringed spaces: the same continuous map with the same homomorphisms of sections (Mathlib `f.toHom`) -/
+noncomputable abbrev JBLRSToPShMapOf  {X Y : JBLocallyRingedSpaceOf} (f : X ⟶ Y) : JBLRSToPShOf X ⟶ JBLRSToPShOf Y := f.toHom
+/-- of a morphism `f : X → Y` of spaces with presheaves of commutative rings: a homeomorphism onto an open subset that is an isomorphism on the sections (Mathlib `AlgebraicGeometry.PresheafedSpace.IsOpenImmersion f`) -/
+abbrev JBPShOpenImmersionOf  {X Y : JBPresheafedSpaceOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.PresheafedSpace.IsOpenImmersion f
+/-- JB: the open subsets of the spaces with a presheaf, each with its object: a sort in `Type 1`, indexed by the object (`JBPShOpenAt`, the guard of role `guard1`). -/
+def JBPShOpensOf : Type 1 := Σ X : JBPresheafedSpaceOf, TopologicalSpace.Opens (X : AlgebraicGeometry.PresheafedSpace.{0} CommRingCat.{0})
+/-- JB: the open subsets of the spaces with a presheaf, of the object `X`. -/
+abbrev JBPShOpenAt (X : JBPresheafedSpaceOf) : Type := TopologicalSpace.Opens (X : AlgebraicGeometry.PresheafedSpace.{0} CommRingCat.{0})
+/-- of an open subset `U` of a space `X` with a presheaf of commutative rings: `U` with the restriction of the presheaf (Mathlib `X.restrict U.isOpenEmbedding`) -/
+noncomputable abbrev JBPShRestrictOf  {X : JBPresheafedSpaceOf} (U : JBPShOpenAt X) : JBPresheafedSpaceOf := AlgebraicGeometry.PresheafedSpace.restrict X (TopologicalSpace.Opens.isOpenEmbedding U)
+/-- of an open subset `U` of a space `X` with a presheaf of commutative rings: the morphism from `U` to `X` (Mathlib `X.ofRestrict U.isOpenEmbedding`) -/
+noncomputable abbrev JBPShOfRestrictOf  {X : JBPresheafedSpaceOf} (U : JBPShOpenAt X) : JBPShRestrictOf U ⟶ X := AlgebraicGeometry.PresheafedSpace.ofRestrict X (TopologicalSpace.Opens.isOpenEmbedding U)
+/-- JB: measurable space as an object of a category (Mathlib `MeasCat.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBMeasCatOf : Type 1 := MeasCat.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBMeasCatCat : SmallCategory.{1} JBMeasCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (MeasCat.{0}))
+/-- of a measurable space, named as the whole set of its points: the space as an object of the category of measurable spaces (Mathlib `MeasCat.of X`) -/
+noncomputable abbrev JBMeasCatMkOf {α : Type} [MeasurableSpace α] (_s : Set α) : JBMeasCatOf := MeasCat.of α
+/-- of an object `X` of the category of measurable spaces: the space of the measures on `X`, with the least structure for which `μ ↦ μ(A)` is measurable for every measurable set `A` (Mathlib `MeasCat.Measure.obj X`) -/
+noncomputable abbrev JBGiryObjOf  (X : JBMeasCatOf) : JBMeasCatOf := (MeasCat.Measure).obj X
+/-- of a morphism `f : X → Y` of the category of measurable spaces: the morphism from the measures on `X` to the measures on `Y` that sends a measure to its pushforward along `f` (Mathlib `MeasCat.Measure.map f`) -/
+noncomputable abbrev JBGiryMapOf  {X Y : JBMeasCatOf} (f : X ⟶ Y) : JBGiryObjOf X ⟶ JBGiryObjOf Y := (MeasCat.Measure).map f
+/-- of an object `X` of the category of topological spaces: `X` with its Borel sets, as an object of the category of measurable spaces (Mathlib `Borel.obj X`) -/
+noncomputable abbrev JBBorelObjOf  (X : LZTopCatOf) : JBMeasCatOf := (Borel).obj X
+/-- of a morphism `f : X → Y` of the category of topological spaces: the continuous map as a measurable map for the Borel sets (Mathlib `Borel.map f`) -/
+noncomputable abbrev JBBorelMapOf  {X Y : LZTopCatOf} (f : X ⟶ Y) : JBBorelObjOf X ⟶ JBBorelObjOf Y := (Borel).map f
+/-- of an object `X` of the category of measurable spaces: the morphism from `X` to the space of the measures on `X` that sends `x` to the Dirac measure at `x` (Mathlib `MeasCat.Giry.η.app X`, the unit of the Giry monad) -/
+noncomputable abbrev JBDiracMapOf  (X : JBMeasCatOf) : X ⟶ JBGiryObjOf X := MeasCat.Giry.η.app X
+/-- JB: hyperreal number (Mathlib `Hyperreal`), a type of the vocabulary. -/
+abbrev JBHyperrealOf : Type := Hyperreal
+/-- JB: this structure of the type, of Mathlib. -/
+noncomputable instance JBHyperrealField : Field JBHyperrealOf := inferInstanceAs (Field Hyperreal)
+/-- JB: this structure of the type, of Mathlib. -/
+noncomputable instance JBHyperrealLinearOrder : LinearOrder JBHyperrealOf := inferInstanceAs (LinearOrder Hyperreal)
+/-- of a real number `r`: the class of the constant sequence `r` (Mathlib `(r : ℝ*)`) -/
+noncomputable abbrev JBHyperOfRealOf  (r : ℝ) : JBHyperrealOf := (Hyperreal.ofReal r)
+/-- of a sequence `a` of real numbers: its class for the ultrafilter (Mathlib `Hyperreal.ofSeq a`) -/
+noncomputable abbrev JBHyperOfSeqOf  (a : ℝ → ℝ) : JBHyperrealOf := Hyperreal.ofSeq (fun n => a n)
+/-- the class of the sequence `n`. -/
+noncomputable abbrev JBHyperOmegaOf  : JBHyperrealOf := Hyperreal.omega
+/-- of a hyperreal number: `|x| < r` for every real number `r > 0` (Mathlib `0 < ArchimedeanClass.mk x`) -/
+abbrev JBHyperInfinitesimalOf  (x : JBHyperrealOf) : Prop := ∀ r : ℝ, 0 < r → |(x : Hyperreal)| < (r : Hyperreal)
+/-- of a hyperreal number: `|x| < r` for some real number `r` (Mathlib `0 ≤ ArchimedeanClass.mk x`) -/
+abbrev JBHyperBoundedOf  (x : JBHyperrealOf) : Prop := ∃ r : ℝ, |(x : Hyperreal)| < (r : Hyperreal)
+/-- The condition under which the JBHyperStdPartOf is defined. -/
+abbrev JBHyperHasStdPartOf  (x : JBHyperrealOf) : Prop := ∃ r : ℝ, |(x : Hyperreal)| < (r : Hyperreal)
+/-- of a finite hyperreal number `x`: the only real number `r` with `x - r` infinitesimal (Mathlib `ArchimedeanClass.stdPart x`); defined where `|x|` is less than some real number -/
+noncomputable abbrev JBHyperStdPartOf  (x : JBHyperrealOf) : ℝ := ArchimedeanClass.stdPart (x : Hyperreal)
+/-- JB: point of the Gromov-Hausdorff space (Mathlib `GromovHausdorff.GHSpace`), a type of the vocabulary. -/
+abbrev JBGHSpaceOf : Type := GromovHausdorff.GHSpace
+/-- JB: this structure of the type, of Mathlib. -/
+noncomputable instance JBGHSpaceMetricSpace : MetricSpace JBGHSpaceOf := inferInstanceAs (MetricSpace GromovHausdorff.GHSpace)
+/-- of a nonempty compact metric space `X`, named as the whole set of its points: its class in the Gromov-Hausdorff space (Mathlib `GromovHausdorff.toGHSpace X`) -/
+noncomputable abbrev JBToGHSpaceOf {X : Type} [MetricSpace X] [CompactSpace X] [Nonempty X] (_s : Set X) : JBGHSpaceOf := GromovHausdorff.toGHSpace X
+/-- The condition under which the JBCompactToGHSpaceOf is defined. -/
+abbrev JBNonemptyCompactOf {X : Type} [MetricSpace X] (A : Set X) : Prop := IsCompact A ∧ A.Nonempty
+/-- of a nonempty compact subset `A` of a metric space: the class of `A` with the distance of the space in the Gromov-Hausdorff space (Mathlib `NonemptyCompacts.toGHSpace A`) -/
+noncomputable abbrev JBCompactToGHSpaceOf {X : Type} [MetricSpace X] (A : Set X) : JBGHSpaceOf := open Classical in if h : IsCompact A ∧ A.Nonempty then TopologicalSpace.NonemptyCompacts.toGHSpace ⟨⟨A, h.1⟩, h.2⟩ else default
+/-- JB: a structure of a relative CW complex on a subset `C` of `X` with the base `D` (Mathlib `Topology.RelCWComplex C D`), with its sets. -/
+structure JBCWStructureOf (X : Type) [TopologicalSpace X] : Type 1 where
+  space : Set X
+  base : Set X
+  str : Topology.RelCWComplex space base
+attribute [instance] JBCWStructureOf.str
+/-- A CW structure is one on the set `C`, with no base. -/
+abbrev JBCWOnOf {X : Type} [TopologicalSpace X] (C : Set X) (K : JBCWStructureOf X) : Prop := K.space = C ∧ K.base = ∅
+/-- A relative CW structure is one on the set `C`. -/
+abbrev JBRelCWOnOf {X : Type} [TopologicalSpace X] (C : Set X) (K : JBCWStructureOf X) : Prop := K.space = C
+/-- A relative CW structure has the base `D`. -/
+abbrev JBRelCWBaseOf {X : Type} [TopologicalSpace X] (D : Set X) (K : JBCWStructureOf X) : Prop := K.base = D
+/-- A set is the image of the open unit ball under a characteristic map of the structure. -/
+abbrev JBOpenCellOf {X : Type} [TopologicalSpace X] (K : JBCWStructureOf X) (e : Set X) : Prop := ∃ (n : ℕ) (i : Topology.RelCWComplex.cell K.space n), Topology.RelCWComplex.openCell n i = e
+/-- A set is the image of the closed unit ball under a characteristic map of the structure. -/
+abbrev JBClosedCellOf {X : Type} [TopologicalSpace X] (K : JBCWStructureOf X) (e : Set X) : Prop := ∃ (n : ℕ) (i : Topology.RelCWComplex.cell K.space n), Topology.RelCWComplex.closedCell n i = e
+/-- A set is the image of the unit sphere under a characteristic map of the structure. -/
+abbrev JBCellBoundaryOf {X : Type} [TopologicalSpace X] (K : JBCWStructureOf X) (e : Set X) : Prop := ∃ (n : ℕ) (i : Topology.RelCWComplex.cell K.space n), Topology.RelCWComplex.cellFrontier n i = e
+/-- of an open or closed cell of a CW structure: it is a cell of the dimension `n`: `If $e$ is of dimension $n$ in $K$, …` (Mathlib `Topology.RelCWComplex.cell C n`) -/
+abbrev JBCellDimOf {X : Type} [TopologicalSpace X] (d : ℝ) (K : JBCWStructureOf X) (e : Set X) : Prop := ∃ n : ℕ, d = n ∧ ∃ i : Topology.RelCWComplex.cell K.space n, Topology.RelCWComplex.openCell n i = e ∨ Topology.RelCWComplex.closedCell n i = e
+/-- JB: sequential space as an object of a category (Mathlib `Sequential.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBSequentialOf : Type 1 := Sequential.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBSequentialCat : SmallCategory.{1} JBSequentialOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (Sequential.{0}))
+/-- of an object of the category of sequential spaces: the topological space, as an object of the category of topological spaces (Mathlib `sequentialToTop`) -/
+noncomputable abbrev JBSequentialToTopObjOf  (X : JBSequentialOf) : LZTopCatOf := (Sequential.sequentialToTop).obj X
+/-- of a morphism of sequential spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `(sequentialToTop).map f`) -/
+noncomputable abbrev JBSequentialToTopMapOf  {X Y : JBSequentialOf} (f : X ⟶ Y) : JBSequentialToTopObjOf X ⟶ JBSequentialToTopObjOf Y := (Sequential.sequentialToTop).map f
+/-- JB: compactly generated space as an object of a category (Mathlib `CompactlyGenerated.{0, 0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBCompactlyGeneratedOf : Type 1 := CompactlyGenerated.{0, 0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBCompactlyGeneratedCat : SmallCategory.{1} JBCompactlyGeneratedOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (CompactlyGenerated.{0, 0}))
+/-- of an object of the category of compactly generated spaces: the topological space, as an object of the category of topological spaces (Mathlib `compactlyGeneratedToTop`) -/
+noncomputable abbrev JBCompactlyGeneratedToTopObjOf  (X : JBCompactlyGeneratedOf) : LZTopCatOf := (CompactlyGenerated.compactlyGeneratedToTop.{0, 0}).obj X
+/-- of a morphism of compactly generated spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `(compactlyGeneratedToTop).map f`) -/
+noncomputable abbrev JBCompactlyGeneratedToTopMapOf  {X Y : JBCompactlyGeneratedOf} (f : X ⟶ Y) : JBCompactlyGeneratedToTopObjOf X ⟶ JBCompactlyGeneratedToTopObjOf Y := (CompactlyGenerated.compactlyGeneratedToTop.{0, 0}).map f
+/-- JB: Alexandrov-discrete space as an object of a category (Mathlib `AlexDisc.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBAlexDiscOf : Type 1 := AlexDisc.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBAlexDiscCat : SmallCategory.{1} JBAlexDiscOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (AlexDisc.{0}))
+/-- of an object of the category of Alexandrov-discrete spaces: the topological space, as an object of the category of topological spaces (Mathlib `CategoryTheory.forget₂ AlexDisc TopCat`) -/
+noncomputable abbrev JBAlexDiscToTopObjOf  (X : JBAlexDiscOf) : LZTopCatOf := (CategoryTheory.forget₂ AlexDisc.{0} TopCat.{0}).obj X
+/-- of a morphism of Alexandrov-discrete spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `(CategoryTheory.forget₂ AlexDisc TopCat).map f`) -/
+noncomputable abbrev JBAlexDiscToTopMapOf  {X Y : JBAlexDiscOf} (f : X ⟶ Y) : JBAlexDiscToTopObjOf X ⟶ JBAlexDiscToTopObjOf Y := (CategoryTheory.forget₂ AlexDisc.{0} TopCat.{0}).map f
+/-- of a topological space of this category, named as the whole set of its elements (Mathlib `Sequential.of X`) -/
+noncomputable abbrev JBSequentialMkOf {X : Type} [TopologicalSpace X] [SequentialSpace X] (_s : Set X) : JBSequentialOf := Sequential.of X
+/-- of a topological space of this category, named as the whole set of its elements (Mathlib `AlexDisc.of X`) -/
+noncomputable abbrev JBAlexDiscMkOf {X : Type} [TopologicalSpace X] [AlexandrovDiscrete X] (_s : Set X) : JBAlexDiscOf := AlexDisc.of X
+/-- JB: uniform space as an object of a category (Mathlib `UniformSpaceCat.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBUniformCatOf : Type 1 := UniformSpaceCat.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBUniformCatCat : SmallCategory.{1} JBUniformCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (UniformSpaceCat.{0}))
+/-- JB: complete separated uniform space as an object of a category (Mathlib `CpltSepUniformSpace.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBCpltSepOf : Type 1 := CpltSepUniformSpace.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBCpltSepCat : SmallCategory.{1} JBCpltSepOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (CpltSepUniformSpace.{0}))
+/-- of a uniform space, named as the whole set of its elements: the space as an object of the category of uniform spaces (Mathlib `UniformSpaceCat.of X`) -/
+noncomputable abbrev JBUniformMkOf {X : Type} [UniformSpace X] (_s : Set X) : JBUniformCatOf := UniformSpaceCat.of X
+/-- of an object of the category of uniform spaces: the space with the topology of its uniform structure, as an object of the category of topological spaces (Mathlib `forget₂ UniformSpaceCat TopCat`) -/
+noncomputable abbrev JBUniformToTopObjOf  (X : JBUniformCatOf) : LZTopCatOf := (CategoryTheory.forget₂ UniformSpaceCat.{0} TopCat.{0}).obj X
+/-- of a morphism of uniform spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `(forget₂ UniformSpaceCat TopCat).map f`) -/
+noncomputable abbrev JBUniformToTopMapOf  {X Y : JBUniformCatOf} (f : X ⟶ Y) : JBUniformToTopObjOf X ⟶ JBUniformToTopObjOf Y := (CategoryTheory.forget₂ UniformSpaceCat.{0} TopCat.{0}).map f
+/-- of an object of the category of complete separated uniform spaces: the same space as an object of the category of uniform spaces (Mathlib `forget₂ CpltSepUniformSpace UniformSpaceCat`) -/
+noncomputable abbrev JBCpltSepToUniformObjOf  (X : JBCpltSepOf) : JBUniformCatOf := (CategoryTheory.forget₂ CpltSepUniformSpace.{0} UniformSpaceCat.{0}).obj X
+/-- of a morphism of complete separated uniform spaces: the same map as a morphism of uniform spaces (Mathlib `(forget₂ CpltSepUniformSpace UniformSpaceCat).map f`) -/
+noncomputable abbrev JBCpltSepToUniformMapOf  {X Y : JBCpltSepOf} (f : X ⟶ Y) : JBCpltSepToUniformObjOf X ⟶ JBCpltSepToUniformObjOf Y := (CategoryTheory.forget₂ CpltSepUniformSpace.{0} UniformSpaceCat.{0}).map f
+/-- of an object `X` of the category of uniform spaces: its separated completion, as an object of the category of complete separated uniform spaces (Mathlib `UniformSpaceCat.completionFunctor.obj X`) -/
+noncomputable abbrev JBUniformCompletionObjOf  (X : JBUniformCatOf) : JBCpltSepOf := (UniformSpaceCat.completionFunctor).obj X
+/-- of a morphism `f` of uniform spaces: the morphism of the completions that extends it (Mathlib `UniformSpaceCat.completionFunctor.map f`) -/
+noncomputable abbrev JBUniformCompletionMapOf  {X Y : JBUniformCatOf} (f : X ⟶ Y) : JBUniformCompletionObjOf X ⟶ JBUniformCompletionObjOf Y := (UniformSpaceCat.completionFunctor).map f
+/-- of an object `X` of the category of uniform spaces: the morphism of `X` to its separated completion (Mathlib `UniformSpaceCat.completionHom X`) -/
+noncomputable abbrev JBUniformUnitOf  (X : JBUniformCatOf) : X ⟶ JBCpltSepToUniformObjOf (JBUniformCompletionObjOf X) := UniformSpaceCat.completionHom X
+/-- JB: seminormed group as an object of the category with norm-nonincreasing morphisms (Mathlib `SemiNormedGrp₁.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBSemiNormedGrpOneOf : Type 1 := SemiNormedGrp₁.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+noncomputable instance JBSemiNormedGrpOneCat : SmallCategory.{1} JBSemiNormedGrpOneOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (SemiNormedGrp₁.{0}))
+/-- of an object of the category of norm-nonincreasing homomorphisms of seminormed groups: the same group as an object of the category of seminormed groups (Mathlib `forget₂ SemiNormedGrp₁ SemiNormedGrp`) -/
+noncomputable abbrev JBSemiNormedOneToAllObjOf  (X : JBSemiNormedGrpOneOf) : JBSemiNormedGrpOf := (CategoryTheory.forget₂ SemiNormedGrp₁.{0} SemiNormedGrp.{0}).obj X
+/-- of a norm-nonincreasing morphism: the same homomorphism as a morphism of the category of seminormed groups (Mathlib `(forget₂ SemiNormedGrp₁ SemiNormedGrp).map f`) -/
+noncomputable abbrev JBSemiNormedOneToAllMapOf  {X Y : JBSemiNormedGrpOneOf} (f : X ⟶ Y) : JBSemiNormedOneToAllObjOf X ⟶ JBSemiNormedOneToAllObjOf Y := (CategoryTheory.forget₂ SemiNormedGrp₁.{0} SemiNormedGrp.{0}).map f
+/-- of a CW structure `K` and a number `n`: the union of the base and the closed cells of dimension at most `n`; for `n = -1` it is the base (Mathlib `Topology.RelCWComplex.skeleton C n`, `skeletonLT C (n + 1)`) -/
+noncomputable abbrev JBSkeletonOf {X : Type} [TopologicalSpace X] (d : ℝ) (K : JBCWStructureOf X) : Set X := K.base ∪ ⋃ (m : ℕ) (_ : (m : ℝ) ≤ d) (j : Topology.RelCWComplex.cell K.space m), Topology.RelCWComplex.closedCell m j
+/-- A set is a subcomplex of the structure. -/
+abbrev JBSubcomplexOf {X : Type} [TopologicalSpace X] (K : JBCWStructureOf X) (e : Set X) : Prop := ∃ S : Topology.RelCWComplex.Subcomplex K.space, (S : Set X) = e
+/-- on a topological space `X`: a map `λ` from the subsets of `X` to `[0,∞]`, of which only the values at the compact sets matter: they are finite, monotone, subadditive, and additive on disjoint closed compact sets (Mathlib `MeasureTheory.Content X`) -/
+abbrev JBContentOf {X : Type} [TopologicalSpace X] (m : Set X → ENNReal) : Prop := ∃ c : MeasureTheory.Content X, ∀ K : TopologicalSpace.Compacts X, m K = c K
+/-- of a content `λ`: the set function `A ↦ sup λ(K)` over the compact subsets `K` of `A` (Mathlib `MeasureTheory.Content.innerContent`, there for open `A`) -/
+noncomputable abbrev JBInnerContentOf {X : Type} [TopologicalSpace X] (m : Set X → ENNReal) : Set X → ENNReal := fun A => ⨆ (K : Set X) (_ : IsCompact K) (_ : K ⊆ A), m K
+/-- The condition under which the JBContentOuterOf is defined. -/
+abbrev JBContentDomOf {X : Type} [TopologicalSpace X] (m : Set X → ENNReal) : Prop := JBContentOf m
+/-- of a content `λ`: the outer measure `A ↦ inf sup λ(K)`, over the open sets `U` that contain `A` and the compact subsets `K` of `U` (Mathlib `MeasureTheory.Content.outerMeasure`) -/
+noncomputable abbrev JBContentOuterOf {X : Type} [TopologicalSpace X] (m : Set X → ENNReal) : Set X → ENNReal := open Classical in if h : JBContentOf m then fun A => (Classical.choose h).outerMeasure A else 0
+/-- of a subset `A` of a real inner product space: the vectors `y` with `⟨x, y⟩ ≥ 0` for every `x` in `A`, a closed convex cone (Mathlib `ProperCone.innerDual A`) -/
+noncomputable abbrev JBInnerDualOf {X : Type} [NormedAddCommGroup X] [InnerProductSpace ℝ X] (A : Set X) : Set X := {y | ∀ x ∈ A, 0 ≤ Inner.inner ℝ x y}
+/-- on a topological space `X`: a family of continuous maps `ρ_i : X → [0,1]` whose supports are locally finite and whose sum is `1` (Mathlib `PartitionOfUnity ι X`) -/
+abbrev JBPartitionOfUnityOf {I X : Type} [TopologicalSpace X] (f : I → X → ℝ) : Prop := ∃ p : PartitionOfUnity I X, ∀ i x, p i x = f i x
+/-- of a family of maps `ρ_i` from a topological space to the real numbers and a family of subsets `U_i`: the closure of the support of `ρ_i` lies in `U_i` for every `i` (Mathlib `PartitionOfUnity.IsSubordinate`) -/
+abbrev JBSubordinateOf {I X : Type} [TopologicalSpace X] (U : I → Set X) (f : I → X → ℝ) : Prop := ∀ i, tsupport (f i) ⊆ U i
+/-- of a topological space `X`: a sequence of compact sets `K_n`, each in the interior of the next, with the union `X` (Mathlib `CompactExhaustion X`) -/
+abbrev JBCompactExhaustionOf {X : Type} [TopologicalSpace X] (K : ℝ → Set X) : Prop := ∃ e : CompactExhaustion X, ∀ n : ℕ, e n = K n
+/-- of a real normed space `X`: a sequence `(e_n)` with continuous linear functionals `f_n` such that `f_n(e_m)` is `1` for `n = m` and `0` otherwise and `x = ∑ f_n(x) e_n` for every `x` (Mathlib `SchauderBasis ℝ X`) -/
+abbrev JBSchauderBasisOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (e : ℝ → X) : Prop := ∃ s : SchauderBasis ℝ X, ∀ n : ℕ, s n = e n
+/-- in a metric space `X`: a subset `D` with numbers `r, R > 0` such that two distinct points of `D` have a distance greater than `r` and every point of `X` has a distance at most `R` to a point of `D` (Mathlib `Delone.DeloneSet X`) -/
+abbrev JBDeloneOf {X : Type} [MetricSpace X] (D : Set X) : Prop := ∃ d : Delone.DeloneSet X, (d : Set X) = D
+/-- of a map between topological spaces: continuous, and the preimage of every compact open set is compact (Mathlib `IsSpectralMap f`) -/
+abbrev JBSpectralMapOf {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : Prop := IsSpectralMap f
+/-- of a map between metric spaces: the image of every bounded set is bounded: `$f$ maps bounded sets to bounded sets` (Mathlib `LocallyBoundedMap X Y`) -/
+abbrev JBBoundedSetsMapOf {X Y : Type} [PseudoMetricSpace X] [PseudoMetricSpace Y] (f : X → Y) : Prop := ∀ A : Set X, Bornology.IsBounded A → Bornology.IsBounded (f '' A)
+/-- between ordered sets: a monotone map `f` such that `f(a) ≤ b` implies `b = f(c)` for some `c ≥ a` (Mathlib `PseudoEpimorphism X Y`; a continuous one is an Esakia morphism, `EsakiaHom`) -/
+abbrev JBPseudoEpiOf {X Y : Type} [Preorder X] [Preorder Y] (f : X → Y) : Prop := Monotone f ∧ ∀ ⦃a : X⦄ ⦃b : Y⦄, f a ≤ b → ∃ c, a ≤ c ∧ f c = b
+/-- between real normed spaces: a map `x ↦ L(x) + b` with a linear isometry `L` (Mathlib `X →ᵃⁱ[ℝ] Y`) -/
+abbrev JBAffineIsometryOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f : X → Y) : Prop := ∃ g : X →ᵃⁱ[ℝ] Y, ⇑g = f
+/-- on a ring `R`: a map `f` from `R` to the real numbers with `f(0) = 0`, `f(x + y) ≤ f(x) + f(y)`, `f(-x) = f(x)`, `f(xy) ≤ f(x) f(y)` that is `0` only at `0` (Mathlib `RingNorm R`) -/
+abbrev JBRingNormOf {X : Type} [Ring X] (f : X → ℝ) : Prop := ∃ n : RingNorm X, ⇑n = f
+/-- on a ring `R`: a ring norm `f` with `f(1) = 1` and `f(xy) = f(x) f(y)` (Mathlib `MulRingNorm R`) -/
+abbrev JBMulRingNormOf {X : Type} [Ring X] (f : X → ℝ) : Prop := ∃ n : MulRingNorm X, ⇑n = f
+/-- on a group `G`, written multiplicatively: a map `f` from `G` to the real numbers with `f(1) = 0`, `f(xy) ≤ f(x) + f(y)` and `f(x⁻¹) = f(x)` (Mathlib `GroupSeminorm G`) -/
+abbrev JBGroupSeminormOf {X : Type} [Group X] (f : X → ℝ) : Prop := ∃ n : GroupSeminorm X, ⇑n = f
+section JF3
+open scoped CategoryTheory
+/-- JF: a semigroup as an object of the category of semigroups (Mathlib `Semigrp`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFSemigrpOf : Type 1 := Semigrp.{0}
+/-- JF: the category of semigroups, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFSemigrpCat : SmallCategory.{1} JFSemigrpOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} Semigrp.{0})
+open Classical in
+noncomputable abbrev JFSemigrpMkOf {M : Type} [Semigroup M] (_s : Set M) : JFSemigrpOf := Semigrp.of M
+abbrev JFSemigrpInducedOf {M N : Type} [Semigroup M] [Semigroup N] {X Y : JFSemigrpOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →ₙ* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFSemigrpOf, (A ⟶ B)) = ⟨Semigrp.of M, ⟨Semigrp.of N, Semigrp.ofHom φ⟩⟩
+/-- JF: an additive semigroup as an object of the category of additive semigroups (Mathlib `AddSemigrp`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFAddSemigrpOf : Type 1 := AddSemigrp.{0}
+/-- JF: the category of additive semigroups, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFAddSemigrpCat : SmallCategory.{1} JFAddSemigrpOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} AddSemigrp.{0})
+open Classical in
+noncomputable abbrev JFAddSemigrpMkOf {M : Type} [AddSemigroup M] (_s : Set M) : JFAddSemigrpOf := AddSemigrp.of M
+abbrev JFAddSemigrpInducedOf {M N : Type} [AddSemigroup M] [AddSemigroup N] {X Y : JFAddSemigrpOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →ₙ+ N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFAddSemigrpOf, (A ⟶ B)) = ⟨AddSemigrp.of M, ⟨AddSemigrp.of N, AddSemigrp.ofHom φ⟩⟩
+/-- JF: a set with a multiplication as an object of the category of magmas (Mathlib `MagmaCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFMagmaCatOf : Type 1 := MagmaCat.{0}
+/-- JF: the category of magmas, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFMagmaCatCat : SmallCategory.{1} JFMagmaCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} MagmaCat.{0})
+open Classical in
+noncomputable abbrev JFMagmaCatMkOf {M : Type} [Mul M] (_s : Set M) : JFMagmaCatOf := MagmaCat.of M
+abbrev JFMagmaCatInducedOf {M N : Type} [Mul M] [Mul N] {X Y : JFMagmaCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →ₙ* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFMagmaCatOf, (A ⟶ B)) = ⟨MagmaCat.of M, ⟨MagmaCat.of N, MagmaCat.ofHom φ⟩⟩
+/-- JF: a set with an addition as an object of the category of additive magmas (Mathlib `AddMagmaCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFAddMagmaCatOf : Type 1 := AddMagmaCat.{0}
+/-- JF: the category of additive magmas, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFAddMagmaCatCat : SmallCategory.{1} JFAddMagmaCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} AddMagmaCat.{0})
+open Classical in
+noncomputable abbrev JFAddMagmaCatMkOf {M : Type} [Add M] (_s : Set M) : JFAddMagmaCatOf := AddMagmaCat.of M
+abbrev JFAddMagmaCatInducedOf {M N : Type} [Add M] [Add N] {X Y : JFAddMagmaCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →ₙ+ N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFAddMagmaCatOf, (A ⟶ B)) = ⟨AddMagmaCat.of M, ⟨AddMagmaCat.of N, AddMagmaCat.ofHom φ⟩⟩
+/-- JF: a semiring as an object of the category of semirings (Mathlib `SemiRingCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFSemiRingCatOf : Type 1 := SemiRingCat.{0}
+/-- JF: the category of semirings, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFSemiRingCatCat : SmallCategory.{1} JFSemiRingCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} SemiRingCat.{0})
+open Classical in
+noncomputable abbrev JFSemiRingCatMkOf {M : Type} [Semiring M] (_s : Set M) : JFSemiRingCatOf := SemiRingCat.of M
+abbrev JFSemiRingCatInducedOf {M N : Type} [Semiring M] [Semiring N] {X Y : JFSemiRingCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFSemiRingCatOf, (A ⟶ B)) = ⟨SemiRingCat.of M, ⟨SemiRingCat.of N, SemiRingCat.ofHom φ⟩⟩
+/-- JF: a commutative semiring as an object of the category of commutative semirings (Mathlib `CommSemiRingCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFCommSemiRingCatOf : Type 1 := CommSemiRingCat.{0}
+/-- JF: the category of commutative semirings, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFCommSemiRingCatCat : SmallCategory.{1} JFCommSemiRingCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} CommSemiRingCat.{0})
+open Classical in
+noncomputable abbrev JFCommSemiRingCatMkOf {M : Type} [CommSemiring M] (_s : Set M) : JFCommSemiRingCatOf := CommSemiRingCat.of M
+abbrev JFCommSemiRingCatInducedOf {M N : Type} [CommSemiring M] [CommSemiring N] {X Y : JFCommSemiRingCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFCommSemiRingCatOf, (A ⟶ B)) = ⟨CommSemiRingCat.of M, ⟨CommSemiRingCat.of N, CommSemiRingCat.ofHom φ⟩⟩
+/-- JF: a boolean ring as an object of the category of boolean rings (Mathlib `BoolRing`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFBoolRingOf : Type 1 := BoolRing.{0}
+/-- JF: the category of boolean rings, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFBoolRingCat : SmallCategory.{1} JFBoolRingOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} BoolRing.{0})
+open Classical in
+noncomputable abbrev JFBoolRingMkOf {M : Type} [BooleanRing M] (_s : Set M) : JFBoolRingOf := BoolRing.of M
+abbrev JFBoolRingInducedOf {M N : Type} [BooleanRing M] [BooleanRing N] {X Y : JFBoolRingOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFBoolRingOf, (A ⟶ B)) = ⟨BoolRing.of M, ⟨BoolRing.of N, BoolRing.ofHom φ⟩⟩
+/-- JF: a finite group as an object of the category of finite groups (Mathlib `FiniteGrp`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFFiniteGrpOf : Type 1 := FiniteGrp.{0}
+/-- JF: the category of finite groups, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFFiniteGrpCat : SmallCategory.{1} JFFiniteGrpOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} FiniteGrp.{0})
+open Classical in
+noncomputable abbrev JFFiniteGrpMkOf {M : Type} [Group M] [Finite M] (_s : Set M) : JFFiniteGrpOf := FiniteGrp.of M
+abbrev JFFiniteGrpInducedOf {M N : Type} [Group M] [Finite M] [Group N] [Finite N] {X Y : JFFiniteGrpOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFFiniteGrpOf, (A ⟶ B)) = ⟨FiniteGrp.of M, ⟨FiniteGrp.of N, FiniteGrp.ofHom φ⟩⟩
+/-- JF: a finite additive group as an object of the category of finite additive groups (Mathlib `FiniteAddGrp`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFFiniteAddGrpOf : Type 1 := FiniteAddGrp.{0}
+/-- JF: the category of finite additive groups, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFFiniteAddGrpCat : SmallCategory.{1} JFFiniteAddGrpOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} FiniteAddGrp.{0})
+open Classical in
+noncomputable abbrev JFFiniteAddGrpMkOf {M : Type} [AddGroup M] [Finite M] (_s : Set M) : JFFiniteAddGrpOf := FiniteAddGrp.of M
+abbrev JFFiniteAddGrpInducedOf {M N : Type} [AddGroup M] [Finite M] [AddGroup N] [Finite N] {X Y : JFFiniteAddGrpOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+ N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFFiniteAddGrpOf, (A ⟶ B)) = ⟨FiniteAddGrp.of M, ⟨FiniteAddGrp.of N, FiniteAddGrp.ofHom φ⟩⟩
+abbrev JFMonCatInducedOf {M N : Type} [Monoid M] [Monoid N] {X Y : JFMonCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFMonCatOf, (A ⟶ B)) = ⟨MonCat.of M, ⟨MonCat.of N, MonCat.ofHom φ⟩⟩
+abbrev JFCommMonCatInducedOf {M N : Type} [CommMonoid M] [CommMonoid N] {X Y : JFCommMonCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFCommMonCatOf, (A ⟶ B)) = ⟨CommMonCat.of M, ⟨CommMonCat.of N, CommMonCat.ofHom φ⟩⟩
+abbrev JFAddMonCatInducedOf {M N : Type} [AddMonoid M] [AddMonoid N] {X Y : JFAddMonCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+ N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFAddMonCatOf, (A ⟶ B)) = ⟨AddMonCat.of M, ⟨AddMonCat.of N, AddMonCat.ofHom φ⟩⟩
+abbrev JFAddCommMonCatInducedOf {M N : Type} [AddCommMonoid M] [AddCommMonoid N] {X Y : JFAddCommMonCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+ N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFAddCommMonCatOf, (A ⟶ B)) = ⟨AddCommMonCat.of M, ⟨AddCommMonCat.of N, AddCommMonCat.ofHom φ⟩⟩
+abbrev JFAddGrpCatInducedOf {M N : Type} [AddGroup M] [AddGroup N] {X Y : JFAddGrpCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+ N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFAddGrpCatOf, (A ⟶ B)) = ⟨AddGrpCat.of M, ⟨AddGrpCat.of N, AddGrpCat.ofHom φ⟩⟩
+abbrev JFCommGrpCatInducedOf {M N : Type} [CommGroup M] [CommGroup N] {X Y : JFCommGrpCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : JFCommGrpCatOf, (A ⟶ B)) = ⟨CommGrpCat.of M, ⟨CommGrpCat.of N, CommGrpCat.ofHom φ⟩⟩
+abbrev JFGrpCatInducedOf {M N : Type} [Group M] [Group N] {X Y : LZGrpCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : LZGrpCatOf, (A ⟶ B)) = ⟨GrpCat.of M, ⟨GrpCat.of N, GrpCat.ofHom φ⟩⟩
+abbrev JFAddCommGrpCatInducedOf {M N : Type} [AddCommGroup M] [AddCommGroup N] {X Y : LZAddCommGrpCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+ N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : LZAddCommGrpCatOf, (A ⟶ B)) = ⟨AddCommGrpCat.of M, ⟨AddCommGrpCat.of N, AddCommGrpCat.ofHom φ⟩⟩
+abbrev JFRingCatInducedOf {M N : Type} [Ring M] [Ring N] {X Y : LZRingCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : LZRingCatOf, (A ⟶ B)) = ⟨RingCat.of M, ⟨RingCat.of N, RingCat.ofHom φ⟩⟩
+abbrev JFCommRingCatInducedOf {M N : Type} [CommRing M] [CommRing N] {X Y : LZCommRingCatOf} (f : M → N) (g : X ⟶ Y) : Prop := ∃ φ : M →+* N, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ A B : LZCommRingCatOf, (A ⟶ B)) = ⟨CommRingCat.of M, ⟨CommRingCat.of N, CommRingCat.ofHom φ⟩⟩
+/-- JF: a module over `R` as an object of their category (Mathlib `ModuleCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFModuleCatOf (R : Type) [Ring R] : Type 1 := ModuleCat.{0} R
+/-- JF: the category of modules over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFModuleCatCat (R : Type) [Ring R] : SmallCategory.{1} (JFModuleCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (ModuleCat.{0} R))
+open Classical in
+noncomputable abbrev JFModuleCatMkOf {A R : Type} [AddCommGroup A] [Ring R] [Module R A] (_r : Set R) (_s : Set A) : JFModuleCatOf R := ModuleCat.of R A
+/-- JF: an algebra over `R` as an object of their category (Mathlib `AlgCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFAlgCatOf (R : Type) [CommRing R] : Type 1 := AlgCat.{0} R
+/-- JF: the category of algebras over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFAlgCatCat (R : Type) [CommRing R] : SmallCategory.{1} (JFAlgCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (AlgCat.{0} R))
+open Classical in
+noncomputable abbrev JFAlgCatMkOf {A R : Type} [Ring A] [CommRing R] [Algebra R A] (_r : Set R) (_s : Set A) : JFAlgCatOf R := AlgCat.of R A
+/-- JF: a bialgebra over `R` as an object of their category (Mathlib `BialgCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFBialgCatOf (R : Type) [CommRing R] : Type 1 := BialgCat.{0} R
+/-- JF: the category of bialgebras over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFBialgCatCat (R : Type) [CommRing R] : SmallCategory.{1} (JFBialgCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (BialgCat.{0} R))
+open Classical in
+noncomputable abbrev JFBialgCatMkOf {A R : Type} [Ring A] [CommRing R] [Bialgebra R A] (_r : Set R) (_s : Set A) : JFBialgCatOf R := BialgCat.of R A
+/-- JF: a hopf algebra over `R` as an object of their category (Mathlib `HopfAlgCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFHopfAlgCatOf (R : Type) [CommRing R] : Type 1 := HopfAlgCat.{0} R
+/-- JF: the category of hopf algebras over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFHopfAlgCatCat (R : Type) [CommRing R] : SmallCategory.{1} (JFHopfAlgCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (HopfAlgCat.{0} R))
+open Classical in
+noncomputable abbrev JFHopfAlgCatMkOf {A R : Type} [Ring A] [CommRing R] [HopfAlgebra R A] (_r : Set R) (_s : Set A) : JFHopfAlgCatOf R := HopfAlgCat.of R A
+/-- JF: a commutative hopf algebra over `R` as an object of their category (Mathlib `CommHopfAlgCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFCommHopfAlgCatOf (R : Type) [CommRing R] : Type 1 := CommHopfAlgCat.{0} R
+/-- JF: the category of commutative hopf algebras over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFCommHopfAlgCatCat (R : Type) [CommRing R] : SmallCategory.{1} (JFCommHopfAlgCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (CommHopfAlgCat.{0} R))
+open Classical in
+noncomputable abbrev JFCommHopfAlgCatMkOf {A R : Type} [CommRing A] [CommRing R] [HopfAlgebra R A] (_r : Set R) (_s : Set A) : JFCommHopfAlgCatOf R := CommHopfAlgCat.of R A
+abbrev JFModuleCatInducedOf {A B K : Type} [AddCommGroup A] [AddCommGroup B] [Ring K] [Module K A] [Module K B] {X Y : JFModuleCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₗ[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFModuleCatOf K, (U ⟶ V)) = ⟨ModuleCat.of K A, ⟨ModuleCat.of K B, ModuleCat.ofHom φ⟩⟩
+abbrev JFSemimoduleCatInducedOf {A B K : Type} [AddCommGroup A] [AddCommGroup B] [Ring K] [Module K A] [Module K B] {X Y : JFSemimoduleCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₗ[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFSemimoduleCatOf K, (U ⟶ V)) = ⟨SemimoduleCat.of K A, ⟨SemimoduleCat.of K B, SemimoduleCat.ofHom φ⟩⟩
+abbrev JFFGModuleCatInducedOf {A B K : Type} [AddCommGroup A] [AddCommGroup B] [Ring K] [Module K A] [Module.Finite K A] [Module K B] [Module.Finite K B] {X Y : JFFGModuleCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₗ[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFFGModuleCatOf K, (U ⟶ V)) = ⟨FGModuleCat.of K A, ⟨FGModuleCat.of K B, FGModuleCat.ofHom φ⟩⟩
+abbrev JFAlgCatInducedOf {A B K : Type} [Ring A] [Ring B] [CommRing K] [Algebra K A] [Algebra K B] {X Y : JFAlgCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₐ[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFAlgCatOf K, (U ⟶ V)) = ⟨AlgCat.of K A, ⟨AlgCat.of K B, AlgCat.ofHom φ⟩⟩
+abbrev JFCommAlgCatInducedOf {A B K : Type} [CommRing A] [CommRing B] [CommRing K] [Algebra K A] [Algebra K B] {X Y : JFCommAlgCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₐ[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFCommAlgCatOf K, (U ⟶ V)) = ⟨CommAlgCat.of K A, ⟨CommAlgCat.of K B, CommAlgCat.ofHom φ⟩⟩
+abbrev JFBialgCatInducedOf {A B K : Type} [Ring A] [Ring B] [CommRing K] [Bialgebra K A] [Bialgebra K B] {X Y : JFBialgCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₐc[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFBialgCatOf K, (U ⟶ V)) = ⟨BialgCat.of K A, ⟨BialgCat.of K B, BialgCat.ofHom (R := K) φ⟩⟩
+abbrev JFCommBialgCatInducedOf {A B K : Type} [CommRing A] [CommRing B] [CommRing K] [Bialgebra K A] [Bialgebra K B] {X Y : JFCommBialgCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₐc[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFCommBialgCatOf K, (U ⟶ V)) = ⟨CommBialgCat.of K A, ⟨CommBialgCat.of K B, CommBialgCat.ofHom φ⟩⟩
+abbrev JFHopfAlgCatInducedOf {A B K : Type} [Ring A] [Ring B] [CommRing K] [HopfAlgebra K A] [HopfAlgebra K B] {X Y : JFHopfAlgCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₐc[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFHopfAlgCatOf K, (U ⟶ V)) = ⟨HopfAlgCat.of K A, ⟨HopfAlgCat.of K B, HopfAlgCat.ofHom (R := K) φ⟩⟩
+abbrev JFCommHopfAlgCatInducedOf {A B K : Type} [CommRing A] [CommRing B] [CommRing K] [HopfAlgebra K A] [HopfAlgebra K B] {X Y : JFCommHopfAlgCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₐc[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFCommHopfAlgCatOf K, (U ⟶ V)) = ⟨CommHopfAlgCat.of K A, ⟨CommHopfAlgCat.of K B, CommHopfAlgCat.ofHom φ⟩⟩
+abbrev JFCoalgCatInducedOf {A B K : Type} [AddCommGroup A] [AddCommGroup B] [CommRing K] [Module K A] [Coalgebra K A] [Module K B] [Coalgebra K B] {X Y : JFCoalgCatOf K} (f : A → B) (g : X ⟶ Y) : Prop := ∃ φ : A →ₗc[K] B, ⇑φ = f ∧ (⟨X, ⟨Y, g⟩⟩ : Σ U V : JFCoalgCatOf K, (U ⟶ V)) = ⟨CoalgCat.of K A, ⟨CoalgCat.of K B, CoalgCat.ofHom φ⟩⟩
+abbrev JFIsRingHomOf {R S : Type} [Ring R] [Ring S] (f : R → S) : Prop := ∃ φ : R →+* S, ⇑φ = f
+abbrev JFIsCommRingHomOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ φ : R →+* S, ⇑φ = f
+open Classical in
+/-- JF: the module over `S` as a module over `R`, `r • m = f(r) • m`, as a functor; the constant functor at the zero object where `f` is no ring homomorphism. -/
+noncomputable def JFRestrictFunctor {R S : Type} [Ring R] [Ring S] (f : R → S) : JFModuleCatOf S ⥤ JFModuleCatOf R :=
+  if h : ∃ φ : R →+* S, ⇑φ = f then ModuleCat.restrictScalars.{0} h.choose else (CategoryTheory.Functor.const _).obj (ModuleCat.of R PUnit)
+open Classical in
+noncomputable abbrev JFRestrictObjOf {R S : Type} [Ring R] [Ring S] (X : JFModuleCatOf S) (f : R → S) : JFModuleCatOf R := (JFRestrictFunctor f).obj X
+open Classical in
+noncomputable abbrev JFRestrictMapOf {R S : Type} [Ring R] [Ring S] {X Y : JFModuleCatOf S} (g : X ⟶ Y) (f : R → S) : (JFRestrictFunctor f).obj X ⟶ (JFRestrictFunctor f).obj Y := (JFRestrictFunctor f).map g
+open Classical in
+/-- JF: the tensor product `S ⊗ M` over `R`, a module over `S`, as a functor; the constant functor at the zero object where `f` is no ring homomorphism. -/
+noncomputable def JFExtendFunctor {R S : Type} [CommRing R] [CommRing S] (f : R → S) : JFModuleCatOf R ⥤ JFModuleCatOf S :=
+  if h : ∃ φ : R →+* S, ⇑φ = f then ModuleCat.extendScalars.{0} h.choose else (CategoryTheory.Functor.const _).obj (ModuleCat.of S PUnit)
+open Classical in
+noncomputable abbrev JFExtendObjOf {R S : Type} [CommRing R] [CommRing S] (X : JFModuleCatOf R) (f : R → S) : JFModuleCatOf S := (JFExtendFunctor f).obj X
+open Classical in
+noncomputable abbrev JFExtendMapOf {R S : Type} [CommRing R] [CommRing S] {X Y : JFModuleCatOf R} (g : X ⟶ Y) (f : R → S) : (JFExtendFunctor f).obj X ⟶ (JFExtendFunctor f).obj Y := (JFExtendFunctor f).map g
+open Classical in
+/-- JF: the `R`-linear maps `S → M`, a module over `S`, as a functor; the constant functor at the zero object where `f` is no ring homomorphism. -/
+noncomputable def JFCoextendFunctor {R S : Type} [Ring R] [Ring S] (f : R → S) : JFModuleCatOf R ⥤ JFModuleCatOf S :=
+  if h : ∃ φ : R →+* S, ⇑φ = f then ModuleCat.coextendScalars.{0} h.choose else (CategoryTheory.Functor.const _).obj (ModuleCat.of S PUnit)
+open Classical in
+noncomputable abbrev JFCoextendObjOf {R S : Type} [Ring R] [Ring S] (X : JFModuleCatOf R) (f : R → S) : JFModuleCatOf S := (JFCoextendFunctor f).obj X
+open Classical in
+noncomputable abbrev JFCoextendMapOf {R S : Type} [Ring R] [Ring S] {X Y : JFModuleCatOf R} (g : X ⟶ Y) (f : R → S) : (JFCoextendFunctor f).obj X ⟶ (JFCoextendFunctor f).obj Y := (JFCoextendFunctor f).map g
+open Classical in
+/-- JF: the algebra over `S` as an algebra over `R`, as a functor; the constant functor at the zero object where `f` is no ring homomorphism. -/
+noncomputable def JFAlgRestrictFunctor {R S : Type} [CommRing R] [CommRing S] (f : R → S) : JFAlgCatOf S ⥤ JFAlgCatOf R :=
+  if h : ∃ φ : R →+* S, ⇑φ = f then AlgCat.restrictScalars h.choose else (CategoryTheory.Functor.const _).obj (AlgCat.of R PUnit)
+open Classical in
+noncomputable abbrev JFAlgRestrictObjOf {R S : Type} [CommRing R] [CommRing S] (X : JFAlgCatOf S) (f : R → S) : JFAlgCatOf R := (JFAlgRestrictFunctor f).obj X
+open Classical in
+noncomputable abbrev JFAlgRestrictMapOf {R S : Type} [CommRing R] [CommRing S] {X Y : JFAlgCatOf S} (g : X ⟶ Y) (f : R → S) : (JFAlgRestrictFunctor f).obj X ⟶ (JFAlgRestrictFunctor f).obj Y := (JFAlgRestrictFunctor f).map g
+open Classical in
+noncomputable abbrev JFFreeModuleOf {I R : Type} [Ring R] (_r : Set R) (_s : Set I) : JFModuleCatOf R := (ModuleCat.free R).obj I
+open Classical in
+noncomputable abbrev JFFreeAlgebraOf {I R : Type} [CommRing R] (_r : Set R) (_s : Set I) : JFAlgCatOf R := (AlgCat.free R).obj I
+abbrev JFIsNaturalOf (n : ℝ) : Prop := ∃ k : ℕ, (k : ℝ) = n
+abbrev JFIsIntegerOf (n : ℝ) : Prop := ∃ k : ℤ, (k : ℝ) = n
+open Classical in
+noncomputable abbrev JFExteriorPowerObjOf {R : Type} [CommRing R] (X : JFModuleCatOf R) (n : ℝ) : JFModuleCatOf R := ModuleCat.exteriorPower.{0} X ⌊n⌋₊
+open Classical in
+noncomputable abbrev JFExteriorPowerMapOf {R : Type} [CommRing R] {X Y : JFModuleCatOf R} (g : X ⟶ Y) (n : ℝ) : ModuleCat.exteriorPower.{0} X ⌊n⌋₊ ⟶ ModuleCat.exteriorPower.{0} Y ⌊n⌋₊ := ModuleCat.exteriorPower.map.{0} g ⌊n⌋₊
+open Classical in
+noncomputable abbrev JFTensorAlgebraObjOf {R : Type} [CommRing R] (X : JFModuleCatOf R) : JFAlgCatOf R := (AlgCat.tensorAlgebra.{0} R).obj X
+open Classical in
+noncomputable abbrev JFTensorAlgebraMapOf {R : Type} [CommRing R] {X Y : JFModuleCatOf R} (g : X ⟶ Y) : (AlgCat.tensorAlgebra.{0} R).obj X ⟶ (AlgCat.tensorAlgebra.{0} R).obj Y := (AlgCat.tensorAlgebra.{0} R).map g
+open Classical in
+noncomputable abbrev JFDifferentialsOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : JFModuleCatOf S := if h : ∃ φ : R →+* S, ⇑φ = f then CommRingCat.KaehlerDifferential (CommRingCat.ofHom h.choose) else ModuleCat.of S PUnit
+open Classical in
+noncomputable abbrev JFGroupCohomologyOf {G V K : Type} [Group G] [CommRing K] [AddCommGroup V] [Module K V] (r : G → V → V) (n : ℝ) : JFModuleCatOf K := groupCohomology (JArep K r) ⌊n⌋₊
+open Classical in
+noncomputable abbrev JFGroupHomologyOf {G V K : Type} [Group G] [CommRing K] [AddCommGroup V] [Module K V] (r : G → V → V) (n : ℝ) : JFModuleCatOf K := groupHomology (JArep K r) ⌊n⌋₊
+open Classical in
+noncomputable abbrev JFInvariantsObjOf {G V K : Type} [Group G] [CommRing K] [AddCommGroup V] [Module K V] (r : G → V → V) : JFModuleCatOf K := (Rep.invariantsFunctor K G).obj (JArep K r)
+open Classical in
+noncomputable abbrev JFCoinvariantsObjOf {G V K : Type} [Group G] [CommRing K] [AddCommGroup V] [Module K V] (r : G → V → V) : JFModuleCatOf K := (Rep.coinvariantsFunctor K G).obj (JArep K r)
+open Classical in
+noncomputable abbrev JFTateCohomologyOf {G V K : Type} [Group G] [Finite G] [CommRing K] [AddCommGroup V] [Module K V] (r : G → V → V) (n : ℝ) : JFModuleCatOf K := letI := Fintype.ofFinite G; tateCohomology (JArep K r) ⌊n⌋
+/-- JF: the admissible changes of variables `(X, Y) ↦ (u²X + r, u³Y + u²sX + t)` of the Weierstrass equations over a ring (Mathlib
+`WeierstrassCurve.VariableChange R`). -/
+abbrev JFVariableChangeOf (R : Type) [CommRing R] : Type := WeierstrassCurve.VariableChange R
+abbrev JFIsUnitElemOf {R : Type} [CommRing R] (u : R) : Prop := IsUnit u
+open Classical in
+noncomputable abbrev JFVCMkOf {R : Type} [CommRing R] (u : R) (r : R) (s : R) (t : R) : JFVariableChangeOf R := ⟨if h : IsUnit u then h.unit else 1, r, s, t⟩
+open Classical in
+noncomputable abbrev JFVCApplyOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (C : JFVariableChangeOf R) : JFWeierstrassCurveOf R := C • W
+open Classical in
+noncomputable abbrev JFVCMulOf {R : Type} [CommRing R] (C : JFVariableChangeOf R) (D : JFVariableChangeOf R) : JFVariableChangeOf R := C * D
+open Classical in
+noncomputable abbrev JFVCInvOf {R : Type} [CommRing R] (C : JFVariableChangeOf R) : JFVariableChangeOf R := C⁻¹
+open Classical in
+noncomputable abbrev JFVCMapOf {R S : Type} [CommRing R] [CommRing S] (C : JFVariableChangeOf R) (f : R → S) : JFVariableChangeOf S := if h : ∃ φ : R →+* S, ⇑φ = f then C.map h.choose else 1
+open Classical in
+noncomputable abbrev JFVCBaseChangeOf {A R : Type} [CommRing A] [CommRing R] [Algebra R A] (C : JFVariableChangeOf R) (_s : Set A) : JFVariableChangeOf A := C.baseChange A
+abbrev JFUnitNat2Of {R : Type} [CommRing R] (_W : JFWeierstrassCurveOf R) : Prop := IsUnit (2 : R)
+abbrev JFUnitNat2And3Of {R : Type} [CommRing R] (_W : JFWeierstrassCurveOf R) : Prop := IsUnit (2 : R) ∧ IsUnit (3 : R)
+abbrev JFCurveChar3Of {R : Type} [CommRing R] (_W : JFWeierstrassCurveOf R) : Prop := CharP R 3
+abbrev JFCurveFieldChar3Of {R : Type} [Field R] (_W : JFWeierstrassCurveOf R) : Prop := CharP R 3
+open Classical in
+noncomputable abbrev JFVCNeTwoOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : JFVariableChangeOf R := if h : IsUnit (2 : R) then (letI := h.invertible; W.toCharNeTwoNF) else 1
+open Classical in
+noncomputable abbrev JFVCShortOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : JFVariableChangeOf R := if h : IsUnit (2 : R) ∧ IsUnit (3 : R) then (letI := h.1.invertible; letI := h.2.invertible; W.toShortNF) else 1
+open Classical in
+noncomputable abbrev JFVCThreeOf {R : Type} [Field R] (W : JFWeierstrassCurveOf R) : JFVariableChangeOf R := if _h : CharP R 3 then W.toCharThreeNF else 1
+open Classical in
+noncomputable abbrev JFVCTwoOf {R : Type} [Field R] (W : JFWeierstrassCurveOf R) : JFVariableChangeOf R := W.toCharTwoNF
+/-- JF: a grading of a commutative ring by the natural numbers, given by the subsets `A_n`. -/
+structure JFNatGradingData {R : Type} [CommRing R] (A : ℝ → Set R) where
+  /-- The members as additive subgroups. -/
+  fam : ℕ → AddSubgroup R
+  /-- They are the given subsets. -/
+  fam_eq : ∀ n : ℕ, (fam n : Set R) = A n
+  /-- The grading. -/
+  graded : GradedRing fam
+attribute [instance] JFNatGradingData.graded
+abbrev JFIsNatGradingOf {R : Type} [CommRing R] (A : ℝ → Set R) : Prop := Nonempty (JFNatGradingData A)
+open Classical in
+noncomputable abbrev JFProjPointsOf {R : Type} [CommRing R] (A : ℝ → Set R) : Set (Set R) := {p | ∃ (D : JFNatGradingData A) (x : @ProjectiveSpectrum R (AddSubgroup R) _ _ _ D.fam D.graded), ((x).asHomogeneousIdeal.toIdeal : Set R) = p}
+open Classical in
+noncomputable abbrev JFProjBasicOpenOf {R : Type} [CommRing R] (f : R) (A : ℝ → Set R) : Set (Set R) := {p | ∃ (D : JFNatGradingData A) (x : @ProjectiveSpectrum R (AddSubgroup R) _ _ _ D.fam D.graded), ((x).asHomogeneousIdeal.toIdeal : Set R) = p ∧ x ∈ @ProjectiveSpectrum.basicOpen R (AddSubgroup R) _ _ _ D.fam D.graded f}
+open Classical in
+noncomputable abbrev JFProjZeroLocusOf {R : Type} [CommRing R] (s : Set R) (A : ℝ → Set R) : Set (Set R) := {p | ∃ (D : JFNatGradingData A) (x : @ProjectiveSpectrum R (AddSubgroup R) _ _ _ D.fam D.graded), ((x).asHomogeneousIdeal.toIdeal : Set R) = p ∧ x ∈ @ProjectiveSpectrum.zeroLocus R (AddSubgroup R) _ _ _ D.fam D.graded s}
+open Classical in
+noncomputable abbrev JFProjVanishingOf {R : Type} [CommRing R] (t : Set (Set R)) (A : ℝ → Set R) : Set R := {a | ∃ D : JFNatGradingData A, a ∈ (@ProjectiveSpectrum.vanishingIdeal R (AddSubgroup R) _ _ _ D.fam D.graded {x | ((x).asHomogeneousIdeal.toIdeal : Set R) ∈ t}).toIdeal}
+open Classical in
+noncomputable abbrev JFTargetAffineLocallyOf (W : Set (ArrowsOf LZSchemeOf)) : Set (ArrowsOf LZSchemeOf) := JFSetOfMorOf (C := LZSchemeOf) (AlgebraicGeometry.targetAffineLocally (AlgebraicGeometry.AffineTargetMorphismProperty.of (JFMorPropertyOf (C := LZSchemeOf) W)))
+open Classical in
+noncomputable abbrev JFAffineTargetPartOf (W : Set (ArrowsOf LZSchemeOf)) : Set (ArrowsOf LZSchemeOf) := JFSetOfMorOf (C := LZSchemeOf) ((AlgebraicGeometry.AffineTargetMorphismProperty.of (JFMorPropertyOf (C := LZSchemeOf) W)).toProperty)
+abbrev JFLocalOnAffineTargetsOf (W : Set (ArrowsOf LZSchemeOf)) : Prop := (AlgebraicGeometry.AffineTargetMorphismProperty.of (JFMorPropertyOf (C := LZSchemeOf) W)).IsLocal
+abbrev JFAffineBaseChangeOf (W : Set (ArrowsOf LZSchemeOf)) : Prop := (AlgebraicGeometry.AffineTargetMorphismProperty.of (JFMorPropertyOf (C := LZSchemeOf) W)).IsStableUnderBaseChange
+abbrev JFHasAffinePropOf (W : Set (ArrowsOf LZSchemeOf)) (V : Set (ArrowsOf LZSchemeOf)) : Prop := AlgebraicGeometry.HasAffineProperty (JFMorPropertyOf (C := LZSchemeOf) V) (AlgebraicGeometry.AffineTargetMorphismProperty.of (JFMorPropertyOf (C := LZSchemeOf) W))
+end JF3
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

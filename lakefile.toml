@@ -5056,6 +5056,240 @@ name = "GapSortJF30"
 srcDir = "tests"
 globs = ["GapSortJF30.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB18"
+srcDir = "tests"
+globs = ["GapUnblockJB18.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB19"
+srcDir = "tests"
+globs = ["GapUnblockJB19.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB20"
+srcDir = "tests"
+globs = ["GapUnblockJB20.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB21"
+srcDir = "tests"
+globs = ["GapUnblockJB21.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB22"
+srcDir = "tests"
+globs = ["GapUnblockJB22.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB23"
+srcDir = "tests"
+globs = ["GapUnblockJB23.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB24"
+srcDir = "tests"
+globs = ["GapUnblockJB24.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB25"
+srcDir = "tests"
+globs = ["GapUnblockJB25.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB26"
+srcDir = "tests"
+globs = ["GapUnblockJB26.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB27"
+srcDir = "tests"
+globs = ["GapUnblockJB27.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB28"
+srcDir = "tests"
+globs = ["GapUnblockJB28.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB29"
+srcDir = "tests"
+globs = ["GapUnblockJB29.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Homomorphisms as morphisms of the categories of monoids, groups and rings.
+name = "GapSortJF31"
+srcDir = "tests"
+globs = ["GapSortJF31.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Homomorphisms as morphisms of the categories of monoids, groups and rings.
+name = "GapSortJF31B"
+srcDir = "tests"
+globs = ["GapSortJF31B.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Homomorphisms as morphisms of the categories of monoids, groups and rings.
+name = "GapSortJF31C"
+srcDir = "tests"
+globs = ["GapSortJF31C.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Homomorphisms as morphisms of the categories of additive groups.
+name = "GapSortJF32"
+srcDir = "tests"
+globs = ["GapSortJF32.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Homomorphisms as morphisms of the categories of additive groups.
+name = "GapSortJF32B"
+srcDir = "tests"
+globs = ["GapSortJF32B.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Homomorphisms as morphisms of the categories of additive groups.
+name = "GapSortJF32C"
+srcDir = "tests"
+globs = ["GapSortJF32C.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Finite groups.
+name = "GapSortJF33"
+srcDir = "tests"
+globs = ["GapSortJF33.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Change of rings (1).
+name = "GapSortJF35"
+srcDir = "tests"
+globs = ["GapSortJF35.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Change of rings (1).
+name = "GapSortJF35B"
+srcDir = "tests"
+globs = ["GapSortJF35B.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Change of rings (2).
+name = "GapSortJF36"
+srcDir = "tests"
+globs = ["GapSortJF36.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Change of rings (2).
+name = "GapSortJF36B"
+srcDir = "tests"
+globs = ["GapSortJF36B.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Free objects, exterior powers and tensor algebras (2).
+name = "GapSortJF38"
+srcDir = "tests"
+globs = ["GapSortJF38.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Homology and cohomology of representations as modules.
+name = "GapSortJF39"
+srcDir = "tests"
+globs = ["GapSortJF39.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Homology and cohomology of representations as modules.
+name = "GapSortJF39B"
+srcDir = "tests"
+globs = ["GapSortJF39B.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Changes of variables of Weierstrass curves (1).
+name = "GapSortJF40"
+srcDir = "tests"
+globs = ["GapSortJF40.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Changes of variables of Weierstrass curves (1).
+name = "GapSortJF40B"
+srcDir = "tests"
+globs = ["GapSortJF40B.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Changes of variables of Weierstrass curves (1).
+name = "GapSortJF40C"
+srcDir = "tests"
+globs = ["GapSortJF40C.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: The projective spectrum of a graded ring.
+name = "GapSortJF42"
+srcDir = "tests"
+globs = ["GapSortJF42.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Morphisms of schemes over affine targets.
+name = "GapSortJF43"
+srcDir = "tests"
+globs = ["GapSortJF43.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Free objects, exterior powers and tensor algebras (1).
+name = "GapSortJF37"
+srcDir = "tests"
+globs = ["GapSortJF37.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Free objects, exterior powers and tensor algebras (1).
+name = "GapSortJF37B"
+srcDir = "tests"
+globs = ["GapSortJF37B.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Changes of variables of Weierstrass curves (2).
+name = "GapSortJF41"
+srcDir = "tests"
+globs = ["GapSortJF41.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Algebras and their categories.
+name = "GapSortJF44"
+srcDir = "tests"
+globs = ["GapSortJF44.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Bialgebras and their categories.
+name = "GapSortJF45"
+srcDir = "tests"
+globs = ["GapSortJF45.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Hopf algebras and their categories.
+name = "GapSortJF46"
+srcDir = "tests"
+globs = ["GapSortJF46.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Modules and coalgebras and their categories.
+name = "GapSortJF34"
+srcDir = "tests"
+globs = ["GapSortJF34.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories of algebraic structures and projective spectra, batch JF: Finitely generated modules and their category.
+name = "GapSortJF47"
+srcDir = "tests"
+globs = ["GapSortJF47.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

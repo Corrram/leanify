@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 3, batch JB3)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{schauder}
+Let $X$ be a Banach space. Let $(e_n)_{n\in\mathbb{N}}$ be a Schauder basis of $X$. Then $X$ is separable.
+\end{lemma}
+
+\begin{lemma}\label{delone}
+Let $X$ and $Y$ be metric spaces. Let $f\colon X\to Y$ be a map. Let $D$ be a Delone set in $X$. If $f$ is an isometry and $f$ is surjective, then $f(D)$ is a Delone set in $Y$.
+\end{lemma}
+
+\begin{lemma}\label{spectralcomp}
+Let $X$, $Y$ and $Z$ be topological spaces. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be spectral maps. Then $g\circ f$ is spectral.
+\end{lemma}
+
+\end{document}

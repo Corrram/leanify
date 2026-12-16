@@ -502,7 +502,37 @@ for _d, _hs in {
     "covering families": "CategoryTheory.Coverage CategoryTheory.Pretopology",
 }.items():
     DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JF, checkpoint 3: the categories of semigroups, magmas, semirings, boolean rings, finite groups, modules, algebras, bialgebras and
+# Hopf algebras as sorts; the structure of a morphism of such a category is its arrow (`$g\colon X\to Y$`); the changes of
+# variables of Weierstrass curves as a sort, and the points of the projective spectrum of a graded ring as subsets of the ring
+READABLE |= {"Semigrp", "AddSemigrp", "MagmaCat", "AddMagmaCat", "SemiRingCat", "CommSemiRingCat", "BoolRing", "GrpWithZero",
+             "FiniteGrp", "FiniteAddGrp", "ModuleCat", "AlgCat", "BialgCat", "HopfAlgCat", "CommHopfAlgCat",
+             "WeierstrassCurve.VariableChange", "ProjectiveSpectrum"}
+DEVICES["arrow"] += """ Semigrp.Hom AddSemigrp.Hom MagmaCat.Hom AddMagmaCat.Hom SemiRingCat.Hom CommSemiRingCat.Hom BoolRing.Hom
+    MonCat.Hom CommMonCat.Hom AddMonCat.Hom AddCommMonCat.Hom GrpCat.Hom AddGrpCat.Hom CommGrpCat.Hom AddCommGrpCat.Hom RingCat.Hom
+    CommRingCat.Hom ModuleCat.Hom SemimoduleCat.Hom AlgCat.Hom CommAlgCat.Hom BialgCat.Hom CommBialgCat.Hom HopfAlgCat.Hom
+    CommHopfAlgCat.Hom CoalgCat.Hom"""
+# (a property of morphisms with affine target is a class of morphisms of schemes, of which only these members count)
+DEVICES["class of morphisms"] = DEVICES.get("class of morphisms", "") + " AlgebraicGeometry.AffineTargetMorphismProperty"
 # JF: end
+# JB, checkpoint 3: the categories of spaces, of profinite and of seminormed groups, topological pairs, locally ringed and presheafed
+# spaces, hyperreal numbers, the points of the Gromov-Hausdorff space and the cell structures as sorts
+READABLE |= {"Profinite", "LightProfinite", "CompHaus", "Stonean", "Sequential", "CompactlyGenerated", "AlexDisc", "UniformSpaceCat",
+             "CpltSepUniformSpace", "ProfiniteGrp", "ProfiniteAddGrp", "SemiNormedGrp", "SemiNormedGrp₁", "TopPair", "MeasCat",
+             "AlgebraicGeometry.LocallyRingedSpace", "AlgebraicGeometry.PresheafedSpace", "Hyperreal", "GromovHausdorff.GHSpace",
+             "Topology.RelCWComplex", "Topology.CWComplex"}
+for _d, _hs in {
+    # (maps and functions with an adjective or a noun; a content is a map on the subsets)
+    "map": "AffineIsometry SpectralMap PseudoEpimorphism EsakiaHom LocallyBoundedMap Diffeomorph",
+    "function": "RingNorm MulRingNorm GroupSeminorm AddGroupSeminorm",
+    "map on subsets": "MeasureTheory.Content",
+    "family": "PartitionOfUnity SmoothPartitionOfUnity CompactExhaustion SchauderBasis",
+    # (a subcomplex, a cell, a Delone set and a closed convex cone are subsets)
+    "subset": "Delone.DeloneSet Topology.RelCWComplex.Subcomplex Topology.RelCWComplex.cell ProperCone",
+    "arrow": "SemiNormedGrp₁.Hom",
+}.items():
+    DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
+# JB: end (checkpoint 3)
 # JD: categories built from a category or a set, and gluing data as a sort (`$P\in\mathrm{Center}(C)$`, `$X\in\mathrm{Disc}(I)$`,
 # `Let $D$ be a gluing datum in $C$.`; batch JD2)
 READABLE |= {"CategoryTheory.Center", "CategoryTheory.FreeMonoidalCategory",

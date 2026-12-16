@@ -1,0 +1,4 @@
+tests/GapSortJF40C/article.tex:15:284: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{JFWeierstrassCurveOf}(X),\ \forall s\in \operatorname{JFWeierstrassCurveOf}(X),\ \forall t\in \operatorname{JFVariableChangeOf}(X),\ \forall a\in \operatorname{JFVariableChangeOf}(Y),\ \forall b\in \operatorname{JFWeierstrassCurveOf}(Y),\ \forall p\in \operatorname{JFWeierstrassCurveOf}(Y)\text{ with }s=\operatorname{VCApply}(z)(t)\land a=\operatorname{VCBaseChange}(t)(q\mapsto \top)\land b=\operatorname{WBaseChange}(z)(q\mapsto \top)\land p=\operatorname{WBaseChange}(s)(q\mapsto \top),\ p=\operatorname{VCApply}(b)(a)
+tests/GapSortJF40C/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

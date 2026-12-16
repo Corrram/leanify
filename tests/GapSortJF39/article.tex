@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about the categories of modules and algebras, changes of variables and projective spectra (agent JF, checkpoint 3): Homology and cohomology of representations as modules.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories of algebraic structures and projective spectra, batch JF: Homology and cohomology of representations as modules}
+
+\begin{lemma}\label{invariants}
+Let $R$ be a commutative ring. Let $M$ be a module over $R$. Let $G$ be a group. Let $(r_g)_{g\in G}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a linear representation of $G$ on $M$. Let $X$ and $Y$ be objects of the category of modules over $R$. If $X$ is the group cohomology of $r$ in degree $0$ and $Y$ is the module of invariants of $r$, then $X$ is isomorphic as an object to $Y$. If $X$ is the group homology of $r$ in degree $0$ and $Y$ is the module of coinvariants of $r$, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,9 @@
+tests/GapUnblockJB19/article.tex:15:103: info: claim 0: \forall x\in \operatorname{LZTopCatOf},\ \forall y\in \operatorname{LZTopCatOf},\ \forall z\in \operatorname{ArrowsOf}(\operatorname{LZTopCatOf})\text{ with }\operatorname{source}(z)(x)\land \operatorname{target}(z)(y),\ \operatorname{IsIso}(z)\Rightarrow \operatorname{IsIso}(\operatorname{JBStoneCechMapOf}(z))
+tests/GapUnblockJB19/article.tex:19:67: info: claim 1: \forall x\in \operatorname{JBCompHausOf},\ \operatorname{JBCompHausSurjectiveOf}(\operatorname{JBCompHausCoverMapOf}(x))
+tests/GapUnblockJB19/article.tex:23:59: info: claim 2: \forall x\in \operatorname{JBProfiniteOf},\ \operatorname{JBProfiniteSurjectiveOf}(\operatorname{JBProfiniteCoverMapOf}(x))
+tests/GapUnblockJB19/article.tex:27:31: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{CompactSpace}(X)\land \operatorname{T2Space}(X)\land \operatorname{TotallyDisconnectedSpace}(X)\Rightarrow \operatorname{Finite}(X)\Rightarrow \operatorname{JBProfiniteFiniteOf}(\operatorname{JBProfiniteMkOf}(y\mapsto \top))
+tests/GapUnblockJB19/article.tex:31:67: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Finite}(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{Surjective}(z),\ \operatorname{JBProfiniteSurjectiveOf}(\operatorname{JBFiniteToProfiniteMapOf}(z))
+tests/GapUnblockJB19/article.tex:35:67: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{Finite}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Finite}(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{Injective}(z),\ \operatorname{JBLightProfiniteInjectiveOf}(\operatorname{JBFiniteToLightProfiniteMapOf}(z))
+tests/GapUnblockJB19/article.tex: 0 definitions, 6 claims
+  results: 13 compiled, 0 failed, 0 prose (of 13)
+  all: 13 compiled, 0 failed, 0 prose (of 13)
