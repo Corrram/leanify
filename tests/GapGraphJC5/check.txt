@@ -1,0 +1,5 @@
+tests/GapGraphJC5/article.tex:15:57: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to \mathrm{Prop},\ \operatorname{GraphLoopless}(\operatorname{GraphNoEdge}(z)(s\mapsto \top))
+tests/GapGraphJC5/article.tex:19:115: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall Z\in \mathrm{Type},\ \forall s\in \operatorname{JCGraphOf}(X)(Y)\text{ with }\operatorname{GraphOn}(a\mapsto \top)(s)\land \operatorname{GraphEdgesIn}(a\mapsto \top)(s),\ \forall t\in X\to Z,\ \operatorname{GraphVertices}(\operatorname{GraphMap}(s)(t))=\operatorname{range}(t)
+tests/GapGraphJC5/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): relations as sets of pairs, covers and separated sets up to a relation, dynamical covering numbers and entropies.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Relations and dynamical covers, batch JC1}
+
+\begin{lemma}\label{relcore}
+Let $X$ and $Y$ be sets and let $R$ be a relation from $X$ to $Y$. Let $A$ be a subset of $X$ and let $B$ be a subset of $Y$. Let $D$ be the relational core of $B$ under $R$. Then $A\subseteq D$ if and only if the relational image of $A$ under $R$ is a subset of $B$.
+\end{lemma}
+
+\begin{lemma}\label{relinv}
+Let $X$ and $Y$ be sets, let $R$ be a relation from $X$ to $Y$, let $S$ be a relation from $Y$ to $X$ and let $B$ be a subset of $Y$. If $S$ equals the converse of $R$, then the relational preimage of $B$ under $R$ equals the relational image of $B$ under $S$.
+\end{lemma}
+
+\begin{lemma}\label{reldom}
+Let $X$ and $Y$ be sets, let $R$ be a relation from $X$ to $Y$ and let $S$ be a relation from $Y$ to $X$. If $S$ equals the converse of $R$, then the relational domain of $S$ equals the relational range of $R$.
+\end{lemma}
+
+\end{document}

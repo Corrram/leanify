@@ -401,6 +401,96 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JB: end
+# JA: heads of algebra and number theory (batch JA1; docs in the entries of `Leanify/Library/Types.lean` with the Lean
+# names `JA…`). Sorts of the vocabulary: `Let $x$ be a Hahn series over $R$ with exponents in $G$`
+READABLE |= {"MonoidAlgebra", "AddMonoidAlgebra", "HahnSeries", "Monoid.Coprod", "AddMonoid.Coprod", "GenContFract",
+             "NumberField.mixedEmbedding.mixedSpace", "LaurentPolynomial", "Quaternion", "TrivSqZeroExt",
+             "KaehlerDifferential", "Projectivization", "FreeAbelianGroup", "FreeAddGroup", "FreeCommRing"}
+for _d, _hs in {
+    # (a representation is the family `r_g` of its maps, as for `Representation`)
+    "family": "Rep TopRep",
+    # (an infinite place of `K` is a map of `K` to the real numbers, an automorphism of a group is its map)
+    "map": "NumberField.InfinitePlace MulAut AddAut AddMonoid.End",
+    # (an algebraic integer is an element of `K`, a value of a valuation in `ℤᵐ⁰` an integer, the order)
+    "member": "NumberField.RingOfIntegers WithZero",
+    # (a nonzero prime ideal, a two-sided ideal)
+    "subset": "IsDedekindDomain.HeightOneSpectrum TwoSidedIdeal",
+    # (a congruence is a relation on the group, the monoid, the ring)
+    "relation": "Con AddCon RingCon",
+    # (a class is the set of its elements)
+    "class of elements": """ArchimedeanClass FiniteArchimedeanClass MulArchimedeanClass Associates
+        MulAction.orbitRel.Quotient""",
+    # (a word is a list of its letters)
+    "list": "FreeMonoid FreeAddMonoid",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JA: end
+# JC
+# Sorts of the field `types`: `a matroid on $X$` (with its ground set: `on $A$` for a subset `A`), `a multigraph on $V$ with
+# edges in $E$`, `a partial map on $X$ with values in $Y$` (`a number-theoretic partial function` for `ℕ →. ℕ`), `a cyclic
+# word over $X$`, `a monomial order on $X$`, `a Young diagram`, `a combinatorial line over $X$ with coordinates in $I$`, `a binary
+# tree` (without labels, `BinaryTree Unit`), `a quiver morphism on $V$ with values in $W$`.
+READABLE |= {"Matroid", "Graph", "PFun", "Cycle", "MonomialOrder", "YoungDiagram", "Combinatorics.Line", "BinaryTree",
+             "Prefunctor"}
+# JC: devices
+for _d, _hs in {
+    # (a relation `R : SetRel X Y`, a set of pairs, is the relation that the article binds, `Let $R$ be a relation from $X$ to
+    # $Y$`; a `Setoid` is an equivalence relation)
+    "relation": "SetRel Setoid",
+    # (an upper set, a lower set and an order ideal: a subset with the property)
+    "subset": "UpperSet LowerSet Order.Ideal",
+    # (an ultrafilter: the set of its sets, `an ultrafilter on $X$`)
+    "sets of subsets": "Ultrafilter",
+    # (a closure operator: its map, `a closure operator on $X$`; one of `Set X` by what it makes of a subset, `the closed convex
+    # hull of $A$`)
+    "map": "ClosureOperator",
+    # (a sign: the number `1`, `0` or `-1`)
+    "sign": "SignType",
+    # (a multiset of primes: `a multiset of prime numbers`)
+    "multiset of numbers": "PrimeMultiset",
+    # (a class of ZFC sets: the set of its members, `a ZFC class`)
+    "class of sets": "Class",
+    # (an increasing sequence of an omega-complete partial order)
+    "increasing sequence": "OmegaCompletePartialOrder.Chain",
+    # (the two-element set: a letter `x` or `x⁻¹` of a word, `a group word over $X$`, which is `List (X × Bool)`)
+    "letter with a sign": "Bool",
+    # (the one-element set: the label of a tree without labels, `BinaryTree Unit`)
+    "one-element set": "Unit",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JC: end
+# JE: homological algebra, simplicial objects, triangulated categories
+# JE: devices (a cofibrant object is an object with an adjective, a bounded below complex a complex with one; a pair of
+# simplicial sets is a monomorphism `$i\colon A\to X$`)
+DEVICES["objects of a model category"] = """HomotopicalAlgebra.CofibrantObject HomotopicalAlgebra.FibrantObject
+    HomotopicalAlgebra.BifibrantObject"""
+DEVICES["bounded below complex"] = "CochainComplex.Plus DerivedCategory.Plus"
+DEVICES["pair of simplicial sets"] = "SSetPair"
+# JE: sorts of the vocabulary (`Let $X$ be a simplicial object in $C$`, `Let $T$ be a triangle in $C$`, `Let $X$ be an
+# object of the derived category of $C$`)
+READABLE |= {"SimplexCategory", "CategoryTheory.SimplicialObject", "CategoryTheory.CosimplicialObject",
+             "CategoryTheory.SimplicialObject.Augmented", "CategoryTheory.CosimplicialObject.Augmented",
+             "CategoryTheory.Pretriangulated.Triangle", "CategoryTheory.Triangulated.TStructure", "DerivedCategory",
+             "CategoryTheory.Abelian.SpectralObject", "CategoryTheory.Triangulated.SpectralObject",
+             "CategoryTheory.Abelian.Preradical", "CategoryTheory.ShortComplex.SnakeInput"}
+# JE: end
+# JF: sites and elliptic curves. A Grothendieck topology on a category is a variable (`Let $J$ be a Grothendieck topology on
+# $C$.`, agent LZ), and so is a precoverage; a Weierstrass curve over a ring is a sort (`Let $W$ be a Weierstrass curve over
+# $R$.`), which `Affine`, `Projective` and `Jacobian` are other names of: the coordinates are in the words about its points.
+READABLE |= {"CategoryTheory.GrothendieckTopology", "CategoryTheory.Precoverage", "WeierstrassCurve",
+             "WeierstrassCurve.Affine", "WeierstrassCurve.Projective", "WeierstrassCurve.Jacobian"}
+# JF: more large categories as sorts of the vocabulary (`Let $X$ be an object of the category of monoids.`, `… of the category
+# of commutative algebras over $R$.`), as the ones of agent LZ; `Ab` is Mathlib's abbreviation of `AddCommGrpCat`; the
+# gluing data of schemes (`Let $D$ be a gluing datum of schemes.`)
+READABLE |= {"MonCat", "CommMonCat", "AddMonCat", "AddCommMonCat", "AddGrpCat", "CommGrpCat", "Ab", "CommAlgCat",
+             "CommBialgCat", "CoalgCat", "SemimoduleCat", "FGModuleCat", "TopModuleCat", "AlgebraicGeometry.Scheme.GlueData"}
+for _d, _hs in {
+    # (a coverage and a pretopology are precoverages with a property, which they determine: `∃ L : Coverage C,
+    # L.toPrecoverage = K`)
+    "covering families": "CategoryTheory.Coverage CategoryTheory.Pretopology",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JF: end
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

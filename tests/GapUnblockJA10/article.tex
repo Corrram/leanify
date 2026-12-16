@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Orders at primes and at infinity.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Orders at primes and at infinity}
+
+Throughout, let $R$ be a Dedekind domain.
+
+\begin{lemma}\label{primeorder}
+Let $x,y\in R$ and let $P$ be a nonzero prime ideal of $R$. Let $m,n\in\mathbb{Z}$. If $x\ne 0$ and $y\ne 0$ and $m$ is the order of $x$ at the prime ideal $P$ and $n$ is the order of $y$ at the prime ideal $P$, then the order of $xy$ at the prime ideal $P$ is $m+n$.
+\end{lemma}
+
+\begin{lemma}\label{primepower}
+Let $P$ be a nonzero prime ideal of $R$. Let $I$ be an ideal of $R$. Let $x\in I$. If $I\ne\{0\}$, then $x$ lies in the primary factor of $I$ at the prime ideal $P$.
+\end{lemma}
+
+\begin{lemma}\label{fraccount}
+Let $R$ be a Dedekind domain and let $K$ be a fraction field of $R$. Let $P$ be a nonzero prime ideal of $R$. Let $I$ be a fractional ideal in $K$. If $I\ne\{0\}$, then the exponent of $P$ in the fractional ideal $I$ is an integer.
+\end{lemma}
+
+\begin{lemma}\label{rinfty}
+Let $R$ be a Dedekind domain and let $K$ be a fraction field of $R$. Let $f$ be a rational fraction over $K$. Let $g$ be a rational fraction over $K$. Let $m,n\in\mathbb{Z}$. If $f$ is nonzero and $g$ is nonzero and $m$ is the order at infinity of $f$ and $n$ is the order at infinity of $g$, then the order at infinity of $fg$ is $m+n$.
+\end{lemma}
+
+\end{document}

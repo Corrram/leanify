@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Cohomology of groups in low degree.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cohomology of groups in low degree}
+
+Throughout, let $K$ be a commutative ring, let $G$ and $H$ be groups and let $V$ be a module over $K$.
+
+\begin{lemma}\label{repres}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $f\colon H\to G$ be a homomorphism. Let $(s_h)_{h\in H}$ be a family of maps from $V$ to $V$. Suppose that $s_h(v)=r_{f(h)}(v)$ for every $h\in H$ and every $v\in V$. Then $s$ is a linear representation of $H$ on $V$.
+\end{lemma}
+
+\begin{lemma}\label{cocycle}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $c\colon G\to V$ be a map. Let $g,h\in G$. If $c$ lies in the group of one-cocycles of $r$, then $c(gh)=r_g(c(h))+c(g)$.
+\end{lemma}
+
+\begin{lemma}\label{coboundary}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $c\colon G\to V$ be a map. If $c$ lies in the group of one-coboundaries of $r$, then $c$ lies in the group of one-cocycles of $r$.
+\end{lemma}
+
+\begin{lemma}\label{dzero}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $c\colon G\to V$ be a map. Let $v\in V$ and $g\in G$. If $c$ is the principal crossed homomorphism of $v$ under $r$, then $c(g)=r_g(v)-v$.
+\end{lemma}
+
+\begin{lemma}\label{twocob}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $c\colon G\times G\to V$ be a map. If $c$ is an inhomogeneous two-coboundary for $r$, then $c$ is an inhomogeneous two-cocycle for $r$.
+\end{lemma}
+
+\begin{lemma}\label{cohomologous}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $c\colon G\to V$ and $d\colon G\to V$ be maps. If $c$ is cohomologous in $r$ to $d$, then $d$ is cohomologous in $r$ to $c$.
+\end{lemma}
+
+\begin{lemma}\label{acyclic}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $c\colon G\to V$ be a map. If $r$ is cohomologically acyclic in degree $1$ and $c$ lies in the group of one-cocycles of $r$, then $c$ lies in the group of one-coboundaries of $r$.
+\end{lemma}
+
+\begin{lemma}\label{acyclichom}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. If $G$ is trivial, then $r$ is homologically acyclic in degree $1$.
+\end{lemma}
+
+\begin{lemma}\label{onecycle}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $c$ be a finitely supported family on $G$ with values in $V$. If $c$ lies in the group of one-cycles of $r$, then the boundary of the one-chain $c$ under $r$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{onebound}
+Let $(r_g)_{g\in G}$ be a family of maps from $V$ to $V$. Suppose that $r$ is a linear representation of $G$ on $V$. Let $c$ be a finitely supported family on $G$ with values in $V$. If $c$ lies in the group of one-boundaries of $r$, then $c$ lies in the group of one-cycles of $r$.
+\end{lemma}
+
+\end{document}

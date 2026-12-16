@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): differentials and pages of spectral objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: differentials and pages of spectral objects}
+
+\begin{lemma}\label{specpi}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l\in I$. Let $f\colon i\to j$, $g\colon j\to k$ and $h\colon k\to l$ be morphisms. Let $m$ and $n$ be integers with $n=m+1$. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Suppose that the connecting morphism to the cycles of $E$ at $f$, $g$ and $h$ from degree $m$ into degree $n$ is equal as a morphism to $u$. Suppose that the projection from the cycles to the spectral sequence term of $E$ at $f$, $g$ and $h$ in degree $n$ is equal as a morphism to $v$. Then $u$ is exact before $v$.
+\end{lemma}
+
+\begin{lemma}\label{speciota}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l\in I$. Let $f\colon i\to j$, $g\colon j\to k$ and $h\colon k\to l$ be morphisms. Let $m$ and $n$ be integers with $n=m+1$. Let $X,Y,Z\in C$. Let $u\colon X\to Y$ and $v\colon Y\to Z$ be morphisms. Suppose that the inclusion into the opcycles of $E$ of the spectral sequence term at $f$, $g$ and $h$ in degree $m$ is equal as a morphism to $u$. Suppose that the connecting morphism from the opcycles of $E$ at $f$, $g$ and $h$ from degree $m$ into degree $n$ is equal as a morphism to $v$. Then $u$ is exact before $v$.
+\end{lemma}
+
+\begin{lemma}\label{specpsi}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l\in I$. Let $f\colon i\to j$, $g\colon j\to k$ and $h\colon k\to l$ be morphisms. Let $m$ and $n$ be integers with $n=m+1$. If the object of $E$ at $f$ in degree $n$ is a zero object, then the connecting morphism from the cycles to the opcycles of $E$ at $f$, $g$ and $h$ from degree $m$ into degree $n$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{specd}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j,k,l,p,q\in I$. Let $f\colon i\to j$, $g\colon j\to k$, $h\colon k\to l$, $u\colon l\to p$ and $v\colon p\to q$ be morphisms. Let $m$ and $n$ be integers with $n=m+1$. If the spectral sequence term of $E$ at $f$, $g$ and $h$ in degree $n$ is a zero object, then the spectral sequence differential of $E$ at $f$, $g$, $h$, $u$ and $v$ from degree $m$ into degree $n$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{specpage}
+Let $C$ be an abelian category. Let $I$ be a category. Let $E$ be a spectral object in $C$ indexed by $I$. Let $i,j\in I$. Let $f\colon i\to j$ be a morphism. Let $n$ be an integer. Let $A\in C$. If $A$ is the object of $E$ at $f$ in degree $n$, then the spectral sequence term of $E$ at $\mathrm{id}_i$, $f$ and $\mathrm{id}_j$ in degree $n$ is isomorphic as an object to $A$. If $A$ is the object of $E$ at $f$ in degree $n$, then the object of cycles of $E$ at $\mathrm{id}_i$ and $f$ in degree $n$ is isomorphic as an object to $A$.
+\end{lemma}
+
+\end{document}

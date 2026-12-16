@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): matroids: independent sets, bases, circuits, flats, closures, ranks, loops, minors, duals, images.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matroids, batch JC1}
+
+\begin{lemma}\label{mempty}
+Let $X$ be a set. Then the free matroid on $\emptyset$ equals the empty matroid in $X$.
+\end{lemma}
+
+\begin{lemma}\label{munique}
+Let $X$ be a set, let $A$, $B$ and $I$ be subsets of $X$ with $B\subseteq A$ and let $N$ be a matroid on $A$. Suppose that $N$ equals the one-base matroid on $A$ with the base $B$. Then $I$ is a base of $N$ if and only if $I=B$.
+\end{lemma}
+
+\begin{lemma}\label{mmap}
+Let $X$ and $Y$ be sets, let $M$ be a matroid on $X$, let $N$ be a matroid on $Y$ and let $f\colon X\to Y$ be a bijective map. Suppose that $N$ equals the image of $M$ under $f$. Let $A$ be a subset of $X$ that is independent in $M$ and let $B$ be the image of $A$ under $f$. Then $B$ is independent in $N$.
+\end{lemma}
+
+\begin{lemma}\label{mcomap}
+Let $X$ and $Y$ be sets, let $N$ be a matroid on $Y$, let $f\colon X\to Y$ be an injective map and let $A$ be a subset of $X$. Let $B$ be the image of $A$ under $f$ and let $M$ be a matroid on $X$. If $M$ equals the preimage of $N$ under $f$ and $B$ is independent in $N$, then $A$ is independent in $M$.
+\end{lemma}
+
+\end{document}

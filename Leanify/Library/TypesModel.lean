@@ -615,6 +615,167 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass
+import Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms
+import Mathlib.AlgebraicGeometry.EllipticCurve.Reduction
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point
+import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula
+import Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point
+import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Basic
+import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Formula
+import Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point
+import Mathlib.CategoryTheory.Sites.Precoverage
+import Mathlib.CategoryTheory.Sites.Coverage
+import Mathlib.CategoryTheory.Sites.Pretopology
+import Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck
+import Mathlib.CategoryTheory.Sites.MorphismProperty
+import Mathlib.CategoryTheory.Sites.Sheaf
+import Mathlib.CategoryTheory.Sites.Sheafification
+import Mathlib.CategoryTheory.Sites.Whiskering
+import Mathlib.CategoryTheory.Sites.Localization
+import Mathlib.CategoryTheory.Sites.LocallyBijective
+import Mathlib.CategoryTheory.Sites.LocallyInjective
+import Mathlib.CategoryTheory.Sites.LocallySurjective
+import Mathlib.CategoryTheory.Sites.LocallyFullyFaithful
+import Mathlib.CategoryTheory.Sites.Continuous
+import Mathlib.CategoryTheory.Sites.CoverLifting
+import Mathlib.CategoryTheory.Sites.CoverPreserving
+import Mathlib.CategoryTheory.Sites.DenseSubsite.Basic
+import Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology
+import Mathlib.CategoryTheory.Sites.InducedTopology
+import Mathlib.CategoryTheory.Sites.Over
+import Mathlib.CategoryTheory.Sites.LocalSite
+import Mathlib.CategoryTheory.Sites.GlobalSections
+import Mathlib.CategoryTheory.Sites.CoversTop.Basic
+import Mathlib.CategoryTheory.Sites.Coherent.Comparison
+import Mathlib.CategoryTheory.Sites.JointlySurjective
+import Mathlib.CategoryTheory.Sites.Types
+import Mathlib.CategoryTheory.Sites.Spaces
+import Mathlib.CategoryTheory.Sites.Hypercover.Zero
+import Mathlib.CategoryTheory.Sites.Closed
+import Mathlib.CategoryTheory.Sites.Precoverage.Generates
+import Mathlib.CategoryTheory.Sites.Coherent.CoherentSheaves
+import Mathlib.CategoryTheory.Sites.Coherent.ExtensiveSheaves
+import Mathlib.CategoryTheory.Sites.Coherent.RegularSheaves
+import Mathlib.CategoryTheory.Sites.Coherent.CoherentTopology
+import Mathlib.CategoryTheory.ObjectProperty.SiteLocal
+import Mathlib.CategoryTheory.MorphismProperty.Local
+import Mathlib.Algebra.Category.MonCat.Basic
+import Mathlib.Algebra.Category.Grp.EpiMono
+import Mathlib.Algebra.Category.CommAlgCat.Basic
+import Mathlib.Algebra.Category.CommBialgCat
+import Mathlib.Algebra.Category.CoalgCat.Basic
+import Mathlib.Algebra.Category.ModuleCat.Semi
+import Mathlib.AlgebraicGeometry.Sites.BigZariski
+import Mathlib.AlgebraicGeometry.Sites.MorphismProperty
+import Mathlib.AlgebraicGeometry.Sites.QuasiCompact
+import Mathlib.AlgebraicGeometry.Gluing
+import Mathlib.RingTheory.Etale.Finite
+import Mathlib.Algebra.Category.FGModuleCat.Basic
+import Mathlib.Algebra.Category.ModuleCat.Topology.Basic
+import Mathlib.AlgebraicTopology.SimplicialObject.Basic
+import Mathlib.AlgebraicTopology.SimplicialObject.Op
+import Mathlib.AlgebraicTopology.SimplicialObject.Coskeletal
+import Mathlib.AlgebraicTopology.CechNerve
+import Mathlib.AlgebraicTopology.AlternatingFaceMapComplex
+import Mathlib.AlgebraicTopology.MooreComplex
+import Mathlib.AlgebraicTopology.DoldKan.Equivalence
+import Mathlib.AlgebraicTopology.TopologicalSimplex
+import Mathlib.AlgebraicTopology.SimplicialSet.Degenerate
+import Mathlib.AlgebraicTopology.SimplicialSet.StdSimplex
+import Mathlib.AlgebraicTopology.SimplicialSet.Homology.Relative
+import Mathlib.CategoryTheory.Triangulated.TStructure.Heart
+import Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT
+import Mathlib.CategoryTheory.Triangulated.TStructure.Induced
+import Mathlib.Algebra.Homology.DerivedCategory.TStructure
+import Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle
+import Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor
+import Mathlib.Algebra.Homology.DerivedCategory.HomologySequence
+import Mathlib.Algebra.Homology.SpectralObject.Homology
+import Mathlib.Algebra.Homology.SpectralObject.EpiMono
+import Mathlib.Algebra.Homology.SpectralObject.Page
+import Mathlib.CategoryTheory.Abelian.Preradical.Colon
+import Mathlib.Algebra.Homology.ShortComplex.SnakeLemma
+import Mathlib.CategoryTheory.Abelian.DiagramLemmas.KernelCokernelComp
+import Mathlib.CategoryTheory.Triangulated.SpectralObject
+import Mathlib.AlgebraicTopology.ModelCategory.BifibrantObjectHomotopy
+import Mathlib.Combinatorics.Matroid.Circuit
+import Mathlib.Combinatorics.Matroid.Loop
+import Mathlib.Combinatorics.Matroid.Map
+import Mathlib.Combinatorics.Matroid.Minor.Order
+import Mathlib.Combinatorics.Matroid.Minor.Contract
+import Mathlib.Combinatorics.Matroid.Rank.ENat
+import Mathlib.Combinatorics.Matroid.Rank.Cardinal
+import Mathlib.Combinatorics.Matroid.Rank.Finite
+import Mathlib.Combinatorics.Graph.Subgraph
+import Mathlib.Combinatorics.Graph.Delete
+import Mathlib.Combinatorics.Graph.Maps
+import Mathlib.Combinatorics.Graph.Simple
+import Mathlib.Basic.Rel
+import Mathlib.Dynamics.TopologicalEntropy.NetEntropy
+import Mathlib.Topology.UniformSpace.Closeds
+import Mathlib.Topology.MetricSpace.Cover
+import Mathlib.Data.PFun
+import Mathlib.Computability.RecursiveIn
+import Mathlib.Computability.Halting
+import Mathlib.RingTheory.MvPolynomial.MonomialOrder
+import Mathlib.RingTheory.MvPolynomial.MonomialOrder.DegLex
+import Mathlib.Order.Closure
+import Mathlib.Analysis.Convex.Topology
+import Mathlib.Order.UpperLower.Closure
+import Mathlib.Order.PrimeIdeal
+import Mathlib.Order.Filter.Ultrafilter.Basic
+import Mathlib.Data.PNat.Factors
+import Mathlib.Combinatorics.Young.YoungDiagram
+import Mathlib.Combinatorics.HalesJewett
+import Mathlib.Combinatorics.Enumerative.Catalan.Tree
+import Mathlib.Basic.Sign.Basic
+import Mathlib.Combinatorics.Quiver.Prefunctor
+import Mathlib.Combinatorics.Quiver.Covering
+import Mathlib.Algebra.MonoidAlgebra.Basic
+import Mathlib.Algebra.MonoidAlgebra.MapDomain
+import Mathlib.Algebra.MonoidAlgebra.Degree
+import Mathlib.Algebra.MonoidAlgebra.Division
+import Mathlib.Algebra.MonoidAlgebra.Grading
+import Mathlib.Algebra.MonoidAlgebra.Module
+import Mathlib.RepresentationTheory.Basic
+import Mathlib.RingTheory.HahnSeries.Basic
+import Mathlib.RingTheory.HahnSeries.Addition
+import Mathlib.RingTheory.HahnSeries.Multiplication
+import Mathlib.RingTheory.HahnSeries.PowerSeries
+import Mathlib.RingTheory.HahnSeries.Cardinal
+import Mathlib.GroupTheory.Coprod.Basic
+import Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCone
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody
+import Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne
+import Mathlib.RingTheory.DedekindDomain.Factorization
+import Mathlib.RingTheory.DedekindDomain.AdicValuation
+import Mathlib.FieldTheory.RatFunc.Valuation
+import Mathlib.Algebra.ContinuedFractions.Basic
+import Mathlib.Algebra.ContinuedFractions.Computation.Basic
+import Mathlib.Algebra.ContinuedFractions.Translations
+import Mathlib.Algebra.ContinuedFractions.TerminatedStable
+import Mathlib.Algebra.Order.Archimedean.Basic
+import Mathlib.Algebra.Polynomial.Laurent
+import Mathlib.Algebra.Quaternion
+import Mathlib.Algebra.TrivSqZeroExt.Basic
+import Mathlib.RingTheory.Kaehler.Basic
+import Mathlib.LinearAlgebra.Projectivization.Basic
+import Mathlib.GroupTheory.FreeAbelianGroup
+import Mathlib.Algebra.FreeAbelianGroup.Finsupp
+import Mathlib.RingTheory.FreeCommRing
+import Mathlib.Algebra.FreeMonoid.Basic
+import Mathlib.Algebra.Order.Archimedean.Class
+import Mathlib.Algebra.GroupWithZero.Associated
+import Mathlib.Algebra.Group.End
+import Mathlib.GroupTheory.Congruence.Hom
+import Mathlib.RingTheory.Congruence.Hom
+import Mathlib.RepresentationTheory.Rep.Res
 import Mathlib.Analysis.BoxIntegral.Box.Basic
 import Mathlib.Analysis.BoxIntegral.Box.SubboxInduction
 import Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty
@@ -3347,7 +3508,7 @@ class SmallGroupoid (C : Type) extends CategoryTheory.Groupoid.{0, 0} C
 instance (C : Type) [SmallGroupoid C] : SmallCategory C where
 abbrev IsFibrantObj {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithFibrations C] [CategoryTheory.Limits.HasTerminal C] (X : C) : Prop := HomotopicalAlgebra.IsFibrant X
 abbrev IsCofibrantObj {C : Type} [SmallCategory C] [HomotopicalAlgebra.CategoryWithCofibrations C] [CategoryTheory.Limits.HasInitial C] (X : C) : Prop := HomotopicalAlgebra.IsCofibrant X
-abbrev IsIsomorphicObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.IsIsomorphic X Y
+abbrev IsIsomorphicObj.{u} {C : Type u} [SmallCategory.{u} C]  (X Y : C) : Prop := CategoryTheory.IsIsomorphic X Y
 abbrev ZagObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Zag X Y
 abbrev ZigzagObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Zigzag X Y
 abbrev HasBinaryProductObj {C : Type} [SmallCategory C]  (X Y : C) : Prop := CategoryTheory.Limits.HasBinaryProduct X Y
@@ -3760,8 +3921,8 @@ open Classical in
 noncomputable abbrev nodalWeightOf {ι F : Type} [Field F] (v : ι → F) (s : Set ι) (i : ι) : F := Lagrange.nodalWeight (finsetOf s) v i
 abbrev IsDecompOnOf {X G : Type} [Group G] [MulAction G X] (f : X → X) (A : Set X) (S : Set G) : Prop := Equidecomp.IsDecompOn f A (finsetOf S)
 abbrev NonTorsionWeightOf (σ M R : Type) [Ring R] [AddCommGroup M] [Module R M] (w : σ → M) : Prop := Finsupp.NonTorsionWeight R w
-abbrev antidiagRelOf {A : Type} [Add A] [Finset.HasAntidiagonal A] (n : A) : A → A → Prop := fun a b => (a, b) ∈ Finset.antidiagonal n
-abbrev mulAntidiagFinRelOf {A : Type} [Mul A] [Finset.HasMulAntidiagonal A] (n : A) : A → A → Prop := fun a b => (a, b) ∈ Finset.mulAntidiagonal n
+abbrev antidiagRelOf {A : Type} [Add A] [Finset.HasAntidiagonal A] (n : A) : A → A → Prop := fun a b => (a, b) ∈ Finset.HasAntidiagonal.antidiagonal n
+abbrev mulAntidiagFinRelOf {A : Type} [Mul A] [Finset.HasMulAntidiagonal A] (n : A) : A → A → Prop := fun a b => (a, b) ∈ Finset.HasMulAntidiagonal.mulAntidiagonal n
 noncomputable abbrev slopeOf {K E : Type} [Field K] [AddCommGroup E] [Module K E] (f : K → E) (a b : K) : E := slope f a b
 abbrev CollinearOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (s : Set E) : Prop := Collinear ℝ s
 abbrev CoplanarOf {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (s : Set E) : Prop := Coplanar ℝ s
@@ -10771,6 +10932,1431 @@ noncomputable abbrev JBBoxBelowOf {ι : Type} (B : Set (ι → ℝ)) (a : ℝ) (
 abbrev JBBoxAboveDomOf {ι : Type} (B : Set (ι → ℝ)) (_a : ℝ) (_i : ι) : Prop := JBIsBoxAux B
 /-- of a half-open box `B` over `I`, a real number `a` and an index `i`: the set of the `x` in `B` with `x_i > a`, a half-open box or the empty set (Mathlib `BoxIntegral.Box.splitUpper`) -/
 noncomputable abbrev JBBoxAboveOf {ι : Type} (B : Set (ι → ℝ)) (a : ℝ) (i : ι) : Set (ι → ℝ) := open Classical in (((JBBox B).splitUpper i a : WithBot (BoxIntegral.Box ι)) : Set (ι → ℝ))
+/-! ## Batch JA: monoid algebras, Hahn series, free products, infinite places and the mixed space of a number field,
+congruence relations, continued fractions, trivial extensions, Laurent polynomials, quaternions, cohomology in low degree -/
+/-- The monoid algebra of `α` over the ring `β`, the types in the order of the sort. -/
+abbrev JAMonAlg (α β : Type) [Ring β] : Type := MonoidAlgebra β α
+noncomputable abbrev JAMonAlgCoeffOf {α β : Type} [Monoid α] [Ring β] (x : Leanify.Types.JAMonAlg α β) (g : α) : β :=
+  x.coeff g
+noncomputable abbrev JAMonAlgAddOf {α β : Type} [Monoid α] [Ring β] (x : Leanify.Types.JAMonAlg α β) (y : Leanify.Types.JAMonAlg α β) : Leanify.Types.JAMonAlg α β :=
+  x + y
+noncomputable abbrev JAMonAlgSubOf {α β : Type} [Monoid α] [Ring β] (x : Leanify.Types.JAMonAlg α β) (y : Leanify.Types.JAMonAlg α β) : Leanify.Types.JAMonAlg α β :=
+  x - y
+noncomputable abbrev JAMonAlgMulOf {α β : Type} [Monoid α] [Ring β] (x : Leanify.Types.JAMonAlg α β) (y : Leanify.Types.JAMonAlg α β) : Leanify.Types.JAMonAlg α β :=
+  x * y
+noncomputable abbrev JAMonAlgNegOf {α β : Type} [Monoid α] [Ring β] (x : Leanify.Types.JAMonAlg α β) : Leanify.Types.JAMonAlg α β :=
+  -x
+noncomputable abbrev JAMonAlgPowOf {α β : Type} [Monoid α] [Ring β] (x : Leanify.Types.JAMonAlg α β) (n : ℝ) : Leanify.Types.JAMonAlg α β :=
+  x ^ ⌊n⌋₊
+/-- The monoid algebra of `α` over the ring `β`, the types in the order of the sort. -/
+abbrev JAAddMonAlg (α β : Type) [Ring β] : Type := AddMonoidAlgebra β α
+noncomputable abbrev JAAddMonAlgCoeffOf {α β : Type} [AddMonoid α] [Ring β] (x : Leanify.Types.JAAddMonAlg α β) (g : α) : β :=
+  x.coeff g
+noncomputable abbrev JAAddMonAlgAddOf {α β : Type} [AddMonoid α] [Ring β] (x : Leanify.Types.JAAddMonAlg α β) (y : Leanify.Types.JAAddMonAlg α β) : Leanify.Types.JAAddMonAlg α β :=
+  x + y
+noncomputable abbrev JAAddMonAlgSubOf {α β : Type} [AddMonoid α] [Ring β] (x : Leanify.Types.JAAddMonAlg α β) (y : Leanify.Types.JAAddMonAlg α β) : Leanify.Types.JAAddMonAlg α β :=
+  x - y
+noncomputable abbrev JAAddMonAlgMulOf {α β : Type} [AddMonoid α] [Ring β] (x : Leanify.Types.JAAddMonAlg α β) (y : Leanify.Types.JAAddMonAlg α β) : Leanify.Types.JAAddMonAlg α β :=
+  x * y
+noncomputable abbrev JAAddMonAlgNegOf {α β : Type} [AddMonoid α] [Ring β] (x : Leanify.Types.JAAddMonAlg α β) : Leanify.Types.JAAddMonAlg α β :=
+  -x
+noncomputable abbrev JAAddMonAlgPowOf {α β : Type} [AddMonoid α] [Ring β] (x : Leanify.Types.JAAddMonAlg α β) (n : ℝ) : Leanify.Types.JAAddMonAlg α β :=
+  x ^ ⌊n⌋₊
+noncomputable abbrev JAMonAlgSingleOf {α β : Type} [Monoid α] [Ring β] (g : α) (r : β) : Leanify.Types.JAMonAlg α β :=
+  MonoidAlgebra.single g r
+noncomputable abbrev JAMonAlgOfOf {α β : Type} [Monoid α] [Ring β] (g : α) : Leanify.Types.JAMonAlg α β :=
+  MonoidAlgebra.of β α g
+abbrev JAMonAlgMapDomFOf {α β γ : Type} [Ring α] [Monoid β] [Ring γ] (f : α → γ) : Prop :=
+  ∃ φ : α →+ γ, ⇑φ = f
+open Classical in noncomputable abbrev JAMonAlgMapOf {α β γ : Type} [Ring α] [Monoid β] [Ring γ] (x : Leanify.Types.JAMonAlg β α) (f : α → γ) : Leanify.Types.JAMonAlg β γ :=
+  if h : ∃ φ : α →+ γ, ⇑φ = f then MonoidAlgebra.map h.choose x else 0
+noncomputable abbrev JAMonAlgMapDomainOf {α β γ : Type} [Monoid α] [Ring β] [Monoid γ] (x : Leanify.Types.JAMonAlg α β) (f : α → γ) : Leanify.Types.JAMonAlg γ β :=
+  MonoidAlgebra.mapDomain f x
+abbrev JAMonAlgLiftDomFOf {α β γ : Type} [Monoid α] [CommRing β] [Ring γ] [Algebra β γ] (f : α → γ) : Prop :=
+  ∃ φ : α →* γ, ⇑φ = f
+open Classical in noncomputable abbrev JAMonAlgLiftOf {α β γ : Type} [Monoid α] [CommRing β] [Ring γ] [Algebra β γ] (x : Leanify.Types.JAMonAlg α β) (f : α → γ) : γ :=
+  if h : ∃ φ : α →* γ, ⇑φ = f then MonoidAlgebra.lift β γ α h.choose x else 0
+open Classical in abbrev JAMonAlgSupportedOf {α β : Type} [Monoid α] [Ring β] (A : Set α) (x : Leanify.Types.JAMonAlg α β) : Prop :=
+  x ∈ MonoidAlgebra.supported β β A
+noncomputable abbrev JAMonAlgLeftRegularOf {α β : Type} [Monoid α] [Ring β] (g : α) (x : Leanify.Types.JAMonAlg α β) : Leanify.Types.JAMonAlg α β :=
+  MonoidAlgebra.single g 1 * x
+noncomputable abbrev JAAddMonAlgSingleOf {α β : Type} [AddMonoid α] [Ring β] (a : α) (r : β) : Leanify.Types.JAAddMonAlg α β :=
+  AddMonoidAlgebra.single a r
+noncomputable abbrev JAAddMonAlgOfOf {α β : Type} [AddMonoid α] [Ring β] (a : α) : Leanify.Types.JAAddMonAlg α β :=
+  AddMonoidAlgebra.of' β α a
+abbrev JAAddMonAlgMapDomFOf {α β γ : Type} [Ring α] [AddMonoid β] [Ring γ] (f : α → γ) : Prop :=
+  ∃ φ : α →+ γ, ⇑φ = f
+open Classical in noncomputable abbrev JAAddMonAlgMapOf {α β γ : Type} [Ring α] [AddMonoid β] [Ring γ] (x : Leanify.Types.JAAddMonAlg β α) (f : α → γ) : Leanify.Types.JAAddMonAlg β γ :=
+  if h : ∃ φ : α →+ γ, ⇑φ = f then AddMonoidAlgebra.map h.choose x else 0
+noncomputable abbrev JAAddMonAlgMapDomainOf {α β γ : Type} [AddMonoid α] [Ring β] [AddMonoid γ] (x : Leanify.Types.JAAddMonAlg α β) (f : α → γ) : Leanify.Types.JAAddMonAlg γ β :=
+  AddMonoidAlgebra.mapDomain f x
+open Classical in abbrev JAAddMonAlgSupportedOf {α β : Type} [AddMonoid α] [Ring β] (A : Set α) (x : Leanify.Types.JAAddMonAlg α β) : Prop :=
+  x ∈ AddMonoidAlgebra.supported β β A
+noncomputable abbrev JAAddMonAlgSupDegreeOf {α β γ : Type} [AddMonoid α] [Ring β] [SemilatticeSup γ] [OrderBot γ] (x : Leanify.Types.JAAddMonAlg α β) (D : α → γ) : γ :=
+  AddMonoidAlgebra.supDegree D x
+abbrev JADegreeInjectiveOf {α β γ : Type} [AddMonoid α] [Ring β] [LinearOrder γ] [OrderBot γ] (D : α → γ) : Prop :=
+  Function.Injective D
+open Classical in noncomputable abbrev JAAddMonAlgLeadingOf {α β γ : Type} [AddMonoid α] [Ring β] [LinearOrder γ] [OrderBot γ] (x : Leanify.Types.JAAddMonAlg α β) (D : α → γ) : β :=
+  haveI : Nonempty α := ⟨0⟩
+  AddMonoidAlgebra.leadingCoeff D x
+abbrev JAAddMonAlgMonicOf {α β γ : Type} [AddMonoid α] [Ring β] [LinearOrder γ] [OrderBot γ] (D : α → γ) (x : Leanify.Types.JAAddMonAlg α β) : Prop :=
+  Function.Injective D ∧ haveI : Nonempty α := ⟨0⟩; AddMonoidAlgebra.Monic D x
+abbrev JAAddMonAlgGradeByOf {α β γ : Type} [AddMonoid α] [CommRing β] (i : γ) (f : α → γ) (x : Leanify.Types.JAAddMonAlg α β) : Prop :=
+  x ∈ AddMonoidAlgebra.gradeBy β f i
+open Classical in abbrev JAAddMonAlgGradeOf {α β : Type} [AddMonoid α] [Ring β] (a : α) (x : Leanify.Types.JAAddMonAlg α β) : Prop :=
+  ∀ c ∈ x.coeff.support, c = a
+open Classical in noncomputable abbrev JAAddMonAlgDivOfOf {α β : Type} [AddCancelCommMonoid α] [Ring β] (x : Leanify.Types.JAAddMonAlg α β) (a : α) : Leanify.Types.JAAddMonAlg α β :=
+  AddMonoidAlgebra.divOf x a
+open Classical in noncomputable abbrev JAAddMonAlgModOfOf {α β : Type} [AddCancelCommMonoid α] [Ring β] (x : Leanify.Types.JAAddMonAlg α β) (a : α) : Leanify.Types.JAAddMonAlg α β :=
+  AddMonoidAlgebra.modOf x a
+/-- The Hahn series over the ring `α` with exponents in the totally ordered set `β`. -/
+abbrev JAHahn (β α : Type) [LinearOrder β] [Ring α] : Type := HahnSeries β α
+noncomputable abbrev JAHahnCoeffOf {α β : Type} [Ring α] [LinearOrder β] (x : Leanify.Types.JAHahn β α) (a : β) : α :=
+  x.coeff a
+noncomputable abbrev JAHahnAddOf {α β : Type} [Ring α] [LinearOrder β] (x : Leanify.Types.JAHahn β α) (y : Leanify.Types.JAHahn β α) : Leanify.Types.JAHahn β α :=
+  x + y
+noncomputable abbrev JAHahnSubOf {α β : Type} [Ring α] [LinearOrder β] (x : Leanify.Types.JAHahn β α) (y : Leanify.Types.JAHahn β α) : Leanify.Types.JAHahn β α :=
+  x - y
+noncomputable abbrev JAHahnNegOf {α β : Type} [Ring α] [LinearOrder β] (x : Leanify.Types.JAHahn β α) : Leanify.Types.JAHahn β α :=
+  -x
+noncomputable abbrev JAHahnMulOf {α β : Type} [Ring α] [AddCommGroup β] [LinearOrder β] [IsOrderedAddMonoid β] (x : Leanify.Types.JAHahn β α) (y : Leanify.Types.JAHahn β α) : Leanify.Types.JAHahn β α :=
+  (x * y : HahnSeries β α)
+noncomputable abbrev JAHahnSingleOf {α β : Type} [Ring α] [LinearOrder β] (a : β) (r : α) : Leanify.Types.JAHahn β α :=
+  HahnSeries.single a r
+open Classical in noncomputable abbrev JAHahnSupportOf {α β : Type} [Ring α] [LinearOrder β] (x : Leanify.Types.JAHahn β α) : Set β :=
+  HahnSeries.support x
+abbrev JAHahnNonzeroOf {α β : Type} [Ring α] [LinearOrder β] (x : Leanify.Types.JAHahn β α) : Prop :=
+  x ≠ 0
+noncomputable abbrev JAHahnOrderOf {α β : Type} [Ring α] [LinearOrder β] [Zero β] (x : Leanify.Types.JAHahn β α) : β :=
+  HahnSeries.order x
+noncomputable abbrev JAHahnOrderTopOf {α β : Type} [Ring α] [LinearOrder β] (x : Leanify.Types.JAHahn β α) : WithTop β :=
+  HahnSeries.orderTop x
+open Classical in noncomputable abbrev JAHahnLeadingOf {α β : Type} [Ring α] [LinearOrder β] (x : Leanify.Types.JAHahn β α) : α :=
+  HahnSeries.leadingCoeff x
+abbrev JAHahnMapDomFOf {α β γ : Type} [Ring α] [LinearOrder β] [Ring γ] (f : α → γ) : Prop :=
+  ∃ φ : α →+ γ, ⇑φ = f
+open Classical in noncomputable abbrev JAHahnMapOf {α β γ : Type} [Ring α] [LinearOrder β] [Ring γ] (x : Leanify.Types.JAHahn β α) (f : α → γ) : Leanify.Types.JAHahn β γ :=
+  if h : ∃ φ : α →+ γ, ⇑φ = f then HahnSeries.map x h.choose else 0
+abbrev JAHahnEmbDomainDomFOf {α β γ : Type} [LinearOrder α] [Ring β] [LinearOrder γ] (f : α → γ) : Prop :=
+  ∃ φ : α ↪o γ, ⇑φ = f
+open Classical in noncomputable abbrev JAHahnEmbDomainOf {α β γ : Type} [LinearOrder α] [Ring β] [LinearOrder γ] (x : Leanify.Types.JAHahn α β) (f : α → γ) : Leanify.Types.JAHahn γ β :=
+  if h : ∃ φ : α ↪o γ, ⇑φ = f then HahnSeries.embDomain h.choose x else 0
+noncomputable abbrev JAHahnCOf {α β : Type} [Ring α] [AddCommGroup β] [LinearOrder β] [IsOrderedAddMonoid β] (r : α) : Leanify.Types.JAHahn β α :=
+  HahnSeries.C r
+noncomputable abbrev JAFreeProdMulOf {α β : Type} [Monoid α] [Monoid β] (x : Monoid.Coprod β α) (y : Monoid.Coprod β α) : Monoid.Coprod β α :=
+  x * y
+noncomputable abbrev JAFreeProdPowOf {α β : Type} [Monoid α] [Monoid β] (x : Monoid.Coprod β α) (n : ℝ) : Monoid.Coprod β α :=
+  x ^ ⌊n⌋₊
+noncomputable abbrev JAFreeProdInlOf {α β : Type} [Monoid α] [Monoid β] (m : β) : Monoid.Coprod β α :=
+  (Monoid.Coprod.inl : β →* Monoid.Coprod β α) m
+noncomputable abbrev JAFreeProdInrOf {α β : Type} [Monoid α] [Monoid β] (n : α) : Monoid.Coprod β α :=
+  (Monoid.Coprod.inr : α →* Monoid.Coprod β α) n
+noncomputable abbrev JAFreeProdSwapOf {α β : Type} [Monoid α] [Monoid β] (x : Monoid.Coprod β α) : Monoid.Coprod α β :=
+  Monoid.Coprod.swap β α x
+noncomputable abbrev JAFreeProdFstOf {α β : Type} [Monoid α] [Monoid β] (x : Monoid.Coprod β α) : β :=
+  (Monoid.Coprod.fst : Monoid.Coprod β α →* β) x
+noncomputable abbrev JAFreeProdSndOf {α β : Type} [Monoid α] [Monoid β] (x : Monoid.Coprod β α) : α :=
+  (Monoid.Coprod.snd : Monoid.Coprod β α →* α) x
+abbrev JAFreeProdLiftDomFOf {α β γ : Type} [Monoid α] [Monoid β] [Monoid γ] (f : β → γ) : Prop :=
+  ∃ φ : β →* γ, ⇑φ = f
+abbrev JAFreeProdLiftDomGOf {α β γ : Type} [Monoid α] [Monoid β] [Monoid γ] (g : α → γ) : Prop :=
+  ∃ φ : α →* γ, ⇑φ = g
+open Classical in noncomputable abbrev JAFreeProdLiftOf {α β γ : Type} [Monoid α] [Monoid β] [Monoid γ] (x : Monoid.Coprod β α) (f : β → γ) (g : α → γ) : γ :=
+  if h : (∃ φ : β →* γ, ⇑φ = f) ∧ (∃ φ : α →* γ, ⇑φ = g) then Monoid.Coprod.lift h.1.choose h.2.choose x else 1
+noncomputable abbrev JAAddFreeProdAddOf {α β : Type} [AddMonoid α] [AddMonoid β] (x : AddMonoid.Coprod β α) (y : AddMonoid.Coprod β α) : AddMonoid.Coprod β α :=
+  x + y
+noncomputable abbrev JAAddFreeProdInlOf {α β : Type} [AddMonoid α] [AddMonoid β] (m : β) : AddMonoid.Coprod β α :=
+  (AddMonoid.Coprod.inl : β →+ AddMonoid.Coprod β α) m
+noncomputable abbrev JAAddFreeProdInrOf {α β : Type} [AddMonoid α] [AddMonoid β] (n : α) : AddMonoid.Coprod β α :=
+  (AddMonoid.Coprod.inr : α →+ AddMonoid.Coprod β α) n
+noncomputable abbrev JAAddFreeProdSwapOf {α β : Type} [AddMonoid α] [AddMonoid β] (x : AddMonoid.Coprod β α) : AddMonoid.Coprod α β :=
+  AddMonoid.Coprod.swap β α x
+noncomputable abbrev JAAddFreeProdFstOf {α β : Type} [AddMonoid α] [AddMonoid β] (x : AddMonoid.Coprod β α) : β :=
+  (AddMonoid.Coprod.fst : AddMonoid.Coprod β α →+ β) x
+noncomputable abbrev JAAddFreeProdSndOf {α β : Type} [AddMonoid α] [AddMonoid β] (x : AddMonoid.Coprod β α) : α :=
+  (AddMonoid.Coprod.snd : AddMonoid.Coprod β α →+ α) x
+abbrev JAAddFreeProdLiftDomFOf {α β γ : Type} [AddMonoid α] [AddMonoid β] [AddMonoid γ] (f : β → γ) : Prop :=
+  ∃ φ : β →+ γ, ⇑φ = f
+abbrev JAAddFreeProdLiftDomGOf {α β γ : Type} [AddMonoid α] [AddMonoid β] [AddMonoid γ] (g : α → γ) : Prop :=
+  ∃ φ : α →+ γ, ⇑φ = g
+open Classical in noncomputable abbrev JAAddFreeProdLiftOf {α β γ : Type} [AddMonoid α] [AddMonoid β] [AddMonoid γ] (x : AddMonoid.Coprod β α) (f : β → γ) (g : α → γ) : γ :=
+  if h : (∃ φ : β →+ γ, ⇑φ = f) ∧ (∃ φ : α →+ γ, ⇑φ = g) then AddMonoid.Coprod.lift h.1.choose h.2.choose x else 0
+abbrev JARealPlaceOf {α : Type} [Field α] (v : α → ℝ) : Prop :=
+  ∃ w : NumberField.InfinitePlace α, ⇑w = v ∧ w.IsReal
+abbrev JAComplexPlaceOf {α : Type} [Field α] (v : α → ℝ) : Prop :=
+  ∃ w : NumberField.InfinitePlace α, ⇑w = v ∧ w.IsComplex
+abbrev JAPlaceMultDomVOf {α : Type} [Field α] (v : α → ℝ) : Prop :=
+  ∃ φ : NumberField.InfinitePlace α, ⇑φ = v
+open Classical in noncomputable abbrev JAPlaceMultOf {α : Type} [Field α] (v : α → ℝ) : ℝ :=
+  if h : ∃ φ : NumberField.InfinitePlace α, ⇑φ = v then ((h.choose.mult : ℕ) : ℝ) else 0
+open Classical in noncomputable abbrev JAPlaceEmbeddingOf {α : Type} [Field α] (v : α → ℝ) : α → ℂ :=
+  if h : ∃ φ : NumberField.InfinitePlace α, ⇑φ = v then ⇑(h.choose.embedding) else fun _ => 0
+abbrev JAPlaceMkDomFOf {α : Type} [Field α] (f : α → ℂ) : Prop :=
+  ∃ φ : α →+* ℂ, ⇑φ = f
+open Classical in noncomputable abbrev JAPlaceMkOf {α : Type} [Field α] (f : α → ℂ) : α → ℝ :=
+  if h : ∃ φ : α →+* ℂ, ⇑φ = f then ⇑(NumberField.InfinitePlace.mk h.choose) else fun _ => 0
+abbrev JAPlaceComapDomVOf {α β : Type} [Field α] [Field β] (v : α → ℝ) : Prop :=
+  ∃ φ : NumberField.InfinitePlace α, ⇑φ = v
+abbrev JAPlaceComapDomFOf {α β : Type} [Field α] [Field β] (f : β → α) : Prop :=
+  ∃ φ : β →+* α, ⇑φ = f
+open Classical in noncomputable abbrev JAPlaceComapOf {α β : Type} [Field α] [Field β] (v : α → ℝ) (f : β → α) : β → ℝ :=
+  if h : (∃ φ : NumberField.InfinitePlace α, ⇑φ = v) ∧ (∃ φ : β →+* α, ⇑φ = f) then ⇑(h.1.choose.comap h.2.choose) else fun _ => 0
+abbrev JAPlaceUnramifiedOf {α β : Type} [Field α] [Field β] [Algebra β α] (v : α → ℝ) : Prop :=
+  ∃ w : NumberField.InfinitePlace α, ⇑w = v ∧ w.IsUnramified β
+abbrev JAPlaceRamifiedOf {α β : Type} [Field α] [Field β] [Algebra β α] (v : α → ℝ) : Prop :=
+  ∃ w : NumberField.InfinitePlace α, ⇑w = v ∧ w.IsRamified β
+abbrev JAPlaceLiesOverOf {α β : Type} [Field α] [Field β] [Algebra β α] (v : β → ℝ) (w : α → ℝ) : Prop :=
+  ∃ (w₀ : NumberField.InfinitePlace α) (v₀ : NumberField.InfinitePlace β), ⇑w₀ = w ∧ ⇑v₀ = v ∧ w₀.1.LiesOver v₀.1
+abbrev JAPlaceRamifiedOverDomVOf {α β : Type} [Field α] [Field β] [Algebra β α] (v : β → ℝ) : Prop :=
+  ∃ φ : NumberField.InfinitePlace β, ⇑φ = v
+open Classical in noncomputable abbrev JAPlaceRamifiedOverOf {α β : Type} [Field α] [Field β] [Algebra β α] (v : β → ℝ) : Set (α → ℝ) :=
+  if h : ∃ φ : NumberField.InfinitePlace β, ⇑φ = v then {w | ∃ w₀ : NumberField.InfinitePlace α, ⇑w₀ = w ∧ w₀ ∈ NumberField.InfinitePlace.ramifiedPlacesOver α h.choose} else ∅
+noncomputable abbrev JARingOfIntegersOf {α : Type} [Field α]  : Set α :=
+  {x : α | IsIntegral ℤ x}
+noncomputable abbrev JAUnitTorsionOf {α : Type} [Field α]  : Set α :=
+  {x : α | ∃ u ∈ NumberField.Units.torsion α, ((u : NumberField.RingOfIntegers α) : α) = x}
+abbrev JAIsIntegerOf {α : Type} [Field α] [NumberField α] (x : α) : Prop :=
+  ∃ y : NumberField.RingOfIntegers α, (y : α) = x
+open Classical in noncomputable abbrev JAIndexExponentOf {α : Type} [Field α] [NumberField α] (x : α) : ℝ :=
+  if h : ∃ y : NumberField.RingOfIntegers α, (y : α) = x then ((RingOfIntegers.exponent h.choose : ℕ) : ℝ) else 0
+/-- The units of the ring of integers with the values `u_0, …, u_{r-1}`, where `r` is the rank of the unit group. -/
+abbrev JAIsUnitFamily {α : Type} [Field α] [NumberField α] (u : ℝ → α) (w : Fin (NumberField.Units.rank α) → (NumberField.RingOfIntegers α)ˣ) : Prop :=
+  ∀ i, ((w i : NumberField.RingOfIntegers α) : α) = u ((i : ℕ) : ℝ)
+abbrev JAIsUnitFamOf {α : Type} [Field α] [NumberField α] (u : ℝ → α) : Prop :=
+  ∃ w, JAIsUnitFamily u w
+abbrev JAUnitsMaxRankOf {α : Type} [Field α] [NumberField α] (u : ℝ → α) : Prop :=
+  ∃ w, JAIsUnitFamily u w ∧ NumberField.Units.IsMaxRank w
+open Classical in noncomputable abbrev JAUnitsRegulatorOf {α : Type} [Field α] [NumberField α] (u : ℝ → α) : ℝ :=
+  if h : ∃ w, JAIsUnitFamily u w then NumberField.Units.regOfFamily h.choose else 0
+noncomputable instance JAMixedSpaceRing (α : Type) [Field α] : CommRing (NumberField.mixedEmbedding.mixedSpace α) := inferInstance
+noncomputable abbrev JAMixedEmbeddingOf {α : Type} [Field α] (x : α) : NumberField.mixedEmbedding.mixedSpace α :=
+  NumberField.mixedEmbedding α x
+noncomputable abbrev JAMixedNormOf {α : Type} [Field α] [NumberField α] (x : NumberField.mixedEmbedding.mixedSpace α) : ℝ :=
+  NumberField.mixedEmbedding.norm x
+open Classical in noncomputable abbrev JAMixedNormAtOf {α : Type} [Field α] (x : NumberField.mixedEmbedding.mixedSpace α) (v : α → ℝ) : ℝ :=
+  if h : ∃ φ : NumberField.InfinitePlace α, ⇑φ = v then NumberField.mixedEmbedding.normAtPlace h.choose x else 0
+noncomputable abbrev JAMixedSumOf {α : Type} [Field α] [NumberField α] (x : NumberField.mixedEmbedding.mixedSpace α) : ℝ :=
+  NumberField.mixedEmbedding.convexBodySumFun x
+noncomputable abbrev JAMixedSumBodyOf {α : Type} [Field α] [NumberField α] (B : ℝ) : Set (NumberField.mixedEmbedding.mixedSpace α) :=
+  NumberField.mixedEmbedding.convexBodySum α B
+noncomputable abbrev JAMixedPlusOf {α : Type} [Field α] (A : Set (NumberField.mixedEmbedding.mixedSpace α)) : Set (NumberField.mixedEmbedding.mixedSpace α) :=
+  NumberField.mixedEmbedding.plusPart A
+noncomputable abbrev JAFundConeOf {α : Type} [Field α] [NumberField α]  : Set (NumberField.mixedEmbedding.mixedSpace α) :=
+  NumberField.mixedEmbedding.fundamentalCone α
+noncomputable abbrev JAFundConeIntegersOf {α : Type} [Field α] [NumberField α]  : Set (NumberField.mixedEmbedding.mixedSpace α) :=
+  NumberField.mixedEmbedding.fundamentalCone.integerSet α
+noncomputable abbrev JAFundConeNormLeOneOf {α : Type} [Field α] [NumberField α]  : Set (NumberField.mixedEmbedding.mixedSpace α) :=
+  NumberField.mixedEmbedding.fundamentalCone.normLeOne α
+abbrev JAInFundConeIntegersOf {α : Type} [Field α] [NumberField α] (x : NumberField.mixedEmbedding.mixedSpace α) : Prop :=
+  x ∈ NumberField.mixedEmbedding.fundamentalCone.integerSet α
+open Classical in noncomputable abbrev JAFundConePreimageOf {α : Type} [Field α] [NumberField α] (x : NumberField.mixedEmbedding.mixedSpace α) : α :=
+  if h : x ∈ NumberField.mixedEmbedding.fundamentalCone.integerSet α then ((NumberField.mixedEmbedding.fundamentalCone.preimageOfMemIntegerSet ⟨x, h⟩ : NumberField.RingOfIntegers α) : α) else 0
+abbrev JAIsNonzeroPrimeOf {α : Type} [CommRing α] [IsDedekindDomain α] (p : Set α) : Prop :=
+  ∃ v : IsDedekindDomain.HeightOneSpectrum α, (v.asIdeal : Set α) = p
+abbrev JAIsNonzeroPrimeBelowOf {α β : Type} [CommRing β] [IsDedekindDomain β] [Field α] [Algebra β α] [IsFractionRing β α] (p : Set β) : Prop :=
+  ∃ v : IsDedekindDomain.HeightOneSpectrum β, (v.asIdeal : Set β) = p
+abbrev JADedekindNonzeroOf {α : Type} [CommRing α] [IsDedekindDomain α] (x : α) : Prop :=
+  x ≠ 0
+open Classical in noncomputable abbrev JAPrimeOrderOf {α : Type} [CommRing α] [IsDedekindDomain α] (x : α) (p : Set α) : ℝ :=
+  if h : ∃ v : IsDedekindDomain.HeightOneSpectrum α, (v.asIdeal : Set α) = p then ((-(WithZero.log (h.choose.intValuation x)) : ℤ) : ℝ) else 0
+abbrev JASpansNonzeroOf {α : Type} [CommRing α] [IsDedekindDomain α] (I : Set α) : Prop :=
+  Ideal.span I ≠ ⊥
+open Classical in noncomputable abbrev JAPrimePowerOf {α : Type} [CommRing α] [IsDedekindDomain α] (I : Set α) (p : Set α) : Set α :=
+  if h : ∃ v : IsDedekindDomain.HeightOneSpectrum α, (v.asIdeal : Set α) = p then (h.choose.maxPowDividing (Ideal.span I) : Set α) else ∅
+abbrev JAIsFracIdealOf {α β : Type} [CommRing β] [IsDedekindDomain β] [Field α] [Algebra β α] [IsFractionRing β α] (I : Set α) : Prop :=
+  ∃ J : FractionalIdeal (nonZeroDivisors β) α, J ≠ 0 ∧ ((J : Submodule β α) : Set α) = I
+open Classical in noncomputable abbrev JAFracCountOf {α β : Type} [CommRing β] [IsDedekindDomain β] [Field α] [Algebra β α] [IsFractionRing β α] (p : Set β) (I : Set α) : ℝ :=
+  if h : (∃ v : IsDedekindDomain.HeightOneSpectrum β, (v.asIdeal : Set β) = p) ∧ ∃ J : FractionalIdeal (nonZeroDivisors β) α, J ≠ 0 ∧ ((J : Submodule β α) : Set α) = I then ((FractionalIdeal.count α h.1.choose h.2.choose : ℤ) : ℝ) else 0
+abbrev JARatFuncNonzeroOf {α : Type} [Field α] (f : RatFunc α) : Prop :=
+  f ≠ 0
+noncomputable abbrev JARatFuncInftyOf {α : Type} [Field α] (f : RatFunc α) : ℝ :=
+  letI := Classical.decEq (RatFunc α)
+  ((-(WithZero.log (RatFunc.inftyValuation α f)) : ℤ) : ℝ)
+noncomputable abbrev JAContFracOfOf {α : Type} [Field α] [LinearOrder α] [IsStrictOrderedRing α] [Archimedean α] (x : α) : GenContFract α :=
+  letI := Archimedean.floorRing α
+  GenContFract.of x
+abbrev JAContFracDefinedOf {α : Type} [Field α] (g : GenContFract α) (n : ℝ) : Prop :=
+  ∃ k : ℕ, (k : ℝ) = n ∧ g.dens k ≠ 0
+noncomputable abbrev JAContFracConvOf {α : Type} [Field α] (g : GenContFract α) (n : ℝ) : α :=
+  g.convs ⌊n⌋₊
+noncomputable abbrev JAContFracNumOf {α : Type} [Field α] (g : GenContFract α) (n : ℝ) : α :=
+  g.nums ⌊n⌋₊
+noncomputable abbrev JAContFracDenOf {α : Type} [Field α] (g : GenContFract α) (n : ℝ) : α :=
+  g.dens ⌊n⌋₊
+abbrev JAContFracTerminatedOf {α : Type} [Field α] (n : ℝ) (g : GenContFract α) : Prop :=
+  ∃ k : ℕ, (k : ℝ) = n ∧ g.TerminatedAt k
+abbrev JAContFracHasDenOf {α : Type} [Field α] (g : GenContFract α) (n : ℝ) : Prop :=
+  ∃ (k : ℕ) (b : α), (k : ℝ) = n ∧ g.partDens.get? k = some b
+noncomputable abbrev JAContFracPartDenOf {α : Type} [Field α] (g : GenContFract α) (n : ℝ) : α :=
+  (g.partDens.get? ⌊n⌋₊).getD 0
+noncomputable instance JALaurentRing (α : Type) [CommRing α] : CommRing (LaurentPolynomial α) := inferInstance
+noncomputable abbrev JALaurentCoeffOf {α : Type} [CommRing α] (f : LaurentPolynomial α) (n : ℝ) : α :=
+  f.coeff ⌊n⌋
+noncomputable abbrev JALaurentTOf {α : Type} [CommRing α] (n : ℝ) : LaurentPolynomial α :=
+  LaurentPolynomial.T ⌊n⌋
+noncomputable abbrev JALaurentCOf {α : Type} [CommRing α] (r : α) : LaurentPolynomial α :=
+  LaurentPolynomial.C r
+noncomputable abbrev JALaurentCoefficientOf {α : Type} [CommRing α] (f : LaurentPolynomial α) (n : ℝ) : α :=
+  f.coeff ⌊n⌋
+noncomputable abbrev JALaurentOfPolyOf {α : Type} [CommRing α] (p : Polynomial α) : LaurentPolynomial α :=
+  Polynomial.toLaurent p
+abbrev JALaurentUnitOf {α β : Type} [CommRing α] [CommRing β] [Algebra α β] (u : β) : Prop :=
+  IsUnit u
+open Classical in noncomputable abbrev JALaurentEvalOf {α β : Type} [CommRing α] [CommRing β] [Algebra α β] (f : LaurentPolynomial α) (u : β) : β :=
+  if h : IsUnit u then LaurentPolynomial.smeval f h.unit else 0
+abbrev JALaurentUnitSelfOf {α : Type} [CommRing α] (u : α) : Prop :=
+  IsUnit u
+open Classical in noncomputable abbrev JALaurentEvalSelfOf {α : Type} [CommRing α] (f : LaurentPolynomial α) (u : α) : α :=
+  if h : IsUnit u then LaurentPolynomial.smeval f h.unit else 0
+abbrev JALaurentNonzeroOf {α : Type} [CommRing α] (f : LaurentPolynomial α) : Prop :=
+  f ≠ 0
+noncomputable abbrev JALaurentDegreeOf {α : Type} [CommRing α] (f : LaurentPolynomial α) : ℝ :=
+  ((f.degree.unbotD 0 : ℤ) : ℝ)
+noncomputable instance JAQuaternionRing (α : Type) [CommRing α] : Ring (Quaternion α) := inferInstance
+noncomputable abbrev JAQuatCoeOf {α : Type} [CommRing α] (r : α) : Quaternion α :=
+  (Quaternion.coe r)
+noncomputable abbrev JAQuatNormSqOf {α : Type} [CommRing α] (x : Quaternion α) : α :=
+  Quaternion.normSq x
+noncomputable abbrev JAQuatImOf {α : Type} [CommRing α] (x : Quaternion α) : Quaternion α :=
+  Quaternion.im x
+noncomputable abbrev JAQuatReOf {α : Type} [CommRing α] (x : Quaternion α) : α :=
+  x.re
+noncomputable abbrev JAQuatConjOf {α : Type} [CommRing α] (x : Quaternion α) : Quaternion α :=
+  star x
+noncomputable abbrev JATrivExtAddOf {α β : Type} [AddCommGroup α] [CommRing β] (x : TrivSqZeroExt β α) (y : TrivSqZeroExt β α) : TrivSqZeroExt β α :=
+  x + y
+noncomputable abbrev JATrivExtSubOf {α β : Type} [AddCommGroup α] [CommRing β] (x : TrivSqZeroExt β α) (y : TrivSqZeroExt β α) : TrivSqZeroExt β α :=
+  x - y
+noncomputable abbrev JATrivExtMulOf {α β : Type} [AddCommGroup α] [CommRing β] [Module β α] (x : TrivSqZeroExt β α) (y : TrivSqZeroExt β α) : TrivSqZeroExt β α :=
+  letI : Module βᵐᵒᵖ α := Module.compHom α ((RingHom.id β).fromOpposite fun _ _ => mul_comm _ _)
+  x * y
+noncomputable abbrev JATrivExtFstOf {α β : Type} [AddCommGroup α] [CommRing β] (x : TrivSqZeroExt β α) : β :=
+  x.fst
+noncomputable abbrev JATrivExtSndOf {α β : Type} [AddCommGroup α] [CommRing β] (x : TrivSqZeroExt β α) : α :=
+  x.snd
+noncomputable abbrev JATrivExtInlOf {α β : Type} [AddCommGroup α] [CommRing β] (r : β) : TrivSqZeroExt β α :=
+  TrivSqZeroExt.inl r
+noncomputable abbrev JATrivExtInrOf {α β : Type} [AddCommGroup α] [CommRing β] (m : α) : TrivSqZeroExt β α :=
+  TrivSqZeroExt.inr m
+noncomputable abbrev JARelDiffAddOf {α β : Type} [CommRing α] [CommRing β] [Algebra β α] (x : KaehlerDifferential β α) (y : KaehlerDifferential β α) : KaehlerDifferential β α :=
+  x + y
+noncomputable abbrev JARelDiffSubOf {α β : Type} [CommRing α] [CommRing β] [Algebra β α] (x : KaehlerDifferential β α) (y : KaehlerDifferential β α) : KaehlerDifferential β α :=
+  x - y
+noncomputable abbrev JARelDiffNegOf {α β : Type} [CommRing α] [CommRing β] [Algebra β α] (x : KaehlerDifferential β α) : KaehlerDifferential β α :=
+  -x
+noncomputable abbrev JAUnivDerivOf {α β : Type} [CommRing α] [CommRing β] [Algebra β α] (x : α) : KaehlerDifferential β α :=
+  KaehlerDifferential.D β α x
+abbrev JADerivLiftDomDOf {α β γ : Type} [CommRing α] [CommRing β] [Algebra β α] [AddCommGroup γ] [Module β γ] [Module α γ] [IsScalarTower β α γ] (d : α → γ) : Prop :=
+  ∃ φ : Derivation β α γ, ⇑φ = d
+open Classical in noncomputable abbrev JADerivLiftOf {α β γ : Type} [CommRing α] [CommRing β] [Algebra β α] [AddCommGroup γ] [Module β γ] [Module α γ] [IsScalarTower β α γ] (w : KaehlerDifferential β α) (d : α → γ) : γ :=
+  if h : ∃ φ : Derivation β α γ, ⇑φ = d then (h.choose.liftKaehlerDifferential) w else 0
+abbrev JAProjMkOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (v : α) (p : Projectivization β α) : Prop :=
+  ∃ h : v ≠ 0, p = Projectivization.mk β v h
+noncomputable abbrev JAProjLineOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (p : Projectivization β α) : Set α :=
+  (p.submodule : Set α)
+noncomputable instance JAFreeAbGroup (α : Type) : AddCommGroup (FreeAbelianGroup α) := inferInstance
+noncomputable abbrev JAFreeAbOfOf {α : Type} (x : α) : FreeAbelianGroup α :=
+  FreeAbelianGroup.of x
+noncomputable abbrev JAFreeAbLiftOf {α β : Type} [AddCommGroup β] (c : FreeAbelianGroup α) (f : α → β) : β :=
+  FreeAbelianGroup.lift f c
+open Classical in noncomputable abbrev JAFreeAbSupportOf {α : Type} (c : FreeAbelianGroup α) : Set α :=
+  (c.support : Set α)
+noncomputable abbrev JAFreeAbCoeffOf {α : Type} (c : FreeAbelianGroup α) (x : α) : ℝ :=
+  ((FreeAbelianGroup.coeff x c : ℤ) : ℝ)
+noncomputable instance JAFreeAddGrp (α : Type) : AddGroup (FreeAddGroup α) := inferInstance
+noncomputable abbrev JAFreeAddOfOf {α : Type} (x : α) : FreeAddGroup α :=
+  FreeAddGroup.of x
+noncomputable abbrev JAFreeAddLiftOf {α β : Type} [AddGroup β] (c : FreeAddGroup α) (f : α → β) : β :=
+  FreeAddGroup.lift f c
+noncomputable abbrev JAFreeAddMapOf {α β : Type} (c : FreeAddGroup α) (f : α → β) : FreeAddGroup β :=
+  FreeAddGroup.map f c
+noncomputable instance JAFreeCRing (α : Type) : CommRing (FreeCommRing α) := inferInstance
+noncomputable abbrev JAFreeCROfOf {α : Type} (x : α) : FreeCommRing α :=
+  FreeCommRing.of x
+noncomputable abbrev JAFreeCRLiftOf {α β : Type} [CommRing β] (p : FreeCommRing α) (f : α → β) : β :=
+  FreeCommRing.lift f p
+abbrev JAFreeCRSupportedOf {α : Type} (A : Set α) (p : FreeCommRing α) : Prop :=
+  p.IsSupported A
+noncomputable abbrev JAArchClassOf {α : Type} [AddCommGroup α] [LinearOrder α] [IsOrderedAddMonoid α] (a : α) : Set α :=
+  {b : α | ArchimedeanClass.mk b = ArchimedeanClass.mk a}
+noncomputable abbrev JAMulArchClassOf {α : Type} [CommGroup α] [LinearOrder α] [IsOrderedCommGroupOf α] (a : α) : Set α :=
+  {b : α | MulArchimedeanClass.mk b = MulArchimedeanClass.mk a}
+noncomputable abbrev JAAssocClassOf {α : Type} [Monoid α] (a : α) : Set α :=
+  {b : α | Associates.mk b = Associates.mk a}
+noncomputable abbrev JAConjByOf {α : Type} [Group α] (h : α) (g : α) : α :=
+  MulAut.conj g h
+noncomputable abbrev JAAddConjByOf {α : Type} [AddGroup α] (h : α) (g : α) : α :=
+  g + h + -g
+abbrev JAIsConOf {α : Type} [Monoid α] (r : α → α → Prop) : Prop :=
+  ∃ c : Con α, ∀ x y, c x y ↔ r x y
+abbrev JAKerConDomFOf {α β : Type} [Monoid α] [Monoid β] (f : α → β) : Prop :=
+  ∃ φ : α →* β, ⇑φ = f
+open Classical in noncomputable abbrev JAKerConOf {α β : Type} [Monoid α] [Monoid β] (f : α → β) : α → α → Prop :=
+  if h : ∃ φ : α →* β, ⇑φ = f then fun x y => Con.ker h.choose x y else fun _ _ => True
+abbrev JACongOnConOf {α β : Type} [Monoid α] [Monoid β] (r : β → β → Prop) : Prop :=
+  ∃ c : Con β, ∀ x y, c x y ↔ r x y
+noncomputable abbrev JAComapConOf {α β : Type} [Monoid α] [Monoid β] (r : β → β → Prop) (f : α → β) : α → α → Prop :=
+  fun x y => r (f x) (f y)
+noncomputable abbrev JAGenConOf {α : Type} [Monoid α] (r : α → α → Prop) : α → α → Prop :=
+  fun x y => conGen r x y
+abbrev JAIsAddConOf {α : Type} [AddMonoid α] (r : α → α → Prop) : Prop :=
+  ∃ c : AddCon α, ∀ x y, c x y ↔ r x y
+abbrev JAKerAddConDomFOf {α β : Type} [AddMonoid α] [AddMonoid β] (f : α → β) : Prop :=
+  ∃ φ : α →+ β, ⇑φ = f
+open Classical in noncomputable abbrev JAKerAddConOf {α β : Type} [AddMonoid α] [AddMonoid β] (f : α → β) : α → α → Prop :=
+  if h : ∃ φ : α →+ β, ⇑φ = f then fun x y => AddCon.ker h.choose x y else fun _ _ => True
+abbrev JACongOnAddConOf {α β : Type} [AddMonoid α] [AddMonoid β] (r : β → β → Prop) : Prop :=
+  ∃ c : AddCon β, ∀ x y, c x y ↔ r x y
+noncomputable abbrev JAComapAddConOf {α β : Type} [AddMonoid α] [AddMonoid β] (r : β → β → Prop) (f : α → β) : α → α → Prop :=
+  fun x y => r (f x) (f y)
+noncomputable abbrev JAGenAddConOf {α : Type} [AddMonoid α] (r : α → α → Prop) : α → α → Prop :=
+  fun x y => addConGen r x y
+abbrev JAIsRingConOf {α : Type} [Ring α] (r : α → α → Prop) : Prop :=
+  ∃ c : RingCon α, ∀ x y, c x y ↔ r x y
+abbrev JAKerRingConDomFOf {α β : Type} [Ring α] [Ring β] (f : α → β) : Prop :=
+  ∃ φ : α →+* β, ⇑φ = f
+open Classical in noncomputable abbrev JAKerRingConOf {α β : Type} [Ring α] [Ring β] (f : α → β) : α → α → Prop :=
+  if h : ∃ φ : α →+* β, ⇑φ = f then fun x y => RingCon.ker h.choose x y else fun _ _ => True
+abbrev JACongOnRingConOf {α β : Type} [Ring α] [Ring β] (r : β → β → Prop) : Prop :=
+  ∃ c : RingCon β, ∀ x y, c x y ↔ r x y
+noncomputable abbrev JAComapRingConOf {α β : Type} [Ring α] [Ring β] (r : β → β → Prop) (f : α → β) : α → α → Prop :=
+  fun x y => r (f x) (f y)
+noncomputable abbrev JAGenRingConOf {α : Type} [Ring α] (r : α → α → Prop) : α → α → Prop :=
+  fun x y => ringConGen r x y
+noncomputable abbrev JALetterWordOf {α : Type} (x : α) : List α :=
+  FreeMonoid.toList (FreeMonoid.of x)
+noncomputable abbrev JAWordProdOf {α β : Type} [Monoid β] (w : List α) (f : α → β) : β :=
+  FreeMonoid.lift f (FreeMonoid.ofList w)
+noncomputable abbrev JAWordSumOf {α β : Type} [AddMonoid β] (w : List α) (f : α → β) : β :=
+  FreeAddMonoid.lift f (FreeAddMonoid.ofList w)
+abbrev JAIsRepOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Prop :=
+  QAIsRep γ r
+/-- The representation with these values, as an object of the category of representations. -/
+noncomputable abbrev JArep (K : Type) {G V : Type} [Group G] [CommRing K] [AddCommGroup V] [Module K V] (r : G → V → V) : Rep K G :=
+  Rep.of (QArep K r)
+noncomputable abbrev JACrossedHomOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Set (α → β) :=
+  {c | ∃ d ∈ groupCohomology.cocycles₁ (JArep γ r), ∀ g, d g = c g}
+noncomputable abbrev JAPrincipalCrossedHomOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Set (α → β) :=
+  {c | ∃ d ∈ groupCohomology.coboundaries₁ (JArep γ r), ∀ g, d g = c g}
+abbrev JATwoCocycleOf {α β γ : Type} [Pairs γ γ α] [Group γ] [AddCommGroup β] (r : γ → β → β) (c : α → β) : Prop :=
+  QAIsRep ℤ r ∧ ∃ d ∈ groupCohomology.cocycles₂ (JArep ℤ r), ∀ g h, d (g, h) = c (pairOf g h)
+abbrev JATwoCoboundaryOf {α β γ : Type} [Pairs γ γ α] [Group γ] [AddCommGroup β] (r : γ → β → β) (c : α → β) : Prop :=
+  QAIsRep ℤ r ∧ ∃ d ∈ groupCohomology.coboundaries₂ (JArep ℤ r), ∀ g h, d (g, h) = c (pairOf g h)
+noncomputable abbrev JADZeroOneOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (v : β) (r : α → β → β) : α → β :=
+  fun g => (groupCohomology.d₀₁ (JArep γ r)).hom v g
+abbrev JACohomologousOneOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) (d : α → β) (c : α → β) : Prop :=
+  QAIsRep γ r ∧ ∃ (hc : c ∈ groupCohomology.cocycles₁ (JArep γ r)) (hd : d ∈ groupCohomology.cocycles₁ (JArep γ r)), (groupCohomology.H1π (JArep γ r)).hom ⟨c, hc⟩ = (groupCohomology.H1π (JArep γ r)).hom ⟨d, hd⟩
+abbrev JACohomVanishOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (n : ℝ) (r : α → β → β) : Prop :=
+  QAIsRep γ r ∧ ∃ k : ℕ, (k : ℝ) = n ∧ Subsingleton (groupCohomology (JArep γ r) k)
+abbrev JAHomolVanishOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (n : ℝ) (r : α → β → β) : Prop :=
+  QAIsRep γ r ∧ ∃ k : ℕ, (k : ℝ) = n ∧ Subsingleton (groupHomology (JArep γ r) k)
+noncomputable abbrev JAOneCyclesOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Set (α →₀ β) :=
+  {c : α →₀ β | c ∈ groupHomology.cycles₁ (JArep γ r)}
+noncomputable abbrev JAOneBoundariesOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (r : α → β → β) : Set (α →₀ β) :=
+  {c : α →₀ β | c ∈ groupHomology.boundaries₁ (JArep γ r)}
+noncomputable abbrev JADOneZeroOf {α β γ : Type} [Group α] [CommRing γ] [AddCommGroup β] [Module γ β] (c : α →₀ β) (r : α → β → β) : β :=
+  (groupHomology.d₁₀ (JArep γ r)).hom c
+/-- JC: the matroids whose elements are in a type (Mathlib `Matroid α`: a ground set `M.E`, a set of elements of `α`, finite or
+infinite, and the bases, with the exchange and the maximality axiom). -/
+abbrev JCMatroidOf (α : Type) : Type := Matroid α
+abbrev JCMatroidOnOf {α : Type} (s : Set α) (M : JCMatroidOf α) : Prop := M.E = s
+abbrev JCMatroidSubOf {α : Type} (s : Set α) (M : JCMatroidOf α) : Prop := s ⊆ M.E
+open Classical in
+noncomputable abbrev JCMatroidGroundOf {α : Type} (M : JCMatroidOf α) : Set α := M.E
+abbrev JCMatroidIndepOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.Indep M s
+abbrev JCMatroidDepOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.Dep M s
+abbrev JCMatroidBaseOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.IsBase M s
+abbrev JCMatroidSpanningOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.Spanning M s
+abbrev JCMatroidCoindepOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.Coindep M s
+abbrev JCMatroidRkFiniteOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.IsRkFinite M s
+abbrev JCMatroidCircuitOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.IsCircuit M s
+abbrev JCMatroidCocircuitOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.IsCocircuit M s
+abbrev JCMatroidFlatOf {α : Type} (M : JCMatroidOf α) (s : Set α) : Prop := Matroid.IsFlat M s
+abbrev JCMatroidLoopOf {α : Type} (M : JCMatroidOf α) (e : α) : Prop := Matroid.IsLoop M e
+abbrev JCMatroidNonloopOf {α : Type} (M : JCMatroidOf α) (e : α) : Prop := Matroid.IsNonloop M e
+abbrev JCMatroidColoopOf {α : Type} (M : JCMatroidOf α) (e : α) : Prop := Matroid.IsColoop M e
+abbrev JCMatroidBasisOf {α : Type} (Z : Set α) (M : JCMatroidOf α) (I : Set α) : Prop := M.IsBasis I Z
+abbrev JCMatroidFiniteOf {α : Type} (M : JCMatroidOf α) : Prop := Matroid.Finite M
+abbrev JCMatroidNonemptyOf {α : Type} (M : JCMatroidOf α) : Prop := Matroid.Nonempty M
+abbrev JCMatroidRankFiniteOf {α : Type} (M : JCMatroidOf α) : Prop := Matroid.RankFinite M
+abbrev JCMatroidRankInfiniteOf {α : Type} (M : JCMatroidOf α) : Prop := Matroid.RankInfinite M
+abbrev JCMatroidRankPosOf {α : Type} (M : JCMatroidOf α) : Prop := Matroid.RankPos M
+abbrev JCMatroidFinitaryOf {α : Type} (M : JCMatroidOf α) : Prop := Matroid.Finitary M
+abbrev JCMatroidLooplessOf {α : Type} (M : JCMatroidOf α) : Prop := Matroid.Loopless M
+abbrev JCMatroidInvariantCardinalRankOf {α : Type} (M : JCMatroidOf α) : Prop := Matroid.InvariantCardinalRank M
+abbrev JCMatroidRestrictionOf {α : Type} (M : JCMatroidOf α) (N : JCMatroidOf α) : Prop := Matroid.IsRestriction N M
+abbrev JCMatroidStrictRestrictionOf {α : Type} (M : JCMatroidOf α) (N : JCMatroidOf α) : Prop := Matroid.IsStrictRestriction N M
+abbrev JCMatroidMinorOf {α : Type} (M : JCMatroidOf α) (N : JCMatroidOf α) : Prop := Matroid.IsMinor N M
+abbrev JCMatroidStrictMinorOf {α : Type} (M : JCMatroidOf α) (N : JCMatroidOf α) : Prop := Matroid.IsStrictMinor N M
+open Classical in
+noncomputable abbrev JCMatroidClosureOf {α : Type} (s : Set α) (M : JCMatroidOf α) : Set α := M.closure s
+open Classical in
+noncomputable abbrev JCMatroidERkOf {α : Type} (s : Set α) (M : JCMatroidOf α) : ℕ∞ := M.eRk s
+open Classical in
+noncomputable abbrev JCMatroidERankOf {α : Type} (M : JCMatroidOf α) : ℕ∞ := M.eRank
+open Classical in
+noncomputable abbrev JCMatroidCRkOf {α : Type} (s : Set α) (M : JCMatroidOf α) : QCCardinalOf ℝ := Matroid.cRk M s
+open Classical in
+noncomputable abbrev JCMatroidCRankOf {α : Type} (M : JCMatroidOf α) : QCCardinalOf ℝ := Matroid.cRank M
+open Classical in
+noncomputable abbrev JCMatroidLoopsOf {α : Type} (M : JCMatroidOf α) : Set α := M.loops
+open Classical in
+noncomputable abbrev JCMatroidColoopsOf {α : Type} (M : JCMatroidOf α) : Set α := M.coloops
+open Classical in
+noncomputable abbrev JCMatroidDualOf {α : Type} (M : JCMatroidOf α) : JCMatroidOf α := Matroid.dual M
+open Classical in
+noncomputable abbrev JCMatroidContractOf {α : Type} (M : JCMatroidOf α) (s : Set α) : JCMatroidOf α := Matroid.contract M s
+open Classical in
+noncomputable abbrev JCMatroidDeleteOf {α : Type} (M : JCMatroidOf α) (s : Set α) : JCMatroidOf α := Matroid.delete M s
+open Classical in
+noncomputable abbrev JCMatroidRestrictOf {α : Type} (M : JCMatroidOf α) (s : Set α) : JCMatroidOf α := Matroid.restrict M s
+open Classical in
+noncomputable abbrev JCMatroidRemoveLoopsOf {α : Type} (M : JCMatroidOf α) : JCMatroidOf α := Matroid.removeLoops M
+open Classical in
+noncomputable abbrev JCMatroidLoopyOnOf {α : Type} (s : Set α) : JCMatroidOf α := Matroid.loopyOn s
+open Classical in
+noncomputable abbrev JCMatroidFreeOnOf {α : Type} (s : Set α) : JCMatroidOf α := Matroid.freeOn s
+open Classical in
+noncomputable abbrev JCMatroidEmptyOnOf {α : Type} (_s : Set α) : JCMatroidOf α := Matroid.emptyOn α
+open Classical in
+noncomputable abbrev JCMatroidUniqueBaseOnOf {α : Type} (s : Set α) (t : Set α) : JCMatroidOf α := Matroid.uniqueBaseOn t s
+abbrev JCMatroidInjOnOf {α β : Type} (M : JCMatroidOf α) (f : α → β) : Prop := Set.InjOn f M.E
+open Classical in
+noncomputable abbrev JCMatroidMapOf {α β : Type} (M : JCMatroidOf α) (f : α → β) : JCMatroidOf β := if h : Set.InjOn f M.E then M.map f h else Matroid.emptyOn β
+open Classical in
+noncomputable abbrev JCMatroidComapOf {α β : Type} (N : JCMatroidOf β) (f : α → β) : JCMatroidOf α := N.comap f
+abbrev JCMatroidFundDomOf {α : Type} (e : α) (s : Set α) (M : JCMatroidOf α) : Prop := M.Indep s ∧ e ∈ M.closure s ∧ e ∉ s
+open Classical in
+noncomputable abbrev JCMatroidFundCircuitOf {α : Type} (e : α) (s : Set α) (M : JCMatroidOf α) : Set α := M.fundCircuit e s
+abbrev JCWholeSetOf {α : Type} (s : Set α) : Prop := s = Set.univ
+open Classical in
+noncomputable abbrev JCAlgebraicMatroidOf {α R : Type} [Field R] [Field α] [Algebra R α] (_s : Set α) (_r : Set R) : JCMatroidOf α := if h : FaithfulSMul R α then haveI := h; AlgebraicIndependent.matroid R α else Matroid.emptyOn α
+/-- JC: the multigraphs with vertices in a type and edges in another (Mathlib `Graph α β`: a set of vertices, a set of edges, and for
+each edge its two ends, which may be equal; parallel edges are allowed). -/
+abbrev JCGraphOf (α β : Type) : Type := Graph α β
+abbrev JCGraphOnOf {α β : Type} (s : Set α) (G : JCGraphOf α β) : Prop := G.vertexSet = s
+abbrev JCGraphEdgesInOf {α β : Type} (t : Set β) (G : JCGraphOf α β) : Prop := G.edgeSet ⊆ t
+open Classical in
+noncomputable abbrev JCGraphVerticesOf {α β : Type} (G : JCGraphOf α β) : Set α := G.vertexSet
+open Classical in
+noncomputable abbrev JCGraphEdgesOf {α β : Type} (G : JCGraphOf α β) : Set β := G.edgeSet
+abbrev JCGraphAdjOf {α β : Type} (x : α) (G : JCGraphOf α β) (z : α) : Prop := G.Adj z x
+abbrev JCGraphLoopAtOf {α β : Type} (x : α) (G : JCGraphOf α β) (e : β) : Prop := G.IsLoopAt e x
+abbrev JCGraphNonloopAtOf {α β : Type} (x : α) (G : JCGraphOf α β) (e : β) : Prop := G.IsNonloopAt e x
+abbrev JCGraphLooplessOf {α β : Type} (G : JCGraphOf α β) : Prop := G.Loopless
+abbrev JCGraphCompatibleOf {α β : Type} (H : JCGraphOf α β) (G : JCGraphOf α β) : Prop := G.Compatible H
+abbrev JCGraphSubgraphOfOf {α β : Type} (G : JCGraphOf α β) (H : JCGraphOf α β) : Prop := Graph.IsSubgraph H G
+abbrev JCGraphSpanningOfOf {α β : Type} (G : JCGraphOf α β) (H : JCGraphOf α β) : Prop := Graph.IsSpanningSubgraph H G
+abbrev JCGraphInducedOfOf {α β : Type} (G : JCGraphOf α β) (H : JCGraphOf α β) : Prop := Graph.IsInducedSubgraph H G
+abbrev JCGraphClosedOfOf {α β : Type} (G : JCGraphOf α β) (H : JCGraphOf α β) : Prop := Graph.IsClosedSubgraph H G
+open Classical in
+noncomputable abbrev JCGraphRestrictOf {α β : Type} (G : JCGraphOf α β) (t : Set β) : JCGraphOf α β := G.restrict t
+open Classical in
+noncomputable abbrev JCGraphDeleteEdgesOf {α β : Type} (G : JCGraphOf α β) (t : Set β) : JCGraphOf α β := G.deleteEdges t
+open Classical in
+noncomputable abbrev JCGraphBouquetOf {α β : Type} (x : α) (t : Set β) : JCGraphOf α β := Graph.bouquet x t
+open Classical in
+noncomputable abbrev JCGraphBananaOf {α β : Type} (x : α) (y : α) (t : Set β) : JCGraphOf α β := Graph.banana x y t
+open Classical in
+noncomputable abbrev JCGraphNoEdgeOf {α β : Type} (s : Set α) (_t : Set β) : JCGraphOf α β := Graph.noEdge s β
+open Classical in
+noncomputable abbrev JCGraphMapOf {α β γ : Type} (G : JCGraphOf α β) (f : α → γ) : JCGraphOf γ β := G.map f
+/-- JC: a relation from `α` to `β` as a set of pairs (Mathlib `SetRel α β`), the relation as an article binds it. -/
+abbrev JCRel {α β : Type} (r : α → β → Prop) : SetRel α β := {p | r p.1 p.2}
+open Classical in
+noncomputable abbrev JCRelImageOf {α β : Type} (s : Set α) (r : α → β → Prop) : Set β := (JCRel r).image s
+open Classical in
+noncomputable abbrev JCRelPreimageOf {α β : Type} (t : Set β) (r : α → β → Prop) : Set α := (JCRel r).preimage t
+open Classical in
+noncomputable abbrev JCRelCoreOf {α β : Type} (t : Set β) (r : α → β → Prop) : Set α := (JCRel r).core t
+open Classical in
+noncomputable abbrev JCRelInvOf {α β : Type} (r : α → β → Prop) : β → α → Prop := fun y x => (y, x) ∈ (JCRel r).inv
+open Classical in
+noncomputable abbrev JCRelDomOf {α β : Type} (r : α → β → Prop) : Set α := (JCRel r).dom
+open Classical in
+noncomputable abbrev JCRelCodOf {α β : Type} (r : α → β → Prop) : Set β := (JCRel r).cod
+open Classical in
+noncomputable abbrev JCRelIdOf {α : Type} (_s : Set α) : α → α → Prop := fun x y => (x, y) ∈ (SetRel.id : SetRel α α)
+open Classical in
+noncomputable abbrev JCFunGraphOf {α β : Type} (f : α → β) : α → β → Prop := fun x y => (x, y) ∈ Function.graph f
+abbrev JCRelFiniteDimOf {α : Type} (u : α → α → Prop) : Prop := (JCRel u).FiniteDimensional
+abbrev JCRelInfiniteDimOf {α : Type} (u : α → α → Prop) : Prop := (JCRel u).InfiniteDimensional
+abbrev JCRelCoverOf {α : Type} (s : Set α) (u : α → α → Prop) (N : Set α) : Prop := SetRel.IsCover (JCRel u) s N
+abbrev JCRelSeparatedOf {α : Type} (u : α → α → Prop) (N : Set α) : Prop := SetRel.IsSeparated (JCRel u) N
+abbrev JCHausdorffCloseOf {α : Type} (C : Set α) (u : α → α → Prop) (s : Set α) : Prop := (s, C) ∈ hausdorffEntourage (JCRel u)
+open Classical in
+noncomputable abbrev JCDynEntourageOf {α : Type} (u : α → α → Prop) (T : α → α) (n : ℝ) : α → α → Prop := fun x y => (x, y) ∈ Dynamics.dynEntourage T (JCRel u) ⌊n⌋₊
+abbrev JCDynCoverOf {α : Type} (s : Set α) (T : α → α) (u : α → α → Prop) (n : ℝ) (N : Set α) : Prop := Dynamics.IsDynCoverOf T s (JCRel u) ⌊n⌋₊ N
+abbrev JCDynNetOf {α : Type} (s : Set α) (T : α → α) (u : α → α → Prop) (n : ℝ) (N : Set α) : Prop := Dynamics.IsDynNetIn T s (JCRel u) ⌊n⌋₊ N
+open Classical in
+noncomputable abbrev JCDynCoverNumberOf {α : Type} (s : Set α) (T : α → α) (u : α → α → Prop) (n : ℝ) : ℕ∞ := Dynamics.coverMincard T s (JCRel u) ⌊n⌋₊
+open Classical in
+noncomputable abbrev JCDynNetNumberOf {α : Type} (s : Set α) (T : α → α) (u : α → α → Prop) (n : ℝ) : ℕ∞ := Dynamics.netMaxcard T s (JCRel u) ⌊n⌋₊
+open Classical in
+noncomputable abbrev JCDynCoverEntropyOf {α : Type} (s : Set α) (T : α → α) (u : α → α → Prop) : EReal := Dynamics.coverEntropyEntourage T s (JCRel u)
+open Classical in
+noncomputable abbrev JCDynCoverEntropyInfOf {α : Type} (s : Set α) (T : α → α) (u : α → α → Prop) : EReal := Dynamics.coverEntropyInfEntourage T s (JCRel u)
+open Classical in
+noncomputable abbrev JCDynNetEntropyOf {α : Type} (s : Set α) (T : α → α) (u : α → α → Prop) : EReal := Dynamics.netEntropyEntourage T s (JCRel u)
+open Classical in
+noncomputable abbrev JCDynNetEntropyInfOf {α : Type} (s : Set α) (T : α → α) (u : α → α → Prop) : EReal := Dynamics.netEntropyInfEntourage T s (JCRel u)
+/-- JC: the partial functions from one type to another (Mathlib `α →. β`, `PFun α β`: a domain of definition, and a value at each
+element of it). -/
+abbrev JCPFunOf (α β : Type) : Type := α →. β
+/-- JC: the partial functions from the natural numbers to the natural numbers (Mathlib `ℕ →. ℕ`), a closed sort of the
+vocabulary: the functions that computability theory is about. -/
+abbrev JCNatPFunOf : Type := ℕ →. ℕ
+open Classical in
+noncomputable abbrev JCPFunDomOf {α β : Type} (f : JCPFunOf α β) : Set α := PFun.Dom f
+abbrev JCPFunDefinedOf {α β : Type} (f : JCPFunOf α β) (x : α) : Prop := x ∈ PFun.Dom f
+open Classical in
+noncomputable abbrev JCPFunValueOf {α β : Type} [Nonempty β] (f : JCPFunOf α β) (x : α) : β := if h : x ∈ PFun.Dom f then PFun.fn f x h else Classical.arbitrary β
+open Classical in
+noncomputable abbrev JCPFunLiftOf {α β : Type} (f : α → β) : JCPFunOf α β := PFun.lift f
+open Classical in
+noncomputable abbrev JCPFunPreimageOf {α β : Type} (t : Set β) (f : JCPFunOf α β) : Set α := PFun.preimage f t
+open Classical in
+noncomputable abbrev JCPFunCoreOf {α β : Type} (t : Set β) (f : JCPFunOf α β) : Set α := PFun.core f t
+abbrev JCSetFiniteOf {α : Type} (s : Set α) : Prop := s.Finite
+open Classical in
+noncomputable abbrev JCPFunImageOf {α β : Type} (s : Set α) (f : JCPFunOf α β) : Set β := {y | ∃ x ∈ s, y ∈ f x}
+open Classical in
+noncomputable abbrev JCPFunCompOf {α β γ : Type} (g : JCPFunOf β γ) (f : JCPFunOf α β) : JCPFunOf α γ := PFun.comp g f
+abbrev JCPFunPartrecOf {α β : Type} [Primcodable α] [Primcodable β] (f : JCPFunOf α β) : Prop := Partrec f
+abbrev JCNatPartrecOf (f : JCNatPFunOf) : Prop := Nat.Partrec f
+abbrev JCNatRecursiveInOf (O : Set JCNatPFunOf) (f : JCNatPFunOf) : Prop := Nat.RecursiveIn O f
+abbrev JCPFunRecursiveInOf {α β : Type} [Primcodable α] [Primcodable β] (O : Set JCNatPFunOf) (f : JCPFunOf α β) : Prop := RecursiveIn O f
+abbrev JCMapComputableInOf {α β : Type} [Primcodable α] [Primcodable β] (O : Set JCNatPFunOf) (f : α → β) : Prop := ComputableIn O f
+/-- JC: the group words over a type: the finite lists of letters `x` and `x⁻¹` (Mathlib `List (α × Bool)`, `(x, true)` for `x` and
+`(x, false)` for `x⁻¹`), not reduced. -/
+abbrev JCGroupWordOf (α : Type) : Type := List (α × Bool)
+abbrev JCWordRedOf {α : Type} (v : JCGroupWordOf α) (w : JCGroupWordOf α) : Prop := FreeGroup.Red w v
+abbrev JCWordRedStepOf {α : Type} (v : JCGroupWordOf α) (w : JCGroupWordOf α) : Prop := FreeGroup.Red.Step w v
+abbrev JCWordReducedOf {α : Type} (w : JCGroupWordOf α) : Prop := FreeGroup.IsReduced w
+open Classical in
+noncomputable abbrev JCWordReduceOf {α : Type} (w : JCGroupWordOf α) : JCGroupWordOf α := haveI := Classical.decEq α; FreeGroup.reduce w
+open Classical in
+noncomputable abbrev JCWordClassOf {α : Type} (w : JCGroupWordOf α) : FreeGroup α := FreeGroup.mk w
+open Classical in
+noncomputable abbrev JCWordInverseOf {α : Type} (w : JCGroupWordOf α) : JCGroupWordOf α := FreeGroup.invRev w
+/-- JC: the cyclic words over a type (Mathlib `Cycle α`: the finite lists up to a rotation). -/
+abbrev JCCycleOf (α : Type) : Type := Cycle α
+abbrev JCCycleMemOf {α : Type} (c : JCCycleOf α) (x : α) : Prop := x ∈ c
+open Classical in
+noncomputable abbrev JCCycleOfListOf {α : Type} (l : List α) : JCCycleOf α := (l : Cycle α)
+open Classical in
+noncomputable abbrev JCCycleNilOf {α : Type} (_s : Set α) : JCCycleOf α := (Cycle.nil : Cycle α)
+open Classical in
+noncomputable abbrev JCCycleLengthOf {α : Type} (c : JCCycleOf α) : ℝ := ((c.length : ℕ) : ℝ)
+abbrev JCCycleNodupOf {α : Type} (c : JCCycleOf α) : Prop := c.Nodup
+abbrev JCCycleNontrivialOf {α : Type} (c : JCCycleOf α) : Prop := c.Nontrivial
+abbrev JCCycleChainOf {α : Type} (r : α → α → Prop) (c : JCCycleOf α) : Prop := c.Chain r
+open Classical in
+noncomputable abbrev JCCycleReverseOf {α : Type} (c : JCCycleOf α) : JCCycleOf α := c.reverse
+abbrev JCCycleNodupDomOf {α : Type} (c : JCCycleOf α) (x : α) : Prop := c.Nodup ∧ x ∈ c
+abbrev JCCycleNodupOnlyOf {α : Type} (c : JCCycleOf α) : Prop := c.Nodup
+open Classical in
+noncomputable abbrev JCCyclePermOf {α : Type} (c : JCCycleOf α) : α → α := if h : c.Nodup then haveI := Classical.decEq α; ⇑(c.formPerm h) else id
+open Classical in
+noncomputable abbrev JCCycleNextOf {α : Type} (c : JCCycleOf α) (x : α) : α := if h : c.Nodup ∧ x ∈ c then haveI := Classical.decEq α; c.next h.1 x h.2 else x
+open Classical in
+noncomputable abbrev JCPeriodicOrbitOf {α : Type} (x : α) (T : α → α) : JCCycleOf α := Function.periodicOrbit T x
+/-- JC: the monomial orders on the monomials in variables indexed by a type (Mathlib `MonomialOrder σ`: a well-founded linear order of
+the multi-indices that the addition respects, so with `0` as its least element). -/
+abbrev JCMonomialOrderOf (σ : Type) : Type 1 := MonomialOrder.{0, 0} σ
+abbrev JCMvNonzeroOf {α β : Type} [CommRing α] (p : MvPolynomial β α) : Prop := p ≠ 0
+open Classical in
+noncomputable abbrev JCMonomialDegreeOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (m : JCMonomialOrderOf β) : KNMultiIndex β := m.degree p
+open Classical in
+noncomputable abbrev JCMonomialLeadingCoeffOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (m : JCMonomialOrderOf β) : α := m.leadingCoeff p
+open Classical in
+noncomputable abbrev JCMonomialLeadingTermOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (m : JCMonomialOrderOf β) : MvPolynomial β α := m.leadingTerm p
+abbrev JCMonomialMonicOf {α β : Type} [CommRing α] (m : JCMonomialOrderOf β) (p : MvPolynomial β α) : Prop := m.Monic p
+open Classical in
+noncomputable abbrev JCSPolynomialOf {α β : Type} [CommRing α] (p : MvPolynomial β α) (q : MvPolynomial β α) (m : JCMonomialOrderOf β) : MvPolynomial β α := m.sPolynomial p q
+open Classical in
+noncomputable abbrev JCLexOrderOf {α : Type} [LinearOrder α] [Finite α] (_s : Set α) : JCMonomialOrderOf α := haveI : WellFoundedGT α := Finite.to_wellFoundedGT; MonomialOrder.lex
+abbrev JCIsClosureOperatorOf {α : Type} [PartialOrder α] (f : α → α) : Prop := ∃ c : ClosureOperator α, ⇑c = f
+open Classical in
+noncomputable abbrev JCSupClosureOf {α : Type} [Lattice α] (s : Set α) : Set α := supClosure s
+open Classical in
+noncomputable abbrev JCInfClosureOf {α : Type} [Lattice α] (s : Set α) : Set α := infClosure s
+open Classical in
+noncomputable abbrev JCLatticeClosureOf {α : Type} [Lattice α] (s : Set α) : Set α := latticeClosure s
+open Classical in
+noncomputable abbrev JCAbsConvexHullOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := absConvexHull ℝ s
+open Classical in
+noncomputable abbrev JCClosedAbsConvexHullOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := closedAbsConvexHull ℝ s
+open Classical in
+noncomputable abbrev JCClosedConvexHullOf {α : Type} [NormedAddCommGroup α] [NormedSpace ℝ α] (s : Set α) : Set α := closedConvexHull ℝ s
+open Classical in
+noncomputable abbrev JCUpperClosureOf {α : Type} [Preorder α] (s : Set α) : Set α := (upperClosure s : Set α)
+open Classical in
+noncomputable abbrev JCLowerClosureOf {α : Type} [Preorder α] (s : Set α) : Set α := (lowerClosure s : Set α)
+open Classical in
+noncomputable abbrev JCUpperSetIciOf {α : Type} [Preorder α] (x : α) : Set α := (UpperSet.Ici x : Set α)
+open Classical in
+noncomputable abbrev JCLowerSetIicOf {α : Type} [Preorder α] (x : α) : Set α := (LowerSet.Iic x : Set α)
+open Classical in
+noncomputable abbrev JCOrderIdealPrincipalOf {α : Type} [Preorder α] (x : α) : Set α := (Order.Ideal.principal x : Set α)
+abbrev JCOrderIdealIsProperOf {α : Type} [Preorder α] (s : Set α) : Prop := ∃ I : Order.Ideal α, (I : Set α) = s ∧ I.IsProper
+abbrev JCOrderIdealIsPrimeOf {α : Type} [Preorder α] (s : Set α) : Prop := ∃ I : Order.Ideal α, (I : Set α) = s ∧ I.IsPrime
+abbrev JCOrderIdealIsMaximalOf {α : Type} [Preorder α] (s : Set α) : Prop := ∃ I : Order.Ideal α, (I : Set α) = s ∧ I.IsMaximal
+abbrev JCMonotoneSeqOf {α : Type} [OmegaCompletePartialOrder α] (x : ℝ → α) : Prop := Monotone fun n : ℕ => x n
+open Classical in
+noncomputable abbrev JCOmegaSupOf {α : Type} [OmegaCompletePartialOrder α] (x : ℝ → α) : α := if h : Monotone fun n : ℕ => x n then OmegaCompletePartialOrder.ωSup ⟨⟨fun n : ℕ => x n, h⟩⟩ else x 0
+open Classical in
+noncomputable abbrev JCHyperfilterOf {α : Type} [Infinite α] (_s : Set α) : Set (Set α) := (Filter.hyperfilter α : Filter α).sets
+open Classical in
+noncomputable abbrev JCSignOf {α : Type} [Ring α] [LinearOrder α] (x : α) : ℝ := (((SignType.sign x : SignType) : ℤ) : ℝ)
+open Classical in
+noncomputable abbrev JCSignRealOf (x : ℝ) : ℝ := (((SignType.sign x : SignType) : ℤ) : ℝ)
+abbrev JCIsEquivalenceOf {α : Type} (u : α → α → Prop) : Prop := Equivalence u
+open Classical in
+noncomputable abbrev JCEquivClassesOf {α : Type} (u : α → α → Prop) : Set (Set α) := if h : Equivalence u then Setoid.classes ⟨u, h⟩ else ∅
+abbrev JCPrimeMultisetOf (s : Multiset ℝ) : Prop := ∃ t : PrimeMultiset, s = (t : Multiset ℕ).map fun n : ℕ => (n : ℝ)
+abbrev JCPositiveNatOf (n : ℝ) : Prop := 0 < ⌊n⌋₊ ∧ n = (⌊n⌋₊ : ℝ)
+open Classical in
+noncomputable abbrev JCFactorMultisetOf (n : ℝ) : Multiset ℝ := if h : 0 < ⌊n⌋₊ then ((PNat.factorMultiset ⟨⌊n⌋₊, h⟩ : PrimeMultiset) : Multiset ℕ).map fun k : ℕ => (k : ℝ) else 0
+open Classical in
+noncomputable abbrev JCPrimeProductOf (s : Multiset ℝ) : ℝ := if h : ∃ t : PrimeMultiset, s = (t : Multiset ℕ).map (fun n : ℕ => (n : ℝ)) then (((Classical.choose h).prod : ℕ+) : ℕ) else 0
+/-- JC: the Young diagrams (Mathlib `YoungDiagram`: the finite lower sets of `ℕ × ℕ`), a closed sort of the vocabulary. -/
+abbrev JCYoungOf : Type := YoungDiagram
+open Classical in
+noncomputable abbrev JCYoungTransposeOf (d : JCYoungOf) : JCYoungOf := d.transpose
+open Classical in
+noncomputable abbrev JCYoungCardOf (d : JCYoungOf) : ℝ := ((d.card : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev JCYoungRowLenOf (d : JCYoungOf) (i : ℝ) : ℝ := ((d.rowLen ⌊i⌋₊ : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev JCYoungColLenOf (d : JCYoungOf) (i : ℝ) : ℝ := ((d.colLen ⌊i⌋₊ : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev JCYoungRowLensOf (d : JCYoungOf) : List ℝ := d.rowLens.map fun n : ℕ => (n : ℝ)
+/-- JC: the combinatorial lines in the maps from a type of coordinates to an alphabet (Mathlib `Combinatorics.Line α ι`). -/
+abbrev JCLineOf (α ι : Type) : Type := Combinatorics.Line α ι
+open Classical in
+noncomputable abbrev JCLinePointOf {α β : Type} (l : JCLineOf α β) (x : α) : β → α := l x
+/-- JC: the finite binary trees without labels (Mathlib `BinaryTree Unit`: the empty tree, or a root with a left and a right subtree), a closed
+sort of the vocabulary. -/
+abbrev JCTreeOf : Type := BinaryTree Unit
+open Classical in
+noncomputable abbrev JCTreeNodesOf (t : JCTreeOf) : ℝ := ((t.numNodes : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev JCTreeLeavesOf (t : JCTreeOf) : ℝ := ((t.numLeaves : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev JCTreeHeightOf (t : JCTreeOf) : ℝ := ((t.height : ℕ) : ℝ)
+open Classical in
+noncomputable abbrev JCTreeLeftOf (t : JCTreeOf) : JCTreeOf := t.left
+open Classical in
+noncomputable abbrev JCTreeRightOf (t : JCTreeOf) : JCTreeOf := t.right
+open Classical in
+noncomputable abbrev JCTreesWithNodesOf (n : ℝ) : Set JCTreeOf := (↑(BinaryTree.treesOfNumNodesEq ⌊n⌋₊) : Set (BinaryTree Unit))
+abbrev JCClassMemOf (K : Set QCZFSetOf) (x : QCZFSetOf) : Prop := x ∈ K
+open Classical in
+noncomputable abbrev JCClassOfSetOf (x : QCZFSetOf) : Set QCZFSetOf := (Class.ofSet x : Set ZFSet)
+open Classical in
+noncomputable abbrev JCClassUnivOf : Set QCZFSetOf := (Class.univ : Set ZFSet)
+/-- JC: the morphisms from one quiver to another (Mathlib `V ⥤q W`, `Prefunctor V W`: a map of the vertices and a map of the arrows
+that respects their ends). -/
+abbrev JCPrefunctorOf (V W : Type) [SmallQuiver V] [SmallQuiver W] : Type 1 := Prefunctor V W
+abbrev JCQuiverCoveringOf {V W : Type} [SmallQuiver V] [SmallQuiver W] (F : JCPrefunctorOf V W) : Prop := Prefunctor.IsCovering F
+open Classical in
+noncomputable abbrev JCQuiverVertexImageOf {V W : Type} [SmallQuiver V] [SmallQuiver W] (v : V) (F : JCPrefunctorOf V W) : W := F.obj v
+abbrev JCQuiverMapReverseOf {V W : Type} [SmallQuiver V] [SmallQuiver W] [Quiver.HasReverse V] [Quiver.HasReverse W] (F : JCPrefunctorOf V W) : Prop := Prefunctor.MapReverse F
+section JE1
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open scoped ZeroObject
+/-- JE: the simplicial objects of a category, the functors from the opposite of the simplex category (Mathlib
+`SimplicialObject C`): the sort that `Let $X$ be a simplicial object in $C$.` binds. -/
+abbrev JESimplicialObjectOf (C : Type) [Leanify.Types.SmallCategory C] : Type := SimplicialObject C
+/-- JE: the cosimplicial objects of a category, the functors from the simplex category (Mathlib `CosimplicialObject C`). -/
+abbrev JECosimplicialObjectOf (C : Type) [Leanify.Types.SmallCategory C] : Type := CosimplicialObject C
+/-- JE: the simplex category, the finite nonempty ordinals `[n]` with the monotone maps (Mathlib `SimplexCategory`). -/
+abbrev JESimplexCategoryOf : Type := SimplexCategory
+/-- JE: the simplices of the simplicial sets: a simplicial set `X`, a natural number `n` and an element of `X_n` (Mathlib
+`X _⦋n⦌`). `Let $x$ be a simplex of $X$.` binds one whose simplicial set is `X`. -/
+def JESimplexOf : Type 1 := Σ (X : LZSSetOf) (n : ℕ), X.obj (op (SimplexCategory.mk n))
+instance JESimplicialCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JESimplicialObjectOf C) where
+  toCategory := inferInstanceAs (Category (SimplicialObject C))
+instance JECosimplicialCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JECosimplicialObjectOf C) where
+  toCategory := inferInstanceAs (Category (CosimplicialObject C))
+instance JESimplexCat : Leanify.Types.SmallCategory JESimplexCategoryOf where
+  toCategory := inferInstanceAs (Category SimplexCategory)
+/-- JE: `f : X ⟶ Y` and `g : Z ⟶ W` are the same morphism: `X = Z`, `Y = W`, and `f` is `g`. -/
+abbrev JEArrowEqOf.{u} {C : Type u} [Leanify.Types.SmallCategory C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) : Prop :=
+  (⟨X, Y, f⟩ : ArrowsOf C) = ⟨Z, W, g⟩
+abbrev JEIsZeroMorphismOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop :=
+  f = 0
+noncomputable abbrev JESimplicialObjOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (n : ℝ) : C :=
+  X.obj (op (SimplexCategory.mk ⌊n⌋₊))
+noncomputable abbrev JECosimplicialObjOf {C : Type} [Leanify.Types.SmallCategory C] (X : JECosimplicialObjectOf C) (n : ℝ) : C :=
+  X.obj (SimplexCategory.mk ⌊n⌋₊)
+noncomputable abbrev JESimplicialFaceOf {C : Type} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JESimplicialObjectOf C) (n : ℝ) : X.obj (op (SimplexCategory.mk (⌊n⌋₊ + 1))) ⟶ X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
+  SimplicialObject.δ X (Fin.ofNat (⌊n⌋₊ + 2) ⌊i⌋₊)
+noncomputable abbrev JESimplicialDegeneracyOf {C : Type} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JESimplicialObjectOf C) (n : ℝ) : X.obj (op (SimplexCategory.mk ⌊n⌋₊)) ⟶ X.obj (op (SimplexCategory.mk (⌊n⌋₊ + 1))) :=
+  SimplicialObject.σ X (Fin.ofNat (⌊n⌋₊ + 1) ⌊i⌋₊)
+noncomputable abbrev JECosimplicialCofaceOf {C : Type} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JECosimplicialObjectOf C) (n : ℝ) : X.obj (SimplexCategory.mk ⌊n⌋₊) ⟶ X.obj (SimplexCategory.mk (⌊n⌋₊ + 1)) :=
+  CosimplicialObject.δ X (Fin.ofNat (⌊n⌋₊ + 2) ⌊i⌋₊)
+noncomputable abbrev JECosimplicialCodegeneracyOf {C : Type} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JECosimplicialObjectOf C) (n : ℝ) : X.obj (SimplexCategory.mk (⌊n⌋₊ + 1)) ⟶ X.obj (SimplexCategory.mk ⌊n⌋₊) :=
+  CosimplicialObject.σ X (Fin.ofNat (⌊n⌋₊ + 1) ⌊i⌋₊)
+noncomputable abbrev JEConstSimplicialOf {C : Type} [Leanify.Types.SmallCategory C] (A : C) : JESimplicialObjectOf C :=
+  (SimplicialObject.const C).obj A
+noncomputable abbrev JEConstCosimplicialOf {C : Type} [Leanify.Types.SmallCategory C] (A : C) : JECosimplicialObjectOf C :=
+  (CosimplicialObject.const C).obj A
+noncomputable abbrev JESimplicialImageOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : JESimplicialObjectOf C) (F : UFunctorOf C D) : JESimplicialObjectOf D :=
+  ((SimplicialObject.whiskering C D).obj F).obj X
+noncomputable abbrev JESimplicialOppositeOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) : JESimplicialObjectOf C :=
+  SimplicialObject.opFunctor.obj X
+abbrev JECoskeletalOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (n : ℝ) : Prop :=
+  SimplicialObject.IsCoskeletal X ⌊n⌋₊
+noncomputable abbrev JEAlternatingComplexOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
+  (AlgebraicTopology.alternatingFaceMapComplex C).obj X
+noncomputable abbrev JEMooreComplexOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
+  (AlgebraicTopology.normalizedMooreComplex C).obj X
+noncomputable abbrev JEMooreInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.normalizedMooreComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) :=
+  AlgebraicTopology.inclusionOfMooreComplexMap X
+noncomputable abbrev JEMooreProjectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.normalizedMooreComplex C).obj X : HCChainComplexOf C) :=
+  AlgebraicTopology.DoldKan.PInftyToNormalizedMooreComplex X
+noncomputable abbrev JEDoldKanGammaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : HCChainComplexOf C) : JESimplicialObjectOf C :=
+  (CategoryTheory.Idempotents.DoldKan.Γ : ChainComplex C ℕ ⥤ SimplicialObject C).obj K
+noncomputable abbrev JEDoldKanNOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
+  (CategoryTheory.Idempotents.DoldKan.N : SimplicialObject C ⥤ ChainComplex C ℕ).obj X
+/-- JE: the augmented simplicial objects of a category: a simplicial object, an object and a morphism to the constant
+simplicial object (Mathlib `SimplicialObject.Augmented C`). -/
+abbrev JEAugmentedSimplicialOf (C : Type) [Leanify.Types.SmallCategory C] : Type := SimplicialObject.Augmented C
+/-- JE: the augmented cosimplicial objects of a category (Mathlib `CosimplicialObject.Augmented C`). -/
+abbrev JEAugmentedCosimplicialOf (C : Type) [Leanify.Types.SmallCategory C] : Type := CosimplicialObject.Augmented C
+instance JEAugmentedSimplicialCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JEAugmentedSimplicialOf C) where
+  toCategory := inferInstanceAs (Category (SimplicialObject.Augmented C))
+instance JEAugmentedCosimplicialCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JEAugmentedCosimplicialOf C) where
+  toCategory := inferInstanceAs (Category (CosimplicialObject.Augmented C))
+noncomputable abbrev JEAugDropOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) : JESimplicialObjectOf C :=
+  SimplicialObject.Augmented.drop.obj X
+noncomputable abbrev JEAugPointOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) : C :=
+  SimplicialObject.Augmented.point.obj X
+noncomputable abbrev JEAugArrowOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) (n : ℝ) : (SimplicialObject.Augmented.drop.obj X).obj (op (SimplexCategory.mk ⌊n⌋₊)) ⟶ SimplicialObject.Augmented.point.obj X :=
+  X.hom.app (op (SimplexCategory.mk ⌊n⌋₊))
+noncomputable abbrev JECoaugDropOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) : JECosimplicialObjectOf C :=
+  CosimplicialObject.Augmented.drop.obj X
+noncomputable abbrev JECoaugPointOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) : C :=
+  CosimplicialObject.Augmented.point.obj X
+noncomputable abbrev JECoaugArrowOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) (n : ℝ) : CosimplicialObject.Augmented.point.obj X ⟶ (CosimplicialObject.Augmented.drop.obj X).obj (SimplexCategory.mk ⌊n⌋₊) :=
+  X.hom.app (SimplexCategory.mk ⌊n⌋₊)
+abbrev JEHasCechNerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop :=
+  ∀ n : ℕ, HasWidePullback.{0} Y (fun _ : Fin (n + 1) => X) fun _ => f
+abbrev JEHasCechConerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop :=
+  ∀ n : ℕ, HasWidePushout.{0} X (fun _ : Fin (n + 1) => Y) fun _ => f
+noncomputable abbrev JECechNerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JESimplicialObjectOf C :=
+  @dite _ (JEHasCechNerveOf f) (Classical.propDecidable _) (fun h => haveI : ∀ n : ℕ, HasWidePullback.{0} (Arrow.mk f).right (fun _ : Fin (n + 1) => (Arrow.mk f).left) fun _ => (Arrow.mk f).hom := h; (Arrow.mk f).cechNerve) (fun _ => (SimplicialObject.const C).obj X)
+noncomputable abbrev JEAugCechNerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JEAugmentedSimplicialOf C :=
+  @dite _ (JEHasCechNerveOf f) (Classical.propDecidable _) (fun h => haveI : ∀ n : ℕ, HasWidePullback.{0} (Arrow.mk f).right (fun _ : Fin (n + 1) => (Arrow.mk f).left) fun _ => (Arrow.mk f).hom := h; (Arrow.mk f).augmentedCechNerve) (fun _ => (SimplicialObject.Augmented.const).obj X)
+noncomputable abbrev JECechConerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JECosimplicialObjectOf C :=
+  @dite _ (JEHasCechConerveOf f) (Classical.propDecidable _) (fun h => haveI : ∀ n : ℕ, HasWidePushout.{0} (Arrow.mk f).left (fun _ : Fin (n + 1) => (Arrow.mk f).right) fun _ => (Arrow.mk f).hom := h; (Arrow.mk f).cechConerve) (fun _ => (CosimplicialObject.const C).obj X)
+noncomputable abbrev JEAugCechConerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JEAugmentedCosimplicialOf C :=
+  @dite _ (JEHasCechConerveOf f) (Classical.propDecidable _) (fun h => haveI : ∀ n : ℕ, HasWidePushout.{0} (Arrow.mk f).left (fun _ : Fin (n + 1) => (Arrow.mk f).right) fun _ => (Arrow.mk f).hom := h; (Arrow.mk f).augmentedCechConerve) (fun _ => (CosimplicialObject.Augmented.const).obj X)
+noncomputable abbrev JESimplexDimOf  (a : JESimplexCategoryOf) : ℝ :=
+  (a.len : ℝ)
+noncomputable abbrev JESimplexOrdOf  (n : ℝ) : JESimplexCategoryOf :=
+  SimplexCategory.mk ⌊n⌋₊
+noncomputable abbrev JECofaceOf (i n : ℝ) : ((SimplexCategory.mk ⌊n⌋₊ : JESimplexCategoryOf) ⟶ (SimplexCategory.mk (⌊n⌋₊ + 1) : JESimplexCategoryOf)) :=
+  SimplexCategory.δ (Fin.ofNat (⌊n⌋₊ + 2) ⌊i⌋₊)
+noncomputable abbrev JECodegeneracyOf (i n : ℝ) : ((SimplexCategory.mk (⌊n⌋₊ + 1) : JESimplexCategoryOf) ⟶ (SimplexCategory.mk ⌊n⌋₊ : JESimplexCategoryOf)) :=
+  SimplexCategory.σ (Fin.ofNat (⌊n⌋₊ + 1) ⌊i⌋₊)
+noncomputable abbrev JESimplexConstOf  (a b : JESimplexCategoryOf) (i : ℝ) : a ⟶ b :=
+  SimplexCategory.const a b (Fin.ofNat (b.len + 1) ⌊i⌋₊)
+noncomputable abbrev JESimplexReverseOf  {a b : JESimplexCategoryOf} (f : a ⟶ b) : a ⟶ b :=
+  SimplexCategory.rev.map f
+noncomputable abbrev JETopSimplexOf  (n : ℝ) : LZTopCatOf :=
+  SimplexCategory.toTop.obj (SimplexCategory.mk ⌊n⌋₊)
+/-- The simplex `x` is one of the simplicial set `X`. -/
+def JESimplexInOf (X : LZSSetOf) (x : JESimplexOf) : Prop := x.1 = X
+/-- The dimension of the simplex is `n`. -/
+def JESimplexOfDimOf (x : JESimplexOf) (n : ℝ) : Prop := (x.2.1 : ℝ) = n
+/-- The simplex is degenerate. -/
+def JESimplexDegenerateOf (x : JESimplexOf) : Prop := x.2.2 ∈ SSet.degenerate x.1 x.2.1
+/-- The simplex is not degenerate. -/
+def JESimplexNondegenerateOf (x : JESimplexOf) : Prop := x.2.2 ∈ SSet.nonDegenerate x.1 x.2.1
+noncomputable abbrev JEStdSimplexOf  (n : ℝ) : LZSSetOf :=
+  SSet.stdSimplex.obj (SimplexCategory.mk ⌊n⌋₊)
+noncomputable abbrev JESimplexClassifyingOf  (x : JESimplexOf) : (SSet.stdSimplex.obj (SimplexCategory.mk x.2.1) : LZSSetOf) ⟶ x.1 :=
+  SSet.yonedaEquiv.symm x.2.2
+/-- The simplex has dimension `0`. -/
+def JESimplexVertexOf (x : JESimplexOf) : Prop := x.2.1 = 0
+noncomputable abbrev JESSetConstOf  (X : LZSSetOf) (x : JESimplexOf) : X ⟶ x.1 :=
+  SSet.const (x.1.map (SimplexCategory.const (SimplexCategory.mk 0) (SimplexCategory.mk x.2.1) 0).op x.2.2)
+/-- The morphism of simplicial sets is a monomorphism: a pair of simplicial sets. -/
+abbrev JESSetMonoOf {A X : LZSSetOf} (i : A ⟶ X) : Prop := Mono i
+noncomputable abbrev JERelativeChainsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (R : C) : HCChainComplexOf C :=
+  haveI : HasCoproducts.{0} C := inferInstance; @dite _ (Mono i) (Classical.propDecidable _) (fun h => haveI := h; (SSetPair.of (i : (A : SSet.{0}) ⟶ X)).chainComplex R) (fun _ => (SSet.chainComplex (X : SSet.{0}) R))
+noncomputable abbrev JERelativeHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (n : ℝ) (R : C) : C :=
+  haveI : HasCoproducts.{0} C := inferInstance; @dite _ (Mono i) (Classical.propDecidable _) (fun h => haveI := h; (SSetPair.of (i : (A : SSet.{0}) ⟶ X)).homology R ⌊n⌋₊) (fun _ => R)
+/-- JE: the triangles `X → Y → Z → X[1]` of a pretriangulated category (Mathlib `Triangle C`): the sort that `Let $T$ be a
+triangle in $C$.` binds. -/
+abbrev JETriangleOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type := Triangle C
+abbrev JEDistinguishedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : Prop :=
+  T ∈ distTriang C
+noncomputable abbrev JETriangleObj1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
+  T.obj₁
+noncomputable abbrev JETriangleMor1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₁ ⟶ T.obj₂ :=
+  T.mor₁
+noncomputable abbrev JETriangleObj2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
+  T.obj₂
+noncomputable abbrev JETriangleMor2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₂ ⟶ T.obj₃ :=
+  T.mor₂
+noncomputable abbrev JETriangleObj3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
+  T.obj₃
+noncomputable abbrev JETriangleMor3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₃ ⟶ (shiftFunctor C (1 : ℤ)).obj T.obj₁ :=
+  T.mor₃
+/-- JE: the morphisms between the triangles of a pretriangulated category: two triangles and three morphisms of their objects
+that commute with the morphisms of the triangles (Mathlib `T ⟶ S` in `Triangle C`). -/
+def JETriangleMorphismOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type := Σ (T S : JETriangleOf C), T ⟶ S
+abbrev JETriangleMorphismFromOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (f : JETriangleMorphismOf C) : Prop :=
+  f.1 = T
+abbrev JETriangleMorphismToOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (f : JETriangleMorphismOf C) : Prop :=
+  f.2.1 = T
+noncomputable abbrev JETriangleComp1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₁ ⟶ f.2.1.obj₁ :=
+  TriangleMorphism.hom₁ f.2.2
+noncomputable abbrev JETriangleComp2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₂ ⟶ f.2.1.obj₂ :=
+  TriangleMorphism.hom₂ f.2.2
+noncomputable abbrev JETriangleComp3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₃ ⟶ f.2.1.obj₃ :=
+  TriangleMorphism.hom₃ f.2.2
+abbrev JETriangleIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T S : JETriangleOf C) : Prop :=
+  Nonempty ((T : Triangle C) ≅ S)
+noncomputable abbrev JERotationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : JETriangleOf C :=
+  T.rotate
+noncomputable abbrev JEInvRotationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : JETriangleOf C :=
+  T.invRotate
+noncomputable abbrev JETriangleShiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (n : ℝ) : JETriangleOf C :=
+  (Triangle.shiftFunctor C ⌊n⌋).obj T
+noncomputable abbrev JEObjShiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) : C :=
+  (shiftFunctor C ⌊n⌋).obj X
+noncomputable abbrev JEContractibleTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) : JETriangleOf C :=
+  contractibleTriangle X
+noncomputable abbrev JESplitTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X Y : C) : JETriangleOf C :=
+  haveI : HasBinaryBiproducts C := inferInstance; binaryBiproductTriangle X Y
+abbrev JETriangleLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] {X Y Z W : C} (_ : X ⟶ Y) (_ : Y ⟶ Z) (_ : Z ⟶ W) : Prop :=
+  W = (shiftFunctor C (1 : ℤ)).obj X
+noncomputable abbrev JETriangleMkOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) : JETriangleOf C :=
+  @dite _ (W = (shiftFunctor C (1 : ℤ)).obj X) (Classical.propDecidable _) (fun e => Triangle.mk f g (h ≫ eqToHom e)) (fun _ => Triangle.mk f g 0)
+/-- JE: the triangulated functors from a pretriangulated category `C` to a pretriangulated category `D`: a functor, natural
+isomorphisms `F(X[n]) ≅ F(X)[n]` that are compatible with the addition of the integers, and distinguished triangles go to
+distinguished triangles (Mathlib `F : C ⥤ D` with `F.CommShift ℤ` and `F.IsTriangulated`). -/
+structure JETriangulatedFunctorOf (C D : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] where
+  functor : C ⥤ D
+  [commShift : functor.CommShift ℤ]
+  [triangulated : functor.IsTriangulated]
+attribute [instance] JETriangulatedFunctorOf.commShift
+attribute [instance] JETriangulatedFunctorOf.triangulated
+noncomputable abbrev JETriangulatedUnderlyingOf {C D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] (F : JETriangulatedFunctorOf C D) : UFunctorOf C D :=
+  F.functor
+noncomputable abbrev JETriangleImageOf {C D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] (T : JETriangleOf C) (F : JETriangulatedFunctorOf C D) : JETriangleOf D :=
+  F.functor.mapTriangle.obj T
+/-- JE: the t-structures on a pretriangulated category (Mathlib `Triangulated.TStructure C`). -/
+abbrev JETStructureOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type := Triangulated.TStructure C
+abbrev JETStrLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : Prop :=
+  t.IsLE X ⌊n⌋
+abbrev JETStrGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : Prop :=
+  t.IsGE X ⌊n⌋
+abbrev JETStrPlusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (t : JETStructureOf C) : Prop :=
+  t.plus X
+abbrev JETStrMinusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (t : JETStructureOf C) : Prop :=
+  t.minus X
+noncomputable abbrev JETStrHeartOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (t : JETStructureOf C) : Set C :=
+  {X | t.heart X}
+noncomputable abbrev JETruncLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
+  (t.truncLE ⌊n⌋).obj X
+noncomputable abbrev JETruncGTOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
+  (t.truncGT ⌊n⌋).obj X
+noncomputable abbrev JETruncLEInclOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : (t.truncLE ⌊n⌋).obj X ⟶ X :=
+  (t.truncLEι ⌊n⌋).app X
+noncomputable abbrev JETruncGTProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : X ⟶ (t.truncGT ⌊n⌋).obj X :=
+  (t.truncGTπ ⌊n⌋).app X
+noncomputable abbrev JETruncTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : JETriangleOf C :=
+  (t.triangleLEGT ⌊n⌋).obj X
+noncomputable abbrev JETruncLECompareOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : (t.truncLE ⌊m⌋).obj X ⟶ (t.truncLE ⌊n⌋).obj X :=
+  @dite _ (⌊m⌋ ≤ ⌊n⌋) (Classical.propDecidable _) (fun h => (t.natTransTruncLEOfLE ⌊m⌋ ⌊n⌋ h).app X) (fun _ => 0)
+noncomputable abbrev JETruncGELTOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : C :=
+  (t.truncGELT ⌊m⌋ ⌊n⌋).obj X
+/-- JE: the derived category of an abelian category, with its constructed localization (Mathlib `DerivedCategory C`, with
+`HasDerivedCategory.standard C`): the sort that `Let $X$ be an object of the derived category of $C$.` binds. -/
+noncomputable abbrev JEDerivedOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type :=
+  @DerivedCategory C _ _ (HasDerivedCategory.standard C)
+attribute [local instance] HasDerivedCategory.standard
+noncomputable instance JEDerivedCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Leanify.Types.SmallCategory (JEDerivedOf C) where
+  toCategory := inferInstanceAs (Category (DerivedCategory C))
+noncomputable instance JEDerivedPreadditive (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Preadditive (JEDerivedOf C) :=
+  inferInstanceAs (Preadditive (DerivedCategory C))
+noncomputable abbrev JEDerivedQOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) : JEDerivedOf C :=
+  DerivedCategory.Q.obj (K : CochainComplex C ℤ)
+noncomputable abbrev JEDerivedQMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : (DerivedCategory.Q.obj (K : CochainComplex C ℤ) : JEDerivedOf C) ⟶ (DerivedCategory.Q.obj (L : CochainComplex C ℤ) : JEDerivedOf C) :=
+  (DerivedCategory.Q (C := C)).map f
+noncomputable abbrev JEDerivedSingleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (A : C) (n : ℝ) : JEDerivedOf C :=
+  (DerivedCategory.singleFunctor C ⌊n⌋).obj A
+noncomputable abbrev JEDerivedHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : C :=
+  (DerivedCategory.homologyFunctor C ⌊n⌋).obj X
+noncomputable abbrev JEDerivedHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : JEDerivedOf C} (f : X ⟶ Y) (n : ℝ) : (DerivedCategory.homologyFunctor C ⌊n⌋).obj X ⟶ (DerivedCategory.homologyFunctor C ⌊n⌋).obj Y :=
+  (DerivedCategory.homologyFunctor C ⌊n⌋).map f
+abbrev JEDerivedLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : Prop :=
+  DerivedCategory.IsLE X ⌊n⌋
+abbrev JEDerivedGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : Prop :=
+  DerivedCategory.IsGE X ⌊n⌋
+noncomputable abbrev JEDerivedShiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : JEDerivedOf C :=
+  (shiftFunctor (DerivedCategory C) ⌊n⌋).obj X
+/-- JE: the triangles of the derived category of an abelian category (Mathlib `Triangle (DerivedCategory C)`). -/
+noncomputable abbrev JEDerivedTriangleOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type :=
+  Triangle (DerivedCategory C)
+abbrev JEDerivedPlusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) : Prop :=
+  (DerivedCategory.TStructure.t : Triangulated.TStructure (DerivedCategory C)).plus X
+abbrev JEDerivedMinusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) : Prop :=
+  (DerivedCategory.TStructure.t : Triangulated.TStructure (DerivedCategory C)).minus X
+abbrev JEDerivedDistinguishedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : Prop :=
+  T ∈ distTriang (DerivedCategory C)
+noncomputable abbrev JEDerivedTriangleObj1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
+  T.obj₁
+noncomputable abbrev JEDerivedTriangleMor1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₁ : JEDerivedOf C) ⟶ (T.obj₂ : JEDerivedOf C) :=
+  T.mor₁
+noncomputable abbrev JEDerivedTriangleObj2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
+  T.obj₂
+noncomputable abbrev JEDerivedTriangleMor2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₂ : JEDerivedOf C) ⟶ (T.obj₃ : JEDerivedOf C) :=
+  T.mor₂
+noncomputable abbrev JEDerivedTriangleObj3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
+  T.obj₃
+noncomputable abbrev JEDerivedTriangleMor3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₃ : JEDerivedOf C) ⟶ ((shiftFunctor (DerivedCategory C) (1 : ℤ)).obj T.obj₁ : JEDerivedOf C) :=
+  T.mor₃
+noncomputable abbrev JEConeTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEDerivedTriangleOf C :=
+  (DerivedCategory.Q (C := C)).mapTriangle.obj (CochainComplex.mappingCone.triangle (C := C) f)
+abbrev JESESComplexesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) : Prop :=
+  UShortExactBeforeOf f g
+noncomputable abbrev JESESTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) : JEDerivedTriangleOf C :=
+  @dite _ (UShortExactBeforeOf f g) (Classical.propDecidable _) (fun h => DerivedCategory.triangleOfSES h.2) (fun _ => contractibleTriangle (0 : DerivedCategory C))
+noncomputable abbrev JESingleTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : JEDerivedTriangleOf C :=
+  @dite _ (UShortExactBeforeOf f g) (Classical.propDecidable _) (fun h => ShortComplex.ShortExact.singleTriangle h.2) (fun _ => contractibleTriangle (0 : DerivedCategory C))
+noncomputable abbrev JEDerivedDeltaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) (n : ℝ) : (DerivedCategory.homologyFunctor C ⌊n⌋).obj (Triangle.obj₃ T) ⟶ (DerivedCategory.homologyFunctor C (⌊n⌋ + 1)).obj (Triangle.obj₁ T) :=
+  DerivedCategory.HomologySequence.δ T ⌊n⌋ (⌊n⌋ + 1) rfl
+abbrev JEExactFunctorOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (F : UFunctorOf C D) : Prop :=
+  F.Additive ∧ PreservesFiniteLimits F ∧ PreservesFiniteColimits F
+noncomputable abbrev JEDerivedMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (X : JEDerivedOf C) (F : UFunctorOf C D) : JEDerivedOf D :=
+  @dite _ (JEExactFunctorOf F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; F.mapDerivedCategory.obj X) (fun _ => (0 : DerivedCategory D))
+/-- JE: the spectral objects of an abelian category `C` indexed by a category `I` (Mathlib `Abelian.SpectralObject C I`). -/
+abbrev JESpectralObjectOf (C I : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.SmallCategory I] : Type :=
+  Abelian.SpectralObject C I
+noncomputable abbrev JESpectralHOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (n : ℝ) : C :=
+  (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f)
+noncomputable abbrev JESpectralCyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : C :=
+  X.cycles f g ⌊n⌋
+noncomputable abbrev JESpectralOpcyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : C :=
+  X.opcycles f g ⌊n⌋
+noncomputable abbrev JESpectralEOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : C :=
+  X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl
+noncomputable abbrev JESpectralDeltaOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (m n : ℝ) : (X.H ⌊m⌋).obj (ComposableArrows.mk₁ g) ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) :=
+  @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => X.δ f g ⌊m⌋ ⌊n⌋ e) (fun _ => 0)
+noncomputable abbrev JESpectralICyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : X.cycles f g ⌊n⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ g) :=
+  X.iCycles f g ⌊n⌋
+noncomputable abbrev JESpectralPOpcyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) ⟶ X.opcycles f g ⌊n⌋ :=
+  X.pOpcycles f g ⌊n⌋
+noncomputable abbrev JESpectralToCyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) ⟶ X.cycles f g ⌊n⌋ :=
+  X.toCycles f g (f ≫ g) rfl ⌊n⌋
+noncomputable abbrev JESpectralFromOpcyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : X.opcycles f g ⌊n⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) :=
+  X.fromOpcycles f g (f ≫ g) rfl ⌊n⌋
+noncomputable abbrev JESpectralPiEOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.cycles f g ⌊n⌋ ⟶ X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl :=
+  X.πE f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl
+noncomputable abbrev JESpectralIotaEOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl ⟶ X.opcycles g h ⌊n⌋ :=
+  X.ιE f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl
+noncomputable abbrev JESpectralDeltaToCyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : (X.H ⌊m⌋).obj (ComposableArrows.mk₁ h) ⟶ X.cycles f g ⌊n⌋ :=
+  @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => X.δToCycles f g h ⌊m⌋ ⌊n⌋ e) (fun _ => 0)
+noncomputable abbrev JESpectralDeltaFromOpcyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : X.opcycles g h ⌊m⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) :=
+  @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => X.δFromOpcycles f g h ⌊m⌋ ⌊n⌋ e) (fun _ => 0)
+noncomputable abbrev JESpectralPsiOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : X.cycles g h ⌊m⌋ ⟶ X.opcycles f g ⌊n⌋ :=
+  @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => X.Ψ f g h ⌊m⌋ ⌊n⌋ e) (fun _ => 0)
+noncomputable abbrev JESpectralDOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i₀ i₁ i₂ i₃ i₄ i₅ : I} (X : JESpectralObjectOf C I) (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅) (m n : ℝ) : X.E f₃ f₄ f₅ (⌊m⌋ - 1) ⌊m⌋ (⌊m⌋ + 1) (by lia) rfl ⟶ X.E f₁ f₂ f₃ (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl :=
+  @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => eqToHom (by simp only [e]) ≫ X.d f₁ f₂ f₃ f₄ f₅ (⌊m⌋ - 1) ⌊m⌋ ⌊n⌋ (⌊n⌋ + 1) (by lia) e rfl ≫ eqToHom (by obtain h : ⌊m⌋ = ⌊n⌋ - 1 := (by lia); simp only [h])) (fun _ => 0)
+/-- JE: the spectral objects of a pretriangulated category `C` indexed by a category `I` (Mathlib
+`Triangulated.SpectralObject C I`). -/
+abbrev JETrSpectralObjectOf (I C : Type) [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type :=
+  Triangulated.SpectralObject C I
+noncomputable abbrev JETrSpectralObjOf {C I : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) : C :=
+  X.ω₁.obj (ComposableArrows.mk₁ f)
+noncomputable abbrev JETrSpectralTriangleOf {C I : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j k : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) (g : j ⟶ k) : JETriangleOf C :=
+  X.triangle f g
+noncomputable abbrev JETrSpectralDeltaOf {C I : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j k : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) (g : j ⟶ k) : X.ω₁.obj (ComposableArrows.mk₁ g) ⟶ (shiftFunctor C (1 : ℤ)).obj (X.ω₁.obj (ComposableArrows.mk₁ f)) :=
+  X.δ f g
+/-- JE: the preradicals of an abelian category, the subfunctors of its identity functor (Mathlib `Abelian.Preradical C`). -/
+abbrev JEPreradicalOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type := Abelian.Preradical C
+instance JEPreradicalCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Leanify.Types.SmallCategory (JEPreradicalOf C) where
+  toCategory := inferInstanceAs (Category (Abelian.Preradical C))
+noncomputable abbrev JEPreradicalFunctorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : UFunctorOf C C :=
+  Φ.r
+noncomputable abbrev JEPreradicalIotaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) (X : C) : Φ.r.obj X ⟶ X :=
+  Φ.ι.app X
+noncomputable abbrev JEPreradicalQuotientOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : UFunctorOf C C :=
+  Φ.quotient
+noncomputable abbrev JEPreradicalPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) (X : C) : X ⟶ Φ.quotient.obj X :=
+  Φ.π.app X
+noncomputable abbrev JEPreradicalColonOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) : JEPreradicalOf C :=
+  Φ.colon Ψ
+noncomputable abbrev JEPreradicalToColonOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) : (Φ : JEPreradicalOf C) ⟶ (Φ.colon Ψ : JEPreradicalOf C) :=
+  Φ.toColon Ψ
+noncomputable abbrev JEPreradicalColonPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) (X : C) : (Φ.colon Ψ).r.obj X ⟶ Ψ.r.obj (Φ.quotient.obj X) :=
+  (Φ.colonπ Ψ).app X
+/-- JE: the snake diagrams of an abelian category: two exact rows, the upper ending with an epimorphism and the lower
+starting with a monomorphism, a morphism between them, and its kernel and cokernel (Mathlib `ShortComplex.SnakeInput C`). -/
+abbrev JESnakeInputOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type := ShortComplex.SnakeInput C
+noncomputable abbrev JESnakeKernelFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₁ ⟶ S.L₀.X₂ :=
+  S.L₀.f
+noncomputable abbrev JESnakeKernelGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₂ ⟶ S.L₀.X₃ :=
+  S.L₀.g
+noncomputable abbrev JESnakeUpperFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₁.X₁ ⟶ S.L₁.X₂ :=
+  S.L₁.f
+noncomputable abbrev JESnakeUpperGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₁.X₂ ⟶ S.L₁.X₃ :=
+  S.L₁.g
+noncomputable abbrev JESnakeLowerFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₂.X₁ ⟶ S.L₂.X₂ :=
+  S.L₂.f
+noncomputable abbrev JESnakeLowerGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₂.X₂ ⟶ S.L₂.X₃ :=
+  S.L₂.g
+noncomputable abbrev JESnakeCokernelFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₃.X₁ ⟶ S.L₃.X₂ :=
+  S.L₃.f
+noncomputable abbrev JESnakeCokernelGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₃.X₂ ⟶ S.L₃.X₃ :=
+  S.L₃.g
+noncomputable abbrev JESnakeDeltaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₃ ⟶ S.L₃.X₁ :=
+  S.δ
+noncomputable abbrev JESnakeOfCompositeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : JESnakeInputOf C :=
+  kernelCokernelCompSequence.snakeInput f g
+noncomputable abbrev JEBifibrantResolutionOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C :=
+  @dite _ (HomotopicalAlgebra.IsCofibrant X) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, h⟩).obj) (fun _ => X)
+noncomputable abbrev JEBifibrantInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : X ⟶ JEBifibrantResolutionOf X :=
+  @dite _ (HomotopicalAlgebra.IsCofibrant X) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.iBifibrantResolutionObj ⟨X, h⟩).hom ≫ eqToHom (by simp [JEBifibrantResolutionOf, h])) (fun h => eqToHom (by simp [JEBifibrantResolutionOf, h]))
+end JE1
+section JF1
+open scoped CategoryTheory
+/-- JF: the Weierstrass curves over a commutative ring `R`, the equations `Y² + a₁XY + a₃Y = X³ + a₂X² + a₄X + a₆` given by
+their five coefficients (Mathlib `WeierstrassCurve R`, the same type as `WeierstrassCurve.Affine R`, `.Projective R` and
+`.Jacobian R`). -/
+abbrev JFWeierstrassCurveOf (R : Type) [CommRing R] : Type := WeierstrassCurve R
+/-- JF: the points `(x, y)` of the affine plane over a commutative ring, the pairs of their coordinates. -/
+abbrev JFAffinePointOf (R : Type) [CommRing R] : Type := R × R
+/-- JF: the triples `(x, y, z)` of elements of a commutative ring, the point representatives of Mathlib (`Fin 3 → R`),
+which stand for points in projective or in Jacobian coordinates. -/
+abbrev JFCoordTripleOf (R : Type) [CommRing R] : Type := Fin 3 → R
+abbrev JFWIsEllipticOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : Prop := W.IsElliptic
+abbrev JFWIsEllipticFieldOf {R : Type} [Field R] (W : JFWeierstrassCurveOf R) : Prop := W.IsElliptic
+abbrev JFWCoeffIndexOf (n : ℝ) : Prop := n = 1 ∨ n = 2 ∨ n = 3 ∨ n = 4 ∨ n = 6
+abbrev JFWBIndexOf (n : ℝ) : Prop := n = 2 ∨ n = 4 ∨ n = 6 ∨ n = 8
+abbrev JFWCIndexOf (n : ℝ) : Prop := n = 4 ∨ n = 6
+open Classical in
+noncomputable abbrev JFWCoeffOf {R : Type} [CommRing R] (n : ℝ) (W : JFWeierstrassCurveOf R) : R := if n = 1 then W.a₁ else if n = 2 then W.a₂ else if n = 3 then W.a₃ else if n = 4 then W.a₄ else if n = 6 then W.a₆ else 0
+open Classical in
+noncomputable abbrev JFWBInvariantOf {R : Type} [CommRing R] (n : ℝ) (W : JFWeierstrassCurveOf R) : R := if n = 2 then W.b₂ else if n = 4 then W.b₄ else if n = 6 then W.b₆ else if n = 8 then W.b₈ else 0
+open Classical in
+noncomputable abbrev JFWCInvariantOf {R : Type} [CommRing R] (n : ℝ) (W : JFWeierstrassCurveOf R) : R := if n = 4 then W.c₄ else if n = 6 then W.c₆ else 0
+open Classical in
+noncomputable abbrev JFWDiscriminantOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : R := W.Δ
+open Classical in
+noncomputable abbrev JFWJInvariantOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : R := if h : W.IsElliptic then haveI := h; W.j else 0
+abbrev JFShortNFOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : Prop := W.IsShortNF
+abbrev JFCharNeTwoNFOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : Prop := W.IsCharNeTwoNF
+abbrev JFCharThreeNFOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : Prop := W.IsCharThreeJNeZeroNF
+abbrev JFCharTwoNFOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : Prop := W.IsCharTwoJNeZeroNF
+abbrev JFCharTwoZeroNFOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : Prop := W.IsCharTwoJEqZeroNF
+abbrev JFAffinePointMkOf {R : Type} [CommRing R] (x : R) (y : R) : JFAffinePointOf R := (x, y)
+abbrev JFAffineXOf {R : Type} [CommRing R] (p : JFAffinePointOf R) : R := p.1
+abbrev JFAffineYOf {R : Type} [CommRing R] (p : JFAffinePointOf R) : R := p.2
+abbrev JFTripleMkOf {R : Type} [CommRing R] (x : R) (y : R) (z : R) : JFCoordTripleOf R := ![x, y, z]
+abbrev JFTripleXOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) : R := u 0
+abbrev JFTripleYOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) : R := u 1
+abbrev JFTripleZOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) : R := u 2
+abbrev JFAffineEquationOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (p : JFAffinePointOf R) : Prop := WeierstrassCurve.Affine.Equation W p.1 p.2
+abbrev JFAffineNonsingularOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (p : JFAffinePointOf R) : Prop := WeierstrassCurve.Affine.Nonsingular W p.1 p.2
+open Classical in
+noncomputable abbrev JFAffineNegOf {R : Type} [CommRing R] (p : JFAffinePointOf R) (W : JFWeierstrassCurveOf R) : JFAffinePointOf R := (p.1, WeierstrassCurve.Affine.negY W p.1 p.2)
+open Classical in
+noncomputable abbrev JFAffineSlopeDomOf {R : Type} [Field R] (p : JFAffinePointOf R) (q : JFAffinePointOf R) (W : JFWeierstrassCurveOf R) : Prop := WeierstrassCurve.Affine.Equation W p.1 p.2 ∧ WeierstrassCurve.Affine.Equation W q.1 q.2 ∧ ¬(p.1 = q.1 ∧ p.2 = WeierstrassCurve.Affine.negY W q.1 q.2)
+open Classical in
+noncomputable abbrev JFAffineSlopeOf {R : Type} [Field R] (p : JFAffinePointOf R) (q : JFAffinePointOf R) (W : JFWeierstrassCurveOf R) : R := WeierstrassCurve.Affine.slope W p.1 q.1 p.2 q.2
+open Classical in
+noncomputable abbrev JFAffineSumOf {R : Type} [Field R] (p : JFAffinePointOf R) (q : JFAffinePointOf R) (W : JFWeierstrassCurveOf R) : JFAffinePointOf R := (WeierstrassCurve.Affine.addX W p.1 q.1 (WeierstrassCurve.Affine.slope W p.1 q.1 p.2 q.2), WeierstrassCurve.Affine.addY W p.1 q.1 p.2 (WeierstrassCurve.Affine.slope W p.1 q.1 p.2 q.2))
+open Classical in
+noncomputable abbrev JFAffinePolynomialOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) : Polynomial (Polynomial R) := WeierstrassCurve.Affine.polynomial W
+open Classical in
+noncomputable abbrev JFAddPolynomialOf {R : Type} [CommRing R] (p : JFAffinePointOf R) (l : R) (W : JFWeierstrassCurveOf R) : Polynomial R := WeierstrassCurve.Affine.addPolynomial W p.1 p.2 l
+abbrev JFProjectiveEquationOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (u : JFCoordTripleOf R) : Prop := WeierstrassCurve.Projective.Equation W u
+abbrev JFProjectiveNonsingularOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (u : JFCoordTripleOf R) : Prop := WeierstrassCurve.Projective.Nonsingular W u
+open Classical in
+noncomputable abbrev JFProjectiveNegOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) (W : JFWeierstrassCurveOf R) : JFCoordTripleOf R := WeierstrassCurve.Projective.neg W u
+open Classical in
+noncomputable abbrev JFProjectiveSumOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) (v : JFCoordTripleOf R) (W : JFWeierstrassCurveOf R) : JFCoordTripleOf R := WeierstrassCurve.Projective.add W u v
+open Classical in
+noncomputable abbrev JFProjectiveAddXYZOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) (v : JFCoordTripleOf R) (W : JFWeierstrassCurveOf R) : JFCoordTripleOf R := WeierstrassCurve.Projective.addXYZ W u v
+open Classical in
+noncomputable abbrev JFProjectiveDblXYZOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) (W : JFWeierstrassCurveOf R) : JFCoordTripleOf R := WeierstrassCurve.Projective.dblXYZ W u
+abbrev JFJacobianEquationOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (u : JFCoordTripleOf R) : Prop := WeierstrassCurve.Jacobian.Equation W u
+abbrev JFJacobianNonsingularOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (u : JFCoordTripleOf R) : Prop := WeierstrassCurve.Jacobian.Nonsingular W u
+open Classical in
+noncomputable abbrev JFJacobianNegOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) (W : JFWeierstrassCurveOf R) : JFCoordTripleOf R := WeierstrassCurve.Jacobian.neg W u
+open Classical in
+noncomputable abbrev JFJacobianSumOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) (v : JFCoordTripleOf R) (W : JFWeierstrassCurveOf R) : JFCoordTripleOf R := WeierstrassCurve.Jacobian.add W u v
+open Classical in
+noncomputable abbrev JFJacobianAddXYZOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) (v : JFCoordTripleOf R) (W : JFWeierstrassCurveOf R) : JFCoordTripleOf R := WeierstrassCurve.Jacobian.addXYZ W u v
+open Classical in
+noncomputable abbrev JFJacobianDblXYZOf {R : Type} [CommRing R] (u : JFCoordTripleOf R) (W : JFWeierstrassCurveOf R) : JFCoordTripleOf R := WeierstrassCurve.Jacobian.dblXYZ W u
+abbrev JFProjectiveEquivOf {R : Type} [CommRing R] (v : JFCoordTripleOf R) (u : JFCoordTripleOf R) : Prop := ∃ c : Rˣ, (fun i => (c : R) * v i) = u
+open Classical in
+noncomputable abbrev JFWPsiOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (n : ℝ) : Polynomial (Polynomial R) := WeierstrassCurve.ψ W ⌊n⌋
+open Classical in
+noncomputable abbrev JFWPrePsiOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (n : ℝ) : Polynomial R := WeierstrassCurve.preΨ W ⌊n⌋
+open Classical in
+noncomputable abbrev JFWPsiSqOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (n : ℝ) : Polynomial R := WeierstrassCurve.ΨSq W ⌊n⌋
+open Classical in
+noncomputable abbrev JFWPhiOf {R : Type} [CommRing R] (W : JFWeierstrassCurveOf R) (n : ℝ) : Polynomial R := WeierstrassCurve.Φ W ⌊n⌋
+abbrev JFIsRingHomForOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : Prop := ∃ g : R →+* S, ⇑g = f
+open Classical in
+noncomputable abbrev JFWMapOf {R S : Type} [CommRing R] [CommRing S] (W : JFWeierstrassCurveOf R) (f : R → S) : JFWeierstrassCurveOf S := if h : ∃ g : R →+* S, ⇑g = f then WeierstrassCurve.map W (Classical.choose h) else ⟨0, 0, 0, 0, 0⟩
+open Classical in
+noncomputable abbrev JFWBaseChangeOf {S A : Type} [CommRing S] [CommRing A] [Algebra A S] (W : JFWeierstrassCurveOf A) (_s : Set S) : JFWeierstrassCurveOf S := WeierstrassCurve.baseChange W S
+abbrev JFWIsIntegralOf {K A : Type} [Field K] [CommRing A] [Algebra A K] (_s : Set A) (W : JFWeierstrassCurveOf K) : Prop := WeierstrassCurve.IsIntegral A W
+open Classical in
+noncomputable abbrev JFWIntegralModelOf {K A : Type} [Field K] [CommRing A] [Algebra A K] (W : JFWeierstrassCurveOf K) (_s : Set A) : JFWeierstrassCurveOf A := if h : WeierstrassCurve.IsIntegral A W then haveI := h; WeierstrassCurve.integralModel A W else ⟨0, 0, 0, 0, 0⟩
+abbrev JFWIsMinimalOf {K A : Type} [Field K] [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A K] [IsFractionRing A K] (_s : Set A) (W : JFWeierstrassCurveOf K) : Prop := WeierstrassCurve.IsMinimal A W
+abbrev JFWGoodReductionOf {K A : Type} [Field K] [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A K] [IsFractionRing A K] (_s : Set A) (W : JFWeierstrassCurveOf K) : Prop := WeierstrassCurve.HasGoodReduction A W
+abbrev JFWMultReductionOf {K A : Type} [Field K] [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A K] [IsFractionRing A K] (_s : Set A) (W : JFWeierstrassCurveOf K) : Prop := WeierstrassCurve.HasMultiplicativeReduction A W
+abbrev JFWAddReductionOf {K A : Type} [Field K] [CommRing A] [IsDomain A] [IsDiscreteValuationRing A] [Algebra A K] [IsFractionRing A K] (_s : Set A) (W : JFWeierstrassCurveOf K) : Prop := WeierstrassCurve.HasAdditiveReduction A W
+/-- JF: the precoverages on a category: for each object a set of families of morphisms into it, its coverings (Mathlib
+`CategoryTheory.Precoverage C`; a coverage and a pretopology are precoverages with more properties). -/
+abbrev JFPrecoverageOf.{u} (C : Type u) [SmallCategory.{u} C] : Type u := CategoryTheory.Precoverage C
+abbrev JFIsCoverageOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : Prop := ∃ L : CategoryTheory.Coverage C, L.toPrecoverage = K
+abbrev JFIsPretopologyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] [CategoryTheory.Limits.HasPullbacks C] (K : JFPrecoverageOf C) : Prop := ∃ L : CategoryTheory.Pretopology C, L.toPrecoverage = K
+abbrev JFPreBaseChangeOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : Prop := K.IsStableUnderBaseChange
+abbrev JFPreCompositionOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : Prop := K.IsStableUnderComposition
+abbrev JFPreUnionOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : Prop := K.IsStableUnderSup
+abbrev JFPreIsosOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : Prop := K.HasIsos
+abbrev JFPrePullbacksOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : Prop := K.HasPullbacks
+open Classical in
+noncomputable abbrev JFPreToGrothendieckOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : LZGrothendieckTopologyOf C := K.toGrothendieck
+open Classical in
+noncomputable abbrev JFGrothendieckPrecoverageOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (J : LZGrothendieckTopologyOf C) : JFPrecoverageOf C := J.toPrecoverage
+/-- JF: a set of morphisms of a category, each with its ends, as a class of morphisms of Mathlib (`UMorphismPropertyOf`, also
+for a large category). -/
+def JFMorPropertyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (W : Set (ArrowsOf C)) : CategoryTheory.MorphismProperty C :=
+  fun X Y f => (⟨X, ⟨Y, f⟩⟩ : Σ X Y : C, (X ⟶ Y)) ∈ W
+/-- JF: a class of morphisms of Mathlib as a set of morphisms, each with its ends (`USetOfMorphisms`, also for a large category). -/
+def JFSetOfMorOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (P : CategoryTheory.MorphismProperty C) : Set (ArrowsOf C) :=
+  {f | P f.2.2}
+open Classical in
+noncomputable abbrev JFMorPrecoverageOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (W : Set (ArrowsOf C)) : JFPrecoverageOf C := (JFMorPropertyOf W).precoverage
+open Classical in
+noncomputable abbrev JFPreMorClassOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) : Set (ArrowsOf C) := JFSetOfMorOf K.morphismProperty
+abbrev JFPreGeneratesOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (J : LZGrothendieckTopologyOf C) (K : JFPrecoverageOf C) : Prop := CategoryTheory.Precoverage.Generates K J
+abbrev JFMorLocalTargetOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) (W : Set (ArrowsOf C)) : Prop := (JFMorPropertyOf W).IsLocalAtTarget K
+abbrev JFMorLocalSourceOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) (W : Set (ArrowsOf C)) : Prop := (JFMorPropertyOf W).IsLocalAtSource K
+abbrev JFObjLocalOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) (A : Set C) : Prop := CategoryTheory.ObjectProperty.IsLocal (fun X => X ∈ A) K
+open Classical in
+noncomputable abbrev JFPreComapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : JFPrecoverageOf D) (F : UFunctorOf C D) : JFPrecoverageOf C := K.comap F
+abbrev JFFunContinuousOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsContinuous J K
+abbrev JFFunCocontinuousOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsCocontinuous J K
+abbrev JFCoverPreservingOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := CategoryTheory.CoverPreserving J K F
+abbrev JFFunDenseSubsiteOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (J : LZGrothendieckTopologyOf C) (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsDenseSubsite J K
+abbrev JFCompatiblePreservingOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := CategoryTheory.CompatiblePreserving.{0} K F
+abbrev JFFunCoverDenseOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsCoverDense K
+abbrev JFFunLocallyFullOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsLocallyFull K
+abbrev JFFunLocallyFaithfulOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.IsLocallyFaithful K
+abbrev JFFunLocallyCoverDenseOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : Prop := F.LocallyCoverDense K
+open Classical in
+noncomputable abbrev JFInducedTopologyOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : LZGrothendieckTopologyOf C := F.inducedTopology K
+open Classical in
+noncomputable abbrev JFRestrictedTopologyOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (K : LZGrothendieckTopologyOf D) (F : UFunctorOf C D) : LZGrothendieckTopologyOf C := F.restrictedTopology K
+abbrev JFLocalSiteOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (J : LZGrothendieckTopologyOf C) : Prop := J.IsLocalSite
+open Classical in
+noncomputable abbrev JFCoherentTopologyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] [CategoryTheory.Precoherent C] (_s : Set C) : LZGrothendieckTopologyOf C := CategoryTheory.coherentTopology C
+open Classical in
+noncomputable abbrev JFRegularTopologyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] [CategoryTheory.Preregular C] (_s : Set C) : LZGrothendieckTopologyOf C := CategoryTheory.regularTopology C
+open Classical in
+noncomputable abbrev JFExtensiveTopologyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] [CategoryTheory.FinitaryPreExtensive C] (_s : Set C) : LZGrothendieckTopologyOf C := CategoryTheory.extensiveTopology C
+open Classical in
+noncomputable abbrev JFOverTopologyOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.OYOverOf C O] (J : LZGrothendieckTopologyOf C) (_s : Set O) : LZGrothendieckTopologyOf O := CategoryTheory.Functor.restrictedTopology (OYOverOf.toOver (C := C) (O := O)) (J.over (OYOverOf.base (C := C) (O := O)))
+abbrev JFCoversTopOf {I C : Type} [Leanify.Types.SmallCategory C] (J : LZGrothendieckTopologyOf C) (Y : I → C) : Prop := J.CoversTop Y
+/-- JF: a presheaf of the article on a category `C` with values in `A`, a functor from the opposite `O` of `C`, as a functor
+from Mathlib's `Cᵒᵖ` (where the article writes `C^{op}`, `O` is `Cᵒᵖ` and this is the functor itself). -/
+abbrev JFPre {O A : Type} (C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) : CategoryTheory.Functor Cᵒᵖ A :=
+  CategoryTheory.Functor.comp (UOppositeOf.ofOp (C := C) (O := O)) F
+/-- JF: a morphism of presheaves of the article as a morphism of functors from Mathlib's `Cᵒᵖ`. -/
+abbrev JFPreMap {O A : Type} (C : Type) [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) : JFPre C F ⟶ JFPre C G :=
+  CategoryTheory.Functor.whiskerLeft (UOppositeOf.ofOp (C := C) (O := O)) f
+abbrev JFPresheafIsSheafOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (J : LZGrothendieckTopologyOf C) (F : UFunctorOf O A) : Prop := CategoryTheory.Presheaf.IsSheaf J (JFPre C F)
+abbrev JFHasWeakSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
+abbrev JFHasSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasSheafify J A
+abbrev JFHasGlobalSectionsOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_s : Set A) (J : LZGrothendieckTopologyOf C) : Prop := ∃ _ : CategoryTheory.HasWeakSheafify J A, CategoryTheory.HasGlobalSectionsFunctor J A
+abbrev JFInvertedBySheafificationOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := J.W (JFPreMap C f)
+abbrev JFPreLocallyInjectiveOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory A] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.Presheaf.IsLocallyInjective J (JFPreMap C f)
+abbrev JFPreLocallySurjectiveOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory A] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.Presheaf.IsLocallySurjective J (JFPreMap C f)
+abbrev JFSheafifyDomOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
+open Classical in
+noncomputable abbrev JFSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : UFunctorOf O A := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.Functor.comp (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.sheafify J (JFPre C F)) else F
+open Classical in
+noncomputable abbrev JFToSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : F ⟶ JFSheafifyOf F J := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.eqToHom (by rw [JFPre, ← CategoryTheory.Functor.assoc, h.1.2]; rfl) ≫ CategoryTheory.Functor.whiskerLeft (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.toSheafify J (JFPre C F)) ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) else CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h])
+/-- JF: a category `O` that is the category of the open subsets of a topological space `X` (Mathlib `TopologicalSpace.Opens X`
+with its order as morphisms), given by functors to and from it that are inverse to each other. -/
+class JFOpensCategoryOf (X : Type) [TopologicalSpace X] (O : Type) [Leanify.Types.SmallCategory O] where
+  toOpens : CategoryTheory.Functor O (TopologicalSpace.Opens X)
+  ofOpens : CategoryTheory.Functor (TopologicalSpace.Opens X) O
+  to_of : CategoryTheory.Functor.comp toOpens ofOpens = CategoryTheory.Functor.id O
+  of_to : CategoryTheory.Functor.comp ofOpens toOpens = CategoryTheory.Functor.id (TopologicalSpace.Opens X)
+open Classical in
+noncomputable abbrev JFOpenSetOfOf {O X : Type} [Leanify.Types.SmallCategory O] [TopologicalSpace X] [Leanify.Types.JFOpensCategoryOf X O] (U : O) : Set X := (((JFOpensCategoryOf.toOpens (X := X) (O := O)).obj U : TopologicalSpace.Opens X) : Set X)
+open Classical in
+noncomputable abbrev JFOpenCoverTopologyOf {O X : Type} [Leanify.Types.SmallCategory O] [TopologicalSpace X] [Leanify.Types.JFOpensCategoryOf X O] (_s : Set O) : LZGrothendieckTopologyOf O := CategoryTheory.Functor.restrictedTopology (JFOpensCategoryOf.toOpens (X := X) (O := O)) (Opens.grothendieckTopology X)
+/-- JF: a monoid as an object of the category of monoids (Mathlib `MonCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFMonCatOf : Type 1 := MonCat.{0}
+/-- JF: the category of monoids, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFMonCatCat : SmallCategory.{1} JFMonCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} MonCat.{0})
+open Classical in
+noncomputable abbrev JFMonCatMkOf {M : Type} [Monoid M] (_s : Set M) : JFMonCatOf := MonCat.of M
+abbrev JFIsMonoidHomOf {M N : Type} [Monoid M] [Monoid N] (f : M → N) : Prop := ∃ g : M →* N, ⇑g = f
+open Classical in
+/-- JF: the morphism of the category of monoids that a homomorphism `f` is (Mathlib `MonCat.ofHom`); the trivial
+homomorphism where `f` is none. -/
+noncomputable abbrev JFMonCatHomOf {M N : Type} [Monoid M] [Monoid N] (f : M → N) : MonCat.of M ⟶ MonCat.of N :=
+  MonCat.ofHom (if h : ∃ g : M →* N, ⇑g = f then Classical.choose h else 1)
+/-- JF: a commutative monoid as an object of the category of commutative monoids (Mathlib `CommMonCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFCommMonCatOf : Type 1 := CommMonCat.{0}
+/-- JF: the category of commutative monoids, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFCommMonCatCat : SmallCategory.{1} JFCommMonCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} CommMonCat.{0})
+open Classical in
+noncomputable abbrev JFCommMonCatMkOf {M : Type} [CommMonoid M] (_s : Set M) : JFCommMonCatOf := CommMonCat.of M
+abbrev JFIsCommMonoidHomOf {M N : Type} [CommMonoid M] [CommMonoid N] (f : M → N) : Prop := ∃ g : M →* N, ⇑g = f
+open Classical in
+/-- JF: the morphism of the category of commutative monoids that a homomorphism `f` is (Mathlib `CommMonCat.ofHom`); the trivial
+homomorphism where `f` is none. -/
+noncomputable abbrev JFCommMonCatHomOf {M N : Type} [CommMonoid M] [CommMonoid N] (f : M → N) : CommMonCat.of M ⟶ CommMonCat.of N :=
+  CommMonCat.ofHom (if h : ∃ g : M →* N, ⇑g = f then Classical.choose h else 1)
+/-- JF: an additive monoid as an object of the category of additive monoids (Mathlib `AddMonCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFAddMonCatOf : Type 1 := AddMonCat.{0}
+/-- JF: the category of additive monoids, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFAddMonCatCat : SmallCategory.{1} JFAddMonCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} AddMonCat.{0})
+open Classical in
+noncomputable abbrev JFAddMonCatMkOf {M : Type} [AddMonoid M] (_s : Set M) : JFAddMonCatOf := AddMonCat.of M
+abbrev JFIsAddMonoidHomOf {M N : Type} [AddMonoid M] [AddMonoid N] (f : M → N) : Prop := ∃ g : M →+ N, ⇑g = f
+open Classical in
+/-- JF: the morphism of the category of additive monoids that a homomorphism `f` is (Mathlib `AddMonCat.ofHom`); the trivial
+homomorphism where `f` is none. -/
+noncomputable abbrev JFAddMonCatHomOf {M N : Type} [AddMonoid M] [AddMonoid N] (f : M → N) : AddMonCat.of M ⟶ AddMonCat.of N :=
+  AddMonCat.ofHom (if h : ∃ g : M →+ N, ⇑g = f then Classical.choose h else 0)
+/-- JF: an additive commutative monoid as an object of the category of additive commutative monoids (Mathlib `AddCommMonCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFAddCommMonCatOf : Type 1 := AddCommMonCat.{0}
+/-- JF: the category of additive commutative monoids, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFAddCommMonCatCat : SmallCategory.{1} JFAddCommMonCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} AddCommMonCat.{0})
+open Classical in
+noncomputable abbrev JFAddCommMonCatMkOf {M : Type} [AddCommMonoid M] (_s : Set M) : JFAddCommMonCatOf := AddCommMonCat.of M
+abbrev JFIsAddCommMonoidHomOf {M N : Type} [AddCommMonoid M] [AddCommMonoid N] (f : M → N) : Prop := ∃ g : M →+ N, ⇑g = f
+open Classical in
+/-- JF: the morphism of the category of additive commutative monoids that a homomorphism `f` is (Mathlib `AddCommMonCat.ofHom`); the trivial
+homomorphism where `f` is none. -/
+noncomputable abbrev JFAddCommMonCatHomOf {M N : Type} [AddCommMonoid M] [AddCommMonoid N] (f : M → N) : AddCommMonCat.of M ⟶ AddCommMonCat.of N :=
+  AddCommMonCat.ofHom (if h : ∃ g : M →+ N, ⇑g = f then Classical.choose h else 0)
+/-- JF: an additive group as an object of the category of additive groups (Mathlib `AddGrpCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFAddGrpCatOf : Type 1 := AddGrpCat.{0}
+/-- JF: the category of additive groups, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFAddGrpCatCat : SmallCategory.{1} JFAddGrpCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} AddGrpCat.{0})
+open Classical in
+noncomputable abbrev JFAddGrpCatMkOf {M : Type} [AddGroup M] (_s : Set M) : JFAddGrpCatOf := AddGrpCat.of M
+abbrev JFIsAddGroupHomOf {M N : Type} [AddGroup M] [AddGroup N] (f : M → N) : Prop := ∃ g : M →+ N, ⇑g = f
+open Classical in
+/-- JF: the morphism of the category of additive groups that a homomorphism `f` is (Mathlib `AddGrpCat.ofHom`); the trivial
+homomorphism where `f` is none. -/
+noncomputable abbrev JFAddGrpCatHomOf {M N : Type} [AddGroup M] [AddGroup N] (f : M → N) : AddGrpCat.of M ⟶ AddGrpCat.of N :=
+  AddGrpCat.ofHom (if h : ∃ g : M →+ N, ⇑g = f then Classical.choose h else 0)
+/-- JF: a commutative group as an object of the category of commutative groups (Mathlib `CommGrpCat`), a sort of the vocabulary in `Type 1`: a large category, whose objects the
+article binds. -/
+abbrev JFCommGrpCatOf : Type 1 := CommGrpCat.{0}
+/-- JF: the category of commutative groups, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFCommGrpCatCat : SmallCategory.{1} JFCommGrpCatOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} CommGrpCat.{0})
+open Classical in
+noncomputable abbrev JFCommGrpCatMkOf {M : Type} [CommGroup M] (_s : Set M) : JFCommGrpCatOf := CommGrpCat.of M
+abbrev JFIsCommGroupHomOf {M N : Type} [CommGroup M] [CommGroup N] (f : M → N) : Prop := ∃ g : M →* N, ⇑g = f
+open Classical in
+/-- JF: the morphism of the category of commutative groups that a homomorphism `f` is (Mathlib `CommGrpCat.ofHom`); the trivial
+homomorphism where `f` is none. -/
+noncomputable abbrev JFCommGrpCatHomOf {M N : Type} [CommGroup M] [CommGroup N] (f : M → N) : CommGrpCat.of M ⟶ CommGrpCat.of N :=
+  CommGrpCat.ofHom (if h : ∃ g : M →* N, ⇑g = f then Classical.choose h else 1)
+/-- JF: a set as an object of the category of sets (Mathlib's category of types, `Type`), a sort of the vocabulary in
+`Type 1`: a large category, whose objects the article binds (irreducible, so that such an object is no type of the article). -/
+@[irreducible] def JFSetCatOf : Type 1 := Type
+/-- JF: the category of sets, as a category of the vocabulary (its morphisms in `Type`). -/
+@[reducible] def JFSetCatAux : CategoryTheory.Category.{0} Type := inferInstance
+unseal JFSetCatOf in
+instance JFSetCatCat : SmallCategory.{1} JFSetCatOf where
+  toCategory := JFSetCatAux
+unseal JFSetCatOf in
+abbrev JFSetTopologyOf : LZGrothendieckTopologyOf JFSetCatOf := (CategoryTheory.typesGrothendieckTopology.{0} : CategoryTheory.GrothendieckTopology Type)
+unseal JFSetCatOf in
+abbrev JFSetPrecoverageOf : JFPrecoverageOf JFSetCatOf := (CategoryTheory.Types.jointlySurjectivePrecoverage.{0} : CategoryTheory.Precoverage Type)
+/-- JF: a commutative algebra over `R` as an object of their category (Mathlib `CommAlgCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFCommAlgCatOf (R : Type) [CommRing R] : Type 1 := CommAlgCat.{0} R
+/-- JF: the category of commutative algebras over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFCommAlgCatCat (R : Type) [CommRing R] : SmallCategory.{1} (JFCommAlgCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (CommAlgCat.{0} R))
+open Classical in
+noncomputable abbrev JFCommAlgCatMkOf {A R : Type} [CommRing A] [CommRing R] [Algebra R A] (_r : Set R) (_s : Set A) : JFCommAlgCatOf R := CommAlgCat.of R A
+/-- JF: a module over `R` as an object of their category (Mathlib `SemimoduleCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFSemimoduleCatOf (R : Type) [Ring R] : Type 1 := SemimoduleCat.{0} R
+/-- JF: the category of semimodules over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFSemimoduleCatCat (R : Type) [Ring R] : SmallCategory.{1} (JFSemimoduleCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (SemimoduleCat.{0} R))
+open Classical in
+noncomputable abbrev JFSemimoduleCatMkOf {A R : Type} [AddCommGroup A] [Ring R] [Module R A] (_r : Set R) (_s : Set A) : JFSemimoduleCatOf R := SemimoduleCat.of R A
+/-- JF: a commutative bialgebra over `R` as an object of their category (Mathlib `CommBialgCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFCommBialgCatOf (R : Type) [CommRing R] : Type 1 := CommBialgCat.{0} R
+/-- JF: the category of commutative bialgebras over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFCommBialgCatCat (R : Type) [CommRing R] : SmallCategory.{1} (JFCommBialgCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (CommBialgCat.{0} R))
+open Classical in
+noncomputable abbrev JFCommBialgCatMkOf {A R : Type} [CommRing A] [CommRing R] [Bialgebra R A] (_r : Set R) (_s : Set A) : JFCommBialgCatOf R := CommBialgCat.of R A
+/-- JF: a coalgebra over `R` as an object of their category (Mathlib `CoalgCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFCoalgCatOf (R : Type) [CommRing R] : Type 1 := CoalgCat.{0} R
+/-- JF: the category of coalgebras over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFCoalgCatCat (R : Type) [CommRing R] : SmallCategory.{1} (JFCoalgCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (CoalgCat.{0} R))
+open Classical in
+noncomputable abbrev JFCoalgCatMkOf {A R : Type} [AddCommGroup A] [CommRing R] [Module R A] [Coalgebra R A] (_r : Set R) (_s : Set A) : JFCoalgCatOf R := CoalgCat.of R A
+/-- JF: a finitely generated module over `R` as an object of their category (Mathlib `FGModuleCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFFGModuleCatOf (R : Type) [Ring R] : Type 1 := FGModuleCat.{0} R
+/-- JF: the category of finitely generated modules over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFFGModuleCatCat (R : Type) [Ring R] : SmallCategory.{1} (JFFGModuleCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (FGModuleCat.{0} R))
+/-- JF: a topological module over `R` as an object of their category (Mathlib `TopModuleCat R`), a sort of the vocabulary in `Type 1`: a
+large category, whose objects the article binds. -/
+abbrev JFTopModuleCatOf (R : Type) [Ring R] [TopologicalSpace R] : Type 1 := TopModuleCat.{0} R
+/-- JF: the category of topological modules over `R`, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JFTopModuleCatCat (R : Type) [Ring R] [TopologicalSpace R] : SmallCategory.{1} (JFTopModuleCatOf R) where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (TopModuleCat.{0} R))
+abbrev JFCommAlgFiniteEtaleOf {R : Type} [CommRing R] (X : JFCommAlgCatOf R) : Prop := CommAlgCat.finiteEtale R X
+open Classical in
+noncomputable abbrev JFSchemePrecoverageOf (W : Set (ArrowsOf LZSchemeOf)) : JFPrecoverageOf LZSchemeOf := AlgebraicGeometry.Scheme.precoverage (JFMorPropertyOf (C := LZSchemeOf) W)
+open Classical in
+noncomputable abbrev JFSchemeQCPrecoverageOf (W : Set (ArrowsOf LZSchemeOf)) : JFPrecoverageOf LZSchemeOf := AlgebraicGeometry.Scheme.propQCPrecoverage (JFMorPropertyOf (C := LZSchemeOf) W)
+abbrev JFSchemeJointlySurjectiveOf (K : JFPrecoverageOf LZSchemeOf) : Prop := AlgebraicGeometry.Scheme.JointlySurjective K
+open Classical in
+noncomputable abbrev JFSchemeZariskiOf : LZGrothendieckTopologyOf LZSchemeOf := AlgebraicGeometry.Scheme.zariskiTopology
+/-- JF: the gluing data of schemes (Mathlib `AlgebraicGeometry.Scheme.GlueData.{0}`): schemes `U_i`, open subschemes
+`V_ij` of `U_i` and isomorphisms `V_ij ≅ V_ji` with the cocycle condition; a closed sort of the vocabulary in `Type 1`. -/
+abbrev JFSchemeGlueDataOf : Type 1 := AlgebraicGeometry.Scheme.GlueData.{0}
+open Classical in
+noncomputable abbrev JFSchemeGluedOf (D : JFSchemeGlueDataOf) : LZSchemeOf := D.glued
+end JF1
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

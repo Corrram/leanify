@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): matroids: independent sets, bases, circuits, flats, closures, ranks, loops, minors, duals, images.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matroids, batch JC1}
+
+\begin{lemma}\label{minvrank}
+Let $X$ be a set, let $M$ be a matroid on $X$. If $M$ is finitary, then $M$ is with invariant cardinal rank.
+\end{lemma}
+
+\begin{lemma}\label{mrankinf}
+Let $X$ be a set, let $M$ be a matroid on $X$. If $M$ is of infinite rank, then $M$ is not of finite rank.
+\end{lemma}
+
+\begin{lemma}\label{mrankpos}
+Let $X$ be a set, let $M$ be a matroid on $X$. If $M$ is of positive rank, then $M$ is with a nonempty ground set.
+\end{lemma}
+
+\begin{lemma}\label{mloopless}
+Let $X$ be a set, let $M$ be a matroid on $X$. Then the loopless part of $M$ is loopless.
+\end{lemma}
+
+\begin{lemma}\label{mloopy}
+Let $X$ be a set and let $A$ be a subset of $X$. Then the dual of the loopy matroid on $A$ equals the free matroid on $A$.
+\end{lemma}
+
+\begin{lemma}\label{mfree}
+Let $X$ be a set, let $A$ and $B$ be subsets of $X$ with $A\subseteq B$ and let $N$ be a matroid on $B$. If $N$ equals the free matroid on $B$, then $A$ is independent in $N$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): derived categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: derived categories}
+
+\begin{lemma}\label{derqis}
+Let $C$ be an abelian category. Let $X$ and $Y$ be objects of the derived category of $C$. Let $K$ and $L$ be cochain complexes in $C$. Let $f\colon K\to L$ be a morphism. Let $A\in C$. Let $n$ be an integer. Then the image of $f$ in the derived category is an isomorphism if and only if $f$ is a quasi-isomorphism. If $X$ is the image of $K$ in the derived category and $A$ is the homology of $K$ in degree $n$, then the homology of $X$ in degree $n$ is isomorphic as an object to $A$. If $X$ is the stalk object of $A$ in degree $n$ of the derived category, then the homology of $X$ in degree $n$ is isomorphic as an object to $A$. If $X$ is concentrated in degrees at most $n$, then the homology of $X$ in degree $n+1$ is a zero object. If $X$ is concentrated in degrees at least $n$, then the homology of $X$ in degree $n-1$ is a zero object. If $X$ is concentrated in degrees at most $n$, then $X$ is bounded above. If $X$ is bounded below, then the shift of the complex $X$ by $n$ is bounded below. Then the cone triangle of $f$ in the derived category is distinguished. If $K$ is bounded below, then the image of $K$ in the derived category is bounded below.
+\end{lemma}
+
+\begin{lemma}\label{deriso}
+Let $C$ be an abelian category. Let $X$ and $Y$ be objects of the derived category of $C$. Let $f\colon X\to Y$ be an isomorphism. Let $A,B\in C$. Let $g\colon A\to B$ be a morphism. Let $n$ be an integer. If the homology morphism of $f$ in degree $n$ is equal as a morphism to $g$, then $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{derdelta}
+Let $C$ be an abelian category. Let $T$ be a distinguished triangle in the derived category of $C$. Let $Y$ be an object of the derived category of $C$. Let $n$ be an integer. If $Y$ is the second object of $T$ and the homology of $Y$ in degree $n$ is a zero object, then the connecting morphism of $T$ from degree $n$ is a monomorphism. If the first morphism of $T$ is an isomorphism and $Y$ is the third object of $T$, then the homology of $Y$ in degree $n$ is a zero object.
+\end{lemma}
+
+\begin{lemma}\label{dersingle}
+Let $C$ be an abelian category. Let $T$ be a triangle in the derived category of $C$. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Suppose that $f$ is short exact before $g$. If $T$ is the triangle in the derived category of the short exact sequence $f$ and $g$, then $T$ is distinguished.
+\end{lemma}
+
+\begin{lemma}\label{derses}
+Let $C$ be an abelian category. Let $T$ be a triangle in the derived category of $C$. Let $K$, $L$ and $M$ be cochain complexes in $C$. Let $u\colon K\to L$ and $v\colon L\to M$ be morphisms. Suppose that $u$ is short exact before $v$. If $T$ is the triangle in the derived category of the short exact sequence of complexes $u$ and $v$, then $T$ is distinguished.
+\end{lemma}
+
+\end{document}

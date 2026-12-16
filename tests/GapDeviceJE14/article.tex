@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): triangulated functors and triangulated spectral objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: triangulated functors and triangulated spectral objects}
+
+\begin{lemma}\label{trifunctor}
+Let $C$ and $D$ be pretriangulated preadditive categories with zero object. Let $F\colon C\to D$ be a triangulated functor. Let $T$ be a triangle in $C$. If $T$ is distinguished, then the image of $T$ under $F$ is distinguished.
+\end{lemma}
+
+\begin{lemma}\label{trifunobj}
+Let $C$ and $D$ be pretriangulated preadditive categories with zero object. Let $F\colon C\to D$ be a triangulated functor. Let $T$ be a triangle in $C$. Let $S$ be a triangle in $D$. Let $G\colon C\to D$ be a functor. Let $X\in C$. If $G$ is the underlying functor of $F$ and $S$ is the image of $T$ under $F$ and $X$ is the first object of $T$, then the first object of $S$ is equal to $G(X)$.
+\end{lemma}
+
+\begin{lemma}\label{trspectri}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $I$ be a category. Let $E$ be a triangulated spectral object in $C$ indexed by $I$. Let $i,j,k\in I$. Let $f\colon i\to j$ and $g\colon j\to k$ be morphisms. Then the triangle of $E$ at $f$ and $g$ is distinguished. Then the third morphism of the triangle of $E$ at $f$ and $g$ is equal to the connecting morphism of $E$ at $f$ and $g$.
+\end{lemma}
+
+\end{document}

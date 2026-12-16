@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): matroids: independent sets, bases, circuits, flats, closures, ranks, loops, minors, duals, images.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matroids, batch JC1}
+
+\begin{lemma}\label{mnonloop}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $e\in X$. Then $e$ is a nonloop of $M$ if and only if $e$ is not a loop of $M$.
+\end{lemma}
+
+\begin{lemma}\label{mminor}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $N$ be a restriction of $M$. Then $N$ is a minor of $M$.
+\end{lemma}
+
+\begin{lemma}\label{mstrict}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $N$ be a proper restriction of $M$. Then $N$ is a proper minor of $M$.
+\end{lemma}
+
+\begin{lemma}\label{mrankfinite}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $I$ be a subset of $X$ that is independent in $M$. If $M$ is of finite rank, then $I$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{mfinite}
+Let $X$ be a finite set and let $M$ be a matroid on $X$. Then $M$ is with a finite ground set.
+\end{lemma}
+
+\begin{lemma}\label{mfinitary}
+Let $X$ be a set, let $M$ be a matroid on $X$. If $M$ is of finite rank, then $M$ is finitary.
+\end{lemma}
+
+\end{document}

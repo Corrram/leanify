@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): the simplex category and simplicial sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: the simplex category and simplicial sets}
+
+\begin{lemma}\label{simplexdim}
+Let $a$ and $b$ be objects of the simplex category. Let $f\colon a\to b$ be a morphism. Let $n$ and $i$ be nonnegative integers. If $f$ is a monomorphism, then the dimension of $a$ is at most the dimension of $b$. Then the dimension of the object of dimension $n$ of the simplex category is equal to $n$. If $i\le n+1$ and the coface map of the simplex category from dimension $n$ with index $i$ is equal as a morphism to $f$, then $f$ is a monomorphism. If $i\le n$ and the codegeneracy map of the simplex category into dimension $n$ with index $i$ is equal as a morphism to $f$, then $f$ is an epimorphism. Then the reverse of the reverse of $f$ is equal to $f$.
+\end{lemma}
+
+\begin{lemma}\label{simplexconst}
+Let $a$ and $b$ be objects of the simplex category. Let $f\colon a\to b$ and $g\colon b\to b$ be morphisms. Let $i$ be a nonnegative integer. If $i$ is at most the dimension of $b$ and $g$ is the constant map between $b$ and $b$ at $i$, then $g\circ f$ is the constant map between $a$ and $b$ at $i$.
+\end{lemma}
+
+\begin{lemma}\label{topsimplex}
+Let $X$ and $Y$ be objects of the category of topological spaces. Let $f,g\colon Y\to X$ be morphisms. If $X$ is the topological standard simplex of dimension $0$, then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{stdzero}
+Let $X$ and $Y$ be simplicial sets. Let $f,g\colon Y\to X$ be morphisms. If $X$ is the standard simplex of dimension $0$, then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{nondegiff}
+Let $X$ be a simplicial set. Let $x$ be a simplex of $X$. Then $x$ is degenerate if and only if $x$ is not nondegenerate. If $x$ is of dimension $0$, then $x$ is nondegenerate. If $x$ is of dimension $0$, then the classifying morphism of $x$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{constcomp}
+Let $X$ and $Y$ be simplicial sets. Let $f\colon X\to Y$ and $g\colon Y\to Y$ be morphisms. Let $y$ be a simplex of $Y$ of dimension $0$. If the constant morphism on $Y$ at $y$ is equal as a morphism to $g$, then the constant morphism on $X$ at $y$ is equal as a morphism to $g\circ f$.
+\end{lemma}
+
+\begin{lemma}\label{relativeiso}
+Let $C$ be an abelian category with coproducts. Let $R\in C$. Let $A$ and $X$ be simplicial sets. Let $i\colon A\to X$ be a monomorphism. Let $n$ be a nonnegative integer. If $i$ is an isomorphism, then the relative homology of $i$ in degree $n$ with coefficients $R$ is a zero object. If $i$ is an isomorphism, then the relative chain complex of $i$ with coefficients $R$ is acyclic.
+\end{lemma}
+
+\end{document}

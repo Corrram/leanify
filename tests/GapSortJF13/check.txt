@@ -1,0 +1,8 @@
+tests/GapSortJF13/article.tex:15:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Precoherent}(X)\land \operatorname{CategoryTheory.Preregular}(X)\Rightarrow \forall y\in \operatorname{LZGrothendieckTopologyOf}(X)\text{ with }y=\operatorname{RegularTopology}(z\mapsto \top),\ \operatorname{finer}(\operatorname{CoherentTopology}(z\mapsto \top))(y)
+tests/GapSortJF13/article.tex:19:36: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Precoherent}(X)\Rightarrow \operatorname{Subcanonical}(\operatorname{CoherentTopology}(y\mapsto \top))
+tests/GapSortJF13/article.tex:23:35: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preregular}(X)\Rightarrow \operatorname{Subcanonical}(\operatorname{RegularTopology}(y\mapsto \top))
+tests/GapSortJF13/article.tex:27:47: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.FinitaryPreExtensive}(X)\Rightarrow \operatorname{Subcanonical}(\operatorname{ExtensiveTopology}(y\mapsto \top))
+tests/GapSortJF13/article.tex:31:84: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{LZGrothendieckTopologyOf}(X),\ \forall z\in X,\ \forall S\in \mathrm{Type},\ \operatorname{SmallCategory}(S)\land \operatorname{OYOverOf}(X)(S)\land \operatorname{Slice}(z)\Rightarrow \operatorname{Subcanonical}(y)\Rightarrow \operatorname{Subcanonical}(\operatorname{OverTopology}(y)(t\mapsto \top))
+tests/GapSortJF13/article.tex: 0 definitions, 5 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

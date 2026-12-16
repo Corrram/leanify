@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): group words, the reduction in a free group, and cyclic words.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Group words and cyclic words, batch JC1}
+
+\begin{lemma}\label{cynil}
+Let $X$ be a set. Then the length of the empty cyclic word over $X$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{cylist}
+Let $X$ be a set and let $w$ be a list of elements of $X$. Then the length of the cyclic word of $w$ equals the length of $w$.
+\end{lemma}
+
+\begin{lemma}\label{cynontriv}
+Let $X$ be a set and let $c$ be a cyclic word over $X$. If the length of $c$ is at least $2$ and $c$ is without repeated letters, then $c$ is with two different letters.
+\end{lemma}
+
+\begin{lemma}\label{cychain}
+Let $X$ be a set, let $c$ be a cyclic word over $X$ and let $\preceq$ be a partial order on $X$. Let $x$ and $y$ be letters of $c$. If $c$ is cyclically chained by $\preceq$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{cyperm}
+Let $X$ be a set, let $c$ be a cyclic word over $X$ that is without repeated letters and let $x$ be a letter of $c$. Let $f$ be the permutation of $c$. Then $f(x)$ equals the successor in $c$ of $x$.
+\end{lemma}
+
+\begin{lemma}\label{cyorbit}
+Let $X$ be a set, let $f\colon X\to X$ be a map and let $x\in X$. Then the periodic orbit of $x$ under $f$ is without repeated letters.
+\end{lemma}
+
+\end{document}

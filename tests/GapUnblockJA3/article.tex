@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Hahn series.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Hahn series}
+
+Throughout, let $R$ and $S$ be commutative rings, let $G$ be a linearly ordered additive abelian group and let $f\colon R\to S$ be a ring homomorphism.
+
+\begin{lemma}\label{hsingle}
+Let $a\in G$ and let $r\in R$. Let $x$ be a Hahn series over $R$ with exponents in $G$. If $x$ is the Hahn monomial of exponent $a$ with coefficient $r$, then $x(a)=r$.
+\end{lemma}
+
+\begin{lemma}\label{hsupport}
+Let $a\in G$. Let $x$ be a Hahn series over $R$ with exponents in $G$. If $x(a)\ne 0$, then $a$ lies in the support of the Hahn series $x$.
+\end{lemma}
+
+\begin{lemma}\label{horder}
+Let $a\in G$. Let $x$ be a Hahn series over $R$ with exponents in $G$. If $x(a)\ne 0$, then the order of the Hahn series $x$ is at most $a$.
+\end{lemma}
+
+\begin{lemma}\label{hordertop}
+Let $a\in G$ and let $r\in R$. Let $x$ be a Hahn series over $R$ with exponents in $G$. If $r\ne 0$ and $x$ is the Hahn monomial of exponent $a$ with coefficient $r$, then the extended order of $x$ is the top-extended copy of $a$.
+\end{lemma}
+
+\begin{lemma}\label{hleading}
+Let $a\in G$ and let $r\in R$. Let $x$ be a Hahn series over $R$ with exponents in $G$. If $x$ is the Hahn monomial of exponent $a$ with coefficient $r$, then the leading coefficient of the Hahn series $x$ is $r$.
+\end{lemma}
+
+\begin{lemma}\label{hmap}
+Let $x$ be a Hahn series over $R$ with exponents in $G$. Let $y$ be a Hahn series over $S$ with exponents in $G$. Let $a\in G$. If $y$ is the coefficientwise image of $x$ under $f$, then $y(a)=f(x(a))$.
+\end{lemma}
+
+\begin{lemma}\label{hconst}
+Let $r,s\in R$. Let $x$ be a Hahn series over $R$ with exponents in $G$. Let $y$ be a Hahn series over $R$ with exponents in $G$. If $x$ is the constant Hahn series of $r$ with exponents in $G$ and $y$ is the constant Hahn series of $s$ with exponents in $G$, then $xy$ is the constant Hahn series of $rs$ with exponents in $G$.
+\end{lemma}
+
+\begin{lemma}\label{hemb}
+Let $R$ be a commutative ring, let $A$ be a totally ordered set and let $B$ be a totally ordered set. Let $g\colon A\to B$ be an order embedding and let $a\in A$. Let $x$ be a Hahn series over $R$ with exponents in $A$. Let $y$ be a Hahn series over $R$ with exponents in $B$. If $y$ is the exponentwise image of $x$ under $g$, then $y(g(a))=x(a)$.
+\end{lemma}
+
+\end{document}

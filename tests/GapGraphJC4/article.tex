@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): multigraphs with loops and parallel edges, and their subgraphs.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Multigraphs, batch JC1}
+
+\begin{lemma}\label{grestrict}
+Let $V$ and $E$ be sets, let $G$ be a multigraph on $V$ with edges in $E$ and let $F$ be a subset of $E$. Then the edge set of the restriction of $G$ to the edges $F$ is a subset of $F$.
+\end{lemma}
+
+\begin{lemma}\label{gbouquet}
+Let $V$ and $E$ be sets, let $x\in V$ and let $F$ be a subset of $E$. Then the edge set of the bouquet at $x$ of the edges $F$ equals $F$.
+\end{lemma}
+
+\begin{lemma}\label{gbanana}
+Let $V$ and $E$ be sets, let $x,y\in V$, let $F$ be a nonempty subset of $E$, let $W$ be a subset of $V$ and let $G$ be a multigraph on $W$ with edges in $E$. If $G$ equals the bundle between $x$ and $y$ of the parallel edges $F$, then $x$ is adjacent to $y$ in $G$.
+\end{lemma}
+
+\end{document}

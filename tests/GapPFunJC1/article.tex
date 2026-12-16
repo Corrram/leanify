@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): partial functions and computability relative to an oracle.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Partial functions, batch JC1}
+
+\begin{lemma}\label{pfdom}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map. Then the domain of definition of the partial map given by $f$ equals $X$.
+\end{lemma}
+
+\begin{lemma}\label{pfcore}
+Let $X$ and $Y$ be sets and let $f$ be a partial map on $X$ with values in $Y$. Let $B$ be a subset of $Y$. Let $C$ be the core of $B$ under $f$ and let $D$ be the domain of definition of $f$. Then the preimage of $B$ under $f$ equals $C\cap D$.
+\end{lemma}
+
+\begin{lemma}\label{pfpre}
+Let $X$ and $Y$ be sets and let $f$ be a partial map on $X$ with values in $Y$. Let $B$ be a subset of $Y$. Let $D$ be the domain of definition of $f$. Then the preimage of $B$ under $f$ is a subset of $D$.
+\end{lemma}
+
+\begin{lemma}\label{natpartrec}
+Let $f$ be a number-theoretic partial function and let $O$ be an oracle set. If $f$ is partial recursive, then $f$ is recursive in $O$.
+\end{lemma}
+
+\end{document}

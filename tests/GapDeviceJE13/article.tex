@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): objects of a model category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: objects of a model category}
+
+\begin{lemma}\label{modhtp}
+Let $C$ be a model category with initial object with terminal object. Let $X$ be a cofibrant object of $C$. Let $Y$ be a fibrant object of $C$. Let $f,g,h\colon X\to Y$ be morphisms. Then $f$ is left-homotopic to $g$ if and only if $f$ is right-homotopic to $g$. If $f$ is left-homotopic to $g$ and $g$ is left-homotopic to $h$, then $f$ is left-homotopic to $h$. If $f$ is right-homotopic to $g$ and $g$ is right-homotopic to $h$, then $f$ is right-homotopic to $h$.
+\end{lemma}
+
+\begin{lemma}\label{modres}
+Let $C$ be a model category with initial object with terminal object. Let $X$ be a cofibrant object of $C$. Then the bifibrant resolution of $X$ is a fibrant object. Then the bifibrant resolution of $X$ is a cofibrant object. Then the inclusion into the bifibrant resolution of $X$ is a cofibration. Then the inclusion into the bifibrant resolution of $X$ is a weak equivalence.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): triangles.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: triangles}
+
+\begin{lemma}\label{trirot}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $T$ be a distinguished triangle in $C$. Let $X,Y\in C$. Let $n$ be an integer. Then the rotation of $T$ is distinguished. Then the inverse rotation of $T$ is distinguished. Then the inverse rotation of the rotation of $T$ is isomorphic as a triangle to $T$. Then the shift of $T$ by $n$ is distinguished. Then the contractible triangle on $X$ is distinguished. Then the split triangle on $X$ and $Y$ is distinguished. If the first morphism of $T$ is an isomorphism, then the third object of $T$ is a zero object. If the third morphism of $T$ is a zero morphism, then the first morphism of $T$ is a monomorphism. If the shift of the object $X$ by $n$ is a zero object, then $X$ is a zero object.
+\end{lemma}
+
+\begin{lemma}\label{trizero}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $T$ be a distinguished triangle in $C$. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If the first morphism of $T$ is equal as a morphism to $f$ and the second morphism of $T$ is equal as a morphism to $g$, then $g\circ f$ is a zero morphism.
+\end{lemma}
+
+\begin{lemma}\label{trimk}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $T$ be a triangle in $C$. Let $X,Y,Z,W\in C$. Let $u\colon X\to Y$, $v\colon Y\to Z$ and $w\colon Z\to W$ be morphisms. Suppose that the first morphism of $T$ is equal as a morphism to $u$. Suppose that the second morphism of $T$ is equal as a morphism to $v$. Suppose that the third morphism of $T$ is equal as a morphism to $w$. Then the triangle formed by $u$, $v$ and $w$ is equal to $T$.
+\end{lemma}
+
+\begin{lemma}\label{trithree}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $T$ and $S$ be distinguished triangles in $C$. Let $f$ be a morphism of triangles from $T$ to $S$. Suppose that the first component of $f$ is an isomorphism. Suppose that the second component of $f$ is an isomorphism. Then the third component of $f$ is an isomorphism.
+\end{lemma}
+
+\end{document}

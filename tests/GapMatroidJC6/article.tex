@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): matroids: independent sets, bases, circuits, flats, closures, ranks, loops, minors, duals, images.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matroids, batch JC1}
+
+\begin{lemma}\label{mcrk}
+Let $X$ be a set, let $M$ be a matroid on $X$, let $A$ be a subset of $X$ and let $\kappa$ and $\lambda$ be cardinals. If $\kappa$ equals the cardinal rank of $A$ in $M$ and $\lambda$ equals the cardinal rank of $M$, then $\kappa\le\lambda$.
+\end{lemma}
+
+\begin{lemma}\label{mfund}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $I$ be a subset of $X$ that is independent in $M$. Let $K$ be the closure of $I$ in $M$ and let $e\in K$ with $e\notin I$. Then the fundamental circuit of $e$ with respect to $I$ in $M$ is a circuit of $M$.
+\end{lemma}
+
+\begin{lemma}\label{mcocircuit}
+Let $X$ be a set, let $M$ be a matroid on $X$, let $K$ be a cocircuit of $M$ and let $B$ be a base of $M$. Then $K\cap B$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{malg}
+Let $K$ be a field and let $L$ be a field extension of $K$. Then the algebraic matroid of $L$ over $K$ is finitary.
+\end{lemma}
+
+\end{document}

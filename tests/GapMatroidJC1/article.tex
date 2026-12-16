@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): matroids: independent sets, bases, circuits, flats, closures, ranks, loops, minors, duals, images.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matroids, batch JC1}
+
+\begin{lemma}\label{mclosure}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $A$ and $B$ be subsets of $X$ with $A\subseteq B$. Let $K$ be the closure of $B$ in $M$. Then the closure of $A$ in $M$ is a subset of $K$.
+\end{lemma}
+
+\begin{lemma}\label{mground}
+Let $X$ be a set, let $M$ be a matroid on $X$. Then the ground set of $M$ equals $X$.
+\end{lemma}
+
+\begin{lemma}\label{mbasis}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $I$ and $A$ be subsets of $X$. If $I$ is maximally independent within $A$ in $M$, then the closure of $I$ in $M$ equals the closure of $A$ in $M$.
+\end{lemma}
+
+\begin{lemma}\label{mdualcontract}
+Let $X$ be a set, let $M$ and $N$ be matroids on $X$ and let $A$ be a subset of $X$. If $N$ equals the dual of $M$, then the dual of the contraction of $M$ by $A$ equals the deletion of $N$ by $A$.
+\end{lemma}
+
+\begin{lemma}\label{mrestrict}
+Let $X$ be a set, let $M$ be a matroid on $X$, let $A$ and $B$ be subsets of $X$ with $A\subseteq B$ and let $N$ be a matroid on $B$. If $N$ equals the restriction of $M$ to $B$, then $A$ is independent in $N$ if and only if $A$ is independent in $M$.
+\end{lemma}
+
+\begin{lemma}\label{merk}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $A$ be a subset of $X$. Then the rank of $A$ in $M$ is at most the rank of $M$.
+\end{lemma}
+
+\end{document}

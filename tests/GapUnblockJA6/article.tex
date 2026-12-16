@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Infinite places and units of a number field.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Infinite places and units of a number field}
+
+Throughout, let $K$ be a number field.
+
+\begin{lemma}\label{realplace}
+Let $v\colon K\to\mathbb{R}$ be a real infinite place. Then $v$ is an infinite place.
+\end{lemma}
+
+\begin{lemma}\label{multreal}
+Let $v\colon K\to\mathbb{R}$ be a real infinite place. Then the local degree of the infinite place $v$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{multcomplex}
+Let $v\colon K\to\mathbb{R}$ be a complex infinite place. Then the local degree of the infinite place $v$ is $2$.
+\end{lemma}
+
+\begin{lemma}\label{integers}
+Let $x\in K$. If $x$ lies in the group of roots of unity in $K$, then $x$ lies in the ring of integers of $K$.
+\end{lemma}
+
+\begin{lemma}\label{integersadd}
+Let $x,y\in K$. If $x$ lies in the ring of integers of $K$ and $y$ lies in the ring of integers of $K$, then $x+y$ lies in the ring of integers of $K$.
+\end{lemma}
+
+\begin{lemma}\label{conductor}
+Let $x\in K$. If $x$ lies in the ring of integers of $K$, then the conductor exponent of the algebraic integer $x$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{maxrank}
+Let $(u_n)$ be a sequence in $K$. If $u$ is of maximal rank as a system of units, then the regulator of the system of units $u$ is nonzero.
+\end{lemma}
+
+\end{document}

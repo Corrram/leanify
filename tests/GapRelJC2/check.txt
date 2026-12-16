@@ -1,0 +1,8 @@
+tests/GapRelJC2/article.tex:15:91: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X\to \mathrm{Prop},\ \forall z\in X\to X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ \forall t\in X,\ z(s,t)\Leftrightarrow \operatorname{RelId}(a\mapsto \top)(s)(t)),\ \operatorname{RelImage}(y)(z)=y
+tests/GapRelJC2/article.tex:19:126: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to \mathrm{Prop},\ \forall t\in X\to Y\to \mathrm{Prop}\text{ with }(\forall a\in X,\ \forall b\in Y,\ t(a,b)\Leftrightarrow \operatorname{FunGraph}(z)(a)(b)),\ \operatorname{RelImage}(s)(t)=z(s)
+tests/GapRelJC2/article.tex:23:52: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop}\text{ with }\operatorname{RelInfiniteDim}(y),\ \neg \operatorname{RelFiniteDim}(y)
+tests/GapRelJC2/article.tex:27:92: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop},\ \forall t\in X\to \mathrm{Prop}\text{ with }\operatorname{RelCover}(s)(y)(t)\land (\forall a\in X\text{ with }z(a),\ s(a)),\ \operatorname{RelCover}(z)(y)(t)
+tests/GapRelJC2/article.tex:31:87: info: claim 4: \forall X\in \mathrm{Type},\ \forall y\in X\to X\to \mathrm{Prop},\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop}\text{ with }\operatorname{RelSeparated}(y)(s)\land (\forall t\in X\text{ with }z(t),\ s(t)),\ \operatorname{RelSeparated}(y)(z)
+tests/GapRelJC2/article.tex: 0 definitions, 5 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

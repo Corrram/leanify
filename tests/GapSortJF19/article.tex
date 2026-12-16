@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Algebras as objects of their categories (2).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Algebras as objects of their categories (2)}
+
+\begin{lemma}\label{bialgebraobject}
+Let $R$ be a commutative ring, let $A$ be a commutative ring and a bialgebra over $R$ and let $X$ and $Y$ be objects of the category of commutative bialgebras over $R$. If $X$ equals the object of the category of commutative bialgebras over $R$ given by $A$ and $Y$ equals the object of the category of commutative bialgebras over $R$ given by $A$, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{coalgebraobject}
+Let $R$ be a commutative ring, let $A$ be a coalgebra over $R$ and let $X$ and $Y$ be objects of the category of coalgebras over $R$. If $X$ equals the object of the category of coalgebras over $R$ given by $A$ and $Y$ equals the object of the category of coalgebras over $R$ given by $A$, then $X$ is isomorphic as an object to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{topmodulesepi}
+Let $R$ be a topological ring, let $X$ and $Y$ be objects of the category of topological modules over $R$ and let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then $f$ is an epimorphism.
+\end{lemma}
+
+\end{document}

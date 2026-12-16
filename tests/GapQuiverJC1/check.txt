@@ -1,0 +1,5 @@
+tests/GapQuiverJC1/article.tex:15:107: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallQuiver}(Y)\land \operatorname{ThinQuiver}(Y)\Rightarrow \forall z\in \operatorname{JCPrefunctorOf}(X)(Y)\text{ with }\operatorname{QuiverCovering}(z),\ \operatorname{ThinQuiver}(X)
+tests/GapQuiverJC1/article.tex:19:133: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\land \operatorname{Quiver.HasReverse}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallQuiver}(Y)\land \operatorname{ThinQuiver}(Y)\land \operatorname{Quiver.HasReverse}(Y)\Rightarrow \forall z\in \operatorname{JCPrefunctorOf}(X)(Y),\ \operatorname{QuiverMapReverse}(z)
+tests/GapQuiverJC1/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

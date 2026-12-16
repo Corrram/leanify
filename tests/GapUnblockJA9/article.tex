@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): The mixed space of a number field.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The mixed space of a number field}
+
+Throughout, let $K$ be a number field and let $x$ be a mixed vector over $K$.
+
+\begin{lemma}\label{mixnorm}
+Let $y$ be a mixed vector over $K$. Let $s,t\in\mathbb{R}$. If $s$ is the mixed norm of $x$ and $t$ is the mixed norm of $y$, then the mixed norm of $xy$ is $st$.
+\end{lemma}
+
+\begin{lemma}\label{mixnormat}
+Let $v\colon K\to\mathbb{R}$ be an infinite place and let $a\in K$. If $x$ is the mixed embedding of $a$, then the absolute value of the mixed vector $x$ at the infinite place $v$ is $v(a)$.
+\end{lemma}
+
+\begin{lemma}\label{mixsum}
+Let $B\in\mathbb{R}$. If $x$ lies in the weighted sum ball in the mixed space of $K$ with radius $B$, then the weighted sum norm of $x$ is at most $B$.
+\end{lemma}
+
+\begin{lemma}\label{mixcone}
+If $x$ lies in the integral part of the fundamental cone of $K$, then $x$ lies in the fundamental cone of $K$.
+\end{lemma}
+
+\begin{lemma}\label{mixplus}
+If $x$ lies in the totally positive part of the fundamental cone of $K$, then $x$ lies in the fundamental cone of $K$.
+\end{lemma}
+
+\begin{lemma}\label{mixconenorm}
+If $x$ lies in the truncated fundamental cone of $K$, then the mixed norm of $x$ is at most $1$.
+\end{lemma}
+
+\begin{lemma}\label{mixpreimage}
+Let $a\in K$. If $x$ lies in the integral part of the fundamental cone of $K$ and $a$ is the algebraic integer with the mixed embedding $x$, then the mixed embedding of $a$ is $x$.
+\end{lemma}
+
+\end{document}

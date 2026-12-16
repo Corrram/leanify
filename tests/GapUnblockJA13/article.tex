@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Trivial extensions, differentials and projective points.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Trivial extensions, differentials and projective points}
+
+Throughout, let $R$ be a commutative ring and let $M$ be a module over $R$.
+
+\begin{lemma}\label{tzero}
+Let $x$ be a trivial extension element of $R$ by $M$. Let $y$ be a trivial extension element of $R$ by $M$. Let $m,n\in M$. If $x$ is the image of $m$ in the trivial extension of $R$ and $y$ is the image of $n$ in the trivial extension of $R$, then the module part of the trivial extension element $xy$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{tzmul}
+Let $x$ be a trivial extension element of $R$ by $M$. Let $y$ be a trivial extension element of $R$ by $M$. Let $r,s\in R$. If $r$ is the ring part of the trivial extension element $x$ and $s$ is the ring part of the trivial extension element $y$, then the ring part of the trivial extension element $xy$ is $rs$.
+\end{lemma}
+
+\begin{lemma}\label{tzmodule}
+Let $x$ be a trivial extension element of $R$ by $M$. Let $y$ be a trivial extension element of $R$ by $M$. Let $r\in R$ and let $m\in M$. If $x$ is the image of $r$ in the trivial extension by $M$ and $y$ is the image of $m$ in the trivial extension of $R$, then the module part of the trivial extension element $xy$ is $rm$.
+\end{lemma}
+
+\begin{lemma}\label{kdadd}
+Let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$. Let $x,y\in S$. Let $v$ be a relative differential of $S$ over $R$. Let $w$ be a relative differential of $S$ over $R$. If $v$ is the universal differential of $x$ over $R$ and $w$ is the universal differential of $y$ over $R$, then $v+w$ is the universal differential of $x+y$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{kdfield}
+Let $k$ be a field and let $A$ be a commutative algebra over $k$. Let $x\in A$. Let $v$ be a relative differential of $A$ over $k$. If $v$ is the universal differential of $x$ over $k$, then $-v$ is the universal differential of $-x$ over $k$.
+\end{lemma}
+
+\begin{lemma}\label{pvline}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $v\in V$. Let $p$ be a projective point of $V$ over $K$. If $p$ is with the representative vector $v$, then $v$ lies in the line of the projective point $p$.
+\end{lemma}
+
+\begin{lemma}\label{pvsame}
+Let $K$ be a field and let $V$ be a vector space over $K$. Let $v,w\in V$ and let $c\in K$. Let $p$ be a projective point of $V$ over $K$. If $w=cv$ and $c\ne 0$ and $p$ is with the representative vector $v$, then $p$ is with the representative vector $w$.
+\end{lemma}
+
+\end{document}

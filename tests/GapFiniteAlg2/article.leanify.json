@@ -1382,7 +1382,8 @@
   {"step": "",
    "status": "companion",
    "sentence": 55,
-   "satisfiable": "∃ M inst inst_1 y z, ∀ (s t : M), z s t ↔ (s, t) ∈ Finset.antidiagonal y",
+   "satisfiable":
+   "∃ M inst inst_1 y z, ∀ (s t : M), z s t ↔ (s, t) ∈ Finset.HasAntidiagonal.antidiagonal y",
    "role": "statement",
    "rests": [],
    "refuted": false,
@@ -1394,7 +1395,7 @@
    "module": "GapFiniteAlg2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (M : Type) [inst : AddMonoid M] [inst_1 : Finset.HasAntidiagonal M] (n : M) (s : M → M → Prop),\n  (∀ (t q : M), s t q ↔ (t, q) ∈ Finset.antidiagonal n) → n = n",
+   "∀ (M : Type) [inst : AddMonoid M] [inst_1 : Finset.HasAntidiagonal M] (n : M) (s : M → M → Prop),\n  (∀ (t q : M), s t q ↔ (t, q) ∈ Finset.HasAntidiagonal.antidiagonal n) → n = n",
    "justification": "GapFiniteAlg2.Proofs.proof13",
    "index": 13,
    "hypothesesOf": 13,
@@ -1404,7 +1405,8 @@
   {"step": "",
    "status": "companion",
    "sentence": 58,
-   "satisfiable": "∃ M inst inst_1 y z, ∀ (s t : M), z s t ↔ (s, t) ∈ Finset.mulAntidiagonal y",
+   "satisfiable":
+   "∃ M inst inst_1 y z, ∀ (s t : M), z s t ↔ (s, t) ∈ Finset.HasMulAntidiagonal.mulAntidiagonal y",
    "role": "statement",
    "rests": [],
    "refuted": false,
@@ -1416,7 +1418,7 @@
    "module": "GapFiniteAlg2.Proofs",
    "meaningful": "True",
    "lean":
-   "∀ (M : Type) [inst : Monoid M] [inst_1 : Finset.HasMulAntidiagonal M] (n : M) (s : M → M → Prop),\n  (∀ (t q : M), s t q ↔ (t, q) ∈ Finset.mulAntidiagonal n) → n = n",
+   "∀ (M : Type) [inst : Monoid M] [inst_1 : Finset.HasMulAntidiagonal M] (n : M) (s : M → M → Prop),\n  (∀ (t q : M), s t q ↔ (t, q) ∈ Finset.HasMulAntidiagonal.mulAntidiagonal n) → n = n",
    "justification": "GapFiniteAlg2.Proofs.proof14",
    "index": 14,
    "hypothesesOf": 14,

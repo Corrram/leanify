@@ -1,0 +1,8 @@
+tests/GapUnblockJA7/article.tex:17:110: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{NumberField}(X)\Rightarrow \forall y\in X\to \mathbb{C}\text{ with }\operatorname{RingHom}(y),\ \forall z\in X\to \mathbb{R},\ \forall s\in X,\ z=\operatorname{JAPlaceMk}(y)\Rightarrow z(s)=\lvert y(s)\rvert
+tests/GapUnblockJA7/article.tex:17:110: info: claim 0 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{NumberField}(X)\Rightarrow \forall y\in X\to \mathbb{C}\text{ with }\operatorname{RingHom}(y),\ \forall z\in X\to \mathbb{R},\ \forall s\in X,\ \operatorname{JAPlaceMkDomF}(y)
+tests/GapUnblockJA7/article.tex:21:108: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{NumberField}(X)\Rightarrow \forall y\in X\to \mathbb{R}\text{ with }\operatorname{IsInfinitePlace}(y),\ \forall z\in X\to \mathbb{C},\ \forall s\in X,\ z=\operatorname{JAPlaceEmbedding}(y)\Rightarrow \lvert z(s)\rvert=y(s)
+tests/GapUnblockJA7/article.tex:21:108: info: claim 1 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{NumberField}(X)\Rightarrow \forall y\in X\to \mathbb{R}\text{ with }\operatorname{IsInfinitePlace}(y),\ \forall z\in X\to \mathbb{C},\ \forall s\in X,\ \operatorname{JAPlaceMultDomV}(y)
+tests/GapUnblockJA7/article.tex: 0 definitions, 2 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Functors between sites.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Functors between sites}
+
+\begin{lemma}\label{densecover}
+Let $C$ and $D$ be categories, let $J$ be a Grothendieck topology on $C$, let $K$ be a Grothendieck topology on $D$ and let $F\colon C\to D$ be a functor. If $F$ is dense as a subsite for $J$ and $K$, then $F$ is cover-dense for $K$. If $F$ is dense as a subsite for $J$ and $K$, then $F$ is locally full for $K$. If $F$ is dense as a subsite for $J$ and $K$, then $F$ is locally faithful for $K$. If $F$ is dense as a subsite for $J$ and $K$, then $F$ is cocontinuous for $J$ and $K$. If $F$ is full, then $F$ is locally full for $K$. If $F$ is faithful, then $F$ is locally faithful for $K$. If $F$ is locally full for $K$ and $F$ is cover-dense for $K$, then $F$ is locally cover-dense for $K$. If $F$ is compatible-preserving for $K$ and $F$ is cover-preserving for $J$ and $K$, then $F$ is continuous with respect to $J$ and $K$. If $J$ equals the Grothendieck topology induced by $K$ along $F$, then $F$ is continuous with respect to $J$ and $K$. If $F$ is continuous with respect to $J$ and $K$, then the Grothendieck topology induced by $K$ along $F$ is finer than $J$. If $F$ is dense as a subsite for $J$ and $K$, then $J$ equals the Grothendieck topology restricted from $K$ along $F$.
+\end{lemma}
+
+\end{document}

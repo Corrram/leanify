@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): matroids: independent sets, bases, circuits, flats, closures, ranks, loops, minors, duals, images.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matroids, batch JC1}
+
+\begin{lemma}\label{mcircuit}
+Let $X$ be a set, let $M$ be a matroid on $X$, let $C$ be a circuit of $M$ and let $A$ be a subset of $X$. If $C\subseteq A$, then $A$ is dependent in $M$.
+\end{lemma}
+
+\begin{lemma}\label{mspanning}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $B$ be a base of $M$. Then $B$ is spanning in $M$ and $X\setminus B$ is coindependent in $M$.
+\end{lemma}
+
+\begin{lemma}\label{mrkfinite}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $A$ be a finite subset of $X$. Then $A$ is of finite rank in $M$.
+\end{lemma}
+
+\begin{lemma}\label{mloop}
+Let $X$ be a set, let $M$ and $N$ be matroids on $X$ and let $e\in X$. If $N$ equals the dual of $M$, then $e$ is a coloop of $N$ if and only if $e$ is a loop of $M$.
+\end{lemma}
+
+\begin{lemma}\label{mloops}
+Let $X$ be a set, let $M$ be a matroid on $X$ and let $F$ be a flat of $M$. Then the loop set of $M$ is a subset of $F$.
+\end{lemma}
+
+\begin{lemma}\label{mcoloops}
+Let $X$ be a set, let $M$ be a matroid on $X$. Then the coloop set of the dual of $M$ equals the loop set of $M$.
+\end{lemma}
+
+\end{document}

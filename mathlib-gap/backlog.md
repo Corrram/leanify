@@ -1878,3 +1878,61 @@ Batch JB (upper half plane, periods, angles, spheres, vector measures, outer mea
 Both: some phrases use a participle where an author writes a verb (`$X$ is admitting coproducts over …`, `$f$ is vanishing at the infinite
 cusp`, `$f$ is remaining bounded at …`, `$r$ is acting on the object $X$`, `$f$ is commuting with the actions …`). The vocabulary has
 verbs (`$a$ commutes with $b$`, `docs/writing.md`): try these phrases as verbs, so that the article can say `$f$ vanishes at …`.
+
+# Unblock, round 1, integration 4 (2026-12-16): what the batches JA, JC, JE and JF left open
+
+Batch JA (monoid algebras, Hahn series, free products, infinite places, continued fractions, congruences, low cohomology):
+
+- Reader: `\mathrm{Rep}_K(G)` as a category of the article, an operator with two type arguments (45 stuck rows). Then induced
+  representations and `$H^n(G,A)$` as an object of the modules.
+- Reader: a finitely supported family on `G\times G` with values in `V`; the entries read at the components of a product type.
+- Reader: a sort of two types compares the classes of its first type with the classes that the type is bound with, not with what these
+  imply: `a free product element of $G$ with $H$` is not read where `$G$` is an abelian group.
+- Reader: `Fin n` and `K^n` as types of the article; entries about four types (`KaehlerDifferential.map`); a binder for a tuple whose parts
+  make one structure (`WeakFEPair`, `Algebra.Extension`).
+- Reader: `If A, B and C, then` with commas is not read, `If A and B and C` is. The plural of a noun with two complements is not read.
+- No change of the reader: Hahn series with partially ordered exponents; `ValuationSubring`, `Unitization`, `SkewMonoidAlgebra`,
+  `PolynomialModule`, `FreeSemigroup`; 1049 rows of `rows-left.tsv`, 47 of them used ten times or more.
+
+Batch JC (matroids, multigraphs, relations, partial maps, words, monomial orders, quivers):
+
+- Reader: a directed system, a family of maps with two indices and a condition on them (`DirectedSystem`, 294 uses).
+- Reader: `a partial function on $X$` is not read, since `function on $X$` is taken for a map into the real numbers first (`fixedBefore`);
+  the noun is `partial map` until then.
+- Reader: `Let $N$ be the contraction of $M$ by $A$.` for an object of a sort.
+- Reader: two nouns with the same words and the same type of object, told apart by their complement alone (`independent set in $G$`,
+  `of $M$`): the later one is taken.
+- Reader: an adjective takes a formula as its argument, not a phrase (`$A$ is independent in the restriction of $M$ to $B$`; also named by JE).
+- Reader: the entries about two types at `[X, X]` without a map of `X` to itself, and at the triples of a chain of objects.
+- A defect of the reader: a hypothesis about letters that the conclusion does not name is left out without a message (`let $F$ be a quiver covering
+  on $V$ with values in $W$. Then $V$ is thin.`). It is the defect that batch JD found.
+- No change of the reader: truncations with an index in `ℤ ∪ {-∞, ∞}` (the t-structures of JE are there now), `Quiver.Symmetrify`,
+  `SmallQuiver` with its arrows in `Type`, 350 rows used fewer than ten times.
+
+Batch JE (simplicial objects, triangles, t-structures, derived categories, spectral objects, preradicals, snake diagrams):
+
+- Translator, before more entries have morphisms as values: `If $f$ is the first morphism of $T$` with `$f\colon A\to B$` is read, and its Lean
+  statement is refused, since the ends differ. The equality of the two with their ends is the right statement. Until then the articles say
+  `is equal as a morphism to $f$`, which no author writes.
+- Reader: `Elab.ensureBuiltSort` does not look for properties (`HasZeroObject`), so the derived category is not read as a triangulated
+  category, and its triangles are a sort of their own. About ten lines.
+- Reader: triangles in `C^{\mathrm{op}}`; a family of objects of a sort; `$X_n$` with a letter `n` is read as a name.
+- Reader: an entry whose domain uses a constant that needs a class of the sort is left out without a message.
+- No change of the reader: homological functors with a shift sequence, `σ₀Iter`, `δ₀Iter`, the chain complex of a simplicial set, homotopy
+  categories as sorts.
+
+Batch JF (sites, sheaves, Weierstrass curves, more large categories):
+
+- Reader, small: `$W$ has good reduction over $R$` is not read; `is of good reduction over $R$` is.
+- Reader: functors between large categories (most of the rows left of `MonCat`, `AddMonCat`, `AddGrpCat`, `TopModuleCat`).
+- Reader: the words about a morphism of a large category are read only after a morphism of it was bound. So an earlier lemma decides
+  whether a sentence is read, which the author cannot see.
+- Reader: entries about three types where no map leads to the third (`HasSheafCompose`); values that exist only under a condition (`sheafifyLift`).
+- No change of the reader: a gluing datum over a type of indices; 333 rows used fewer than ten times were not looked at.
+
+Wording that no author uses and that should change before more articles have it: `$K$ is containing the isomorphisms`, `$K$ is generating $J$`,
+`$A$ is covering $B$ up to $U$` and `$S$ is dynamically covering …` (JF, JC: verbs, as `$K$ contains …`), `$f$ is admitting a cech nerve` (JE), `$p$ is with
+the representative vector $v$` (JA), `is equal as a morphism to`, `is isomorphic as a triangle to` (JE), `$S$ is of maximal rank as a system of
+units`, `$v$ is ramified as a place over $k$` (JA), `$I$ is proper as an order ideal`, `$e$ is attached as a loop to $x$ in $G$` (JC), `$C$ is local as a site`,
+`$F$ is dense as a subsite for $J$ and $K$`, `with a weak sheafification in $A$` (JF), `free product element`, `trivial extension element`, `mixed vector`
+(JA). `Let $M$ be a matroid on $X$` and the words of the curves, of the triangles and of the simplicial objects are as authors write them.

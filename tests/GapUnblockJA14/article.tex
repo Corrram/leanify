@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Free abelian groups and free commutative rings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Free abelian groups and free commutative rings}
+
+Throughout, let $X$ be a set, let $A$ be an additive abelian group and let $f\colon X\to A$ be a map.
+
+\begin{lemma}\label{falift}
+Let $x\in X$. Let $c$ be a formal integral sum over $X$. If $c$ is the formal generator of $x$, then the value of the formal integral sum $c$ under $f$ is $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{faadd}
+Let $x,y\in X$. Let $c$ and $d$ be formal integral sums over $X$. If $c$ is the formal generator of $x$ and $d$ is the formal generator of $y$, then the value of the formal integral sum $c-d$ under $f$ is $f(x)-f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{fasupport}
+Let $x\in X$. Let $c$ be a formal integral sum over $X$. If $x$ lies in the support of the formal integral sum $c$, then the formal multiplicity of $c$ at $x$ is nonzero.
+\end{lemma}
+
+\begin{lemma}\label{fglift}
+Let $x,y\in X$. Let $c$ and $d$ be ordered formal sums over $X$. If $c$ is the ordered formal generator of $x$ and $d$ is the ordered formal generator of $y$, then the value of the ordered formal sum $c+d$ under $f$ is $f(x)+f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{fgmap}
+Let $X$ and $Y$ be sets, let $R$ be a commutative ring and let $f\colon X\to R$ be a map. Let $g\colon X\to Y$ be a map and let $x\in X$. Let $c$ be an ordered formal sum over $X$. If $c$ is the ordered formal generator of $x$, then the termwise image of the ordered formal sum $c$ under $g$ is the ordered formal generator of $g(x)$.
+\end{lemma}
+
+\begin{lemma}\label{fclift}
+Let $X$ and $Y$ be sets, let $R$ be a commutative ring and let $f\colon X\to R$ be a map. Let $x,y\in X$. Let $p$ and $q$ be integral polynomial expressions in $X$. If $p$ is the commuting variable of $x$ and $q$ is the commuting variable of $y$, then the value of the integral polynomial expression $pq$ under $f$ is $f(x)f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{fcsupp}
+Let $X$ and $Y$ be sets, let $R$ be a commutative ring and let $f\colon X\to R$ be a map. Let $x\in X$ and let $A\subseteq X$. Let $p$ be an integral polynomial expression in $X$. If $x\in A$ and $p$ is the commuting variable of $x$, then $p$ is involving only the variables in $A$.
+\end{lemma}
+
+\end{document}

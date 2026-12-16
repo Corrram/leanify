@@ -1,0 +1,76 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): signs, equivalence classes, prime factors, Young diagrams, combinatorial lines, binary trees, classes of ZFC sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Signs, classes, diagrams, lines and trees, batch JC1}
+
+\begin{lemma}\label{signmul}
+Let $K$ be an ordered field and let $a,b\in K$. Let $s$ be the sign of $a$ and let $t$ be the sign of $b$. Then the sign of $ab$ equals $st$.
+\end{lemma}
+
+\begin{lemma}\label{signreal}
+Let $x$ be a real number. If $x<0$, then the sign of $x$ equals $-1$.
+\end{lemma}
+
+\begin{lemma}\label{classes}
+Let $X$ be a set and let $\sim$ be an equivalence relation on $X$. Then the system of the classes of $\sim$ is a partition.
+\end{lemma}
+
+\begin{lemma}\label{factor}
+Let $n\ge 1$ be an integer. Then the prime-number product of the multiset of the prime factors of $n$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{young}
+Let $\mu$ and $\nu$ be Young diagrams and let $n\in\mathbb{N}$. If $\nu$ equals the transpose of $\mu$, then the row length of $\nu$ at $n$ equals the column length of $\mu$ at $n$.
+\end{lemma}
+
+\begin{lemma}\label{youngrows}
+Let $\mu$ be a Young diagram. Then the length of the list of the row lengths of $\mu$ equals the column length of $\mu$ at $0$.
+\end{lemma}
+
+\begin{lemma}\label{youngsize}
+Let $\mu$ be a Young diagram. Then the size of the transpose of $\mu$ equals the size of $\mu$.
+\end{lemma}
+
+\begin{lemma}\label{line}
+Let $X$ and $I$ be sets, let $\ell$ be a combinatorial line over $X$ with coordinates in $I$ and let $x,y\in X$. If the point of $\ell$ at $x$ equals the point of $\ell$ at $y$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{tree}
+Let $t$ be a binary tree and let $n$ be the number of nodes of $t$. Then the number of leaves of $t$ equals $n+1$.
+\end{lemma}
+
+\begin{lemma}\label{treeh}
+Let $t$ be a binary tree. Then the height of $t$ is at most the number of nodes of $t$.
+\end{lemma}
+
+\begin{lemma}\label{treecat}
+Let $t$ be a binary tree and let $n\in\mathbb{N}$. Let $\mathcal{T}$ be the binary-tree class of size $n$. Then $t\in\mathcal{T}$ if and only if the number of nodes of $t$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{treesub}
+Let $t$ be a binary tree. Then the number of nodes of the left subtree of $t$ is at most the number of nodes of $t$.
+\end{lemma}
+
+\begin{lemma}\label{treesubr}
+Let $t$ be a binary tree. Then the number of nodes of the right subtree of $t$ is at most the number of nodes of $t$.
+\end{lemma}
+
+\begin{lemma}\label{zclass}
+Let $x$ and $y$ be ZFC sets. Let $K$ be the class given by $y$. Then $x$ is belonging to $K$ if and only if $x$ is belonging to $y$.
+\end{lemma}
+
+We write $\mathbf{V}$ for the universal ZFC class.
+
+\begin{lemma}\label{zuniv}
+Let $x$ be a ZFC set. Then $x$ is belonging to $\mathbf{V}$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Simplicial objects, triangulated and derived categories, spectral objects (agent JE): snake diagrams.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: snake diagrams}
+
+\begin{lemma}\label{snakeleft}
+Let $C$ be an abelian category. Let $S$ be a snake diagram in $C$. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If the second morphism of the kernel row of $S$ is equal as a morphism to $f$ and the connecting morphism of $S$ is equal as a morphism to $g$, then $f$ is exact before $g$. If the connecting morphism of $S$ is equal as a morphism to $f$ and the first morphism of the cokernel row of $S$ is equal as a morphism to $g$, then $f$ is exact before $g$. If the first morphism of the kernel row of $S$ is equal as a morphism to $f$ and the second morphism of the kernel row of $S$ is equal as a morphism to $g$, then $f$ is exact before $g$. If the first morphism of the upper row of $S$ is a monomorphism, then the first morphism of the kernel row of $S$ is a monomorphism. If the second morphism of the lower row of $S$ is an epimorphism, then the second morphism of the cokernel row of $S$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{snakecomp}
+Let $C$ be an abelian category. Let $S$ be a snake diagram in $C$. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Suppose that $S$ is the snake diagram of $f$ and $g$. Then the first morphism of the kernel row of $S$ is a monomorphism.
+\end{lemma}
+
+\end{document}

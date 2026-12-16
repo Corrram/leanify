@@ -1,0 +1,5 @@
+tests/GapSortJF9/article.tex:15:103: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{LZGrothendieckTopologyOf}(X),\ \forall z\in \operatorname{JFPrecoverageOf}(X)\text{ with }\operatorname{PreGenerates}(y)(z),\ \operatorname{PreToGrothendieck}(z)=y
+tests/GapSortJF9/article.tex:19:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{LZGrothendieckTopologyOf}(X)\text{ with }\operatorname{LocalSite}(y),\ \exists z\in X,\ \operatorname{IsTerminalObject}(z)
+tests/GapSortJF9/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

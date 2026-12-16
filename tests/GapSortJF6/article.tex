@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Base change of Weierstrass curves.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Base change of Weierstrass curves}
+
+\begin{lemma}\label{mapdisc}
+Let $R$ and $S$ be commutative rings, let $f\colon R\to S$ be a ring homomorphism and let $W$ be a Weierstrass curve over $R$. Let $d$ be the discriminant of $W$. Then the discriminant of the base change of $W$ along $f$ equals $f(d)$. If $W$ is elliptic, then the base change of $W$ along $f$ is elliptic.
+\end{lemma}
+
+\begin{lemma}\label{affinepolynomial}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. Let $V$ be a Weierstrass curve over $R$. If the affine polynomial of $W$ equals the affine polynomial of $V$, then $W=V$.
+\end{lemma}
+
+\end{document}

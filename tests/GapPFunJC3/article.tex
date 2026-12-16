@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, round 1, batch JC1): partial functions and computability relative to an oracle.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Partial functions, batch JC1}
+
+\begin{lemma}\label{pfcomp}
+Let $X$, $Y$ and $Z$ be sets, let $f\colon X\to Y$, $g\colon Y\to Z$ and $h\colon X\to Z$ be maps with $h=g\circ f$. Let $p$ be a partial map on $X$ with values in $Y$. Let $q$ be a partial map on $Y$ with values in $Z$. Suppose that $p$ equals the partial map given by $f$. If $q$ equals the partial map given by $g$, then the partial composite of $q$ and $p$ equals the partial map given by $h$.
+\end{lemma}
+
+\begin{lemma}\label{recin}
+Let $X$ and $Y$ be primcodable sets, let $O$ be an oracle set and let $f\colon X\to Y$ be a map. Then $f$ is computable in $O$ if and only if the partial map given by $f$ is recursive in $O$.
+\end{lemma}
+
+\end{document}

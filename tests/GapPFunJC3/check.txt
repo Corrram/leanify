@@ -1,0 +1,5 @@
+tests/GapPFunJC3/article.tex:15:276: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall Z\in \mathrm{Type},\ \forall s\in X\to Y,\ \forall t\in Y\to Z,\ \forall a\text{ with }a=(b\mapsto t(s(b))),\ \forall b\in \operatorname{JCPFunOf}(X)(Y),\ \forall p\in \operatorname{JCPFunOf}(Y)(Z),\ b=\operatorname{PFunLift}(s)\Rightarrow p=\operatorname{PFunLift}(t)\Rightarrow \operatorname{PFunComp}(p)(b)=\operatorname{PFunLift}(a)
+tests/GapPFunJC3/article.tex:19:98: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Primcodable}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Primcodable}(Y)\Rightarrow \forall z\in \operatorname{JCNatPFunOf}\to \mathrm{Prop},\ \forall s\in X\to Y,\ \operatorname{MapComputableIn}(z)(s)\Leftrightarrow \operatorname{PFunRecursiveIn}(z)(\operatorname{PFunLift}(s))
+tests/GapPFunJC3/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

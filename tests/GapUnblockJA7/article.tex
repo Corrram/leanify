@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Infinite places and complex embeddings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Infinite places and complex embeddings}
+
+Throughout, let $K$ be a number field.
+
+\begin{lemma}\label{placemk}
+Let $f\colon K\to\mathbb{C}$ be a ring homomorphism and let $v\colon K\to\mathbb{R}$ be a map. Let $x\in K$. If $v$ is the infinite place of the embedding $f$, then $v(x)=|f(x)|$.
+\end{lemma}
+
+\begin{lemma}\label{placeembedding}
+Let $v\colon K\to\mathbb{R}$ be an infinite place and let $f\colon K\to\mathbb{C}$ be a map. Let $x\in K$. If $f$ is the chosen embedding of the infinite place $v$, then $|f(x)|=v(x)$.
+\end{lemma}
+
+\end{document}

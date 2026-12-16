@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about elliptic curves, sites, sheaves and concrete categories (agent JF): Jacobian coordinates on Weierstrass curves.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rows of concrete categories, sites and curves, batch JF: Jacobian coordinates on Weierstrass curves}
+
+\begin{lemma}\label{jacobianaffine}
+Let $R$ be a commutative ring and let $W$ be a Weierstrass curve over $R$. Let $x,y\in R$. If the affine point with coordinates $x$ and $y$ is on $W$, then the coordinate triple with entries $x$ and $y$ and $1$ is on $W$ in Jacobian coordinates.
+\end{lemma}
+
+\begin{lemma}\label{jacobianon}
+Let $K$ be a field, let $W$ be a Weierstrass curve over $K$ and let $P$ and $Q$ be coordinate triples over $K$. If $P$ is nonsingular on $W$ in Jacobian coordinates, then $P$ is on $W$ in Jacobian coordinates. If $P$ is nonsingular on $W$ in Jacobian coordinates, then the Jacobian negative of $P$ on $W$ is nonsingular on $W$ in Jacobian coordinates. If $P$ is nonsingular on $W$ in Jacobian coordinates and $Q$ is nonsingular on $W$ in Jacobian coordinates, then the Jacobian sum of $P$ and $Q$ on $W$ is nonsingular on $W$ in Jacobian coordinates. If $P$ is nonsingular on $W$ in Jacobian coordinates, then the Jacobian sum of $P$ and $P$ on $W$ equals the Jacobian doubling formula at $P$ on $W$.
+\end{lemma}
+
+\begin{lemma}\label{jacobianadd}
+Let $K$ be a field, let $W$ be a Weierstrass curve over $K$ and let $P$ and $Q$ be coordinate triples over $K$. If $P$ is nonsingular on $W$ in Jacobian coordinates, then the z-coordinate of the Jacobian addition formula at $P$ and $P$ on $W$ equals $0$.
+\end{lemma}
+
+\end{document}

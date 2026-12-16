@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA): Ramification of infinite places.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ramification of infinite places}
+
+Throughout, let $k$ be a number field and let $K$ be a finite extension of $k$.
+
+\begin{lemma}\label{restrict}
+Let $f\colon k\to K$ be a ring homomorphism, let $v\colon K\to\mathbb{R}$ be an infinite place and let $x\in k$. Let $w\colon k\to\mathbb{R}$ be a map. If the restriction of the infinite place $v$ along $f$ is $w$, then $w(x)=v(f(x))$.
+\end{lemma}
+
+\begin{lemma}\label{ramified}
+Let $w\colon K\to\mathbb{R}$ be an infinite place. If $w$ is ramified as a place over $k$, then $w$ is a complex infinite place.
+\end{lemma}
+
+\begin{lemma}\label{unramified}
+Let $w\colon K\to\mathbb{R}$ be a real infinite place. Then $w$ is unramified as a place over $k$.
+\end{lemma}
+
+\begin{lemma}\label{over}
+Let $v\colon k\to\mathbb{R}$ be an infinite place and let $w\colon K\to\mathbb{R}$ be an infinite place. If $w$ lies in the ramification locus of the infinite place $v$ in $K$, then $w$ is lying over the infinite place $v$.
+\end{lemma}
+
+\end{document}
