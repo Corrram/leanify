@@ -510,7 +510,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapMaps4",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapMaps4.Proofs",
  "definitions": [],
  "claims":

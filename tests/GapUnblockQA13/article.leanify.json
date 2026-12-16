@@ -276,7 +276,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapUnblockQA13",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapUnblockQA13.Proofs",
  "definitions": [],
  "claims":

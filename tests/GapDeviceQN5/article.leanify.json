@@ -315,7 +315,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapDeviceQN5",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDeviceQN5.Proofs",
  "definitions": [],
  "claims":

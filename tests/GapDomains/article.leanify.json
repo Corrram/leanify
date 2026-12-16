@@ -706,7 +706,7 @@
    "claims": [24]}],
  "notDefined": [],
  "namespace": "GapDomains",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDomains.Proofs",
  "definitions": [],
  "claims":

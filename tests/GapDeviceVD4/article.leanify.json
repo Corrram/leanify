@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDeviceVD4",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapDeviceVD4.Proofs",
  "definitions": [],
  "claims":
@@ -133,15 +133,15 @@
    "rests": [],
    "refuted": false,
    "reading":
-   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to Y\\text{ with }\\operatorname{FunctorSection}(a),\\ \\operatorname{Transport}(a(z))(t)=a(s)",
+   "\\forall X\\in \\mathrm{Type},\\ \\operatorname{SmallCategory}(X)\\Rightarrow \\forall Y\\in \\mathrm{Type},\\ \\operatorname{TypeFamilyOf}(X)(Y)\\land \\operatorname{VDFunctorFamilyOf}(X)(Y)\\Rightarrow \\forall z\\in X,\\ \\forall s\\in X,\\ \\forall t\\in \\operatorname{ArrowsOf}(X)\\text{ with }\\operatorname{source}(t)(z)\\land \\operatorname{target}(t)(s),\\ \\forall a\\in X\\to Y\\text{ with }\\operatorname{FunctorSection}(a),\\ \\forall b\\in Y,\\ \\operatorname{Transport}(a(z))(t)=a(s)",
    "rank": 0,
    "premises": [],
    "note": "",
    "module": "GapDeviceVD4.Proofs",
    "meaningful":
-   "∀ (C : Type) [inst : SmallCategory C] (F : Type) [inst_1 : TypeFamilyOf C F] [inst_2 : VDFunctorFamilyOf C F] (z s : C)\n  (t : z ⟶ s) (a : C → F), (∃ u ∈ (VDFun C F).sections, ∀ (j : C), a j = VDIn j (u j)) → fibreIndexOf (a z) = z",
+   "∀ (C : Type) [inst : SmallCategory C] (F : Type) [inst_1 : TypeFamilyOf C F] [inst_2 : VDFunctorFamilyOf C F] (z s : C)\n  (t : z ⟶ s) (a : C → F),\n  (∃ u ∈ (VDFun C F).sections, ∀ (j : C), a j = VDIn j (u j)) → ∀ (b : F), fibreIndexOf (a z) = z",
    "lean":
-   "∀ (C : Type) [inst : SmallCategory C] (F : Type) [inst_1 : TypeFamilyOf C F] [inst_2 : VDFunctorFamilyOf C F] (X Y : C)\n  (f : X ⟶ Y) (s : C → F),\n  (∃ u ∈ (VDFun C F).sections, ∀ (j : C), s j = VDIn j (u j)) →\n    (if h : fibreIndexOf (s X) = X then\n        VDIn Y ((CategoryTheory.ConcreteCategory.hom ((VDFun C F).map f)) (cast ⋯ ((famEquivOf C F) (s X)).snd))\n      else s X) =\n      s Y",
+   "∀ (C : Type) [inst : SmallCategory C] (F : Type) [inst_1 : TypeFamilyOf C F] [inst_2 : VDFunctorFamilyOf C F] (X Y : C)\n  (f : X ⟶ Y) (s : C → F),\n  (∃ u ∈ (VDFun C F).sections, ∀ (j : C), s j = VDIn j (u j)) →\n    ∀ (x : F),\n      (if h : fibreIndexOf (s X) = X then\n          VDIn Y ((CategoryTheory.ConcreteCategory.hom ((VDFun C F).map f)) (cast ⋯ ((famEquivOf C F) (s X)).snd))\n        else s X) =\n        s Y",
    "justification": "GapDeviceVD4.Proofs.proof0",
    "index": 0,
    "hypothesesOf": 0,

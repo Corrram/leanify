@@ -811,7 +811,7 @@
    "claims": [27]}],
  "notDefined": [],
  "namespace": "GapElements",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapElements.Proofs",
  "definitions": [],
  "claims":

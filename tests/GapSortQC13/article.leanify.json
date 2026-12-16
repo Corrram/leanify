@@ -120,7 +120,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSortQC13",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapSortQC13.Proofs",
  "definitions": [],
  "claims":

@@ -787,7 +787,7 @@
    "claims": [29]}],
  "notDefined": [],
  "namespace": "Types",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "Types.Proofs",
  "definitions":
  [{"wellDefined": "True",

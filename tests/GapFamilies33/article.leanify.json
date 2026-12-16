@@ -731,7 +731,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapFamilies33",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapFamilies33.Proofs",
  "definitions": [],
  "claims":

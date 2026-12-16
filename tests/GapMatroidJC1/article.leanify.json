@@ -172,7 +172,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapMatroidJC1",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapMatroidJC1.Proofs",
  "definitions": [],
  "claims":

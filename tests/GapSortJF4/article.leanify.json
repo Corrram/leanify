@@ -133,7 +133,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSortJF4",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapSortJF4.Proofs",
  "definitions": [],
  "claims":

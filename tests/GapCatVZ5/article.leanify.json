@@ -497,7 +497,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapCatVZ5",
- "leanify": "0.12.0",
+ "leanify": "0.13.0",
  "justifications": "GapCatVZ5.Proofs",
  "definitions": [],
  "claims":
