@@ -17,4 +17,4 @@ set_option maxHeartbeats 0
 def ConcreteCategories.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article ConcreteCategories "article.tex" "fnv1a64:f64a5d5c781241ab" with ConcreteCategories.vocabulary
+#leanify_article ConcreteCategories "article.tex" "fnv1a64:6bfc85850df297c2" with ConcreteCategories.vocabulary

@@ -4,17 +4,10 @@
 \newtheorem{lemma}{Lemma}
 \begin{document}
 
-% Categories that the vocabulary builds from several categories, from functors and objects of
-% them, or from a category that it has built. The letters of the types are the same in every
-% result, and a sentence names at most one new category: so the kernel's audit stays small.
-
-\section{Built from two categories}
-
-\begin{lemma}\label{join}
-Let $C$ and $D$ be categories. The left inclusion of $\mathrm{Join}(C,D)$ is fully faithful. The right inclusion of $\mathrm{Join}(C,D)$ is fully faithful.
-\end{lemma}
-
-\section{Built from functors and objects}
+% Categories that the vocabulary builds from functors and objects of two categories: comma
+% categories, and the categories of the arrows from or to an object. The letters of the types are
+% the same in every result, and a sentence names at most one new category: so the kernel's audit
+% stays small.
 
 \begin{lemma}\label{arrows}
 Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X\in D$. The projection of $\mathrm{StructuredArrow}(X,F)$ is faithful and conservative.
@@ -38,12 +31,6 @@ Let $C$ and $D$ be categories, let $F\colon C\to D$ and $G\colon C\to D$ be func
 
 \begin{lemma}\label{limits}
 Let $C$ and $D$ be categories with finite limits, and let $F\colon C\to D$ and $G\colon C\to D$ be functors. If $G$ preserves finite limits, then $\mathrm{Comma}(F,G)$ has finite limits.
-\end{lemma}
-
-\section{Built from a category that is built}
-
-\begin{lemma}\label{twice}
-Let $C$ be a category. The canonical functor from $C$ to $\mathrm{Kar}(C)$ is fully faithful. The canonical functor from $\mathrm{Kar}(C)$ to $\mathrm{Kar}(\mathrm{Kar}(C))$ is an equivalence of categories.
 \end{lemma}
 
 \end{document}

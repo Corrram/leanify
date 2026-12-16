@@ -7,34 +7,34 @@ import ConcreteCategories.Article
 namespace ConcreteCategories.Proofs
 open ConcreteCategories Leanify.Types CategoryTheory
 
-/- conservative -/
+/- presheaf -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0; intro C _ F ⟨_, _⟩
   infer_instance⟩
 
-/- composite -/
+/- modules -/
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro C _ F G ⟨_, _⟩
+  unfold claim1; intro R _ F _
+  infer_instance⟩
+
+/- conservative -/
+theorem proof2 : obligation2 := ⟨True.intro, by
+  unfold claim2; intro C _ F ⟨_, _⟩
+  infer_instance⟩
+
+/- composite -/
+theorem proof3 : obligation3 := ⟨True.intro, by
+  unfold claim3; intro C _ F G ⟨_, _⟩
   exact (inferInstance : (F ⋙ G).Faithful)⟩
 
 /- adjoint -/
-theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; intro C _ F G ⟨h⟩
+theorem proof4 : obligation4 := ⟨True.intro, by
+  unfold claim4; intro C _ F G ⟨h⟩
   exact h.leftAdjoint_preservesColimits⟩
 
-theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intro C _ F G ⟨h⟩
-  exact h.rightAdjoint_preservesLimits⟩
-
-/- presheaf -/
-theorem proof4 : obligation4 := ⟨True.intro, by
-  unfold claim4; intro C _ F ⟨_, _⟩
-  infer_instance⟩
-
-/- modules -/
 theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; intro R _ F _
-  infer_instance⟩
+  unfold claim5; intro C _ F G ⟨h⟩
+  exact h.rightAdjoint_preservesLimits⟩
 
 /- values -/
 theorem proof6 : obligation6 := ⟨True.intro, by

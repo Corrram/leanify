@@ -913,12 +913,18 @@ srcDir = "tests"
 globs = ["ConcreteCategories.+"]
 
 [[lean_lib]]
-# A test article: categories that the vocabulary builds from several arguments (comma categories,
-# joins) or from a category that it has built (`Kar(Kar(C))`), with their Lean statements
-# compared with the ones written by hand.
+# A test article: categories that the vocabulary builds from functors and objects of two categories
+# (comma categories), with their Lean statements compared with the ones written by hand.
 name = "CommaCategories"
 srcDir = "tests"
 globs = ["CommaCategories.+"]
+
+[[lean_lib]]
+# A test article: categories that the vocabulary builds from two categories (joins) or from a
+# category that it has built (`Kar(Kar(C))`), with their Lean statements compared with the ones written by hand.
+name = "JoinCategories"
+srcDir = "tests"
+globs = ["JoinCategories.+"]
 
 [[lean_lib]]
 # A test article: exponents, roots and factorials of brackets (`x(y+1)^2`, `(x(y+1))^2`,

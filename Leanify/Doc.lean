@@ -2775,7 +2775,8 @@ def domainOf (calculus : Bool) (d : MT) (sc : Scope := []) : M (Ty × Option Tm)
       if sub != w!"@subsets" && sub != w!"@psubsets" then do
         let (p, t) ← Elab.term 100000 sc none d
         match t with
-        | .fn a .prop => pure (a, some p)
+        -- (all of a type built from one argument, `$\mathrm{Kar}(C)$`: nothing is asked)
+        | .fn a .prop => pure (a, match p with | .lam (.tvar _) .tt .tt => none | _ => some p)
         | _ => fail E.unsupported
       else do
         let (xt, xty) ← Elab.term 100000 sc none x
@@ -7484,31 +7485,43 @@ def timesChain (toks : List PTok) : Bool :=
   (toks.foldl step (false, [false])).1
 
 /-- The ends of the functors that a sentence names between a category of the vocabulary and another
-type (`from $C$ to $D$`, one of them a `categoryName`): the entries about two types are read at
-the two before the sentence is. -/
+type (`from $C$ to $D$`, one of them a `categoryName`, the other a letter or a formula that names a type
+of the article as a whole, `C^{\mathrm{op}}`): the entries about two types are read at the two before
+the sentence is. -/
 def bindCategoryEnds : Nat → List PTok → M Unit
   | 0, _ => pure ()
   | _ + 1, [] => pure ()
   | f + 1, t :: ts => do
     let isW (p : PTok) (w : Codes) : Bool := !p.math && (match p.tok with | .word v => Grammar.lower v == w | _ => false)
-    let name (p : PTok) : Codes := match p.tok with | .mvar c => [c] | .cmd n => 92 :: n | _ => []
-    match ts with
-    | o :: x :: c :: to :: o' :: y :: c' :: _ =>
-      if isW t w!"from" && isW to w!"to" && o.tok == .mopen && c.tok == .mclose && o'.tok == .mopen && c'.tok == .mclose &&
-          [x, y].any (fun p => (Elab.categoryOfName (name p)).isSome) then
-        tryCatch (ensureEnds [] (name x) (name y)) fun e => if e.code == E.finding then throw e else pure ()
-    | _ => pure ()
+    -- (the formula at the head of the tokens, and those after it)
+    let formula (ts : List PTok) : Option (List PTok × List PTok) := match ts with
+      | o :: r =>
+        let m := r.takeWhile fun p => p.tok != .mclose
+        if o.tok == .mopen && m.length < r.length then some (m, r.drop (m.length + 1)) else none
+      | [] => none
+    let name (m : List PTok) : Codes := match m with
+      | [p] => (match p.tok with | .mvar c => [c] | .cmd n => 92 :: n | _ => [])
+      | _ => []
+    let type (m : List PTok) : M (Option Ty) := do
+      let sc : Scope := ((← get).envBinders.map fun (b : BindInfo) => (b.name, b.ty)).reverse
+      if let some t ← Elab.categorySort [] (name m) then return some t
+      let some e := (Math.simplify (m.length + 1) m).bind Math.parseFormula | return none
+      Elab.wholeTypeOf (Elab.term 100000) sc none e
+    if isW t w!"from" then
+      if let some (x, to :: r) := formula ts then
+        if let some (y, _) := formula r then
+          if isW to w!"to" && [x, y].any (fun m => (Elab.categoryOfName (name m)).isSome) then
+            tryCatch (do
+              let (some a, some b) := (← type x, ← type y) | return
+              Elab.ensureMaps (.fn a b)) fun e => if e.code == E.finding then throw e else pure ()
     bindCategoryEnds f ts
 
 /-- The products that a sentence of a result or a proof writes (`$X\times Y$` in a
 signature, a binder or a formula), of types that the result has bound: bound in the result
 before the sentence is read, for the rest of the result. -/
-def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
+def bindProductsCore (inText : Bool) (toks : List PTok) : M Unit := do
   modify fun st => { st with timesChained := timesChain toks }
   if inText then return
-  -- (the categories of the vocabulary that the sentence names)
-  if toks.any fun (p : PTok) => match p.tok with | .cmd (64 :: 67 :: _) => true | _ => false then
-    bindCategoryEnds (toks.length + 1) toks
   -- (and the opposites of categories of the result, `$C^{\mathrm{op}}$`: before the products, of
   -- which they may be factors)
   if (← Elab.oppositeConsts).isSome && toks.any (fun (p : PTok) => p.tok == .cmd w!"mathrm" || p.tok == .cmd w!"operatorname" || p.tok == .cmd w!"text") then
@@ -7572,6 +7585,14 @@ def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
       (Math.parseFormula ts) <|> (Math.parseSig ts) <|> ((Grammar.binderIn ts).map (·.2))
   let new ← ensureProducts ms (← get).envBinders
   if !new.isEmpty then modify fun st => { st with envBinders := st.envBinders ++ new }
+
+/-- `bindProductsCore`, and the functors from or to a category of the vocabulary that the sentence
+names (`bindCategoryEnds`): after the types that the sentence builds, of which one may be the other
+end. -/
+def bindProducts (inText : Bool) (toks : List PTok) : M Unit := do
+  bindProductsCore inText toks
+  if !inText && toks.any fun (p : PTok) => match p.tok with | .cmd (64 :: 67 :: _) => true | _ => false then
+    bindCategoryEnds (toks.length + 1) toks
 
 /-- The sets that the predicate of a set variable says the variable is a subset of (`a
 subset $C$ of $A$`, `$C\subseteq A$`), each as the number of binders from the variable back

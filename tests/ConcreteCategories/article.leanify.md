@@ -1,6 +1,6 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.14.0 for the article with pin `fnv1a64:f64a5d5c781241ab`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.14.0 for the article with pin `fnv1a64:6bfc85850df297c2`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
@@ -13,15 +13,15 @@ Written by Leanify 0.14.0 for the article with pin `fnv1a64:f64a5d5c781241ab`, e
 
 | Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
 |---|---|---|---|---|---|---|
-| lemma `conservative` | 14 | 2 of 2 | 1 | 1 companion proof | no proof |  |
-| lemma `composite` | 18 | 3 of 3 | 1 | 1 companion proof | no proof |  |
-| lemma `adjoint` | 22 | 3 of 3 | 2 | 2 companion proof | no proof |  |
-| lemma `presheaf` | 26 | 3 of 3 | 1 | 1 companion proof | no proof |  |
-| lemma `modules` | 30 | 3 of 3 | 1 | 1 companion proof | no proof |  |
-| lemma `values` | 36 | 3 of 3 | 1 | 1 companion proof | no proof |  |
-| lemma `components` | 40 | 3 of 3 | 1 | 1 companion proof | no proof |  |
-| lemma `forgetful` | 46 | 3 of 3 | 3 | 3 companion proof | no proof |  |
-| lemma `complete` | 50 | 2 of 2 | 2 | 2 companion proof | no proof |  |
+| lemma `presheaf` | 15 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `modules` | 19 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `conservative` | 23 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `composite` | 27 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `adjoint` | 31 | 3 of 3 | 2 | 2 companion proof | no proof |  |
+| lemma `values` | 37 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `components` | 41 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `forgetful` | 47 | 3 of 3 | 3 | 3 companion proof | no proof |  |
+| lemma `complete` | 51 | 2 of 2 | 2 | 2 companion proof | no proof |  |
 
 ## Claims in the running text
 

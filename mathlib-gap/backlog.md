@@ -1852,9 +1852,8 @@ Batch QT (manifolds, filtrations, cones, distributions, completions):
 
 Batch JD (categories built from a category, graded objects, actions, subgroupoids):
 
-- Reader, the smallest change: a built category in the signature of a functor (`Let $T\colon\mathrm{Kar}(C)\to C$ be a functor.`). Where
-  the reading of a signature calls `sliceTerm`, it would also call `builtTerm`. It also opens the functors of `\mathrm{Arr}(C)`.
-- Reader: built types of two arguments and of built types (`C\star D`, `\mathrm{Kar}(\mathrm{Kar}(C))`, `\mathrm{Mon}(C^{\mathrm{op}})`).
+- Done in 0.14.0: a built category at an end of a functor (`Let $T\colon\mathrm{Kar}(C)\to C$ be a functor.`), built types of two
+  arguments and of built types (`\mathrm{Join}(C,D)`, `\mathrm{Kar}(\mathrm{Kar}(C))`; not `C\star D`).
 - Built types in `Type 1` (`FormalCoproduct`, `Mat_`, `Ind`), bicategories and pseudofunctors, the large categories (`Cat`, `Grpd`).
 - A defect of the reader: `Let $C$ be a pre-galois category and let $E$ be a fibre functor over $C$. Then $C$ is a galois category.` is
   read without `$E$`, since a bound type that the claim does not name is left out with its classes. The reading is stronger than

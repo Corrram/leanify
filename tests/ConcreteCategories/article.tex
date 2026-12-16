@@ -6,9 +6,18 @@
 
 % A category that the vocabulary has (groups, profinite spaces, modules over a ring), named by a
 % sentence where a category of the article can stand: at an end of a functor.
-% The letters of the types are the same in every result: so the kernel's audit stays small.
+% The letters of the types are the same in every result, and so are most of the categories: so the
+% kernel's audit stays small.
 
 \section{Functors from and to a named category}
+
+\begin{lemma}\label{presheaf}
+Let $C$ be a category. Let $F$ be a functor from $C^{\mathrm{op}}$ to the category of sets. If $F$ is full and faithful, then $F$ is conservative.
+\end{lemma}
+
+\begin{lemma}\label{modules}
+Let $R$ be a ring. Let $F$ be a functor from the category of modules over $R$ to the category of abelian groups. If $F$ is additive, then $F$ preserves zero morphisms.
+\end{lemma}
 
 \begin{lemma}\label{conservative}
 Let $C$ be a category, and let $F$ be a functor from $C$ to the category of groups. If $F$ is full and faithful, then $F$ is conservative.
@@ -19,25 +28,17 @@ Let $C$ be a category. Let $F$ be a functor from $C$ to the category of groups, 
 \end{lemma}
 
 \begin{lemma}\label{adjoint}
-Let $C$ be a category. Let $F$ be a functor from $C$ to the category of compact Hausdorff spaces, and let $G$ be a functor from the category of compact Hausdorff spaces to $C$. If $F$ is left adjoint to $G$, then $F$ preserves colimits and $G$ preserves limits.
-\end{lemma}
-
-\begin{lemma}\label{presheaf}
-Let $C$ be a category. Let $F$ be a functor from $C^{\mathrm{op}}$ to the category of sets. If $F$ is full and faithful, then $F$ is conservative.
-\end{lemma}
-
-\begin{lemma}\label{modules}
-Let $R$ be a ring. Let $F$ be a functor from the category of modules over $R$ to the category of abelian groups. If $F$ is additive, then $F$ preserves zero morphisms.
+Let $C$ be a category. Let $F$ be a functor from $C$ to the category of groups, and let $G$ be a functor from the category of groups to $C$. If $F$ is left adjoint to $G$, then $F$ preserves colimits and $G$ preserves limits.
 \end{lemma}
 
 \section{Objects, morphisms and transformations}
 
 \begin{lemma}\label{values}
-Let $X$ and $Y$ be objects of the category of profinite spaces and let $f\colon X\to Y$ be a morphism. Let $F$ be a functor from the category of profinite spaces to the category of groups. If $f$ is an isomorphism, then $F(f)$ is an isomorphism.
+Let $X$ and $Y$ be objects of the category of groups and let $f\colon X\to Y$ be a morphism. Let $F$ be a functor from the category of groups to the category of sets. If $f$ is an isomorphism, then $F(f)$ is an isomorphism.
 \end{lemma}
 
 \begin{lemma}\label{components}
-Let $C$ be a category and let $X\in C$. Let $F$ and $G$ be functors from $C$ to the category of rings, and let $a$ be a natural transformation from $F$ to $G$. If $a$ is an isomorphism, then $a(X)$ is an isomorphism.
+Let $C$ be a category and let $X\in C$. Let $F$ and $G$ be functors from $C$ to the category of groups, and let $a$ be a natural transformation from $F$ to $G$. If $a$ is an isomorphism, then $a(X)$ is an isomorphism.
 \end{lemma}
 
 \section{The categories themselves}
