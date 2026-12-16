@@ -4411,6 +4411,12 @@ def ensureBuiltEntries (oc : Nat) (o : Ty) (tys : List Ty) : M Unit := do
   let classes := st.tyVars.map fun (x : Codes × List Ty) => x.2
   let D := (V.emptiedFor P).instancesFor (o :: tys) ((o :: tys).flatMap (V.classesAt classes))
   set { st with genericAt := st.genericAt ++ [mark], vocab := V.withInstancesOf D }
+  -- (the entries about maps, of which the functors are part, between `o` and a type that one of these
+  -- entries goes to or from, `the first projection of $v$`: at no other pair, since each costs)
+  let ends : List (Ty × Ty) := (D.notions.filterMap fun (n : Notion) => match (resultTy 8 n.ty).conApp with
+    | some (_, [a, b]) => if (a == o && tys.contains b) || (b == o && tys.contains a) then some (a, b) else none
+    | _ => none).eraseDups
+  for (a, b) in ends do ensureMaps (.fn a b)
 
 /-- `$\mathrm{N}(a_1,\ldots,a_m)$` of several arguments, or of one that is no letter, read by `T`, where the
 scope has bound the type that it builds (`Doc.newBuiltN`): all of that type, as `builtTerm`. -/

@@ -262,6 +262,7 @@ def defineNext (L : IO.Ref Literals) (n m : Name) (V added : Vocab) : CommandEla
     (if added.methodTys.isEmpty then [] else [(`methodTys, toExpr V.methodTys)]) ++
     (if added.symbols.isEmpty then [] else [(`symbols, toExpr V.symbols)]) ++
     (if added.globNeeds.isEmpty then [] else [(`globNeeds, toExpr V.globNeeds)]) ++
+    (if added.tyClasses.isEmpty then [] else [(`tyClasses, toExpr V.tyClasses)]) ++
     (if added.generic == {} then [] else [(`generic, toExpr V.generic)])
   for (f, e) in changed do defineFields L (n ++ f) (← share L e)
   let some (.defnInfo d) := (← getEnv).find? m | throwError "{m} is not defined"

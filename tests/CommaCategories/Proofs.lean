@@ -21,6 +21,7 @@ theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; intro C _ D _ F X
   exact ⟨(inferInstance : (StructuredArrow.proj X F).Faithful), (inferInstance : (StructuredArrow.proj X F).ReflectsIsomorphisms)⟩⟩
 
+/- coarrows -/
 theorem proof3 : obligation3 := ⟨True.intro, by
   unfold claim3; intro C _ D _ F X
   exact ⟨(inferInstance : (CostructuredArrow.proj F X).Faithful), (inferInstance : (CostructuredArrow.proj F X).ReflectsIsomorphisms)⟩⟩
@@ -52,6 +53,10 @@ theorem proof8 : obligation8 := ⟨True.intro, by
 /- twice -/
 theorem proof9 : obligation9 := ⟨True.intro, by
   unfold claim9; intro C _
+  exact ⟨Functor.FullyFaithful.ofFullyFaithful (Idempotents.toKaroubi C)⟩⟩
+
+theorem proof10 : obligation10 := ⟨True.intro, by
+  unfold claim10; intro C _
   exact (inferInstance : (Idempotents.toKaroubi (Idempotents.Karoubi C)).IsEquivalence)⟩
 
 end CommaCategories.Proofs

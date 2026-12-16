@@ -7415,11 +7415,9 @@ def newBuiltN (nm : Codes) (b : Elab.BuiltArgs) : M (Option BindInfo) := do
   let own : List Ty := tcon.needs.map fun c => Ty.tapp (.tcon c) (.par 0)
   let n ← Elab.bindType name (own ++ [cls])
   let O := Ty.tvar n
-  for t in b.tys.eraseDups do
-    Elab.ensureMaps (.fn O t)
-    Elab.ensureMaps (.fn t O)
-  if b.tys.length == 1 && b.objs.isEmpty then Elab.ensureBuiltTuples n
-  else Elab.ensureBuiltEntries b.con O b.tys
+  -- (not the entries about pairs of built types, `Elab.ensureBuiltTuples`: each pair costs the kernel's
+  -- audit as much as two types)
+  Elab.ensureBuiltEntries b.con O b.tys
   let says : List Tm := (own ++ [cls]).map fun c => Tm.inst (c.instPars [O])
   -- (the predicate of a binder is applied under the binder, `wrap`: the objects are two binders
   -- further out)

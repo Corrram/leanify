@@ -30,6 +30,8 @@ example : claim8 = (∀ (C : Type) [Leanify.Types.SmallCategory C] [Limits.HasFi
     [Leanify.Types.SmallCategory D] [Limits.HasFiniteLimits D] (F G : C ⥤ D),
     Limits.PreservesFiniteLimits G → Limits.HasFiniteLimits (Comma F G)) := rfl
 example : claim9 = (∀ (C : Type) [Leanify.Types.SmallCategory C],
+    Nonempty (Idempotents.toKaroubi C ⋙ 𝟭 _).FullyFaithful) := rfl
+example : claim10 = (∀ (C : Type) [Leanify.Types.SmallCategory C],
     (Idempotents.toKaroubi (Idempotents.Karoubi C) ⋙ 𝟭 _).IsEquivalence) := rfl
 
 end CommaCategories.Stated

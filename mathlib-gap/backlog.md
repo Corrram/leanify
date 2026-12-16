@@ -1986,3 +1986,21 @@ the inclusion of the normalized Moore complex into the alternating face map comp
 - `$[x(y+1)]^2$`: square brackets are not read as parentheses.
 - An object with a condition that is about nothing in the claim is left out without a message (`Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=2$.`).
   The claim is stronger than the sentence. A line in the reports would help the author who cannot prove it.
+
+# Named categories and categories built from several arguments (0.14.0, agent RD)
+
+What reads now: `docs/writing.md`, `tests/ConcreteCategories`, `tests/CommaCategories`. What is left open:
+
+- A natural transformation between two functors that start at a named category (`from the category of groups to …`) is refused: its
+  natural transformations are in `Type 1`, and `SmallCategory` has its morphisms in `Type`. It needs a second universe in `SmallCategory`.
+  From a category of the article to a named one it is read.
+- `TypesModel.lean` still has definitions about one category that take it in `Type` only. A claim that says one of them of a named category is read, but
+  its Lean statement cannot be written, and the build stops with a message. Of 115 claims of existing articles with one end of the functor replaced
+  by the category of abelian groups, one did this (`the augmentation point` of an augmented simplicial object, `JEAugPointOf`).
+- `Let $X$ be an object of $C$.` of a category of the article is not read (`$X\in C$` is). Older than 0.14.0, and what most authors write.
+- `Let $F$ be the forgetful functor from … to ….` is not read: the sentence has to say something of the functor. The same for `Let $P$ be the first
+  projection of $\mathrm{Comma}(F,G)$.`
+- `$F\downarrow G$` and `$X\downarrow F$` are not read for the comma category: write `\mathrm{Comma}(F,G)`, `\mathrm{StructuredArrow}(X,F)`.
+- `$\mathrm{StructuredArrow}(X,F)^{\mathrm{op}}$`, and `\mathrm{Comma}(F,G)` of functors to a named category, are refused.
+- `\mathrm{Rep}_K(G)` and `\mathrm{Act}(G,C)` are in `Type 1` and are built from a group and a field (a category): they need a named category with two
+  arguments (`Elab.categoryName` has one letter). The reading of the arguments is there (`Elab.builtArgs`).

@@ -17,4 +17,4 @@ set_option maxHeartbeats 0
 def CommaCategories.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article CommaCategories "article.tex" "fnv1a64:8724355eb1fb6f2d" with CommaCategories.vocabulary
+#leanify_article CommaCategories "article.tex" "fnv1a64:709465918336687b" with CommaCategories.vocabulary
