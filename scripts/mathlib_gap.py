@@ -436,6 +436,23 @@ for _d, _hs in {
     "list": "FreeSemigroup FreeAddSemigroup",
 }.items():
     DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JA, checkpoint 3 (batch JA3): `Let $p$ be a skew polynomial over $R$`, `an ideal class of $R$`, `a Picard class of $R$`, `an element of
+# the max-plus semiring of $A$`, `of the symmetric algebra of $M$ over $R$`, `of the free Lie algebra on $X$ over $R$`, `a ray in $V$ over $K$`
+READABLE |= {"SkewPolynomial", "ClassGroup", "CommRing.Pic", "MaxTropical", "MinTropical", "SymAlg", "SymmetricAlgebra",
+             "DividedPowerAlgebra", "DualNumber", "FreeRing", "FreeMagma", "FreeNonUnitalNonAssocAlgebra", "FreeLieAlgebra",
+             "Module.Ray", "DivisibleHull", "Matrix.ProjGenLinGroup"}
+for _d, _hs in {
+    # (a saturated submonoid, a preordering of a ring, an ideal of a semigroup)
+    "subset": "SaturatedSubmonoid SaturatedAddSubmonoid RingPreordering SemigroupIdeal AddSemigroupIdeal",
+    # (a Gaussian integer is a complex number, a solution of the Pell equation its two integers)
+    "member": "GaussianInt Pell.Solution₁",
+    # (an ideal filter is a set of left ideals, a filtration a sequence of submodules, an affine basis and a triangle
+    # the family of their points, a cubic and a linear recurrence their coefficients)
+    "family": "IdealFilter Ideal.Filtration AffineBasis Affine.Triangle Cubic LinearRecurrence",
+    # (a class of conjugate elements is the set of its elements)
+    "class of elements": "ConjRootClass",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
 # JA: end
 # JC
 # Sorts of the field `types`: `a matroid on $X$` (with its ground set: `on $A$` for a subset `A`), `a multigraph on $V$ with
@@ -540,6 +557,76 @@ READABLE |= {"CategoryTheory.Center", "CategoryTheory.FreeMonoidalCategory",
 # (a subobject classifier is its morphism `true`)
 DEVICES["arrow"] += " CategoryTheory.Subobject.Classifier"
 # JD: end (batch JD2)
+# JD: more categories built from a category or a set (`$M\in\mathrm{Monad}(C)$`, `$P\in\mathrm{Sk}(C)$`, …), and data of
+# category theory that an article says of its functors and morphisms (batch JD3)
+READABLE |= {"CategoryTheory.Monad", "CategoryTheory.Skeleton", "CategoryTheory.InjectiveObject", "CategoryTheory.Subterminals",
+             "CategoryTheory.Decomposed", "CategoryTheory.Preadditive.RightFreyd", "CategoryTheory.Codiscrete",
+             "CategoryTheory.CommComon", "CategoryTheory.Hopf", "CategoryTheory.RingObjCat", "CategoryTheory.CommRingObjCat"}
+for _d, _hs in {
+    # (a cone, a bicone with its universal property: its morphisms are a limit, a colimit, a biproduct)
+    "legs": """CategoryTheory.Limits.LimitCone CategoryTheory.Limits.ColimitCocone CategoryTheory.Limits.LimitBicone
+        CategoryTheory.Limits.BinaryBiproductData CategoryTheory.Limits.BinaryBicone.IsBilimit
+        CategoryTheory.Limits.Bicone.IsBilimit""",
+    # (data that say no more than a property of a functor or a morphism: `$F$ is fully faithful`, `representable`,
+    # `a split epimorphism`, `a regular monomorphism`, `an effective epimorphism`)
+    "property": """CategoryTheory.Functor.FullyFaithful CategoryTheory.Functor.RepresentableBy
+        CategoryTheory.Functor.CorepresentableBy CategoryTheory.SplitEpi CategoryTheory.SplitMono CategoryTheory.RegularEpi
+        CategoryTheory.RegularMono CategoryTheory.EffectiveEpiStruct CategoryTheory.IsoCat""",
+    # (a category with a universal property: `$\alpha$ exhibits $K$ as the comma category of $F$ and $G$ with the
+    # projections $P$ and $Q$`, `as the categorical pullback …`, `$J$ exhibits $K$ as the fibre of $p$ over $b$`, `as the
+    # full subcategory on $A$`)
+    "universal property": """CategoryTheory.Comma CategoryTheory.Limits.CategoricalPullback
+        CategoryTheory.Limits.CategoricalPullback.CatCommSqOver CategoryTheory.Functor.Fiber
+        CategoryTheory.Functor.EssImageSubcategory CategoryTheory.Functor.PartialLeftAdjointSource
+        CategoryTheory.Functor.PartialRightAdjointSource""",
+    # (a retract by its two morphisms, `$X$ is a retract of $Y$`; a filtration by its natural transformation; an adjoint
+    # triple by its functors; an element of the centre as a natural transformation of the identity functor; a connected
+    # component by an object in it)
+    "data of morphisms": """CategoryTheory.Retract CategoryTheory.RetractArrow CategoryTheory.Filtration
+        CategoryTheory.Adjunction.Triple CategoryTheory.CatCenter CategoryTheory.ConnectedComponents""",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JD: end (batch JD3)
+# JC, checkpoint 3: partial bijections, Dedekind cuts, hypergraphs, digraphs, edge labelings, context-free rules, codes of partial
+# recursive functions, incidence algebras, antisymmetrizations and strict chains as sorts
+READABLE |= {"PEquiv", "DedekindCut", "Hypergraph", "Digraph", "SimpleGraph.EdgeLabeling", "ContextFreeRule", "Nat.Partrec.Code",
+             "IncidenceAlgebra", "Antisymmetrization", "LTSeries"}
+for _d, _hs in {
+    # (a partition, a filter basis: the set of its sets, `$\mathcal{C}$ is a partition of $A$`; an indexed one is a family)
+    "sets of subsets": "Partition FilterBasis SimpleGraph.Partition",
+    "family": "IndexedPartition",
+    # (a subset with the property; a component outside a set is the set of its vertices)
+    "subset": "BooleanSubalgebra Sublocale Order.PFilter Interval NonemptyInterval SimpleGraph.ComponentCompl",
+    # (a nucleus, a lower adjoint, a proper coloring: the map with the property)
+    "map": "Nucleus LowerAdjoint SimpleGraph.Coloring",
+    # (a formal concept: its two subsets)
+    "pair of subsets": "Concept",
+    # (a grammar: the set of its rules; its strings of symbols are a sort, `a sentential form`)
+    "set of rules": "ContextFreeGrammar ContextFreeGrammar.NT Symbol",
+}.items():
+    DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
+# JC: end (checkpoint 3)
+# JE, checkpoint 3: chain complexes, short complexes, split simplicial objects, connected components of simplicial sets, cylinder and
+# path objects, homotopy classes, the homotopy categories of a model category, the augmented simplex category and the category
+# presented by the simplicial identities as sorts
+READABLE |= {"ChainComplex", "CategoryTheory.ShortComplex", "CategoryTheory.SimplicialObject.Split",
+             "CategoryTheory.SimplicialObject.Splitting", "SSet.π₀", "HomotopicalAlgebra.Cylinder", "HomotopicalAlgebra.PathObject",
+             "HomotopicalAlgebra.LeftHomotopyClass", "HomotopicalAlgebra.RightHomotopyClass",
+             "HomotopicalAlgebra.CofibrantObject.HoCat", "HomotopicalAlgebra.FibrantObject.HoCat",
+             "HomotopicalAlgebra.BifibrantObject.HoCat", "AugmentedSimplexCategory", "SimplexCategoryGenRel"}
+for _d, _hs in {
+    # (a homotopy, a homotopy equivalence, an extra degeneracy: the statement that there is one, `$f$ is homotopic to $g$`)
+    "homotopic": """HomotopyEquiv CategoryTheory.ShortComplex.Homotopy CategoryTheory.ShortComplex.HomotopyEquiv
+        CategoryTheory.SimplicialObject.Homotopy CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy
+        HomotopicalAlgebra.Cylinder.LeftHomotopy HomotopicalAlgebra.Precylinder.LeftHomotopy
+        HomotopicalAlgebra.PathObject.RightHomotopy HomotopicalAlgebra.PrepathObject.RightHomotopy""",
+    "arrow": "CategoryTheory.ShortComplex.Hom",
+    # (a factorization, a map on homology: its morphisms; a cylinder without its weak equivalence: its inclusions)
+    "legs": """CategoryTheory.MorphismProperty.MapFactorizationData CategoryTheory.ShortComplex.HomologyMapData
+        HomotopicalAlgebra.Precylinder HomotopicalAlgebra.PrepathObject""",
+}.items():
+    DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
+# JE: end (checkpoint 3)
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

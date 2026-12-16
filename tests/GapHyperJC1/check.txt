@@ -1,0 +1,13 @@
+tests/GapHyperJC1/article.tex:15:70: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X,\ \forall s\in X\text{ with }\operatorname{HyperAdj}(s)(y)(z),\ \operatorname{HyperAdj}(z)(y)(s)
+tests/GapHyperJC1/article.tex:19:70: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X,\ \forall s\in X\text{ with }\operatorname{HyperAdj}(s)(y)(z),\ \operatorname{HyperVertices}(y)(z)
+tests/GapHyperJC1/article.tex:23:111: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop}\text{ with }(\forall t\in X,\ s(t)\Leftrightarrow \operatorname{HyperVertices}(y)(t)),\ \operatorname{HyperEdges}(y)(z)\Rightarrow \forall t\in X\text{ with }z(t),\ s(t)
+tests/GapHyperJC1/article.tex:27:76: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X\to \mathrm{Prop},\ \forall s\in X\to \mathrm{Prop}\text{ with }\operatorname{HyperEdgeAdj}(s)(y)(z),\ \exists a\in X,\ (t\mapsto z(t)\land s(t))(a)
+tests/GapHyperJC1/article.tex:31:70: info: claim 4: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X,\ \forall s\in X,\ \operatorname{HyperIsolated}(y)(z)\Rightarrow \neg \operatorname{HyperAdj}(s)(y)(z)
+tests/GapHyperJC1/article.tex:35:54: info: defines A (A)
+tests/GapHyperJC1/article.tex:35:86: info: claim 5: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X),\ \forall z\in X\text{ with }\operatorname{HyperComplete}(y)\land \operatorname{HyperVertices}(y)(z),\ \operatorname{HyperLoop}(y)(A(z))
+tests/GapHyperJC1/article.tex:39:54: info: claim 6: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X)\text{ with }\operatorname{HyperTrivial}(y),\ \operatorname{HyperNonempty}(y)
+tests/GapHyperJC1/article.tex:43:54: info: claim 7: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X)\text{ with }\operatorname{HyperComplete}(y),\ \neg \operatorname{HyperTrivial}(y)
+tests/GapHyperJC1/article.tex:47:54: info: claim 8: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCHypergraphOf}(X)\text{ with }\operatorname{HyperTrivial}(y),\ \operatorname{HyperLinear}(y)
+tests/GapHyperJC1/article.tex: 1 definitions, 9 claims
+  results: 24 compiled, 0 failed, 0 prose (of 24)
+  all: 24 compiled, 0 failed, 0 prose (of 24)

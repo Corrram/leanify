@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Extension of Picard classes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Extension of Picard classes}
+
+Throughout, let $R$ be a commutative ring and let $S$ be a commutative algebra over $R$.
+
+\begin{lemma}\label{picext}
+Let $c$ be a Picard class of $R$. Let $u$ be a Picard class of $S$. If $u$ is the extension of the Picard class $c$ to $S$, then $uu$ is the extension of the Picard class $cc$ to $S$.
+\end{lemma}
+
+\begin{lemma}\label{pictrivial}
+Let $c$ be a Picard class of $R$. Let $d$ be a Picard class of $R$. Let $u$ be a Picard class of $S$. Suppose that $c$ is trivial over $S$ and $d$ is trivial over $S$. Then $cd$ is trivial over $S$.
+\end{lemma}
+
+\end{document}

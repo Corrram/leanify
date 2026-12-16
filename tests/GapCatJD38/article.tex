@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): connected components.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: connected components}
+
+\begin{lemma}\label{components}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism. Then $X$ belongs to the connected component of $X$ in the category $C$. Then the connected component of $X$ in the category $C$ is equal to the connected component of $Y$ in the category $C$. If $Y$ is a terminal object of $C$, then the connected component of $Y$ in the category $C$ is equal to $C$.
+\end{lemma}
+
+\begin{lemma}\label{componentmaps}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $X,Y\in C$. If $Y$ belongs to the connected component of $X$ in the category $C$, then $F(Y)$ belongs to the connected component of $F(X)$ in the category $D$.
+\end{lemma}
+
+\begin{lemma}\label{decompositions}
+Let $C$ be a category. Then the canonical functor from $\mathrm{Dec}(C)$ to $C$ is an equivalence of categories.
+\end{lemma}
+
+\begin{lemma}\label{codiscrete}
+Let $I$ be a set and let $X,Y\in\mathrm{Codisc}(I)$. Then $X$ is isomorphic as an object to $Y$. If the underlying element of $X$ is equal to the underlying element of $Y$, then $X=Y$.
+\end{lemma}
+
+\end{document}

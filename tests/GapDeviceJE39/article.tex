@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): the augmented simplex category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: the augmented simplex category}
+
+\begin{lemma}\label{augsum}
+Let $a$ and $b$ be objects of the augmented simplex category. Let $f,g\colon a\to b$ be morphisms. Let $x$, $y$ and $z$ be objects of the simplex category. Let $m$ and $n$ be nonnegative integers. If $x$ is the object of dimension $m$ of the simplex category and $y$ is the object of dimension $n$ of the simplex category and $a$ is the image of $x$ in the augmented simplex category and $b$ is the image of $y$ in the augmented simplex category and $z$ is the object of dimension $m+n+1$ of the simplex category, then the ordinal sum of $a$ and $b$ is equal to the image of $z$ in the augmented simplex category. If $b$ is the empty object of the augmented simplex category, then the ordinal sum of $a$ and $b$ is equal to $a$. If $a$ is the empty object of the augmented simplex category, then the ordinal sum of $a$ and $b$ is equal to $b$. If $a$ is the empty object of the augmented simplex category, then $f=g$. If $a$ is the empty object of the augmented simplex category, then the second inclusion into the ordinal sum of $a$ and $b$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{augmapiso}
+Let $a$, $b$, $c$ and $d$ be objects of the augmented simplex category. Let $f\colon a\to b$ and $g\colon c\to d$ be morphisms. If $f$ and $g$ are isomorphisms, then the ordinal sum of the morphisms $f$ and $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{augff}
+Let $x$ and $y$ be objects of the simplex category. Let $f\colon x\to y$ be a morphism. Then $f$ is an isomorphism if and only if the image of the morphism $f$ in the augmented simplex category is an isomorphism.
+\end{lemma}
+
+\end{document}

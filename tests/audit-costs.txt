@@ -3,6 +3,10 @@
 # artifact `audit-costs-K` of each audit job); `scripts/ci.sh` orders and divides the audits by
 # them, and leaves out of the sample of a pull request the audits that need more memory than
 # the runner has for one. An article without a line is estimated (`costs` of scripts/ci.sh).
+# Measured by the teams JA, JC, JD and JE in their own worktrees, before integration 7 (with less vocabulary):
+#   GapIncidJC1, GapCatJD41, GapDeviceJE30, GapDeviceJE33, GapDeviceJE41, GapDeviceJE36,
+#   GapDeviceJE43, GapUnblockJA32, GapUnblockJA39, GapUnblockJA41, GapUnblockJA42, GapUnblockJA44,
+#   GapUnblockJA46, GapUnblockJA49, GapUnblockJA50, GapUnblockJA53, GapUnblockJA54.
 tests/BoundObjects/article.tex 705 5270
 tests/BracketPowers/article.tex 688 3625
 tests/Default/article.tex 454 4587
@@ -10,18 +14,27 @@ tests/GapCalculus2/article.tex 466 3594
 tests/GapCatFM1/article.tex 545 3009
 tests/GapCatJD17/article.tex 814 7016
 tests/GapCatJD21/article.tex 745 7168
+tests/GapCatJD36/article.tex 888 9092
+tests/GapCatJD41/article.tex 927 5134
 tests/GapCatOZ8/article.tex 538 3500
-tests/GapCatU8/article.tex 777 3790
+tests/GapCatU8/article.tex 828 4616
 tests/GapCatVZ9/article.tex 456 3113
 tests/GapCuratedQT2/article.tex 813 6531
 tests/GapDeviceJE1/article.tex 521 4363
 tests/GapDeviceJE10/article.tex 501 3904
 tests/GapDeviceJE15/article.tex 816 6289
+tests/GapDeviceJE30/article.tex 650 4301
+tests/GapDeviceJE31/article.tex 809 4609
+tests/GapDeviceJE33/article.tex 700 5325
+tests/GapDeviceJE36/article.tex 769 6656
+tests/GapDeviceJE41/article.tex 751 5325
+tests/GapDeviceJE43/article.tex 1370 12083
 tests/GapDeviceVA5/article.tex 464 9287
 tests/GapDeviceVD1/article.tex 438 4802
 tests/GapDeviceX2/article.tex 1113 16922
 tests/GapFiniteJC1/article.tex 457 6140
 tests/GapGraphTheory/article.tex 460 3366
+tests/GapIncidJC1/article.tex 606 4096
 tests/GapMatrices/article.tex 426 3227
 tests/GapMatroidJC1/article.tex 398 4510
 tests/GapMeasures2/article.tex 546 3974
@@ -29,6 +42,7 @@ tests/GapMiscMP1/article.tex 378 5102
 tests/GapMonMO1/article.tex 458 4292
 tests/GapOrder/article.tex 703 5551
 tests/GapOrder3/article.tex 399 3464
+tests/GapPartBijJC1/article.tex 979 7323
 tests/GapPartialJC1/article.tex 700 4500
 tests/GapPolynomialRings/article.tex 399 3778
 tests/GapRingTheory3/article.tex 625 8517
@@ -52,6 +66,17 @@ tests/GapSortQC22/article.tex 379 3309
 tests/GapTheories1/article.tex 722 10021
 tests/GapUnblockJA17/article.tex 588 5883
 tests/GapUnblockJA18/article.tex 743 6418
+tests/GapUnblockJA32/article.tex 902 6001
+tests/GapUnblockJA39/article.tex 764 5192
+tests/GapUnblockJA41/article.tex 675 3523
+tests/GapUnblockJA42/article.tex 777 4649
+tests/GapUnblockJA44/article.tex 686 4997
+tests/GapUnblockJA46/article.tex 681 3523
+tests/GapUnblockJA47/article.tex 916 5374
+tests/GapUnblockJA49/article.tex 735 4598
+tests/GapUnblockJA50/article.tex 761 6052
+tests/GapUnblockJA53/article.tex 644 6062
+tests/GapUnblockJA54/article.tex 715 5868
 tests/GapUnblockJB12/article.tex 945 4376
 tests/GapUnblockJB22/article.tex 978 3789
 tests/GapUnblockJB24/article.tex 1039 4537

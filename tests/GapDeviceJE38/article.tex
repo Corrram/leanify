@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): homotopies of short complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: homotopies of short complexes}
+
+\begin{lemma}\label{shcrefl}
+Let $C$ be a preadditive category. Let $S$, $T$ and $U$ be short complexes in $C$. Let $f,g,e\colon S\to T$ and $h,k\colon T\to U$ be morphisms. Then $f$ is homotopic to $f$. If $f$ is homotopic to $g$, then $g$ is homotopic to $f$. If $f$ is homotopic to $g$ and $g$ is homotopic to $e$, then $f$ is homotopic to $e$. If $f$ is homotopic to $g$ and $h$ is homotopic to $k$, then $h\circ f$ is homotopic to $k\circ g$. If $f$ is homotopic to $g$, then $f+e$ is homotopic to $g+e$. If $f$ is homotopic to $g$, then $-f$ is homotopic to $-g$. If $f$ is homotopic to $g$ and $e$ is a zero morphism, then $f-g$ is homotopic to $e$.
+\end{lemma}
+
+\begin{lemma}\label{sheqcomp}
+Let $C$ be a preadditive category. Let $S$, $T$ and $U$ be short complexes in $C$. Let $f\colon S\to T$ and $g\colon T\to U$ be morphisms. If $f$ and $g$ are homotopy equivalences, then $g\circ f$ is a homotopy equivalence. If $f$ is an isomorphism, then $f$ is a homotopy equivalence.
+\end{lemma}
+
+\begin{lemma}\label{schomeq}
+Let $C$ be an abelian category. Let $S$ and $T$ be short complexes in $C$. Let $f,g\colon S\to T$ be morphisms. Let $X,Y\in C$. Let $u\colon X\to Y$ be a morphism. If $f$ is homotopic to $g$ and $u$ is the homology morphism of $g$, then the homology morphism of $f$ is equal as a morphism to $u$. If $f$ is a homotopy equivalence, then the homology morphism of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{schtpy}
+Let $C$ be a preadditive category. Let $K$ and $L$ be cochain complexes in $C$. Let $f,g\colon K\to L$ be morphisms. Let $S$ and $T$ be short complexes in $C$. Let $u\colon S\to T$ be a morphism. Let $n$ be an integer. If $f$ is homotopic to $g$ and $u$ is the morphism of short complexes induced by $g$ in degree $n$, then the morphism of short complexes induced by $f$ in degree $n$ is homotopic to $u$.
+\end{lemma}
+
+\end{document}

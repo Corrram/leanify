@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Skew polynomials and cubic polynomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Skew polynomials and cubic polynomials}
+
+Throughout, let $R$ be a difference ring.
+
+\begin{lemma}\label{spcomm}
+Let $p$ be a skew polynomial over $R$. Let $q$ be a skew polynomial over $R$. Let $a\in R$. Let $b$ be the value of the difference operator at $a$. If $p$ is the skew variable over $R$ and $q$ is the constant skew polynomial $a$, then $pq$ is the skew monomial of coefficient $b$ and degree $1$.
+\end{lemma}
+
+\begin{lemma}\label{spmono}
+Let $p$ be a skew polynomial over $R$. Let $q$ be a skew polynomial over $R$. Let $a,b\in R$ and let $m,n\in\mathbb{N}$. Let $c$ be the coefficient of the skew polynomial $q$ in degree $m$. If $p$ is the skew monomial of coefficient $a$ and degree $m$ and $q$ is the skew monomial of coefficient $b$ and degree $n$, then the coefficient of the skew polynomial $p+q$ in degree $m$ is $a+c$.
+\end{lemma}
+
+\begin{lemma}\label{spsupp}
+Let $p$ be a skew polynomial over $R$. Let $n\in\mathbb{N}$. Let $a$ be the coefficient of the skew polynomial $p$ in degree $n$. If $n$ lies in the support of the skew polynomial $p$, then $a\ne 0$.
+\end{lemma}
+
+\begin{lemma}\label{spext}
+Let $p$ be a skew polynomial over $R$. Let $q$ be a skew polynomial over $R$. Suppose that for every $n\in\mathbb{N}$, the coefficient of the skew polynomial $p$ in degree $n$ is the coefficient of the skew polynomial $q$ in degree $n$. Then $p=q$.
+\end{lemma}
+
+\begin{lemma}\label{spdiff}
+Let $a,b\in R$. Let $\sigma\colon R\to R$ be a map. Suppose that $\sigma(c)$ is the value of the difference operator at $c$ for all $c\in R$. Then $\sigma(ab)=\sigma(a)\sigma(b)$.
+\end{lemma}
+
+\begin{lemma}\label{cubicdiscr}
+Let $K$ be a field. Let $p,q,D\in K$. Suppose that $D$ is the discriminant of the cubic with coefficients $1$, $0$, $p$ and $q$. Then $D=-4p^3-27q^2$.
+\end{lemma}
+
+\begin{lemma}\label{cubicroot}
+Let $K$ be a field. Let $a,b,c,d,x\in K$. Let $f$ be a polynomial over $K$. If $f$ is the cubic polynomial with coefficients $a$, $b$, $c$ and $d$, then $f(x)=ax^3+bx^2+cx+d$.
+\end{lemma}
+
+\begin{lemma}\label{cubiczero}
+Let $K$ be a field. Let $x,y,z,D\in K$. Suppose that $D$ is the discriminant of the cubic with coefficients $1$, $-(x+y+z)$, $xy+xz+yz$ and $-xyz$. Then $D=((x-y)(x-z)(y-z))^2$.
+\end{lemma}
+
+\begin{lemma}\label{twotorsion}
+Let $K$ be a field. Let $W$ be a Weierstrass curve over $K$. Let $f$ be a polynomial over $K$. Suppose that $f$ is the two-torsion polynomial of $W$. Then the degree of $f$ is at most $3$.
+\end{lemma}
+
+\end{document}

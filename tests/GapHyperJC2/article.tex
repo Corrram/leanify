@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): hypergraphs, their adjacencies, loops and images.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Hypergraphs, batch JC3}
+
+\begin{lemma}\label{h3on}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $A\subseteq X$. If $H$ equals the complete hypergraph on $A$, then $H$ is complete.
+\end{lemma}
+
+\begin{lemma}\label{h3onv}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $A,B\subseteq X$. If $B\subseteq A$ and $H$ equals the complete hypergraph on $A$, then $B$ lies in the edge set of $H$.
+\end{lemma}
+
+\begin{lemma}\label{h3edgeless}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $A\subseteq X$. If $H$ equals the edgeless hypergraph on $A$ and $A$ is nonempty, then $H$ is trivial.
+\end{lemma}
+
+\begin{lemma}\label{h3image}
+Let $X$ and $Y$ be sets, let $H$ be a hypergraph on $X$, let $K$ be a hypergraph on $Y$ and let $f\colon X\to Y$ be a map. Let $x,y\in X$. If $K$ equals the image hypergraph of $H$ under $f$ and $x$ is adjacent to $y$ in $H$, then $f(x)$ is adjacent to $f(y)$ in $K$.
+\end{lemma}
+
+\begin{lemma}\label{h3imagee}
+Let $X$ and $Y$ be sets, let $H$ be a hypergraph on $X$, let $K$ be a hypergraph on $Y$ and let $f\colon X\to Y$ be a map. Let $A\subseteq X$. If $K$ equals the image hypergraph of $H$ under $f$ and $A$ lies in the edge set of $H$, then $f(A)$ lies in the edge set of $K$.
+\end{lemma}
+
+\end{document}

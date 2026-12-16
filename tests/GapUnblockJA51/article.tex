@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Dual numbers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Dual numbers}
+
+Throughout, let $R$ be a commutative ring and let $A$ be an algebra over $R$.
+
+\begin{lemma}\label{dualsquare}
+Let $x$ be a dual number over $R$. Let $y$ be a dual number over $R$. If $x$ is the dual unit over $R$, then $x^2y+x=x$.
+\end{lemma}
+
+\begin{lemma}\label{duallift}
+Let $x$ be a dual number over $R$. Let $y$ be a dual number over $R$. Let $a,b,e\in A$. Suppose that $e^2=0$. If $a$ is the value of the dual number $x$ at $e$ and $b$ is the value of the dual number $y$ at $e$, then the value of the dual number $xy$ at $e$ is $ab$.
+\end{lemma}
+
+\end{document}

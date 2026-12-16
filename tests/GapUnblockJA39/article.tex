@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): The Picard group.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The Picard group}
+
+Throughout, let $R$ be a commutative ring. Throughout, let $M$ be an invertible module over $R$ and let $N$ be an invertible module over $R$.
+
+\begin{lemma}\label{piciso}
+Let $f\colon M\to N$ be a bijective linear map. Then the Picard class of $M$ over $R$ is the Picard class of $N$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{picinj}
+Let $c$ be a Picard class of $R$. If $c$ is the Picard class of $M$ over $R$ and $c$ is the Picard class of $N$ over $R$, then there exists a bijective linear map $f\colon M\to N$.
+\end{lemma}
+
+\end{document}

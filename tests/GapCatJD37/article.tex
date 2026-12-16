@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): subcategories of injective and of subterminal objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: subcategories of injective and of subterminal objects}
+
+\begin{lemma}\label{injectives}
+Let $C$ be a category and let $P\in\mathrm{Inj}(C)$. Then the underlying object of $P$ is an injective object.
+\end{lemma}
+
+\begin{lemma}\label{injectivesfunctor}
+Let $C$ be a category. Then the inclusion functor from $\mathrm{Inj}(C)$ to $C$ is full. Then the inclusion functor from $\mathrm{Inj}(C)$ to $C$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{subterminals}
+Let $C$ be a category, let $P,Q\in\mathrm{SubTerm}(C)$ and let $f,g\colon P\to Q$ be morphisms. Then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{subterminalobjects}
+Let $C$ be a category and let $P\in\mathrm{SubTerm}(C)$. Then the underlying object of $P$ is a subterminal object.
+\end{lemma}
+
+\begin{lemma}\label{subterminalsfunctor}
+Let $C$ be a category. Then the inclusion functor from $\mathrm{SubTerm}(C)$ to $C$ is full. Then the inclusion functor from $\mathrm{SubTerm}(C)$ to $C$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{centre}
+Let $C$ be a category, let $F\colon C\to C$ be a functor and let $\alpha,\beta\colon F\to F$ be natural transformations. Suppose that $F$ is the identity functor of $C$. Then $\alpha\circ\beta=\beta\circ\alpha$.
+\end{lemma}
+
+\end{document}

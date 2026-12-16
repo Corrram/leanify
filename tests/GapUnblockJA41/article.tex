@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Symmetrized algebras.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Symmetrized algebras}
+
+Throughout, let $A$ be a ring.
+
+\begin{lemma}\label{symcommute}
+Let $a,b,h\in A$. Suppose that $2h=1$. Let $x$ be an element of the symmetrized algebra of $A$. Let $y$ be an element of the symmetrized algebra of $A$. If $x$ is the symmetrized element of $a$ and $y$ is the symmetrized element of $b$, then $xy$ is the symmetrized element of $h(ab+ba)$.
+\end{lemma}
+
+\begin{lemma}\label{symtwice}
+Let $a,b,h\in A$. Suppose that $2h=1$. Let $x$ be an element of the symmetrized algebra of $A$. Let $y$ be an element of the symmetrized algebra of $A$. If $a$ is the value of the symmetrized element $x$ and $b$ is the value of the symmetrized element $y$, then $h(ab+ba)$ is the value of the symmetrized element $xy$.
+\end{lemma}
+
+\end{document}

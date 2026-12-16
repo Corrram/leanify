@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): monads.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: monads}
+
+\begin{lemma}\label{monads}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor, let $G\colon D\to C$ be a functor, let $M\in\mathrm{Monad}(C)$ and let $X\in C$. If $M$ is induced by an adjunction of $F$ with $G$, then the underlying functor of $M$ is equal to $G\circ F$. If $F$ is fully faithful and $M$ is induced by an adjunction of $F$ with $G$, then the unit of the monad $M$ at $X$ is an isomorphism. If $G$ is fully faithful and $M$ is induced by an adjunction of $F$ with $G$, then the multiplication of the monad $M$ at $X$ is an isomorphism. If $M$ is the identity monad of $\mathrm{Monad}(C)$, then the underlying functor of $M$ is the identity functor of $C$. Then the multiplication of the monad $M$ at $X$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{coprodmonads}
+Let $C$ be a category with binary coproducts, let $M\in\mathrm{Monad}(C)$, let $X,Y\in C$ and let $S\colon C\to C$ be a functor. If $M$ is the coproduct monad of $X$ in $\mathrm{Monad}(C)$ and $S$ is the underlying functor of $M$, then $S(Y)$ is the coproduct of the objects $X$ and $Y$. If $M$ is the coproduct monad of $X$ in $\mathrm{Monad}(C)$ and $X$ is an initial object of $C$, then the unit of the monad $M$ at $Y$ is an isomorphism.
+\end{lemma}
+
+\end{document}

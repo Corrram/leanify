@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Free Lie algebras.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Free Lie algebras}
+
+Throughout, let $X$ be a set, let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$.
+
+\begin{lemma}\label{flvalue}
+Let $u$ be an element of the free Lie algebra on $X$ over $R$. Let $v$ be an element of the free Lie algebra on $X$ over $R$. Let $f\colon X\to L$ be a map and let $x,y\in X$. If $u$ is the free Lie generator of $x$ over $R$ and $v$ is the free Lie generator of $y$ over $R$, then the value of the free Lie element $u+v$ under $f$ is $f(x)+f(y)$.
+\end{lemma}
+
+\begin{lemma}\label{flanti}
+Let $u$ be an element of the free Lie algebra on $X$ over $R$. Let $v$ be an element of the free Lie algebra on $X$ over $R$. Let $w$ be an element of the free Lie algebra on $X$ over $R$. If $w$ is the free Lie bracket of $u$ and $v$, then $-w$ is the free Lie bracket of $v$ and $u$.
+\end{lemma}
+
+\end{document}

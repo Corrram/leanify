@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): split simplicial objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: split simplicial objects}
+
+\begin{lemma}\label{spinc}
+Let $C$ be a category with zero morphisms. Let $S$ be a split simplicial object in $C$. Let $X$ be a simplicial object in $C$. Let $A,B,Z\in C$. Let $u\colon A\to B$ and $v\colon B\to Z$ be morphisms. Let $n$ be a nonnegative integer. Then the inclusion of the nondegenerate simplices of $S$ in degree $n$ is a split monomorphism. Then the projection onto the nondegenerate simplices of $S$ in degree $n$ is a split epimorphism. If $X$ is the underlying simplicial object of $S$ and $u$ is the degeneracy morphism of $X$ from degree $n$ with index $0$ and $v$ is the projection onto the nondegenerate simplices of $S$ in degree $n+1$, then $v\circ u$ is a zero morphism. If $u$ is the inclusion of the nondegenerate simplices of $S$ in degree $n$ and $v$ is the projection onto the nondegenerate simplices of $S$ in degree $n$, then $v\circ u$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{spcx}
+Let $C$ be a preadditive category. Let $S$ be a split simplicial object in $C$. Let $K$ be a chain complex in $C$. Let $A\in C$. Let $n$ be a nonnegative integer. If $K$ is the complex of nondegenerate simplices of $S$ and $A$ is the object of nondegenerate simplices of $S$ in degree $n$, then the object of $K$ in degree $n$ is equal to $A$. Then the projection onto the complex of nondegenerate simplices of $S$ is a homotopy equivalence. Then the inclusion of the complex of nondegenerate simplices of $S$ is a homotopy equivalence.
+\end{lemma}
+
+\begin{lemma}\label{spiso}
+Let $C$ be a preadditive category. Let $S$ and $T$ be split simplicial objects in $C$. Let $f\colon S\to T$ be a morphism. Let $X$ and $Y$ be simplicial objects in $C$. Let $u\colon X\to Y$ be a morphism. Let $n$ be a nonnegative integer. If $f$ is an isomorphism, then the morphism of nondegenerate simplices induced by $f$ in degree $n$ is an isomorphism. If $f$ is an isomorphism and $u$ is the morphism of simplicial objects underlying $f$, then $u$ is an isomorphism. If $f$ is an isomorphism, then the morphism of complexes of nondegenerate simplices induced by $f$ is an isomorphism.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): principal and prime order filters, the antisymmetrization, order intervals, strictly increasing finite sequences.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Order filters, classes and strict chains, batch JC3}
+
+\begin{lemma}\label{s3first}
+Let $X$ be a preordered set and let $p$ be a strictly increasing finite sequence in $X$. Let $x,y\in X$. If $x$ equals the first term of $p$ and $y$ equals the last term of $p$, then $x\le y$.
+\end{lemma}
+
+\begin{lemma}\label{s3map}
+Let $X$ and $Y$ be preordered sets, let $p$ be a strictly increasing finite sequence in $X$, let $q$ be a strictly increasing finite sequence in $Y$ and let $f\colon X\to Y$ be strictly increasing. If $q$ equals the image sequence of $p$ under $f$, then the number of steps of $q$ equals the number of steps of $p$.
+\end{lemma}
+
+\begin{lemma}\label{s3maphead}
+Let $X$ and $Y$ be preordered sets, let $p$ be a strictly increasing finite sequence in $X$, let $q$ be a strictly increasing finite sequence in $Y$ and let $f\colon X\to Y$ be strictly increasing. Let $x\in X$. If $q$ equals the image sequence of $p$ under $f$ and $x$ equals the first term of $p$, then the first term of $q$ equals $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{s3longest}
+Let $X$ be a nonempty finite-dimensional order and let $p$ and $q$ be strictly increasing finite sequences in $X$. If $q$ equals the chosen longest strictly increasing finite sequence in $X$, then the number of steps of $p$ is at most the number of steps of $q$.
+\end{lemma}
+
+\end{document}

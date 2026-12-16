@@ -18,7 +18,7 @@ tests/GapFiniteJC1/article.tex:59:27: info: claim 11: \forall x\in \operatorname
 tests/GapFiniteJC1/article.tex:63:27: info: claim 12: \forall x\in \operatorname{JCTreeOf},\ \operatorname{TreeNodes}(\operatorname{TreeRight}(x))\le \operatorname{TreeNodes}(x)
 tests/GapFiniteJC1/article.tex:67:65: info: claim 13: \forall x\in \operatorname{QCZFSetOf},\ \forall y\in \operatorname{QCZFSetOf},\ \forall z\in \operatorname{QCZFSetOf}\to \mathrm{Prop}\text{ with }(\forall s\in \operatorname{QCZFSetOf},\ z(s)\Leftrightarrow \operatorname{ClassOfSet}(y)(s)),\ \operatorname{ClassMem}(z)(x)\Leftrightarrow \operatorname{ZMem}(y)(x)
 tests/GapFiniteJC1/article.tex:70:1: info: defines \mathbf{V} (mathbfV)
-tests/GapFiniteJC1/article.tex:73:23: info: claim 14: \forall x\in \operatorname{QCZFSetOf},\ \operatorname{ClassMem}(\mathbf{V})(x)
+tests/GapFiniteJC1/article.tex:73:23: info: claim 14: \forall x\in \operatorname{QCZFSetOf},\ \mathbf{V}(x)
 tests/GapFiniteJC1/article.tex: 1 definitions, 15 claims
   results: 33 compiled, 0 failed, 0 prose (of 33)
   text: 1 compiled, 0 failed, 0 prose (of 1)

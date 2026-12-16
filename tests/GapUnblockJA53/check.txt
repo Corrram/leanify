@@ -1,0 +1,6 @@
+tests/GapUnblockJA53/article.tex:17:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JAPicOf}(X),\ \forall Z\in \mathrm{Type},\ \operatorname{CommRing}(Z)\land \operatorname{Algebra}(X)(Z)\Rightarrow \forall s\in \operatorname{JAPicOf}(Z)\text{ with }s=\operatorname{JAPicardExtend}(y),\ \operatorname{JAPicardClassMul}(s)(s)=\operatorname{JAPicardExtend}(\operatorname{JAPicardClassMul}(y)(y))
+tests/GapUnblockJA53/article.tex:21:169: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JAPicOf}(X),\ \forall z\in \operatorname{JAPicOf}(X),\ \forall S\in \mathrm{Type},\ \operatorname{CommRing}(S)\land \operatorname{Algebra}(X)(S)\Rightarrow \forall t\in \operatorname{JAPicOf}(S),\ \operatorname{JAPicardTrivialOver}(y)\Rightarrow \operatorname{JAPicardTrivialOver}(z)\Rightarrow \operatorname{JAPicardTrivialOver}(\operatorname{JAPicardClassMul}(y)(z))
+tests/GapUnblockJA53/article.tex: 0 definitions, 2 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

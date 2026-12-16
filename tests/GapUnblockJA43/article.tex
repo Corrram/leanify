@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Free rings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Free rings}
+
+Throughout, let $X$ be a set and let $R$ be a ring.
+
+\begin{lemma}\label{frvalue}
+Let $p$ be an element of the free ring on $X$. Let $q$ be an element of the free ring on $X$. Let $f\colon X\to R$ be a map and let $x,y\in X$. If $p$ is the free ring generator of $x$ and $q$ is the free ring generator of $y$, then the value of the free ring element $pq-qp$ under $f$ is $f(x)f(y)-f(y)f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{frcommute}
+Let $p$ be an element of the free ring on $X$. Let $q$ be an element of the free ring on $X$. Let $x,y\in X$. If $p$ is the free ring generator of $x$, $q$ is the free ring generator of $y$ and $x\ne y$, then $pq\ne qp$.
+\end{lemma}
+
+\begin{lemma}\label{frmap}
+Let $X$ and $Y$ be sets. Let $g\colon X\to Y$ be a map and let $x\in X$. Let $p$ be an element of the free ring on $X$. If $p$ is the free ring generator of $x$, then the image of the free ring element $p$ under $g$ is the free ring generator of $g(x)$.
+\end{lemma}
+
+\end{document}

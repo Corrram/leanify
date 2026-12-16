@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): principal and prime order filters, the antisymmetrization, order intervals, strictly increasing finite sequences.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Order filters, classes and strict chains, batch JC3}
+
+\begin{lemma}\label{o3princ}
+Let $X$ be a preordered set and let $x,y\in X$. Let $F$ be the principal order filter of $x$. Then $y\in F$ if and only if $x\le y$.
+\end{lemma}
+
+\begin{lemma}\label{o3princmin}
+Let $X$ be a preordered set, let $F\subseteq X$ be an order filter and let $x\in F$. Then the principal order filter of $x$ is a subset of $F$.
+\end{lemma}
+
+\begin{lemma}\label{o3prime}
+Let $X$ be a lattice, let $F$ be a prime order filter in $X$ and let $x,y\in X$. If $x\vee y\in F$, then $x\in F$ or $y\in F$.
+\end{lemma}
+
+\begin{lemma}\label{o3regular}
+Let $X$ be a Heyting algebra and let $a,b\in X$. If $b$ equals the pseudocomplement of $a$, then the pseudocomplement of $b$ is heyting-regular.
+\end{lemma}
+
+\begin{lemma}\label{o3classeq}
+Let $X$ be a preordered set and let $x,y\in X$. Let $a$ be an element of the antisymmetrization of $X$ and let $b$ be an element of the antisymmetrization of $X$. If $a$ equals the class of $x$ in the antisymmetrization and $b$ equals the class of $y$ in the antisymmetrization, then $a=b$ if and only if $x\le y$ and $y\le x$.
+\end{lemma}
+
+\begin{lemma}\label{o3classle}
+Let $X$ be a preordered set and let $x,y\in X$. Let $a$ and $b$ be elements of the antisymmetrization of $X$. If $a$ equals the class of $x$ in the antisymmetrization, $b$ equals the class of $y$ in the antisymmetrization and $a$ is below $b$ in the antisymmetrization, then $x\le y$.
+\end{lemma}
+
+\begin{lemma}\label{o3classrep}
+Let $X$ be a preordered set and let $x,y\in X$. Let $a$ be an element of the antisymmetrization of $X$. If $y$ equals the chosen representative of $a$ and $a$ equals the class of $x$ in the antisymmetrization, then $x\le y$.
+\end{lemma}
+
+\begin{lemma}\label{v3pure}
+Let $X$ be a partially ordered set and let $x\in X$. Then $\{x\}$ is an order interval in $X$.
+\end{lemma}
+
+\begin{lemma}\label{v3convex}
+Let $X$ be a partially ordered set, let $I$ be an order interval in $X$ and let $x,y\in I$ and $z\in X$. If $x\le z$ and $z\le y$, then $z\in I$.
+\end{lemma}
+
+\end{document}

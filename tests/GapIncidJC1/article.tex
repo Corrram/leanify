@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): the zeta function and the moebius function of an ordered set.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Incidence functions, batch JC3}
+
+\begin{lemma}\label{i3zero}
+Let $X$ be a partially ordered set, let $R$ be a ring and let $f$ be an element of the incidence algebra of $X$ over $R$. Let $x,y\in X$. If $x\not\le y$, then the value of the incidence function $f$ at $x$ and $y$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{i3zeta}
+Let $X$ be a partially ordered set, let $R$ be a ring and let $f$ be an element of the incidence algebra of $X$ over $R$. Let $x,y\in X$. If $x\le y$ and $f$ equals the zeta function of $X$ over $R$, then the value of the incidence function $f$ at $x$ and $y$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{i3lambda}
+Let $X$ be a partially ordered set, let $R$ be a ring and let $f$ be an element of the incidence algebra of $X$ over $R$. Let $x,y\in X$. If $x=y$ and $f$ equals the covering function of $X$ over $R$, then the value of the incidence function $f$ at $x$ and $y$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{i3mu}
+Let $X$ be a locally finite partially ordered set, let $R$ be a ring and let $f$ be an element of the incidence algebra of $X$ over $R$. Let $x\in X$. If $f$ equals the moebius function of $X$ over $R$, then the value of the incidence function $f$ at $x$ and $x$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{i3inv}
+Let $X$ be a locally finite partially ordered set, let $R$ be a ring and let $f$ be an element of the incidence algebra of $X$ over $R$. Let $g$ be an element of the incidence algebra of $X$ over $R$, let $h$ be an element of the incidence algebra of $X$ over $R$ and let $x,y\in X$ with $x\neq y$. If $f$ equals the moebius function of $X$ over $R$, $g$ equals the zeta function of $X$ over $R$ and $h$ equals the convolution of $f$ and $g$, then the value of the incidence function $h$ at $x$ and $y$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{i3comm}
+Let $X$ be a locally finite partially ordered set, let $R$ be a ring and let $f$ be an element of the incidence algebra of $X$ over $R$. Let $g$ be an element of the incidence algebra of $X$ over $R$. If $f$ equals the moebius function of $X$ over $R$ and $g$ equals the zeta function of $X$ over $R$, then the convolution of $f$ and $g$ equals the convolution of $g$ and $f$.
+\end{lemma}
+
+\end{document}

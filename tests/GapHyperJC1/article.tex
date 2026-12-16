@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): hypergraphs, their adjacencies, loops and images.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Hypergraphs, batch JC3}
+
+\begin{lemma}\label{h3adj}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $x,y\in X$. If $x$ is adjacent to $y$ in $H$, then $y$ is adjacent to $x$ in $H$.
+\end{lemma}
+
+\begin{lemma}\label{h3adjv}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $x,y\in X$. If $x$ is adjacent to $y$ in $H$, then $x$ lies in the vertex set of $H$.
+\end{lemma}
+
+\begin{lemma}\label{h3edge}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $A\subseteq X$ and let $B$ be the vertex set of $H$. If $A$ lies in the edge set of $H$, then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{h3meet}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $A,B\subseteq X$. If $A$ is edge-adjacent to $B$ in $H$, then $A\cap B$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{h3isol}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $x,y\in X$. If $x$ is isolated in $H$, then $x$ is not adjacent to $y$ in $H$.
+\end{lemma}
+
+\begin{lemma}\label{h3loop}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. Let $x\in X$ and let $A=\{x\}$. If $H$ is complete and $x$ lies in the vertex set of $H$, then $A$ is a loop of $H$.
+\end{lemma}
+
+\begin{lemma}\label{h3trivial}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. If $H$ is trivial, then $H$ is nonempty.
+\end{lemma}
+
+\begin{lemma}\label{h3compl}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. If $H$ is complete, then $H$ is not trivial.
+\end{lemma}
+
+\begin{lemma}\label{h3linear}
+Let $X$ be a set and let $H$ be a hypergraph on $X$. If $H$ is trivial, then $H$ is linear.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): categorical pullbacks.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: categorical pullbacks}
+
+\begin{lemma}\label{catpulls}
+Let $K$, $A$, $B$ and $T$ be categories, let $F\colon A\to T$ be a functor, let $G\colon B\to T$ be a functor, let $P\colon K\to A$ be a functor, let $Q\colon K\to B$ be a functor, let $U,V\colon K\to T$ be functors and let $\alpha\colon U\to V$ be a natural transformation. Suppose that $U=F\circ P$ and $V=G\circ Q$. Suppose that $\alpha$ exhibits $K$ as the categorical pullback of $F$ and $G$ with the projections $P$ and $Q$. If $G$ is essentially surjective, then $P$ is essentially surjective. If $G$ is faithful, then $P$ is faithful. If $G$ is full, then $P$ is full. If $G$ is an equivalence of categories, then $P$ is an equivalence of categories. Then $\alpha$ is an isomorphism.
+\end{lemma}
+
+\end{document}

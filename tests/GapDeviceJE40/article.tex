@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): generators and relations of the simplex category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: generators and relations of the simplex category}
+
+\begin{lemma}\label{grsig}
+Let $a$ and $b$ be objects of the category presented by the simplicial identities. Let $f\colon a\to b$ be a morphism. If $f$ is a composite of codegeneracy generators, then $f$ is a split epimorphism. If $f$ is a composite of coface generators, then $f$ is a split monomorphism. If $f$ is a composite of codegeneracy generators, then the image of the morphism $f$ in the simplex category is an epimorphism. If $f$ is a composite of coface generators, then the image of the morphism $f$ in the simplex category is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{grface}
+Let $a$, $b$ and $c$ be objects of the category presented by the simplicial identities. Let $f\colon a\to b$ and $g\colon b\to c$ be morphisms. Let $x$ and $y$ be objects of the simplex category. Let $u\colon x\to y$ be a morphism. Let $i$ and $n$ be nonnegative integers. Suppose that $i\le n$. Then the coface generator from dimension $n$ with index $i$ is a composite of coface generators. If $f$ is the coface generator from dimension $n$ with index $i$ and $g$ is the codegeneracy generator into dimension $n$ with index $i$, then $g\circ f$ is an isomorphism. If $f$ is the coface generator from dimension $n$ with index $i$ and $u$ is the coface map of the simplex category from dimension $n$ with index $i$, then the image of the morphism $f$ in the simplex category is equal as a morphism to $u$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): partial bijections of two sets, partitions of a set and their parts, maps pieced together.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Partial bijections and partitions, batch JC3}
+
+\begin{lemma}\label{b3symm}
+Let $X$ and $Y$ be sets and let $f$ be a partial bijection on $X$ with values in $Y$. Let $g$ be a partial bijection on $Y$ with values in $X$. Let $x\in X$ and $y\in Y$. If $g$ equals the inverse partial bijection of $f$ and $x$ is sent by $f$ to $y$, then $y$ is sent by $g$ to $x$.
+\end{lemma}
+
+\begin{lemma}\label{b3inv}
+Let $X$ and $Y$ be sets and let $f$ be a partial bijection on $X$ with values in $Y$. Let $g$ be a partial bijection on $Y$ with values in $X$. If $g$ equals the inverse partial bijection of $f$, then $f$ equals the inverse partial bijection of $g$.
+\end{lemma}
+
+\begin{lemma}\label{b3inj}
+Let $X$ and $Y$ be sets and let $f$ be a partial bijection on $X$ with values in $Y$. Let $x,z\in X$ and $y\in Y$. If $x$ is sent by $f$ to $y$ and $z$ is sent by $f$ to $y$, then $x=z$.
+\end{lemma}
+
+\begin{lemma}\label{b3single}
+Let $X$ and $Y$ be sets and let $f$ be a partial bijection on $X$ with values in $Y$. Let $x\in X$ and $y\in Y$. If $f$ equals the one-point partial bijection from $x$ to $y$, then $x$ is sent by $f$ to $y$.
+\end{lemma}
+
+\begin{lemma}\label{b3single1}
+Let $X$ and $Y$ be sets and let $f$ be a partial bijection on $X$ with values in $Y$. Let $x,z\in X$ and $y,w\in Y$. If $f$ equals the one-point partial bijection from $x$ to $y$ and $z$ is sent by $f$ to $w$, then $z=x$ and $w=y$.
+\end{lemma}
+
+\begin{lemma}\label{b3map}
+Let $X$ and $Y$ be sets and let $f$ be a partial bijection on $X$ with values in $Y$. Let $h\colon X\to Y$ be bijective and let $x\in X$. If $f$ equals the partial bijection given by $h$, then $x$ is sent by $f$ to $h(x)$.
+\end{lemma}
+
+\begin{lemma}\label{b3trans}
+Let $X$, $Y$ and $Z$ be sets, let $f$ be a partial bijection on $X$ with values in $Y$, let $g$ be a partial bijection on $Y$ with values in $Z$ and let $h$ be a partial bijection on $X$ with values in $Z$. Let $x\in X$, $y\in Y$ and $z\in Z$. Suppose that $h=g\circ f$. If $x$ is sent by $f$ to $y$ and $y$ is sent by $g$ to $z$, then $x$ is sent by $h$ to $z$.
+\end{lemma}
+
+\begin{lemma}\label{b3ofset}
+Let $X$ be a set, let $A\subseteq X$ and let $f$ be a partial bijection on $X$ with values in $X$. Let $x,y\in X$. If $f$ equals the partial identity on $A$ and $x$ is sent by $f$ to $y$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{b3matrix}
+Let $X$ and $Y$ be sets and let $R$ be a nontrivial ring. Let $f$ be a partial bijection on $X$ with values in $Y$ and let $(v_x)_{x\in X}$ be a family of maps from $Y$ to $R$. Let $x\in X$ and $y\in Y$. If $v$ equals the matrix of the partial bijection $f$ over $R$ and $x$ is sent by $f$ to $y$, then $v_x(y)=1$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,56 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Stability of classes of ring homomorphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Stability of classes of ring homomorphisms}
+
+Throughout, let $P$ be a class of ring homomorphisms.
+
+\begin{lemma}\label{rhbase}
+Suppose that $P$ consists of the flat ring homomorphisms. Then $P$ is stable under base change.
+\end{lemma}
+
+\begin{lemma}\label{rhspan}
+Suppose that $P$ consists of the finite ring homomorphisms. Then $P$ is local for standard coverings of the source.
+\end{lemma}
+
+\begin{lemma}\label{rhdescent}
+Let $Q$ be a class of ring homomorphisms. Suppose that $P$ consists of the flat ring homomorphisms. Suppose that $Q$ consists of the faithfully flat ring homomorphisms. Then $P$ descends along $Q$.
+\end{lemma}
+
+\begin{lemma}\label{rhaway}
+If $P$ is stable under localization, then $P$ is stable under localization at elements.
+\end{lemma}
+
+\begin{lemma}\label{rhhoplds}
+If $P$ contains the localization maps, then $P$ contains the localization maps at elements.
+\end{lemma}
+
+\begin{lemma}\label{rhholdsid}
+If $P$ contains the localization maps at elements, then $P$ contains the identities.
+\end{lemma}
+
+\begin{lemma}\label{rhlocal}
+If $P$ is local, then $P$ respects isomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{rhcomptarget}
+Suppose that $P$ is stable under composition. If $P$ contains the localization maps at elements, then $P$ is stable under composition with localization maps of the target.
+\end{lemma}
+
+\begin{lemma}\label{rhcompsource}
+Suppose that $P$ is stable under composition. If $P$ contains the localization maps at elements, then $P$ is stable under composition with localization maps of the source.
+\end{lemma}
+
+\begin{lemma}\label{rhproducts}
+Suppose that $P$ consists of the finite ring homomorphisms. Then $P$ is stable under finite products.
+\end{lemma}
+
+\end{document}

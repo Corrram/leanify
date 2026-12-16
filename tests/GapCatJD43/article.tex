@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 3): fibres and full subcategories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: fibres and full subcategories}
+
+\begin{lemma}\label{fibres}
+Let $K$, $E$ and $B$ be categories, let $p\colon E\to B$ be a functor, let $b\in B$, let $J\colon K\to E$ be a functor and let $X\in K$. Suppose that $J$ exhibits $K$ as the fibre of $p$ over $b$. Then $J$ is faithful. Then $p(J(X))=b$. Let $Y\in E$. If $p(Y)=b$, then there exists $Z\in K$ such that $J(Z)=Y$.
+\end{lemma}
+
+\begin{lemma}\label{fibremorphisms}
+Let $K$, $E$ and $B$ be categories, let $p\colon E\to B$ be a functor, let $b\in B$, let $J\colon K\to E$ be a functor, let $X,Y\in K$ and let $g\colon X\to Y$ be a morphism. Suppose that $J$ exhibits $K$ as the fibre of $p$ over $b$. If $J(g)$ is an isomorphism, then $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{fullsubcategories}
+Let $K$, $C$ and $E$ be categories, let $A\subseteq C$, let $J\colon K\to C$ be a functor and let $F\colon E\to C$ be a functor. If $J$ exhibits $K$ as the full subcategory on $A$, then $J$ is fully faithful. Let $X\in K$. If $J$ exhibits $K$ as the full subcategory on $A$, then $J(X)\in A$. Suppose that $J$ exhibits $K$ as the full subcategory on $A$ and that $F(Y)\in A$ for every $Y\in E$. Then there exists a functor $G\colon E\to K$ such that $J\circ G=F$.
+\end{lemma}
+
+\begin{lemma}\label{essentialimages}
+Let $K$, $C$ and $E$ be categories, let $A\subseteq C$, let $J\colon K\to C$ be a functor and let $F\colon E\to C$ be a functor. Suppose that $A$ is equal to the essential image of $F$. If $J$ exhibits $K$ as the full subcategory on $A$, then there exists a functor $G\colon E\to K$ such that $J\circ G=F$ and $G$ is essentially surjective.
+\end{lemma}
+
+\end{document}

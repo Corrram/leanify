@@ -1,0 +1,50 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): proper colorings, components outside a set of vertices, edge labelings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Colorings and edge labelings, batch JC3}
+
+\begin{lemma}\label{g3color}
+Let $X$ and $K$ be sets, let $G$ be a simple graph on $X$ and let $c\colon X\to K$ be a map. Suppose that $c$ is a proper coloring of $G$. Let $x,y\in X$. If $x$ is adjacent to $y$ in $G$, then $c(x)\neq c(y)$.
+\end{lemma}
+
+\begin{lemma}\label{g3class}
+Let $X$ and $K$ be sets, let $G$ be a simple graph on $X$ and let $c\colon X\to K$ be a map. Suppose that $c$ is a proper coloring of $G$. Let $k\in K$ and let $A$ be the color class of $k$ under $c$. Then $A$ is an independent set in $G$.
+\end{lemma}
+
+\begin{lemma}\label{g3classes}
+Let $X$ and $K$ be sets, let $G$ be a simple graph on $X$ and let $c\colon X\to K$ be a map. Suppose that $c$ is a proper coloring of $G$. Then the system of the color classes of $c$ is a partition.
+\end{lemma}
+
+\begin{lemma}\label{g3inclass}
+Let $X$ and $K$ be sets, let $G$ be a simple graph on $X$ and let $c\colon X\to K$ be a map. Suppose that $c$ is a proper coloring of $G$. Let $x\in X$ and let $A$ be the color class of $c(x)$ under $c$. Then $A$ lies in the system of the color classes of $c$.
+\end{lemma}
+
+\begin{lemma}\label{g3comp}
+Let $X$ be a set, let $G$ be a simple graph on $X$ and let $A,B\subseteq X$. Let $x\in X$ with $x\notin A$. Then $x$ lies in the component of $G$ outside $A$ containing $x$.
+\end{lemma}
+
+\begin{lemma}\label{g3compadj}
+Let $X$ be a set, let $G$ be a simple graph on $X$ and let $A,B\subseteq X$. Let $x,y\in X$ with $x\notin A$ and $y\notin A$. If $x$ is adjacent to $y$ in $G$, then the component of $G$ outside $A$ containing $x$ equals the component of $G$ outside $A$ containing $y$.
+\end{lemma}
+
+\begin{lemma}\label{g3compmono}
+Let $X$ be a set, let $G$ be a simple graph on $X$ and let $A,B\subseteq X$. Let $x\in X$ with $x\notin A$ and $x\notin B$. Let $C$ be the component of $G$ outside $A$ containing $x$ and let $D$ be the component of $G$ outside $B$ containing $x$. If $A\subseteq B$, then $D\subseteq C$.
+\end{lemma}
+
+\begin{lemma}\label{g3lab}
+Let $X$ and $K$ be sets, let $G$ be a simple graph on $X$ and let $c$ be an edge labeling of $G$ with labels in $K$. Let $H$ be a simple graph on $X$, let $k\in K$ and let $x,y\in X$. If $H$ equals the graph of the edges of $G$ labeled by $c$ with $k$ and $x$ is adjacent to $y$ in $H$, then the label of the edge between $x$ and $y$ under $c$ equals $k$.
+\end{lemma}
+
+\begin{lemma}\label{g3labsub}
+Let $X$ and $K$ be sets, let $G$ be a simple graph on $X$ and let $c$ be an edge labeling of $G$ with labels in $K$. Let $H$ be a simple graph on $X$, let $k\in K$ and let $x,y\in X$. If $H$ equals the graph of the edges of $G$ labeled by $c$ with $k$ and $x$ is adjacent to $y$ in $H$, then $x$ is adjacent to $y$ in $G$.
+\end{lemma}
+
+\end{document}

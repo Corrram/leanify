@@ -5290,6 +5290,414 @@ name = "GapSortJF47"
 srcDir = "tests"
 globs = ["GapSortJF47.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Partial bijections and partitions, batch JC3.
+name = "GapPartBijJC1"
+srcDir = "tests"
+globs = ["GapPartBijJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Partial bijections and partitions, batch JC3.
+name = "GapPartBijJC2"
+srcDir = "tests"
+globs = ["GapPartBijJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Boolean subalgebras, Dedekind cuts and formal concepts, batch JC3.
+name = "GapCutsJC1"
+srcDir = "tests"
+globs = ["GapCutsJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Boolean subalgebras, Dedekind cuts and formal concepts, batch JC3.
+name = "GapCutsJC2"
+srcDir = "tests"
+globs = ["GapCutsJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Filter bases, closed elements and nuclei, batch JC3.
+name = "GapNucleusJC1"
+srcDir = "tests"
+globs = ["GapNucleusJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Hypergraphs, batch JC3.
+name = "GapHyperJC1"
+srcDir = "tests"
+globs = ["GapHyperJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Hypergraphs, batch JC3.
+name = "GapHyperJC2"
+srcDir = "tests"
+globs = ["GapHyperJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Digraphs, batch JC3.
+name = "GapDigraphJC1"
+srcDir = "tests"
+globs = ["GapDigraphJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Colorings and edge labelings, batch JC3.
+name = "GapColorJC1"
+srcDir = "tests"
+globs = ["GapColorJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Context-free rules and codes, batch JC3.
+name = "GapRulesJC1"
+srcDir = "tests"
+globs = ["GapRulesJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Context-free rules and codes, batch JC3.
+name = "GapRulesJC2"
+srcDir = "tests"
+globs = ["GapRulesJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Incidence functions, batch JC3.
+name = "GapIncidJC1"
+srcDir = "tests"
+globs = ["GapIncidJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Order filters, classes and strict chains, batch JC3.
+name = "GapAntisymJC1"
+srcDir = "tests"
+globs = ["GapAntisymJC1.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Order filters, classes and strict chains, batch JC3.
+name = "GapAntisymJC2"
+srcDir = "tests"
+globs = ["GapAntisymJC2.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: monads.
+name = "GapCatJD35"
+srcDir = "tests"
+globs = ["GapCatJD35.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: skeletons.
+name = "GapCatJD36"
+srcDir = "tests"
+globs = ["GapCatJD36.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: subcategories of injective and of subterminal objects.
+name = "GapCatJD37"
+srcDir = "tests"
+globs = ["GapCatJD37.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: connected components.
+name = "GapCatJD38"
+srcDir = "tests"
+globs = ["GapCatJD38.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: the right Freyd category.
+name = "GapCatJD39"
+srcDir = "tests"
+globs = ["GapCatJD39.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: ring objects.
+name = "GapCatJD40"
+srcDir = "tests"
+globs = ["GapCatJD40.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: comma categories.
+name = "GapCatJD41"
+srcDir = "tests"
+globs = ["GapCatJD41.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: categorical pullbacks.
+name = "GapCatJD47"
+srcDir = "tests"
+globs = ["GapCatJD47.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: fibres and full subcategories.
+name = "GapCatJD43"
+srcDir = "tests"
+globs = ["GapCatJD43.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: partial adjoints.
+name = "GapCatJD44"
+srcDir = "tests"
+globs = ["GapCatJD44.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: adjoint triples and filtrations.
+name = "GapCatJD45"
+srcDir = "tests"
+globs = ["GapCatJD45.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: retracts.
+name = "GapCatJD46"
+srcDir = "tests"
+globs = ["GapCatJD46.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Categories, batch JD: the fundamental group of a Galois category.
+name = "GapCatJD48"
+srcDir = "tests"
+globs = ["GapCatJD48.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: exact sequences of a spectral object.
+name = "GapDeviceJE27"
+srcDir = "tests"
+globs = ["GapDeviceJE27.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: split simplicial objects.
+name = "GapDeviceJE28"
+srcDir = "tests"
+globs = ["GapDeviceJE28.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: projectors of the Dold-Kan correspondence.
+name = "GapDeviceJE29"
+srcDir = "tests"
+globs = ["GapDeviceJE29.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: extra degeneracies.
+name = "GapDeviceJE30"
+srcDir = "tests"
+globs = ["GapDeviceJE30.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: normalized chains and singular chains.
+name = "GapDeviceJE31"
+srcDir = "tests"
+globs = ["GapDeviceJE31.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: connected components and maps of relative homology.
+name = "GapDeviceJE32"
+srcDir = "tests"
+globs = ["GapDeviceJE32.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: complexes concentrated in one degree up to homology.
+name = "GapDeviceJE33"
+srcDir = "tests"
+globs = ["GapDeviceJE33.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: cylinder objects.
+name = "GapDeviceJE34"
+srcDir = "tests"
+globs = ["GapDeviceJE34.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: path objects.
+name = "GapDeviceJE35"
+srcDir = "tests"
+globs = ["GapDeviceJE35.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: homotopy classes and homotopy categories.
+name = "GapDeviceJE36"
+srcDir = "tests"
+globs = ["GapDeviceJE36.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: short complexes.
+name = "GapDeviceJE37"
+srcDir = "tests"
+globs = ["GapDeviceJE37.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: homotopies of short complexes.
+name = "GapDeviceJE38"
+srcDir = "tests"
+globs = ["GapDeviceJE38.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: the augmented simplex category.
+name = "GapDeviceJE39"
+srcDir = "tests"
+globs = ["GapDeviceJE39.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: generators and relations of the simplex category.
+name = "GapDeviceJE40"
+srcDir = "tests"
+globs = ["GapDeviceJE40.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: augmented chain complexes and homotopy equivalences.
+name = "GapDeviceJE41"
+srcDir = "tests"
+globs = ["GapDeviceJE41.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: simplicial homotopies and morphisms of triangles.
+name = "GapDeviceJE42"
+srcDir = "tests"
+globs = ["GapDeviceJE42.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: the terms and the differentials of a spectral object.
+name = "GapDeviceJE43"
+srcDir = "tests"
+globs = ["GapDeviceJE43.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of ring homomorphisms.
+name = "GapUnblockJA32"
+srcDir = "tests"
+globs = ["GapUnblockJA32.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Stability of classes of ring homomorphisms.
+name = "GapUnblockJA33"
+srcDir = "tests"
+globs = ["GapUnblockJA33.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Classes of morphisms given by ring homomorphisms.
+name = "GapUnblockJA34"
+srcDir = "tests"
+globs = ["GapUnblockJA34.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Skew polynomials and cubic polynomials.
+name = "GapUnblockJA35"
+srcDir = "tests"
+globs = ["GapUnblockJA35.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Linear recurrences and the Pell equation.
+name = "GapUnblockJA36"
+srcDir = "tests"
+globs = ["GapUnblockJA36.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Remainders of continued fractions and Gaussian integers.
+name = "GapUnblockJA37"
+srcDir = "tests"
+globs = ["GapUnblockJA37.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Ideal classes.
+name = "GapUnblockJA38"
+srcDir = "tests"
+globs = ["GapUnblockJA38.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): The Picard group.
+name = "GapUnblockJA39"
+srcDir = "tests"
+globs = ["GapUnblockJA39.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Max-plus and min-plus semirings.
+name = "GapUnblockJA40"
+srcDir = "tests"
+globs = ["GapUnblockJA40.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Symmetrized algebras.
+name = "GapUnblockJA41"
+srcDir = "tests"
+globs = ["GapUnblockJA41.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Divided powers.
+name = "GapUnblockJA42"
+srcDir = "tests"
+globs = ["GapUnblockJA42.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Free rings.
+name = "GapUnblockJA43"
+srcDir = "tests"
+globs = ["GapUnblockJA43.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Free nonassociative algebras.
+name = "GapUnblockJA44"
+srcDir = "tests"
+globs = ["GapUnblockJA44.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Saturations and preorderings.
+name = "GapUnblockJA45"
+srcDir = "tests"
+globs = ["GapUnblockJA45.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Ideal filters and semigroup ideals.
+name = "GapUnblockJA46"
+srcDir = "tests"
+globs = ["GapUnblockJA46.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rays and divisible hulls.
+name = "GapUnblockJA47"
+srcDir = "tests"
+globs = ["GapUnblockJA47.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Conjugates and the projective general linear group.
+name = "GapUnblockJA48"
+srcDir = "tests"
+globs = ["GapUnblockJA48.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Barycentric coordinates and orthocenters.
+name = "GapUnblockJA49"
+srcDir = "tests"
+globs = ["GapUnblockJA49.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Symmetric algebras.
+name = "GapUnblockJA50"
+srcDir = "tests"
+globs = ["GapUnblockJA50.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Dual numbers.
+name = "GapUnblockJA51"
+srcDir = "tests"
+globs = ["GapUnblockJA51.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Free Lie algebras.
+name = "GapUnblockJA52"
+srcDir = "tests"
+globs = ["GapUnblockJA52.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Extension of Picard classes.
+name = "GapUnblockJA53"
+srcDir = "tests"
+globs = ["GapUnblockJA53.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Free magmas.
+name = "GapUnblockJA54"
+srcDir = "tests"
+globs = ["GapUnblockJA54.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Filtrations by submodules.
+name = "GapUnblockJA55"
+srcDir = "tests"
+globs = ["GapUnblockJA55.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

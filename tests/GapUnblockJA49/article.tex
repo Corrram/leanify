@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Barycentric coordinates and orthocenters.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Barycentric coordinates and orthocenters}
+
+Throughout, let $K$ be a field, let $V$ be a vector space over $K$ and let $I$ be a finite set.
+
+\begin{lemma}\label{barysum}
+Let $(b_i)_{i\in I}$ be a family of elements of $V$. Suppose that $b$ is an affine basis. Let $i\in I$. Then the barycentric coordinate of $b_i$ at $i$ with respect to $b$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{baryself}
+Let $(b_i)_{i\in I}$ be a family of elements of $V$. Suppose that $b$ is an affine basis. Let $i,j\in I$. Suppose that $i\ne j$. Then the barycentric coordinate of $b_j$ at $i$ with respect to $b$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{orthoperp}
+Let $V$ be an inner product space. Let $a,b,c,h\in V$. Suppose that $|\langle b-a,c-a\rangle|<\|b-a\|\|c-a\|$. If $h$ is the orthocenter of the triangle with vertices $a$, $b$ and $c$, then $\langle h-a,b-c\rangle=0$.
+\end{lemma}
+
+\begin{lemma}\label{orthoright}
+Let $V$ be an inner product space. Let $a,b,c,h\in V$. Suppose that $b\ne a$ and $c\ne a$, and that $\langle b-a,c-a\rangle=0$. If $h$ is the orthocenter of the triangle with vertices $a$, $b$ and $c$, then $h=a$.
+\end{lemma}
+
+\end{document}

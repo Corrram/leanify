@@ -1,0 +1,5 @@
+tests/GapUnblockJA44/article.tex:17:123: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{JAFreeNonAssocOf}(Y)(X),\ \forall S\in \mathrm{Type},\ \operatorname{Ring}(S)\land \operatorname{Algebra}(Y)(S)\Rightarrow \forall t\in X\to S,\ \forall a\in X\text{ with }z=\operatorname{JAFreeNonAssocOfGen}(a),\ \operatorname{JAFreeNonAssocLift}(\operatorname{JAFreeNonAssocSub}(\operatorname{JAFreeNonAssocMul}(z)(z))(z))(t)=t(a)\,t(a)-t(a)
+tests/GapUnblockJA44/article.tex: 0 definitions, 1 claims
+  text: 1 compiled, 0 failed, 0 prose (of 1)
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

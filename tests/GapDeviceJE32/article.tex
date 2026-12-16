@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): connected components and maps of relative homology.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: connected components and maps of relative homology}
+
+\begin{lemma}\label{p0edge}
+Let $X$ be a simplicial set. Let $x$ and $y$ be simplices of $X$. Let $c$ and $d$ be connected components of $X$. If $x$ is joined to $y$ by an edge, then the connected component of $x$ is equal to the connected component of $y$. If $X$ is connected, then $c=d$. Then the connected component of $x$ is a connected component of $X$.
+\end{lemma}
+
+\begin{lemma}\label{p0map}
+Let $X$ and $Y$ be simplicial sets. Let $f\colon X\to Y$ be a morphism. Let $x$ be a simplex of $X$. Let $y$ be a simplex of $Y$. Let $c$ and $d$ be connected components of $X$. If $c$ is the connected component of $x$ and $y$ is the image of $x$ under $f$, then the image of $c$ under $f$ is equal to the connected component of $y$. If $f$ is an isomorphism and the image of $c$ under $f$ is equal to the image of $d$ under $f$, then $c=d$.
+\end{lemma}
+
+\begin{lemma}\label{relmapiso}
+Let $C$ be an abelian category with coproducts. Let $R\in C$. Let $A$, $B$, $X$ and $Y$ be simplicial sets. Let $i\colon A\to X$, $j\colon B\to Y$, $a\colon A\to B$ and $b\colon X\to Y$ be morphisms. Suppose that $i$ and $j$ are monomorphisms. Suppose that $j\circ a=b\circ i$. Let $n$ be a nonnegative integer. If $a$ and $b$ are isomorphisms, then the morphism of relative homology from $i$ to $j$ induced by $a$ and $b$ in degree $n$ with coefficients in $R$ is an isomorphism.
+\end{lemma}
+
+\end{document}

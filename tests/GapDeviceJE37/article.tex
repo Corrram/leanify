@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): short complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: short complexes}
+
+\begin{lemma}\label{scexact}
+Let $C$ be an abelian category. Let $S$ be a short complex in $C$. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Then $S$ is exact if and only if the homology of $S$ is a zero object. If $S$ is short exact, then the first morphism of $S$ is a monomorphism. If $S$ is short exact, then the second morphism of $S$ is an epimorphism. If $g\circ f$ is a zero morphism and $S$ is the short complex of $f$ and $g$ and $f$ is exact before $g$, then $S$ is exact. If $g\circ f$ is a zero morphism and $S$ is the short complex of $f$ and $g$, then the second object of $S$ is equal to $Y$.
+\end{lemma}
+
+\begin{lemma}\label{schomiso}
+Let $C$ be an abelian category. Let $S$ and $T$ be short complexes in $C$. Let $f\colon S\to T$ be a morphism. If $f$ is an isomorphism, then the homology morphism of $f$ is an isomorphism. If $f$ is an isomorphism and $S$ is exact, then $T$ is exact. Suppose that the first component of $f$ is an epimorphism. Suppose that the second component of $f$ is an isomorphism. If the third component of $f$ is a monomorphism, then the homology morphism of $f$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{sccomplex}
+Let $C$ be an abelian category. Let $K$ be a cochain complex in $C$. Let $n$ be an integer. Then the short complex of $K$ in degree $n$ is exact if and only if $K$ is exact in degree $n$.
+\end{lemma}
+
+\end{document}

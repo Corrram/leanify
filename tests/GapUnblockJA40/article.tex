@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Max-plus and min-plus semirings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Max-plus and min-plus semirings}
+
+Throughout, let $A$ be a linearly ordered additive abelian group.
+
+\begin{lemma}\label{maxmul}
+Let $a,b\in A$. Let $x$ be an element of the max-plus semiring of $A$. Let $y$ be an element of the max-plus semiring of $A$. If $x$ is the max-plus element of $a$ and $y$ is the max-plus element of $b$, then $xy$ is the max-plus element of $a+b$.
+\end{lemma}
+
+\begin{lemma}\label{maxadd}
+Let $a,b\in A$. Let $x$ be an element of the max-plus semiring of $A$. Let $y$ be an element of the max-plus semiring of $A$. If $a$ is the value of the max-plus element $x$, $b$ is the value of the max-plus element $y$ and $a\le b$, then $x+y=y$.
+\end{lemma}
+
+\begin{lemma}\label{maxidem}
+Let $x$ be an element of the max-plus semiring of $A$. Let $y$ be an element of the max-plus semiring of $A$. Then $(x+y)^2=x^2+y^2$.
+\end{lemma}
+
+\begin{lemma}\label{minmul}
+Let $A$ be a linearly ordered additive abelian group. Let $a,b\in A$. Let $x$ be an element of the min-plus semiring of $A$. Let $y$ be an element of the min-plus semiring of $A$. If $x$ is the min-plus element of $a$ and $y$ is the min-plus element of $b$, then $xy$ is the min-plus element of $a+b$.
+\end{lemma}
+
+\begin{lemma}\label{minadd}
+Let $A$ be a linearly ordered additive abelian group. Let $a,b\in A$. Let $x$ be an element of the min-plus semiring of $A$. Let $y$ be an element of the min-plus semiring of $A$. If $a$ is the value of the min-plus element $x$, $b$ is the value of the min-plus element $y$ and $a\le b$, then $x+y=x$.
+\end{lemma}
+
+\begin{lemma}\label{minidem}
+Let $A$ be a linearly ordered additive abelian group. Let $x$ be an element of the min-plus semiring of $A$. Let $y$ be an element of the min-plus semiring of $A$. Then $(x+y)^2=x^2+y^2$.
+\end{lemma}
+
+\end{document}

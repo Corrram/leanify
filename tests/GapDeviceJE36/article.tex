@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 3): homotopy classes and homotopy categories.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: homotopy classes and homotopy categories}
+
+\begin{lemma}\label{lcmk}
+Let $C$ be a model category with initial object with terminal object. Let $X,Y,Z\in C$. Let $f,g\colon X\to Y$ and $h\colon Y\to Z$ be morphisms. If $X$ is a cofibrant object and the left homotopy class of $f$ is equal to the left homotopy class of $g$, then $f$ is left-homotopic to $g$. If $Y$ is a fibrant object and the right homotopy class of $f$ is equal to the right homotopy class of $g$, then $f$ is right-homotopic to $g$. If $X$ is a cofibrant object and $Y$ is a fibrant object and the left homotopy class of $f$ is equal to the left homotopy class of $g$, then the right homotopy class of $f$ is equal to the right homotopy class of $g$. If the left homotopy class of $f$ is equal to the left homotopy class of $g$, then the left homotopy class of $h\circ f$ is equal to the left homotopy class of $h\circ g$.
+\end{lemma}
+
+\begin{lemma}\label{holoc}
+Let $C$ be a model category with initial object with terminal object. Let $X,Y\in C$. Let $f,g\colon X\to Y$ be morphisms. If $f$ is a weak equivalence, then the localization of the morphism $f$ in $\mathrm{Ho}(C)$ is an isomorphism. If $f$ is left-homotopic to $g$, then the localization of the morphism $f$ in $\mathrm{Ho}(C)$ is equal to the localization of the morphism $g$ in $\mathrm{Ho}(C)$.
+\end{lemma}
+
+\begin{lemma}\label{hoincl}
+Let $C$ be a model category with initial object with terminal object. Then the inclusion functor from $\mathrm{Ho}(C)$ to $\mathrm{HoCof}(C)$ is full. Then the inclusion functor from $\mathrm{Ho}(C)$ to $\mathrm{HoCof}(C)$ is faithful. Then the bifibrant resolution functor from $\mathrm{HoCof}(C)$ to $\mathrm{Ho}(C)$ is essentially surjective. Then the bifibrant resolution functor from $\mathrm{HoCof}(C)$ to $\mathrm{Ho}(C)$ is a left adjoint.
+\end{lemma}
+
+\end{document}

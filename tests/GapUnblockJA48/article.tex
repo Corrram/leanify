@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Conjugates and the projective general linear group.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Conjugates and the projective general linear group}
+
+Throughout, let $K$ be a field and let $L$ be a field extension of $K$.
+
+\begin{lemma}\label{conjmem}
+Let $x,y\in L$. If $y$ lies in the set of the conjugates of $x$ over $K$, then the minimal polynomial of $x$ over $K$ is the minimal polynomial of $y$ over $K$.
+\end{lemma}
+
+\begin{lemma}\label{conjneg}
+Let $x,y\in L$. If $y$ lies in the set of the conjugates of $x$ over $K$, then $-y$ lies in the set of the conjugates of $-x$ over $K$.
+\end{lemma}
+
+\begin{lemma}\label{pglmul}
+Let $R$ be a commutative ring and let $I$ be a nonempty finite index set. Let $A$ be an invertible square matrix over $R$ indexed by $I$. Let $B$ be an invertible square matrix over $R$ indexed by $I$. Let $g$ be an element of the projective general linear group over $R$ indexed by $I$. Let $h$ be an element of the projective general linear group over $R$ indexed by $I$. If $g$ is the image of $A$ in the projective general linear group and $h$ is the image of $B$ in the projective general linear group, then $gh$ is the image of $AB$ in the projective general linear group.
+\end{lemma}
+
+\begin{lemma}\label{pglscalar}
+Let $R$ be a commutative ring and let $I$ be a nonempty finite index set. Let $A$ be an invertible square matrix over $R$ indexed by $I$. Let $S$ be an invertible square matrix over $R$ indexed by $I$. Let $c\in R$. Let $g$ be an element of the projective general linear group over $R$ indexed by $I$. Suppose that the scalar matrix of $c$ indexed by $I$ is $S$. If $g$ is the image of $A$ in the projective general linear group, then $g$ is the image of $SA$ in the projective general linear group.
+\end{lemma}
+
+\end{document}

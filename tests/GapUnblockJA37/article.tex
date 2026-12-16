@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 3): Remainders of continued fractions and Gaussian integers.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Remainders of continued fractions and Gaussian integers}
+
+Throughout, let $K$ be an ordered field with a floor function.
+
+\begin{lemma}\label{cfremainder}
+Let $x,r\in K$. Suppose that $0<x<1$. If $r$ is the remainder in the continued fraction algorithm of $x$ at step $1$, then $0\le r<1$.
+\end{lemma}
+
+\begin{lemma}\label{cfzero}
+Let $x,r\in K$. If $r$ is the remainder in the continued fraction algorithm of $x$ at step $0$, then $0\le r<1$.
+\end{lemma}
+
+\begin{lemma}\label{gaussprod}
+ Let $z,w\in\mathbb{C}$. If $z$ is a Gaussian integer and $w$ is a Gaussian integer, then $zw$ is a Gaussian integer.
+\end{lemma}
+
+\begin{lemma}\label{gaussunit}
+ Let $z,w\in\mathbb{C}$. If $z$ is a Gaussian integer and $|z|<1$, then $z=0$.
+\end{lemma}
+
+\end{document}

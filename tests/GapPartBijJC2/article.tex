@@ -1,0 +1,46 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC3): partial bijections of two sets, partitions of a set and their parts, maps pieced together.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Partial bijections and partitions, batch JC3}
+
+\begin{lemma}\label{p3rel}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be a set of subsets of $X$. Let $x,y,z\in X$. Suppose that $\mathcal{C}$ is a partition of $A$. If $x$ is equivalent to $y$ with respect to the partition $\mathcal{C}$ and $y$ is equivalent to $z$ with respect to the partition $\mathcal{C}$, then $x$ is equivalent to $z$ with respect to the partition $\mathcal{C}$.
+\end{lemma}
+
+\begin{lemma}\label{p3refl}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be a set of subsets of $X$. Let $x,y\in X$. Suppose that $\mathcal{C}$ is a partition of $A$. If $x\in A$ and $x=y$, then $x$ is equivalent to $y$ with respect to the partition $\mathcal{C}$.
+\end{lemma}
+
+\begin{lemma}\label{p3part}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be a set of subsets of $X$. Let $x\in X$ and let $B\subseteq X$. Suppose that $\mathcal{C}$ is a partition of $A$ and $x\in A$. If $B$ equals the part of $\mathcal{C}$ containing $x$, then $B\in\mathcal{C}$.
+\end{lemma}
+
+\begin{lemma}\label{p3partof}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be a set of subsets of $X$. Let $x,y\in X$ and let $B\subseteq X$. Suppose that $\mathcal{C}$ is a partition of $A$ and $x\in A$. If $y\in B$ and $B$ equals the part of $\mathcal{C}$ containing $x$, then $y$ is equivalent to $x$ with respect to the partition $\mathcal{C}$.
+\end{lemma}
+
+\begin{lemma}\label{p3rep}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be a set of subsets of $X$. Let $r\colon X\to X$ be a map and let $x,y\in A$. Suppose that $\mathcal{C}$ is a partition of $A$ and $r$ is a representative function for $\mathcal{C}$. If $x$ is equivalent to $y$ with respect to the partition $\mathcal{C}$, then $r(x)=r(y)$.
+\end{lemma}
+
+\begin{lemma}\label{p3rep2}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be a set of subsets of $X$. Let $r\colon X\to X$ be a map and let $x\in X$. If $\mathcal{C}$ is a partition of $A$ and $r$ is a representative function for $\mathcal{C}$, then $r(r(x))=r(x)$.
+\end{lemma}
+
+\begin{lemma}\label{p3remove}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be a set of subsets of $X$. If $\mathcal{C}$ is a partition of $A$, then the system obtained from $\mathcal{C}$ by removing the empty set equals $\mathcal{C}$.
+\end{lemma}
+
+\begin{lemma}\label{p3piece}
+Let $X$ and $Y$ be sets and let $I$ be a nonempty set. Let $(f_i)_{i\in I}$ be a family of maps from $X$ to $Y$, let $(A_i)_{i\in I}$ be a family of nonempty subsets of $X$ and let $g\colon X\to Y$ be a map. Suppose that $A_i\cap A_j=\emptyset$ for all $i,j\in I$ with $i\neq j$. Suppose that for every $x\in X$ there is $i\in I$ with $x\in A_i$. Let $i\in I$ and $x\in A_i$. If $g$ equals the gluing of $f$ along $A$, then $g(x)=f_i(x)$.
+\end{lemma}
+
+\end{document}
