@@ -1,6 +1,6 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.14.0 for the article with pin `fnv1a64:b7264460d18a3ef8`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.14.0 for the article with pin `fnv1a64:a842633742c800a8`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
@@ -14,9 +14,9 @@ Written by Leanify 0.14.0 for the article with pin `fnv1a64:b7264460d18a3ef8`, e
 | Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
 |---|---|---|---|---|---|---|
 | lemma `twice` | 12 | 3 of 3 | 2 | 2 companion proof | no proof |  |
-| lemma `join` | 16 | 3 of 3 | 2 | 2 companion proof | no proof |  |
-| lemma `both` | 20 | 2 of 2 | 1 | 1 companion proof | no proof |  |
-| lemma `ends` | 24 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `ends` | 16 | 3 of 3 | 1 | 1 companion proof | no proof |  |
+| lemma `join` | 20 | 3 of 3 | 2 | 2 companion proof | no proof |  |
+| lemma `both` | 24 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text
 

@@ -1988,7 +1988,7 @@ the inclusion of the normalized Moore complex into the alternating face map comp
 
 # Named categories and categories built from several arguments (0.14.0, agent RD)
 
-What reads now: `docs/writing.md`, `tests/ConcreteCategories`, `tests/CommaCategories`. What is left open:
+What reads now: `docs/writing.md`, `tests/ConcreteCategories`, `tests/NamedCategories`, `tests/CommaCategories`, `tests/JoinCategories`. What is left open:
 
 - A natural transformation between two functors that start at a named category (`from the category of groups to …`) is refused: its
   natural transformations are in `Type 1`, and `SmallCategory` has its morphisms in `Type`. It needs a second universe in `SmallCategory`.

@@ -17,4 +17,4 @@ set_option maxHeartbeats 0
 def JoinCategories.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article JoinCategories "article.tex" "fnv1a64:b7264460d18a3ef8" with JoinCategories.vocabulary
+#leanify_article JoinCategories "article.tex" "fnv1a64:a842633742c800a8" with JoinCategories.vocabulary
