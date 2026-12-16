@@ -58,4 +58,13 @@ example : claim11 = (∀ (C : Type) [Leanify.Types.SmallCategory C] [Preadditive
     (⟨X, Y, f⟩ : ArrowsOf C) = ⟨T.obj₁, T.obj₂, T.mor₁⟩ ∧ (⟨Y, Z, g⟩ : ArrowsOf C) = ⟨T.obj₂, T.obj₃, T.mor₂⟩ →
     f ≫ g = 0) := rfl
 
+/-! ## Exponents after a bracket -/
+
+example : claim12 = (∀ (R : Type) [CommRing R] (x y : R), x * (y + 1) ^ 2 = x * y ^ 2 + 2 * x * y + x) := rfl
+example : claim13 = (∀ (R : Type) [CommRing R] (x y : R), (x * (y + 1)) ^ 2 = x ^ 2 * (y + 1) ^ 2) := rfl
+example : claim16 = (∀ (G : Type) [Group G] (a b : G), a * (b * a)⁻¹ = b⁻¹) := rfl
+example : claim17 = (∀ (G : Type) [Group G] (a b : G), (a * (b * a))⁻¹ = (b * a)⁻¹ * a⁻¹) := rfl
+example : claim19 = (∀ (R : Type) [CommRing R] (f : R → R) (x y : R), f x = y →
+    f x * (x + y) ^ 2 = y * (x + y) ^ 2) := rfl
+
 end VerbPhrases.Stated

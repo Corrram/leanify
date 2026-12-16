@@ -17,4 +17,4 @@ set_option maxHeartbeats 0
 def VerbPhrases.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types", "complex"]
 
-#leanify_article VerbPhrases "article.tex" "fnv1a64:ba1b609259b1ca6c" with VerbPhrases.vocabulary
+#leanify_article VerbPhrases "article.tex" "fnv1a64:c5ee17c31985224e" with VerbPhrases.vocabulary

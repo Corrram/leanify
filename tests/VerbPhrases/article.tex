@@ -7,7 +7,8 @@
 % Verbs of the vocabulary with their complements (docs/writing.md, "Verbs"): a field has the
 % phrase `vanishing at the infinite cusp`, and the article says `vanishes`. Objects that a result
 % binds and does not name again stay in its claims. An equation of two morphisms is one of
-% morphisms with their ends.
+% morphisms with their ends. The exponent of $x(y+1)^2$ is of the bracket, for numbers and for the
+% elements of a type alike.
 
 \section{Verbs with complements}
 
@@ -53,6 +54,24 @@ Let $X$ and $Y$ be sets, let $x\in X$ and let $y,z\in Y$. Suppose that $f(t)=y$ 
 
 \begin{lemma}\label{triangles}
 Let $C$ be a pretriangulated preadditive category with zero object. Let $T$ be a distinguished triangle in $C$. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $f$ is the first morphism of $T$ and $g$ is the second morphism of $T$, then $g\circ f$ is a zero morphism.
+\end{lemma}
+
+\section{Exponents after a bracket}
+
+\begin{lemma}\label{rings}
+Let $R$ be a commutative ring and let $x,y\in R$. Then $x(y+1)^2=xy^2+2xy+x$. Then $(x(y+1))^2=x^2(y+1)^2$.
+\end{lemma}
+
+\begin{lemma}\label{numbers}
+Let $x$ and $y$ be real numbers. Then $x(y+1)^2=xy^2+2xy+x$. Then $(x(y+1))^2=x^2(y+1)^2$.
+\end{lemma}
+
+\begin{lemma}\label{inverses}
+Let $G$ be a group and let $a,b\in G$. Then $a(ba)^{-1}=b^{-1}$. Then $(a(ba))^{-1}=(ba)^{-1}a^{-1}$.
+\end{lemma}
+
+\begin{lemma}\label{values}
+Let $R$ be a commutative ring, let $f\colon R\to R$ be a map and let $x,y\in R$. If $f(x)=y$, then $f(x)^2=y^2$ and $f(x)(x+y)^2=y(x+y)^2$.
 \end{lemma}
 
 \end{document}

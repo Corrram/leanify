@@ -67,4 +67,30 @@ theorem proof11 : obligation11 := ⟨True.intro, by
   unfold claim11; intro C _ _ _ _ T hT X Y Z f g ⟨h1, h2⟩; cases h1; cases h2
   exact Pretriangulated.comp_distTriang_mor_zero₁₂ T hT⟩
 
+/- exponents after a bracket -/
+theorem proof12 : obligation12 := ⟨True.intro, by
+  unfold claim12; intro R _ x y
+  ring⟩
+theorem proof13 : obligation13 := ⟨True.intro, by
+  unfold claim13; intro R _ x y
+  ring⟩
+theorem proof14 : obligation14 := ⟨True.intro, by
+  unfold claim14; intro x y
+  ring⟩
+theorem proof15 : obligation15 := ⟨True.intro, by
+  unfold claim15; intro x y
+  ring⟩
+theorem proof16 : obligation16 := ⟨True.intro, by
+  unfold claim16; intro G _ a b
+  group⟩
+theorem proof17 : obligation17 := ⟨True.intro, by
+  unfold claim17; intro G _ a b
+  group⟩
+theorem proof18 : obligation18 := ⟨True.intro, by
+  unfold claim18; intro R _ f x y h
+  rw [h]⟩
+theorem proof19 : obligation19 := ⟨True.intro, by
+  unfold claim19; intro R _ f x y h
+  rw [h]⟩
+
 end VerbPhrases.Proofs
