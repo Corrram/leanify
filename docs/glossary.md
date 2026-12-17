@@ -3733,6 +3733,14 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | isomorphic to $x$ | of two algebras over the same ring or field (Mathlib `Nonempty (A ≃ₐ[K] B)`) |
 | homeomorphic to $x$ | of two topological spaces (Mathlib `Nonempty (X ≃ₜ Y)`) |
 | isometric to $x$ | of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`) |
+| finitely generated | of a module: finitely many elements generate it over its scalars (Mathlib `Module.Finite R M`) |
+| finitely generated as a module | of an algebra or a module: finitely many elements generate it as a module (Mathlib `Module.Finite R M`) |
+| finite as a module | as `finitely generated as a module` |
+| free as a module | of an algebra: it has a basis over its scalars (Mathlib `Module.Free R A`) |
+| noetherian as a module | of an algebra or a Lie algebra: every submodule is finitely generated (Mathlib `IsNoetherian R A`) |
+| artinian as a module | of an algebra or a Lie algebra: every descending chain of submodules is eventually constant (Mathlib `IsArtinian R A`) |
+| finite as a set | of a module or an algebra: it has finitely many elements (Mathlib `Finite`) |
+| infinite as a set | of a module or an algebra: it has infinitely many elements (Mathlib `Infinite`) |
 | complemented | of a lattice with a least and a greatest element: every element has a complement (Mathlib `ComplementedLattice`) |
 | complemented | before a noun: with the bound that the class needs, of a lattice with a least and a greatest element: every element has a complement (Mathlib `ComplementedLattice`) |
 | atomic | of an ordered set with a least element: every element but the least has an atom below it (Mathlib `IsAtomic`) |

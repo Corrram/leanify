@@ -874,7 +874,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapRelFam1",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapRelFam1.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoveredCounting1",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapCoveredCounting1.Proofs",
  "definitions": [],
  "claims":

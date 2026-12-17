@@ -263,7 +263,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "StatementShapes",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "StatementShapes.Proofs",
  "definitions": [],
  "claims":

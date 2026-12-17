@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSortJF8",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapSortJF8.Proofs",
  "definitions": [],
  "claims":

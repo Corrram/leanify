@@ -90,6 +90,8 @@ tests/GapUnblockJB4/article.tex 667 4028
 tests/GapUnblockQA8/article.tex 118 4081
 tests/Graphs/article.tex 86 1450
 tests/JoinCategories/article.tex 195 4871
+tests/ModuleAdjectives/article.tex 414 2993
 tests/NamedCategories/article.tex 275 6929
+tests/ObjectPhrases/article.tex 86 3777
 tests/Scopes/article.tex 49 1174
 tests/VerbPhrases/article.tex 897 6613

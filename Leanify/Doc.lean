@@ -3757,11 +3757,17 @@ def kindExtra (b : BindInfo) : M Tm := do
     | .tt => false
     | _ => true))
 
+/-- Whether a modifier of types is not said of a type with the structures `have_`
+(`Modifier.notOf`). -/
+def kindModBarred (V : Vocab) (have_ : List Ty) (m : Modifier) : Bool :=
+  m.notOf.any fun cs => cs.all fun c => have_.any fun h => match h.conApp with
+    | some (k, _) => Bits.has (V.classBits k) c
+    | none => false
+
 /-- Whether the structures `have_` of the type `t` (with the scalars `scalars` of its classes
 over another type) give what a modifier of types asks for: the structures that its classes
-need, and those of the statement it makes. An adjective with several meanings (`simple` of a
-group and of a ring, `nilpotent` of a group and of a Lie algebra) is the one that fits. -/
-def kindModFits (V : Vocab) (have_ : List Ty) (t : Ty) (scalars : List Ty) (m : Modifier) : Bool :=
+need, and those of the statement it makes. -/
+def kindModGiven (V : Vocab) (have_ : List Ty) (t : Ty) (scalars : List Ty) (m : Modifier) : Bool :=
   match kindParts m.pred with
   | none => false
   | some (cls, others) =>
@@ -3771,6 +3777,32 @@ def kindModFits (V : Vocab) (have_ : List Ty) (t : Ty) (scalars : List Ty) (m : 
           V.givesClass have_ (V.needAt need args t scalars)
       | none => true) &&
     (others.all fun o => (V.needsOf (o.instPars ([t] ++ scalars.take 1))).all (V.givesClass have_))
+
+/-- Whether a modifier of types is said of a type with these structures: they give what it asks
+for (`kindModGiven`), and it is not one of which the modifier does not say this
+(`Modifier.notOf`). An adjective with several meanings (`simple` of a group and of a ring,
+`nilpotent` of a group and of a Lie algebra) is the one that fits. -/
+def kindModFits (V : Vocab) (have_ : List Ty) (t : Ty) (scalars : List Ty) (m : Modifier) : Bool :=
+  kindModGiven V have_ t scalars m && !kindModBarred V have_ m
+
+/-- The finding for an adjective of types none of whose meanings is said of a type with these
+structures, where one is about a part of them only (the addition of a module, the set of its
+elements). It names the phrases that say which meaning is meant (`finite as a set`). `none`:
+no such adjective. -/
+def kindModOpen? (V : Vocab) (have_ : List Ty) (t : Ty) (scalars : List Ty) (cands : List Modifier) (phrase : Phrase) : Option Codes :=
+  if !(cands.any fun m => kindModBarred V have_ m && kindModGiven V have_ t scalars m) then none else
+  let rec join : List Codes → Codes
+    | a :: h :: b :: rest => if h == w!"-" then a ++ h ++ join (b :: rest) else a ++ [32] ++ join (h :: b :: rest)
+    | [a, b] => a ++ [32] ++ b
+    | [a] => a
+    | [] => []
+  let words (p : Phrase) : Codes := join (p.filterMap fun i => match i with | .w w => some w | _ => none)
+  let asked := phrase ++ [PItem.w w!"as"]
+  let more := ((kindModsAt V.generic (phrase.filterMap fun i => match i with | .w w => some (Chunk.w w) | _ => none)).filter fun m =>
+    m.phrase.take asked.length == asked && kindModFits V have_ t scalars m).map fun m => w!"`" ++ words m.phrase ++ w!"`"
+  some (w!"\"" ++ words phrase ++ w!"\" has no clear meaning here: the vocabulary has it of another kind of object, or of a part of the structure only (the set of the elements, the addition, the multiplication)" ++
+    (if more.isEmpty then w!". Say in other words what is meant" else
+      w!". Say which is meant: " ++ (more.intersperse w!" or ").flatten))
 
 /-- A noun phrase whose noun is a noun of types (`a group $G$`, `compact Hausdorff space
 $X$`): the variable is a type that the article binds, with the classes of the noun and its
@@ -3959,11 +3991,16 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
   let some v := varName vts | return none
   -- (an adjective with several meanings: the one whose structures the noun gives)
   let nounCls : List Ty := ((kindParts n.pred).map (·.1)).getD []
-  let pick (m : Modifier) : Modifier :=
-    if kindModFits V nounCls (.par 0) [.par 1] m then m else
-    ((own (·.field) G.kindMods |>.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
-      (kindModFits V nounCls (.par 0) [.par 1])).getD m
-  let pres := pres.map pick
+  let pickOf (cls : List Ty) (m : Modifier) : M Modifier :=
+    if kindModFits V cls (.par 0) [.par 1] m then pure m else
+    let ms := own (·.field) G.kindMods |>.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal
+    match ms.find? (kindModFits V cls (.par 0) [.par 1]) with
+    | some m' => pure m'
+    | none => match kindModOpen? V cls (.par 0) [.par 1] ms m.phrase with
+      | some f => fail E.finding f
+      | none => pure m
+  let pick := pickOf nounCls
+  let pres ← pres.mapM pick
   -- (the number of a modifier is read in the scope of the phrase: a number bound before)
   let mut nums : List Tm := []
   for (m, u) in posts do
@@ -3984,7 +4021,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
         -- (objects of the types of the article: a set of numbers is no such set)
         if !el.bound then fail E.type
         nums := nums ++ [(Notation.betaApply m.pred [shift 1 0 a]).instPars [.par 0, el]]
-  let posts : List Modifier := (posts.filter (·.2.isNone)).map fun x => pick x.1
+  let posts : List Modifier ← (posts.filter (·.2.isNone)).mapM fun x => pick x.1
   -- the other type: a type in force, of the scope or of the result (or the real numbers,
   -- which the noun names itself)
   let other : Option Ty ← match n.arg, over with
@@ -4042,10 +4079,7 @@ def kindPhrase? (np : List Chunk) (anon : Bool := false) (outer : Scope := []) :
       let some m2 := found
         | fail E.finding (w!"$" ++ k2 ++ w!"$ is no ring or field that the article has bound: bind it first (Let $" ++ k2 ++ w!"$ be a field.)")
       let nounCls2 : List Ty := ((kindParts n2.pred).map (·.1)).getD []
-      let ms2 := ms2.map fun m =>
-        if kindModFits V nounCls2 (.par 0) [.par 1] m then m else
-        ((own (·.field) G.kindMods |>.filter fun m' => m'.phrase == m.phrase && m'.prenominal == m.prenominal).find?
-          (kindModFits V nounCls2 (.par 0) [.par 1])).getD m
+      let ms2 ← ms2.mapM (pickOf nounCls2)
       let some said2 := ([n2.pred] ++ ms2.map (·.pred)).mapM kindParts | fail E.unsupported
       let cls2 := (said2.flatMap (·.1)).map (Ty.instPars [.par 0, .tvar m2])
       pure (said ++ said2, (cls ++ cls2).eraseDups)
@@ -10277,7 +10311,9 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
               | none => some c) none with
           | none => none
           | some m0 =>
-            let m := ((cands.filter (·.phrase == m0.phrase)).find? (kindModFits V haveP (.tvar k) scalarsK)).getD m0
+            let ms := cands.filter (·.phrase == m0.phrase)
+            let m := ((ms.find? (kindModFits V haveP (.tvar k) scalarsK)).orElse fun _ =>
+              ms.find? fun m => !kindModBarred V haveP m).getD m0
             adjs f (ws.drop m.phrase.length) (acc ++ [m])
       if let some ms := adjs 8 (nounWords.take i) [] then
         if let some parts := ([n.pred] ++ ms.map (·.pred)).mapM kindParts then
@@ -10333,7 +10369,24 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   -- algebra: the meaning that fits over one of them)
   let orders : List (List Ty) := if scalarsK.length ≤ 1 then [scalarsK] else
     scalarsK.eraseDups.map fun s => [s] ++ scalarsK.filter (· != s)
-  let some m := (orders.findSome? fun sc => cands.find? (kindModFits V haveP (.tvar k) sc)).orElse (fun _ => cands.head?) | return none
+/-- The finding for the words `name` said of a type, where they are an adjective that has no clear
+meaning for its structures (`kindModOpen?`): `$M$ is finite` of a module. -/
+def kindOpenOf (x : Tm × Ty) (name : List Codes) : M (Option Codes) := do
+  let (.lam (.tvar k) .tt .tt, .fn (.tvar _) .prop) := x | return none
+  let V := (← get).vocab
+  let cands := (kindModsAt V.generic (name.map Chunk.w)).filter (fun m => phraseKey m.phrase == some name)
+  if cands.all (·.notOf.isEmpty) then return none
+  let haveK ← Elab.classesOf k
+  let haveP := haveK ++ (← Elab.propsOf k)
+  let scalars := (haveK.filterMap fun c => match c.conApp with
+    | some (j, [s, _]) => if ((V.tycon? j).map (·.args)).any (!·.isEmpty) then some s else none
+    | _ => none).eraseDups
+  let orders : List (List Ty) := if scalars.length ≤ 1 then [scalars] else scalars.map fun s => [s] ++ scalars.filter (· != s)
+  if orders.any fun sc => cands.any (kindModFits V haveP (.tvar k) sc) then return none
+  pure ((cands.head?).bind fun m => orders.findSome? fun sc => kindModOpen? V haveP (.tvar k) sc cands m.phrase)
+
+  let fitting := orders.findSome? fun sc => cands.find? (kindModFits V haveP (.tvar k) sc)
+  let some m := fitting.orElse (fun _ => cands.head?) | return none
   let some (cls, others) := kindParts m.pred | return none
   -- (a statement about the structure that the type has, `$G$ is abelian` of a type with a
   -- multiplication: the statement at the type, whose structure has what it names)
@@ -11571,6 +11624,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let px := Tm.and (holdsAt b.pred (.loc 0)) inner
     -- (`exactly one`: every `y` with `P y` is `x`; `P y` under one more binder)
     let body := if unique then
+        if let some f ← kindOpenOf x n then fail E.finding f
         Tm.and px (.all b.ty (.imp (shift 1 1 px) (.eq (.loc 0) (.loc 1))))
       else px
     pure (.ex b.ty body)
@@ -11955,6 +12009,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       else none
     match s with
     | .app g args =>
+      if let some f ← kindOpenOf x ws then fail E.finding f
       if args.any isDot then
         -- monotone on a domain: the map of the placeholder
         let x : Codes := w!"\\@dotvar"

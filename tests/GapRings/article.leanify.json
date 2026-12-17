@@ -853,7 +853,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapRings",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapRings.Proofs",
  "definitions": [],
  "claims":

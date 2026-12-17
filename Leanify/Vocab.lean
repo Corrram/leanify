@@ -96,6 +96,10 @@ structure Modifier where
   onDomain : Bool := false
   /-- And on the codomain (`surjective`): as `Noun.onCodomain`. -/
   onCodomain : Bool := false
+  /-- Of an adjective of types: the types of which it does not say this, each by structures that such
+  a type has together. `finitely generated` of an additive monoid is not said of a module: there
+  the word has another meaning, or several (`kindModFits`). -/
+  notOf : List (List Nat) := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 /-- A named notion, for `NAME is denoted by $S$` and `let $S$ denote NAME`. A notion

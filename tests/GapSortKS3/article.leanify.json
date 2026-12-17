@@ -341,7 +341,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapSortKS3",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapSortKS3.Proofs",
  "definitions": [],
  "claims":

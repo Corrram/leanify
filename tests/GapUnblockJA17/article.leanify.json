@@ -575,7 +575,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapUnblockJA17",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapUnblockJA17.Proofs",
  "definitions": [],
  "claims":

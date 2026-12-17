@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.14.0"
+version = "0.15.0"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]
@@ -909,6 +909,13 @@ globs = ["VerbPhrases.+"]
 name = "BoundObjects"
 srcDir = "tests"
 globs = ["BoundObjects.+"]
+
+[[lean_lib]]
+# A test article: `finitely generated`, `free` and `torsion-free` of a module and of an algebra, with
+# their Lean statements compared with the ones written by hand.
+name = "ModuleAdjectives"
+srcDir = "tests"
+globs = ["ModuleAdjectives.+"]
 
 [[lean_lib]]
 # A test article: categories of the vocabulary that a sentence names (`the category of groups`, `the

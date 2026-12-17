@@ -789,6 +789,13 @@ def kindOver (sing plural : Phrase) (cs : List Ty) (doc : String) : Noun :=
 def kindAdj (p : Phrase) (c : Nat) (doc : String) : Modifier :=
   { phrase := p, prenominal := true, ty := .kind 0, doc, pred := .lam (.kind 0) .tt (.inst (cls c)) }
 
+/-- The structures of a type with an addition and a multiplication (rings, semirings, algebras), for
+`Modifier.notOf`: a word about groups or modules is not said of such a type. -/
+def ringLike : List Nat := [187]
+
+/-- The modifier with its `Modifier.notOf`. -/
+@[noinline] def _root_.Leanify.Modifier.notSaid (m : Modifier) (x : List (List Nat)) : Modifier := { m with notOf := x }
+
 /-- A relation of two types, said of one about the other (`isomorphic to $v$`): the constant
 `c`, a statement about the types `par 0` and `par 1` (and, of modules, the ring `par 2` of
 their scalars), which has the classes it needs in its table. -/
@@ -1706,12 +1713,12 @@ def kindMods : List Modifier := [
     doc := "of an algebra or an extension: the minimal polynomial of every element is separable (Mathlib `Algebra.IsSeparable K L`)" },
   { phrase := phrase!"of finite type", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 2) Q)),
     doc := "of an algebra: finitely generated as an algebra (Mathlib `Algebra.FiniteType R A`)" },
-  { phrase := phrase!"finitely generated", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 2) Q)),
+  { phrase := phrase!"finitely generated", prenominal := true, ty := .kind 0, notOf := [[12]], pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 2) Q)),
     doc := "of an algebra: as `of finite type` (Mathlib `Algebra.FiniteType R A`)" },
-  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 3) Q)),
+  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, notOf := [[12]], pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 3) Q)),
     doc := "of an algebra: a quotient of a polynomial ring in finitely many variables by a finitely generated ideal (Mathlib `Algebra.FinitePresentation R A`)" },
   -- (of a module, from segment B: after the one of an algebra, which is a module too)
-  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (SegB1.K0 + 57) Q)),
+  { phrase := phrase!"finitely presented", prenominal := true, ty := .kind 0, notOf := [ringLike, [96]], pred := .lam (.kind 0) .tt (.inst (clsOver (SegB1.K0 + 57) Q)),
     doc := "of a module: finitely many generators with finitely many relations (Mathlib `Module.FinitePresentation R M`)" },
   { phrase := phrase!"essentially of finite type", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 4) Q)),
     doc := "of a commutative algebra: a localization of an algebra of finite type (Mathlib `Algebra.EssFiniteType R A`)" },
@@ -1743,7 +1750,7 @@ def kindMods : List Modifier := [
     doc := "of an extension of fields: algebraic, and the minimal polynomial of every element splits (Mathlib `Normal K L`)" },
   { phrase := phrase!"cocommutative", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 20) Q)),
     doc := "of a coalgebra (Mathlib `Coalgebra.IsCocomm R A`)" },
-  { phrase := phrase!"simple", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 21) Q)),
+  { phrase := phrase!"simple", prenominal := true, ty := .kind 0, notOf := [ringLike, [96]], pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 21) Q)),
     doc := "of a module: it has exactly two submodules (Mathlib `IsSimpleModule R M`)" },
   { phrase := phrase!"semisimple", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 22) Q)),
     doc := "of a module: every submodule has a complement (Mathlib `IsSemisimpleModule R M`)" },
@@ -1773,12 +1780,12 @@ def kindMods : List Modifier := [
   kindAdj phrase!"regular" (K0 + 38) "of a commutative ring: noetherian, with every localization at a prime a regular local ring (Mathlib `IsRegularRing`)",
   kindAdj phrase!"perfect" (K0 + 39) "of a group: it is its own commutator subgroup (Mathlib `Group.IsPerfect`)",
   kindAdj phrase!"residually finite" (K0 + 41) "of a group: the finite-index normal subgroups meet in the identity (Mathlib `Group.ResiduallyFinite`)",
-  kindAdj phrase!"residually finite" (K0 + 42) "of an additive group (Mathlib `AddGroup.ResiduallyFinite`)",
+  (kindAdj phrase!"residually finite" (K0 + 42) "of an additive group (Mathlib `AddGroup.ResiduallyFinite`)").notSaid [ringLike, [35], [96]],
   kindAdj phrase!"virtually cyclic" (K0 + 43) "of a group: a cyclic subgroup has finite index (Mathlib `Group.IsVirtuallyCyclic`)",
-  kindAdj phrase!"simple" (K0 + 44) "of an additive group (Mathlib `IsSimpleAddGroup`)",
-  kindAdj phrase!"nilpotent" (K0 + 45) "of an additive group (Mathlib `AddGroup.IsNilpotent`)",
-  kindAdj phrase!"finitely generated" (K0 + 46) "of a monoid (Mathlib `Monoid.FG`)",
-  kindAdj phrase!"finitely generated" (K0 + 47) "of an additive monoid (Mathlib `AddMonoid.FG`)",
+  (kindAdj phrase!"simple" (K0 + 44) "of an additive group (Mathlib `IsSimpleAddGroup`)").notSaid [ringLike, [35], [96]],
+  (kindAdj phrase!"nilpotent" (K0 + 45) "of an additive group (Mathlib `AddGroup.IsNilpotent`)").notSaid [ringLike, [35], [96]],
+  (kindAdj phrase!"finitely generated" (K0 + 46) "of a monoid (Mathlib `Monoid.FG`)").notSaid [ringLike],
+  (kindAdj phrase!"finitely generated" (K0 + 47) "of an additive monoid (Mathlib `AddMonoid.FG`)").notSaid [ringLike, [35], [96]],
   { phrase := phrase!"preprimitive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 48) Q)),
     doc := "of a set with an action of a group: the action is transitive and has only trivial blocks (Mathlib `MulAction.IsPreprimitive G X`)" }
 ]
@@ -2531,11 +2538,11 @@ def kindMods : List Modifier := [
   { phrase := phrase!"with well-founded divisibility", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 6))),
     doc := "of a commutative ring or monoid with zero: strict divisibility is well-founded (Mathlib `WfDvdMonoid`)" },
   kindAdj phrase!"virtually nilpotent" (K0 + 10) "of a group: a nilpotent subgroup has finite index (Mathlib `Group.IsVirtuallyNilpotent`)",
-  kindAdj phrase!"virtually nilpotent" (K0 + 11) "of an additive group (Mathlib `AddGroup.IsVirtuallyNilpotent`)",
-  kindAdj phrase!"virtually cyclic" (K0 + 12) "of an additive group (Mathlib `AddGroup.IsVirtuallyAddCyclic`)",
-  { phrase := phrase!"of finite exponent", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 15))),
+  (kindAdj phrase!"virtually nilpotent" (K0 + 11) "of an additive group (Mathlib `AddGroup.IsVirtuallyNilpotent`)").notSaid [ringLike, [35], [96]],
+  (kindAdj phrase!"virtually cyclic" (K0 + 12) "of an additive group (Mathlib `AddGroup.IsVirtuallyAddCyclic`)").notSaid [ringLike, [35], [96]],
+  { phrase := phrase!"of finite exponent", prenominal := false, ty := .kind 0, notOf := [ringLike], pred := .lam (.kind 0) .tt (.inst (cls (K0 + 15))),
     doc := "of a group or a monoid: some `n > 0` has `gⁿ = 1` for all `g` (Mathlib `Monoid.ExponentExists`)" },
-  { phrase := phrase!"of finite exponent", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (cls (K0 + 16))),
+  { phrase := phrase!"of finite exponent", prenominal := false, ty := .kind 0, notOf := [ringLike], pred := .lam (.kind 0) .tt (.inst (cls (K0 + 16))),
     doc := "of an additive group or monoid: some `n > 0` has `n • g = 0` for all `g` (Mathlib `AddMonoid.ExponentExists`)" },
   { phrase := phrase!"standard smooth", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 18) Q)),
     doc := "of a commutative algebra: it has a presentation whose Jacobian is invertible (Mathlib `Algebra.IsStandardSmooth R S`)" },
@@ -3316,7 +3323,7 @@ def kindMods : List Modifier := [
   kindWith phrase!"with the Scott topology" (K0 + 11) "of an ordered topological space: its open sets are the upper sets that every directed set with a supremum in them meets (Mathlib `Topology.IsScott α Set.univ`)",
   { phrase := phrase!"with the module topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 13) Q))),
     doc := "of a module over a topological ring: a topology, the finest that makes addition and scalar multiplication continuous (Mathlib `IsModuleTopology R M`)" },
-  kindAdj phrase!"projective" (K0 + 14) "of a topological space: a projective object among compact Hausdorff spaces, continuous maps to the target of a continuous surjection lift along it (Mathlib `CompactT2.Projective`)",
+  (kindAdj phrase!"projective" (K0 + 14) "of a topological space: a projective object among compact Hausdorff spaces, continuous maps to the target of a continuous surjection lift along it (Mathlib `CompactT2.Projective`)").notSaid [[3], [167]],
   kindWith phrase!"with the Scott-Hausdorff topology" (K0 + 23) "of an ordered topological space: its open sets are the sets that every directed set with a supremum in them meets in a tail (Mathlib `Topology.IsScottHausdorff α Set.univ`)",
   { phrase := phrase!"with a linear topology", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (Tm.mkAnd (.inst (cls 13)) (.inst (clsOver (K0 + 25) Q))),
     doc := "of a module over a ring: a topology in which the open submodules are a basis of neighbourhoods of `0` (Mathlib `IsLinearTopology R M`)" },
@@ -12783,7 +12790,7 @@ def kindMods : List Modifier := [
     doc := "of a set with a multiplication and an order: `b ≤ c` gives `b * a ≤ c * a` (Mathlib `MulRightMono`)" },
   { phrase := phrase!"preprimitive", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver (K0 + 133) Q)),
     doc := "of a set with an action of an additive group: the action is transitive and has only trivial blocks (Mathlib `AddAction.IsPreprimitive G X`)" },
-  kindAdj phrase!"finitely presented" (K0 + 140) "of an additive group (Mathlib `AddGroup.IsFinitelyPresented`)",
+  (kindAdj phrase!"finitely presented" (K0 + 140) "of an additive group (Mathlib `AddGroup.IsFinitelyPresented`)").notSaid [ringLike, [35], [96]],
   kindRel phrase!"isocrystalline over $v$" (C0 + 671) "of an additive abelian group `V` and a commutative ring `k`: `k` is a perfect ring of prime characteristic `p`, and `V` has the structure of an isocrystal over it, a vector space over the field of fractions of the Witt vectors of `k` with a Frobenius-semilinear automorphism (some structure Mathlib `WittVector.Isocrystal p k V`; the prime is the characteristic of `k`)",
   kindRel phrase!"combination-commuting over $v$" (C0 + 686) "of a convex space over two ordered rings `R` and `S`, said of the space about `S`: the convex combinations with weights in `R` commute with those with weights in `S`, a combination over `R` of combinations over `S` is the combination over `S` of the combinations over `R` (Mathlib `Convexity.IsConvexCombComm R S X`)" true,
   kindRel phrase!"affinely convex over $v$" (C0 + 687) "of an affine space over a module `V` that is a convex space over the ordered ring `R` of the scalars of `V`, said of the space about `V`: its convex combinations are the affine combinations (Mathlib `Convexity.IsAffineConvexSpace R V P`)" true,
@@ -12810,7 +12817,7 @@ def kindMods : List Modifier := [
     "of a commutative algebra over a commutative ring and a natural number `n`: it has a submersive presentation of dimension `n` (Mathlib `Algebra.IsStandardSmoothOfRelativeDimension n R S`)",
   kindNum phrase!"of additive pretransitivity degree $v$" (.app (.constAt (C0 + 463) [P, Q]) (.loc 1))
     "of a set with an additive action of an additive group and a natural number `n`: any `n` different points are translated to any `n` different points by one element (Mathlib `AddAction.IsMultiplyPretransitive G X n`)",
-  kindAdj phrase!"cyclic" (SegB1.K0 + 17) "of an additive group: generated by one element (Mathlib `IsAddCyclic`)",
+  (kindAdj phrase!"cyclic" (SegB1.K0 + 17) "of an additive group: generated by one element (Mathlib `IsAddCyclic`)").notSaid [ringLike, [35], [96]],
   kindRel phrase!"morita equivalent to $v$" (C0 + 477) "of two algebras over one commutative ring: their categories of modules are equivalent as linear categories over the ring (Mathlib `IsMoritaEquivalent R A B`)" true,
   kindRel phrase!"descent-effective over $v$" (C0 + 478) "of an algebra `S` over a commutative ring `R`: the map `R → S` and the map `s ↦ s ⊗ 1 - 1 ⊗ s` from `S` to `S ⊗ S` form an exact pair (Mathlib `Algebra.IsEffective R S`)",
   { phrase := phrase!"with selfadjoint functional calculus", prenominal := false, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsR (K0 + 64))),
@@ -26032,6 +26039,32 @@ def tableAll : List (Ty × Codes × Codes × List Ty) := table ++ SegA1.table ++
 first of a constant deciding. -/
 def builtRules : List (Nat × Codes) := built ++ SegA.productStructures ++ SegA.builtThms
 
+/-- `finitely generated` and `finite` of a module and an algebra, and the phrases that say which
+meaning is meant where the adjective alone has several. -/
+def kindModsFinite : List Modifier := [
+  { phrase := phrase!"finitely generated", prenominal := true, ty := .kind 0, notOf := [ringLike, [96]],
+    pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
+    doc := "of a module: finitely many elements generate it over its scalars (Mathlib `Module.Finite R M`)" },
+  -- (where the adjective alone has several meanings: of an algebra, and `finite` of a module)
+  { phrase := phrase!"finitely generated as a module", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
+    doc := "of an algebra or a module: finitely many elements generate it as a module (Mathlib `Module.Finite R M`)" },
+  { phrase := phrase!"finite as a module", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
+    doc := "as `finitely generated as a module`" },
+  { phrase := phrase!"free as a module", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (.inst (clsOver 100 Q)),
+    doc := "of an algebra: it has a basis over its scalars (Mathlib `Module.Free R A`)" },
+  { phrase := phrase!"noetherian as a module", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (.inst (clsOver 154 Q)),
+    doc := "of an algebra or a Lie algebra: every submodule is finitely generated (Mathlib `IsNoetherian R A`)" },
+  { phrase := phrase!"artinian as a module", prenominal := false, ty := .kind 0,
+    pred := .lam (.kind 0) .tt (.inst (clsOver 155 Q)),
+    doc := "of an algebra or a Lie algebra: every descending chain of submodules is eventually constant (Mathlib `IsArtinian R A`)" },
+  { kindAdj phrase!"finite as a set" 21 "of a module or an algebra: it has finitely many elements (Mathlib `Finite`)" with prenominal := false },
+  { kindAdj phrase!"infinite as a set" 22 "of a module or an algebra: it has infinitely many elements (Mathlib `Infinite`)" with prenominal := false }
+]
+
 /-- The roles of the constants (`Vocab.constIncl`), the first of a constant deciding. -/
 def inclRules : List (Nat × Codes) :=
   -- (the roles of the constants of the types that the reading builds: the inclusion of a
@@ -26268,8 +26301,8 @@ def vocabCore : Vocab where
       kind phrase!"topological monoid" phrase!"topological monoids" [13, 3, 159] "a monoid with a topology in which the multiplication is continuous (Mathlib `ContinuousMul`)"] ++ Segments.kinds
     kindMods := [
       kindAdj phrase!"nonempty" 20 "(Mathlib `Nonempty`)",
-      kindAdj phrase!"finite" 21 "(Mathlib `Finite`)",
-      kindAdj phrase!"infinite" 22 "(Mathlib `Infinite`)",
+      (kindAdj phrase!"finite" 21 "(Mathlib `Finite`)").notSaid [[35]],
+      (kindAdj phrase!"infinite" 22 "(Mathlib `Infinite`)").notSaid [[35]],
       kindAdj phrase!"compact" 16 "(Mathlib `CompactSpace`)",
       kindAdj phrase!"hausdorff" 17 "(Mathlib `T2Space`)",
       -- (the separation axioms by their letters: `a $T_0$-space`, `$X$ is $T_1$`)
@@ -26295,7 +26328,7 @@ def vocabCore : Vocab where
       kindAdj phrase!"noetherian" 50 "of a ring (Mathlib `IsNoetherianRing`)",
       kindAdj phrase!"artinian" 51 "of a ring (Mathlib `IsArtinianRing`)",
       kindAdj phrase!"reduced" 54 "of a ring: no nilpotent element but `0` (Mathlib `IsReduced`)",
-      kindAdj phrase!"simple" 60 "of a ring (Mathlib `IsSimpleRing`)",
+      (kindAdj phrase!"simple" 60 "of a ring (Mathlib `IsSimpleRing`)").notSaid [[12, 37]],
       kindAdj phrase!"semisimple" 61 "of a ring (Mathlib `IsSemisimpleRing`)",
       kindAdj phrase!"algebraically closed" 56 "of a field (Mathlib `IsAlgClosed`)",
       kindAdj phrase!"perfect" 57 "of a field (Mathlib `PerfectField`)",
@@ -26363,9 +26396,9 @@ def vocabCore : Vocab where
       kindAdj phrase!"uncountable" 114 "(Mathlib `Uncountable`)",
       kindAdj phrase!"nontrivial" 115 "more than one element (Mathlib `Nontrivial`)",
       -- (of a group, of an ordered field, of a ring, of a lattice)
-      kindAdj phrase!"free" 116 "of a group (Mathlib `IsFreeGroup`)",
-      kindAdj phrase!"torsion-free" 127 "of a group (Mathlib `IsMulTorsionFree`)",
-      kindAdj phrase!"torsion free" 127 "of a group (Mathlib `IsMulTorsionFree`)",
+      (kindAdj phrase!"free" 116 "of a group (Mathlib `IsFreeGroup`)").notSaid [[13]],
+      (kindAdj phrase!"torsion-free" 127 "of a group (Mathlib `IsMulTorsionFree`)").notSaid [ringLike],
+      (kindAdj phrase!"torsion free" 127 "of a group (Mathlib `IsMulTorsionFree`)").notSaid [ringLike],
       kindAdj phrase!"archimedean" 117 "of an ordered field (Mathlib `Archimedean`)",
       kindAdj phrase!"separably closed" 119 "of a field (Mathlib `IsSepClosed`)",
       kindAdj phrase!"integrally closed" 124 "of a commutative ring (Mathlib `IsIntegrallyClosed`)",
@@ -26382,7 +26415,7 @@ def vocabCore : Vocab where
       kindAdj phrase!"nilpotent" 98 "of a Lie algebra (Mathlib `LieRing.IsNilpotent`)",
       kindAdj phrase!"solvable" 99 "of a Lie algebra (Mathlib `LieAlgebra.IsSolvable`)",
       -- (of a module over its scalars)
-      { phrase := phrase!"free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 100 Q)),
+      { phrase := phrase!"free", prenominal := true, ty := .kind 0, notOf := [ringLike, [96]], pred := .lam (.kind 0) .tt (.inst (clsOver 100 Q)),
         doc := "of a module (Mathlib `Module.Free K V`)" },
       { phrase := phrase!"projective", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 101 Q)),
         doc := "of a module (Mathlib `Module.Projective K V`)" },
@@ -26392,9 +26425,9 @@ def vocabCore : Vocab where
         doc := "of a module (Mathlib `Module.IsTorsionFree K V`)" },
       { phrase := phrase!"torsion free", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 126 Q)),
         doc := "of a module (Mathlib `Module.IsTorsionFree K V`)" },
-      { phrase := phrase!"noetherian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 154 Q)),
+      { phrase := phrase!"noetherian", prenominal := true, ty := .kind 0, notOf := [ringLike, [96]], pred := .lam (.kind 0) .tt (.inst (clsOver 154 Q)),
         doc := "of a module: every submodule is finitely generated (Mathlib `IsNoetherian K V`)" },
-      { phrase := phrase!"artinian", prenominal := true, ty := .kind 0, pred := .lam (.kind 0) .tt (.inst (clsOver 155 Q)),
+      { phrase := phrase!"artinian", prenominal := true, ty := .kind 0, notOf := [ringLike, [96]], pred := .lam (.kind 0) .tt (.inst (clsOver 155 Q)),
         doc := "of a module: every descending chain of submodules is eventually constant (Mathlib `IsArtinian K V`)" },
       { phrase := phrase!"finite-dimensional", prenominal := true, ty := .kind 0,
         pred := .lam (.kind 0) .tt (.inst (clsOver 36 Q)),
@@ -26450,7 +26483,7 @@ def vocabCore : Vocab where
       kindRel phrase!"isomorphic to $v$" 68 "of two modules or vector spaces over the same ring or field (Mathlib `Nonempty (V ≃ₗ[K] W)`)" true,
       kindRel phrase!"isomorphic to $v$" 74 "of two algebras over the same ring or field (Mathlib `Nonempty (A ≃ₐ[K] B)`)" true,
       kindRel phrase!"homeomorphic to $v$" 66 "of two topological spaces (Mathlib `Nonempty (X ≃ₜ Y)`)",
-      kindRel phrase!"isometric to $v$" 67 "of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`)"] ++ Segments.kindMods
+      kindRel phrase!"isometric to $v$" 67 "of two metric spaces: there is a bijective isometry between them (Mathlib `Nonempty (X ≃ᵢ Y)`)"] ++ kindModsFinite ++ Segments.kindMods
     nouns := [
       { sing := phrase!"element", plural := phrase!"elements", ty := P, pred := close (lamT P (fun _ => tt) fun _ => tt),
         arg := some ([w!"of"], SP, elemOf), doc := "an element of a type that a sentence binds, or of a set of them: `g ∈ G`" },
