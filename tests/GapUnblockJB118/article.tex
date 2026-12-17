@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 20, batch JB20)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cochain complexes}
+
+\begin{lemma}\label{bounded}
+Let $K$ be an object of the bounded below homotopy category of abelian groups. Then $K$ is represented by a strictly bounded below complex.
+\end{lemma}
+
+\begin{lemma}\label{cocycle}
+Let $a$ be a cohomology class of a Hom complex of abelian groups. Then $a$ is represented by a cocycle.
+\end{lemma}
+
+\end{document}

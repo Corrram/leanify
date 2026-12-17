@@ -1,0 +1,6 @@
+tests/GapUnblockJB115/article.tex:15:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBUrysohnOf}(X),\ \operatorname{Closed}(\operatorname{urysohnInner}(y))
+tests/GapUnblockJB115/article.tex:19:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBUrysohnOf}(X),\ \operatorname{Open}(\operatorname{urysohnOuter}(y))
+tests/GapUnblockJB115/article.tex:23:111: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{JBOpenNeighborhoodOf}(X)\text{ with }\operatorname{openNeighborhoodIn}(y)(z),\ \operatorname{Open}(\operatorname{neighborhoodSet}(z))
+tests/GapUnblockJB115/article.tex: 0 definitions, 3 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

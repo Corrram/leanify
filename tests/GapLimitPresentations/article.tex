@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Enlarging a class of objects}
+
+\begin{lemma}\label{limit}
+Let $C$ be a category, let $X\in C$ and let $P$ and $Q$ be subsets of $C$.
+Let $J$ be an object of the category of small categories.
+If $X$ is a limit of shape $J$ of objects of $P$ and $P\subseteq Q$, then $X$ is a limit of shape $J$ of objects of $Q$.
+\end{lemma}
+
+\begin{lemma}\label{colimit}
+Let $C$ be a category, let $X\in C$ and let $P$ and $Q$ be subsets of $C$.
+Let $J$ be an object of the category of small categories.
+If $X$ is a colimit of shape $J$ of objects of $P$ and $P\subseteq Q$, then $X$ is a colimit of shape $J$ of objects of $Q$.
+\end{lemma}
+
+\end{document}

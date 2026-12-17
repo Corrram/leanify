@@ -1,0 +1,5 @@
+tests/GapUnblockJB101/article.tex:15:139: info: claim 0: \forall x\in \operatorname{JBTruncOrdinalOf},\ \forall y\in \mathbb{R}\text{ with }y=\operatorname{ordinalDim}(x),\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{ordinalBound}(x),\ y\le z
+tests/GapUnblockJB101/article.tex:19:55: info: claim 1: \forall x\in \operatorname{JBTruncOrdinalOf},\ \operatorname{simpEndo}(\operatorname{identityArrow}(x))
+tests/GapUnblockJB101/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Differentials and shifted morphisms}
+
+\begin{lemma}\label{degree}
+Let $C$ be a pretriangulated preadditive category with zero object and let $A$ be a differential object in $C$.
+Then the degree of the differential of $A$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{forget}
+Let $C$ be a pretriangulated preadditive category with zero object.
+Let $A$ and $B$ be differential objects in $C$ and let $f$ be a morphism of differential objects from $A$ to $B$.
+If $f$ is invertible, then $f$ is invertible on underlying objects.
+\end{lemma}
+
+\begin{lemma}\label{graded}
+Let $C$ be a preadditive category and let $A$ be a graded differential object in $C$.
+If $A$ is equipped with vanishing differential components, then $A$ is equipped with zero differential.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $C$ be a pretriangulated preadditive category with zero object.
+Let $f$ be a shifted morphism in $C$.
+If the source of $f$ is a zero object, then $f$ is zero.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB112/article.tex:15:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{Continuous}(z),\ \operatorname{specMonotone}(z)
+tests/GapUnblockJB112/article.tex:19:64: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{Open}(y),\ \operatorname{curveOpen}(y)
+tests/GapUnblockJB112/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

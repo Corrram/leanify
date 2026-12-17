@@ -1,0 +1,63 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Graded rings}
+
+\begin{lemma}\label{fraction}
+Let $R$ be a commutative ring and let $D$ be a grading by natural numbers of $R$. Let $S$ be a submonoid of $R$. Let $p$ be a homogeneous fraction of $D$ at $S$. Then the denominator of $p$ lies in $S$.
+\end{lemma}
+
+\begin{lemma}\label{class}
+Let $R$ be a commutative ring and let $D$ be a grading by natural numbers of $R$. Let $S$ be a submonoid of $R$. Let $p$ be a homogeneous fraction of $D$ at $S$. Let $u$ be an element of the degree zero localization of $D$ at $S$. If $u$ is the class of the homogeneous fraction $p$, then the additive inverse of the additive inverse of $u$ equals the class of the homogeneous fraction $p$.
+\end{lemma}
+
+\begin{lemma}\label{prime}
+Let $R$ be a commutative ring and let $D$ be a grading by natural numbers of $R$. Let $P$ be a prime ideal of $R$. Let $u$ be an element of the homogeneous local ring of $D$ at $P$. If $u$ is invertible, then the additive inverse of $u$ is invertible.
+\end{lemma}
+
+\begin{lemma}\label{away}
+Let $R$ be a commutative ring and let $D$ be a grading by natural numbers of $R$. Let $x\in R$. Let $u$ be an element of the homogeneous localization of $D$ away from $x$. If $u$ is invertible, then the additive inverse of $u$ is invertible.
+\end{lemma}
+
+\section{Valuations}
+
+\begin{lemma}\label{value}
+Let $R$ be a commutative ring with a valuative relation and let $x\in R$. Let $a$ be an element of the zero-extended value group of $R$. If $a$ is the canonical valuation of $x$, then $a$ is zero in the value group if and only if $x$ lies in the valuative support of $R$.
+\end{lemma}
+
+\begin{lemma}\label{admissible}
+Let $R$ be a Euclidean domain. Let $v$ be an admissible integer absolute value on $R$ and let $x\in R$. Then the value of the admissible absolute value $v$ at $-x$ equals the value of the admissible absolute value $v$ at $x$.
+\end{lemma}
+
+\section{Completions}
+
+\begin{lemma}\label{abscomp}
+Let $K$ be a field and let $v\colon K\to\mathbb{R}$ be a map. Let $u$ be an element of the absolute value completion of $K$ at $v$. Let $x\in K$. If $u$ is represented by $x$, then the additive inverse of $u$ is represented by $-x$.
+\end{lemma}
+
+\begin{lemma}\label{valcomp}
+Let $K$ be a field and let $G$ be a linearly ordered commutative group with zero. Let $v\colon K\to G$ be a valuation. Let $u$ be an element of the valuation completion of $K$ at $v$. Let $x\in K$. If $u$ is represented by $x$, then the additive inverse of $u$ is represented by $-x$.
+\end{lemma}
+
+\begin{lemma}\label{adiccomp}
+Let $R$ be a Dedekind domain and let $K$ be a fraction field of $R$. Let $P$ be a nonzero prime ideal of $R$. Let $u$ be an element of the prime-adic completion of $K$ at $P$. Let $x\in K$. If $u$ is represented by $x$, then the additive inverse of $u$ is represented by $-x$.
+\end{lemma}
+
+\begin{lemma}\label{adicseq}
+Let $R$ be a commutative ring and let $M$ be a module over $R$. Let $I$ be an ideal of $R$. Let $u$ be an adic Cauchy sequence in $M$ at $I$. Let $v$ be an adic Cauchy sequence in $M$ at $I$. Let $x\in M$. If $v$ is the additive inverse of $u$ and $x$ is the initial term of $u$, then the initial term of $v$ equals $-x$.
+\end{lemma}
+
+\section{Polynomial equations}
+
+\begin{lemma}\label{etale}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $P$ be a standard etale presentation of $A$ over $R$. Then the defining polynomial of $P$ is monic.
+\end{lemma}
+
+\begin{lemma}\label{degree}
+Let $K$ be a field and let $n\in\mathbb{N}$. Let $p$ be a monic polynomial over $K$ of degree $n$. Then the underlying polynomial of $p$ is monic.
+\end{lemma}
+
+\end{document}

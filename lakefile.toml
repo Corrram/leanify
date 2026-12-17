@@ -2441,6 +2441,81 @@ name = "GapSubmonoidFunctors"
 srcDir = "tests"
 globs = ["GapSubmonoidFunctors.+"]
 
+[[lean_lib]]
+name = "GapSetLimits"
+srcDir = "tests"
+globs = ["GapSetLimits.+"]
+
+[[lean_lib]]
+name = "GapLimitPresentations"
+srcDir = "tests"
+globs = ["GapLimitPresentations.+"]
+
+[[lean_lib]]
+name = "GapImageFactors"
+srcDir = "tests"
+globs = ["GapImageFactors.+"]
+
+[[lean_lib]]
+name = "GapDiagonalFillers"
+srcDir = "tests"
+globs = ["GapDiagonalFillers.+"]
+
+[[lean_lib]]
+name = "GapDifferentialObjects"
+srcDir = "tests"
+globs = ["GapDifferentialObjects.+"]
+
+[[lean_lib]]
+name = "GapShiftFamilies"
+srcDir = "tests"
+globs = ["GapShiftFamilies.+"]
+
+[[lean_lib]]
+name = "GapEnrichedFamilies"
+srcDir = "tests"
+globs = ["GapEnrichedFamilies.+"]
+
+[[lean_lib]]
+name = "GapLeibnizDiagrams"
+srcDir = "tests"
+globs = ["GapLeibnizDiagrams.+"]
+
+[[lean_lib]]
+name = "GapParametrizedFunctors"
+srcDir = "tests"
+globs = ["GapParametrizedFunctors.+"]
+
+[[lean_lib]]
+name = "GapDiagramPresentations"
+srcDir = "tests"
+globs = ["GapDiagramPresentations.+"]
+
+[[lean_lib]]
+name = "GapIndPresentations"
+srcDir = "tests"
+globs = ["GapIndPresentations.+"]
+
+[[lean_lib]]
+name = "GapUniversalArrows"
+srcDir = "tests"
+globs = ["GapUniversalArrows.+"]
+
+[[lean_lib]]
+name = "GapFractionDiagrams"
+srcDir = "tests"
+globs = ["GapFractionDiagrams.+"]
+
+[[lean_lib]]
+name = "GapCategoricalLocalization"
+srcDir = "tests"
+globs = ["GapCategoricalLocalization.+"]
+
+[[lean_lib]]
+name = "GapLocalizationProperty"
+srcDir = "tests"
+globs = ["GapLocalizationProperty.+"]
+
 # «SegA: test articles» (after this line): the open segment
 [[lean_lib]]
 # Entries added from the ledger of what Mathlib has (mathlib-gap/): Notions that need a property of the type.
@@ -6109,6 +6184,78 @@ srcDir = "tests"
 globs = ["GapUnblockJA67.+"]
 
 [[lean_lib]]
+# Coequalizers in sets.
+name = "GapQuotientPointData"
+srcDir = "tests"
+globs = ["GapQuotientPointData.+"]
+
+[[lean_lib]]
+# Heyting homomorphisms.
+name = "GapHeytingMapsData"
+srcDir = "tests"
+globs = ["GapHeytingMapsData.+"]
+
+[[lean_lib]]
+# Intervals and ordered pairs.
+name = "GapIntervalPairData"
+srcDir = "tests"
+globs = ["GapIntervalPairData.+"]
+
+[[lean_lib]]
+# Language equivalences.
+name = "GapLanguageIsoData"
+srcDir = "tests"
+globs = ["GapLanguageIsoData.+"]
+
+[[lean_lib]]
+# Many-one degrees.
+name = "GapReductionData"
+srcDir = "tests"
+globs = ["GapReductionData.+"]
+
+[[lean_lib]]
+# Chains and bundled additive units.
+name = "GapOrderSequenceData"
+srcDir = "tests"
+globs = ["GapOrderSequenceData.+"]
+
+[[lean_lib]]
+# Compatible topologies and Cauchy filters.
+name = "GapCompatibleData"
+srcDir = "tests"
+globs = ["GapCompatibleData.+"]
+
+[[lean_lib]]
+# Fibers and finitary operations.
+name = "GapFunctionData"
+srcDir = "tests"
+globs = ["GapFunctionData.+"]
+
+[[lean_lib]]
+# Actions, representations and orbit sets.
+name = "GapRepresentationData"
+srcDir = "tests"
+globs = ["GapRepresentationData.+"]
+
+[[lean_lib]]
+# Graded localizations and completions.
+name = "GapValuedAlgebras"
+srcDir = "tests"
+globs = ["GapValuedAlgebras.+"]
+
+[[lean_lib]]
+# Group extensions, free products and actions.
+name = "GapGroupExtensions"
+srcDir = "tests"
+globs = ["GapGroupExtensions.+"]
+
+[[lean_lib]]
+# Coordinates, forms and algebra actions.
+name = "GapAlgebraActions"
+srcDir = "tests"
+globs = ["GapAlgebraActions.+"]
+
+[[lean_lib]]
 # Dyck steps and compositions.
 name = "GapBoundaryData"
 srcDir = "tests"
@@ -6839,6 +6986,150 @@ globs = ["GapUnblockJB99.+"]
 name = "GapUnblockJB100"
 srcDir = "tests"
 globs = ["GapUnblockJB100.+"]
+
+[[lean_lib]]
+# Ordinals in the simplex category.
+name = "GapUnblockJB101"
+srcDir = "tests"
+globs = ["GapUnblockJB101.+"]
+
+[[lean_lib]]
+# Segal structures.
+name = "GapUnblockJB102"
+srcDir = "tests"
+globs = ["GapUnblockJB102.+"]
+
+[[lean_lib]]
+# The homotopy category.
+name = "GapUnblockJB103"
+srcDir = "tests"
+globs = ["GapUnblockJB103.+"]
+
+[[lean_lib]]
+# Pointed simplices.
+name = "GapUnblockJB104"
+srcDir = "tests"
+globs = ["GapUnblockJB104.+"]
+
+[[lean_lib]]
+# Simplicial extensions.
+name = "GapUnblockJB105"
+srcDir = "tests"
+globs = ["GapUnblockJB105.+"]
+
+[[lean_lib]]
+# Affine schemes.
+name = "GapUnblockJB106"
+srcDir = "tests"
+globs = ["GapUnblockJB106.+"]
+
+[[lean_lib]]
+# The étale sites.
+name = "GapUnblockJB107"
+srcDir = "tests"
+globs = ["GapUnblockJB107.+"]
+
+[[lean_lib]]
+# Affine atlases and pullbacks.
+name = "GapUnblockJB108"
+srcDir = "tests"
+globs = ["GapUnblockJB108.+"]
+
+[[lean_lib]]
+# Presentations of sheaves.
+name = "GapUnblockJB109"
+srcDir = "tests"
+globs = ["GapUnblockJB109.+"]
+
+[[lean_lib]]
+# Finite étale algebras.
+name = "GapUnblockJB110"
+srcDir = "tests"
+globs = ["GapUnblockJB110.+"]
+
+[[lean_lib]]
+# Order topologies.
+name = "GapUnblockJB111"
+srcDir = "tests"
+globs = ["GapUnblockJB111.+"]
+
+[[lean_lib]]
+# Specialization and curves.
+name = "GapUnblockJB112"
+srcDir = "tests"
+globs = ["GapUnblockJB112.+"]
+
+[[lean_lib]]
+# Maps of spaces.
+name = "GapUnblockJB113"
+srcDir = "tests"
+globs = ["GapUnblockJB113.+"]
+
+[[lean_lib]]
+# Real normed spaces.
+name = "GapUnblockJB114"
+srcDir = "tests"
+globs = ["GapUnblockJB114.+"]
+
+[[lean_lib]]
+# Open neighborhoods.
+name = "GapUnblockJB115"
+srcDir = "tests"
+globs = ["GapUnblockJB115.+"]
+
+[[lean_lib]]
+# Paths and loops.
+name = "GapUnblockJB116"
+srcDir = "tests"
+globs = ["GapUnblockJB116.+"]
+
+[[lean_lib]]
+# Light diagrams.
+name = "GapUnblockJB117"
+srcDir = "tests"
+globs = ["GapUnblockJB117.+"]
+
+[[lean_lib]]
+# Cochain complexes.
+name = "GapUnblockJB118"
+srcDir = "tests"
+globs = ["GapUnblockJB118.+"]
+
+[[lean_lib]]
+# Differentials.
+name = "GapUnblockJB119"
+srcDir = "tests"
+globs = ["GapUnblockJB119.+"]
+
+[[lean_lib]]
+# Pairs of spaces.
+name = "GapUnblockJB120"
+srcDir = "tests"
+globs = ["GapUnblockJB120.+"]
+
+[[lean_lib]]
+# Simplicial objects.
+name = "GapUnblockJB121"
+srcDir = "tests"
+globs = ["GapUnblockJB121.+"]
+
+[[lean_lib]]
+# Inverse sequences.
+name = "GapUnblockJB122"
+srcDir = "tests"
+globs = ["GapUnblockJB122.+"]
+
+[[lean_lib]]
+# Gluing along open subspaces.
+name = "GapUnblockJB123"
+srcDir = "tests"
+globs = ["GapUnblockJB123.+"]
+
+[[lean_lib]]
+# Morphisms of spaces.
+name = "GapUnblockJB124"
+srcDir = "tests"
+globs = ["GapUnblockJB124.+"]
 
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers

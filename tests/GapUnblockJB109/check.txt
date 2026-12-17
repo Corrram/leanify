@@ -1,0 +1,7 @@
+tests/GapUnblockJB109/article.tex:15:104: info: claim 0: \forall x\in \operatorname{LZSchemeOf},\ \forall y\in \operatorname{JFSchemeModulesOf}\text{ with }\operatorname{ModulesOn}(x)(y),\ \forall z\in \operatorname{JBModulePresentationOf}\text{ with }\operatorname{modulePresentationIn}(y)(z),\ \operatorname{moduleGeneratorsIn}(y)(\operatorname{presentationGenerators}(z))
+tests/GapUnblockJB109/article.tex:19:102: info: claim 1: \forall x\in \operatorname{LZSchemeOf},\ \forall y\in \operatorname{JFSchemeModulesOf}\text{ with }\operatorname{ModulesOn}(x)(y),\ \forall z\in \operatorname{JBModuleGeneratorsOf}\text{ with }\operatorname{moduleGeneratorsIn}(y)(z),\ \operatorname{generatedModule}(z)=y
+tests/GapUnblockJB109/article.tex:23:106: info: claim 2: \forall x\in \operatorname{LZSchemeOf},\ \forall y\in \operatorname{JFSchemeModulesOf}\text{ with }\operatorname{ModulesOn}(x)(y),\ \forall z\in \operatorname{JBModuleGlobalOf}\text{ with }\operatorname{moduleGlobalIn}(y)(z),\ \operatorname{sectionModule}(z)=y
+tests/GapUnblockJB109/article.tex:27:114: info: claim 3: \forall x\in \operatorname{LZSchemeOf},\ \forall y\in \operatorname{JFSchemeModulesOf}\text{ with }\operatorname{ModulesOn}(x)(y),\ \forall z\in \operatorname{JBModuleLocalOf}\text{ with }\operatorname{moduleLocalIn}(y)(z),\ \operatorname{ModulesQuasicoherent}(y)
+tests/GapUnblockJB109/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

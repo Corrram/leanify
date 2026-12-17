@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Evaluation of families and sequences}
+
+\begin{lemma}\label{evaluation}
+Let $C$ be a category and let $D$ be a pretriangulated preadditive category with zero object.
+Let $F\colon C\to D$ be a shift-compatible functor family and let $G\colon C\to D$ be a shift-compatible functor family.
+Let $f$ be a morphism of functor families from $F$ to $G$.
+If $f$ is invertible, then $f$ is termwise invertible.
+\end{lemma}
+
+\begin{lemma}\label{sequence}
+Let $C$ be a pretriangulated preadditive category with zero object and let $D$ be a category.
+Let $F\colon C\to D$ be a functor and let $S$ be a shift sequence of $F$.
+Then the degree zero functor of $S$ is naturally isomorphic to $F$.
+\end{lemma}
+
+\end{document}

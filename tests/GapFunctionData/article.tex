@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{fiber}
+Let $X$ and $Y$ be sets, let $f\colon X\to Y$ be a map and let $x\in X$. Let $A$ be the fiber of $f$ through $x$. Then $x\in A$.
+\end{lemma}
+
+\begin{lemma}\label{pullback}
+Let $X$ and $Y$ be sets and let $f\colon X\to Y$ be a map and let $g\colon X\to Y$ be a map. Let $p$ be a pullback point of $f$ with $g$. Let $x,y\in X$. Suppose that $x$ is the left pullback coordinate of $p$. If $y$ is the right pullback coordinate of $p$, then $f(x)=g(y)$.
+\end{lemma}
+
+\begin{lemma}\label{arity}
+Let $X$ be a set, let $x\in X$ and let $f$ be a finitary operation on $X$. If $f$ is the nullary operation with value $x$, then the arity of $f$ equals $0$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Group extensions}
+
+\begin{lemma}\label{split}
+Let $G$ and $N$ be groups. Let $S$ be a group extension of $G$ by $N$ and let $s$ be a splitting of $S$. Let $u$ be an element of the middle group of $S$ and let $x\in G$. If $u$ is the lift of $x$ under the splitting $s$, then the projection of $u$ to the quotient group equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{equiv}
+Let $G$ and $N$ be groups. Let $S$ be a group extension of $G$ by $N$. Let $T$ be a group extension of $G$ by $N$. Let $e$ be an equivalence of group extensions from $S$ to $T$. Then the inverse equivalence of the inverse equivalence of $e$ equals $e$.
+\end{lemma}
+
+\begin{lemma}\label{splitadd}
+Let $G$ and $N$ be additive groups. Let $S$ be an additive group extension of $G$ by $N$ and let $s$ be a splitting of $S$. Let $u$ be an element of the middle additive group of $S$ and let $x\in G$. If $u$ is the lift of $x$ under the splitting $s$, then the projection of $u$ to the quotient group equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{equivadd}
+Let $G$ and $N$ be additive groups. Let $S$ be an additive group extension of $G$ by $N$. Let $T$ be an additive group extension of $G$ by $N$. Let $e$ be an equivalence of additive group extensions from $S$ to $T$. Then the inverse equivalence of the inverse equivalence of $e$ equals $e$.
+\end{lemma}
+
+\section{Generators and subgroups}
+
+\begin{lemma}\label{free}
+Let $G$ be a free group. Let $i,j$ be indices of the chosen free group basis of $G$. If the chosen free generator at $i$ equals the chosen free generator at $j$, then $i=j$.
+\end{lemma}
+
+\begin{lemma}\label{freeadd}
+Let $G$ be a free additive group. Let $i,j$ be indices of the chosen free additive group basis of $G$. If the chosen free generator at $i$ equals the chosen free generator at $j$, then $i=j$.
+\end{lemma}
+
+\begin{lemma}\label{finiteindex}
+Let $G$ be an additive group and let $N$ be a finite-index normal additive subgroup of $G$. Let $x,y\in G$. If $x\in N$ and $y\in N$, then $x-y\in N$.
+\end{lemma}
+
+\section{Reduced words}
+
+\begin{lemma}\label{normal}
+Let $M$ be a monoid and let $I$ be a set. Let $x$ be an element of the free product of copies of $M$ indexed by $I$. Let $w$ be a reduced word in the free product of copies of $M$ indexed by $I$. If $w$ is the reduced word of $x$, then the product of the letters of $w$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{brackets}
+Let $M$ be a monoid and let $I$ be a set. Let $u$ be a bracketed nonempty reduced word in the free product of copies of $M$ indexed by $I$. Then the underlying reduced word of $u$ is nonempty.
+\end{lemma}
+
+\section{Equivariance}
+
+\begin{lemma}\label{monoid}
+Let $G$ be a group and let $M$ be a distributively acted abelian group over $G$. Let $f$ be an action-preserving monoid endomorphism of $M$ over $G$. Let $a,b,x,y\in M$. If $x$ is the image of $a$ under the equivariant endomorphism $f$ and $y$ is the image of $b$ under the equivariant endomorphism $f$, then the image of $ab$ under the equivariant endomorphism $f$ equals $xy$.
+\end{lemma}
+
+\begin{lemma}\label{ring}
+Let $G$ be a group and let $R$ be a ring with a compatible action of $G$. Let $f$ be an action-preserving ring endomorphism of $R$ over $G$. Let $a,b,x,y\in R$. If $x$ is the image of $a$ under the equivariant endomorphism $f$ and $y$ is the image of $b$ under the equivariant endomorphism $f$, then the image of $a+b$ under the equivariant endomorphism $f$ equals $x+y$.
+\end{lemma}
+
+\end{document}

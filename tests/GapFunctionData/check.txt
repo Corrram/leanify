@@ -1,0 +1,6 @@
+tests/GapFunctionData/article.tex:8:115: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X,\ \forall t\in X\to \mathrm{Prop}\text{ with }(\forall a\in X,\ t(a)\Leftrightarrow \operatorname{ThroughFiber}(z)(s)(a)),\ t(s)
+tests/GapFunctionData/article.tex:12:212: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in X\to Y,\ \forall s\in X\to Y,\ \forall t\in \operatorname{PullbackPointOf}(Y)(X)\text{ with }\operatorname{PullbackLeftMap}(z)(t)\land \operatorname{PullbackRightMap}(s)(t),\ \forall a\in X,\ \forall b\in X,\ a=\operatorname{PointLeft}(t)\Rightarrow b=\operatorname{PointRight}(t)\Rightarrow z(a)=s(b)
+tests/GapFunctionData/article.tex:16:76: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{FinitaryOperationOf}(X)\text{ with }z=\operatorname{NullaryOperation}(y),\ \operatorname{FinitaryArity}(z)=0
+tests/GapFunctionData/article.tex: 0 definitions, 3 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

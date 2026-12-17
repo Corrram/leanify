@@ -1,0 +1,5 @@
+tests/GapUnblockJB105/article.tex:15:86: info: claim 0: \forall x\in \operatorname{JBPrescribedMapOf},\ \forall y\in \operatorname{JBRelativeMapOf}\text{ with }\operatorname{relativeMapIn}(x)(y),\ \operatorname{relativeClassIn}(x)(\operatorname{relativeClassMap}(y))
+tests/GapUnblockJB105/article.tex:19:96: info: claim 1: \forall x\in \operatorname{JBPrescribedMapOf},\ \forall y\in \operatorname{JBSimpHomotopyOf}\text{ with }\operatorname{simpHomotopyIn}(x)(y),\ \operatorname{relativeClassMap}(\operatorname{firstRelative}(y))=\operatorname{relativeClassMap}(\operatorname{lastRelative}(y))
+tests/GapUnblockJB105/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

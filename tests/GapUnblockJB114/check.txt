@@ -1,0 +1,5 @@
+tests/GapUnblockJB114/article.tex:15:59: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{weaklyOpen}(y),\ \operatorname{Open}(y)
+tests/GapUnblockJB114/article.tex:19:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(Y)\land \operatorname{NormedSpace}(\mathbb{R})(Y)\Rightarrow \forall z\in X\to Y\text{ with }\operatorname{compactLinear}(z),\ \operatorname{Continuous}(z)
+tests/GapUnblockJB114/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

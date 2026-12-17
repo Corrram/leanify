@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Universal arrows and density}
+
+\begin{lemma}\label{structured}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $P$ be a structured arrow of $F$. If $P$ is universal, then $P$ is without nonidentity endomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{costructured}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $P$ be a costructured arrow of $F$. If $P$ is universal, then $P$ is without nonidentity endomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{dense}
+Let $C$ and $D$ be categories, let $F,G\colon C\to D$ be functors and let $Y\in D$.
+If $F$ is dense at $Y$ and $F$ is naturally isomorphic to $G$, then $G$ is dense at $Y$.
+\end{lemma}
+
+\end{document}

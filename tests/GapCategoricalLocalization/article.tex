@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Objects and arrows of a localization}
+
+\begin{lemma}\label{object}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $A$ be an object of the localization at $W$. Then $A$ is in the image of the localization functor.
+\end{lemma}
+
+\begin{lemma}\label{vertex}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $V$ be a vertex of the localization quiver of $W$. Then the localized image of $V$ is in the image of the localization functor.
+\end{lemma}
+
+\begin{lemma}\label{invert}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $f$ be a localized morphism over $W$. If $f$ is represented by a denominator, then $f$ is invertible.
+\end{lemma}
+
+\begin{lemma}\label{represent}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$ with a left calculus of fractions.
+Let $f$ be a morphism of the category of left fractions of $W$. Then $f$ is represented by a left fraction.
+\end{lemma}
+
+\end{document}

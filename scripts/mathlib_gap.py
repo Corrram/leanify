@@ -417,8 +417,6 @@ READABLE |= {"MonoidAlgebra", "AddMonoidAlgebra", "HahnSeries", "Monoid.Coprod",
              "NumberField.mixedEmbedding.mixedSpace", "LaurentPolynomial", "Quaternion", "TrivSqZeroExt",
              "KaehlerDifferential", "Projectivization", "FreeAbelianGroup", "FreeAddGroup", "FreeCommRing"}
 for _d, _hs in {
-    # (a representation is the family `r_g` of its maps, as for `Representation`)
-    "family": "Rep TopRep",
     # (an infinite place of `K` is a map of `K` to the real numbers, an automorphism of a group is its map)
     "map": "NumberField.InfinitePlace MulAut AddAut AddMonoid.End",
     # (an algebraic integer is an element of `K`, a value of a valuation in `ℤᵐ⁰` an integer, the order)
@@ -666,6 +664,34 @@ DEVICES["map"] += " Topology.ContinuousMapGeneratedBy"
 # complex values, box-additive real functions and maps with extra properties.
 READABLE |= {"ModularForm", "CuspForm", "SlashInvariantForm", "WeakFEPair", "BoxIntegral.BoxAdditiveMap"}
 DEVICES["map"] += " PositiveLinearMap OmegaCompletePartialOrder.ContinuousHom"
+# JB20: complexes of abelian groups, homotopies, and gluing over commutative rings.
+READABLE |= {"HomotopyCategory.Plus", "CochainComplex.ConnectData", "HomologicalComplex.Hom",
+             "CochainComplex.HomComplex.CohomologyClass", "TopPair.HomologyPretheory",
+             "TopPair.Homotopy", "TopCat.Homotopy", "TopCat.Hom", "SSet.Homotopy",
+             "SemiSimplexCategory", "FreeSimplexQuiver", "LightDiagram'", "TopCat.GlueData",
+             "AlgebraicGeometry.PresheafedSpace.GlueData", "AlgebraicGeometry.SheafedSpace.GlueData",
+             "AlgebraicGeometry.LocallyRingedSpace.GlueData",
+             "AlgebraicGeometry.PresheafedSpace.Hom", "AlgebraicGeometry.LocallyRingedSpace.Hom"}
+# JB19: order topologies, generated spaces, paths, and maps.
+READABLE |= {"Topology.WithScott", "Topology.WithLawson", "Topology.WithLower",
+             "Topology.WithUpper", "Topology.WithGeneratedByTopology", "Specialization",
+             "WeakSpace", "LightDiagram", "Urysohns.CU", "TopologicalSpace.OpenNhdsOf",
+             "LoopSpace", "TopCat.Path", "ZerothHomotopy", "HomotopyGroup"}
+DEVICES["map"] += " ContinuousOpenMap ContinuousOrderHom CompactConvergenceCLM"
+# JB18: the affine Zariski, étale, affine étale and pro-étale sites,
+# atlases by open immersions of spectra, pullback triples and module sheaves.
+READABLE |= {"AlgebraicGeometry.AffineScheme", "AlgebraicGeometry.Scheme.AffineZariskiSite",
+             "AlgebraicGeometry.Scheme.Etale", "AlgebraicGeometry.Scheme.AffineEtale",
+             "AlgebraicGeometry.Scheme.ProEt", "AlgebraicGeometry.Scheme.AffineCover",
+             "AlgebraicGeometry.Scheme.AffineCover.I₀", "AlgebraicGeometry.Scheme.Pullback.Triplet",
+             "SheafOfModules.GeneratingSections", "SheafOfModules.Presentation",
+             "SheafOfModules.sections", "SheafOfModules.QuasicoherentData", "CommAlgCat.FiniteEtale"}
+# JB17: truncation, Segal structures, simplicial pairs and pointed simplices.
+READABLE |= {"SimplexCategory.Truncated", "SimplexCategory.Hom", "SSet.StrictSegal",
+             "SSet.Truncated.StrictSegal", "SSet.StrictSegalCore", "SSet.OneTruncation₂",
+             "SSet.HomotopyCategory", "SSet.PtSimplex", "SSet.PtSimplex.MulStruct",
+             "SSet.PtSimplex.RelStruct", "SSet.RelativeMorphism",
+             "SSet.RelativeMorphism.Homotopy", "SSet.RelativeMorphism.HomotopyClass"}
 # JB16: simplicial pairings with natural ranks, paths and composition
 # triangles, including their two-truncated versions.
 READABLE |= {"SSet.Subcomplex.N", "SSet.Subcomplex.Pairing", "SSet.Subcomplex.PairingCore",
@@ -756,6 +782,34 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JC: end (checkpoint 3)
+# Coequalizers in sets.
+READABLE |= {"Function.Coequalizer"}
+# Structure-preserving maps between Heyting algebras and their duals.
+DEVICES["map"] += " HeytingHom CoheytingHom BiheytingHom"
+# Closed intervals with their endpoints and ordered copies of pairs.
+READABLE |= {"NonemptyInterval", "Lex", "Colex"}
+# Equivalences of first-order languages.
+READABLE |= {"FirstOrder.Language.LEquiv"}
+# Degrees under many-one reductions.
+READABLE |= {"ManyOneDegree"}
+# Chains and bundled additive units.
+READABLE |= {"PartialOrder.NonemptyFiniteChains", "OmegaCompletePartialOrder.Chain", "AddUnits"}
+# Compatible topologies and uniform filters.
+READABLE |= {"GroupTopology", "AddGroupTopology", "RingTopology", "CauchyFilter"}
+# Fibers, pullback points and finitary operations.
+READABLE |= {"Function.Pullback", "Function.FromTypes", "Function.OfArity"}
+DEVICES["subset"] += " Function.Fiber"
+# Actions, representations and orbit sets.
+READABLE |= {"ContAction", "Action.V", "Action.Hom", "Representation.asModule", "Rep", "TopRep", "Rep.Hom", "TopRep.Hom", "TopRep.V", "Subrepresentation", "ContRepresentation.Equiv", "ConjClasses", "AddConjClasses", "AddAction.orbitRel.Quotient", "DomMulAct"}
+DEVICES["map"] += " Monoid.End"
+# Graded localizations and completions.
+READABLE |= {"HomogeneousLocalization", "HomogeneousLocalization.AtPrime", "HomogeneousLocalization.Away", "HomogeneousLocalization.NumDenSameDeg", "ValuativeRel.ValueGroupWithZero", "IsDedekindDomain.HeightOneSpectrum.adicCompletion", "AbsoluteValue.IsAdmissible", "AbsoluteValue.Completion", "Valuation.Completion", "AdicCompletion.AdicCauchySequence", "Polynomial.MonicDegreeEq", "StandardEtalePresentation"}
+# Group extensions, free products and actions.
+READABLE |= {"GroupExtension", "GroupExtension.Equiv", "GroupExtension.Splitting", "AddGroupExtension", "AddGroupExtension.Equiv", "AddGroupExtension.Splitting", "IsFreeGroup.Generators", "IsFreeAddGroup.Generators", "Monoid.CoprodI", "Monoid.CoprodI.Word", "Monoid.CoprodI.NeWord", "MulSemiringActionHom", "MulDistribMulActionHom"}
+DEVICES["subset"] += " FiniteIndexNormalAddSubgroup"
+# Coordinates, forms and algebra actions.
+READABLE |= {"WeierstrassCurve.Jacobian.Point", "WeierstrassCurve.Projective.Point", "CartanMatrix.Generators", "WithConv", "Module.AEval", "QuaternionAlgebra.Basis", "MulAlgebraNorm", "QuadraticModuleCat", "Algebra.H1Cotangent"}
+DEVICES["map"] += " LinearMap.BilinForm.Isometry LinearMap.BilinForm.IsometryEquiv"
 # Boundary sets of compositions and Dyck steps.
 READABLE |= {"CompositionAsSet", "DyckStep"}
 # Algebra extensions, generators and homomorphisms.
@@ -916,6 +970,38 @@ READABLE |= {"CategoryTheory.LeftExactFunctor", "CategoryTheory.RightExactFuncto
              "CategoryTheory.LaxMonoidalFunctor", "CategoryTheory.LaxBraidedFunctor",
              "CategoryTheory.StrictlyUnitaryLaxFunctor", "CategoryTheory.StrictlyUnitaryPseudofunctor",
              "CategoryTheory.SubmonoidFunctor"}
+# Elements of limits and colimits of set-valued diagrams, bundled factorizations and diagonal fillers.
+READABLE |= {"CategoryTheory.Limits.limit", "CategoryTheory.Limits.colimit",
+             "CategoryTheory.Limits.ImageFactorisation", "CategoryTheory.Limits.StrongEpiMonoFactorisation",
+             "CategoryTheory.CommSq.LiftStruct"}
+DEVICES["universal mono factorization"] = "CategoryTheory.Limits.IsImage"
+DEVICES["limit or colimit of shape"] = "CategoryTheory.ObjectProperty.LimitOfShape CategoryTheory.ObjectProperty.ColimitOfShape"
+# Shifted morphisms, differential objects and coherent families indexed by the integers.
+READABLE |= {"CategoryTheory.SingleFunctors", "CategoryTheory.SingleFunctors.Hom",
+             "CategoryTheory.ShiftedHom", "CategoryTheory.DifferentialObject",
+             "CategoryTheory.DifferentialObject.Hom", "CategoryTheory.Functor.ShiftSequence"}
+DEVICES["graded differential object"] = "CategoryTheory.GradedObjectWithShift"
+# Enrichment over a monoidal base and constructions for parametrized functors.
+READABLE |= {"CategoryTheory.EnrichedCat", "CategoryTheory.EnrichedFunctor",
+             "CategoryTheory.EnrichedNatTrans", "CategoryTheory.ForgetEnrichment",
+             "CategoryTheory.Functor.PushoutObjObj", "CategoryTheory.Functor.PullbackObjObj",
+             "CategoryTheory.ParametrizedAdjunction", "CategoryTheory.Functor.HomObj"}
+# Categorical presentations and universal properties.
+READABLE |= {"CategoryTheory.Limits.LimitPresentation", "CategoryTheory.Limits.ColimitPresentation",
+             "CategoryTheory.EffectiveEpiFamilyStruct", "CategoryTheory.Ind",
+             "CategoryTheory.Limits.IndObjectPresentation", "CategoryTheory.Limits.IndObjectPresentation.I",
+             "CategoryTheory.IndParallelPairPresentation"}
+DEVICES["universal structured or costructured arrow"] = "CategoryTheory.StructuredArrow.IsUniversal CategoryTheory.CostructuredArrow.IsUniversal"
+DEVICES["dense at an object"] = "CategoryTheory.Functor.DenseAt"
+# Categorical localization and common denominators.
+READABLE |= {"CategoryTheory.MorphismProperty.LeftFraction", "CategoryTheory.MorphismProperty.RightFraction",
+             "CategoryTheory.MorphismProperty.LeftFraction₂", "CategoryTheory.MorphismProperty.LeftFraction₃",
+             "CategoryTheory.MorphismProperty.RightFraction₂", "CategoryTheory.MorphismProperty.Localization",
+             "CategoryTheory.Localization.SmallHom", "CategoryTheory.Localization.Construction.LocQuiver",
+             "CategoryTheory.MorphismProperty.LeftFraction.Localization",
+             "CategoryTheory.MorphismProperty.LeftFraction.Localization.Hom"}
+DEVICES["strict universality with a fixed target"] = "CategoryTheory.Localization.StrictUniversalPropertyFixedTarget"
+DEVICES["functor inverting a class of morphisms"] = "CategoryTheory.MorphismProperty.FunctorsInverting"
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

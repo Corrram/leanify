@@ -1,0 +1,7 @@
+tests/GapCompatibleData/article.tex:8:68: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{CompatibleGroupTopology}(X),\ \forall z\in \operatorname{CompatibleGroupTopology}(X),\ \operatorname{CompatibleGroupTopologyMeet}(y)(z)=\operatorname{CompatibleGroupTopologyMeet}(z)(y)
+tests/GapCompatibleData/article.tex:12:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall y\in \operatorname{CompatibleAddGroupTopology}(X),\ \forall z\in \operatorname{CompatibleAddGroupTopology}(X),\ \operatorname{CompatibleAddGroupTopologyMeet}(y)(z)=\operatorname{CompatibleAddGroupTopologyMeet}(z)(y)
+tests/GapCompatibleData/article.tex:16:66: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{CompatibleRingTopology}(X),\ \forall z\in \operatorname{CompatibleRingTopology}(X),\ \operatorname{CompatibleRingTopologyMeet}(y)(z)=\operatorname{CompatibleRingTopologyMeet}(z)(y)
+tests/GapCompatibleData/article.tex:20:139: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{UniformSpace}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in \operatorname{UniformCauchyFilter}(X)\text{ with }s=\operatorname{PointCauchyFilter}(y),\ s=\operatorname{PointCauchyFilter}(z)\Rightarrow y=z
+tests/GapCompatibleData/article.tex: 0 definitions, 4 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

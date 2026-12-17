@@ -1,0 +1,7 @@
+tests/GapCategoricalLocalization/article.tex:11:50: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{ArrowsOf}(X)\to \mathrm{Prop},\ \forall z\in \operatorname{JFLocObjectOf}(X)\text{ with }\operatorname{LocObjectFor}(y)(z),\ \operatorname{LocImage}(z)
+tests/GapCategoricalLocalization/article.tex:16:56: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{ArrowsOf}(X)\to \mathrm{Prop},\ \forall z\in \operatorname{JFLocVertexOf}(X)\text{ with }\operatorname{LocVertexFor}(y)(z),\ \operatorname{LocImage}(\operatorname{LocVertexImage}(z))
+tests/GapCategoricalLocalization/article.tex:21:43: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{ArrowsOf}(X)\to \mathrm{Prop},\ \forall z\in \operatorname{JFLocHomOf}(X)\text{ with }\operatorname{LocHomFor}(y)(z),\ \operatorname{LocHomDen}(z)\Rightarrow \operatorname{LocHomIso}(z)
+tests/GapCategoricalLocalization/article.tex:26:65: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{ArrowsOf}(X)\to \mathrm{Prop}\text{ with }\operatorname{HasLeftCalculusOfFractions}(y),\ \forall z\in \operatorname{JFLocLCHomOf}(X)\text{ with }\operatorname{LocLCHomFor}(y)(z),\ \operatorname{LocLCRepresented}(z)
+tests/GapCategoricalLocalization/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

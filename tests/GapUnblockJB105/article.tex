@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 17, batch JB17)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplicial extensions}
+
+\begin{lemma}\label{relative}
+Let $p$ be a prescribed simplicial map and let $f$ be a simplicial extension of $p$. Then the relative class of $f$ is a relative homotopy class over $p$.
+\end{lemma}
+
+\begin{lemma}\label{homotopy}
+Let $p$ be a prescribed simplicial map and let $H$ be a relative simplicial homotopy over $p$. Then the relative class of the initial extension of $H$ equals the relative class of the final extension of $H$.
+\end{lemma}
+
+\end{document}

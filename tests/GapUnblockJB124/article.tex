@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 20, batch JB20)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Morphisms of spaces}
+
+\begin{lemma}\label{continuous}
+Let $f$ be an arrow of the category of topological spaces. Then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{base}
+Let $f$ be a morphism of presheafed spaces over the category of commutative rings. Then the underlying topological arrow of $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{local}
+Let $f$ be a morphism of locally ringed spaces. Then the underlying topological arrow of the underlying presheaf morphism of $f$ is continuous.
+\end{lemma}
+
+\end{document}
