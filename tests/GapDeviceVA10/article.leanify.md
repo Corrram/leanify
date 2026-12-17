@@ -1,6 +1,6 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.14.0 for the article with pin `fnv1a64:3087131d070f9615`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.15.0 for the article with pin `fnv1a64:3087131d070f9615`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
@@ -28,3 +28,11 @@ Written by Leanify 0.14.0 for the article with pin `fnv1a64:3087131d070f9615`, e
 ## Sentences of results and proofs that are not read
 
 None.
+
+## Hypotheses that are in no claim
+
+A result says them of an object that none of its claims uses. The claims are read without them.
+
+- lemma `residue`: what it says of $g$ (claim 0)
+- lemma `fromspec`: what it says of $f$ (claim 1)
+- lemma `stalkmap`: what it says of $g$ (claim 3)

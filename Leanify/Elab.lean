@@ -87,6 +87,12 @@ structure Claim where
   result and of the sentence; an empty one: a variable without a letter of the article). For
   the Lean statement, which names its variables by them; they say nothing about the claim. -/
   vars : List Codes := []
+  /-- Of a claim of a result: what the result says of objects that the claim does not use, and of
+  which the claim has nothing (`Let $z\in\mathbb{R}$ with $z^2<0$.` before `Then $1=1$.`): the
+  letters, with the sentence of a hypothesis (`0`: the sentence that binds the letter; `n + 1`:
+  the sentence `n`). `none`: not known. For the findings only (`Doc.unusedHyps`); it says nothing
+  about the claim. -/
+  without : Option (List (Nat × List Codes)) := none
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 structure Err where

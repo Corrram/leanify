@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapQuiverJC2",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapQuiverJC2.Proofs",
  "definitions": [],
  "claims":

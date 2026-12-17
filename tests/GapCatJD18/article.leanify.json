@@ -185,7 +185,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapCatJD18",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapCatJD18.Proofs",
  "definitions": [],
  "claims":

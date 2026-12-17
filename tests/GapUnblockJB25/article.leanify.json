@@ -419,7 +419,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapUnblockJB25",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapUnblockJB25.Proofs",
  "definitions": [],
  "claims":

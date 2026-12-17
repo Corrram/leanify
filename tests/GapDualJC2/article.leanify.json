@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDualJC2",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapDualJC2.Proofs",
  "definitions": [],
  "claims":

@@ -19,7 +19,7 @@ tests/GapCatJD21/article.tex 745 7168
 tests/GapCatJD36/article.tex 258 7405
 tests/GapCatJD41/article.tex 927 5134
 tests/GapCatOZ8/article.tex 538 3500
-tests/GapCatU8/article.tex 47 2341
+tests/GapCatU8/article.tex 55 2359
 tests/GapCatVZ9/article.tex 456 3113
 tests/GapCuratedQT2/article.tex 813 6531
 tests/GapCuratedQT8/article.tex 539 3811
@@ -42,6 +42,7 @@ tests/GapMatrices/article.tex 190 3189
 tests/GapMatroidJC1/article.tex 398 4510
 tests/GapMeasures2/article.tex 546 3974
 tests/GapMiscMP1/article.tex 378 5102
+tests/GapModules3/article.tex 1124 10240
 tests/GapMonMO1/article.tex 113 3422
 tests/GapOrder/article.tex 974 7816
 tests/GapOrder3/article.tex 399 3464
@@ -90,6 +91,8 @@ tests/GapUnblockJB4/article.tex 667 4028
 tests/GapUnblockQA8/article.tex 118 4081
 tests/Graphs/article.tex 86 1450
 tests/JoinCategories/article.tex 195 4871
+tests/ModuleAdjectives/article.tex 62 2858
 tests/NamedCategories/article.tex 275 6929
-tests/Scopes/article.tex 49 1174
+tests/ObjectPhrases/article.tex 84 3769
+tests/Scopes/article.tex 62 1253
 tests/VerbPhrases/article.tex 897 6613

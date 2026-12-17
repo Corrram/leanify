@@ -315,7 +315,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapHyperJC1",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapHyperJC1.Proofs",
  "definitions":
  [{"wellDefined": "True",

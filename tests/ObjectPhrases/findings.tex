@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% A category named after `in` that is not the one of the ends, and what a result says of an object that none of
+% its claims uses.
+
+\begin{lemma}\label{other}
+Let $C$ and $D$ be categories, let $X$ be an object of $C$ and let $f\colon X\to X$ be a morphism in $D$. Then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{nocategory}
+Let $R$ be a ring and let $X$ be an object of $R$. Then $X=X$.
+\end{lemma}
+
+\begin{lemma}\label{square}
+Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=1$.
+\end{lemma}
+
+\begin{lemma}\label{bijective}
+Let $G$ be a group, let $g\in G$ and let $f\colon G\to G$ be a map. Suppose that $f$ is bijective. Then $gg^{-1}=1$.
+\end{lemma}
+
+% (nothing is lost with a letter whose condition some number always meets)
+\begin{lemma}\label{number}
+Let $m$ and $n$ be integers with $n\ge2$. Then $m+1>m$.
+\end{lemma}
+
+% (used by the second claim)
+\begin{lemma}\label{second}
+Let $G$ be a group, let $g\in G$ and let $f\colon G\to G$ be a map. Suppose that $f$ is bijective. Then $gg^{-1}=1$. Moreover, $f$ is injective.
+\end{lemma}
+
+\end{document}

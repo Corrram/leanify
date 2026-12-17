@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLowerJC2",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapLowerJC2.Proofs",
  "definitions": [],
  "claims":

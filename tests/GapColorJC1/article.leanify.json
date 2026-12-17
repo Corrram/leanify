@@ -406,7 +406,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapColorJC1",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapColorJC1.Proofs",
  "definitions": [],
  "claims":

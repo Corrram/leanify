@@ -27,6 +27,7 @@ loads): a finding in such a file is reported at that file and line.
 | a proof with sentences that are not read (prose, or a construction of proofs the grammar does not have), of a result whose statement is read: `the proof of thm:bound is not read completely (Leanify cannot read 1 of its 4 sentences): thm:bound can be checked, but it is not derived from this proof` | info |
 | with `--claims`: every definition and the formal reading of every claim, and for a claim that follows a sentence of its result or proof which is not read: `claim 4 follows a sentence that Leanify does not read (line 33): its reading has the hypotheses of the sentences that are read, and may lack one or keep one that has ended`. The summary counts these claims | info |
 | with `--defined`: also what each claim and definition needs in order to be meaningful (`claim 4 is meaningful if: …`, `y is well defined if: \forall x\in\mathbb{R}\text{ with }\neg(x=0),\ \neg(x=0)`): nonzero denominators, arguments inside the domains of the functions they are given to, integrable integrands. These are the statements `meaningfulK` and `wellDefinedI` of the Lean files | info |
+| what a result says of an object that none of its claims uses: `no claim of the result uses $z$: the condition on $z$ is in no claim, and the claims are made without it`. `Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=1$.` is the claim `1=1`: it is stronger than the sentence, and may have no proof. Not reported: a condition that some object always meets (`an integer $n\ge2$`), and a result with sentences that are not read. The report `article.leanify.md` lists them too (`Hypotheses that are in no claim`) | warning |
 | with `--prose`: every sentence of a proof, a remark, an example or a conjecture without a reading, a proof sentence whose construction is not supported, and every definition of the running text without a reading | info |
 
 An undefined symbol is reported once. If the sentence that defines it was not
@@ -531,7 +532,7 @@ python .lake/packages/leanify/scripts/leanify_status.py ARTICLE.tex [--all] [--l
 Where the article stands, in the words of its author, not of Lean:
 
 ```
-article.tex: read by Leanify 0.14.0
+article.tex: read by Leanify 0.15.0
 
 What Leanify reads
   50 sentences: 10 read as mathematics, 0 with a finding, 40 running text

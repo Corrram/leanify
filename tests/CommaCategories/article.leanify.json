@@ -211,7 +211,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "CommaCategories",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "CommaCategories.Proofs",
  "definitions": [],
  "claims":

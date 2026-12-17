@@ -224,7 +224,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapSortQC2",
- "leanify": "0.14.0",
+ "leanify": "0.15.0",
  "justifications": "GapSortQC2.Proofs",
  "definitions":
  [{"wellDefined": "True",
