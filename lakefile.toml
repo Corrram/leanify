@@ -5931,3 +5931,168 @@ globs = ["GapReaderRE1.+"]
 name = "StatementShapes"
 srcDir = "tests"
 globs = ["StatementShapes.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Free functors and their adjunctions.
+name = "GapSortJF48"
+srcDir = "tests"
+globs = ["GapSortJF48.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Change of rings and local cohomology as functors (1).
+name = "GapSortJF49"
+srcDir = "tests"
+globs = ["GapSortJF49.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Change of rings and local cohomology as functors (2).
+name = "GapSortJF50"
+srcDir = "tests"
+globs = ["GapSortJF50.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Sieves and presieves on an object.
+name = "GapSortJF51"
+srcDir = "tests"
+globs = ["GapSortJF51.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Sieves, functors and topologies (1).
+name = "GapSortJF52"
+srcDir = "tests"
+globs = ["GapSortJF52.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Sieves, functors and topologies (2).
+name = "GapSortJF53"
+srcDir = "tests"
+globs = ["GapSortJF53.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Open subschemes and quasi-coherent ideal sheaves.
+name = "GapSortJF54"
+srcDir = "tests"
+globs = ["GapSortJF54.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Closed subschemes of ideal sheaves.
+name = "GapSortJF55"
+srcDir = "tests"
+globs = ["GapSortJF55.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Sections over open subschemes and restrictions of morphisms.
+name = "GapSortJF56"
+srcDir = "tests"
+globs = ["GapSortJF56.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Supports of ideal sheaves, smooth and quasi-finite loci.
+name = "GapSortJF57"
+srcDir = "tests"
+globs = ["GapSortJF57.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Sheaves of modules on schemes.
+name = "GapSortJF58"
+srcDir = "tests"
+globs = ["GapSortJF58.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Constant sheaves and global sections.
+name = "GapSortJF59"
+srcDir = "tests"
+globs = ["GapSortJF59.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Stalks at the points of a site.
+name = "GapSortJF60"
+srcDir = "tests"
+globs = ["GapSortJF60.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Sinks.
+name = "GapSortJF61"
+srcDir = "tests"
+globs = ["GapSortJF61.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Conservative sets of points.
+name = "GapSortJF62"
+srcDir = "tests"
+globs = ["GapSortJF62.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Kernels, images and biproducts of modules.
+name = "GapSortJF63"
+srcDir = "tests"
+globs = ["GapSortJF63.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Free functors and their adjunctions (2).
+name = "GapSortJF64"
+srcDir = "tests"
+globs = ["GapSortJF64.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Free functors and their adjunctions (3).
+name = "GapSortJF65"
+srcDir = "tests"
+globs = ["GapSortJF65.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Free functors and their adjunctions (4).
+name = "GapSortJF66"
+srcDir = "tests"
+globs = ["GapSortJF66.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Free functors and their adjunctions (5).
+name = "GapSortJF67"
+srcDir = "tests"
+globs = ["GapSortJF67.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Free functors and their adjunctions (6).
+name = "GapSortJF68"
+srcDir = "tests"
+globs = ["GapSortJF68.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Free functors and their adjunctions (7).
+name = "GapSortJF69"
+srcDir = "tests"
+globs = ["GapSortJF69.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Change of rings and local cohomology as functors (3).
+name = "GapSortJF70"
+srcDir = "tests"
+globs = ["GapSortJF70.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Change of rings and local cohomology as functors (4).
+name = "GapSortJF71"
+srcDir = "tests"
+globs = ["GapSortJF71.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Free functors and their adjunctions (8).
+name = "GapSortJF72"
+srcDir = "tests"
+globs = ["GapSortJF72.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Forgetful functors of modules and algebras.
+name = "GapSortJF73"
+srcDir = "tests"
+globs = ["GapSortJF73.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Functors, sieves and schemes, batch JF: Modules and semimodules.
+name = "GapSortJF74"
+srcDir = "tests"
+globs = ["GapSortJF74.+"]
+
+# (end of segment A)
+# «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers

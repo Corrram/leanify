@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Change of rings and local cohomology as functors (2).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Change of rings and local cohomology as functors (2)}
+
+\begin{lemma}\label{localcohomology}
+Let $R$ be a commutative ring. Let $I$ be an ideal of $R$. Let $J$ be an ideal of $R$. Let $n$ be a nonnegative integer. Let $F$ be a functor from the category of modules over $R$ to the category of modules over $R$. Let $G$ be a functor from the category of modules over $R$ to the category of modules over $R$. Suppose that $R$ is noetherian. If the radical of $I$ equals the radical of $J$, $F$ is the local cohomology functor in degree $n$ with support in $I$ and $G$ is the local cohomology functor in degree $n$ with support in $J$, then $F$ is naturally isomorphic to $G$.
+\end{lemma}
+
+\end{document}

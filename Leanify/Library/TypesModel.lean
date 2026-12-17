@@ -633,6 +633,31 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Algebra.Category.MonCat.Adjunctions
+import Mathlib.Algebra.Category.Grp.Adjunctions
+import Mathlib.Algebra.Category.Ring.Adjunctions
+import Mathlib.Topology.Category.TopCat.Adjunctions
+import Mathlib.Algebra.Homology.LocalCohomology
+import Mathlib.CategoryTheory.Sites.Sieves.Basic
+import Mathlib.CategoryTheory.Sites.Sieves.Functoriality
+import Mathlib.CategoryTheory.Sites.Sieves.Presieve
+import Mathlib.AlgebraicGeometry.AffineScheme
+import Mathlib.AlgebraicGeometry.Restrict
+import Mathlib.AlgebraicGeometry.IdealSheaf.Basic
+import Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme
+import Mathlib.AlgebraicGeometry.IdealSheaf.Functorial
+import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
+import Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact
+import Mathlib.AlgebraicGeometry.ZariskisMainTheorem
+import Mathlib.AlgebraicGeometry.Modules.Tilde
+import Mathlib.AlgebraicGeometry.Modules.Sheaf
+import Mathlib.CategoryTheory.Sites.ConstantSheaf
+import Mathlib.CategoryTheory.Sites.Point.Basic
+import Mathlib.CategoryTheory.Sites.Point.Skyscraper
+import Mathlib.Algebra.Category.ModuleCat.Kernels
+import Mathlib.Algebra.Category.ModuleCat.Images
+import Mathlib.Algebra.Category.ModuleCat.Biproducts
+import Mathlib.Algebra.Category.Grp.Images
 import Mathlib.Topology.Category.DeltaGenerated
 import Mathlib.Topology.Category.Locale
 import Mathlib.Topology.Order.Category.FrameAdjunction
@@ -12440,9 +12465,9 @@ abbrev JFPreLocallyInjectiveOf {O A C : Type} [Leanify.Types.SmallCategory O] [L
 abbrev JFPreLocallySurjectiveOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory A] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.Presheaf.IsLocallySurjective J (JFPreMap C f)
 abbrev JFSheafifyDomOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
 open Classical in
-noncomputable abbrev JFSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : UFunctorOf O A := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.Functor.comp (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.sheafify J (JFPre C F)) else F
+noncomputable abbrev JFSheafifyOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : UFunctorOf O A := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.Functor.comp (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.sheafify J (JFPre C F)) else F
 open Classical in
-noncomputable abbrev JFToSheafifyOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : F ⟶ JFSheafifyOf F J := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.eqToHom (by rw [JFPre, ← CategoryTheory.Functor.assoc, h.1.2]; rfl) ≫ CategoryTheory.Functor.whiskerLeft (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.toSheafify J (JFPre C F)) ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) else CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h])
+noncomputable abbrev JFToSheafifyOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) (J : LZGrothendieckTopologyOf C) : F ⟶ JFSheafifyOf F J := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.eqToHom (by rw [JFPre, ← CategoryTheory.Functor.assoc, h.1.2]; rfl) ≫ CategoryTheory.Functor.whiskerLeft (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.toSheafify J (JFPre C F)) ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) else CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h])
 /-- JF: a category `O` that is the category of the open subsets of a topological space `X` (Mathlib `TopologicalSpace.Opens X`
 with its order as morphisms), given by functors to and from it that are inverse to each other. -/
 class JFOpensCategoryOf (X : Type) [TopologicalSpace X] (O : Type) [Leanify.Types.SmallCategory O] where
@@ -13500,7 +13525,7 @@ abbrev JFOneHypercoverDenseOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Lean
 abbrev JFPresheafSeparatedOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.SmallConcreteCategory A] [Leanify.Types.UOppositeOf C O] (J : LZGrothendieckTopologyOf C) (F : UFunctorOf O A) : Prop := CategoryTheory.Presheaf.IsSeparated J (JFPre C F)
 abbrev JFSheafifyMapDomOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (_f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : Prop := CategoryTheory.HasWeakSheafify J A
 open Classical in
-noncomputable abbrev JFSheafifyMapOf {O A C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : JFSheafifyOf F J ⟶ JFSheafifyOf G J := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) ≫ CategoryTheory.Functor.whiskerLeft (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.sheafifyMap J (JFPreMap C f)) ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) else CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h]) ≫ f ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h])
+noncomputable abbrev JFSheafifyMapOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (J : LZGrothendieckTopologyOf C) : JFSheafifyOf F J ⟶ JFSheafifyOf G J := if h : UIsOppositeOf O C ∧ CategoryTheory.HasWeakSheafify J A then haveI := h.2; CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) ≫ CategoryTheory.Functor.whiskerLeft (UOppositeOf.toOp (C := C) (O := O)) (CategoryTheory.sheafifyMap J (JFPreMap C f)) ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_left h]) else CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h]) ≫ f ≫ CategoryTheory.eqToHom (by simp only [JFSheafifyOf, dite_eq_right h])
 open Classical in
 noncomputable abbrev JFFinestTopologyOf {E C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.TypeFamilyOf C E] [VDPresheafFamilyOf C E] (_s : Set E) : LZGrothendieckTopologyOf C := CategoryTheory.Sheaf.finestTopologySingle (VDPre C E)
 abbrev JFSetsSeparatedOf {E C : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.TypeFamilyOf C E] [VDPresheafFamilyOf C E] (J : LZGrothendieckTopologyOf C) (_s : Set E) : Prop := CategoryTheory.Presieve.IsSeparated J (VDPre C E)
@@ -15823,6 +15848,282 @@ noncomputable abbrev JBDerivationPushOf {M N : Type} (D : (M → ℝ) → ℝ) (
 abbrev JBSmoothMapOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f : X → Y) : Prop := ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f
 /-- of a real function `f` on a real normed space: it has continuous derivatives of every order (Mathlib `ContDiff ℝ ∞ f`) -/
 abbrev JBSmoothRealMapOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (f : X → ℝ) : Prop := ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f
+section JF4
+open scoped CategoryTheory
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFFreeMonFunctorOf (_s : Set JFSetCatOf) (_t : Set JFMonCatOf) : UFunctorOf JFSetCatOf JFMonCatOf := (MonCat.free.{0} : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFFreeAddCommMonFunctorOf (_s : Set JFSetCatOf) (_t : Set JFAddCommMonCatOf) : UFunctorOf JFSetCatOf JFAddCommMonCatOf := (AddCommMonCat.free.{0} : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFFreeGrpFunctorOf (_s : Set JFSetCatOf) (_t : Set LZGrpCatOf) : UFunctorOf JFSetCatOf LZGrpCatOf := (GrpCat.free.{0} : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFFreeAbFunctorOf (_s : Set JFSetCatOf) (_t : Set LZAddCommGrpCatOf) : UFunctorOf JFSetCatOf LZAddCommGrpCatOf := (AddCommGrpCat.free.{0} : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFFreeCommRingFunctorOf (_s : Set JFSetCatOf) (_t : Set LZCommRingCatOf) : UFunctorOf JFSetCatOf LZCommRingCatOf := (CommRingCat.free.{0} : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFFreeModFunctorOf {R : Type} [Ring R] (_s : Set JFSetCatOf) (_t : Set (JFModuleCatOf R)) : UFunctorOf JFSetCatOf (JFModuleCatOf R) := (ModuleCat.free.{0} R : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFFreeAlgFunctorOf {R : Type} [CommRing R] (_s : Set JFSetCatOf) (_t : Set (JFAlgCatOf R)) : UFunctorOf JFSetCatOf (JFAlgCatOf R) := (AlgCat.free.{0} R : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFForgetModSetOf {R : Type} [Ring R] (_s : Set (JFModuleCatOf R)) (_t : Set JFSetCatOf) : UFunctorOf (JFModuleCatOf R) JFSetCatOf := (CategoryTheory.forget (ModuleCat.{0} R) : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFForgetModAbOf {R : Type} [Ring R] (_s : Set (JFModuleCatOf R)) (_t : Set LZAddCommGrpCatOf) : UFunctorOf (JFModuleCatOf R) LZAddCommGrpCatOf := (CategoryTheory.forget₂ (ModuleCat.{0} R) AddCommGrpCat.{0} : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFForgetAlgSetOf {R : Type} [CommRing R] (_s : Set (JFAlgCatOf R)) (_t : Set JFSetCatOf) : UFunctorOf (JFAlgCatOf R) JFSetCatOf := (CategoryTheory.forget (AlgCat.{0} R) : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFForgetAlgModOf {R : Type} [CommRing R] (_s : Set (JFAlgCatOf R)) (_t : Set (JFModuleCatOf R)) : UFunctorOf (JFAlgCatOf R) (JFModuleCatOf R) := (CategoryTheory.forget₂ (AlgCat.{0} R) (ModuleCat.{0} R) : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFForgetAlgRingOf {R : Type} [CommRing R] (_s : Set (JFAlgCatOf R)) (_t : Set LZRingCatOf) : UFunctorOf (JFAlgCatOf R) LZRingCatOf := (CategoryTheory.forget₂ (AlgCat.{0} R) RingCat.{0} : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFForgetSchTopOf (_s : Set LZSchemeOf) (_t : Set LZTopCatOf) : UFunctorOf LZSchemeOf LZTopCatOf := (AlgebraicGeometry.Scheme.forgetToTop.{0} : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFForgetMonSemigrpOf (_s : Set JFMonCatOf) (_t : Set JFSemigrpOf) : UFunctorOf JFMonCatOf JFSemigrpOf := (CategoryTheory.forget₂ MonCat.{0} Semigrp.{0} : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFModSemimodFunctorOf {R : Type} [Ring R] (_s : Set (JFModuleCatOf R)) (_t : Set (JFSemimoduleCatOf R)) : UFunctorOf (JFModuleCatOf R) (JFSemimoduleCatOf R) := (ModuleCat.equivalenceSemimoduleCat.{0}.functor : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFUnitsMonFunctorOf (_s : Set JFMonCatOf) (_t : Set LZGrpCatOf) : UFunctorOf JFMonCatOf LZGrpCatOf := (MonCat.units.{0} : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFUnitsCommMonFunctorOf (_s : Set JFCommMonCatOf) (_t : Set JFCommGrpCatOf) : UFunctorOf JFCommMonCatOf JFCommGrpCatOf := (CommMonCat.units.{0} : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFAbelianizeFunctorOf (_s : Set LZGrpCatOf) (_t : Set JFCommGrpCatOf) : UFunctorOf LZGrpCatOf JFCommGrpCatOf := (GrpCat.abelianize.{0} : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFDiscreteFunctorOf (_s : Set JFSetCatOf) (_t : Set LZTopCatOf) : UFunctorOf JFSetCatOf LZTopCatOf := (TopCat.discrete.{0} : CategoryTheory.Functor _ _)
+unseal JFSetCatOf in
+open Classical in
+noncomputable abbrev JFIndiscreteFunctorOf (_s : Set JFSetCatOf) (_t : Set LZTopCatOf) : UFunctorOf JFSetCatOf LZTopCatOf := (TopCat.trivial.{0} : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFAdjoinOneFunctorOf (_s : Set JFSemigrpOf) (_t : Set JFMonCatOf) : UFunctorOf JFSemigrpOf JFMonCatOf := (MonCat.adjoinOne.{0} : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFTensorAlgFunctorOf {R : Type} [CommRing R] (_s : Set (JFModuleCatOf R)) (_t : Set (JFAlgCatOf R)) : UFunctorOf (JFModuleCatOf R) (JFAlgCatOf R) := (AlgCat.tensorAlgebra.{0} R : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFRestrictFunOf {R S : Type} [Ring R] [Ring S] (f : R → S) : UFunctorOf (JFModuleCatOf S) (JFModuleCatOf R) := JFRestrictFunctor f
+open Classical in
+noncomputable abbrev JFExtendFunOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : UFunctorOf (JFModuleCatOf R) (JFModuleCatOf S) := JFExtendFunctor f
+open Classical in
+noncomputable abbrev JFCoextendFunOf {R S : Type} [Ring R] [Ring S] (f : R → S) : UFunctorOf (JFModuleCatOf R) (JFModuleCatOf S) := JFCoextendFunctor f
+open Classical in
+noncomputable abbrev JFAlgRestrictFunOf {R S : Type} [CommRing R] [CommRing S] (f : R → S) : UFunctorOf (JFAlgCatOf S) (JFAlgCatOf R) := JFAlgRestrictFunctor f
+abbrev JFIsIdealSetOf {R : Type} [CommRing R] (I : Set R) : Prop := ∃ J : Ideal R, (J : Set R) = I
+open Classical in
+noncomputable abbrev JFLocalCohomologyFunOf {R : Type} [CommRing R] (n : ℝ) (I : Set R) : UFunctorOf (JFModuleCatOf R) (JFModuleCatOf R) := if h : ∃ J : Ideal R, (J : Set R) = I then localCohomology.{0} h.choose ⌊n⌋₊ else CategoryTheory.Functor.id _
+open Classical in
+noncomputable abbrev JFAdjoinZeroFunctorOf (_s : Set JFAddSemigrpOf) (_t : Set JFAddMonCatOf) : UFunctorOf JFAddSemigrpOf JFAddMonCatOf := (AddMonCat.adjoinZero.{0} : CategoryTheory.Functor _ _)
+open Classical in
+noncomputable abbrev JFForgetAddMonSemigrpOf (_s : Set JFAddMonCatOf) (_t : Set JFAddSemigrpOf) : UFunctorOf JFAddMonCatOf JFAddSemigrpOf := (CategoryTheory.forget₂ AddMonCat.{0} AddSemigrp.{0} : CategoryTheory.Functor _ _)
+/-- JF: the sieves of a category, each with the object that it is on: a set of morphisms into the object that contains with
+`f` every `f ∘ g` (Mathlib `CategoryTheory.Sieve X`). -/
+abbrev JFSieveOf.{u} (C : Type u) [SmallCategory.{u} C] : Type u := Σ X : C, CategoryTheory.Sieve X
+/-- JF: the presieves of a category, each with the object that it is on: a set of morphisms into the object (Mathlib
+`CategoryTheory.Presieve X`). -/
+abbrev JFPresieveOf.{u} (C : Type u) [SmallCategory.{u} C] : Type u := Σ X : C, CategoryTheory.Presieve X
+abbrev JFSieveOnOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (X : C) (S : JFSieveOf C) : Prop := S.1 = X
+abbrev JFPresieveOnOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (X : C) (R : JFPresieveOf C) : Prop := R.1 = X
+abbrev JFSieveMemOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (S : JFSieveOf C) (f : Y ⟶ X) : Prop := ∃ h : S.1 = X, (h ▸ S.2 : CategoryTheory.Sieve X).arrows f
+abbrev JFPresieveMemOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (R : JFPresieveOf C) (f : Y ⟶ X) : Prop := ∃ h : R.1 = X, (h ▸ R.2 : CategoryTheory.Presieve X) f
+abbrev JFSieveLeOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (T : JFSieveOf C) (S : JFSieveOf C) : Prop := ∃ h : S.1 = T.1, (h ▸ S.2 : CategoryTheory.Sieve T.1) ≤ T.2
+open Classical in
+noncomputable abbrev JFSieveGenerateOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (R : JFPresieveOf C) : JFSieveOf C := ⟨R.1, CategoryTheory.Sieve.generate R.2⟩
+open Classical in
+noncomputable abbrev JFMaxSieveOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (X : C) : JFSieveOf C := ⟨X, ⊤⟩
+abbrev JFSieveAtTargetOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (S : JFSieveOf C) (_f : Y ⟶ X) : Prop := S.1 = X
+abbrev JFSieveAtSourceOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (S : JFSieveOf C) (_f : Y ⟶ X) : Prop := S.1 = Y
+abbrev JFPresieveAtSourceOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (R : JFPresieveOf C) (_f : Y ⟶ X) : Prop := R.1 = Y
+open Classical in
+noncomputable abbrev JFSievePullbackOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (S : JFSieveOf C) (f : Y ⟶ X) : JFSieveOf C := if h : S.1 = X then ⟨Y, (h ▸ S.2 : CategoryTheory.Sieve X).pullback f⟩ else ⟨Y, ⊤⟩
+open Classical in
+noncomputable abbrev JFSievePushforwardOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (S : JFSieveOf C) (f : Y ⟶ X) : JFSieveOf C := if h : S.1 = Y then ⟨X, (h ▸ S.2 : CategoryTheory.Sieve Y).pushforward f⟩ else ⟨X, ⊥⟩
+open Classical in
+noncomputable abbrev JFPresievePushforwardOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (R : JFPresieveOf C) (f : Y ⟶ X) : JFPresieveOf C := if h : R.1 = Y then ⟨X, (h ▸ R.2 : CategoryTheory.Presieve Y).pushforward f⟩ else ⟨X, ⊥⟩
+open Classical in
+noncomputable abbrev JFSieveImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (S : JFSieveOf C) : JFSieveOf D := ⟨F.obj S.1, S.2.functorPushforward F⟩
+open Classical in
+noncomputable abbrev JFPresieveImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (R : JFPresieveOf C) : JFSieveOf D := ⟨F.obj R.1, CategoryTheory.Sieve.generate (R.2.map F)⟩
+abbrev JFSieveOverValueOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (X : C) (S : JFSieveOf D) : Prop := S.1 = F.obj X
+open Classical in
+noncomputable abbrev JFSieveInverseImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (F : UFunctorOf C D) (X : C) (S : JFSieveOf D) : JFSieveOf C := if h : S.1 = F.obj X then ⟨X, (h ▸ S.2 : CategoryTheory.Sieve (F.obj X)).functorPullback F⟩ else ⟨X, ⊤⟩
+abbrev JFCoveringSieveOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (J : LZGrothendieckTopologyOf C) (S : JFSieveOf C) : Prop := S.2 ∈ J S.1
+open Classical in
+noncomputable abbrev JFSieveCloseOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (S : JFSieveOf C) (J : LZGrothendieckTopologyOf C) : JFSieveOf C := ⟨S.1, J.close S.2⟩
+abbrev JFSieveClosedOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (J : LZGrothendieckTopologyOf C) (S : JFSieveOf C) : Prop := J.IsClosed S.2
+abbrev JFPrecoverageSaturateOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) (S : JFSieveOf C) : Prop := K.Saturate S.1 S.2
+open Classical in
+noncomputable abbrev JFSieveOfObjectsOf.{u} {I : Type} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (X : C) (Y : I → C) : JFSieveOf C := ⟨X, CategoryTheory.Sieve.ofObjects Y X⟩
+abbrev JFPairwisePullbacksOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (R : JFPresieveOf C) : Prop := R.2.HasPairwisePullbacks
+unseal JFSetCatOf in
+abbrev JFSheafForPresieveOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (R : JFPresieveOf C) (F : UFunctorOf O JFSetCatOf) : Prop := CategoryTheory.Presieve.IsSheafFor (JFPre C F : CategoryTheory.Functor Cᵒᵖ Type) R.2
+unseal JFSetCatOf in
+abbrev JFSeparatedForPresieveOf {O C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (R : JFPresieveOf C) (F : UFunctorOf O JFSetCatOf) : Prop := CategoryTheory.Presieve.IsSeparatedFor (JFPre C F : CategoryTheory.Functor Cᵒᵖ Type) R.2
+/-- JF: the open subschemes, each with its scheme: a scheme and an open subset of it (Mathlib `U : X.Opens`). -/
+abbrev JFOpenSubschemeOf : Type 1 := Σ X : AlgebraicGeometry.Scheme.{0}, X.Opens
+/-- JF: the quasi-coherent ideal sheaves, each with its scheme: for every affine open subset an ideal of its ring of sections,
+compatible with localization (Mathlib `I : X.IdealSheafData`). -/
+abbrev JFIdealSheafOf : Type 1 := Σ X : AlgebraicGeometry.Scheme.{0}, X.IdealSheafData
+abbrev JFOpenSubschemeOnOf (X : LZSchemeOf) (U : JFOpenSubschemeOf) : Prop := U.1 = X
+abbrev JFIdealSheafOnOf (X : LZSchemeOf) (I : JFIdealSheafOf) : Prop := I.1 = X
+abbrev JFAffineOpenOf (U : JFOpenSubschemeOf) : Prop := AlgebraicGeometry.IsAffineOpen U.2
+abbrev JFQuasiCompactOpenOf (U : JFOpenSubschemeOf) : Prop := IsCompact (U.2 : Set U.1)
+abbrev JFOpenSubschemeLeOf (V : JFOpenSubschemeOf) (U : JFOpenSubschemeOf) : Prop := ∃ h : U.1 = V.1, (h ▸ U.2 : V.1.Opens) ≤ V.2
+open Classical in
+noncomputable abbrev JFOpenSubschemeSchemeOf (U : JFOpenSubschemeOf) : LZSchemeOf := U.2.toScheme
+open Classical in
+noncomputable abbrev JFOpenSubschemeInclOf (U : JFOpenSubschemeOf) : U.2.toScheme ⟶ U.1 := U.2.ι
+open Classical in
+noncomputable abbrev JFOpenSubschemeSectionsOf (U : JFOpenSubschemeOf) : LZCommRingCatOf := U.1.presheaf.obj (Opposite.op U.2)
+open Classical in
+noncomputable abbrev JFOpenSubschemeToSpecOf (U : JFOpenSubschemeOf) : U.2.toScheme ⟶ AlgebraicGeometry.Spec (U.1.presheaf.obj (Opposite.op U.2)) := U.2.toSpecΓ
+abbrev JFOpenAtTargetOf {X Y : LZSchemeOf} (U : JFOpenSubschemeOf) (_f : X ⟶ Y) : Prop := U.1 = Y
+abbrev JFOpenAtSourceOf {X Y : LZSchemeOf} (U : JFOpenSubschemeOf) (f : X ⟶ Y) : Prop := U.1 = X ∧ AlgebraicGeometry.IsOpenImmersion (show AlgebraicGeometry.Scheme.Hom X Y from f)
+abbrev JFIdealAtTargetOf {X Y : LZSchemeOf} (I : JFIdealSheafOf) (_f : X ⟶ Y) : Prop := I.1 = Y
+open scoped AlgebraicGeometry in
+open Classical in
+noncomputable abbrev JFOpenPreimageOf {X Y : LZSchemeOf} (U : JFOpenSubschemeOf) (f : X ⟶ Y) : JFOpenSubschemeOf := if h : U.1 = Y then ⟨X, (show AlgebraicGeometry.Scheme.Hom X Y from f) ⁻¹ᵁ (h ▸ U.2 : AlgebraicGeometry.Scheme.Opens Y)⟩ else ⟨X, ⊤⟩
+open scoped AlgebraicGeometry in
+open Classical in
+noncomputable abbrev JFOpenImageOf {X Y : LZSchemeOf} (U : JFOpenSubschemeOf) (f : X ⟶ Y) : JFOpenSubschemeOf := if h : U.1 = X ∧ AlgebraicGeometry.IsOpenImmersion (show AlgebraicGeometry.Scheme.Hom X Y from f) then haveI := h.2; ⟨Y, (show AlgebraicGeometry.Scheme.Hom X Y from f) ''ᵁ (h.1 ▸ U.2 : AlgebraicGeometry.Scheme.Opens X)⟩ else ⟨Y, ⊤⟩
+open Classical in
+noncomputable abbrev JFClosedSubschemeOf (I : JFIdealSheafOf) : LZSchemeOf := I.2.subscheme
+open Classical in
+noncomputable abbrev JFClosedSubschemeInclOf (I : JFIdealSheafOf) : I.2.subscheme ⟶ I.1 := I.2.subschemeι
+abbrev JFQuasiCompactMorOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.QuasiCompact (show AlgebraicGeometry.Scheme.Hom X Y from f)
+open Classical in
+noncomputable abbrev JFSchemeKernelOf {X Y : LZSchemeOf} (f : X ⟶ Y) : JFIdealSheafOf := ⟨Y, AlgebraicGeometry.Scheme.Hom.ker (show AlgebraicGeometry.Scheme.Hom X Y from f)⟩
+open Classical in
+noncomputable abbrev JFIdealSheafPullbackOf {X Y : LZSchemeOf} (I : JFIdealSheafOf) (f : X ⟶ Y) : JFIdealSheafOf := if h : I.1 = Y then ⟨X, (h ▸ I.2 : AlgebraicGeometry.Scheme.IdealSheafData Y).comap (show AlgebraicGeometry.Scheme.Hom X Y from f)⟩ else ⟨X, ⊤⟩
+abbrev JFIdealSheafLeOf (J : JFIdealSheafOf) (I : JFIdealSheafOf) : Prop := ∃ h : I.1 = J.1, (h ▸ I.2 : J.1.IdealSheafData) ≤ J.2
+open scoped AlgebraicGeometry in
+open Classical in
+/-- JF: an open subscheme as an open subset of the scheme `Y`, where it is one of `Y` (else the whole of `Y`). -/
+noncomputable abbrev JFOpenAtOf (U : JFOpenSubschemeOf) (Y : LZSchemeOf) : AlgebraicGeometry.Scheme.Opens Y := if h : U.1 = Y then h ▸ U.2 else ⊤
+open scoped AlgebraicGeometry in
+abbrev JFOpenPreimageDomOf {X Y : LZSchemeOf} (V : JFOpenSubschemeOf) (U : JFOpenSubschemeOf) (f : X ⟶ Y) : Prop := U.1 = Y ∧ ∃ W : AlgebraicGeometry.Scheme.Opens X, V = ⟨X, W⟩ ∧ W ≤ (show AlgebraicGeometry.Scheme.Hom X Y from f) ⁻¹ᵁ JFOpenAtOf U Y
+open scoped AlgebraicGeometry in
+open Classical in
+noncomputable abbrev JFRestrictOverOf {X Y : LZSchemeOf} (f : X ⟶ Y) (U : JFOpenSubschemeOf) : ((show AlgebraicGeometry.Scheme.Hom X Y from f) ⁻¹ᵁ JFOpenAtOf U Y).toScheme ⟶ (JFOpenAtOf U Y).toScheme := AlgebraicGeometry.morphismRestrict (show AlgebraicGeometry.Scheme.Hom X Y from f) (JFOpenAtOf U Y)
+open scoped AlgebraicGeometry in
+open Classical in
+noncomputable abbrev JFRestrictFromToOf {X Y : LZSchemeOf} (f : X ⟶ Y) (V : JFOpenSubschemeOf) (U : JFOpenSubschemeOf) : (JFOpenAtOf V X ⊓ (show AlgebraicGeometry.Scheme.Hom X Y from f) ⁻¹ᵁ JFOpenAtOf U Y).toScheme ⟶ (JFOpenAtOf U Y).toScheme := AlgebraicGeometry.Scheme.Hom.resLE (show AlgebraicGeometry.Scheme.Hom X Y from f) (JFOpenAtOf U Y) (JFOpenAtOf V X ⊓ (show AlgebraicGeometry.Scheme.Hom X Y from f) ⁻¹ᵁ JFOpenAtOf U Y) inf_le_right
+/-- JF: the sections of the structure sheaf of a scheme over an open subset, each with the open subscheme (Mathlib `s : Γ(X, U)`). -/
+abbrev JFSectionOf : Type 1 := Σ U : JFOpenSubschemeOf, (U.1.presheaf.obj (Opposite.op U.2) : CommRingCat.{0})
+abbrev JFSectionOverOf (U : JFOpenSubschemeOf) (s : JFSectionOf) : Prop := s.1 = U
+open Classical in
+noncomputable abbrev JFSectionBasicOpenOf (s : JFSectionOf) : JFOpenSubschemeOf := ⟨s.1.1, s.1.1.basicOpen s.2⟩
+abbrev JFSectionAtTargetOf {X Y : LZSchemeOf} (s : JFSectionOf) (_f : X ⟶ Y) : Prop := s.1.1 = Y
+open scoped AlgebraicGeometry in
+open Classical in
+noncomputable abbrev JFSectionPullbackOf {X Y : LZSchemeOf} (s : JFSectionOf) (f : X ⟶ Y) : JFSectionOf := if h : s.1.1 = Y then ⟨⟨X, (CategoryTheory.CategoryStruct.comp f (CategoryTheory.eqToHom h.symm) : AlgebraicGeometry.Scheme.Hom X s.1.1) ⁻¹ᵁ s.1.2⟩, ((CategoryTheory.CategoryStruct.comp f (CategoryTheory.eqToHom h.symm) : AlgebraicGeometry.Scheme.Hom X s.1.1).app s.1.2).hom s.2⟩ else ⟨⟨X, ⊤⟩, 0⟩
+abbrev JFSectionRestrictDomOf (s : JFSectionOf) (V : JFOpenSubschemeOf) : Prop := ∃ W : s.1.1.Opens, V = ⟨s.1.1, W⟩ ∧ W ≤ s.1.2
+open Classical in
+noncomputable abbrev JFSectionRestrictOf (s : JFSectionOf) (V : JFOpenSubschemeOf) : JFSectionOf := if h : ∃ W : s.1.1.Opens, V = ⟨s.1.1, W⟩ ∧ W ≤ s.1.2 then ⟨⟨s.1.1, h.choose⟩, (s.1.1.presheaf.map (CategoryTheory.homOfLE h.choose_spec.2).op).hom s.2⟩ else s
+open Classical in
+noncomputable abbrev JFSupportComplementOf (I : JFIdealSheafOf) : JFOpenSubschemeOf := ⟨I.1, (I.2.support).compl⟩
+open Classical in
+noncomputable abbrev JFVanishingIdealSheafOf (U : JFOpenSubschemeOf) : JFIdealSheafOf := ⟨U.1, AlgebraicGeometry.Scheme.IdealSheafData.vanishingIdeal U.2.compl⟩
+abbrev JFIdealAtSourceOf {X Y : LZSchemeOf} (I : JFIdealSheafOf) (f : X ⟶ Y) : Prop := I.1 = X ∧ AlgebraicGeometry.QuasiCompact (show AlgebraicGeometry.Scheme.Hom X Y from f)
+open Classical in
+noncomputable abbrev JFIdealSheafPushOf {X Y : LZSchemeOf} (I : JFIdealSheafOf) (f : X ⟶ Y) : JFIdealSheafOf := if h : I.1 = X then ⟨Y, (h ▸ I.2 : AlgebraicGeometry.Scheme.IdealSheafData X).map (show AlgebraicGeometry.Scheme.Hom X Y from f)⟩ else ⟨Y, ⊤⟩
+open Classical in
+noncomputable abbrev JFRadicalIdealSheafOf (I : JFIdealSheafOf) : JFIdealSheafOf := ⟨I.1, I.2.radical⟩
+abbrev JFSmoothLocusDomOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.LocallyOfFinitePresentation (show AlgebraicGeometry.Scheme.Hom X Y from f)
+open Classical in
+noncomputable abbrev JFSmoothLocusOf {X Y : LZSchemeOf} (f : X ⟶ Y) : JFOpenSubschemeOf := if h : AlgebraicGeometry.LocallyOfFinitePresentation (show AlgebraicGeometry.Scheme.Hom X Y from f) then haveI := h; ⟨X, AlgebraicGeometry.Scheme.Hom.smoothLocus (show AlgebraicGeometry.Scheme.Hom X Y from f)⟩ else ⟨X, ⊤⟩
+abbrev JFQuasiFiniteLocusDomOf {X Y : LZSchemeOf} (f : X ⟶ Y) : Prop := AlgebraicGeometry.LocallyOfFiniteType (show AlgebraicGeometry.Scheme.Hom X Y from f)
+open Classical in
+noncomputable abbrev JFQuasiFiniteLocusOf {X Y : LZSchemeOf} (f : X ⟶ Y) : JFOpenSubschemeOf := if h : AlgebraicGeometry.LocallyOfFiniteType (show AlgebraicGeometry.Scheme.Hom X Y from f) then haveI := h; ⟨X, AlgebraicGeometry.Scheme.Hom.quasiFiniteLocus (show AlgebraicGeometry.Scheme.Hom X Y from f)⟩ else ⟨X, ⊤⟩
+/-- JF: the sheaves of modules on schemes, each with its scheme (Mathlib `M : X.Modules`). -/
+abbrev JFSchemeModulesOf : Type 1 := Σ X : AlgebraicGeometry.Scheme.{0}, X.Modules
+abbrev JFModulesOnOf (X : LZSchemeOf) (M : JFSchemeModulesOf) : Prop := M.1 = X
+abbrev JFModulesQuasicoherentOf (M : JFSchemeModulesOf) : Prop := SheafOfModules.IsQuasicoherent M.2
+abbrev JFModulesIsoOf (N : JFSchemeModulesOf) (M : JFSchemeModulesOf) : Prop := ∃ h : M.1 = N.1, Nonempty ((h ▸ M.2 : N.1.Modules) ≅ N.2)
+open Classical in
+noncomputable abbrev JFStructureModulesOf (X : LZSchemeOf) : JFSchemeModulesOf := ⟨X, SheafOfModules.unit X.ringCatSheaf⟩
+abbrev JFModulesAtSourceOf {X Y : LZSchemeOf} (M : JFSchemeModulesOf) (_f : X ⟶ Y) : Prop := M.1 = X
+abbrev JFModulesAtTargetOf {X Y : LZSchemeOf} (M : JFSchemeModulesOf) (_f : X ⟶ Y) : Prop := M.1 = Y
+open Classical in
+noncomputable abbrev JFModulesPushforwardOf {X Y : LZSchemeOf} (M : JFSchemeModulesOf) (f : X ⟶ Y) : JFSchemeModulesOf := if h : M.1 = X then ⟨Y, (AlgebraicGeometry.Scheme.Modules.pushforward (show AlgebraicGeometry.Scheme.Hom X Y from f)).obj (h ▸ M.2)⟩ else ⟨Y, SheafOfModules.unit Y.ringCatSheaf⟩
+open Classical in
+noncomputable abbrev JFModulesPullbackOf {X Y : LZSchemeOf} (M : JFSchemeModulesOf) (f : X ⟶ Y) : JFSchemeModulesOf := if h : M.1 = Y then ⟨X, (AlgebraicGeometry.Scheme.Modules.pullback (show AlgebraicGeometry.Scheme.Hom X Y from f)).obj (h ▸ M.2)⟩ else ⟨X, SheafOfModules.unit X.ringCatSheaf⟩
+abbrev JFModulesRestrictDomOf (M : JFSchemeModulesOf) (U : JFOpenSubschemeOf) : Prop := U.1 = M.1
+open Classical in
+noncomputable abbrev JFModulesRestrictOf (M : JFSchemeModulesOf) (U : JFOpenSubschemeOf) : JFSchemeModulesOf := if h : U.1 = M.1 then ⟨U.2.toScheme, AlgebraicGeometry.Scheme.Modules.restrict (h ▸ M.2 : U.1.Modules) U.2.ι⟩ else M
+open Classical in
+noncomputable abbrev JFModulesSectionsOf (M : JFSchemeModulesOf) (U : JFOpenSubschemeOf) : LZAddCommGrpCatOf := if h : U.1 = M.1 then (h ▸ M.2 : U.1.Modules).presheaf.obj (Opposite.op U.2) else AddCommGrpCat.of PUnit
+open Classical in
+noncomputable abbrev JFTildeOf {R : Type} [CommRing R] (M : JFModuleCatOf R) : JFSchemeModulesOf := ⟨AlgebraicGeometry.Spec (CommRingCat.of R), AlgebraicGeometry.tilde (R := CommRingCat.of R) M⟩
+abbrev JFIsConstantSheafOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (J : LZGrothendieckTopologyOf C) (F : UFunctorOf O A) : Prop := ∃ (_ : CategoryTheory.HasWeakSheafify J A) (h : CategoryTheory.Presheaf.IsSheaf J (JFPre C F)), CategoryTheory.Sheaf.IsConstant J (⟨JFPre C F, h⟩ : CategoryTheory.Sheaf J A)
+abbrev JFConstantSheafValueOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (E : A) (J : LZGrothendieckTopologyOf C) (F : UFunctorOf O A) : Prop := ∃ (_ : CategoryTheory.HasWeakSheafify J A) (h : CategoryTheory.Presheaf.IsSheaf J (JFPre C F)), Nonempty ((⟨JFPre C F, h⟩ : CategoryTheory.Sheaf J A) ≅ (CategoryTheory.constantSheaf J A).obj E)
+abbrev JFGlobalSectionsObjOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (E : A) (J : LZGrothendieckTopologyOf C) (F : UFunctorOf O A) : Prop := ∃ (_ : CategoryTheory.HasWeakSheafify J A) (_ : CategoryTheory.HasGlobalSectionsFunctor J A) (h : CategoryTheory.Presheaf.IsSheaf J (JFPre C F)), Nonempty (E ≅ (CategoryTheory.Sheaf.Γ J A).obj ⟨JFPre C F, h⟩)
+/-- JF: the points of the sites with the underlying category `C`, each with its Grothendieck topology: a functor `C ⥤ Type` whose
+category of elements is cofiltered and that takes covering sieves to jointly surjective families (Mathlib
+`CategoryTheory.GrothendieckTopology.Point J`). -/
+abbrev JFSitePointOf (C : Type) [SmallCategory C] : Type 1 := Σ J : LZGrothendieckTopologyOf C, CategoryTheory.GrothendieckTopology.Point.{0} J
+abbrev JFSitePointOnOf {C : Type} [Leanify.Types.SmallCategory C] (J : LZGrothendieckTopologyOf C) (p : JFSitePointOf C) : Prop := p.1 = J
+abbrev JFStalkDomOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (_F : UFunctorOf O A) (_p : JFSitePointOf C) : Prop := CategoryTheory.Limits.HasColimitsOfSize.{0, 0} A
+open Classical in
+noncomputable abbrev JFStalkOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (F : UFunctorOf O A) (p : JFSitePointOf C) : A := if _h : CategoryTheory.Limits.HasColimitsOfSize.{0, 0} A then p.2.presheafFiber.obj (JFPre C F) else (JFPre C F).obj (Opposite.op p.2.isCofiltered.nonempty.some.1)
+abbrev JFStalkMapDomOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (_f : F ⟶ G) (_p : JFSitePointOf C) : Prop := CategoryTheory.Limits.HasColimitsOfSize.{0, 0} A
+open Classical in
+noncomputable abbrev JFStalkMapOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] {F G : UFunctorOf O A} (f : F ⟶ G) (p : JFSitePointOf C) : JFStalkOf F p ⟶ JFStalkOf G p := if h : CategoryTheory.Limits.HasColimitsOfSize.{0, 0} A then CategoryTheory.eqToHom (by simp only [JFStalkOf, dite_eq_left h]) ≫ p.2.presheafFiber.map (JFPreMap C f) ≫ CategoryTheory.eqToHom (by simp only [JFStalkOf, dite_eq_left h]) else CategoryTheory.eqToHom (by simp only [JFStalkOf, dite_eq_right h]) ≫ (JFPreMap C f).app (Opposite.op p.2.isCofiltered.nonempty.some.1) ≫ CategoryTheory.eqToHom (by simp only [JFStalkOf, dite_eq_right h])
+abbrev JFConservativePointsOf {C : Type} [Leanify.Types.SmallCategory C] (J : LZGrothendieckTopologyOf C) (S : Set (JFSitePointOf C)) : Prop := (∀ p ∈ S, p.1 = J) ∧ CategoryTheory.ObjectProperty.IsConservativeFamilyOfPoints.{0} (J := J) (fun p => (⟨J, p⟩ : JFSitePointOf C) ∈ S)
+abbrev JFIsSkyscraperOf.{u₁} {O : Type} {A : Type u₁} {C : Type} [Leanify.Types.SmallCategory O] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [Leanify.Types.UOppositeOf C O] (p : JFSitePointOf C) (E : A) (F : UFunctorOf O A) : Prop := ∃ _ : CategoryTheory.Limits.HasProducts.{0} A, Nonempty (JFPre C F ≅ p.2.skyscraperPresheaf E)
+/-- JF: the families of morphisms of a category with a common target, indexed by a set, each with the target (Mathlib
+`CategoryTheory.PreZeroHypercover X`). -/
+abbrev JFMorFamilyOf.{u} (C : Type u) [SmallCategory.{u} C] : Type (max 1 u) := Σ X : C, CategoryTheory.PreZeroHypercover.{0} X
+abbrev JFMorFamilyIntoOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (X : C) (E : JFMorFamilyOf C) : Prop := E.1 = X
+open Classical in
+noncomputable abbrev JFMorFamilySieveOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (E : JFMorFamilyOf C) : JFSieveOf C := ⟨E.1, E.2.sieve₀⟩
+open Classical in
+noncomputable abbrev JFMorFamilyPresieveOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (E : JFMorFamilyOf C) : JFPresieveOf C := ⟨E.1, E.2.presieve₀⟩
+open Classical in
+noncomputable abbrev JFSingleMorFamilyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (f : Y ⟶ X) : JFMorFamilyOf C := ⟨X, CategoryTheory.PreZeroHypercover.singleton f⟩
+abbrev JFFamilyPairwisePullbacksOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (E : JFMorFamilyOf C) : Prop := E.2.HasPullbacks
+abbrev JFFamilyPullbacksAlongOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (f : Y ⟶ X) (E : JFMorFamilyOf C) : Prop := ∃ h : E.1 = X, ∀ i, CategoryTheory.Limits.HasPullback (CategoryTheory.CategoryStruct.comp f (CategoryTheory.eqToHom h.symm)) (E.2.f i)
+abbrev JFPresievePullbacksAlongOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (f : Y ⟶ X) (R : JFPresieveOf C) : Prop := ∃ h : R.1 = X, (h ▸ R.2 : CategoryTheory.Presieve X).HasPullbacks f
+abbrev JFFamilyPullbackDomOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (E : JFMorFamilyOf C) (f : Y ⟶ X) : Prop := JFFamilyPullbacksAlongOf f E
+open Classical in
+noncomputable abbrev JFMorFamilyPullbackOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (E : JFMorFamilyOf C) (f : Y ⟶ X) : JFMorFamilyOf C := if h : E.1 = X then if h2 : ∀ i, CategoryTheory.Limits.HasPullback (CategoryTheory.CategoryStruct.comp f (CategoryTheory.eqToHom h.symm)) (E.2.f i) then haveI := h2; ⟨Y, CategoryTheory.PreZeroHypercover.pullback₁ (CategoryTheory.CategoryStruct.comp f (CategoryTheory.eqToHom h.symm)) E.2⟩ else ⟨Y, CategoryTheory.PreZeroHypercover.empty Y⟩ else ⟨Y, CategoryTheory.PreZeroHypercover.empty Y⟩
+abbrev JFFamilyAtSourceOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (E : JFMorFamilyOf C) (_f : Y ⟶ X) : Prop := E.1 = Y
+open Classical in
+noncomputable abbrev JFMorFamilyPushforwardOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] {Y X : C} (E : JFMorFamilyOf C) (f : Y ⟶ X) : JFMorFamilyOf C := if h : E.1 = Y then ⟨X, E.2.pushforward (CategoryTheory.CategoryStruct.comp (CategoryTheory.eqToHom h) f)⟩ else ⟨X, CategoryTheory.PreZeroHypercover.empty X⟩
+abbrev JFFamiliesSameTargetOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (E : JFMorFamilyOf C) (F : JFMorFamilyOf C) : Prop := E.1 = F.1
+open Classical in
+noncomputable abbrev JFMorFamilySumOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (E : JFMorFamilyOf C) (F : JFMorFamilyOf C) : JFMorFamilyOf C := if h : E.1 = F.1 then ⟨E.1, E.2.sum (h ▸ F.2)⟩ else E
+abbrev JFRefinementDomOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (E : JFMorFamilyOf C) (F : JFMorFamilyOf C) : Prop := ∃ h : E.1 = F.1, ∀ i j, CategoryTheory.Limits.HasPullback (E.2.f i) ((h ▸ F.2 : CategoryTheory.PreZeroHypercover.{0} E.1).f j)
+open Classical in
+noncomputable abbrev JFMorFamilyInterOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (E : JFMorFamilyOf C) (F : JFMorFamilyOf C) : JFMorFamilyOf C := if h : ∃ h : E.1 = F.1, ∀ i j, CategoryTheory.Limits.HasPullback (E.2.f i) ((h ▸ F.2 : CategoryTheory.PreZeroHypercover.{0} E.1).f j) then haveI := h.choose_spec; ⟨E.1, E.2.inter (h.choose ▸ F.2)⟩ else E
+open Classical in
+noncomputable abbrev JFMorFamilyImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (E : JFMorFamilyOf C) (F : UFunctorOf C D) : JFMorFamilyOf D := ⟨F.obj E.1, E.2.map F⟩
+abbrev JFCoveringFamilyOf.{u} {C : Type u} [Leanify.Types.SmallCategory.{u} C] (K : JFPrecoverageOf C) (E : JFMorFamilyOf C) : Prop := E.2.presieve₀ ∈ K.coverings E.1
+/-- JF: the category of modules over `R` is abelian (Mathlib's instance): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
+noncomputable instance JFModuleCatAbelian (R : Type) [Ring R] : CategoryTheory.Abelian (JFModuleCatOf R) := inferInstanceAs (CategoryTheory.Abelian (ModuleCat.{0} R))
+/-- JF: the category of modules over `R` has images (Mathlib's instance): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
+instance JFModuleCatImages (R : Type) [Ring R] : CategoryTheory.Limits.HasImages (JFModuleCatOf R) := inferInstance
+/-- JF: the category of modules over `R` has the homology of its short complexes (Mathlib's instance): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
+instance JFModuleCatHomology (R : Type) [Ring R] : CategoryTheory.CategoryWithHomology (JFModuleCatOf R) := inferInstance
+/-- JF: the category of abelian groups is abelian (Mathlib's instance): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
+noncomputable instance JFAddCommGrpCatAbelian : CategoryTheory.Abelian LZAddCommGrpCatOf := inferInstanceAs (CategoryTheory.Abelian AddCommGrpCat.{0})
+/-- JF: the category of abelian groups has images (Mathlib's instance): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
+instance JFAddCommGrpCatImages : CategoryTheory.Limits.HasImages LZAddCommGrpCatOf := inferInstance
+/-- JF: the category of abelian groups has the homology of its short complexes (Mathlib's instance): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
+instance JFAddCommGrpCatHomology : CategoryTheory.CategoryWithHomology LZAddCommGrpCatOf := inferInstance
+open Classical in
+noncomputable abbrev JFModuleKerOf {R : Type} [Ring R] {X Y : JFModuleCatOf R} (g : X ⟶ Y) : JFModuleCatOf R := ModuleCat.of R (LinearMap.ker g.hom)
+open Classical in
+noncomputable abbrev JFModuleImageOf {R : Type} [Ring R] {X Y : JFModuleCatOf R} (g : X ⟶ Y) : JFModuleCatOf R := ModuleCat.image g
+open Classical in
+noncomputable abbrev JFModuleCokerOf {R : Type} [Ring R] {X Y : JFModuleCatOf R} (g : X ⟶ Y) : JFModuleCatOf R := ModuleCat.of R (Y ⧸ LinearMap.range g.hom)
+open Classical in
+noncomputable abbrev JFModuleProdOf {R : Type} [Ring R] (X : JFModuleCatOf R) (Y : JFModuleCatOf R) : JFModuleCatOf R := ModuleCat.of R (X × Y)
+end JF4
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

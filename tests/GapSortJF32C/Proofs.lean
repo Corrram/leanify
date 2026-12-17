@@ -19,6 +19,6 @@ theorem proof0 : obligation0 := ⟨True.intro, by
     · refine CategoryTheory.ConcreteCategory.hom_ext _ _ fun x => ?_; exact (RingEquiv.ofBijective φ hb).apply_symm_apply x⟩
 /- boolringobject -/
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intros; rename_i h; obtain ⟨φ, hφ, e⟩ := h; exact congrArg Sigma.fst e⟩
+  unfold claim1; intros; rename_i hX hY hi hfin; subst hX; subst hY; obtain ⟨i⟩ := hi; exact Finite.of_surjective _ (CategoryTheory.ConcreteCategory.bijective_of_isIso i.hom).2⟩
 
 end GapSortJF32C.Proofs

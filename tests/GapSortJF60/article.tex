@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Stalks at the points of a site.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Stalks at the points of a site}
+
+\begin{lemma}\label{stalksheafify}
+Let $C$ be a category. Let $J$ be a Grothendieck topology on $C$. Let $p$ be a point of the site defined by $J$. Let $E$ be an object of the category of abelian groups. Let $F$ be a functor from $C^{\mathrm{op}}$ to the category of abelian groups. Let $G$ be a functor from $C^{\mathrm{op}}$ to the category of abelian groups. Let $a$ be a natural transformation from $F$ to $G$. If $a$ is inverted by sheafification for $J$, then the stalk map of $a$ at $p$ is an isomorphism. If $F$ is naturally isomorphic to $G$ and $E$ is the stalk of $G$ at $p$, then the stalk of $F$ at $p$ is isomorphic as an object to $E$. If $F$ is isomorphic to the skyscraper presheaf at $p$ with value $E$, then $F$ is a sheaf for $J$.
+\end{lemma}
+
+\end{document}

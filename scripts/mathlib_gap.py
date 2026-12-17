@@ -546,6 +546,11 @@ DEVICES["arrow"] += """ Semigrp.Hom AddSemigrp.Hom MagmaCat.Hom AddMagmaCat.Hom 
     CommHopfAlgCat.Hom CoalgCat.Hom"""
 # (a property of morphisms with affine target is a class of morphisms of schemes, of which only these members count)
 DEVICES["class of morphisms"] = DEVICES.get("class of morphisms", "") + " AlgebraicGeometry.AffineTargetMorphismProperty"
+# JF, checkpoint 4: sieves, presieves, families of morphisms into an object, points of a site, open subschemes, sections over them,
+# quasi-coherent ideal sheaves and sheaves of modules on schemes as sorts, each element with the object, the topology or the scheme
+# that it is on
+READABLE |= {"CategoryTheory.Sieve", "CategoryTheory.Presieve", "CategoryTheory.PreZeroHypercover", "CategoryTheory.GrothendieckTopology.Point",
+             "AlgebraicGeometry.Scheme.Opens", "AlgebraicGeometry.Scheme.IdealSheafData", "AlgebraicGeometry.Scheme.Modules"}
 # JF: end
 # JB, checkpoint 3: the categories of spaces, of profinite and of seminormed groups, topological pairs, locally ringed and presheafed
 # spaces, hyperreal numbers, the points of the Gromov-Hausdorff space and the cell structures as sorts

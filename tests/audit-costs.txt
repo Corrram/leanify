@@ -9,6 +9,8 @@
 #   GapUnblockJA46, GapUnblockJA49, GapUnblockJA53, GapUnblockJA54.
 # Measured by the team JA in its own worktree, before integration 8: GapUnblockJA33, 57, 59, 61, 62, 64, 65.
 # Measured by the team JB in its own worktree, before integration 8: GapUnblockJB18, 21, 31, 32, 35, 36, 37.
+# Measured by the team JF in its own worktree, before integration 9: GapSortJF49, 50, 52 to 57, 60 to 72, 74,
+#   GapSortJF11, 31, 32, 32B, 32C, 33, 37.
 tests/BoundObjects/article.tex 705 5270
 tests/BracketPowers/article.tex 688 3625
 tests/CommaCategories/article.tex 189 4451
@@ -52,13 +54,18 @@ tests/GapPartBijJC1/article.tex 187 4959
 tests/GapPartialJC1/article.tex 700 4500
 tests/GapPolynomialRings/article.tex 399 3778
 tests/GapRingTheory3/article.tex 625 8517
+tests/GapSortJF11/article.tex 215 6327
+tests/GapSortJF18/article.tex 175 6639
 tests/GapSortJF29/article.tex 663 3831
-tests/GapSortJF31/article.tex 893 5587
-tests/GapSortJF32/article.tex 776 4952
-tests/GapSortJF33/article.tex 721 5646
+tests/GapSortJF31/article.tex 302 4842
+tests/GapSortJF31C/article.tex 92 4192
+tests/GapSortJF32/article.tex 186 4267
+tests/GapSortJF32B/article.tex 52 3427
+tests/GapSortJF32C/article.tex 59 3508
+tests/GapSortJF33/article.tex 133 4205
 tests/GapSortJF34/article.tex 732 5689
 tests/GapSortJF36/article.tex 669 6579
-tests/GapSortJF37/article.tex 92 7430
+tests/GapSortJF37/article.tex 83 4851
 tests/GapSortJF37B/article.tex 90 7438
 tests/GapSortJF39/article.tex 720 6021
 tests/GapSortJF40/article.tex 724 6493
@@ -66,7 +73,34 @@ tests/GapSortJF44/article.tex 754 5860
 tests/GapSortJF45/article.tex 758 5868
 tests/GapSortJF46/article.tex 827 6084
 tests/GapSortJF47/article.tex 581 5556
+tests/GapSortJF48/article.tex 225 8244
+tests/GapSortJF49/article.tex 198 7998
 tests/GapSortJF5/article.tex 653 4882
+tests/GapSortJF50/article.tex 137 7280
+tests/GapSortJF51/article.tex 157 3586
+tests/GapSortJF52/article.tex 153 5017
+tests/GapSortJF53/article.tex 69 7032
+tests/GapSortJF54/article.tex 91 3472
+tests/GapSortJF55/article.tex 52 2891
+tests/GapSortJF56/article.tex 81 3005
+tests/GapSortJF57/article.tex 79 3098
+tests/GapSortJF58/article.tex 185 4298
+tests/GapSortJF59/article.tex 138 7305
+tests/GapSortJF60/article.tex 144 7160
+tests/GapSortJF61/article.tex 156 3483
+tests/GapSortJF62/article.tex 29 2391
+tests/GapSortJF63/article.tex 174 4833
+tests/GapSortJF64/article.tex 131 5771
+tests/GapSortJF65/article.tex 177 7420
+tests/GapSortJF66/article.tex 171 7248
+tests/GapSortJF67/article.tex 135 6300
+tests/GapSortJF68/article.tex 49 5845
+tests/GapSortJF69/article.tex 50 5762
+tests/GapSortJF70/article.tex 101 7797
+tests/GapSortJF71/article.tex 151 7670
+tests/GapSortJF72/article.tex 49 5925
+tests/GapSortJF73/article.tex 107 6449
+tests/GapSortJF74/article.tex 46 5683
 tests/GapSortKN1/article.tex 172 4067
 tests/GapSortKN3/article.tex 426 3535
 tests/GapSortKS1/article.tex 639 7117

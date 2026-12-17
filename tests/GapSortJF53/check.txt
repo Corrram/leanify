@@ -1,0 +1,4 @@
+tests/GapSortJF53/article.tex:15:137: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall Z\in \mathrm{Type},\ \operatorname{SmallCategory}(Z)\land \operatorname{UOppositeOf}(X)(Z)\land \operatorname{Opposite}(Z,X)\Rightarrow \forall s\in \operatorname{UFunctorOf}(Z)(\operatorname{JFSetCatOf}),\ \forall t\in \operatorname{JFPresieveOf}(X)\text{ with }\operatorname{PresieveOn}(y)(t),\ \operatorname{SheafForPresieve}(t)(s)\Rightarrow \operatorname{SeparatedForPresieve}(t)(s)
+tests/GapSortJF53/article.tex: 0 definitions, 1 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

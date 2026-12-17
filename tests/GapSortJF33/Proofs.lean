@@ -19,7 +19,7 @@ theorem proof0 : obligation0 := ⟨True.intro, by
     · refine CategoryTheory.ConcreteCategory.hom_ext _ _ fun x => ?_; exact (MulEquiv.ofBijective φ hb).apply_symm_apply x⟩
 /- finitegroupobject -/
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intros; rename_i h; obtain ⟨φ, hφ, e⟩ := h; exact congrArg Sigma.fst e⟩
+  unfold claim1; intros; rename_i h; obtain ⟨hX, hY, ⟨i⟩⟩ := h; subst hX; subst hY; have hb := Nat.card_eq_of_bijective _ (CategoryTheory.ConcreteCategory.bijective_of_isIso i.hom); simp only [cardOf, Set.ncard_univ]; exact_mod_cast hb⟩
 /- finiteaddgroupiso -/
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; intros; rename_i h; obtain ⟨φ, rfl, e⟩ := h; cases e; constructor
@@ -29,6 +29,6 @@ theorem proof2 : obligation2 := ⟨True.intro, by
     · refine CategoryTheory.ConcreteCategory.hom_ext _ _ fun x => ?_; exact (AddEquiv.ofBijective φ hb).apply_symm_apply x⟩
 /- finiteaddgroupobject -/
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intros; rename_i h; obtain ⟨φ, hφ, e⟩ := h; exact congrArg Sigma.fst e⟩
+  unfold claim3; intros; rename_i h; obtain ⟨hX, hY, ⟨i⟩⟩ := h; subst hX; subst hY; have hb := Nat.card_eq_of_bijective _ (CategoryTheory.ConcreteCategory.bijective_of_isIso i.hom); simp only [cardOf, Set.ncard_univ]; exact_mod_cast hb⟩
 
 end GapSortJF33.Proofs

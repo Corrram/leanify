@@ -21,13 +21,13 @@ theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; intros; rename_i h; obtain ⟨φ, rfl, e⟩ := h; cases e; exact CategoryTheory.ConcreteCategory.isIso_iff_bijective _⟩
 /- magmaobject -/
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intros; rename_i h; obtain ⟨φ, hφ, e⟩ := h; exact congrArg Sigma.fst e⟩
+  unfold claim3; intros; rename_i hX hY hi hfin; subst hX; subst hY; obtain ⟨i⟩ := hi; exact Finite.of_surjective _ (CategoryTheory.ConcreteCategory.bijective_of_isIso i.hom).2⟩
 /- semigroupiso -/
 theorem proof4 : obligation4 := ⟨True.intro, by
   unfold claim4; intros; rename_i h; obtain ⟨φ, rfl, e⟩ := h; cases e; exact CategoryTheory.ConcreteCategory.isIso_iff_bijective _⟩
 /- semigroupobject -/
 theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; intros; rename_i h; obtain ⟨φ, hφ, e⟩ := h; exact congrArg Sigma.fst e⟩
+  unfold claim5; intros; rename_i hX hY hi hfin; subst hX; subst hY; obtain ⟨i⟩ := hi; exact Finite.of_surjective _ (CategoryTheory.ConcreteCategory.bijective_of_isIso i.hom).2⟩
 /- monoidiso -/
 theorem proof6 : obligation6 := ⟨True.intro, by
   unfold claim6; intros; rename_i h; obtain ⟨φ, rfl, e⟩ := h; cases e; exact CategoryTheory.ConcreteCategory.isIso_iff_bijective _⟩

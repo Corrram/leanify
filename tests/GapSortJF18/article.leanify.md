@@ -1,19 +1,19 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.15.0 for the article with pin `fnv1a64:6f3fa4f6f8e6f902`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.15.0 for the article with pin `fnv1a64:67e61e1b9276ba8c`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
 - **Claims:** 4 read from the article: 0 derived in the text from the claims they cite, 4 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 8 of 8 are read. Of the 8 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 9 of 9 are read. Of the 9 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
 | Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
 |---|---|---|---|---|---|---|
-| lemma `finiteetale` | 15 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `finiteetale` | 15 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `finiteetaleiso` | 19 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `semimoduleobject` | 23 | 2 of 2 | 1 | 1 companion proof | no proof |  |
 | lemma `fgmodulesmono` | 27 | 2 of 2 | 1 | 1 companion proof | no proof |  |

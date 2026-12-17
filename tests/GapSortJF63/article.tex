@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Kernels, images and biproducts of modules.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Kernels, images and biproducts of modules}
+
+\begin{lemma}\label{modkernels}
+Let $R$ be a ring. Let $X$, $Y$ and $K$ be objects of the category of modules over $R$. Let $g\colon X\to Y$ be a morphism. The category of modules over $R$ has kernels. If $K$ is the kernel submodule of $g$, then the kernel of $g$ is isomorphic as an object to $K$. If $g$ is a monomorphism, then the kernel submodule of $g$ is a zero object of the category of modules over $R$. If $K$ is the image submodule of $g$, then the image of $g$ is isomorphic as an object to $K$. If $g$ is an epimorphism, then the image submodule of $g$ is isomorphic as an object to $Y$. If $K$ is the quotient module by the image of $g$, then the cokernel of $g$ is isomorphic as an object to $K$. If $K$ is the module of pairs of $X$ and $Y$, then the biproduct of $X$ and $Y$ is isomorphic as an object to $K$.
+\end{lemma}
+
+\begin{lemma}\label{abkermono}
+Let $X$ and $Y$ be objects of the category of abelian groups. Let $g\colon X\to Y$ be a morphism. If the kernel of $g$ is a zero object of the category of abelian groups, then $g$ is a monomorphism. If $g$ is an epimorphism, then the cokernel of $g$ is a zero object of the category of abelian groups.
+\end{lemma}
+
+\end{document}

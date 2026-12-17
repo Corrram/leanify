@@ -12,7 +12,7 @@ open GapSortJF18 Leanify.Types CategoryTheory
 
 /- finiteetale -/
 theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; intro R _ A _ _ h; exact h.2⟩
+  unfold claim0; intro R _ A _ _ X h; obtain ⟨rfl, h⟩ := h; exact h.2⟩
 /- finiteetaleiso -/
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; intro R _ X Y f h; have := h.1; let e := CommAlgCat.algEquivOfIso (CategoryTheory.asIso f); have h1 := h.2.1; have h2 := h.2.2

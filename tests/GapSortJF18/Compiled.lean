@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapSortJF18.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapSortJF18 "article.tex" "fnv1a64:6f3fa4f6f8e6f902" with GapSortJF18.vocabulary
+#leanify_article GapSortJF18 "article.tex" "fnv1a64:67e61e1b9276ba8c" with GapSortJF18.vocabulary

@@ -1,0 +1,5 @@
+tests/GapSortJF66/article.tex:15:103: info: claim 0: \forall x\in \operatorname{UFunctorOf}(\operatorname{JFCommMonCatOf})(\operatorname{JFCommGrpCatOf})\text{ with }x=\operatorname{UnitsCommMonFunctor}(y\mapsto \top)(y\mapsto \top),\ \operatorname{Adjunction}(\operatorname{ForgetCommGrpCommMon}(y\mapsto \top)(y\mapsto \top))(x)
+tests/GapSortJF66/article.tex:19:90: info: claim 1: \forall x\in \operatorname{UFunctorOf}(\operatorname{JFCommGrpCatOf})(\operatorname{LZGrpCatOf})\text{ with }x=\operatorname{ForgetCommGrpGrp}(y\mapsto \top)(y\mapsto \top),\ \operatorname{Adjunction}(\operatorname{AbelianizeFunctor}(y\mapsto \top)(y\mapsto \top))(x)
+tests/GapSortJF66/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

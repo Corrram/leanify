@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Supports of ideal sheaves, smooth and quasi-finite loci.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Supports of ideal sheaves, smooth and quasi-finite loci}
+
+\begin{lemma}\label{supportmono}
+Let $X$ be a scheme. Let $I$ and $J$ be quasi-coherent ideal sheaves on $X$. Let $U$ be an open subscheme of $X$. If $I$ is contained in $J$ and $U$ is the complement of the support of $J$, then the complement of the support of $I$ is contained in $U$. If $J$ is the radical of $I$, then the complement of the support of $J$ equals the complement of the support of $I$. If $I$ is the vanishing ideal sheaf of the complement of $U$, then the complement of the support of $I$ equals $U$. If $I$ is the vanishing ideal sheaf of the complement of $U$, then the closed subscheme defined by $I$ is reduced.
+\end{lemma}
+
+\begin{lemma}\label{directinverse}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. Let $I$ and $K$ be quasi-coherent ideal sheaves on $X$. Let $J$ and $L$ be quasi-coherent ideal sheaves on $Y$. Suppose that $f$ is quasi-compact. If $L$ equals the direct image ideal sheaf of $I$ along $f$ and $K$ equals the inverse image ideal sheaf of $J$ along $f$, then $J$ is contained in $L$ if and only if $K$ is contained in $I$.
+\end{lemma}
+
+\begin{lemma}\label{smoothlocus}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. If $f$ is smooth, then the inclusion morphism of the smooth locus of $f$ is an isomorphism. If $f$ is locally of finite type and locally quasi-finite, then the inclusion morphism of the quasi-finite locus of $f$ is an isomorphism.
+\end{lemma}
+
+\end{document}

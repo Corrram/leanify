@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about functors between named categories, sieves, sheaves and schemes (agent JF, checkpoint 4): Change of rings and local cohomology as functors (4).
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors, sieves and schemes, batch JF: Change of rings and local cohomology as functors (4)}
+
+\begin{lemma}\label{restrictcoextend}
+Let $R$ be a ring. Let $S$ be a ring. Let $f\colon R\to S$ be a ring homomorphism. Let $F$ be a functor from the category of modules over $S$ to the category of modules over $R$. Let $G$ be a functor from the category of modules over $R$ to the category of modules over $S$. If $F$ is the functor of restriction of scalars along $f$ and $G$ is the functor of coextension of scalars along $f$, then $F$ is left adjoint to $G$. If $f$ is bijective and $F$ is the functor of restriction of scalars along $f$, then $F$ is an equivalence of categories.
+\end{lemma}
+
+\end{document}
