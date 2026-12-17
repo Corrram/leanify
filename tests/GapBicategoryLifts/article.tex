@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Kan lifts in a bicategory}
+
+\begin{lemma}\label{left}
+Let $B$ be a bicategory. Let $f$ be a one-cell in $B$ and let $g$ be a one-cell in $B$.
+Let $E$ be a bicategorical left lift of $g$ relative to $f$.
+Let $K$ be a bicategorical left lift of $g$ relative to $f$.
+Let $u$ be a one-cell in $B$ and let $v$ be a one-cell in $B$.
+Suppose that $u$ is the underlying one-cell of $E$ and $v$ is the underlying one-cell of $K$.
+If $E$ is universal and $K$ is universal, then $u$ is isomorphic to $v$.
+\end{lemma}
+
+\begin{lemma}\label{absoluteleft}
+Let $B$ be a bicategory. Let $f$ be a one-cell in $B$ and let $g$ be a one-cell in $B$.
+Let $E$ be a bicategorical left lift of $g$ relative to $f$.
+If $E$ is absolute, then $E$ is universal.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $B$ be a bicategory. Let $f$ be a one-cell in $B$ and let $g$ be a one-cell in $B$.
+Let $E$ be a bicategorical right lift of $g$ relative to $f$.
+Let $K$ be a bicategorical right lift of $g$ relative to $f$.
+Let $u$ be a one-cell in $B$ and let $v$ be a one-cell in $B$.
+Suppose that $u$ is the underlying one-cell of $E$ and $v$ is the underlying one-cell of $K$.
+If $E$ is universal and $K$ is universal, then $u$ is isomorphic to $v$.
+\end{lemma}
+
+\begin{lemma}\label{absoluteright}
+Let $B$ be a bicategory. Let $f$ be a one-cell in $B$ and let $g$ be a one-cell in $B$.
+Let $E$ be a bicategorical right lift of $g$ relative to $f$.
+If $E$ is absolute, then $E$ is universal.
+\end{lemma}
+
+\end{document}

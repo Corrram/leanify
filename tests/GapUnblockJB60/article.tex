@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 10, batch JB10)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Families of sections}
+
+\begin{lemma}\label{compatible}
+Let $C$ be a category and let $X\in C$. Let $R$ be a presieve on $X$. Let $F$ be a set-valued presheaf on $C$. Let $s$ be a assignment of sections of $F$ over $R$. If $s$ is amalgamable, then $s$ is compatible.
+\end{lemma}
+
+\end{document}

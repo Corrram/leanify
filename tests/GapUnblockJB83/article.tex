@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 13, batch JB13)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Infinite places of number fields}
+
+\begin{lemma}\label{completion}
+Let $K$ be a number field and let $v\colon K\to\mathbb{R}$ be an infinite place. Let $x$ be an element of the completion at $v$. Then the additive inverse of the additive inverse of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{logarithmic}
+Let $K$ be a number field. Let $y$ be an element of the Dirichlet logarithmic space of $K$. Then the additive inverse of the additive inverse of $y$ equals $y$.
+\end{lemma}
+
+\end{document}

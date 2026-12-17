@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 11, batch JB11)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homotopy equivalences and relative homotopies}
+
+\begin{lemma}\label{equivalence}
+Let $X$ and $Y$ be topological spaces. Let $f\colon X\to Y$ be a map. If $f$ is a homotopy equivalence, then $f$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{relative}
+Let $X$ and $Y$ be topological spaces. Let $f\colon X\to Y$ be a map and let $g\colon X\to Y$ be a map. Let $H$ be a relative homotopy on $X$ with values in $Y$. Let $A$ be the fixed set specified by $H$. If $H$ joins $f$ to $g$, then $f$ is homotopic to $g$ relative to $A$.
+\end{lemma}
+
+\end{document}

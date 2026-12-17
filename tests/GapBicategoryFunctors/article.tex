@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Comparison maps of pseudofunctors}
+
+\begin{lemma}\label{lax}
+Let $B$ and $C$ be bicategories. Let $F\colon B\to C$ be a pseudofunctor and let $G\colon B\to C$ be a lax functor.
+Suppose that $G$ is the underlying lax functor of $F$.
+Then $G$ is strong.
+Then the underlying prelax functor of $G$ is equal to the underlying prelax functor of $F$.
+\end{lemma}
+
+\begin{lemma}\label{oplax}
+Let $B$ and $C$ be bicategories. Let $F\colon B\to C$ be a pseudofunctor and let $G\colon B\to C$ be an oplax functor.
+Suppose that $G$ is the underlying oplax functor of $F$.
+Then $G$ is strong.
+Then the underlying prelax functor of $G$ is equal to the underlying prelax functor of $F$.
+\end{lemma}
+
+\begin{lemma}\label{prelax}
+Let $B$ and $C$ be bicategories. Let $F\colon B\to C$ be a pseudofunctor and let $P\colon B\to C$ be a prelax functor.
+Let $X\in B$. If $P$ is the underlying prelax functor of $F$, then the image of $X$ under $P$ is equal to the image of $X$ under $F$.
+\end{lemma}
+
+\end{document}

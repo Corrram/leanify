@@ -1,0 +1,5 @@
+tests/GapUnblockJB92/article.tex:15:118: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBOpenFamilyOf}(X),\ \forall z\in \operatorname{JBOpenBelowOf}(X)\text{ with }\operatorname{openBelowFamily}(y)(z),\ \operatorname{Open}(\operatorname{openBelowSet}(z))
+tests/GapUnblockJB92/article.tex:19:97: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompactOpenOf}(X),\ \operatorname{Compact}(\operatorname{compactOpenCarrier}(y))
+tests/GapUnblockJB92/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

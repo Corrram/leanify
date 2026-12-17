@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 16, batch JB16)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplicial pairings}
+
+\begin{lemma}\label{ambient}
+Let $X$ be a simplicial set and let $A$ be a simplicial subset of $X$. Let $s$ be an exterior simplex of $A$. Then the ambient simplex of $s$ is nondegenerate.
+\end{lemma}
+
+\begin{lemma}\label{proper}
+Let $X$ be a simplicial set and let $A$ be a simplicial subset of $X$. Let $C$ be a pairing core of $A$. If $C$ is proper, then the induced pairing of $C$ is proper.
+\end{lemma}
+
+\end{document}

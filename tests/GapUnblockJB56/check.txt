@@ -1,0 +1,5 @@
+tests/GapUnblockJB56/article.tex:15:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{JBPreOneOf}(X)\text{ with }\operatorname{preOneTarget}(y)(z),\ \operatorname{MorFamilyInto}(y)(\operatorname{levelZero}(z))
+tests/GapUnblockJB56/article.tex:19:67: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{JFMorFamilyOf}(X)\text{ with }\operatorname{MorFamilyInto}(y)(z),\ \operatorname{refinementFrom}(z)(\operatorname{refinementId}(z))\land \operatorname{refinementTo}(z)(\operatorname{refinementId}(z))
+tests/GapUnblockJB56/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

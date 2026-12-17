@@ -1,0 +1,5 @@
+tests/GapContinuedData/article.tex:8:97: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{RegularExpansionOf}(X)\text{ with }z=\operatorname{OneTermRegular}(y),\ \operatorname{RegularInitialCoefficient}(z)=y
+tests/GapContinuedData/article.tex:12:132: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsStrictOrderedRing}(X)\Rightarrow \forall y\in \operatorname{RegularExpansionOf}(X),\ \forall z\in \operatorname{GenContFract}(X)\text{ with }\operatorname{JASimpContFrac}(z),\ z=\operatorname{RegularAsSimple}(y)\Rightarrow \operatorname{InitialCoefficient}(z)=\operatorname{RegularInitialCoefficient}(y)
+tests/GapContinuedData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

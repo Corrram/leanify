@@ -1,0 +1,6 @@
+tests/GapWordData/article.tex:8:115: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ProductWordOf}(X),\ \forall z\in \operatorname{ProductWordOf}(X),\ \forall s\in \operatorname{ProductWordOf}(X)\text{ with }s=\operatorname{ProductWordAppend}(y)(z),\ \operatorname{ProductWordFirst}(s)=\operatorname{ProductWordFirst}(y)
+tests/GapWordData/article.tex:12:103: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SumWordOf}(X),\ \forall z\in \operatorname{SumWordOf}(X),\ \forall s\in \operatorname{SumWordOf}(X)\text{ with }s=\operatorname{SumWordAppend}(y)(z),\ \operatorname{SumWordFirst}(s)=\operatorname{SumWordFirst}(y)
+tests/GapWordData/article.tex:16:64: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{DeferredOf}(X),\ \forall z\in \operatorname{DeferredOf}(X)\text{ with }z=\operatorname{DelayOnce}(y),\ \operatorname{AfterStep}(z)=y
+tests/GapWordData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

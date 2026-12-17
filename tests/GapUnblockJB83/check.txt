@@ -1,0 +1,5 @@
+tests/GapUnblockJB83/article.tex:15:130: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{NumberField}(X)\Rightarrow \forall y\in X\to \mathbb{R}\text{ with }\operatorname{IsInfinitePlace}(y),\ \forall z\in \operatorname{JBPlaceCompletionOf}(X)\text{ with }\operatorname{completionAt}(y)(z),\ \operatorname{placeNegative}(\operatorname{placeNegative}(z))=z
+tests/GapUnblockJB83/article.tex:19:93: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\land \operatorname{NumberField}(X)\Rightarrow \forall y\in \operatorname{JBLogVectorOf}(X),\ \operatorname{logVectorNegative}(\operatorname{logVectorNegative}(y))=y
+tests/GapUnblockJB83/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

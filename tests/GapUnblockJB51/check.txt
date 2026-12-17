@@ -1,0 +1,4 @@
+tests/GapUnblockJB51/article.tex:15:43: info: claim 0: \forall x\in \operatorname{JBRealCauSeq},\ \forall y\in \operatorname{JBRealCauSeq}\text{ with }\operatorname{nullSequence}(x)\land \operatorname{nullSequence}(y),\ \operatorname{nullSequence}(\operatorname{cauchySum}(x)(y))
+tests/GapUnblockJB51/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

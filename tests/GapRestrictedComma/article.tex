@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Composition in restricted comma categories}
+
+\begin{lemma}\label{composition}
+Let $A$, $B$ and $C$ be categories. Let $F\colon A\to C$ be a functor and let $G\colon B\to C$ be a functor.
+Let $P$ be a class of morphisms of $C$, let $Q$ be a class of morphisms of $A$ and let $W$ be a class of morphisms of $B$.
+Let $X,Y,Z\in\mathrm{Comma}(F,G)$. Let $f\colon X\to Y$ be a morphism and let $g\colon Y\to Z$ be a morphism.
+Suppose that $f$ is admissible for the restricted comma category with structure class $P$ and component classes $Q$ and $W$.
+If $g$ is admissible for the restricted comma category with structure class $P$ and component classes $Q$ and $W$, then $g\circ f$ is admissible for the restricted comma category with structure class $P$ and component classes $Q$ and $W$.
+\end{lemma}
+
+\end{document}

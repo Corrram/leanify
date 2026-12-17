@@ -1,0 +1,5 @@
+tests/GapUnblockJB76/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBWeakStarOf}(X)\text{ with }\operatorname{weakStarAmbient}(z\mapsto \top)(y),\ \operatorname{Continuous}(\operatorname{weakStarFunctional}(y))
+tests/GapUnblockJB76/article.tex:19:93: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBClosedSpaceOf}(X)\text{ with }\operatorname{closedAmbient}(z\mapsto \top)(y),\ \operatorname{Closed}(\operatorname{closedCarrier}(y))
+tests/GapUnblockJB76/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

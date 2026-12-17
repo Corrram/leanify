@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 16, batch JB16)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Truncation in degree two}
+
+\begin{lemma}\label{source}
+Let $X$ be a two-truncated simplicial set and let $e$ be a truncated edge in $X$. Then the source object of $e$ is an object of the homotopy category of $X$.
+\end{lemma}
+
+\begin{lemma}\label{diagonal}
+Let $X$ be a two-truncated simplicial set and let $T$ be a truncated composition triangle in $X$. Then the diagonal edge of $T$ is a truncated edge in $X$.
+\end{lemma}
+
+\begin{lemma}\label{initial}
+Let $X$ be a two-truncated simplicial set and let $p$ be a truncated path in $X$. Then the initial object of $p$ is an object of the homotopy category of $X$.
+\end{lemma}
+
+\end{document}

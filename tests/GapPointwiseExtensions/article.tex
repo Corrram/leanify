@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Universality of pointwise Kan extensions}
+
+\begin{lemma}\label{left}
+Let $C$, $D$ and $H$ be categories. Let $F\colon C\to H$ be a functor and let $L\colon C\to D$ be a functor.
+Let $E$ be a left extension of $F$ relative to $L$. Let $X\in D$.
+If $E$ is pointwise universal, then $E$ is universal.
+If $E$ is pointwise universal, then $E$ is pointwise universal at $X$.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $C$, $D$ and $H$ be categories. Let $F\colon C\to H$ be a functor and let $L\colon C\to D$ be a functor.
+Let $E$ be a right extension of $F$ relative to $L$. Let $X\in D$.
+If $E$ is pointwise universal, then $E$ is universal.
+If $E$ is pointwise universal, then $E$ is pointwise universal at $X$.
+\end{lemma}
+
+\end{document}

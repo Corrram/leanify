@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Forgetting braiding compatibility}
+
+\begin{lemma}\label{structure}
+Let $C$ and $D$ be braided monoidal categories.
+Let $F\colon C\to D$ be a bundled lax braided functor and let $G\colon C\to D$ be a bundled lax monoidal functor.
+Suppose that $G$ is the underlying bundled lax monoidal functor of $F$.
+Then the underlying functor of $G$ is equal to the underlying functor of $F$.
+\end{lemma}
+
+\begin{lemma}\label{monoidal}
+Let $C$ and $D$ be monoidal categories.
+Let $F\colon C\to D$ be a bundled lax monoidal functor and let $G\colon C\to D$ be a functor.
+If $G$ is the underlying functor of $F$, then $G$ is lax monoidal.
+\end{lemma}
+
+\end{document}

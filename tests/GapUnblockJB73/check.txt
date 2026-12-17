@@ -1,0 +1,4 @@
+tests/GapUnblockJB73/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Fintype}(X)\land \operatorname{DecidableEq}(X)\Rightarrow \forall y\in \operatorname{JBTorusOf}(X),\ \operatorname{torusNeg}(\operatorname{torusNeg}(y))=y
+tests/GapUnblockJB73/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

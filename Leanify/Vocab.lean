@@ -1315,7 +1315,7 @@ def tyNeedsMissing (V : Vocab) (ts : List Ty) (fits : Ty → Bool) : Ty → List
      | .tcon c =>
        if ts.contains a then
          ((V.tycon? c).map fun tc =>
-           if tc.args.isEmpty then (tc.needs.map fun n => Ty.tapp (.tcon n) a).filter (!fits ·) else []).getD []
+           if tc.args.isEmpty then (tc.needs.map fun n => V.classAt n a).filter (!fits ·) else []).getD []
        else []
      | _ => []) ++ tyNeedsMissing V ts fits f ++ tyNeedsMissing V ts fits a
   | .fn a b => tyNeedsMissing V ts fits a ++ tyNeedsMissing V ts fits b

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 14, batch JB14)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Modular forms and slash invariance}
+
+\begin{lemma}\label{modular}
+Let $\Gamma$ be a subgroup of the real general linear group of degree two. Let $f$ be a modular form on $\Gamma$. Then the weight of the slash-invariant form underlying $f$ equals the weight of $f$.
+\end{lemma}
+
+\begin{lemma}\label{cusp}
+Let $\Gamma$ be a subgroup of the real general linear group of degree two. Let $f$ be a cusp form on $\Gamma$. Then the weight of the modular form underlying $f$ equals the weight of $f$.
+\end{lemma}
+
+\end{document}

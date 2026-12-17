@@ -1,0 +1,4 @@
+tests/GapUnblockJB59/article.tex:15:132: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{JBSinkClassOf}(X),\ \forall s\in \operatorname{JFMorFamilyOf}(X)\text{ with }\operatorname{MorFamilyInto}(y)(s),\ \forall t\in \operatorname{JFPrecoverageOf}(X)\text{ with }t=\operatorname{sinkPrecoverage}(z)\land \operatorname{sinkMember}(z)(s),\ \operatorname{CoveringFamily}(t)(s)
+tests/GapUnblockJB59/article.tex: 0 definitions, 1 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 10, batch JB10)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Local predicates}
+
+\begin{lemma}\label{localization}
+Let $X$ be an object of the category of topological spaces. Let $P$ be a prelocal predicate on $X$. Then the localization of $P$ is a local predicate on $X$.
+\end{lemma}
+
+\begin{lemma}\label{sheaf}
+Let $X$ be an object of the category of topological spaces. Let $P$ be a local predicate on $X$. Then the underlying prelocal predicate of $P$ satisfies the sheaf condition.
+\end{lemma}
+
+\end{document}

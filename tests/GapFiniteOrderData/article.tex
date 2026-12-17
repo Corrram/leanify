@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Extended integers}
+
+\begin{lemma}\label{maximum}
+Let $x$ and $y$ be extended integers. If $x$ is finite and $y$ is finite, then the larger of $x$ and $y$ is finite.
+\end{lemma}
+
+\section{Finite chains}
+
+\begin{lemma}\label{indexbound}
+Let $n$ be a nonnegative integer and let $i$ be a position in a sequence of length $n$. Then the index of the position $i$ is less than $n$.
+\end{lemma}
+
+\begin{lemma}\label{reflection}
+Let $n$ be a nonnegative integer and let $i$ be a position in a sequence of length $n$. Let $j$ be a position in a sequence of length $n$. If $j$ is the position opposite $i$, then $i$ is the position opposite $j$.
+\end{lemma}
+
+\begin{lemma}\label{blocks}
+Let $n$ be a nonnegative integer and let $p$ be a partition of a chain of length $n$. Then the number of blocks of $p$ is at most $n$.
+\end{lemma}
+
+\section{Singletons}
+
+\begin{lemma}\label{unit}
+Let $x$ be an element of the unit type. Then $x$ is the canonical element of the unit type.
+\end{lemma}
+
+\begin{lemma}\label{terminal}
+Let $X$ be an object of the terminal category and let $f\colon X\to X$ be a morphism. Then $f$ is an isomorphism.
+\end{lemma}
+
+\section{Initial segments}
+
+\begin{lemma}\label{initial}
+Let $X$ and $Y$ be partially ordered sets and let $f\colon X\to Y$ be an initial segment embedding. Then $f$ is an order embedding.
+\end{lemma}
+
+\begin{lemma}\label{principal}
+Let $X$ and $Y$ be partially ordered sets and let $f\colon X\to Y$ be a principal segment embedding. Then $f$ is an initial segment embedding.
+\end{lemma}
+
+\end{document}

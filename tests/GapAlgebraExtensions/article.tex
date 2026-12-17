@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Sections and differentials}
+
+\begin{lemma}\label{section}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $P$ be an algebra extension of $A$ over $R$. Let $u$ be an element of the extension ring of $P$ and let $a\in A$. If $u$ is the chosen lift of $a$ in $P$, then the projection of $u$ to the quotient algebra equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{homology}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $P$ be an algebra extension of $A$ over $R$. Let $h$ be an element of the first cotangent homology of $P$. Let $c$ be an element of the cotangent module of $P$ and let $x$ be an element of the cotangent space of $P$. If $c$ is the underlying cotangent class of $h$ and $x$ is the cotangent differential of $c$, then $x$ is zero in the cotangent space.
+\end{lemma}
+
+\section{Systems of generators}
+
+\begin{lemma}\label{expressions}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $G$ be a system of algebra generators of $A$ over $R$. Let $p$ be an element of the polynomial ring of $G$ and let $a\in A$. If $p$ is the chosen polynomial expression of $a$ in $G$, then the value of $p$ at the generators equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{substitution}
+Let $R$ be a commutative ring and let $A$ be a commutative algebra over $R$. Let $G$ be a system of algebra generators of $A$ over $R$. Let $H$ be a system of algebra generators of $A$ over $R$. Let $f$ be a homomorphism of systems of generators from $G$ to $H$. Let $p$ be an element of the polynomial ring of $G$ and let $q$ be an element of the polynomial ring of $H$. If $q$ is obtained under $f$ by substitution in $p$, then the value of $q$ at the generators equals the value of $p$ at the generators.
+\end{lemma}
+
+\section{Lie algebras and algebra norms}
+
+\begin{lemma}\label{cartan}
+Let $R$ be a commutative ring and let $L$ be a Lie algebra over $R$. Let $B$ be a Cartan and root generator basis of $L$ over $R$. Let $x\in L$. If $x$ lies in the set of Cartan generators of $B$, then $x$ lies in the distinguished subalgebra of $B$.
+\end{lemma}
+
+\begin{lemma}\label{norm}
+Let $R$ be a normed commutative ring and let $A$ be an algebra over $R$. Let $n$ be an algebra norm on $A$ over $R$ and let $a\in A$. Then the value of the algebra norm $n$ at $-a$ equals the value of the algebra norm $n$ at $a$.
+\end{lemma}
+
+\section{Ring maps}
+
+\begin{lemma}\label{automorphism}
+Let $R$ be a ring and let $f\colon R\to R$ be a map. If $f$ is a ring automorphism, then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{star}
+Let $R$ and $S$ be star rings and let $f\colon R\to S$ be a map. Let $x,y\in R$. If $f$ is a nonunital star ring homomorphism, then $f(x+y)=f(x)+f(y)$.
+\end{lemma}
+
+\end{document}

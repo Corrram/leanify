@@ -1,0 +1,5 @@
+tests/GapUnblockJB71/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{JBUpperPointOf}(X),\ \operatorname{upperCopy}(\operatorname{lowerCopy}(y))=y
+tests/GapUnblockJB71/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{JBLowerPointOf}(X),\ \operatorname{lowerCopy}(\operatorname{upperCopy}(y))=y
+tests/GapUnblockJB71/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

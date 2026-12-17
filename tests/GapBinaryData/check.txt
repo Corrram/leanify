@@ -1,0 +1,6 @@
+tests/GapBinaryData/article.tex:8:134: info: claim 0: \forall x\in \operatorname{BinaryPositive},\ \forall y\in \operatorname{BinaryPositive},\ \forall z\in \operatorname{BinaryUnsigned}\text{ with }z=\operatorname{UnsignedForm}(x),\ z=\operatorname{UnsignedForm}(y)\Rightarrow x=y
+tests/GapBinaryData/article.tex:12:131: info: claim 1: \forall x\in \operatorname{BinaryPositive},\ \forall y\in \operatorname{BinaryPositive},\ \forall z\in \operatorname{BinarySigned}\text{ with }z=\operatorname{NegativeForm}(x),\ z=\operatorname{NegativeForm}(y)\Rightarrow x=y
+tests/GapBinaryData/article.tex:16:145: info: claim 2: \forall x\in \operatorname{BinaryMixed},\ \forall y\in \operatorname{BinaryMixed},\ \forall z\in \operatorname{BinaryTwos}\text{ with }z=\operatorname{ExtendedForm}(x),\ z=\operatorname{ExtendedForm}(y)\Rightarrow x=y
+tests/GapBinaryData/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

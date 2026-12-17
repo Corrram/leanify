@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Congruence classes}
+
+\begin{lemma}\label{mulclass}
+Let $M$ be a monoid and let $R$ be a multiplicative congruence relation on $M$. Let $u$ be an element of the quotient monoid of $M$ by $R$. Let $x,y\in M$. Suppose that $u$ is represented by $x$. Then $u$ is represented by $y$ if and only if $R(x,y)$.
+\end{lemma}
+
+\begin{lemma}\label{addclass}
+Let $M$ be an additive monoid and let $R$ be an additive congruence relation on $M$. Let $u$ be an element of the quotient additive monoid of $M$ by $R$. Let $x,y\in M$. Suppose that $u$ is represented by $x$. Then $u$ is represented by $y$ if and only if $R(x,y)$.
+\end{lemma}
+
+\begin{lemma}\label{ringclass}
+Let $A$ be a ring and let $R$ be a ring congruence relation on $A$. Let $u$ be an element of the quotient ring of $A$ by $R$. Let $x,y\in A$. Suppose that $u$ is represented by $x$. Then $u$ is represented by $y$ if and only if $R(x,y)$.
+\end{lemma}
+
+\section{Quotients by generators}
+
+\begin{lemma}\label{setquot}
+Let $X$ be a set and let $R$ be a relation on $X$. Let $u$ be an element of the set obtained from $X$ by identifying the pairs in $R$. Let $x,y\in X$. If $R(x,y)$ and $u$ is represented by $x$, then $u$ is represented by $y$.
+\end{lemma}
+
+\begin{lemma}\label{ringquot}
+Let $A$ be a ring and let $R$ be a relation on $A$. Let $u$ be an element of the ring obtained from $A$ by identifying the pairs in $R$. Let $x,y\in A$. If $R(x,y)$ and $u$ is represented by $x$, then $u$ is represented by $y$.
+\end{lemma}
+
+\section{Power bases}
+
+\begin{lemma}\label{integralgenerator}
+Let $R$ be a commutative ring and let $A$ be an algebra over $R$. Let $B$ be a power basis of $A$ over $R$. Then the generator of the power basis $B$ is integral over $R$.
+\end{lemma}
+
+\begin{lemma}\label{positivelength}
+Let $K$ be a field and let $L$ be a field extension of $K$. Let $B$ be a power basis of $L$ over $K$. Then the length of the power basis $B$ is positive.
+\end{lemma}
+
+\end{document}

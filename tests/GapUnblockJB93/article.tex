@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 15, batch JB15)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Paths and embeddings of graphs}
+
+\begin{lemma}\label{path}
+Let $V$ be a set and let $G$ be a simple graph on $V$. Let $p$ be a simple path in $G$. Then the underlying walk of $p$ is a trail in $G$.
+\end{lemma}
+
+\begin{lemma}\label{embedding}
+Let $V$ be a set and let $X$ be a metric space. Let $G$ be a simple graph on $V$. Let $f\colon V\to X$ be a map. If $f$ is a unit-distance embedding of $G$, then $f$ is injective.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapTreeData/article.tex:8:128: info: claim 0: \forall x\in \operatorname{WTreePackageLayer},\ \forall y\in \operatorname{PolynomialShape},\ \forall z\in \operatorname{WTreePackage}\text{ with }\operatorname{WTreePackageOver}(y)(z),\ x=\operatorname{WTreePackageRoot}(z)\Rightarrow \operatorname{WTreePackageAssemble}(x)=z
+tests/GapTreeData/article.tex:12:130: info: claim 1: \forall x\in \operatorname{MTreePackageLayer},\ \forall y\in \operatorname{PolynomialShape},\ \forall z\in \operatorname{MTreePackage}\text{ with }\operatorname{MTreePackageOver}(y)(z),\ x=\operatorname{MTreePackageRoot}(z)\Rightarrow \operatorname{MTreePackageAssemble}(x)=z
+tests/GapTreeData/article.tex:16:121: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{LinearOrder}(X)\Rightarrow \forall y\in \operatorname{BalancedSetOf}(X),\ \forall z\in \operatorname{RawSearchTreeOf}(X)\text{ with }z=\operatorname{UnderlyingSearchTree}(y),\ \operatorname{RawTreeSize}(z)=\operatorname{BalancedSize}(y)
+tests/GapTreeData/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

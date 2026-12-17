@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{dualpoint}
+Let $X$ be a partially ordered set, let $x\in X$ and let $y$ be an element of the order dual of $X$. If $y$ is the dual point of $x$, then the underlying element of $y$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{oppositepoint}
+Let $X$ be a monoid, let $x\in X$ and let $y$ be an element of the opposite monoid of $X$. If $y$ is the opposite element of $x$, then the underlying element of $y$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{additivepoint}
+Let $X$ be a monoid, let $x\in X$ and let $y$ be an element of the additive copy of $X$. If $y$ is the additive image of $x$, then the underlying element of $y$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{multiplicativepoint}
+Let $X$ be an additive monoid, let $x\in X$ and let $y$ be an element of the multiplicative copy of $X$. If $y$ is the multiplicative image of $x$, then the underlying element of $y$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{conjugatingpoint}
+Let $X$ be a group, let $x\in X$ and let $y$ be an element of the conjugation group of $X$. If $y$ is the conjugating element of $x$, then the underlying element of $y$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{iterate}
+Let $X$ be a set and let $f$ and $g$ be endomaps on $X$. Let $u,v\colon X\to X$ be maps. If $g$ is the second iterate of $f$ and $u$ is the function underlying $f$ and $v$ is the function underlying $g$, then $v=u\circ u$.
+\end{lemma}
+
+\end{document}

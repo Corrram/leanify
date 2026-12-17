@@ -1,0 +1,6 @@
+tests/GapQuiverData/article.tex:8:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in \operatorname{SymmetricArrowOf}(X),\ \forall z\in \operatorname{SymmetricArrowOf}(X)\text{ with }z=\operatorname{ReverseSymmetricArrow}(y),\ y=\operatorname{ReverseSymmetricArrow}(z)
+tests/GapQuiverData/article.tex:12:68: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in \operatorname{SpanningQuiverOf}(X),\ \forall z\in \operatorname{SpanningQuiverOf}(X),\ \operatorname{MeetWideQuiver}(y)(z)=\operatorname{MeetWideQuiver}(z)(y)
+tests/GapQuiverData/article.tex:16:82: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{LoopVertexOf}(X),\ \forall z\in \operatorname{LoopVertexOf}(X),\ y=z
+tests/GapQuiverData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

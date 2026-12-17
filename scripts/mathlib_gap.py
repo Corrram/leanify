@@ -282,7 +282,7 @@ DEVICES_VA = {
         OrderMonoidWithZeroHom StarMonoidHom ContinuousMonoidHom ContinuousAddMonoidHom
         ContDiffMapSupportedIn ContinuousAlgHom ContinuousLinearMapWOT BoundedLatticeHom
         SimpleGraph.Hom LatticeHom FrameHom InfHom SupBotHom InfTopHom SupHom
-        CompleteLatticeHom RelHom BoundedOrderHom sSupHom""",
+        CompleteLatticeHom RelHom BoundedOrderHom sSupHom TopHom BotHom""",
     "bijection": """OrderMonoidIso OrderAddMonoidIso CoalgEquiv BialgEquiv QuadraticMap.IsometryEquiv
         Representation.Equiv LieModuleEquiv StarRingEquiv StarMulEquiv
         AffineIsometryEquiv ContinuousMulEquiv ContinuousAddEquiv ContinuousAlgEquiv
@@ -302,13 +302,13 @@ for _d, _hs in DEVICES_VA.items():
 READABLE |= {"RatFunc", "FreeGroup", "PresentedGroup", "ExteriorAlgebra", "TensorAlgebra", "FreeAlgebra", "CliffordAlgebra",
              "AdjoinRoot", "Localization", "Abelianization", "Padic", "PadicInt", "PerfectClosure"}
 # QA: devices. A subset: an affine subspace, a point of the prime spectrum (a prime ideal), a fractional ideal (a set of
-# elements of the fraction field), a subspace. A map: a linear representation (a family of maps `r_g`), also of `FDRep`,
+# elements of the fraction field), a subspace. A map: a linear representation (a family of maps `r_g`),
 # and a quadratic form. `LinearMap.GeneralLinearGroup` is a set of bijective linear maps, a Witt vector the sequence of
-# its coefficients, an element of the perfection a sequence with `x_{n+1}^p = x_n`.
+# its coefficients.
 DEVICES["subset"] += " AffineSubspace PrimeSpectrum FractionalIdeal Subspace"
-DEVICES["map"] += " Representation FDRep QuadraticForm"
+DEVICES["map"] += " Representation QuadraticForm"
 DEVICES["bijection"] += " LinearMap.GeneralLinearGroup"
-DEVICES["sequence"] = "WittVector Perfection"
+DEVICES["sequence"] = "WittVector"
 # QC
 # Cardinals, ordinals and the sets of ZFC are sorts in `Type 1` (`Let $\kappa$ be a cardinal.`, `Let $x$ be a ZFC set.`),
 # and so are the objects over an alphabet or a language that names no type of the article by itself: `a first-order
@@ -323,6 +323,9 @@ READABLE |= {"Cardinal", "Ordinal", "ZFSet", "FirstOrder.Language", "FirstOrder.
 for _d, _hs in {
     # (a nonnegative rational number: a rational number with `0 ≤ q`)
     "nonnegative number": "NNRat",
+    # Library.Numbers binds primes by their factorization property.
+    # ModelsCheck.Devices proves the equivalence with this subtype.
+    "prime number": "Nat.Primes",
     # (a substructure of a first-order structure: a subset that is one, `∃ N : L.Substructure M, ↑N = s`)
     "subset of a structure": "FirstOrder.Language.Substructure",
     # (a stream `ℕ → X`: a sequence, a map from the natural numbers)
@@ -402,7 +405,7 @@ for _d, _hs in {
     "second space": "OnePoint SeparationQuotient ConnectedComponents",
     # (a discrete quotient is its equivalence relation, an open normal subgroup and a box are subsets)
     "relation": "DiscreteQuotient",
-    "subset": "OpenNormalSubgroup BoxIntegral.Box",
+    "subset": "BoxIntegral.Box",
     # (the product of the model spaces of two manifolds is never said)
     "manifold": "ModelProd",
 }.items():
@@ -419,7 +422,7 @@ for _d, _hs in {
     # (an infinite place of `K` is a map of `K` to the real numbers, an automorphism of a group is its map)
     "map": "NumberField.InfinitePlace MulAut AddAut AddMonoid.End",
     # (an algebraic integer is an element of `K`, a value of a valuation in `ℤᵐ⁰` an integer, the order)
-    "member": "NumberField.RingOfIntegers WithZero",
+    "member": "NumberField.RingOfIntegers WithZero WithOne",
     # (a nonzero prime ideal, a two-sided ideal)
     "subset": "IsDedekindDomain.HeightOneSpectrum TwoSidedIdeal",
     # (a congruence is a relation on the group, the monoid, the ring)
@@ -465,7 +468,7 @@ for _d, _hs in {
 for _d, _hs in {
     # (a root system is the set of its roots, a Coxeter system the set of its generators, a base the set of the simple roots, a
     # simplex the set of its vertices, a homogeneous ideal and a subideal with divided powers a subset with the property)
-    "subset": """RootPairing RootSystem RootPairing.Base CoxeterSystem Affine.Simplex HomogeneousIdeal
+    "subset": """RootSystem RootPairing.Base CoxeterSystem Affine.Simplex HomogeneousIdeal
         DividedPowers.SubDPIdeal""",
     # (a Dirichlet character is a function on the integers)
     "map": "DirichletCharacter DividedPowers.DPMorphism",
@@ -483,8 +486,6 @@ for _d, _hs in {
     "subset": "FiniteGaloisIntermediateField Projectivization.Subspace Group.Generators",
     # (a finite place is its absolute value, a cochain the map of two arguments)
     "map": "NumberField.FinitePlace LieModule.Cohomology.twoCochain LieModule.Weight LieDerivation ContRepresentation",
-    # (generators of an algebra are the family of their values)
-    "family": "Algebra.Generators",
 }.items():
     DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
 # JA: end
@@ -612,11 +613,72 @@ for _d, _hs in {
 READABLE |= {"LightCondSet", "LightCondMod", "LightCondAb"}
 DEVICES["map"] += " Bundle.Trivialization"
 DEVICES["subset"] += " RestrictedProduct"
+# The article binds the subgroup as a set, and can state invertibility as a unit
+# condition. See tests/GapUnblockJA84, tests/GapDeviceQB3 and tests/ModelsCheck/Devices.lean.
+DEVICES["subset"] += " Sylow"
+DEVICES["unit condition"] = "Invertible"
+DEVICES["bundled carrier"] += " Representation.Coinvariants"
 # JB6: WithLp keeps the values and changes the norm. PreLp and PiLp are
 # indexed families. The disjoint union represents the total space of a bundle.
 DEVICES["synonym"] += " WithLp"
 DEVICES["family"] += " PreLp PiLp"
 DEVICES["member"] += " Bundle.TotalSpace"
+# JB7: the two paths and the fixed endpoints belong to the homotopy.
+# A compact Hausdorff space with property P carries its predicate P as well.
+READABLE |= {"CompHausLike", "Path.Homotopy"}
+DEVICES["subset"] += " TopologicalSpace.OpenNhds"
+DEVICES["map"] += " ContMDiffMap Bundle.Pretrivialization"
+DEVICES["class"] += " Path.Homotopic.Quotient"
+# JB8: graph copies and cocompact continuous maps are maps with the indicated properties.
+# Matrices have arbitrary index types. The sequence and arithmetic function sorts are
+# the real cases, CauSeq ℝ abs and ArithmeticFunction ℝ (GapUnblockJB48–52).
+READABLE |= {"CoxeterMatrix", "CauSeq", "ArithmeticFunction"}
+DEVICES["map"] += " SimpleGraph.Copy CocompactMap"
+# JB9: dependent sums retain the object and precoverage or topology, the two sinks
+# of a refinement, and the covering sieve of an arrow. See GapUnblockJB53–56.
+READABLE |= {"CategoryTheory.Precoverage.ZeroHypercover", "AlgebraicGeometry.Scheme.Cover",
+             "CategoryTheory.PreOneHypercover", "CategoryTheory.PreZeroHypercover.Hom",
+             "CategoryTheory.GrothendieckTopology.Cover", "CategoryTheory.GrothendieckTopology.Cover.Arrow"}
+# JB10: one-hypercovers and refinements, relations in covers, sink classes,
+# sections of set-valued presheaves, module presheaves, and local predicates.
+READABLE |= {"CategoryTheory.GrothendieckTopology.OneHypercover", "CategoryTheory.PreOneHypercover.Hom",
+             "CategoryTheory.GrothendieckTopology.Cover.Arrow.Relation", "CategoryTheory.PreZeroHypercoverFamily",
+             "CategoryTheory.Presieve.FamilyOfElements", "PresheafOfModulesOfCommRing",
+             "TopCat.LocalPredicate", "TopCat.PrelocalPredicate", "PresheafOfModules.Submodule", "PresheafOfModules.Elements"}
+# JB11: realizers, spanning sequences, homotopies, darts, geometric complexes,
+# binary patterns, square complex C-star matrices and vectors at infinite places.
+READABLE |= {"Filter.Realizer", "MeasureTheory.Measure.FiniteSpanningSetsIn", "ContinuousMap.HomotopyRel",
+             "SimpleGraph.Dart", "Geometry.SimplicialComplex", "SymbolicDynamics.FullShift.Pattern",
+             "CStarMatrix", "NumberField.mixedEmbedding.realSpace"}
+DEVICES["map"] += " ContinuousMap.HomotopyEquiv"
+# JB12: topologies on orders and functions, groupoids, loop classes, unit tori,
+# sobrification, closed real submodules and open additive subgroups.
+READABLE |= {"Topology.WithUpperSet", "Topology.WithLowerSet", "FundamentalGroupoid", "FundamentalGroup",
+             "UnitAddTorus", "TopologicalSpace.IrreducibleCloseds", "UniformOnFun", "PointwiseConvergenceCLM",
+             "ClosedSubmodule", "OpenAddSubgroup"}
+# JB13: spaces generated by paths, completions, complex measures, polygons,
+# logarithmic vectors and real continuous functionals with uniform convergence.
+READABLE |= {"GeneratedByTopCat", "ContinuousGeneratedByCat", "OpenSubgroup", "AbstractCompletion",
+             "MeasureTheory.ComplexMeasure", "Polygon", "NumberField.InfinitePlace.Completion",
+             "NumberField.Units.dirichletUnitTheorem.logSpace", "UniformConvergenceCLM"}
+DEVICES["map"] += " Topology.ContinuousMapGeneratedBy"
+# JB14: arbitrary subgroups of GL₂(ℝ), integral weights, weak FE-pairs with
+# complex values, box-additive real functions and maps with extra properties.
+READABLE |= {"ModularForm", "CuspForm", "SlashInvariantForm", "WeakFEPair", "BoxIntegral.BoxAdditiveMap"}
+DEVICES["map"] += " PositiveLinearMap OmegaCompletePartialOrder.ContinuousHom"
+# JB16: simplicial pairings with natural ranks, paths and composition
+# triangles, including their two-truncated versions.
+READABLE |= {"SSet.Subcomplex.N", "SSet.Subcomplex.Pairing", "SSet.Subcomplex.PairingCore",
+             "SSet.Subcomplex.Pairing.RankFunction", "SSet.Subcomplex.Pairing.RankFunction.Cell",
+             "SSet.Path", "SSet.Edge.CompStruct", "SSet.Edge.InvStruct", "SSet.Truncated.Edge",
+             "SSet.Truncated.Edge.CompStruct", "SSet.Truncated.HomotopyCategory", "SSet.Truncated.Path"}
+# JB15: geometry, real line bundle charts, subordinate opens, graph paths,
+# homotopies through injective maps, completion points, and metric balls.
+READABLE |= {"Affine.Simplex.PointsWithCircumcenterIndex", "VectorBundleCore",
+             "TopCat.Presheaf.SheafCondition.OpensLeCover", "TopologicalSpace.CompactOpens",
+             "SimpleGraph.Path", "ContinuousMap.HomotopyWith", "AbstractCompletion.space",
+             "Metric.Snowflaking", "Besicovitch.BallPackage", "Besicovitch.TauPackage"}
+DEVICES["map"] += " SimpleGraph.UnitDistEmbedding"
 # JD: categories built from a category or a set, and gluing data as a sort (`$P\in\mathrm{Center}(C)$`, `$X\in\mathrm{Disc}(I)$`,
 # `Let $D$ be a gluing datum in $C$.`; batch JD2)
 READABLE |= {"CategoryTheory.Center", "CategoryTheory.FreeMonoidalCategory",
@@ -679,7 +741,9 @@ READABLE |= {"PEquiv", "DedekindCut", "Hypergraph", "Digraph", "SimpleGraph.Edge
              "IncidenceAlgebra", "Antisymmetrization", "LTSeries"}
 for _d, _hs in {
     # (a partition, a filter basis: the set of its sets, `$\mathcal{C}$ is a partition of $A$`; an indexed one is a family)
-    "sets of subsets": "Partition FilterBasis SimpleGraph.Partition Finpartition",
+    # GapFamilies33 represents each compatible basis by its sets, retaining
+    # the group or ring axioms in the predicate on that family.
+    "sets of subsets": "Partition FilterBasis GroupFilterBasis AddGroupFilterBasis RingFilterBasis SimpleGraph.Partition Finpartition",
     "family": "IndexedPartition",
     # (a subset with the property; a component outside a set is the set of its vertices)
     "subset": "BooleanSubalgebra Sublocale Order.PFilter Interval NonemptyInterval SimpleGraph.ComponentCompl",
@@ -692,6 +756,65 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JC: end (checkpoint 3)
+# Boundary sets of compositions and Dyck steps.
+READABLE |= {"CompositionAsSet", "DyckStep"}
+# Algebra extensions, generators and homomorphisms.
+READABLE |= {"Algebra.Extension.Ring", "Algebra.Extension.H1Cotangent", "Algebra.Extension.CotangentSpace", "Algebra.Generators", "Algebra.Generators.Ring", "Algebra.Generators.Hom", "LieAlgebra.Basis", "AlgebraNorm"}
+DEVICES["map"] += " RingAut NonUnitalStarRingHom"
+# Binary numerals.
+READABLE |= {"PosNum", "Num", "ZNum", "SNum", "NzsNum"}
+# Nonempty words and computations.
+READABLE |= {"FreeSemigroup", "FreeAddSemigroup", "Computation"}
+# Families of elements and maps of complete lattices.
+READABLE |= {"Order.Cofinal", "Flag", "CompleteSublattice"}
+DEVICES["map"] += " sInfHom"
+# Simple and regular continued fractions over a field and an ordered field respectively.
+READABLE |= {"ContFract"}
+DEVICES["property"] += " SimpContFract"
+# The time bounds and machines are witnesses for a property of the function.
+READABLE |= {"TuringDegree"}
+DEVICES["property"] += " Turing.TM2Computable Turing.TM2ComputableInTime Turing.TM2ComputableInPolyTime"
+# Residue fields, fibers and extensions.
+READABLE |= {"Ideal.Cotangent", "Ideal.ResidueField", "Ideal.Fiber", "QuotSMulTop", "Localization.Away", "Module.Free.ChooseBasisIndex", "Polynomial.Gal", "Algebra.Extension", "Algebra.Extension.Hom", "Algebra.Extension.Cotangent"}
+# Every map uses the source language, transported across an explicit equality with the target language.
+DEVICES["map"] += " FirstOrder.Language.Hom FirstOrder.Language.Embedding FirstOrder.Language.ElementaryEmbedding FirstOrder.Language.Equiv"
+# Arrows with both endpoints, wide subquivers and one-vertex quivers.
+READABLE |= {"Quiver.Symmetrify", "WideSubquiver", "Quiver.SingleObj"}
+# Ordinal positions and models keep the ordinal or theory with the object.
+READABLE |= {"Ordinal.ToType", "FirstOrder.Language.Theory.ModelType", "PEmpty"}
+# Objects and morphisms of large categories.
+READABLE |= {'Born', 'Compactum', 'FinTopCat', 'GrpWithZero', 'TwoP', 'TopCommRingCat'}
+# Changes of notation, the dual order and self maps.
+READABLE |= {"OrderDual", "Additive", "Multiplicative", "MulOpposite", "ConjAct", "Function.End"}
+# Internal bimodules, systems of relations, residue fields and root pairings.
+READABLE |= {"Bimod", "IsLocalRing.ResidueField", "Module.Relations", "Module.Relations.Solution", "Module.Presentation", "RootPairing", "RootPairing.Equiv", "RootPairing.Aut"}
+# Finite-dimensional special linear groups, free generating families, and open normal subgroups.
+READABLE |= {"OpenNormalSubgroup", "OpenNormalAddSubgroup", "FreeGroupBasis", "FreeAddGroupBasis", "SpecialLinearGroup", "RegularWreathProduct", "CharacterModule", "WithAbs"}
+DEVICES["map"] += " AddConstMap AddConstEquiv"
+# Canonical field extensions, formal surds and the additive localization.
+READABLE |= {"Polynomial.SplittingField", "AlgebraicClosure", "Perfection", "FDRep", "Zsqrtd", "AddLocalization"}
+DEVICES["subset"] += " FiniteIndexNormalSubgroup LocalSubring"
+# Polynomial functors, their tree types and binary search trees.
+READABLE |= {"PFunctor", "PFunctor.W", "PFunctor.M", "WType", "Ordnode", "Ordset"}
+# Infinite streams, sequences that can terminate, and sequences that allow delays.
+READABLE |= {"Stream'", "Stream'.Seq", "Stream'.WSeq"}
+# Ordered pairs, free additive magmas and matroids specified by independence.
+READABLE |= {"TwoPointing", "FreeAddMagma", "GenContFract.Pair", "IndepMatroid"}
+# Finite machines, formats and integration flags are carried with their data.
+READABLE |= {"Turing.FinTM2", "FP.Float", "FP.RMode", "BoxIntegral.IntegrationParams", "Complex.UnitDisc", "Complex.UnitClosedDisc"}
+# Graded algebras carry natural-number gradings. The degree, action and prime are retained.
+READABLE |= {"GradedAlgHom", "GradedTensorProduct", "PolynomialLaw", "MaximalSpectrum", "TruncatedWittVector", "SemidirectProduct", "TensorPower"}
+# Index sets travel with tensors, presentations and summable families.
+READABLE |= {"PiTensorProduct", "Algebra.Presentation", "Algebra.PreSubmersivePresentation", "Algebra.SubmersivePresentation", "HahnSeries.SummableFamily"}
+# Subactions are invariant subsets. A valuation is carried with its valued copy and value group.
+DEVICES["subset"] += " SubMulAction SubAddAction"
+READABLE |= {"QuadraticAlgebra", "FractionRing", "AddOreLocalization", "WithVal", "MonoidWithZeroHom.ValueGroup₀"}
+# Finite positions and partitions carry the length. The two segment embeddings use strict orders.
+READABLE |= {"EInt", "Fin2", "OrderedFinpartition", "PUnit", "InitialSeg", "PrincipalSeg"}
+# Quaternion algebras and elements of completions and localizations carry their parameters.
+READABLE |= {"QuaternionAlgebra", "AdicCompletion", "LocalizedModule", "Localization.AtPrime", "OreLocalization"}
+# Quotient elements carry their congruence or generating relation. A power basis carries its generator.
+READABLE |= {"RingCon.Quotient", "Con.Quotient", "AddCon.Quotient", "Quot", "RingQuot", "PowerBasis"}
 # A first-order symbol carries its language and arity. A formula carries its language and context size.
 READABLE |= {"FirstOrder.Language.LHom", "FirstOrder.Language.Functions",
              "FirstOrder.Language.Relations", "FirstOrder.Language.BoundedFormula"}
@@ -741,6 +864,58 @@ READABLE |= {"PresheafOfModules"}
 DEVICES["sheaf of modules"] = "SheafOfModules"
 # Resolutions with their objects, truncated simplicial sets with their levels.
 READABLE |= {"CategoryTheory.ProjectiveResolution", "CategoryTheory.InjectiveResolution", "SSet.Truncated"}
+# Objects with their functors or defining classes, and formal coproducts with their indexing types.
+READABLE |= {"CategoryTheory.Grothendieck", "CategoryTheory.ObjectProperty.FullSubcategory", "CategoryTheory.Limits.FormalCoproduct"}
+# Endomorphisms, automorphisms, mono factorizations and weak limit cones carry their indices.
+READABLE |= {"CategoryTheory.End", "CategoryTheory.Aut", "CategoryTheory.Limits.MonoFactorisation",
+             "CategoryTheory.Limits.WeakLimitCone"}
+# A weak limit cone includes the chosen lifts, and a square is a natural transformation between two composites.
+DEVICES["weak limit cone"] = "CategoryTheory.Limits.IsWeakLimit"
+DEVICES["square of functors"] = "CategoryTheory.TwoSquare"
+# An extension carries both functors and the comparison transformation.
+READABLE |= {"CategoryTheory.Functor.LeftExtension", "CategoryTheory.Functor.RightExtension"}
+# Morphisms in the ambient category with both endpoints and both components checked.
+DEVICES["restricted comma category"] = "CategoryTheory.MorphismProperty.Over CategoryTheory.MorphismProperty.Under CategoryTheory.MorphismProperty.Comma"
+# Bundled maps with homology choices at both ends, and a resolution over its functor.
+READABLE |= {"CategoryTheory.ShortComplex.LeftHomologyMapData", "CategoryTheory.ShortComplex.RightHomologyMapData",
+             "CategoryTheory.Abelian.LeftResolution"}
+# Existence of a diagonal for the appropriate difference of parallel maps in the arrow category.
+DEVICES["arrow homotopy"] = "CategoryTheory.Arrow.LeftHomotopy CategoryTheory.Arrow.RightHomotopy"
+# A small diagram includes its shape, and each multifork or multicofork carries its diagram.
+READABLE |= {"CategoryTheory.Limits.MulticospanShape", "CategoryTheory.Limits.MultispanShape",
+             "CategoryTheory.Limits.MulticospanIndex", "CategoryTheory.Limits.MultispanIndex",
+             "CategoryTheory.Limits.Multifork", "CategoryTheory.Limits.Multicofork"}
+# Both walking categories occur as objects of the category of small categories.
+DEVICES["walking multicospan or multispan"] = "CategoryTheory.Limits.WalkingMulticospan CategoryTheory.Limits.WalkingMultispan"
+# Existence of (co)limit data for the comparison transformation, globally or at the indicated object.
+DEVICES["pointwise universal"] = "CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtension CategoryTheory.Functor.LeftExtension.IsPointwiseLeftKanExtensionAt CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtension CategoryTheory.Functor.RightExtension.IsPointwiseRightKanExtensionAt"
+# The matrix category has finite families as objects and matrices as morphisms.
+READABLE |= {"CategoryTheory.Mat_"}
+# The four constructions return objects in the category of small categories.
+DEVICES["category associated to a monoid"] = "CategoryTheory.SingleObj"
+DEVICES["pairwise category"] = "CategoryTheory.Pairwise CategoryTheory.Pairwise.Hom"
+DEVICES["induced category"] = "CategoryTheory.InducedCategory"
+DEVICES["quotient category"] = "CategoryTheory.Quotient CategoryTheory.Quotient.Hom"
+# A functor on each hom category, with the indicated comparisons.
+READABLE |= {"CategoryTheory.Pseudofunctor", "CategoryTheory.LaxFunctor",
+             "CategoryTheory.OplaxFunctor", "CategoryTheory.PrelaxFunctor"}
+# Locally discrete lifts have precisely the ordinary categories as source and target of their object maps.
+DEVICES["locally discrete lift"] = "CategoryTheory.LocallyDiscrete"
+# Condensed and light condensed objects on the respective coherent sites.
+READABLE |= {"Condensed", "LightCondensed", "CondensedSet", "CondensedAb", "CondensedMod"}
+# Extensions and lifts retain both one-cells and the comparison two-cell.
+READABLE |= {"CategoryTheory.Bicategory.LeftExtension", "CategoryTheory.Bicategory.RightExtension",
+             "CategoryTheory.Bicategory.LeftLift", "CategoryTheory.Bicategory.RightLift",
+             "CategoryTheory.Bicategory.Adjunction", "CategoryTheory.Bicategory.Adj.Hom"}
+DEVICES["bicategorical adjunction"] = "CategoryTheory.Bicategory.Adj"
+DEVICES["universal bicategorical extension or lift"] = "CategoryTheory.Bicategory.LeftExtension.IsKan CategoryTheory.Bicategory.RightExtension.IsKan CategoryTheory.Bicategory.LeftLift.IsKan CategoryTheory.Bicategory.RightLift.IsKan"
+DEVICES["absolute bicategorical extension or lift"] = "CategoryTheory.Bicategory.LeftExtension.IsAbsKan CategoryTheory.Bicategory.LeftLift.IsAbsKan CategoryTheory.Bicategory.RightLift.IsAbsKan"
+# Structured functors with their chosen comparison maps and forgetful operations.
+READABLE |= {"CategoryTheory.LeftExactFunctor", "CategoryTheory.RightExactFunctor",
+             "CategoryTheory.ExactFunctor", "CategoryTheory.AdditiveFunctor",
+             "CategoryTheory.LaxMonoidalFunctor", "CategoryTheory.LaxBraidedFunctor",
+             "CategoryTheory.StrictlyUnitaryLaxFunctor", "CategoryTheory.StrictlyUnitaryPseudofunctor",
+             "CategoryTheory.SubmonoidFunctor"}
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

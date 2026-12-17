@@ -1,0 +1,5 @@
+tests/GapUnblockJB47/article.tex:15:89: info: claim 0: \forall x\in \operatorname{JBTopPropertyOf},\ \forall y\in \operatorname{JBCompHausLikeOf}\text{ with }\operatorname{hasProperty}(x)(y),\ \operatorname{hasTopProperty}(x)(\operatorname{underlyingSpace}(y))
+tests/GapUnblockJB47/article.tex:19:89: info: claim 1: \forall x\in \operatorname{JBTopPropertyOf},\ \forall y\in \operatorname{JBCompHausLikeOf}\text{ with }\operatorname{hasProperty}(x)(y),\ \operatorname{isCompact}(\operatorname{underlyingSpace}(y))\land \operatorname{isHausdorff}(\operatorname{underlyingSpace}(y))
+tests/GapUnblockJB47/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)
