@@ -8676,13 +8676,56 @@ def existsOnly (declared : Nat → Bool) : Tm → Bool
   | .ex (.base k) b => declared k && (saysNothing b || existsOnly declared b)
   | _ => false
 
+/-- The variables of `names` that a hypothesis is about. -/
+def hypAbout (names : List Codes) (h : Hyp) : List Codes :=
+  -- (a hypothesis about all elements of a set, `… for all $a\in A$`, is about the set too)
+  let over (cl : Clause) : List MT := match cl with
+    | .scoped _ _ d _ => d.toList
+    | _ => []
+  (((clauseMaths h.clause ++ over h.clause).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).filter names.contains).eraseDups
+
+/-- The condition of a variable (`.loc 0`, and `.loc 1` in the condition of its binder) that some
+object always meets: a number of a kind, from a bound on (`an integer $n\ge2$`), or a set that is
+written by its elements (`$T=(V,E)$`: `E` is the set of edges of `T`). Nothing is lost with such a
+condition where nothing uses the variable. -/
+def alwaysSome : Nat → Tm → Bool
+  | 0, _ => false
+  | f + 1, t =>
+    let self (d : Nat) (x : Tm) : Bool := x == .loc d || x == .loc (d + 1)
+    let free (d : Nat) (x : Tm) : Bool := !occursLoc d x && !occursLoc (d + 1) x
+    match Notation.headBeta 4 t with
+    | .tt => true
+    | .app (.prim .isInt) x | .app (.prim .isNat) x | .le (.num _) x | .lt (.num _) x => self 0 x
+    | .and p q => alwaysSome f p && alwaysSome f q
+    | .all _ (.iff (.app x (.loc 0)) r) => self 1 x && free 1 r
+    | .all _ (.all _ (.iff (.app (.app x (.loc 1)) (.loc 0)) r)) => self 2 x && free 2 r
+    | _ => false
+
+/-- What the result in force says of objects that a claim with the variables `vars` does not use
+(`Claim.without`): the conditions of their binders, and the hypotheses about them alone. Not the
+types, whose structures a claim without them does not need, and not what an earlier claim
+opened. -/
+def saidWithout (st : St) (vars : List Codes) : List (Nat × List Codes) :=
+  let conditioned (b : BindInfo) : Bool := match b.pred with
+    | none => false
+    | some (.lam _ .tt c) => !alwaysSome 8 c
+    | some _ => true
+  let bs := st.envBinders.filter fun b => !vars.contains b.name && !st.openBinders.contains b &&
+    conditioned b && b.name.take 2 != [92, 64] && (match b.ty with | .kind _ => false | _ => true)
+  let hs := st.envHyps.filterMap fun h =>
+    let ns := hypAbout (st.envBinders.map (·.name)) h
+    if h.heading || h.contra || ns.isEmpty || ns.any vars.contains then none else some (h.sent + 1, ns)
+  bs.map (fun b => (0, [b.name])) ++ hs
+
 /-- Record a claim of the current sentence (with premises for proof steps). A sentence
 that says only that an object of a noun exists which the article does not define
 (`There is a graph $G$.`, `For every graph $G$ there is a tree $T$.`) is not a claim:
 such a kind is assumed to have an element, so the sentence would be verified by the
 assumption. -/
-def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars : List Codes := []) : M Nat := do
+def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Codes) := none)
+    (used? : Option (List Codes) := vars?) : M Nat := do
   let st ← get
+  let vars := vars?.getD []
   if existsOnly (fun k => st.vocab.typeLean[k]?.any fun (n, _) => Vocab.isDeclaredName n) body then
     fail E.finding w!"that such an object exists is not checked: a noun that the article does not define is assumed to have an element"
   match c.ctx.kind with
@@ -8698,7 +8741,8 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars : List Codes := []
     discard <| cites.mapM citeClaims
     modify fun st => { st with hypUsed := true }
     let refuted := st.envHyps.any (·.contra)
-    addClaim { sent := c.idx, body := body, role := claimRole c, cites := cites, premises := [], refuted := refuted, vars := vars }
+    addClaim { sent := c.idx, body := body, role := claimRole c, cites := cites, premises := [], refuted := refuted, vars := vars
+               without := match c.ctx.kind with | .result _ => used?.map (saidWithout st) | _ => none }
 
 /-! ## Definition sentences -/
 
@@ -10323,6 +10367,22 @@ def namedProperty (t : Ty) (name : List Codes) : M (Option Tm) := do
   | [φ] => pure (some φ)
   | _ => pure none
 
+/-- The finding for the words `name` said of a type, where they are an adjective that has no clear
+meaning for its structures (`kindModOpen?`): `$M$ is finite` of a module. -/
+def kindOpenOf (x : Tm × Ty) (name : List Codes) : M (Option Codes) := do
+  let (.lam (.tvar k) .tt .tt, .fn (.tvar _) .prop) := x | return none
+  let V := (← get).vocab
+  let cands := (kindModsAt V.generic (name.map Chunk.w)).filter (fun m => phraseKey m.phrase == some name)
+  if cands.all (·.notOf.isEmpty) then return none
+  let haveK ← Elab.classesOf k
+  let haveP := haveK ++ (← Elab.propsOf k)
+  let scalars := (haveK.filterMap fun c => match c.conApp with
+    | some (j, [s, _]) => if ((V.tycon? j).map (·.args)).any (!·.isEmpty) then some s else none
+    | _ => none).eraseDups
+  let orders : List (List Ty) := if scalars.length ≤ 1 then [scalars] else scalars.map fun s => [s] ++ scalars.filter (· != s)
+  if orders.any fun sc => cands.any (kindModFits V haveP (.tvar k) sc) then return none
+  pure ((cands.head?).bind fun m => orders.findSome? fun sc => kindModOpen? V haveP (.tvar k) sc cands m.phrase)
+
 /-- A property of types that is a class of the vocabulary (`Hausdorff`, `connected`,
 `finite`), said of a type that the article binds, where the vocabulary has no adjective of
 sets for the word: the type has the class (`T2Space X`). `none`: the words are no such
@@ -10428,22 +10488,6 @@ def kindProperty (x : Tm × Ty) (name : List Codes) : M (Option Tm) := do
   -- algebra: the meaning that fits over one of them)
   let orders : List (List Ty) := if scalarsK.length ≤ 1 then [scalarsK] else
     scalarsK.eraseDups.map fun s => [s] ++ scalarsK.filter (· != s)
-/-- The finding for the words `name` said of a type, where they are an adjective that has no clear
-meaning for its structures (`kindModOpen?`): `$M$ is finite` of a module. -/
-def kindOpenOf (x : Tm × Ty) (name : List Codes) : M (Option Codes) := do
-  let (.lam (.tvar k) .tt .tt, .fn (.tvar _) .prop) := x | return none
-  let V := (← get).vocab
-  let cands := (kindModsAt V.generic (name.map Chunk.w)).filter (fun m => phraseKey m.phrase == some name)
-  if cands.all (·.notOf.isEmpty) then return none
-  let haveK ← Elab.classesOf k
-  let haveP := haveK ++ (← Elab.propsOf k)
-  let scalars := (haveK.filterMap fun c => match c.conApp with
-    | some (j, [s, _]) => if ((V.tycon? j).map (·.args)).any (!·.isEmpty) then some s else none
-    | _ => none).eraseDups
-  let orders : List (List Ty) := if scalars.length ≤ 1 then [scalars] else scalars.map fun s => [s] ++ scalars.filter (· != s)
-  if orders.any fun sc => cands.any (kindModFits V haveP (.tvar k) sc) then return none
-  pure ((cands.head?).bind fun m => orders.findSome? fun sc => kindModOpen? V haveP (.tvar k) sc cands m.phrase)
-
   let fitting := orders.findSome? fun sc => cands.find? (kindModFits V haveP (.tvar k) sc)
   let some m := fitting.orElse (fun _ => cands.head?) | return none
   let some (cls, others) := kindParts m.pred | return none
@@ -11580,6 +11624,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       -- (what is said of a type is said of its structure, where the vocabulary has the
       -- words for one: `$K$ is infinite` is the class `Infinite K`)
       if let (.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop) := x then
+        if let some f ← kindOpenOf x n then fail E.finding f
         let st1 ← get
         let r ← tryCatch (kindProperty x n) fun _ => pure none
         if let some p := r then return p
@@ -11683,7 +11728,6 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     let px := Tm.and (holdsAt b.pred (.loc 0)) inner
     -- (`exactly one`: every `y` with `P y` is `x`; `P y` under one more binder)
     let body := if unique then
-        if let some f ← kindOpenOf x n then fail E.finding f
         Tm.and px (.all b.ty (.imp (shift 1 1 px) (.eq (.loc 0) (.loc 1))))
       else px
     pure (.ex b.ty body)
@@ -11965,6 +12009,7 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
     -- for one: `$G$ is infinite` is the class `Infinite G`; the words about a set of its
     -- elements are for its subsets)
     if let ((.lam (.tvar _) .tt .tt, .fn (.tvar _) .prop), some ws) := (x, chunkKey np) then
+      if let some f ← kindOpenOf x ws then fail E.finding f
       let st1 ← get
       let r ← tryCatch (kindProperty x ws) fun _ => pure none
       if let some p := r then return (if neg then .not p else p)
@@ -12068,7 +12113,6 @@ def clauseTm (c : SentCtx) (sc : Scope) (onVar : Option BindInfo) (lastRhs : Opt
       else none
     match s with
     | .app g args =>
-      if let some f ← kindOpenOf x ws then fail E.finding f
       if args.any isDot then
         -- monotone on a domain: the map of the placeholder
         let x : Codes := w!"\\@dotvar"
@@ -12566,12 +12610,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       -- the claim does not use: `Let $g$ be continuous on $[c,d]$ and differentiable on $(c,d)$.
       -- … Let $h$ be differentiable at $x_0$. Then $h$ is continuous at $x_0$.`)
       let envNames := st0.envBinders.map (·.name)
-      -- (a hypothesis about all elements of a set, `… for all $a\in A$`, is about the set too)
-      let over (cl : Clause) : List MT := match cl with
-        | .scoped _ _ d _ => d.toList
-        | _ => []
-      let about (h : Hyp) : List Codes :=
-        (((clauseMaths h.clause ++ over h.clause).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).filter envNames.contains).eraseDups
+      let about (h : Hyp) : List Codes := hypAbout envNames h
       let touches (used : List Codes) (h : Hyp) : Bool :=
         h.heading || h.contra || (about h).isEmpty || (about h).any used.contains
       let rec close : Nat → List Codes → List Codes
@@ -12684,7 +12723,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         -- the remaining clauses are in the scope of the unique element
         let inner ← rest.mapM fun cl' => clauseTm c sx none none cl'.clause
         let body := Tm.ex ty (conjAll ([Tm.app (.glob ni) (.loc 0), cx, sx', uniq] ++ inner))
-        let id ← emit c (wrap allBs body) (cl.cites ++ rest.flatMap (·.cites)) (allBs.map (·.name))
+        let id ← emit c (wrap allBs body) (cl.cites ++ rest.flatMap (·.cites)) (some (allBs.map (·.name)))
         pure [id]
       | .ranges k target => do
         -- the binder of the map's variable (of the clause, or of the sentence) restricts
@@ -12694,7 +12733,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let some b := (cbs ++ allBs).find? (·.name == v) | fail E.referent v
         let outer := (if cbs.isEmpty then allBs else inherited).filter (·.name != v)
         let p ← rangesTm (scopeOf outer) k b target
-        let id ← emit c (wrap outer p) cl.cites (outer.map (·.name))
+        let id ← emit c (wrap outer p) cl.cites (some (outer.map (·.name)))
         let ids ← go g rest last
         pure (id :: ids)
       | k => do
@@ -12777,7 +12816,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
             modify fun st => { st with lastIneq := some (outer ++ cbs, f) }
         | _ => pure ()
         let id ← emit c (if gens.isEmpty then wrap (outer ++ cbs) p else wrapMixed order p) cl.cites
-          (if gens.isEmpty then (outer ++ cbs).map (·.name) else [])
+          (if gens.isEmpty then some ((outer ++ cbs).map (·.name)) else none) (some ((outer ++ cbs).map (·.name)))
         let ids ← go g rest (match rhsOf k with | some r => some r | none => last)
         pure (id :: ids)
   go 16 cls none

@@ -1,6 +1,6 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.14.0 for the article with pin `fnv1a64:957dc7da90a3b8a1`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.15.0 for the article with pin `fnv1a64:957dc7da90a3b8a1`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
@@ -27,3 +27,9 @@ Written by Leanify 0.14.0 for the article with pin `fnv1a64:957dc7da90a3b8a1`, e
 ## Sentences of results and proofs that are not read
 
 None.
+
+## Hypotheses that are in no claim
+
+A result says them of an object that none of its claims uses. The claims are read without them.
+
+- lemma `perfect`: what it says of $S$ (claim 5)

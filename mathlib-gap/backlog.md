@@ -1815,7 +1815,7 @@ Batch VA (bundled maps, partial linear maps, points of a scheme):
 
 Batch QA (affine subspaces, representations, elements of algebras, p-adic numbers):
 
-- `Let $M$ be a finitely generated $R$-module.` is read as `AddMonoid.FG M`, finitely generated as a monoid under addition,
+- (Corrected in 0.15.0.) `Let $M$ be a finitely generated $R$-module.` is read as `AddMonoid.FG M`, finitely generated as a monoid under addition,
   not as `Module.Finite R M` (the entry `kindAdj phrase!"finitely generated" (K0 + 47)` of Types.lean, older than this
   batch). That is not the meaning of the sentence, and docs/writing.md has it as an example.
 - `a noncommutative polynomial over $K$ with variables in $X$` over a field was not read in one probe (`type mismatch`); over a
@@ -1984,13 +1984,14 @@ the inclusion of the normalized Moore complex into the alternating face map comp
 - `$x(2)^2$` and `$x(n+1)^2$` of a ring element are refused, as `$x\cdot2^2$` is: a power of a numeral is not read in a ring that the article binds.
 - `$P$ does not lie over $p$` is refused: the vocabulary has `lies over $v$` (ideals) and `lying over $v$` (objects), two first words for one verb.
 - `$[x(y+1)]^2$`: square brackets are not read as parentheses.
-- An object with a condition that is about nothing in the claim is left out without a message (`Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=2$.`).
+- (Reported since 0.15.0.) An object with a condition that is about nothing in the claim is left out without a message (`Let $z\in\mathbb{R}$ with $z^2<0$. Then $1=2$.`).
   The claim is stronger than the sentence. A line in the reports would help the author who cannot prove it.
   JF met it with a hypothesis: `Let $f\colon R\to R$ be a map. Suppose that $f$ is bijective. Then $X$ is isomorphic as an object to $Y$.`
 
 # Unblock, round 1, integration 6 (2026-12-16): what the third checkpoints of JB and JF left open
 
-**A wrong reading, not corrected** (JF, confirmed at the integration). `Let $R$ be a commutative ring and let $M$ be a finitely generated module over $R$.` is
+**A wrong reading, corrected in 0.15.0** (`tests/ModuleAdjectives`: `finitely generated module` is `Module.Finite`, `finite module` is refused and the warning names the two
+meanings; the same for the other adjectives that were said of a part of the structure). It was: `Let $R$ be a commutative ring and let $M$ be a finitely generated module over $R$.` is
 read with `AddMonoid.FG M`, generated as an additive monoid, and not with `Module.Finite R M`. `Let $M$ be a finite module over $R$.` is read with `Finite M`, a
 finite set. There is no warning. The adjectives of an additive monoid and of a type are taken before the noun `module`. `finite-dimensional module over $R$`
 gives `Module.Finite`. No test article has the sentence. This one comes before all others below, since the statement is another one.
@@ -2122,7 +2123,7 @@ Reader (JA, designs, checkpoint 3):
 - SCAL `$A=cB$` for matrices over a ring `$R$` and `$c\in R$`; `$\sum_{i\in I}c_i$` in a field `$K$` of the article (`an element of $K$ where a number is expected`).
 - `Let $P$ be the class of flat ring homomorphisms.` is taken for the binding of a map. `$P$ consists of the flat ring homomorphisms` is read.
 - `the determinant of $A$ is invertible`; `Let $A$ be an invertible square matrix over $R$ indexed by $I$.` is read.
-- A hypothesis about a letter that the claim does not name is still left out: `Let $h\in A$. Suppose that $2h=1$. Let $x$ … . Then $xy=yx$.` The claim is stronger than the sentence, so nothing false is
+- (Reported since 0.15.0.) A hypothesis about a letter that the claim does not name is still left out: `Let $h\in A$. Suppose that $2h=1$. Let $x$ … . Then $xy=yx$.` The claim is stronger than the sentence, so nothing false is
   certified, but it cannot be proved and nothing says why. (The line in the reports that the merge of RD asks for.)
 - A check for the vocabulary: a noun with the complement `of $X$` and a notion that begins with the same words. `the ideal class of $I$` was read as `an ideal class of $I$`. The entry has other
   words now; `glossary --bundles` could refuse such a pair, as the complement of integration 5.
@@ -2168,7 +2169,6 @@ What reads now: `docs/writing.md`, `tests/ConcreteCategories`, `tests/NamedCateg
   `Type` only (`.{0,0}`). They need a universe for the objects to be said of a named category.
 - `We write $\mathbf{Top}$ for the category of topological spaces.` gives a symbol for the set of the objects (`$X\in\mathbf{Top}$`). The symbol is
   refused at an end of a functor (`$F\colon C\to\mathbf{Top}$`, the warning says `unknown noun: functor`).
-- `Let $X$ be an object of $C$.` of a category of the article is not read (`$X\in C$` is). Older than 0.14.0, and what most authors write.
 - `Let $F$ be the forgetful functor from … to ….` is not read: the sentence has to say something of the functor. The same for `Let $P$ be the first
   projection of $\mathrm{Comma}(F,G)$.`
 - `$F\downarrow G$` and `$X\downarrow F$` are not read for the comma category: write `\mathrm{Comma}(F,G)`, `\mathrm{StructuredArrow}(X,F)`.

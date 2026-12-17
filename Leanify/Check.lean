@@ -686,6 +686,32 @@ def Doc.openContext (d : Doc) : List (Nat × List Nat) :=
     | [] => none
     | ts => some (k, ts)
 
+/-- What a result says of objects that none of its claims uses (`Claim.without`): the environment
+of the result, its first claim without it, the sentence of the hypothesis (`none`: the one that
+binds the letter) and the letters. The claims are read without it, so each of them says more than
+the text does where no such object exists. Only of a result whose sentences are all read: a claim
+that is not read may use the object. -/
+def Doc.unusedHyps (d : Doc) : List (Nat × Nat × Option Nat × List Codes) :=
+  let claims : List (Nat × Nat × Claim) := d.claims.zipIdx.filterMap fun (cl, k) => match cl.role with
+    | .statement env => some (env, k, cl)
+    | _ => none
+  let unread : List Nat := (d.sentences.zip d.outcomes).filterMap fun ((c, _, _), o) => match o with
+    | .compiled _ _ => none
+    | _ => some c.env
+  ((claims.map (·.1)).eraseDups.filter (!unread.contains ·)).flatMap fun env =>
+    let own := claims.filter (·.1 == env)
+    if own.any (·.2.2.without.isNone) then [] else
+    ((own.flatMap fun e => e.2.2.without.getD []).eraseDups).filterMap fun x =>
+      let has (e : Nat × Nat × Claim) : Bool := (e.2.2.without.getD []).contains x
+      let before := own.takeWhile (!has ·)
+      let after := own.drop before.length
+      if !after.all has || before.any (fun e => x.2.any e.2.2.vars.contains) then none else
+      after.head?.map fun e => (env, e.2.1, (if x.1 == 0 then none else some (x.1 - 1)), x.2)
+
+/-- The letters `$x$`, `$y$` of the names `ns`, for a finding. -/
+def lettersText (ns : List Codes) : String :=
+  String.intercalate ", " (ns.map fun n => s!"${Codes.toString n}$")
+
 /-- The words that the article and the vocabulary have: those of the phrases of the
 vocabulary and of the names that the article defines. -/
 def knownWords (V : Vocab) (d : Doc) : Std.HashSet String :=
@@ -834,6 +860,11 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     | some (.failed e) => e.code == E.unsupported
     | _ => true
   let derived (p : ProofInfo) : Bool := p.complete && !p.steps.isEmpty
+  let unused := d.unusedHyps
+  let namesLetter (t : Nat) (ns : List Codes) : Bool := (toks[t]?.getD []).any fun (p : PTok) => p.math && match p.tok with
+    | .mvar ch => ns.any fun n => n.head? == some ch
+    | .cmd nm => ns.any fun n => n.take (nm.length + 1) == 92 :: nm
+    | _ => false
   cov := { cov with proofs := d.proofs.length, complete := (d.proofs.filter derived).length }
   for s in [0:d.sentences.length] do
     let (pctx, pa, _) := S[s]!
@@ -857,6 +888,14 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
     let (l, c) := lineColAt starts a
     let (rel, l) := origin l
     let o := O[s]?.getD .prose
+    -- (a hypothesis about objects that no claim of the result uses: it is in no claim)
+    for (_, _, h, ns) in unused.filter (fun (e, _, h, ns) => e == ctx.env &&
+        (match h with
+          | some t => t == s
+          | none => (List.range (s + 1)).find? (fun t => (S[t]!).1.env == e && namesLetter t ns) == some s)) do
+      let hyp := if h.isSome then "this hypothesis is in no claim" else s!"the condition on {lettersText ns} is in no claim"
+      out := out ++ [s!"{rel}:{l}:{c}: warning: no claim of the result uses {lettersText ns}: {hyp}, and the claims \
+        are made without it. If one needs it, say it there (If …, then …); if none does, leave it out"]
     -- (a sentence of the standing context that is read is counted once, in the text)
     if !(ctx.standing && (match o with | .compiled _ _ => true | _ => false)) then
       cov := cov.add (resultKind ctx.kind) o

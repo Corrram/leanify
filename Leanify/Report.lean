@@ -125,8 +125,8 @@ def resultStatus (d : Doc) (claims : Array ClaimInfo) (env : Nat) : String := Id
     if !ks.all (fun k => st k == "text") then return "verified"
     -- the result's own claims and the steps of its proof
     let steps := (ks ++ ks.flatMap fun k => (d.claims[k]?.map (·.premises)).getD []).eraseDups
-    let isStep (k : Nat) : Bool := match (d.claims[k]? : Option Claim) with
-      | some ⟨_, _, Role.step _, _, _, _, _⟩ => true
+    let isStep (k : Nat) : Bool := match (d.claims[k]?).map Claim.role with
+      | some (Role.step _) => true
       | _ => ks.contains k
     return (if steps.any (fun k => isStep k &&
         ((claims.getD k {}).step == "argument" || (claims.getD k {}).hypotheses == "open")) then "argued" else "text")
@@ -313,6 +313,15 @@ def reportMd (rel pin : String) (lines : List (List Nat)) (d : Doc) (claims : Ar
       some s!"- {nameOf e}: {un.length} of {(of e).length} sentences, between lines {lineOf a} and {lineOf b}"
     | _, _ => none
   if gaps.isEmpty then out := out ++ ["None."] else out := out ++ gaps
+  -- what a result says of objects that none of its claims uses
+  let unused := d.unusedHyps
+  if !unused.isEmpty then
+    out := out ++ ["", "## Hypotheses that are in no claim", "",
+      "A result says them of an object that none of its claims uses. The claims are read without them.", ""] ++
+      unused.map fun (e, k, h, ns) => s!"- {nameOf e}: what " ++
+        (match h with
+          | some t => s!"the hypothesis in line {lineOf t} says"
+          | none => "it says") ++ s!" of {lettersText ns} (claim {k})"
   return String.intercalate "\n" out ++ "\n"
 
 /-- Write `<article>.leanify.json`. Claims without information are unverified. -/
