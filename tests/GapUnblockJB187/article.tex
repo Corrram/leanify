@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 29, batch JB29)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Partitions and relations}
+
+\begin{lemma}\label{partitionobj}
+Let $X$ be a set and let $P$ be a partition into nonempty blocks of $X$. Then $P$ is free of empty blocks.
+\end{lemma}
+
+\begin{lemma}\label{selfpull}
+Let $X$ be a set and let $p$ be a point of the self fiber product of a function on $X$. Then $p$ is represented by two points having the same image.
+\end{lemma}
+
+\begin{lemma}\label{setrelarrow}
+Let $f$ be a morphism of binary relations. Then $f$ is loop preserving.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Transfinite composites and relative cell complexes}
+
+\begin{lemma}\label{monotone}
+Let $C$ be a category, let $X,Y\in C$ and let $f\colon X\to Y$ be a morphism.
+Let $W$ and $V$ be classes of morphisms of $C$.
+If $f$ is a transfinite composition of morphisms in $W$ and $W\subseteq V$, then $f$ is a transfinite composition of morphisms in $V$.
+\end{lemma}
+
+\begin{lemma}\label{attachment}
+Let $C$ be a category and let $A$ be a cell attachment in $C$.
+Then $A$ is jointly epic with its cells.
+\end{lemma}
+
+\begin{lemma}\label{complex}
+Let $C$ be a category and let $P$ be a relative cell complex in $C$.
+Then $P$ is jointly epic with its cells.
+\end{lemma}
+
+\begin{lemma}\label{bottom}
+Let $C$ be a category and let $A$ be a cell attachment in $C$.
+Let $i$ be a cell index of $A$. If the cell inclusion at $i$ is an epimorphism, then the bottom arrow of $A$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{stage}
+Let $C$ be a category and let $P$ be a relative cell complex in $C$.
+Let $i$ be a cell of $P$. If the inclusion of $i$ is an epimorphism, then $i$ is epimorphic at its successor stage.
+\end{lemma}
+
+\end{document}

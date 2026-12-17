@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Functoriality on vertices}
+
+\begin{lemma}\label{cones}
+Let $C$ be a category and let $D$ be a diagram of cones in $C$. Then $D$ is functorial on vertices.
+\end{lemma}
+
+\begin{lemma}\label{cocones}
+Let $C$ be a category and let $D$ be a diagram of cocones in $C$. Then $D$ is functorial on vertices.
+\end{lemma}
+
+\begin{lemma}\label{apex}
+Let $C$ be a category and let $f$ be a walking bicone arrow over $C$.
+Let $X$ and $Y$ be walking bicone objects over $C$.
+If $X$ is the bicone source of $f$ and $Y$ is the bicone target of $f$ and $Y$ is at the left apex, then $X$ is at the left apex.
+\end{lemma}
+
+\end{document}

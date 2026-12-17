@@ -1,0 +1,5 @@
+tests/GapChangeOfEnrichment/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFBCmOrdinaryOf}(X),\ \forall z\in \operatorname{JFBCmEnrichedOf}(X)\text{ with }z=\operatorname{BCmForgetOrd}(y),\ \operatorname{BCmBaseEnr}(z)=\operatorname{BCmBaseOrd}(y)
+tests/GapChangeOfEnrichment/article.tex:17:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall y\in \operatorname{JFBCmChangeOf}(X),\ \operatorname{BCmOldObject}(y)
+tests/GapChangeOfEnrichment/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

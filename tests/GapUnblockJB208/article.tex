@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 32, batch JB32)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Changes of topology and metric}
+
+\begin{lemma}\label{open}
+Let $X$ be a metric space and let $p$ be a point of the modified metric copy of an open set in $X$. Then the ambient point of $p$ belongs to the original open set of $p$.
+\end{lemma}
+
+\begin{lemma}\label{constructible}
+Let $X$ be a topological space and let $p$ be a point of the constructible topology on $X$. Then the constructible copy of the original point of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{representative}
+Let $x$ be a point in a chosen Gromov Hausdorff representative. Then the isometry class of the representative of $x$ equals the original isometry class of $x$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 26, batch JB26)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Real valued constraints and multisets}
+
+\begin{lemma}\label{language}
+Let $D$ be a set and let $t$ be a real valued constraint term over $D$. Then the constraint language of the singleton instance of $t$ equals the constraint language of $t$.
+\end{lemma}
+
+\begin{lemma}\label{size}
+Let $D$ be a set and let $F$ be a multiset of operations of common arity on $D$. Then the total multiplicity of $F$ is nonnegative.
+\end{lemma}
+
+\end{document}

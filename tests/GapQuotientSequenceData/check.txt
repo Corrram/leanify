@@ -1,0 +1,6 @@
+tests/GapQuotientSequenceData/article.tex:8:77: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{InhabitedSequence}(X)\text{ with }z=\operatorname{ConstantNonempty}(y),\ \operatorname{SequenceInitial}(z)=y
+tests/GapQuotientSequenceData/article.tex:12:75: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{TruncatedPoint}(X),\ z=\operatorname{PointTruncation}(y)
+tests/GapQuotientSequenceData/article.tex:16:72: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{PowerSemiring}(X),\ \operatorname{PowerSemiringAdd}(y)(y)=y
+tests/GapQuotientSequenceData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

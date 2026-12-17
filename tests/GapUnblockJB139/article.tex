@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 23, batch JB23)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Hilbert space completion and commutants}
+
+\begin{lemma}\label{completion}
+Let $v$ be a pre-GNS vector for the complex function algebra on two points. Then the Hilbert space norm of the canonical image of $v$ equals the GNS seminorm of $v$.
+\end{lemma}
+
+\begin{lemma}\label{commutant}
+Let $A$ be a von Neumann algebra on a finite dimensional complex coordinate space. Then $A$ is equal to its bicommutant.
+\end{lemma}
+
+\end{document}

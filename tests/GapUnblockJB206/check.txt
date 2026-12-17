@@ -1,0 +1,8 @@
+tests/GapUnblockJB206/article.tex:15:51: info: claim 0: \forall x\in \operatorname{JBOverObjectOf},\ \operatorname{overStructure}(x)
+tests/GapUnblockJB206/article.tex:19:28: info: claim 1: \forall x\in \operatorname{JBRingedOf},\ \operatorname{ringedZero}(x)
+tests/GapUnblockJB206/article.tex:23:62: info: claim 2: \forall x\in \operatorname{JBOpenRefOf},\ \operatorname{openCom}(x)
+tests/GapUnblockJB206/article.tex:27:61: info: claim 3: \forall x\in \operatorname{JBSModuleArrowOf},\ \operatorname{sModulePlus}(x)
+tests/GapUnblockJB206/article.tex:31:71: info: claim 4: \forall x\in \operatorname{JBEtaleCohOf},\ 0\le \operatorname{etaleDegree}(x)
+tests/GapUnblockJB206/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

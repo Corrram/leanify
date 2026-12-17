@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 24, batch JB24)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Gluing and comparison over schemes}
+
+\begin{lemma}\label{limit}
+Let $D$ be a comparison of lifts over a scheme limit relative to affine covers. Then $D$ is consistent over the limit.
+\end{lemma}
+
+\begin{lemma}\label{relative}
+Let $D$ be a relative gluing datum for schemes. Then $D$ is cartesian on overlaps.
+\end{lemma}
+
+\begin{lemma}\label{colimits}
+Let $D$ be a colimit gluing datum for schemes. Then $D$ is colimiting on each patch.
+\end{lemma}
+
+\end{document}

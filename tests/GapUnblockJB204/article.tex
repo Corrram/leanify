@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 31, batch JB31)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite rows}
+
+\begin{lemma}\label{first}
+Let $X$ be a set and let $v$ be a finite row vector over $X$. Let $x$ be an element of $X$. Then the first entry of the row obtained by prepending $x$ to $v$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{restore}
+Let $X$ be a set and let $v$ be a finite row vector over $X$. Let $x$ be an element of $X$. Then the remaining row of the row obtained by prepending $x$ to $v$ equals $v$.
+\end{lemma}
+
+\end{document}

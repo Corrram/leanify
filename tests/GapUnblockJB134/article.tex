@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 22, batch JB22)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rankings of simplicial pairings}
+
+\begin{lemma}\label{index}
+Let $i$ be a pairing core index. Then $i$ is represented by an exterior simplex.
+\end{lemma}
+
+\begin{lemma}\label{growth}
+Let $r$ be a natural ranking of a pairing core. Then the induced weak ranking of the underlying weak ranking of $r$ is strictly increasing along ancestry in each dimension.
+\end{lemma}
+
+\end{document}

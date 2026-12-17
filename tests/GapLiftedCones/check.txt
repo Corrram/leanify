@@ -1,0 +1,5 @@
+tests/GapLiftedCones/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSLfConeOf}(X),\ \forall z\in \operatorname{JFSLfLimitOf}(X)\text{ with }y=\operatorname{SLfConeForget}(z),\ \operatorname{SLfConeUniversal}(y)
+tests/GapLiftedCones/article.tex:18:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSLfCoconeOf}(X),\ \forall z\in \operatorname{JFSLfColimitOf}(X)\text{ with }y=\operatorname{SLfCoconeForget}(z),\ \operatorname{SLfCoconeUniversal}(y)
+tests/GapLiftedCones/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

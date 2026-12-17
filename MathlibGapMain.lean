@@ -44,27 +44,28 @@ def isGenerated (env : Environment) (n : Name) : Bool :=
 
 /-- The heads of the type formers in a type: `Set α` gives `Set`, `#`; `Matrix (Fin n) (Fin n) ℝ`
 gives `Matrix`, `Fin`, `Fin`, `Real`. A variable that is a type is `#`; `Prop` and `Type` are
-the sorts. Arguments that are not types (the `n` of `Fin n`, a ring homomorphism) are skipped. -/
-partial def typeHeads (e : Expr) : MetaM (Array String) := do
+the sorts. Arguments that are not types (the `n` of `Fin n`, a ring homomorphism) are skipped. The flag marks the head of a proposition required by a nested function. -/
+partial def typeHeads (e : Expr) (guarded : Bool := false) : MetaM (Array (String × Bool)) := do
   let e := e.consumeMData
   -- the wrappers of class parameters and default arguments are transparent
   if e.isAppOfArity ``outParam 1 || e.isAppOfArity ``semiOutParam 1 then
-    return ← typeHeads e.appArg!
+    return ← typeHeads e.appArg! guarded
   if e.isAppOfArity ``optParam 2 || e.isAppOfArity ``autoParam 2 then
-    return ← typeHeads e.appFn!.appArg!
+    return ← typeHeads e.appFn!.appArg! guarded
   match e with
   | .forallE .. =>
     forallTelescope e fun ys b => do
       let mut acc := #[]
       for y in ys do
-        acc := acc ++ (← typeHeads (← inferType y))
+        let ty ← inferType y
+        acc := acc ++ (← typeHeads ty (← isProp ty))
       return acc ++ (← typeHeads b)
-  | .sort u => return #[if u.isZero then "Prop" else "Type"]
+  | .sort u => return #[((if u.isZero then "Prop" else "Type"), false)]
   | _ =>
-    let mut acc : Array String :=
+    let mut acc : Array (String × Bool) :=
       match e.getAppFn with
-      | .const c _ => #[c.toString]
-      | .fvar _ => #["#"]
+      | .const c _ => #[(c.toString, guarded)]
+      | .fvar _ => #[("#", false)]
       | _ => #[]
     for a in e.getAppArgs do
       let isTy ← try isType a catch _ => pure false
@@ -89,6 +90,7 @@ hypothesis), the classes of its instance arguments, its result. -/
 def analyze (ci : ConstantInfo) : MetaM Json := do
   forallTelescope ci.type fun xs body => do
     let mut args : Array Json := #[]
+    let mut occurrences : Array (String × Bool) := #[]
     let mut classes : Array String := #[]
     let mut implicitTypes : Nat := 0
     for x in xs do
@@ -100,16 +102,27 @@ def analyze (ci : ConstantInfo) : MetaM Json := do
         | _ => pure ()
       | .default =>
         if ← isProp d.type then args := args.push (toJson "hyp")
-        else args := args.push (toJson (dedup (← typeHeads d.type)))
+        else
+          let heads ← typeHeads d.type
+          occurrences := occurrences ++ heads
+          args := args.push (toJson (dedup (heads.map Prod.fst)))
       | _ =>
         if ← isType d.type <||> pure d.type.isSort then implicitTypes := implicitTypes + 1
-    let result ← if body.isSort then pure #[if body.sortLevel!.isZero then "Prop" else "Type"]
+    let resultHeads ← if body.isSort then
+        pure #[((if body.sortLevel!.isZero then "Prop" else "Type"), false)]
       else typeHeads body
+    let result := resultHeads.map Prod.fst
+    -- A predicate is a restriction only when each occurrence heads a proof
+    -- binder, including in function types nested inside the result type.
+    let allHeads := occurrences ++ resultHeads
+    let other := (allHeads.filter (fun h => !h.2)).map Prod.fst
+    let guards := dedup <| (allHeads.filter (fun h => h.2 && !other.contains h.1)).map Prod.fst
     let resultHead := match body.getAppFn with
       | .const c _ => c.toString
       | _ => ""
     let sig ← try pure (oneLine (toString (← ppExpr ci.type)) 300) catch _ => pure ""
-    return Json.mkObj [("args", toJson args), ("classes", toJson (dedup classes)),
+    return Json.mkObj [("args", toJson args), ("guards", toJson guards),
+      ("classes", toJson (dedup classes)),
       ("result", toJson (dedup result)), ("resultHead", toJson resultHead),
       ("resultIsSort", toJson body.isSort), ("sig", toJson sig)]
 

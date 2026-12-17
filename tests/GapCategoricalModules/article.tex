@@ -1,0 +1,20 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Compatibility of maps}
+
+\begin{lemma}\label{action}
+Let $C$ be a monoidal category and let $M$ be a categorical module over $C$.
+Let $f$ be a categorical module map over $C$.
+If $M$ is the module source of $f$, then $f$ is compatible with the module actions.
+\end{lemma}
+
+\begin{lemma}\label{unit}
+Let $C$ be a monoidal category and let $f$ be an internal monoid map in $C$.
+Then $f$ is compatible with the monoid units.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapChosenAdjoints/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFBKCellOf}(X),\ \forall z\in \operatorname{JFBKCellOf}(X),\ \forall s\in \operatorname{JFBCmLeftOf}(X)\text{ with }\operatorname{BCmLeftFor}(z)(s),\ y=\operatorname{BCmLeftCell}(s)\Rightarrow \operatorname{BKAdjoint}(z)(y)
+tests/GapChosenAdjoints/article.tex:18:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFBKCellOf}(X),\ \forall z\in \operatorname{JFBKCellOf}(X),\ \forall s\in \operatorname{JFBCmRightOf}(X)\text{ with }\operatorname{BCmRightFor}(y)(s),\ z=\operatorname{BCmRightCell}(s)\Rightarrow \operatorname{BKAdjoint}(z)(y)
+tests/GapChosenAdjoints/article.tex:24:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFBCmEquivalenceOf}(X),\ \forall z\in \operatorname{JFBKCellOf}(X),\ \forall s\in \operatorname{JFBKCellOf}(X)\text{ with }z=\operatorname{BCmForward}(y)\land s=\operatorname{BCmBackward}(y),\ \operatorname{BKAdjoint}(s)(z)
+tests/GapChosenAdjoints/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

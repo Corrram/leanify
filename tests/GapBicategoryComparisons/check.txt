@@ -1,0 +1,6 @@
+tests/GapBicategoryComparisons/article.tex:12:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallBicategory}(Y)\Rightarrow \forall z\in \operatorname{JFBiPrelaxFunctorOf}(X)(Y),\ \forall s\in \operatorname{JFBCmPrelaxOf}(X)(Y)\text{ with }s=\operatorname{BCmForget}(z),\ \operatorname{BCmPreserves}(s)
+tests/GapBicategoryComparisons/article.tex:17:44: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallBicategory}(Y)\Rightarrow \forall z\in \operatorname{JFBiLaxFunctorOf}(X)(Y),\ \forall s\in \operatorname{JFBCmLaxOf}(X)(Y)\text{ with }\operatorname{BCmLaxFor}(z)(s),\ \operatorname{BCmLaxUnit}(s)
+tests/GapBicategoryComparisons/article.tex:22:47: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallBicategory}(Y)\Rightarrow \forall z\in \operatorname{JFBiOplaxFunctorOf}(X)(Y),\ \forall s\in \operatorname{JFBCmOplaxOf}(X)(Y)\text{ with }\operatorname{BCmOplaxFor}(z)(s),\ \operatorname{BCmOplaxUnit}(s)
+tests/GapBicategoryComparisons/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

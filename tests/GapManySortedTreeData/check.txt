@@ -1,0 +1,4 @@
+tests/GapManySortedTreeData/article.tex:8:84: info: claim 0: \forall x\in \operatorname{SortedInductiveLayer},\ \forall y\in \operatorname{SortedInductiveTree}\text{ with }y=\operatorname{SortedLayerTree}(x),\ \operatorname{SortedTreeLayer}(y)=x
+tests/GapManySortedTreeData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

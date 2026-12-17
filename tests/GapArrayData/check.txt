@@ -1,0 +1,7 @@
+tests/GapArrayData/article.tex:8:84: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{ShapedArray}(X)\text{ with }z=\operatorname{ScalarArray}(y),\ \operatorname{ArrayAxes}(z)=0
+tests/GapArrayData/article.tex:12:83: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{FiniteProductPoint}(X)\text{ with }z=\operatorname{SingleProductPoint}(y),\ \operatorname{ProductArity}(z)=1
+tests/GapArrayData/article.tex:16:155: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{MultisetPosition}(X),\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{OccurrencePosition}(y),\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{OccurrenceCount}(y),\ z<s
+tests/GapArrayData/article.tex:20:73: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{PartialResult}(X)\text{ with }z=\operatorname{PresentResult}(y),\ \operatorname{ResultExists}(z)
+tests/GapArrayData/article.tex: 0 definitions, 4 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

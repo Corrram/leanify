@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{time}
+Let $c$ be a time-bounded machine computation. Let $n$ be the execution length of $c$ and let $m$ be the execution bound of $c$. Then $n\le m$.
+\end{lemma}
+
+\begin{lemma}\label{poly}
+Let $c$ be a polynomial-time machine computation. Let $n$ be the execution length of $c$ and let $m$ be the execution bound of $c$. Then $n\le m$.
+\end{lemma}
+
+\begin{lemma}\label{forget}
+Let $c$ be a time-bounded machine computation and let $d$ be a machine computation. If $d$ is the untimed computation of $c$, then the execution length of $d$ equals the execution length of $c$.
+\end{lemma}
+
+\begin{lemma}\label{machine}
+Let $c$ be a polynomial-time machine computation and let $d$ be a time-bounded machine computation. If $d$ is the bounded computation of $c$, then the computing machine of $d$ equals the computing machine of $c$.
+\end{lemma}
+
+\end{document}

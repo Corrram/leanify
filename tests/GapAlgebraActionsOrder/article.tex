@@ -1,0 +1,59 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{namedmonoidaction}
+Let $M$ be a monoid and let $X$ be a set. Let $T$ be a monoid action on $X$ by $M$. Then $T$ is unital.
+\end{lemma}
+
+\begin{lemma}\label{namedaddaction}
+Let $M$ be an additive monoid and let $X$ be a set. Let $T$ be an additive monoid action on $X$ by $M$. Then $T$ is unital.
+\end{lemma}
+
+\begin{lemma}\label{nameddistribaction}
+Let $M$ be a monoid and let $X$ be an additive monoid. Let $T$ be a distributive monoid action on $X$ by $M$. Then $T$ is unital.
+\end{lemma}
+
+\begin{lemma}\label{translation}
+Let $M$ be an additive monoid and let $X$ be an additive action set over $M$. Let $C$ be an additive action congruence on $X$ over $M$. Let $x,y$ be elements of the additive action quotient of $C$ and let $a,b\in M$. If $y$ is the image of $x$ under translation by $b$, then the image of $y$ under translation by $a$ equals the image of $x$ under translation by $a+b$.
+\end{lemma}
+
+\begin{lemma}\label{upper}
+Let $X$ be a preordered set and let $S$ be a subset of $X$. Let $U$ be a relative upper section of $S$ and let $A$ be a subset of $X$. If $A$ is the carrier of the relative upper section $U$, then $A\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{lower}
+Let $X$ be a preordered set and let $S$ be a subset of $X$. Let $U$ be a relative lower section of $S$ and let $A$ be a subset of $X$. If $A$ is the carrier of the relative lower section $U$, then $A\subseteq S$.
+\end{lemma}
+
+\begin{lemma}\label{star}
+Let $X$ be a star semigroup and let $S$ be a star subsemigroup of $X$. Then $S$ is stable under the involution.
+\end{lemma}
+
+\begin{lemma}\label{iteratemulact}
+Let $X$ be a set and let $T$ be a multiplicative iteration operator on $X$. Let $U$ be a multiplicative iteration operator on $X$. Let $x,y\in X$. If $U$ is the doubled operator of $T$ and $y$ is the image of $x$ under the iteration operator $T$, then the image of $x$ under the iteration operator $U$ equals the image of $y$ under the iteration operator $T$.
+\end{lemma}
+
+\begin{lemma}\label{iterateaddact}
+Let $X$ be a set and let $T$ be an additive iteration operator on $X$. Let $U$ be an additive iteration operator on $X$. Let $x,y\in X$. If $U$ is the doubled operator of $T$ and $y$ is the image of $x$ under the iteration operator $T$, then the image of $x$ under the iteration operator $U$ equals the image of $y$ under the iteration operator $T$.
+\end{lemma}
+
+\begin{lemma}\label{finite}
+Let $K$ be an ordered field. Let $x$ be an Archimedean finite element of $K$ and let $y$ be an element of the residue field of finite elements of $K$. If $y$ is the residue of $x$, then the residue of the additive inverse of $x$ equals the additive inverse of $y$.
+\end{lemma}
+
+\begin{lemma}\label{grassmannian}
+Let $R$ be a commutative ring and let $X$ be a module over $R$. Let $P$ be a quotient Grassmannian point of $X$ over $R$. Then $P$ is projective in the quotient.
+\end{lemma}
+
+\begin{lemma}\label{cyclotomic}
+Let $K$ be a field and let $x$ be an element of a cyclotomic splitting field over $K$. Then the additive inverse of the additive inverse of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{padic}
+Let $x$ be an algebraic p-adic number. Then the additive inverse of the additive inverse of $x$ equals $x$.
+\end{lemma}
+
+\end{document}

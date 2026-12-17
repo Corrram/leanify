@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{decompose}
+Let $t$ be a well-founded labelled tree and let $n$ be a labelled branching node. If $n$ is the root decomposition of $t$, then the tree rooted at $n$ equals $t$.
+\end{lemma}
+
+\begin{lemma}\label{assemble}
+Let $n$ be a labelled branching node and let $t$ be a well-founded labelled tree. If $t$ is the tree rooted at $n$, then the root decomposition of $t$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{family}
+Let $t$ be a well-founded labelled tree and let $v$ be a Hamming vector. Let $B$ be an indexed type family. If $B$ is the branching signature of $t$ and $B$ is the coordinate signature of $v$, then the branching signature of $t$ equals the coordinate signature of $v$.
+\end{lemma}
+
+\end{document}

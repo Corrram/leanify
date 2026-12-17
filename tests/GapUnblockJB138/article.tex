@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 23, batch JB23)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The complex algebra on two points}
+
+\begin{lemma}\label{norm}
+Let $v$ be a vector in the standard complex Hilbert module of rank two. Then the Hilbert module norm of $v$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{multiplier}
+Let $T$ be a double centralizer of the complex function algebra on two points. Then $T$ is compatible with multiplication.
+\end{lemma}
+
+\begin{lemma}\label{matrix}
+Let $T$ be a completely positive endomorphism of the complex function algebra on two points. Then $T$ is positive at all matrix levels.
+\end{lemma}
+
+\end{document}

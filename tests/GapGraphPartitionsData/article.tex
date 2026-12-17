@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{finite}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $H$ be a finite subgraph of $G$. Then the vertex set of $H$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{partition}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $P$ be an independent partition of $G$. Let $A\subseteq V$. If $A$ is a part of $P$, then $A$ is an independent set in $G$.
+\end{lemma}
+
+\begin{lemma}\label{balanced}
+Let $V$ be a set, let $G$ be a simple graph on $V$ and let $H$ be a complete equipartite subgraph of $G$. Let $t$ be the common part size of $H$. If $t>0$, then the actual number of parts of $H$ equals the nominal number of parts of $H$.
+\end{lemma}
+
+\end{document}

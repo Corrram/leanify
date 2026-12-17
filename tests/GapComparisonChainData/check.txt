@@ -1,0 +1,5 @@
+tests/GapComparisonChainData/article.tex:8:38: info: claim 0: \forall x\in \operatorname{ChainSign},\ \forall y\in \operatorname{ChainSign},\ \operatorname{CombinedChainSign}(x)(y)=\operatorname{CombinedChainSign}(y)(x)
+tests/GapComparisonChainData/article.tex:12:38: info: claim 1: \forall x\in \operatorname{ChainSign},\ \forall y\in \operatorname{ChainSign}\text{ with }\operatorname{ChainSignStrict}(y),\ \operatorname{ChainSignStrict}(\operatorname{CombinedChainSign}(x)(y))
+tests/GapComparisonChainData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

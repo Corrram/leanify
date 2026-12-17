@@ -1,0 +1,4 @@
+tests/GapTapeStateData/article.tex:8:79: info: claim 0: \forall x\in \operatorname{SingleTapeState},\ \forall y\in \operatorname{SingleTapeView}\text{ with }y=\operatorname{ConfigurationView}(x),\ \operatorname{TapeMark}(y)=\operatorname{ConfigurationMark}(x)
+tests/GapTapeStateData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

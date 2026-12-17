@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{decode}
+Let $X$ be an encodable set, let $x\in X$ and let $c$ be an encoding range element of $X$. If $c$ is the range code of $x$, then the decoded value of $c$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{encode}
+Let $X$ be an encodable set and let $c$ be an encoding range element of $X$. Let $x\in X$. If $x$ is the decoded value of $c$, then the range code of $x$ equals $c$.
+\end{lemma}
+
+\end{document}

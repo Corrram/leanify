@@ -1,0 +1,5 @@
+tests/GapRestrictedSectionData/article.tex:8:84: info: claim 0: \forall x\in \operatorname{RestrictedProofSection},\ \forall y\in \operatorname{RestrictedIndexSection}\text{ with }y=\operatorname{BundleRestrictedSection}(x),\ \operatorname{UnbundleRestrictedSection}(y)=x
+tests/GapRestrictedSectionData/article.tex:12:84: info: claim 1: \forall x\in \operatorname{RestrictedIndexSection},\ \forall y\in \operatorname{RestrictedProofSection}\text{ with }y=\operatorname{UnbundleRestrictedSection}(x),\ \operatorname{BundleRestrictedSection}(y)=x
+tests/GapRestrictedSectionData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

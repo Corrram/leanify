@@ -1,0 +1,4 @@
+tests/GapStrictPseudofunctors/article.tex:13:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallBicategory}(Y)\Rightarrow \forall z\in X,\ \forall s\in \operatorname{JFHDStrictPseudofunctorCoreOf}(X)(Y),\ \forall t\in \operatorname{JFHDStrictPseudofunctorOf}(X)(Y),\ \forall a\in \operatorname{JFHDStrictPseudofunctorPreCoreOf}(X)(Y)\text{ with }t=\operatorname{HDCore}(s)\land a=\operatorname{HDPreCore}(s),\ \operatorname{HDStrictObj}(t)(z)=\operatorname{HDPreObj}(a)(z)
+tests/GapStrictPseudofunctors/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

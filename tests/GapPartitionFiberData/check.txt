@@ -1,0 +1,4 @@
+tests/GapPartitionFiberData/article.tex:8:59: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{PartitionFiber}(X),\ \operatorname{PartitionFiberSet}(y)(\operatorname{PartitionFiberRepresentative}(y))
+tests/GapPartitionFiberData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

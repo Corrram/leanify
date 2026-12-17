@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 23, batch JB23)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Real module topologies and Lipschitz curves}
+
+\begin{lemma}\label{basis}
+Let $X$ be a normed space and let $B$ be a real module filter basis on $X$. Then $B$ is centered at zero.
+\end{lemma}
+
+\begin{lemma}\label{curve}
+Let $X$ be a normed space and let $f$ be a Picard trial curve in $X$. Then $f$ is continuous.
+\end{lemma}
+
+\end{document}

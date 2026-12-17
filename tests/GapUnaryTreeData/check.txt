@@ -1,0 +1,4 @@
+tests/GapUnaryTreeData/article.tex:8:124: info: claim 0: \forall x\in \operatorname{UnaryNumeralTree},\ \forall y\in \operatorname{UnaryNumeralTree},\ \forall z\in \mathbb{R},\ \forall s\in \mathbb{R},\ y=\operatorname{UnaryNext}(x)\Rightarrow z=\operatorname{UnaryHeight}(x)\land s=\operatorname{UnaryHeight}(y)\Rightarrow s=z+1
+tests/GapUnaryTreeData/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

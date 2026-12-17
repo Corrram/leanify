@@ -1,0 +1,15 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{constant}
+Let $s$ be a constant function specification and let $f$ be a curried function. If $f$ is the constant function specified by $s$, then the argument type sequence of $f$ equals the argument type sequence of $s$.
+\end{lemma}
+
+\begin{lemma}\label{arity}
+Let $f$ be a curried function and let $A$ be an argument type sequence. If $A$ is the argument type sequence of $f$, then the arity of $f$ equals the length of $A$.
+\end{lemma}
+
+\end{document}

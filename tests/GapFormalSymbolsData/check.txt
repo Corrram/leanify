@@ -1,0 +1,5 @@
+tests/GapFormalSymbolsData/article.tex:8:67: info: claim 0: \forall x\in \operatorname{LanguageConstant},\ \forall y\in \operatorname{LanguageSymbol}\text{ with }y=\operatorname{ConstantAsSymbol}(x),\ \operatorname{SymbolArity}(y)=0
+tests/GapFormalSymbolsData/article.tex:12:72: info: claim 1: \forall x\in \operatorname{FieldAxiomCode},\ \forall y\in \operatorname{JCSentenceOf},\ \forall z\in \operatorname{JCSentenceOf}\text{ with }y=\operatorname{FieldAxiomSentence}(x)\land z=\operatorname{FieldAxiomSentence}(x),\ y=z
+tests/GapFormalSymbolsData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Objects and maps over a base}
+
+\begin{lemma}\label{object}
+Let $C$ be a category and let $A$ be a based category over $C$.
+Let $x$ be a total object of $A$. Let $X\in C$. If $X$ is the base projection of $x$, then $A$ is represented above $X$.
+\end{lemma}
+
+\begin{lemma}\label{functor}
+Let $C$ be a category.
+Let $F$ be a based functor over $C$. Then $F$ is compatible with the projections.
+\end{lemma}
+
+\begin{lemma}\label{vertical}
+Let $C$ be a category and let $T$ be a based transformation over $C$.
+Then $T$ is vertical on components.
+\end{lemma}
+
+\end{document}

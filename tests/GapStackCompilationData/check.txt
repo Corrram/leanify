@@ -1,0 +1,5 @@
+tests/GapStackCompilationData/article.tex:8:81: info: claim 0: \forall x\in \operatorname{ListProgramCode},\ \forall y\in \operatorname{StackPosition}\text{ with }y=\operatorname{StackCodeEntry}(x),\ \operatorname{StackInstruction}(y)=\operatorname{StackFirstInstruction}(x)
+tests/GapStackCompilationData/article.tex:12:120: info: claim 1: \forall x\in \operatorname{StackPosition},\ \forall y\in \operatorname{ListContinuation},\ \forall z\in \operatorname{StackContinuation}\text{ with }z=\operatorname{StackCompileContinuation}(y)\land x=\operatorname{StackReturn}(z),\ \operatorname{StackInstruction}(x)=\operatorname{StackReturnInstruction}(y)
+tests/GapStackCompilationData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

@@ -1,0 +1,47 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{lift}
+Let $X$ be a generalized Boolean algebra. Let $a$ be an element of the Booleanisation of $X$ and let $x,y\in X$. If $a$ is the canonical Boolean lift of $x$ and $a$ is the canonical Boolean lift of $y$, then $x=y$.
+\end{lemma}
+
+\begin{lemma}\label{regular}
+Let $X$ be a Heyting algebra. Let $a$ be an element of the regular part of $X$ and let $x\in X$. If $x$ is the underlying Heyting element of $a$, then the Heyting negation of the Heyting negation of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{asboolalg}
+Let $X$ be a Boolean ring. Let $a,b$ be elements of the associated Boolean algebra of $X$ and let $x,y\in X$. If $x$ is the underlying Boolean ring element of $a$ and $y$ is the underlying Boolean ring element of $b$, then the underlying Boolean ring element of the lattice meet of $a$ and $b$ equals $xy$.
+\end{lemma}
+
+\begin{lemma}\label{asboolring}
+Let $X$ be a Boolean algebra. Let $a,b$ be elements of the associated Boolean ring of $X$ and let $x,y\in X$. If $x$ is the underlying Boolean algebra element of $a$ and $y$ is the underlying Boolean algebra element of $b$, then the underlying Boolean algebra element of the ring product of $a$ and $b$ equals the Boolean meet of $x$ and $y$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $X$ be a linearly ordered set and let $Y$ be a linearly ordered set. Let $f$ be a finite partial isomorphism of linear orders from $X$ to $Y$. Then the inverse partial isomorphism of the inverse partial isomorphism of $f$ equals $f$.
+\end{lemma}
+
+\begin{lemma}\label{finite}
+Let $X$ be a linearly ordered commutative group. Let $C$ be a finite multiplicative Archimedean class of $X$ and let $x\in X$. If $x$ lies in the carrier of $C$, then $x\ne 1$.
+\end{lemma}
+
+\begin{lemma}\label{natural}
+Let $X$ be a linearly ordered set and let $D$ be an inverse system split at successors over $X$. Let $e$ be a partial product equivalence of $D$. Then $e$ is natural on its domain.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $X$ be a linearly ordered set and let $D$ be an inverse system split at successors over $X$. Let $u$ be an element of an initial product of $D$. Then $u$ is fixed by restriction to its own index.
+\end{lemma}
+
+\begin{lemma}\label{strata}
+Let $X$ be a linearly ordered additive abelian group. Let $D$ be a Hahn embedding seed of $X$. Let $S$ be a system of Archimedean strata of $X$. If $S$ is the system of strata of $D$, then $S$ is disjoint from the open balls.
+\end{lemma}
+
+\begin{lemma}\label{partial}
+Let $X$ be a linearly ordered additive abelian group. Let $D$ be a Hahn embedding seed of $X$. Let $f$ be a partial Hahn embedding of $D$. Then $f$ is injective.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 27, batch JB27)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Open covers of schemes}
+
+\begin{lemma}\label{coverdir}
+Let $U$ be a locally directed open cover of a scheme. Then $U$ is equipped with open immersions as transition maps.
+\end{lemma}
+
+\begin{lemma}\label{overcover}
+Let $U$ be an open cover of a scheme over a base scheme. Then $U$ is compatible with the structure maps to the base.
+\end{lemma}
+
+\end{document}

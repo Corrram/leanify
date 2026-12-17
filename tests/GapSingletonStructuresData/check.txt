@@ -1,0 +1,5 @@
+tests/GapSingletonStructuresData/article.tex:8:77: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SingletonWitness}(X),\ \forall z\in X,\ z=\operatorname{SingletonWitnessValue}(y)
+tests/GapSingletonStructuresData/article.tex:12:95: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{DescentWitness}(X),\ \forall z\in X\to X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ \forall t\in X,\ z(s,t)\Leftrightarrow \operatorname{DescentWitnessRelation}(y)(s)(t)),\ \operatorname{RelWellFounded}(z)
+tests/GapSingletonStructuresData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

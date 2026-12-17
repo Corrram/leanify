@@ -15,6 +15,19 @@ Leanify alone compiles about half), loads Mathlib once (about 6 minutes and 3 GB
 and keeps its raw data in `.mathlib-gap/` (not committed), with the blocked rows in
 `.mathlib-gap/blocked.tsv`.
 
+The inventory records where a function takes a proof as an argument. For example,
+`Finset.pi` takes a family indexed by a point and a proof of membership. The two
+arguments can be bundled as a point of the corresponding subtype. A transition
+map in `Module.DirectLimit.of` uses the same construction on pairs with `i ≤ j`.
+See `tests/GapRestrictedSectionData` and `tests/ModelsCheck/Devices.lean`.
+
+The `guards` field records a relation only when all its recorded occurrences
+are proof arguments of nested functions. The ledger uses this rule for equality,
+inequality, strict and weak order, and membership. An equality returned by
+`Iff.eq` remains a result to account for. Older raw inventories lack this field,
+so run the command without `--reuse` once to collect it. A row can become
+`open` through this rule. Only the vocabulary's Lean meanings count as coverage.
+
 ## Columns
 
 | Column | What it is |

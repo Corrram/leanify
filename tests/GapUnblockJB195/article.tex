@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 30, batch JB30)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bounds and finite chains}
+
+\begin{lemma}\label{leastdata}
+Let $X$ be a preordered set and let $p$ be a choice of a least element in $X$. Then $p$ is below every element.
+\end{lemma}
+
+\begin{lemma}\label{greatdata}
+Let $X$ be a preordered set and let $p$ be a choice of a greatest element in $X$. Then $p$ is above every element.
+\end{lemma}
+
+\begin{lemma}\label{declist}
+Let $X$ be a preordered set and let $p$ be a strictly decreasing finite chain in $X$. Then $p$ is free of repetitions.
+\end{lemma}
+
+\end{document}

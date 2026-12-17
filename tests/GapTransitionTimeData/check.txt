@@ -1,0 +1,4 @@
+tests/GapTransitionTimeData/article.tex:8:177: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{BoundedExecution}(X),\ \forall z\in \operatorname{RecordedExecution}(X),\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{RecordedSteps}(z),\ \forall t\in \mathbb{R}\text{ with }t=\operatorname{ExecutionBudget}(y),\ z=\operatorname{ForgetTimeBound}(y)\Rightarrow s\le t
+tests/GapTransitionTimeData/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

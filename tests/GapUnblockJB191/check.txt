@@ -1,0 +1,8 @@
+tests/GapUnblockJB191/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBHomMulOf}(X),\ \operatorname{homUnit}(y)
+tests/GapUnblockJB191/article.tex:19:66: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBBornDataOf}(X),\ \operatorname{bornFin}(y)
+tests/GapUnblockJB191/article.tex:23:74: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBDenseNormOf}(X),\ \operatorname{denseBig}(y)
+tests/GapUnblockJB191/article.tex:27:68: info: claim 3: \forall x\in \operatorname{JBSqrtPairOf},\ \operatorname{sqrtInc}(x)
+tests/GapUnblockJB191/article.tex:31:95: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBContGaugeOf}(X),\ \operatorname{gaugeCut}(y)
+tests/GapUnblockJB191/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

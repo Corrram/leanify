@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 31, batch JB31)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tangent vectors and induced representations}
+
+\begin{lemma}\label{lie}
+Let $v$ be a Lie algebra vector of a smooth real Lie group written additively. Then $v$ is compatible with doubling under invariant extension.
+\end{lemma}
+
+\begin{lemma}\label{induced}
+Let $v$ be a vector in a representation induced along a group homomorphism. Then $v$ is fixed by the target identity.
+\end{lemma}
+
+\end{document}

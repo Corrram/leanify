@@ -1,0 +1,6 @@
+tests/GapTapeData/article.tex:8:37: info: claim 0: \forall x\in \operatorname{HeadDirection},\ \forall y\in \operatorname{HeadDirection}\text{ with }y=\operatorname{ReverseTapeDirection}(x),\ \operatorname{ReverseTapeDirection}(y)=x
+tests/GapTapeData/article.tex:12:151: info: claim 1: \forall x\in \operatorname{HeadDirection},\ \forall y\in \operatorname{HeadDirection},\ \forall Z\in \mathrm{Type},\ \forall s\in \operatorname{WorkTape}(Z),\ \forall t\in \operatorname{WorkTape}(Z),\ y=\operatorname{ReverseTapeDirection}(x)\Rightarrow t=\operatorname{ShiftTapeHead}(s)(x)\Rightarrow \operatorname{ShiftTapeHead}(t)(y)=s
+tests/GapTapeData/article.tex:16:75: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{TapeRay}(X),\ \forall s\in \operatorname{TapeRay}(X)\text{ with }s=\operatorname{RayPrepend}(y)(z),\ \operatorname{RayTail}(s)=z
+tests/GapTapeData/article.tex: 0 definitions, 3 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 22, batch JB22)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Zeroth homotopy and path components}
+
+\begin{lemma}\label{component}
+Let $X$ be a topological space and let $x$ be an element of $X$. Let $c$ be an element of the space of path components of $X$. Then the associated path component of the zeroth homotopy class based at $x$ representing $c$ equals $c$.
+\end{lemma}
+
+\begin{lemma}\label{basepoint}
+Let $X$ be a topological space and let $x$ be an element of $X$. Let $c$ be an element of the space of path components of $X$. Then the chosen basepoint of the zeroth homotopy class based at $x$ representing $c$ equals $x$.
+\end{lemma}
+
+\end{document}

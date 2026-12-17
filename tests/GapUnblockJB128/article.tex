@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 21, batch JB21)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Differentiation on the real line}
+
+\begin{lemma}\label{connection}
+Let $D$ be a connection on the trivial real line bundle over the real line. Then $D$ is additive on differentiable sections.
+\end{lemma}
+
+\begin{lemma}\label{section}
+Let $s$ be a smooth section of the trivial real line bundle over the real line. Then $s$ is continuous.
+\end{lemma}
+
+\begin{lemma}\label{derivation}
+Let $D$ be a left invariant derivation on the multiplicative real line. Then $D$ is vanishing on the zero function.
+\end{lemma}
+
+\end{document}

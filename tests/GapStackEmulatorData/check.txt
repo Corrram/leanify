@@ -1,0 +1,4 @@
+tests/GapStackEmulatorData/article.tex:8:121: info: claim 0: \forall x\in \operatorname{StackEmulatorPosition},\ \forall y\in \operatorname{StackProgramStatement},\ \forall z\in \operatorname{StackMachine}\text{ with }x=\operatorname{StackEmulatorEntry}(z)\land y=\operatorname{StackProgramMain}(z),\ \operatorname{StackEmulatorDispatch}(x)=\operatorname{StackEmulatorNormal}(y)
+tests/GapStackEmulatorData/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

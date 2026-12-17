@@ -1,0 +1,6 @@
+tests/GapCubicData/article.tex:8:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{CubicCoefficients}(X),\ \forall z\in \operatorname{CubicCoefficients}(X)\text{ with }z=\operatorname{CubicReverse}(y),\ \operatorname{CubicReverse}(z)=y
+tests/GapCubicData/article.tex:12:76: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{CubicCoefficients}(X),\ \forall z\in \operatorname{CubicCoefficients}(X)\text{ with }z=\operatorname{CubicReverse}(y),\ \operatorname{CubicCoefficientA}(z)=\operatorname{CubicCoefficientD}(y)
+tests/GapCubicData/article.tex:16:76: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{CubicCoefficients}(X),\ \forall z\in \operatorname{CubicCoefficients}(X)\text{ with }z=\operatorname{CubicReverse}(y),\ \operatorname{CubicCoefficientB}(z)=\operatorname{CubicCoefficientC}(y)
+tests/GapCubicData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

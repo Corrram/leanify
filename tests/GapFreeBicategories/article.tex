@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Length and coherence}
+
+\begin{lemma}\label{length}
+Let $Q$ be a quiver.
+Let $H$ be a formal coherence diagram on $Q$.
+Let $f$ and $g$ be parenthesized paths in $Q$.
+If $f$ is the source path of $H$ and $g$ is the target path of $H$, then $f$ is equal in length to $g$.
+\end{lemma}
+
+\begin{lemma}\label{vertex}
+Let $Q$ be a quiver and let $H$ be a formal coherence diagram on $Q$.
+Let $X$ be a free bicategory object on $Q$.
+Let $f$ and $g$ be parenthesized paths in $Q$.
+If $f$ is the source path of $H$ and $g$ is the target path of $H$ and $X$ is the initial vertex of $f$, then $X$ is the initial vertex of $g$.
+\end{lemma}
+
+\end{document}

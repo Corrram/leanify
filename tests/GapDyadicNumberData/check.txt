@@ -1,0 +1,5 @@
+tests/GapDyadicNumberData/article.tex:8:38: info: claim 0: \forall x\in \operatorname{ExactDyadic},\ \forall y\in \operatorname{ExactDyadic}\text{ with }\operatorname{ExactDyadicValue}(x)=\operatorname{ExactDyadicValue}(y),\ x=y
+tests/GapDyadicNumberData/article.tex:12:114: info: claim 1: \forall x\in \operatorname{ExactDyadic},\ \forall y\in \operatorname{ExactDyadic},\ \forall z\in \operatorname{ExactDyadic},\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{ExactDyadicValue}(x),\ \forall t\in \mathbb{R}\text{ with }t=\operatorname{ExactDyadicValue}(y),\ z=\operatorname{ExactDyadicSum}(x)(y)\Rightarrow \operatorname{ExactDyadicValue}(z)=s+t
+tests/GapDyadicNumberData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

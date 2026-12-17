@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{array}
+Let $X$ be a set, let $x\in X$ and let $A$ be a finite rectangular array over $X$. If $A$ is the scalar array with entry $x$, then the number of axes of $A$ equals $0$.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $X$ be a set, let $x\in X$ and let $p$ be an iterated product point over $X$. If $p$ is the one-coordinate tuple with entry $x$, then the number of coordinates of $p$ equals $1$.
+\end{lemma}
+
+\begin{lemma}\label{index}
+Let $X$ be a set and let $p$ be a multiset occurrence over $X$. Let $i$ be the occurrence index of $p$ and let $m$ be the occurrence multiplicity of $p$. Then $i<m$.
+\end{lemma}
+
+\begin{lemma}\label{partial}
+Let $X$ be a set, let $x\in X$ and let $p$ be a partial value over $X$. If $p$ is the partial value returning $x$, then $p$ is defined.
+\end{lemma}
+
+\end{document}

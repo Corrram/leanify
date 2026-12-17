@@ -1,0 +1,6 @@
+tests/GapRootedOrderData/article.tex:8:61: info: claim 0: \forall x\in \operatorname{OrderTree},\ \forall y\in \operatorname{OrderNode}\text{ with }y=\operatorname{TreeBaseNode}(x),\ \operatorname{TreeNodeOwner}(y)=x
+tests/GapRootedOrderData/article.tex:12:64: info: claim 1: \forall x\in \operatorname{OrderNode},\ \forall y\in \operatorname{OrderSubtree}\text{ with }y=\operatorname{TreeBranch}(x),\ \operatorname{TreeBranchBase}(y)=x
+tests/GapRootedOrderData/article.tex:16:101: info: claim 2: \forall x\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall y\in \operatorname{QCOrdinalOf}(\mathbb{R}),\ \forall z\in \operatorname{WOrderPoint},\ \forall s\in \operatorname{BundledWOrder}\text{ with }s=\operatorname{OrderPointOwner}(z)\land x=\operatorname{OrderPointOrdinal}(z)\land y=\operatorname{OrderStructureType}(s),\ \operatorname{OrdLt}(x)(y)
+tests/GapRootedOrderData/article.tex: 0 definitions, 3 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

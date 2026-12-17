@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 27, batch JB27)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homogeneous coordinates and rational functions}
+
+\begin{lemma}\label{jactrip}
+Let $X$ be a commutative ring and let $p$ be a Jacobian coordinate class over $X$. Then $p$ is represented by a triple.
+\end{lemma}
+
+\begin{lemma}\label{projtrip}
+Let $X$ be a commutative ring and let $p$ be an ordinary homogeneous coordinate class over $X$. Then $p$ is represented by a triple.
+\end{lemma}
+
+\begin{lemma}\label{curvefn}
+Let $X$ be a field and let $f$ be a rational function on an affine Weierstrass curve over $X$. Then $f$ is expressible as a quotient of elements of the coordinate ring with nonzero denominator.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 28, batch JB28)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bilinear forms and reproducing kernels}
+
+\begin{lemma}\label{innercore}
+Let $X$ be a normed space and let $B$ be a positive definite symmetric bilinear form on $X$. Then $B$ is strictly nonzero on the diagonal away from the origin.
+\end{lemma}
+
+\begin{lemma}\label{precore}
+Let $X$ be a normed space and let $B$ be a positive semidefinite symmetric bilinear form on $X$. Then $B$ is pointwise nonnegative on the diagonal.
+\end{lemma}
+
+\begin{lemma}\label{kernelspace}
+Let $H$ be a real reproducing kernel Hilbert space of functions on the real line. Then $H$ is separated by point evaluations.
+\end{lemma}
+
+\end{document}

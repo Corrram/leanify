@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 27, batch JB27)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Colimits and scalar products}
+
+\begin{lemma}\label{modcol}
+Let $x$ be a filtered colimit element of a presheaf of modules. Then $x$ is represented at some stage.
+\end{lemma}
+
+\begin{lemma}\label{smullocal}
+Let $p$ be a candidate scalar product in a module sheaf on a scheme. Then $p$ is equal to the prescribed product.
+\end{lemma}
+
+\end{document}

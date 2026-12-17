@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 25, batch JB25)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Isometric embeddings and metric quotients}
+
+\begin{lemma}\label{embedding}
+Let $X$ be a metric space and let $f$ be an isometric realization of $X$. Then $f$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{compact}
+Let $p$ be a point of the optimal Gromov-Hausdorff coupling. Then $p$ is contained in a compact coupling space.
+\end{lemma}
+
+\begin{lemma}\label{glued}
+Let $p$ be a point of a metric gluing. Then $p$ is independent of the side on the overlap.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $p$ be a point of a metric inductive limit. Then $p$ is represented at a finite stage.
+\end{lemma}
+
+\end{document}

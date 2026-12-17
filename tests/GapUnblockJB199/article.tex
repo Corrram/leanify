@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 30, batch JB30)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bit vectors and automata}
+
+\begin{lemma}\label{bitword}
+Let $p$ be a binary word of specified width. Then $p$ is of unsigned value below two raised to its width.
+\end{lemma}
+
+\begin{lemma}\label{arrayobj}
+Let $X$ be a set and let $a$ be a finite array over $X$. Then the array length of $a$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{compareresult}
+Let $p$ be a comparison outcome. Then $p$ is unchanged by reversing the comparison twice.
+\end{lemma}
+
+\begin{lemma}\label{nfatrail}
+Let $p$ be a path in a nondeterministic automaton. Then $p$ is incident to its initial state.
+\end{lemma}
+
+\end{document}

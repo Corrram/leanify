@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 26, batch JB26)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Arrows and stars}
+
+\begin{lemma}\label{outgoing}
+Let $Q$ be a quiver and let $a$ be a quiver arrow of $Q$. Then the underlying arrow of the outgoing star element of $a$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{incoming}
+Let $Q$ be a quiver and let $a$ be a quiver arrow of $Q$. Then the underlying arrow of the incoming star element of $a$ equals $a$.
+\end{lemma}
+
+\begin{lemma}\label{length}
+Let $Q$ be a quiver and let $p$ be an element of a path star of $Q$. Then the path length of $p$ is nonnegative.
+\end{lemma}
+
+\end{document}

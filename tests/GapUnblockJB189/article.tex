@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 29, batch JB29)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Completions of the rationals}
+
+\begin{lemma}\label{bourbaki}
+Let $x$ be a Bourbaki real number. Then the Bourbaki lift of the Cauchy value of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{bourbakirat}
+Let $q$ be a rational number in the Bourbaki construction. Then $q$ is cancelled by its additive inverse.
+\end{lemma}
+
+\begin{lemma}\label{discretept}
+Let $X$ be a set and let $x$ be a point of the discrete copy of $X$. Then $x$ is isolated.
+\end{lemma}
+
+\end{document}

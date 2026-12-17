@@ -1,0 +1,6 @@
+tests/GapUnblockJB148/article.tex:15:54: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBUniformCoreOf}(X),\ \operatorname{regularTopology}(\operatorname{uniformTopology}(y))
+tests/GapUnblockJB148/article.tex:19:54: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBUniformCoreOf}(X),\ \operatorname{uniformNhd}(y)
+tests/GapUnblockJB148/article.tex:23:90: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBCountableImageOf}(X),\ \operatorname{separatedImage}(y)
+tests/GapUnblockJB148/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapGluingIndices/article.tex:11:35: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JDGlueDataOf}(X),\ \forall z\in \operatorname{JFHyperGlueOf}(X)\text{ with }\operatorname{HyperGlueFor}(y)(z),\ \operatorname{IsIso}(\operatorname{HyperGlueDiag}(z))
+tests/GapGluingIndices/article.tex:16:35: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFHyperOffOf}(X),\ \forall z\in \operatorname{JFHyperOffGlueOf}(X)\text{ with }\operatorname{HyperOffGlueFor}(y)(z),\ \operatorname{Mono}(\operatorname{HyperOffGlueDiag}(z))
+tests/GapGluingIndices/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

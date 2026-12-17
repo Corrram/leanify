@@ -1,0 +1,5 @@
+tests/GapLoweredData/article.tex:8:92: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Encodable}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{RangeCode}(X)\text{ with }z=\operatorname{RangeCodeDown}(y),\ \operatorname{RangeCodeUp}(z)=y
+tests/GapLoweredData/article.tex:12:92: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Encodable}(X)\Rightarrow \forall y\in \operatorname{RangeCode}(X),\ \forall z\in X\text{ with }z=\operatorname{RangeCodeUp}(y),\ \operatorname{RangeCodeDown}(z)=y
+tests/GapLoweredData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

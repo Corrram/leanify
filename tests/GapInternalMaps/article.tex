@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Additive actions and counits}
+
+\begin{lemma}\label{module}
+Let $C$ be a monoidal category and let $M$ be an additive categorical module over $C$.
+Let $f$ be an additive categorical module map over $C$.
+If $M$ is the module source of $f$, then $f$ is compatible with the module actions.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $C$ be a monoidal category and let $f$ be an internal additive monoid map in $C$.
+Then $f$ is compatible with the zero maps.
+\end{lemma}
+
+\begin{lemma}\label{counit}
+Let $C$ be a monoidal category and let $f$ be an internal comonoid map in $C$.
+Then $f$ is compatible with the counits.
+\end{lemma}
+
+\end{document}

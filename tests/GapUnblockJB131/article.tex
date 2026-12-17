@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 22, batch JB22)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplicial splittings and components}
+
+\begin{lemma}\label{index}
+Let $i$ be a simplicial splitting index. Then the target dimension of $i$ is at most the source dimension of $i$.
+\end{lemma}
+
+\begin{lemma}\label{splitmap}
+Let $f$ be a morphism of split simplicial sets. Then $f$ is compatible with the summand inclusions.
+\end{lemma}
+
+\begin{lemma}\label{degrees}
+Let $D$ be a system of Dold-Kan morphism components. Then the lower degree of $D$ is less than the upper degree of $D$.
+\end{lemma}
+
+\end{document}

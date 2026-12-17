@@ -1,0 +1,6 @@
+tests/GapUnblockJB135/article.tex:15:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{LinearOrder}(X)\Rightarrow \forall y\in \operatorname{JBThickPathOf}(X),\ \operatorname{thickUnderlying}(\operatorname{thickStart}(y))\le \operatorname{thickUnderlying}(\operatorname{thickEnd}(y))
+tests/GapUnblockJB135/article.tex:19:54: info: claim 1: \forall x\in \operatorname{JBOnePathOf},\ 0\le \operatorname{oneLength}(x)
+tests/GapUnblockJB135/article.tex:23:61: info: claim 2: \forall x\in \operatorname{JBPointedWitnessOf},\ \operatorname{pointedFirst}(x)
+tests/GapUnblockJB135/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

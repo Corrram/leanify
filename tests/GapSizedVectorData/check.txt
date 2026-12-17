@@ -1,0 +1,5 @@
+tests/GapSizedVectorData/article.tex:8:74: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SizedListVector}(X),\ \forall z\in \operatorname{SizedListVector}(X)\text{ with }z=\operatorname{ReverseSizedVector}(y),\ \operatorname{ReverseSizedVector}(z)=y
+tests/GapSizedVectorData/article.tex:12:74: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SizedListVector}(X),\ \forall z\in \operatorname{SizedListVector}(X)\text{ with }z=\operatorname{ReverseSizedVector}(y),\ \operatorname{SizedVectorLength}(z)=\operatorname{SizedVectorLength}(y)
+tests/GapSizedVectorData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

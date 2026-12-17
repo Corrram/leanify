@@ -131,3 +131,24 @@ example (x : ℝ) :
         right
         have hn : n = 1 := Nat.eq_of_mul_eq_mul_left hp.pos (by simpa using he)
         exact_mod_cast hn
+
+-- An admissible index can carry the proof used by a dependent family.
+-- Check the actual binder shapes of a restricted product and transition maps.
+section
+example (X : Type) (S : Set X) (F : ∀ i, i ∈ S → Type) :
+    (∀ i, (h : i ∈ S) → F i h) ≃ (∀ p : S, F p.1 p.2) :=
+  RestrictedFamilyData.sectionEquiv ⟨X, (· ∈ S), F⟩
+
+example (I : Type) [Preorder I] (F : I → Type) :
+    (∀ i j : I, i ≤ j → F i → F j) ≃
+      (∀ p : {p : I × I // p.1 ≤ p.2}, F p.1.1 → F p.1.2) :=
+  let B : RestrictedFamilyData :=
+    ⟨I × I, fun p => p.1 ≤ p.2, fun p _ => F p.1 → F p.2⟩
+  let curryPair : (∀ i j : I, i ≤ j → F i → F j) ≃ B.atProofs :=
+    ⟨fun f p => f p.1 p.2, fun f i j => f (i, j), fun _ => rfl, fun _ => rfl⟩
+  curryPair.trans B.sectionEquiv
+
+example (I : Type) (P : I → Prop) (F : ∀ i, P i → Type) :
+    (∀ i, (h : P i) → F i h) ≃ (∀ p : Subtype P, F p.1 p.2) :=
+  RestrictedFamilyData.sectionEquiv ⟨I, P, F⟩
+end

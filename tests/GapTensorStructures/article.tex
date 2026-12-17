@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Unit and tensor comparisons}
+
+\begin{lemma}\label{unit}
+Let $C$ and $D$ be monoidal categories and let $F$ be a functor from $C$ to $D$.
+Let $A$ be a monoidal structure on $F$. Then $A$ is invertible at the unit.
+\end{lemma}
+
+\begin{lemma}\label{tensor}
+Let $C$ and $D$ be monoidal categories and let $F$ be a functor from $C$ to $D$.
+Let $A$ be a monoidal induction datum on $F$. Then $A$ is invertible on tensor products.
+\end{lemma}
+
+\end{document}

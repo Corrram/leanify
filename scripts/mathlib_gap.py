@@ -664,6 +664,32 @@ DEVICES["map"] += " Topology.ContinuousMapGeneratedBy"
 # complex values, box-additive real functions and maps with extra properties.
 READABLE |= {"ModularForm", "CuspForm", "SlashInvariantForm", "WeakFEPair", "BoxIntegral.BoxAdditiveMap"}
 DEVICES["map"] += " PositiveLinearMap OmegaCompletePartialOrder.ContinuousHom"
+# JB33: measures, families, homology and directed paths.
+READABLE |= {"AbstractMeasure", "SimpleGraph.LocallyFinite", "Bundle.Pullback", "TopPair.HomologyPretheory.Hom", "Configuration.Dual", "Quiver.Labelling", "Quiver.Path.BoundedPaths", "WideSubquiver.toType"}
+# JB32: geometric and analytic carriers and their projections.
+READABLE |= {"AlgebraicGeometry.Scheme.Over", "VectorBundleCore.Fiber", "AlgebraicGeometry.RingedSpace", "FiberBundleCore.Fiber", "RKHS.Add'.sumSpace", "Stoch", "TopologicalSpace.Opens.CompleteCopy", "RKHS.H₀", "GromovHausdorff.GHSpace.Rep", "RKHS.OfKernel", "VectorBundleCore.TotalSpace", "TopCat.coconePtOfCoconeForget", "TopCat.conePtOfConeForget", "Valued.ResidueField", "WithConstructibleTopology", "AlgebraicGeometry.Scheme.EllAdicCohomology", "TopCat.Sheaf.IsFlasque.Under", "TopologicalAbelianization", "AlgebraicGeometry.Scheme.Cover.Hom", "AlgebraicGeometry.Scheme.Modules.Hom", "FiberBundleCore.Base", "FiberBundleCore.Index", "TopCat.CWComplex", "TopCat.RelativeCWComplex", "VectorBundleCore.Base", "VectorBundleCore.Index"}
+# JB31: product models, cosets, induced modules and row operations.
+READABLE |= {"ModelPi", "TopCat.GlueData.MkCore.J", "HeckeCoset", "CuspOrbits", "AddGroupLieAlgebra", "Representation.IndV", "Matrix.vecHead", "Matrix.vecCons"}
+# JB30: order types, lattice data, symmetric powers and dependent products.
+READABLE |= {"OrderType", "WellOrderExtension", "CompositionSeries", "List.chains", "Prod.GameAdd", "Sym2.GameAdd", "Sym.Sym'", "LatticeCon", "CompleteDistribLattice.MinimalAxioms", "WellFoundedLT", "LinearOrder", "Ordering", "BitVec", "NFA.Path", "Array", "OrderBot", "OrderTop", "SemilatInfCat.X", "SemilatSupCat.X", "PartOrdEmb.Limits.CoconePt", "TypeVec.prod", "MvQPF.Prj", "SetM", "Squash", "Filter.Product", "Complementeds"}
+# JB29: filters, rational completions, weak metrics and extended norms.
+READABLE |= {"CFilter", "Filter.Realizer.σ", "CompareReals.Bourbakiℝ", "CompareReals.Q", "WithDiscreteTopology", "Order.Fill", "NonemptyChain", "Order.Ideal.PrimePair", "ClosureOperator.Closeds", "Set.FiniteExhaustion", "Setoid.Partitions", "Function.PullbackSelf", "SetRel.Hom", "TopologicalSpace.UpgradedIsCompletelyMetrizableSpace", "TopologicalSpace.UpgradedIsCompletelyPseudoMetrizableSpace", "WeakEMetricSpace", "WeakPseudoEMetricSpace", "HSpace", "ContinuousSqrt", "ContinuousENorm", "Bornology", "DenselyNormedField", "ESeminormedAddMonoid", "ESeminormedMonoid", "ESeminormedAddCommMonoid", "ESeminormedCommMonoid", "ENormedAddMonoid", "ENormedMonoid", "ENormedAddCommMonoid", "ENormedCommMonoid"}
+# JB28: measure spaces, analytic structures and dependent morphisms.
+READABLE |= {"SFinKer", "SFinKer.Hom", "MeasureTheory.NullMeasurableSpace", "MeasureTheory.MeasuredSets", "MeasureTheory.MeasureSpace", "MeasurableSet", "UpgradedStandardBorel", "Nonneg", "Module.End.Eigenvalues", "AbsConvexOpenSets", "Specializes", "Topology.CWComplex.cell", "SemiNormedGrp.Hom", "SemiNormedGrp.carrier", "SemiNormedGrp₁.carrier", "ContinuousGeneratedByCat.carrier", "ContinuousGeneratedByCat.Hom", "UniformSpaceCat.Hom", "UniformSpaceCat.carrier", "MulRingSeminorm", "NonarchAddGroupNorm", "NonarchAddGroupSeminorm", "BesselPotentialSpace", "PreInnerProductSpace.Core", "InnerProductSpace.Core", "ImplicitFunctionData", "HilbertSpace", "RKHS"}
+# JB27: scheme covers, sheaves of modules, coordinates and smooth spaces.
+READABLE |= {"SheafOfModules.LocalGeneratorsData", "PresheafOfModules.sections", "PresheafOfModules.ModuleColimit", "SheafOfModules.Submodule", "PresheafOfModules.Sheafify.SMulCandidate", "ModelWithCorners.MfldCat.Hom", "AlgebraicGeometry.AlgebraicCycle", "AlgebraicGeometry.Scheme.Cover.LocallyDirected", "AlgebraicGeometry.Scheme.Cover.Over", "AlgebraicGeometry.Etale", "AlgebraicGeometry.ValuativeCommSq", "PresheafOfModules.Hom", "SheafOfModules.Hom", "TopCat.Presheaf.EtaleSpace", "WeierstrassCurve.Jacobian.PointClass", "WeierstrassCurve.Projective.PointClass", "WeierstrassCurve.Affine.FunctionField", "PointedCone.Face", "EuclideanQuadrant", "Bundle.RiemannianBundle", "ChartedSpace", "ContMDiffAddMonoidMorphism", "ContMDiffMonoidMorphism", "ConvexBody", "Manifold.LocalPresentationAt"}
+# JB26: quivers, adjacency, valued constraints and incidence structures.
+READABLE |= {"CategoryTheory.ReflPrefunctor", "CategoryTheory.Cat.FreeRefl", "CategoryTheory.ReflQuiver", "Quiver.FreeGroupoid", "Quiver.SchreierGraph", "Quiver.Costar", "Quiver.Star", "Quiver.PathStar", "Quiver.Push", "Quiver.Total", "Quiver.StronglyConnectedComponent", "Quiver.WeaklyConnectedComponent", "Quiver.Arborescence", "Quiver.HasInvolutiveReverse", "Quiver.HasReverse", "Quiver.PushQuiver", "SimpleGraph.Adj", "SimpleGraph.TopEdgeLabeling", "SimpleGraph.FinsubgraphHom", "FractionalOperation", "ValuedCSP", "ValuedCSP.Instance", "ValuedCSP.Term", "PairReduction.logSizeBallStruct", "Numbering", "Configuration.HasLines", "Configuration.HasPoints", "Configuration.ProjectivePlane"}
+# JB25: number fields, topological groups and metric constructions.
+READABLE |= {"NumberField.mixedEmbedding.realMixedSpace", "NumberField.mixedEmbedding.index", "NumberField.mixedEmbedding.euclidean.mixedSpace", "NumberField.mixedEmbedding.polarSpace", "NumberField.IdeleGroup", "NumberField.InfiniteAdeleRing", "NumberField.AdeleRing", "NumberField.IdeleClassGroup", "PadicSeq", "PadicComplex", "LucasLehmer.X", "AddChar.PrimitiveAddChar", "PontryaginDual", "ClosedSubgroup", "ClosedAddSubgroup", "ProfiniteGrp.Hom", "ProfiniteAddGrp.Hom", "WithTopology", "UniformSpace", "ClopenUpperSet", "Locale.PT", "PreStoneCech", "CofiniteTopology", "GromovHausdorff.AuxGluingStruct", "GromovHausdorff.OptimalGHCoupling", "Metric.GlueSpace", "Metric.InductiveLimit", "Besicovitch.SatelliteConfig"}
+# JB24: scheme diagrams, local sections, uniformities and configurations.
+READABLE |= {"AlgebraicGeometry.ExistsHomHomCompEqCompAux", "AlgebraicGeometry.Scheme.Cover.ColimitGluingData", "TopCat.Presheaf.stalk", "AlgebraicGeometry.StructureSheaf.Localizations", "AlgebraicGeometry.Scheme.Cover.RelativeGluingData", "TopCat.Presheaf.SubmonoidPresheaf", "AlgebraicGeometry.Scheme.CanonicallyOver", "AlgebraicGeometry.Scheme.PresheafOfModules", "TopCat.GlueData.MkCore", "TopologicalSpace", "FiberBundleCore.TotalSpace", "ModelWithCorners.MfldCat.carrier", "MeasureTheory.JordanDecomposition", "MeasureTheory.LevyProkhorov", "SymbolicDynamics.FullShift.Subshift", "SymbolicDynamics.FullShift.MulSubshift", "ShrinkingLemma.PartialRefinement", "UniformSpace.Core", "Metric.PiNatEmbed"}
+# JB23: real operator theory and complex coordinate algebras.
+READABLE |= {"WithCStarModule", "PositiveContinuousLinearMap", "DoubleCentralizer", "PositiveLinearMap.PreGNS", "PositiveLinearMap.GNS", "Convexity.ConvexSpace.AffineMap", "AddGroupNorm", "WeakBilin", "ContinuousLinearMap.FredholmPackage", "ContinuousLinearMap.NonlinearRightInverse", "FredholmDecomposition", "GeneralSchauderBasis", "SchauderBasis.RankOneDecomposition", "VonNeumannAlgebra", "CompletelyPositiveMap", "ODE.FunSpace", "ModuleFilterBasis", "GroupNorm"}
+# JB22: simplicial splittings, truncations, pairings and paths.
+READABLE |= {"CategoryTheory.SimplicialObject.Splitting.IndexSet", "CategoryTheory.SimplicialObject.Truncated", "CategoryTheory.CosimplicialObject.Truncated", "AlgebraicTopology.DoldKan.MorphComponents", "SSet.Subcomplex.PairingCore.ι", "SSet.relativeCellComplexOfMono.Cell", "SSet.prodStdSimplex.pairingCore.Type₁", "SSet.Subcomplex.Pairing.WeakRankFunction", "SSet.Subcomplex.PairingCore.RankFunction", "SSet.Subcomplex.PairingCore.WeakRankFunction", "SSet.Truncated.HomotopyCategory₂", "SSet.Augmented", "SSet.PtSimplex.RelStruct₀", "CategoryTheory.SimplicialThickening", "CategoryTheory.SimplicialObject.Split.Hom", "CategoryTheory.SimplicialThickening.Path", "SSet.Truncated.Path₁", "SSet.QCat", "HomotopyGroup.Pi"}
+# JB21: Euclidean models, real line bundles, and plots.
+READABLE |= {"CovariantDerivative", "SingularManifold", "VectorPrebundle", "PartialDiffeomorph", "SmoothBumpFunction", "SmoothBumpCovering", "PointedContMDiffMap", "LeftInvariantDerivation", "EuclideanHalfSpace", "Bundle.ContinuousRiemannianMetric", "ContMDiffSection", "FiberBundleCore", "FiberPrebundle", "ChartedSpaceCore", "Pregroupoid", "DiffeologicalSpace", "ModelWithCorners.MfldCat", "ContDiffBumpBase", "DiffeologicalSpace.CorePlotsOn"}
 # JB20: complexes of abelian groups, homotopies, and gluing over commutative rings.
 READABLE |= {"HomotopyCategory.Plus", "CochainComplex.ConnectData", "HomologicalComplex.Hom",
              "CochainComplex.HomComplex.CohomologyClass", "TopPair.HomologyPretheory",
@@ -782,6 +808,207 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JC: end (checkpoint 3)
+# Separating the last component of a type vector
+READABLE |= {"TypeVec.last", "TypeVec.Curry"}
+# The tape of a simulated configuration
+READABLE |= {"Turing.TM0to1.Λ'"}
+# Start symbols and left sides of rules
+READABLE |= {"ContextFreeGrammar.NT"}
+# Single-tape simulation of a stack machine
+READABLE |= {"Turing.TM2to1.Λ'", "Turing.TM2to1.Γ'", "Turing.FinTM2.Stmt"}
+# Time bounds for machines on encoded inputs
+READABLE |= {"Turing.TM2ComputableInTime", "Turing.TM2ComputableInPolyTime", "Turing.TM2Computable"}
+# Testing paired inputs and outputs
+# Each partial map is tested for a specified value.
+# Inverting at a point of the target
+# Partial inverses are applied only on the target.
+# Dependent families with finite support
+# The existing DFinsupp device remains available.
+# Listing the support of a family
+# Finsupp and Finset already have carriers.
+# Choosing a cluster point
+READABLE |= {"Compact.Realizer"}
+# Quotients of type families
+READABLE |= {"MvQPF.Quot1"}
+# Elementary submodels and transport
+READABLE |= {"FirstOrder.Language.Theory.ModelType.Carrier"}
+# Combining comparison signs
+READABLE |= {"Mathlib.Ineq"}
+# Step counts of a partial transition
+READABLE |= {"StateTransition.EvalsTo", "StateTransition.EvalsToInTime"}
+# Representing coinductive fixed points
+READABLE |= {"MvQPF.Cofix"}
+# Inductive fixed points with parameters
+READABLE |= {"MvQPF.Fix"}
+# Substituting constant type families
+READABLE |= {"MvQPF.Comp", "MvQPF.Const"}
+# Dependent sums and products of type families
+READABLE |= {"MvQPF.Pi", "MvQPF.Sigma"}
+# Witnesses for local finiteness
+READABLE |= {"LocallyFinite.Realizer"}
+# Unfolding a coalgebra
+READABLE |= {"QPF.Cofix"}
+# Inductive fixed points of quotients of polynomial functors
+READABLE |= {"QPF.Fix"}
+# Polynomial representations of projections
+READABLE |= {"MvQPF.Prj"}
+# Nondeterministic choices
+READABLE |= {"SetM"}
+# Ordered exponents
+READABLE |= {"MonomialOrder.syn"}
+# Stack updates
+READABLE |= {"Turing.TM2to1.StAct"}
+# Halting a list machine
+READABLE |= {"Turing.ToPartrec.Cfg"}
+# Paths in nondeterministic automata
+READABLE |= {"NFA.Path"}
+# Input and output alphabets of stack machines
+READABLE |= {"Turing.FinTM2.Cfg", "Turing.FinTM2.Γ", "Turing.TM2ComputableAux"}
+# Direct limits of first-order structures
+READABLE |= {"FirstOrder.Language.Structure.Sigma", "FirstOrder.Language.DirectLimit"}
+# Single-tape configurations
+READABLE |= {"Turing.TM0.Cfg"}
+# Maps of alphabets with blanks
+READABLE |= {"Turing.PointedMap"}
+# Binary machine control
+READABLE |= {"Bool", "Turing.TM1to1.Λ'"}
+# Relabelling polynomial functor values
+READABLE |= {"PFunctor.Obj"}
+# Dyadic rationals
+READABLE |= {"Dyadic"}
+# Partial isomorphisms of structures
+READABLE |= {"FirstOrder.Language.FGEquiv", "FirstOrder.Language.PartialEquiv"}
+# Initial segments of a search
+READABLE |= {"Nat.Upto"}
+# Output encoding on a stack machine
+READABLE |= {"Turing.PartrecToTM2.Γ'", "Turing.PartrecToTM2.K'", "Turing.PartrecToTM2.Cfg'"}
+# Coded topological bases
+READABLE |= {"Ctop", "Ctop.Realizer", "Ctop.Realizer.σ", "Ctop.Realizer.F", "Ctop.f"}
+# Fibres of a map
+READABLE |= {"Function.Fiber"}
+# Complete types
+READABLE |= {"FirstOrder.Language.Theory.CompleteType"}
+# Graph isomorphisms
+READABLE |= {"SimpleGraph.Iso"}
+# Two operations on a set.
+READABLE |= {"Ring", "Semiring", "CommSemiring", "DivisionRing", "Field", "DivisionSemiring", "Semifield", "EuclideanDomain", "NonAssocRing", "NonAssocSemiring", "NonAssocCommRing", "NonAssocCommSemiring"}
+# Multiplicative structures on a set.
+READABLE |= {"Monoid", "CommMonoid", "LeftCancelMonoid", "RightCancelMonoid", "CancelMonoid", "CancelCommMonoid", "MonoidWithZero", "CommMonoidWithZero", "GroupWithZero", "CommGroupWithZero", "CommGroup", "DivisionMonoid", "DivisionCommMonoid"}
+# Shuffles and graded multiplication.
+READABLE |= {"Equiv.Perm.ModSumCongr", "DirectSum.Decomposition", "DirectSum.GRing", "DirectSum.GCommRing", "DirectSum.GSemiring", "DirectSum.GCommSemiring", "DirectSum.GNonUnitalNonAssocSemiring", "DirectSum.GdistribMulAction", "DirectSum.Gmodule", "DirectSum.GAlgebra"}
+# Valuative structures and module relations.
+READABLE |= {"RootPairingCat", "Valuation.RankLeOne", "Valuation.RankOne", "ValuativeRel.RankLeOneStruct", "ValuativeRel", "Valued", "WithIdeal", "Module.Presentation.RestrictScalarsData", "Module.Presentation.tautological.R", "exteriorPower.presentation.Rels", "AddOreLocalization.AddOreSet", "OreLocalization.OreSet"}
+# Isocrystals and module representatives.
+READABLE |= {"WittVector.Isocrystal", "WittVector.IsocrystalHom", "WittVector.IsocrystalEquiv", "WittVector.StandardOneDimIsocrystal", "Module.End.UnifEigenvalues", "Module.AEval'", "LieAlgebra.LieCharacter", "WithIdealFilter", "Module.Finite.repr", "Module.Finite.reprₛ", "Polynomial.SplittingFieldAux", "FGModuleRepr.repr"}
+# Coefficient rings and graded algebra.
+READABLE |= {"localCohomology.SelfLERadical", "LinearAlgebra.FreeProduct.PowerAlgebra", "PolynomialLaw.lifts", "CommRing.Pic.AsModule", "HomogeneousSubsemiring", "HomogeneousSubmodule", "HomogeneousSubmodule.toSubmodule", "HomogeneousSubsemiring.toSubsemiring", "AlgebraicClosure.Monics", "Algebra.Presentation.Quotient", "Algebra.Presentation.Core", "AddSubgroup.LeftTransversal", "Valuation.Uniformizer", "ValuationRing.ValueGroup"}
+# Actions, relative orders and finite elements.
+READABLE |= {"MulAction", "AddAction", "DistribMulAction", "VAddCon", "VAddCon.Quotient", "RelUpperSet", "RelLowerSet", "SubStarSemigroup", "ArchimedeanClass.FiniteElement", "ArchimedeanClass.FiniteResidueField", "IterateMulAct", "IterateAddAct", "Module.Grassmannian", "CyclotomicField", "PadicAlgCl"}
+# Algebraic maps and underlying sets.
+READABLE |= {"ModuleCat.Derivation", "ModuleCat.AlternatingMap", "Bimod.Hom", "Bimod.X", "FinBddDistLat.Hom", "QuadraticModuleCat.Hom", "MonCat.FilteredColimits.M", "AddMonCat.FilteredColimits.M", "TopModuleCat.Hom", "GrpCat.SurjectiveOfEpiAuxs.XWithInfinity", "TypeCat.Hom"}
+# Models, quotients and field extensions.
+READABLE |= {"Algebra.Presentation.ModelOfHasCoeffs", "IsDedekindDomain.FiniteAdeleRing", "AddLocalization.Away", "IntermediateField.Lifts", "FiniteField.Extension", "AlgebraicClosure.Vars", "FGAlgCatSkeleton", "Subgroup.LeftTransversal", "DoubleCoset.Quotient", "IsIdempotentElem.Corner", "LieAlgebra.Extension.L", "ValuationSubring.ValueGroup"}
+# Cones, orders and algebraic structures.
+READABLE |= {"LieRinehartAlgebra.Hom", "LieRinehartSubalgebra", "RootPairing.InvariantForm", "Module.Basis.SmithNormalForm", "Polynomial.Sequence", "RingCone", "GroupCone", "AddGroupCone", "MulArchimedeanOrder", "ArchimedeanOrder", "DegLex", "QuaternionGroup"}
+# Inductive trees of multivariate polynomial functors
+READABLE |= {"MvPFunctor.W", "MvPFunctor.WPath"}
+# Indexed partitions and equidecompositions
+READABLE |= {"IndexedPartition", "IndexedPartition.Quotient", "Equidecomp"}
+# Integer and fractional parts
+READABLE |= {"GenContFract.IntFractPair"}
+# Tree presentations of natural numbers
+READABLE |= {"WType.Natα", "WType.Natβ"}
+# Tree presentations of lists
+READABLE |= {"WType.Listα", "WType.Listβ"}
+# Encoding and decoding words
+READABLE |= {"Computability.Encoding"}
+# Length-indexed vectors
+READABLE |= {"List.Vector"}
+# Multivariate positions
+READABLE |= {"MvPFunctor.A", "MvPFunctor.B"}
+# Node labels and branches
+READABLE |= {"PFunctor.A", "PFunctor.B"}
+# Sections on a restricted index set
+# The guard is a proposition in a dependent function type. Bundle the index and
+# its proof as a subtype (RestrictedFamilyData.sectionEquiv, GapRestrictedSectionData).
+# For a transition map, the index is the pair (i, j) with i ≤ j.
+RESTRICTIONS = {"LE.le", "LT.lt", "Eq", "Ne", "Membership.mem"}
+# Functions on set representatives
+READABLE |= {"ZFSet.Definable₁", "ZFSet.Definable₂"}
+# Encoding range
+READABLE |= {"ULower"}
+# Curried functions
+READABLE |= {"Function.FromTypes"}
+# Hereditarily finite lists and sets with atoms
+READABLE |= {"Lists", "Lists'", "Finsets"}
+# Pell solutions
+READABLE |= {"Pell.Solution₁"}
+# Logical symbols and field axioms
+READABLE |= {"FirstOrder.Language.Constants", "FirstOrder.Language.Symbols", "FirstOrder.Field.FieldAxiom", "FirstOrder.ringFunc", "FirstOrder.presburgerFunc"}
+# Finite subgraphs and deletion
+READABLE |= {"SimpleGraph.ComponentCompl"}
+# Tape transitions
+READABLE |= {"Turing.TM1.Stmt", "Turing.TM1.Cfg"}
+# Stack transitions
+READABLE |= {"Turing.TM2.Stmt", "Turing.TM2.Cfg"}
+# Compilation of recursive programs
+READABLE |= {"Turing.ToPartrec.Code", "Turing.ToPartrec.Cont", "Turing.PartrecToTM2.Cont'", "Turing.PartrecToTM2.Λ'", "Turing.PartrecToTM2.Stmt'"}
+# Discrete tilings
+READABLE |= {"DiscreteTiling.Prototile", "DiscreteTiling.Protoset", "DiscreteTiling.PlacedTile"}
+# Complex periods
+READABLE |= {"PeriodPair"}
+# Singleton structures and well-founded relations
+READABLE |= {"Unique", "WellFoundedRelation"}
+# Cubic coefficients
+READABLE |= {"Cubic"}
+# Classes and indexed arrays
+READABLE |= {"Class", "Holor", "HolorIndex"}
+# Truncation and type synonyms
+READABLE |= {"Trunc", "SetSemiring", "DomAddAct"}
+# Families of types and labelled trees
+READABLE |= {"WType", "Hamming"}
+# Localizations, sections and operators.
+READABLE |= {"PrimeSpectrum.PiLocalization", "MaximalSpectrum.PiLocalization", "PrimeSpectrum.BasicConstructibleSetData", "PrimeSpectrum.ConstructibleSetData", "FGAlgCat", "GroupExtension.Section", "AddGroupExtension.Section", "CommutatorRing", "LieModule.Cohomology.oneCochain", "TrivialLieModule", "VertexOperator", "HVertexOperator"}
+# Powers and completions.
+READABLE |= {"Homogenization", "FGModuleRepr", "ModN", "ModP", "SymmetricPower", "RayVector", "Algebra.GrothendieckGroup", "Algebra.GrothendieckAddGroup", "Field.absoluteGaloisGroup", "LaurentSeries.RatFuncAdicCompl", "DihedralGroup", "IteratedWreathProduct", "GaloisField"}
+# Algebra colimits and presentations.
+READABLE |= {"MonCat.Colimits.Prequotient", "MonCat.Colimits.ColimitType", "RingCat.Colimits.Prequotient", "RingCat.Colimits.ColimitType", "CommRingCat.Colimits.Prequotient", "CommRingCat.Colimits.ColimitType", "AddCommGrpCat.Colimits.Quot", "FreeAlgebra.Pre", "PresentedMonoid", "PresentedAddMonoid", "CoxeterMatrix.Group", "CartanMatrix.Realisation", "CauSeq.Completion.Cauchy"}
+# Algebra maps and universal factorizations.
+READABLE |= {"MoritaEquivalence", "Polynomial.UniversalFactorizationRing", "Polynomial.UniversalCoprimeFactorizationRing", "RootPairing.Hom", "RootPairing.End", "RootPairing.RootPositiveForm", "Module.Baer.ExtensionOf", "CliffordAlgebra.EvenHom", "Magma.AssocQuotient", "AddMagma.FreeAddSemigroup", "Equiv.Perm.Basis"}
+# Boolean algebras and ordered systems.
+READABLE |= {"Booleanisation", "AsBoolAlg", "AsBoolRing", "Heyting.Regular", "Order.PartialIso", "InverseSystem.piLT", "InverseSystem.PEquivOn", "FiniteMulArchimedeanClass", "HahnEmbedding.ArchimedeanStrata", "HahnEmbedding.Seed", "HahnEmbedding.Partial"}
+# Ring involutions, localizations and coalgebras.
+READABLE |= {"RingInvo", "PreQuasiregular", "Submonoid.LocalizationMap.AwayMap", "AddSubmonoid.LocalizationMap.AwayMap", "Coalgebra.Repr", "GroupLike", "PreTilt", "Associates.FactorSet", "Field.Emb", "StarSubsemiring", "NonUnitalStarSubsemiring", "RestrictScalars", "SMulCon", "SMulCon.Quotient"}
+# Face collections and integer polynomial functions
+READABLE |= {"PreAbstractSimplicialComplex", "AbstractSimplicialComplex", "Poly"}
+# Ordinal notation and Young tableaux
+READABLE |= {"NONote", "SemistandardYoungTableau"}
+# Rooted trees and well-orders
+READABLE |= {"WellOrder", "WellOrder.α", "WellOrder.r", "RootedTree", "RootedTree.α", "SubRootedTree"}
+# Type vectors and values of multivariate polynomial functors.
+READABLE |= {"TypeVec", "TypeVec.Arrow", "MvPFunctor", "MvPFunctor.Obj"}
+# Order extensions, regular elements and formal complements.
+READABLE |= {"Booleanisation", "WithBotTop", "Heyting.Regular", "LinearExtension"}
+# Nonempty sequences, truncations and semirings of subsets.
+READABLE |= {"Stream'.Seq1", "Trunc", "SetSemiring"}
+# Tapes with an extra blank distinct from all letters.
+READABLE |= {"Turing.Dir", "Turing.Tape", "Turing.ListBlank"}
+# Words representing combinatorial lines and subspaces.
+READABLE |= {"Combinatorics.Line", "Combinatorics.Subspace"}
+# Rectangular arrays, homogeneous finite products and indexed occurrences.
+READABLE |= {"Holor", "List.TProd", "Multiset.ToType", "Part"}
+# Partial automorphisms, elementary submodels and definable sets.
+READABLE |= {"FirstOrder.Language.PartialEquiv", "FirstOrder.Language.ElementarySubstructure", "FirstOrder.Language.DefinableSet"}
+# Subgraphs, independent partitions and equal parts.
+READABLE |= {"SimpleGraph.Finsubgraph", "SimpleGraph.Partition", "SimpleGraph.CompleteEquipartiteSubgraph"}
+# Lie extensions and rack constructions.
+READABLE |= {"LieAlgebra.Extension", "LieAlgebra.SemiDirectSum", "LieAlgebra.ofTwoCocycle", "LieAlgebra.loopAlgebra", "ShelfHom", "Quandle.Conj", "Rack.EnvelGroup", "Rack.PreEnvelGroup", "Group.Presentation", "MulAction.IwasawaStructure"}
+# Normal words and matrix groups.
+READABLE |= {"HNNExtension", "HNNExtension.NormalWord", "HNNExtension.NormalWord.TransversalPair", "HNNExtension.NormalWord.ReducedWord", "Monoid.PushoutI", "Monoid.PushoutI.NormalWord", "Monoid.PushoutI.NormalWord.Pair", "Monoid.PushoutI.NormalWord.Transversal", "Monoid.CoprodI.Word.Pair", "Matrix.TransvectionStruct", "Matrix.ProjectiveSpecialLinearGroup", "DMatrix", "FixedDetMatrix"}
+# Module presentations, congruences and free products.
+READABLE |= {"Module.Relations.G", "Module.Relations.R", "Module.Relations.Quotient", "Module.Relations.Solution.IsPresentationCore", "Module.Presentation.CokernelData", "ModuleCon", "ModuleCon.Quotient", "LinearAlgebra.FreeProduct", "LinearAlgebra.FreeProduct.FreeTensorAlgebra"}
+# Directed systems and standard etale algebras.
+READABLE |= {"DirectLimit", "TypeCat.Fun", "Module.DirectLimit", "Ring.DirectLimit", "AddCommGroup.DirectLimit", "StandardEtalePair", "StandardEtalePair.Ring"}
 # Coequalizers in sets.
 READABLE |= {"Function.Coequalizer"}
 # Structure-preserving maps between Heyting algebras and their duals.
@@ -1002,6 +1229,153 @@ READABLE |= {"CategoryTheory.MorphismProperty.LeftFraction", "CategoryTheory.Mor
              "CategoryTheory.MorphismProperty.LeftFraction.Localization.Hom"}
 DEVICES["strict universality with a fixed target"] = "CategoryTheory.Localization.StrictUniversalPropertyFixedTarget"
 DEVICES["functor inverting a class of morphisms"] = "CategoryTheory.MorphismProperty.FunctorsInverting"
+# Cell attachments, factorizations and restricted arrows.
+READABLE |= {"HomotopicalAlgebra.AttachCells", "HomotopicalAlgebra.AttachCells.ι",
+             "HomotopicalAlgebra.RelativeCellComplex", "HomotopicalAlgebra.RelativeCellComplex.Cells",
+             "CategoryTheory.MorphismProperty.FactorizationData", "CategoryTheory.MorphismProperty.FunctorialFactorizationData",
+             "CategoryTheory.MorphismProperty.Arrow", "CategoryTheory.MorphismProperty.CostructuredArrow",
+             "CategoryTheory.MorphismProperty.Comma.Hom"}
+DEVICES["transfinite composition in a class of morphisms"] = "CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape"
+# Presieve diagrams, gluing and one-hypercovers.
+READABLE |= {"CategoryTheory.Presieve.category", "CategoryTheory.GrothendieckTopology.MayerVietorisSquare",
+             "CategoryTheory.GlueData.J", "CategoryTheory.GlueData'", "CategoryTheory.GlueData'.J",
+             "CategoryTheory.PreOneHypercover.I₁'", "CategoryTheory.PreOneHypercover.Homotopy",
+             "CategoryTheory.Functor.PreOneHypercoverDenseData", "CategoryTheory.Functor.OneHypercoverDenseData"}
+DEVICES["level one index with both level zero indices"] = "CategoryTheory.PreOneHypercover.I₁"
+# Strict pseudofunctor data, profunctors and bicategorical diagrams.
+READABLE |= {"CategoryTheory.StrictPseudofunctor", "CategoryTheory.StrictPseudofunctorCore",
+             "CategoryTheory.StrictPseudofunctorPreCore", "CategoryTheory.Profunctor",
+             "CategoryTheory.ProfunctorCore", "CategoryTheory.ProfunctorCore.Hom",
+             "CategoryTheory.Limits.CatCospanTransform", "CategoryTheory.Span", "CategoryTheory.Span.SpanBicat",
+             "CategoryTheory.FreeBicategory", "CategoryTheory.FreeBicategory.Hom", "CategoryTheory.FreeBicategory.Hom₂"}
+# Category-valued pseudofunctors, descent and Yoneda sections.
+READABLE |= {"CategoryTheory.Pseudofunctor.Grothendieck", "CategoryTheory.Pseudofunctor.CoGrothendieck",
+             "CategoryTheory.Pseudofunctor.DescentData", "CategoryTheory.Pseudofunctor.DescentData'",
+             "CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra", "CategoryTheory.Pseudofunctor.ObjectProperty",
+             "CategoryTheory.Pseudofunctor.ObjectProperty.Obj", "CategoryTheory.OverPresheafAux.YonedaCollection",
+             "CategoryTheory.OverPresheafAux.OverArrows", "CategoryTheory.SubobjectRepresentableBy"}
+# Natural transformations and modifications between functors of bicategories.
+READABLE |= {"CategoryTheory.Lax.LaxTrans", "CategoryTheory.Lax.OplaxTrans", "CategoryTheory.Lax.StrongTrans",
+             "CategoryTheory.Oplax.LaxTrans", "CategoryTheory.Oplax.OplaxTrans", "CategoryTheory.Oplax.StrongTrans",
+             "CategoryTheory.Pseudofunctor.StrongTrans", "CategoryTheory.Lax.LaxTrans.StrongCore",
+             "CategoryTheory.Oplax.OplaxTrans.StrongCore",
+             "CategoryTheory.Lax.LaxTrans.Modification", "CategoryTheory.Lax.LaxTrans.Hom",
+             "CategoryTheory.Lax.OplaxTrans.Modification", "CategoryTheory.Lax.OplaxTrans.Hom",
+             "CategoryTheory.Oplax.LaxTrans.Modification", "CategoryTheory.Oplax.LaxTrans.Hom",
+             "CategoryTheory.Oplax.OplaxTrans.Modification", "CategoryTheory.Oplax.OplaxTrans.Hom",
+             "CategoryTheory.Oplax.StrongTrans.Modification", "CategoryTheory.Oplax.StrongTrans.Hom",
+             "CategoryTheory.Pseudofunctor.StrongTrans.Modification", "CategoryTheory.Pseudofunctor.StrongTrans.Hom"}
+# Cones over special diagrams and their indexing categories.
+READABLE |= {"CategoryTheory.IsSplitEqualizer", "CategoryTheory.IsSplitCoequalizer", "CategoryTheory.Limits.ReflexiveCofork",
+             "CategoryTheory.Limits.Trident", "CategoryTheory.Limits.Cotrident", "CategoryTheory.Limits.WalkingParallelFamily",
+             "CategoryTheory.Limits.WidePullbackCone", "CategoryTheory.Limits.WidePullbackShape", "CategoryTheory.Limits.Wedge",
+             "CategoryTheory.Limits.Cowedge", "CategoryTheory.Limits.WeightedCone", "CategoryTheory.Limits.WeightedCone.IsLimit"}
+# Set-valued diagrams, their sections and presentations.
+READABLE |= {"CategoryTheory.Functor.CoconeTypes", "CategoryTheory.Functor.CoconeTypes.IsColimitCore",
+             "CategoryTheory.Functor.ColimitType", "CategoryTheory.Limits.CofanTypes",
+             "CategoryTheory.Limits.DiagramOfCones", "CategoryTheory.Limits.DiagramOfCocones",
+             "CategoryTheory.Bicone", "CategoryTheory.BiconeHom", "CategoryTheory.Limits.ImageMap",
+             "CategoryTheory.NonemptyParallelPairPresentationAux.K", "CategoryTheory.Limits.Types.PullbackObj",
+             "CategoryTheory.Limits.Types.Pushout", "CategoryTheory.Limits.Types.Pushout'",
+             "CategoryTheory.Limits.MulticospanIndex.sections"}
+DEVICES["element of the vertex set of a cone of sets"] = "CategoryTheory.Limits.Cone.pt"
+DEVICES["element of the vertex set of a cocone of sets"] = "CategoryTheory.Functor.CoconeTypes.pt"
+# Presentations, localizer resolutions and transfinite constructions.
+READABLE |= {"CategoryTheory.ProjectivePresentation", "CategoryTheory.InjectivePresentation",
+             "CategoryTheory.Functor.EffectivePresentation", "CategoryTheory.Factorisation", "CategoryTheory.Factorisation.Hom",
+             "CategoryTheory.FilteredObject", "CategoryTheory.FilteredObject.Hom", "CategoryTheory.TransfiniteCompositionOfShape",
+             "CategoryTheory.SmallObject.SuccStruct.Iteration", "CategoryTheory.SmallObject.FunctorObjIndex",
+             "CategoryTheory.PreGaloisCategory.PointedGaloisObject", "CategoryTheory.PreGaloisCategory.PointedGaloisObject.Hom",
+             "CategoryTheory.LocalizerMorphism.LeftResolution", "CategoryTheory.LocalizerMorphism.RightResolution",
+             "CategoryTheory.LocalizerMorphism.LeftResolution.Hom", "CategoryTheory.LocalizerMorphism.RightResolution.Hom"}
+# Models, concrete objects, based categories and category encodings.
+READABLE |= {"CategoryTheory.ULiftHom", "CategoryTheory.ShrinkHoms", "CategoryTheory.SmallModel",
+             "CategoryTheory.BasedCategory", "CategoryTheory.BasedFunctor", "CategoryTheory.BasedNatTrans",
+             "CategoryTheory.Cokleisli", "CategoryTheory.Cokleisli.Hom", "CategoryTheory.ToType",
+             "CategoryTheory.Dial", "CategoryTheory.Dial.Hom", "CategoryTheory.ActionCategory",
+             "CategoryTheory.Bundled", "CategoryTheory.SmallCategoryOfSet", "CategoryTheory.CoreSmallCategoryOfSet",
+             "CategoryTheory.CardinalDirectedPoset"}
+DEVICES["total object of a based category"] = "CategoryTheory.BasedCategory.obj"
+# Tensor comparisons, modules, free constructions and convolution.
+READABLE |= {"CategoryTheory.LocalizedMonoidal", "CategoryTheory.Monoidal.Transported",
+             "CategoryTheory.Functor.CoreMonoidal", "CategoryTheory.Monoidal.InducingFunctorData",
+             "CategoryTheory.MonoidalCategory.DayFunctor", "CategoryTheory.MonoidalCategory.DayConvolution",
+             "CategoryTheory.MonoidalCategory.DayConvolutionInternalHom", "CategoryTheory.Mon.Hom",
+             "CategoryTheory.Mod", "CategoryTheory.Mod.Hom", "CategoryTheory.MonoidalSingleObj",
+             "CategoryTheory.EndMonoidal", "CategoryTheory.Free", "CategoryTheory.FreeMonoidalCategory.Hom",
+             "CategoryTheory.FreeMonoidalCategory.NormalMonoidalObject"}
+# Summand indices, carrier points and morphisms of categorical algebraic structures.
+READABLE |= {"CategoryTheory.Limits.FormalCoproduct.Hom",
+             "CategoryTheory.Monad.Algebra.Hom", "CategoryTheory.Comonad.Coalgebra.Hom",
+             "CategoryTheory.Endofunctor.Algebra.Hom", "CategoryTheory.Endofunctor.Coalgebra.Hom",
+             "CategoryTheory.Kleisli", "CategoryTheory.Kleisli.Hom", "CategoryTheory.AddMod",
+             "CategoryTheory.AddMod.Hom", "CategoryTheory.AddMon.Hom", "CategoryTheory.Comon.Hom"}
+DEVICES["summand index of a formal coproduct"] = "CategoryTheory.Limits.FormalCoproduct.I"
+DEVICES["point of the underlying finite type"] = "CategoryTheory.ObjectProperty.FullSubcategory.obj"
+DEVICES["carrier point of an ultrafilter algebra"] = "CategoryTheory.Monad.Algebra.A"
+# Bounded diagrams, factorization categories, adjunctions and categorical models.
+READABLE |= {"CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.Diagram",
+             "CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.DiagramWithUniqueTerminal",
+             "CategoryTheory.TwoSquare.StructuredArrowRightwards", "CategoryTheory.TwoSquare.CostructuredArrowDownwards",
+             "CategoryTheory.Adjunction.Quadruple", "CategoryTheory.Adjunction.CoreHomEquiv",
+             "CategoryTheory.DinatTrans", "CategoryTheory.AsSmall", "CategoryTheory.WideSubcategory",
+             "CategoryTheory.InducedWideCategory.Hom", "CategoryTheory.FinCategory.AsType",
+             "CategoryTheory.FinCategory.ObjAsType", "CategoryTheory.PreGaloisCategory.AutGalois",
+             "CategoryTheory.Functor.WellOrderInductionData"}
+# Bicategory constructions and enriched categories.
+READABLE |= {"CategoryTheory.Bicategory.LeftAdjoint", "CategoryTheory.Bicategory.RightAdjoint",
+             "CategoryTheory.Bicategory.Equivalence", "CategoryTheory.Bicategory.RetractArrow₁",
+             "CategoryTheory.Bicategory.Pith", "CategoryTheory.Bicategory.OplaxTrans.ComonadBicat",
+             "CategoryTheory.Bicategory.InducedBicategory", "CategoryTheory.Bicategory.InducedBicategory.Hom",
+             "CategoryTheory.Bicategory.InducedBicategory.Hom₂", "CategoryTheory.PrelaxFunctorStruct",
+             "CategoryTheory.LaxFunctor.PseudoCore", "CategoryTheory.OplaxFunctor.PseudoCore",
+             "CategoryTheory.StrictlyUnitaryLaxFunctorCore", "CategoryTheory.StrictlyUnitaryPseudofunctorCore",
+             "CategoryTheory.CatEnrichedOrdinary", "CategoryTheory.CatEnriched", "CategoryTheory.TransportEnrichment"}
+# Shifted categories, spectral sequences, resolutions and octahedra.
+READABLE |= {"CategoryTheory.PullbackShift", "CategoryTheory.OppositeShift", "CategoryTheory.CommShift₂Setup",
+             "CategoryTheory.GradedObject.CofanMapObjFun", "CategoryTheory.Meq",
+             "CategoryTheory.Abelian.Pseudoelement", "CategoryTheory.ShortComplex.SnakeInput.Hom",
+             "CategoryTheory.SpectralSequence", "CategoryTheory.ProjectiveResolution.Hom",
+             "CategoryTheory.InjectiveResolution.Hom", "CategoryTheory.Pretriangulated.TriangleMorphism",
+             "CategoryTheory.Triangulated.Octahedron", "CategoryTheory.Triangulated.Octahedron'"}
+# Lifts, squares, relations and shape indices.
+READABLE |= {"CategoryTheory.LiftableCone", "CategoryTheory.LiftableCocone",
+             "CategoryTheory.LiftsToLimit", "CategoryTheory.LiftsToColimit",
+             "CategoryTheory.Square.Hom", "CategoryTheory.CatCommSq", "CategoryTheory.CommaMorphism",
+             "CategoryTheory.Adjunction.CoreHomEquivUnitCounit", "CategoryTheory.Adjunction.CoreUnitCounit",
+             "CategoryTheory.Grothendieck.Hom", "CategoryTheory.ConnectedComponents.Component",
+             "CategoryTheory.EquivalenceRelation", "CategoryTheory.EffectiveEquivalenceRelation",
+             "CategoryTheory.Limits.MultispanIndex.SymmStruct",
+             "CategoryTheory.ConcreteCategory.FunctorialSurjectiveInjectiveFactorizationData",
+             "CategoryTheory.Sigma.SigmaHom", "CategoryTheory.Functor.WellOrderInductionData.Extension"}
+DEVICES["left multicospan index"] = "CategoryTheory.Limits.MulticospanShape.L"
+DEVICES["right multicospan index"] = "CategoryTheory.Limits.MulticospanShape.R"
+DEVICES["left multispan index"] = "CategoryTheory.Limits.MultispanShape.L"
+DEVICES["right multispan index"] = "CategoryTheory.Limits.MultispanShape.R"
+# Relations, extensions and indexing categories.
+READABLE |= {"CategoryTheory.ReflexiveRelation", "CategoryTheory.SymmetricRelation",
+             "CategoryTheory.TransitiveRelation", "CategoryTheory.WithInitial.Hom",
+             "CategoryTheory.WithTerminal.Hom", "CategoryTheory.Join.Hom",
+             "CategoryTheory.Limits.ColimitPresentation.Total", "CategoryTheory.Limits.ColimitPresentation.Total.Hom",
+             "CategoryTheory.OrthogonalReflection.D₁", "CategoryTheory.ShiftMkCore",
+             "CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.Diagram.IsTerminal",
+             "CategoryTheory.IsFiltered.SmallFilteredIntermediate", "CategoryTheory.IsCofiltered.SmallCofilteredIntermediate",
+             "CategoryTheory.Mat_.Hom", "CategoryTheory.Mat", "CategoryTheory.Discrete.Hom",
+             "CategoryTheory.CardinalDirectedPoset.SetCardinalLT", "CategoryTheory.GradedObject.TriangleIndexData",
+             "CategoryTheory.KleisliCat"}
+# Elements, comparisons, refinements and cocycles on sites.
+READABLE |= {"CategoryTheory.Presieve.BindStruct", "CategoryTheory.Presieve.FunctorPushforwardStructure",
+             "CategoryTheory.GrothendieckTopology.Cover.Relation",
+             "CategoryTheory.Functor.OneHypercoverDenseData.SieveStruct",
+             "CategoryTheory.Presheaf.FamilyOfElementsOnObjects", "CategoryTheory.Equalizer.FirstObj",
+             "CategoryTheory.Equalizer.Sieve.SecondObj", "CategoryTheory.Equalizer.Presieve.SecondObj",
+             "CategoryTheory.Equalizer.Presieve.Arrows.FirstObj",
+             "CategoryTheory.Equalizer.Presieve.Arrows.SecondObj",
+             "CategoryTheory.PresheafOfGroups.ZeroCochain", "CategoryTheory.PresheafOfGroups.OneCochain",
+             "CategoryTheory.PresheafOfGroups.OneCocycle", "CategoryTheory.PresheafOfGroups.H1",
+             "CategoryTheory.GrothendieckTopology.OneHypercover.Hom",
+             "CategoryTheory.GrothendieckTopology.HOneHypercover",
+             "CategoryTheory.GrothendieckTopology.OneHypercoverFamily"}
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run
@@ -1012,7 +1386,7 @@ RECIPE = {
     "pred": "an adjective or relation: a constant whose meaning is the Mathlib declaration",
     "func": "a constant (function or number) whose meaning is the Mathlib declaration",
     "method": "a constant of the field types, written for every type with the class",
-    "type": "blocked: the core binds no objects of a type built from types",
+    "type": "add a typed noun and operations in the relevant vocabulary field",
 }
 
 # (`module` is never empty: it ends the line, so no line ends in a tab)
@@ -1191,10 +1565,14 @@ def main():
             status = "blocked"
             needs = sorted(set(needs) | {name if r.get("projOf") != "structure" else name.rsplit(".", 1)[0]})
         else:
-            real = [h for h in needs if h not in DEVICE_OF]
+            # Older inventories lack guard information. Keep these blocked until
+            # the next extraction confirms the head occurs only as a hypothesis.
+            guards = RESTRICTIONS.intersection(sh.get("guards", ()))
+            real = [h for h in needs if h not in DEVICE_OF and h not in guards]
             status = "blocked" if real else "open"
             if not real and needs:
-                needs = [f"via:{DEVICE_OF[h]}({h})" for h in needs]
+                needs = [f"via:section on a restricted domain({h})" if h in guards
+                         else f"via:{DEVICE_OF[h]}({h})" for h in needs]
         for n in needs:
             if not n.startswith("via:"):
                 needs_all[n] += 1
@@ -1288,6 +1666,16 @@ def write_summary(counts, folders, needs_all, needs_only, cur_rows, ledger, n_ro
     L.append("")
     L.append(f"Left out as not objects: {counts[('not an object', 'excluded')]} instances, parents")
     L.append("of classes and constructions of instances.")
+    L.append("")
+    blocked_types = counts[("type", "blocked")]
+    helpers = sum(row["status"] == "blocked" and row["shape"] == "type"
+                  and row["name"].endswith((".noConfusionType", ".ctorElimType"))
+                  for row in ledger)
+    blocked = sum(counts[(shape, "blocked")] for shape in shapes)
+    L.append(f"Of {blocked} blocked rows, {blocked - blocked_types} need a type before a function,")
+    L.append(f"predicate, method or class can be added. The other {blocked_types} are types.")
+    L.append(f"These include {helpers} helper types that Lean generates for inductive declarations")
+    L.append("(`noConfusionType` and `ctorElimType`). They remain in the blocked total.")
     L.append("")
     L.append("## By folder of Mathlib")
     L.append("")

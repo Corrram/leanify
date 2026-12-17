@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Restricted arrow categories}
+
+\begin{lemma}\label{arrow}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $A$ be an object of the restricted arrow category of $W$. Then the structure arrow of $A$ belongs to $W$.
+\end{lemma}
+
+\begin{lemma}\label{square}
+Let $C$ be a category and let $W$ be a class of morphisms of $C$.
+Let $A$ and $B$ be objects of the restricted arrow category of $W$.
+Let $H$ be a morphism of restricted arrows from $A$ to $B$. If $H$ is invertible, then $H$ is invertible on the left.
+\end{lemma}
+
+\begin{lemma}\label{costructured}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $W$ be a class of morphisms of $D$ and let $A$ be a restricted costructured arrow of $F$ relative to $W$.
+Then the structure arrow of $A$ belongs to $W$.
+\end{lemma}
+
+\end{document}

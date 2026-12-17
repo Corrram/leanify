@@ -1,0 +1,5 @@
+tests/GapMonoidalDelooping/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall y\in \operatorname{JFTStSingleOf}(X),\ \operatorname{TStStar}(y)
+tests/GapMonoidalDelooping/article.tex:16:52: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{JFTStEndOf}(X)\text{ with }\operatorname{TStEndFor}(y)(z),\ \operatorname{TStUnital}(z)
+tests/GapMonoidalDelooping/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

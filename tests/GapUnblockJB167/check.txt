@@ -1,0 +1,5 @@
+tests/GapUnblockJB167/article.tex:15:73: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBReductionBallOf}(X),\ 0\le \operatorname{reductionRadius}(y)
+tests/GapUnblockJB167/article.tex:19:66: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Fintype}(X)\land \operatorname{DecidableEq}(X)\Rightarrow \forall y\in \operatorname{JBNumberingOf}(X),\ \operatorname{numberingBij}(y)
+tests/GapUnblockJB167/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

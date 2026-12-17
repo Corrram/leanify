@@ -1,0 +1,6 @@
+tests/GapUnblockJB184/article.tex:15:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBInnerCoreOf}(X),\ \operatorname{innerDef}(y)
+tests/GapUnblockJB184/article.tex:19:98: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBPreCoreOf}(X),\ \operatorname{prePos}(y)
+tests/GapUnblockJB184/article.tex:23:83: info: claim 2: \forall x\in \operatorname{JBKernelSpaceOf},\ \operatorname{kernelSep}(x)
+tests/GapUnblockJB184/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

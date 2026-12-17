@@ -1,0 +1,13 @@
+tests/GapAlgebraArrows/article.tex:8:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{CategoricalDerivation}(X),\ \operatorname{RelativeDerivationZero}(y)
+tests/GapAlgebraArrows/article.tex:12:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{CategoricalAlternating}(X),\ \operatorname{CategoricalAlternatingLaw}(y)
+tests/GapAlgebraArrows/article.tex:16:81: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{CategoricalQuadratic}(X),\ \operatorname{CategoricalQuadraticLaw}(y)
+tests/GapAlgebraArrows/article.tex:20:83: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Ring}(X)\land \operatorname{IsTopologicalRing}(X)\Rightarrow \forall y\in \operatorname{CategoricalTopModule}(X),\ \operatorname{CategoricalTopModuleLaw}(y)
+tests/GapAlgebraArrows/article.tex:24:112: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall y\in \operatorname{InternalBimoduleData}(X),\ \forall z\in \operatorname{BimoduleArrow}(X)\text{ with }y=\operatorname{BimoduleArrowSource}(z),\ \operatorname{BimoduleUnderlyingSource}(z)=\operatorname{BimoduleUnderlying}(y)
+tests/GapAlgebraArrows/article.tex:28:95: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{MonCatUnderlyingColimit}(X),\ \operatorname{MonCatUnderlyingColimitRepresented}(y)
+tests/GapAlgebraArrows/article.tex:32:104: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{AddMonCatUnderlyingColimit}(X),\ \operatorname{AddMonCatUnderlyingColimitRepresented}(y)
+tests/GapAlgebraArrows/article.tex:36:49: info: claim 7: \forall x\in \operatorname{CosetInfinityPoint},\ \operatorname{CosetInfinitySwap}(\operatorname{CosetInfinitySwap}(x))=x
+tests/GapAlgebraArrows/article.tex:40:60: info: claim 8: \forall x\in \operatorname{FiniteLatticeArrow},\ \operatorname{FiniteLatticeTop}(x)
+tests/GapAlgebraArrows/article.tex:44:103: info: claim 9: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{TypeCategoryArrow}(Y)(X),\ \forall s\in X,\ \forall t\in X\text{ with }s=t,\ \operatorname{TypeArrowApply}(s)(z)=\operatorname{TypeArrowApply}(t)(z)
+tests/GapAlgebraArrows/article.tex: 0 definitions, 10 claims
+  results: 26 compiled, 0 failed, 0 prose (of 26)
+  all: 26 compiled, 0 failed, 0 prose (of 26)

@@ -1,0 +1,6 @@
+tests/GapUnblockJB209/article.tex:15:55: info: claim 0: \forall x\in \operatorname{JBTopConeMarkedOf},\ \operatorname{topConeCont}(x)
+tests/GapUnblockJB209/article.tex:19:55: info: claim 1: \forall x\in \operatorname{JBTopCoconeMarkedOf},\ \operatorname{topCoconeCont}(x)
+tests/GapUnblockJB209/article.tex:23:75: info: claim 2: \forall x\in \operatorname{JBFlasqueLiftOf},\ \operatorname{flasqueDom}(x)
+tests/GapUnblockJB209/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

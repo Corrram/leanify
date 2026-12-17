@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 30, batch JB30)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Order types and well orders}
+
+\begin{lemma}\label{ordclass}
+Let $p$ be a linear order type. Then $p$ is realized by its chosen representative.
+\end{lemma}
+
+\begin{lemma}\label{wellext}
+Let $X$ be a preordered set and let $p$ be a point of the well order extension of $X$. Then $p$ is in the image of the original set.
+\end{lemma}
+
+\begin{lemma}\label{linearwell}
+Let $X$ be a set and let $p$ be a well order structure on $X$. Then $p$ is equipped with least elements of all nonempty subsets.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 28, batch JB28)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Measurable structures and kernels}
+
+\begin{lemma}\label{sfinitearr}
+Let $f$ be a morphism of the category of s-finite kernels. Then $f$ is s-finite at each point.
+\end{lemma}
+
+\begin{lemma}\label{measurepair}
+Let $X$ be a set and let $m$ be a measure space structure on $X$. Then $m$ is normalized to give the empty set measure zero.
+\end{lemma}
+
+\begin{lemma}\label{polishpair}
+Let $X$ be a set and let $p$ be a Polish Borel structure on $X$. Then $p$ is equipped with measurable open sets.
+\end{lemma}
+
+\end{document}

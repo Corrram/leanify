@@ -1,0 +1,5 @@
+tests/GapChoiceSetData/article.tex:8:81: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in X,\ \forall z\in \operatorname{SetValuedChoice}(X)\text{ with }z=\operatorname{ChoicePure}(y),\ \operatorname{ChoiceOutcomes}(z)(y)
+tests/GapChoiceSetData/article.tex:12:152: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SetValuedChoice}(X),\ \forall z\in \operatorname{SetValuedChoice}(X),\ \forall s\in \operatorname{SetValuedChoice}(X),\ \forall t\in X\to \mathrm{Prop}\text{ with }(\forall a\in X,\ t(a)\Leftrightarrow \operatorname{ChoiceOutcomes}(y)(a)),\ \forall a\in X\to \mathrm{Prop}\text{ with }(\forall b\in X,\ a(b)\Leftrightarrow \operatorname{ChoiceOutcomes}(s)(b)),\ s=\operatorname{ChoiceAlternative}(y)(z)\Rightarrow \forall b\in X\text{ with }t(b),\ a(b)
+tests/GapChoiceSetData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

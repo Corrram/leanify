@@ -1,0 +1,41 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Transformations of oplax functors}
+
+\begin{lemma}\label{laxcells}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be an oplax functor and let $G\colon C\to D$ be an oplax functor.
+Let $A$ be a lax transformation of oplax functors from $F$ to $G$ and let $B$ be a lax transformation of oplax functors from $F$ to $G$.
+Let $h$ be a two-cell in the category of lax transformations of oplax functors from $A$ to $B$.
+If the underlying modification of $h$ is pointwise invertible, then $h$ is pointwise monic.
+\end{lemma}
+
+\begin{lemma}\label{oplaxcells}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be an oplax functor and let $G\colon C\to D$ be an oplax functor.
+Let $A$ be an oplax transformation of oplax functors from $F$ to $G$ and let $B$ be an oplax transformation of oplax functors from $F$ to $G$.
+Let $h$ be a two-cell in the category of oplax transformations of oplax functors from $A$ to $B$.
+If the underlying modification of $h$ is pointwise invertible, then $h$ is pointwise monic.
+\end{lemma}
+
+\begin{lemma}\label{strong}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be an oplax functor and let $G\colon C\to D$ be an oplax functor.
+Let $A$ be an oplax transformation of oplax functors from $F$ to $G$.
+Let $P$ be a strong structure on $A$ and let $T$ be a strong transformation of oplax functors from $F$ to $G$.
+If $T$ is the strong transformation induced by $P$, then the underlying oplax transformation of $T$ is strong.
+\end{lemma}
+
+\begin{lemma}\label{strongcells}
+Let $C$ and $D$ be bicategories.
+Let $F\colon C\to D$ be an oplax functor and let $G\colon C\to D$ be an oplax functor.
+Let $A$ be a strong transformation of oplax functors from $F$ to $G$ and let $B$ be a strong transformation of oplax functors from $F$ to $G$.
+Let $h$ be a two-cell in the category of strong transformations of oplax functors from $A$ to $B$.
+If the underlying modification of $h$ is pointwise invertible, then $h$ is pointwise monic.
+\end{lemma}
+
+\end{document}

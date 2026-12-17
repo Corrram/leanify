@@ -1,0 +1,7 @@
+tests/GapUnblockJB214/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBFiniteNeighborsOf}(X),\ 0\le \operatorname{markedDegree}(y)
+tests/GapUnblockJB214/article.tex:19:75: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in \operatorname{JBBoundPathOf}(X),\ \operatorname{QuiverPathLength}(\operatorname{boundForget}(y))\le \operatorname{boundLimit}(y)
+tests/GapUnblockJB214/article.tex:23:68: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in \operatorname{JBArrowWeightOf}(X),\ 0\le \operatorname{arrowValue}(y)\,\operatorname{arrowValue}(y)
+tests/GapUnblockJB214/article.tex:27:75: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in \operatorname{SpanningQuiverOf}(X),\ \forall z\in X,\ \operatorname{wideForget}(\operatorname{wideReturn}(y)(z))=z
+tests/GapUnblockJB214/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)
