@@ -565,6 +565,20 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JB: end (checkpoint 3)
+# JB, checkpoint 4: locales, delta-generated and sheafed spaces as sorts; paths, power series, divisors, box integrals as maps and sets
+READABLE |= {"Locale", "DeltaGenerated", "AlgebraicGeometry.SheafedSpace"}
+for _d, _hs in {
+    # (a path and a point derivation are maps with a noun; a formal multilinear series is the family of its values `p_n(y)`)
+    "map": "Path PointDerivation",
+    "function": "PseudoMetric ContDiffBump Function.locallyFinsuppWithin Function.locallyFinsupp",
+    "map on subsets": "MeasureTheory.AddContent",
+    "family": "FormalMultilinearSeries SeminormFamily BumpCovering UnconditionalSchauderBasis VitaliFamily",
+    # (a generating family is a subset, a prepartition the collection of its boxes, a Dynkin system a collection of subsets)
+    "subset": "StandardSubspace Group.Generators BoxIntegral.Prepartition MeasurableSpace.DynkinSystem",
+    "second space": "T2Quotient",
+}.items():
+    DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
+# JB: end (checkpoint 4)
 # JD: categories built from a category or a set, and gluing data as a sort (`$P\in\mathrm{Center}(C)$`, `$X\in\mathrm{Disc}(I)$`,
 # `Let $D$ be a gluing datum in $C$.`; batch JD2)
 READABLE |= {"CategoryTheory.Center", "CategoryTheory.FreeMonoidalCategory",

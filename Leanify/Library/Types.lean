@@ -5300,6 +5300,12 @@ def classesRD21 : List TyCon := [
 def classesRD11 : List TyCon := [
   { name := w!"complete category", lean := w!"Leanify.Types.RDCompleteOf", needs := [SegA4.K0 + 3], gives := [SegA4.K0 + 28, SegA4.K0 + 16, SegA4.K0 + 10, SegA4.K0 + 13, SegA4.K0 + 14, SegA4.K0 + 18, SegA4.K0 + 26, SegA4.K0 + 48, SegA4.K0 + 91], prop := true },  -- K0 + 423
   { name := w!"cocomplete category", lean := w!"Leanify.Types.RDCocompleteOf", needs := [SegA4.K0 + 3], gives := [SegA4.K0 + 29, SegA4.K0 + 17, SegA4.K0 + 11, SegA4.K0 + 12, SegA4.K0 + 15, SegA4.K0 + 19, SegA4.K0 + 27, SegA4.K0 + 49, SegA4.K0 + 94, SegA4.K0 + 50], prop := true }]  -- K0 + 424
+def classesJB4 : List TyCon := [
+  { name := w!"locale", lean := w!"Leanify.Types.JBLocaleOf" },  -- K0 + 429
+  { name := w!"delta-generated space as an object of a category", lean := w!"Leanify.Types.JBDeltaGeneratedOf" },  -- K0 + 430
+  { name := w!"the points of the spaces with a presheaf", lean := w!"Leanify.Types.JBPShPointsOf" },  -- K0 + 431
+  { name := w!"the sections of the locally ringed spaces over their open subsets", lean := w!"Leanify.Types.JBLRSSectionsOf" },  -- K0 + 432
+  { name := w!"largest Hausdorff quotient", lean := w!"Leanify.Types.JBT2QuotOf", needs := [13] }]  -- K0 + 433
 -- «SegA: classes»
 -- (a list literal of more than about 230 classes exceeds the default recursion depth of the code generator)
 def classesJA11 : List TyCon := [
@@ -5674,6 +5680,7 @@ def classes : List TyCon := [
   ++ classesJA31
   ++ classesRD11
   ++ classesRD21
+  ++ classesJB4
 -- «SegA: constants» `(type, TeX name, Lean name, the classes it needs)`
 def table1 : List (Ty × Codes × Codes × List Ty) := [
   (P ⟶ P ⟶ .prop, w!"\\operatorname{Reachable}", w!"Leanify.Types.QuiverReachableOf", [cls (K0 + 1)]),  -- C0 + 0
@@ -11528,12 +11535,160 @@ def table61 : List (Ty × Codes × Codes × List Ty) := [
   ((.real ⟶ SP) ⟶ (.real ⟶ SQ) ⟶ PQ ⟶ .prop, w!"\\operatorname{JAGradedMap}", w!"Leanify.Types.JAGradedMapOf", [cls 11, cls 11 Q]),  -- C0 + 5775
   (SP ⟶ (.real ⟶ (P ⟶ P)) ⟶ .prop, w!"\\operatorname{JADividedPowers}", w!"Leanify.Types.JADividedPowersOf", [cls 11]),  -- C0 + 5776
   ((.real ⟶ (P ⟶ P)) ⟶ SP ⟶ SP ⟶ .prop, w!"\\operatorname{JASubDividedIdeal}", w!"Leanify.Types.JASubDividedIdealOf", [cls 11]),  -- C0 + 5777
-  ((.real ⟶ (P ⟶ P)) ⟶ SP ⟶ (.real ⟶ (Q ⟶ Q)) ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{JADividedMorphism}", w!"Leanify.Types.JADividedMorphismOf", [cls 11, cls 11 Q])]  -- C0 + 5778
-def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28 ++ table29 ++ table30 ++ table31 ++ table32 ++ table33 ++ table34 ++ table35 ++ table36 ++ table37 ++ table38 ++ table39 ++ table40 ++ table41 ++ table42 ++ table43 ++ table44 ++ table45 ++ table46 ++ table47 ++ table48 ++ table49 ++ table50 ++ table51 ++ table52 ++ table53 ++ table54 ++ table55 ++ table56 ++ table57 ++ table58 ++ table59 ++ table60 ++ table61
+  ((.real ⟶ (P ⟶ P)) ⟶ SP ⟶ (.real ⟶ (Q ⟶ Q)) ⟶ SQ ⟶ PQ ⟶ .prop, w!"\\operatorname{JADividedMorphism}", w!"Leanify.Types.JADividedMorphismOf", [cls 11, cls 11 Q]),  -- C0 + 5778
+  (((.tcon (K0 + 334))) ⟶ ((.tcon (K0 + 334))), w!"\\operatorname{JBProfiniteQuotLimitOf}", w!"Leanify.Types.JBProfiniteQuotLimitOf", []),  -- C0 + 5779
+  (((.tcon (K0 + 334))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))), w!"\\operatorname{JBProfiniteToQuotLimitOf}", w!"Leanify.Types.JBProfiniteToQuotLimitOf", []),  -- C0 + 5780
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tcon (K0 + 333))), w!"\\operatorname{JBCompHausFiberProdOf}", w!"Leanify.Types.JBCompHausFiberProdOf", []),  -- C0 + 5781
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))), w!"\\operatorname{JBCompHausFiberProdFstOf}", w!"Leanify.Types.JBCompHausFiberProdFstOf", []),  -- C0 + 5782
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))), w!"\\operatorname{JBCompHausFiberProdSndOf}", w!"Leanify.Types.JBCompHausFiberProdSndOf", []),  -- C0 + 5783
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tcon (K0 + 334))), w!"\\operatorname{JBProfiniteFiberProdOf}", w!"Leanify.Types.JBProfiniteFiberProdOf", []),  -- C0 + 5784
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))), w!"\\operatorname{JBProfiniteFiberProdFstOf}", w!"Leanify.Types.JBProfiniteFiberProdFstOf", []),  -- C0 + 5785
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))), w!"\\operatorname{JBProfiniteFiberProdSndOf}", w!"Leanify.Types.JBProfiniteFiberProdSndOf", []),  -- C0 + 5786
+  (cls (SegA4.K0 + 3) (.tcon (K0 + 429)), w!"\\operatorname{LocaleCategory}", w!"Leanify.Types.JBLocaleCat", []),  -- C0 + 5787
+  ((SP) ⟶ ((.tcon (K0 + 429))), w!"\\operatorname{JBLocaleMkOf}", w!"Leanify.Types.JBLocaleMkOf", [cls 220]),  -- C0 + 5788
+  (((.tcon (K0 + 167))) ⟶ ((.tcon (K0 + 429))), w!"\\operatorname{JBTopToLocaleObjOf}", w!"Leanify.Types.JBTopToLocaleObjOf", []),  -- C0 + 5789
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 429)))), w!"\\operatorname{JBTopToLocaleMapOf}", w!"Leanify.Types.JBTopToLocaleMapOf", []),  -- C0 + 5790
+  (((.tcon (K0 + 429))) ⟶ ((.tcon (K0 + 167))), w!"\\operatorname{JBLocalePtObjOf}", w!"Leanify.Types.JBLocalePtObjOf", []),  -- C0 + 5791
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 429)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))), w!"\\operatorname{JBLocalePtMapOf}", w!"Leanify.Types.JBLocalePtMapOf", []),  -- C0 + 5792
+  (((.tcon (K0 + 167))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))), w!"\\operatorname{JBLocaleUnitOf}", w!"Leanify.Types.JBLocaleUnitOf", []),  -- C0 + 5793
+  (((.tcon (K0 + 429))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 429)))), w!"\\operatorname{JBLocaleCounitOf}", w!"Leanify.Types.JBLocaleCounitOf", []),  -- C0 + 5794
+  (cls (SegA4.K0 + 3) (.tcon (K0 + 430)), w!"\\operatorname{DeltaGeneratedCategory}", w!"Leanify.Types.JBDeltaGeneratedCat", []),  -- C0 + 5795
+  (((.tcon (K0 + 430))) ⟶ ((.tcon (K0 + 167))), w!"\\operatorname{JBDeltaToTopObjOf}", w!"Leanify.Types.JBDeltaToTopObjOf", []),  -- C0 + 5796
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 430)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))), w!"\\operatorname{JBDeltaToTopMapOf}", w!"Leanify.Types.JBDeltaToTopMapOf", []),  -- C0 + 5797
+  (((.tcon (K0 + 167))) ⟶ ((.tcon (K0 + 430))), w!"\\operatorname{JBTopToDeltaObjOf}", w!"Leanify.Types.JBTopToDeltaObjOf", [])]  -- C0 + 5798
+def table62 : List (Ty × Codes × Codes × List Ty) := [
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 430)))), w!"\\operatorname{JBTopToDeltaMapOf}", w!"Leanify.Types.JBTopToDeltaMapOf", []),  -- C0 + 5799
+  (((.tcon (K0 + 167))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))), w!"\\operatorname{JBDeltaCounitOf}", w!"Leanify.Types.JBDeltaCounitOf", []),  -- C0 + 5800
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) ⟶ .prop, w!"\\operatorname{JBTopCatIsEmbeddingOf}", w!"Leanify.Types.JBTopCatIsEmbeddingOf", []),  -- C0 + 5801
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) ⟶ ((.tcon (K0 + 341))), w!"\\operatorname{JBTopPairOfEmbOf}", w!"Leanify.Types.JBTopPairOfEmbOf", []),  -- C0 + 5802
+  ((.tcon (K0 + 431)) ⟶ (.tcon (K0 + 345)) ⟶ .prop, w!"\\operatorname{PShPointAt}", w!"Leanify.Types.JBPShPointAt", []),  -- C0 + 5803
+  (((.tcon (K0 + 431))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 345)))) ⟶ ((.tcon (K0 + 431))), w!"\\operatorname{JBPShImagePointOf}", w!"Leanify.Types.JBPShImagePointOf", []),  -- C0 + 5804
+  (((.tcon (K0 + 431))) ⟶ ((.tcon (K0 + 165))), w!"\\operatorname{JBPShStalkOf}", w!"Leanify.Types.JBPShStalkOf", []),  -- C0 + 5805
+  (((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 345)))) ⟶ ((.tcon (K0 + 431))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 165)))), w!"\\operatorname{JBPShStalkMapOf}", w!"Leanify.Types.JBPShStalkMapOf", []),  -- C0 + 5806
+  (((.tcon (K0 + 345))) ⟶ .prop, w!"\\operatorname{JBPShIsSheafOf}", w!"Leanify.Types.JBPShIsSheafOf", []),  -- C0 + 5807
+  (((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) ⟶ (P) ⟶ ((.tcon (K0 + 345))), w!"\\operatorname{JBPShDiagObjOf}", w!"Leanify.Types.JBPShDiagObjOf", [cls (SegA4.K0 + 3)]),  -- C0 + 5808
+  (((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) ⟶ ((.tcon (K0 + 345))), w!"\\operatorname{JBPShColimitOf}", w!"Leanify.Types.JBPShColimitOf", [cls (SegA4.K0 + 3)]),  -- C0 + 5809
+  (((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) ⟶ (P) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 345)))), w!"\\operatorname{JBPShColimitInclOf}", w!"Leanify.Types.JBPShColimitInclOf", [cls (SegA4.K0 + 3)]),  -- C0 + 5810
+  ((.tcon (K0 + 432)) ⟶ (.tcon (K0 + 342)) ⟶ .prop, w!"\\operatorname{LRSSectionAt}", w!"Leanify.Types.JBLRSSectionAt", []),  -- C0 + 5811
+  ((.tcon (K0 + 344)) ⟶ (.tcon (K0 + 432)) ⟶ .prop, w!"\\operatorname{JBLRSSectionOverOf}", w!"Leanify.Types.JBLRSSectionOverOf", []),  -- C0 + 5812
+  (((.tcon (K0 + 432))) ⟶ ((.tcon (K0 + 343))) ⟶ ((.tcon (K0 + 432))) ⟶ .prop, w!"\\operatorname{JBLRSSameGermOf}", w!"Leanify.Types.JBLRSSameGermOf", []),  -- C0 + 5813
+  (((.tcon (K0 + 344))) ⟶ ((.tcon (K0 + 343))) ⟶ .prop, w!"\\operatorname{JBLRSPointInOf}", w!"Leanify.Types.JBLRSPointInOf", []),  -- C0 + 5814
+  (((.tcon (K0 + 432))) ⟶ ((.tcon (K0 + 344))), w!"\\operatorname{JBLRSBasicOpenOf}", w!"Leanify.Types.JBLRSBasicOpenOf", []),  -- C0 + 5815
+  (((.tcon (K0 + 432))) ⟶ .prop, w!"\\operatorname{JBLRSSectionUnitOf}", w!"Leanify.Types.JBLRSSectionUnitOf", []),  -- C0 + 5816
+  (((.tcon (K0 + 432))) ⟶ .prop, w!"\\operatorname{JBLRSSectionNilOf}", w!"Leanify.Types.JBLRSSectionNilOf", []),  -- C0 + 5817
+  ((.tcon (K0 + 432)) ⟶ (.tcon (K0 + 343)) ⟶ .prop, w!"\\operatorname{JBLRSZeroOf}", w!"Leanify.Types.JBLRSZeroOf", []),  -- C0 + 5818
+  (((.real ⟶ P)) ⟶ .prop, w!"\\operatorname{JBIsPathOf}", w!"Leanify.Types.JBIsPathOf", [cls 13]),  -- C0 + 5819
+  (((.real ⟶ P)) ⟶ ((.real ⟶ P)) ⟶ .prop, w!"\\operatorname{JBPathConcatDomOf}", w!"Leanify.Types.JBPathConcatDomOf", [cls 13]),  -- C0 + 5820
+  (((.real ⟶ P)) ⟶ ((.real ⟶ P)) ⟶ ((.real ⟶ P)), w!"\\operatorname{JBPathConcatOf}", w!"Leanify.Types.JBPathConcatOf", [cls 13]),  -- C0 + 5821
+  (((.real ⟶ P)) ⟶ .prop, w!"\\operatorname{JBPathReverseDomOf}", w!"Leanify.Types.JBPathReverseDomOf", [cls 13]),  -- C0 + 5822
+  (((.real ⟶ P)) ⟶ ((.real ⟶ P)), w!"\\operatorname{JBPathReverseOf}", w!"Leanify.Types.JBPathReverseOf", [cls 13]),  -- C0 + 5823
+  ((P) ⟶ ((.real ⟶ P)), w!"\\operatorname{JBPathConstOf}", w!"Leanify.Types.JBPathConstOf", []),  -- C0 + 5824
+  (((.real ⟶ P)) ⟶ ((.real ⟶ P)) ⟶ .prop, w!"\\operatorname{JBPathHomotopicOf}", w!"Leanify.Types.JBPathHomotopicOf", [cls 13]),  -- C0 + 5825
+  (((.real ⟶ Q)) ⟶ (PQ) ⟶ (P) ⟶ .prop, w!"\\operatorname{JBPathLiftDomOf}", w!"Leanify.Types.JBPathLiftDomOf", [cls 13, cls 13 Q]),  -- C0 + 5826
+  (((.real ⟶ Q)) ⟶ (PQ) ⟶ (P) ⟶ ((.real ⟶ P)), w!"\\operatorname{JBPathLiftOf}", w!"Leanify.Types.JBPathLiftOf", [cls 13, cls 13 Q]),  -- C0 + 5827
+  (((P ⟶ P ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBOneFormOf}", w!"Leanify.Types.JBOneFormOf", [cls 26, clsR 27]),  -- C0 + 5828
+  (((.real ⟶ P)) ⟶ ((P ⟶ P ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBCurveIntegrableOf}", w!"Leanify.Types.JBCurveIntegrableOf", [cls 26, clsR 27]),  -- C0 + 5829
+  (((P ⟶ P ⟶ .real)) ⟶ ((.real ⟶ P)) ⟶ .prop, w!"\\operatorname{JBCurveIntegralDomOf}", w!"Leanify.Types.JBCurveIntegralDomOf", [cls 26, clsR 27]),  -- C0 + 5830
+  (((P ⟶ P ⟶ .real)) ⟶ ((.real ⟶ P)) ⟶ (.real), w!"\\operatorname{JBCurveIntegralOf}", w!"Leanify.Types.JBCurveIntegralOf", [cls 26, clsR 27]),  -- C0 + 5831
+  (((.real ⟶ PQ)) ⟶ .prop, w!"\\operatorname{JBMultilinearSeriesOf}", w!"Leanify.Types.JBMultilinearSeriesOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),  -- C0 + 5832
+  (((.real ⟶ PQ)) ⟶ (P) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{JBSeriesAtOf}", w!"Leanify.Types.JBSeriesAtOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),  -- C0 + 5833
+  (((.real ⟶ PQ)) ⟶ (.real) ⟶ (P) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{JBSeriesOnBallOf}", w!"Leanify.Types.JBSeriesOnBallOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),  -- C0 + 5834
+  (((.real ⟶ PQ)) ⟶ (SP) ⟶ (P) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{JBSeriesWithinAtOf}", w!"Leanify.Types.JBSeriesWithinAtOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),  -- C0 + 5835
+  (((.real ⟶ PQ)) ⟶ (SP) ⟶ (.real) ⟶ (P) ⟶ (PQ) ⟶ .prop, w!"\\operatorname{JBSeriesWithinOnBallOf}", w!"Leanify.Types.JBSeriesWithinOnBallOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),  -- C0 + 5836
+  (((P ⟶ Q ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBGeneratingSeminormsOf}", w!"Leanify.Types.JBGeneratingSeminormsOf", [cls 24 Q, clsR 35 Q, cls 13 Q]),  -- C0 + 5837
+  ((((P ⟶ .real) ⟶ .prop)) ⟶ (((P ⟶ .real) ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBRiemannIntegrableOf}", w!"Leanify.Types.JBRiemannIntegrableOf", [cls 182]),  -- C0 + 5838
+  ((((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ .prop, w!"\\operatorname{JBRiemannIntegralDomOf}", w!"Leanify.Types.JBRiemannIntegralDomOf", [cls 182]),  -- C0 + 5839
+  ((((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ (.real), w!"\\operatorname{JBRiemannIntegralOf}", w!"Leanify.Types.JBRiemannIntegralOf", [cls 182]),  -- C0 + 5840
+  ((((P ⟶ .real) ⟶ .prop)) ⟶ (((P ⟶ .real) ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBMcShaneIntegrableOf}", w!"Leanify.Types.JBMcShaneIntegrableOf", [cls 182]),  -- C0 + 5841
+  ((((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ .prop, w!"\\operatorname{JBMcShaneIntegralDomOf}", w!"Leanify.Types.JBMcShaneIntegralDomOf", [cls 182]),  -- C0 + 5842
+  ((((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ (.real), w!"\\operatorname{JBMcShaneIntegralOf}", w!"Leanify.Types.JBMcShaneIntegralOf", [cls 182]),  -- C0 + 5843
+  ((((P ⟶ .real) ⟶ .prop)) ⟶ (((P ⟶ .real) ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBHenstockIntegrableOf}", w!"Leanify.Types.JBHenstockIntegrableOf", [cls 182]),  -- C0 + 5844
+  ((((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ .prop, w!"\\operatorname{JBHenstockIntegralDomOf}", w!"Leanify.Types.JBHenstockIntegralDomOf", [cls 182]),  -- C0 + 5845
+  ((((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ (.real), w!"\\operatorname{JBHenstockIntegralOf}", w!"Leanify.Types.JBHenstockIntegralOf", [cls 182]),  -- C0 + 5846
+  ((((P ⟶ .real) ⟶ .real)) ⟶ ((cls (K0 + 236))) ⟶ (.real), w!"\\operatorname{JBBoxSumOf}", w!"Leanify.Types.JBBoxSumOf", [cls 182]),  -- C0 + 5847
+  (((P ⟶ .real) ⟶ .prop) ⟶ (((P ⟶ .real) ⟶ .prop) ⟶ .prop) ⟶ .prop, w!"\\operatorname{JBIsPrepartitionOf}", w!"Leanify.Types.JBIsPrepartitionOf", []),  -- C0 + 5848
+  (((P ⟶ .real) ⟶ .prop) ⟶ (((P ⟶ .real) ⟶ .prop) ⟶ .prop) ⟶ .prop, w!"\\operatorname{JBIsBoxPartitionOf}", w!"Leanify.Types.JBIsBoxPartitionOf", []),  -- C0 + 5849
+  ((.real) ⟶ (PQ) ⟶ (P) ⟶ (P) ⟶ .prop, w!"\\operatorname{JBIterDerivDomOf}", w!"Leanify.Types.JBIterDerivDomOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),  -- C0 + 5850
+  ((.real) ⟶ (PQ) ⟶ (P) ⟶ (P) ⟶ (Q), w!"\\operatorname{JBIterDerivOf}", w!"Leanify.Types.JBIterDerivOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),  -- C0 + 5851
+  ((cls (K0 + 19)) ⟶ (P ⟶ (SP ⟶ .prop)) ⟶ .prop, w!"\\operatorname{JBVitaliOf}", w!"Leanify.Types.JBVitaliOf", [cls 197, cls 85]),  -- C0 + 5852
+  (((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) ⟶ .prop, w!"\\operatorname{JBPrepartDistortionDomOf}", w!"Leanify.Types.JBPrepartDistortionDomOf", [cls 182]),  -- C0 + 5853
+  (((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) ⟶ (.real), w!"\\operatorname{JBPrepartDistortionOf}", w!"Leanify.Types.JBPrepartDistortionOf", [cls 182]),  -- C0 + 5854
+  (((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)), w!"\\operatorname{JBPrepartRestrictOf}", w!"Leanify.Types.JBPrepartRestrictOf", []),  -- C0 + 5855
+  ((((P ⟶ .real) ⟶ .prop)) ⟶ .prop, w!"\\operatorname{JBSplitCenterDomOf}", w!"Leanify.Types.JBSplitCenterDomOf", [cls 182]),  -- C0 + 5856
+  ((((P ⟶ .real) ⟶ .prop)) ⟶ ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)), w!"\\operatorname{JBSplitCenterOf}", w!"Leanify.Types.JBSplitCenterOf", [cls 182]),  -- C0 + 5857
+  ((PQ) ⟶ .prop, w!"\\operatorname{JBUncondBasisOf}", w!"Leanify.Types.JBUncondBasisOf", [cls 26 Q, clsR 27 Q]),  -- C0 + 5858
+  ((PQ) ⟶ .prop, w!"\\operatorname{JBUncondConstDomOf}", w!"Leanify.Types.JBUncondConstDomOf", [cls 26 Q, clsR 27 Q]),  -- C0 + 5859
+  ((PQ) ⟶ ((.base 1)), w!"\\operatorname{JBUncondConstOf}", w!"Leanify.Types.JBUncondConstOf", [cls 26 Q, clsR 27 Q]),  -- C0 + 5860
+  (((SP ⟶ (.base 1))) ⟶ .prop, w!"\\operatorname{JBContentRegularOf}", w!"Leanify.Types.JBContentRegularOf", [cls 13]),  -- C0 + 5861
+  (((SP ⟶ (.base 1))) ⟶ .prop, w!"\\operatorname{JBContentMeasureDomOf}", w!"Leanify.Types.JBContentMeasureDomOf", [cls 13, cls 85, cls 158, cls 17]),  -- C0 + 5862
+  (((SP ⟶ (.base 1))) ⟶ ((cls (K0 + 19))), w!"\\operatorname{JBContentMeasureOf}", w!"Leanify.Types.JBContentMeasureOf", [cls 13, cls 85, cls 158, cls 17]),  -- C0 + 5863
+  ((SP ⟶ .prop) ⟶ (SP ⟶ (.base 1)) ⟶ .prop, w!"\\operatorname{JBAddContentOnOf}", w!"Leanify.Types.JBAddContentOnOf", []),  -- C0 + 5864
+  (((SP ⟶ .prop)) ⟶ ((SP ⟶ (.base 1))) ⟶ .prop, w!"\\operatorname{JBSigmaSubadditiveOf}", w!"Leanify.Types.JBSigmaSubadditiveOf", []),  -- C0 + 5865
+  (((SP ⟶ .prop)) ⟶ .prop, w!"\\operatorname{JBDynkinOf}", w!"Leanify.Types.JBDynkinOf", []),  -- C0 + 5866
+  (((P ⟶ P ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBPseudometricOf}", w!"Leanify.Types.JBPseudometricOf", []),  -- C0 + 5867
+  (((P ⟶ P ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBPseudometricUltraOf}", w!"Leanify.Types.JBPseudometricUltraOf", []),  -- C0 + 5868
+  ((P) ⟶ (SP) ⟶ .prop, w!"\\operatorname{JBWordNormDomOf}", w!"Leanify.Types.JBWordNormDomOf", [cls 4]),  -- C0 + 5869
+  ((P) ⟶ (SP) ⟶ (.real), w!"\\operatorname{JBWordNormOf}", w!"Leanify.Types.JBWordNormOf", [cls 4]),  -- C0 + 5870
+  (((P ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBAddGroupSeminormOf}", w!"Leanify.Types.JBAddGroupSeminormOf", [cls 168]),  -- C0 + 5871
+  ((.real) ⟶ ((.real ⟶ P)) ⟶ .prop, w!"\\operatorname{JBSchauderProjDomOf}", w!"Leanify.Types.JBSchauderProjDomOf", [cls 26, clsR 27]),  -- C0 + 5872
+  ((.real) ⟶ ((.real ⟶ P)) ⟶ ((P ⟶ P)), w!"\\operatorname{JBSchauderProjOf}", w!"Leanify.Types.JBSchauderProjOf", [cls 26, clsR 27]),  -- C0 + 5873
+  (((.real ⟶ P)) ⟶ .prop, w!"\\operatorname{JBSchauderConstDomOf}", w!"Leanify.Types.JBSchauderConstDomOf", [cls 26, clsR 27]),  -- C0 + 5874
+  (((.real ⟶ P)) ⟶ ((.base 1)), w!"\\operatorname{JBSchauderConstOf}", w!"Leanify.Types.JBSchauderConstOf", [cls 26, clsR 27]),  -- C0 + 5875
+  (cls 13 (cls (K0 + 433)), w!"\\operatorname{T2QuotTop}", w!"Leanify.Types.JBT2QuotTop", [cls 13]),  -- C0 + 5876
+  (cls 17 (cls (K0 + 433)), w!"\\operatorname{T2QuotT2}", w!"Leanify.Types.JBT2QuotT2", [cls 13]),  -- C0 + 5877
+  ((P) ⟶ ((cls (K0 + 433))), w!"\\operatorname{JBT2QuotMkOf}", w!"Leanify.Types.JBT2QuotMkOf", [cls 13]),  -- C0 + 5878
+  ((PQ) ⟶ .prop, w!"\\operatorname{JBT2QuotLiftDomOf}", w!"Leanify.Types.JBT2QuotLiftDomOf", [cls 13, cls 13 Q]),  -- C0 + 5879
+  ((PQ) ⟶ (((cls (K0 + 433)) ⟶ Q)), w!"\\operatorname{JBT2QuotLiftOf}", w!"Leanify.Types.JBT2QuotLiftOf", [cls 13, cls 13 Q]),  -- C0 + 5880
+  ((SP) ⟶ (SP), w!"\\operatorname{JBSymplCompOf}", w!"Leanify.Types.JBSymplCompOf", [cls 26, clsOver 41 C]),  -- C0 + 5881
+  ((SP) ⟶ .prop, w!"\\operatorname{JBStandardSubspaceOf}", w!"Leanify.Types.JBStandardSubspaceOf", [cls 26, clsOver 41 C]),  -- C0 + 5882
+  (((SP ⟶ (.base 1))) ⟶ ((SP ⟶ .prop)) ⟶ .prop, w!"\\operatorname{JBAddContentMeasureDomOf}", w!"Leanify.Types.JBAddContentMeasureDomOf", [cls 85]),  -- C0 + 5883
+  (((SP ⟶ (.base 1))) ⟶ ((SP ⟶ .prop)) ⟶ ((cls (K0 + 19))), w!"\\operatorname{JBAddContentMeasureOf}", w!"Leanify.Types.JBAddContentMeasureOf", [cls 85]),  -- C0 + 5884
+  ((P) ⟶ (.real) ⟶ (.real) ⟶ .prop, w!"\\operatorname{JBBumpDomOf}", w!"Leanify.Types.JBBumpDomOf", [cls 26, clsR 27, cls 77]),  -- C0 + 5885
+  ((P) ⟶ (.real) ⟶ (.real) ⟶ ((P ⟶ .real)), w!"\\operatorname{JBBumpOf}", w!"Leanify.Types.JBBumpOf", [cls 26, clsR 27, cls 77]),  -- C0 + 5886
+  (((P ⟶ Q ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBBumpCoveringOf}", w!"Leanify.Types.JBBumpCoveringOf", [cls 13 Q]),  -- C0 + 5887
+  (((P ⟶ Q ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBBumpPartitionDomOf}", w!"Leanify.Types.JBBumpPartitionDomOf", [cls 13 Q]),  -- C0 + 5888
+  (((P ⟶ Q ⟶ .real)) ⟶ ((P ⟶ Q ⟶ .real)), w!"\\operatorname{JBBumpPartitionOf}", w!"Leanify.Types.JBBumpPartitionOf", [cls 13 Q]),  -- C0 + 5889
+  (SP ⟶ (P ⟶ .real) ⟶ .prop, w!"\\operatorname{JBDivisorOnOf}", w!"Leanify.Types.JBDivisorOnOf", [cls 13]),  -- C0 + 5890
+  ((PQ) ⟶ (SP) ⟶ .prop, w!"\\operatorname{JBMeroDivisorDomOf}", w!"Leanify.Types.JBMeroDivisorDomOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 5891
+  ((PQ) ⟶ (SP) ⟶ ((P ⟶ .real)), w!"\\operatorname{JBMeroDivisorOf}", w!"Leanify.Types.JBMeroDivisorOf", [cls 145, cls 26 Q, clsOver 40 P Q]),  -- C0 + 5892
+  (((P ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBLogCountingDomOf}", w!"Leanify.Types.JBLogCountingDomOf", [cls 26, cls 77]),  -- C0 + 5893
+  (((P ⟶ .real)) ⟶ ((.real ⟶ .real)), w!"\\operatorname{JBLogCountingOf}", w!"Leanify.Types.JBLogCountingOf", [cls 26, cls 77]),  -- C0 + 5894
+  (P ⟶ ((P ⟶ .real) ⟶ .real) ⟶ .prop, w!"\\operatorname{JBPointDerivationOf}", w!"Leanify.Types.JBPointDerivationOf", [cls 13, cls (K0 + 218)]),  -- C0 + 5895
+  ((((P ⟶ .real) ⟶ .real)) ⟶ (PQ) ⟶ (((Q ⟶ .real) ⟶ .real)), w!"\\operatorname{JBDerivationPushOf}", w!"Leanify.Types.JBDerivationPushOf", []),  -- C0 + 5896
+  ((PQ) ⟶ .prop, w!"\\operatorname{JBSmoothMapOf}", w!"Leanify.Types.JBSmoothMapOf", [cls 26, clsR 27, cls 26 Q, clsR 27 Q]),  -- C0 + 5897
+  (((P ⟶ .real)) ⟶ .prop, w!"\\operatorname{JBSmoothRealMapOf}", w!"Leanify.Types.JBSmoothRealMapOf", [cls 26, clsR 27])]  -- C0 + 5898
+def table : List (Ty × Codes × Codes × List Ty) := table1 ++ table2 ++ table3 ++ table4 ++ table5 ++ table6 ++ table7 ++ table8 ++ table9 ++ table10 ++ table11 ++ table12 ++ table13 ++ table14 ++ table15 ++ table16 ++ table17 ++ table18 ++ table19 ++ table20 ++ table21 ++ table22 ++ table23 ++ table24 ++ table25 ++ table26 ++ table27 ++ table28 ++ table29 ++ table30 ++ table31 ++ table32 ++ table33 ++ table34 ++ table35 ++ table36 ++ table37 ++ table38 ++ table39 ++ table40 ++ table41 ++ table42 ++ table43 ++ table44 ++ table45 ++ table46 ++ table47 ++ table48 ++ table49 ++ table50 ++ table51 ++ table52 ++ table53 ++ table54 ++ table55 ++ table56 ++ table57 ++ table58 ++ table59 ++ table60 ++ table61 ++ table62
 -- «SegA: indexed» the constants of the segment over the indexed sort of the morphisms of a
 -- category, whose Lean meanings take the objects of their arguments as implicit arguments
 -- (`SegA4.indexed`)
 def indexed : List Nat := [
+  C0 + 5780,
+  C0 + 5781,
+  C0 + 5782,
+  C0 + 5783,
+  C0 + 5784,
+  C0 + 5785,
+  C0 + 5786,
+  C0 + 5790,
+  C0 + 5792,
+  C0 + 5793,
+  C0 + 5794,
+  C0 + 5797,
+  C0 + 5799,
+  C0 + 5800,
+  C0 + 5801,
+  C0 + 5802,
+  C0 + 5804,
+  C0 + 5805,
+  C0 + 5806,
+  C0 + 5810,
+  C0 + 5812,
+  C0 + 5813,
+  C0 + 5814,
+  C0 + 5815,
+  C0 + 5816,
+  C0 + 5817,
+  C0 + 5818,
   C0 + 4868,
   C0 + 4870,
   C0 + 4872,
@@ -12407,6 +12562,12 @@ def productStructures : List (Nat × Codes) := [
 -- (`opposite`, the statement that a type is one; `op`, `unop`, `hom op`, `hom unop`, `functor op`,
 -- its maps: `Doc.newOpposite`, `Elab.oppositeTerm`)
 def roles : List (Nat × Codes) := [
+  (C0 + 5787, w!"built class"),
+  (C0 + 5795, w!"built class"),
+  (C0 + 5803, w!"guard1"),
+  (C0 + 5811, w!"guard1"),
+  (C0 + 5876, w!"built class"),
+  (C0 + 5877, w!"built class"),
   (C0 + 5699, w!"built:Comma"),
   (C0 + 5700, w!"built:StructuredArrow"),
   (C0 + 5701, w!"built:CostructuredArrow"),
@@ -14023,9 +14184,9 @@ def nounsJB31 : List Noun := [
   { sing := phrase!"closed cell", plural := phrase!"closed cells", ty := SP, pred := close <| lamT (SP) (fun _ => tt) fun _ => tt,
     arg := some ([w!"of"], (cls (K0 + 350)), close <| lamT (cls (K0 + 350)) (fun _ => tt) fun K => lamT SP (fun _ => tt) fun e => app (app (lift (.constAt (C0 + 5054) [P])) K) e), needsArg := true,
     doc := "of a CW structure `K`: the image of the closed unit ball under a characteristic map: `Let $e$ be a closed cell of $K$.` (Mathlib `Topology.RelCWComplex.closedCell n i`)" },
-  { sing := phrase!"cell boundary", plural := phrase!"cell boundaries", ty := SP, pred := close <| lamT (SP) (fun _ => tt) fun _ => tt,
+  { sing := phrase!"boundary of a cell", plural := phrase!"boundaries of cells", ty := SP, pred := close <| lamT (SP) (fun _ => tt) fun _ => tt,
     arg := some ([w!"of"], (cls (K0 + 350)), close <| lamT (cls (K0 + 350)) (fun _ => tt) fun K => lamT SP (fun _ => tt) fun e => app (app (lift (.constAt (C0 + 5055) [P])) K) e), needsArg := true,
-    doc := "of a CW structure `K`: the image of the unit sphere under a characteristic map: `Let $e$ be a cell boundary of $K$.` (Mathlib `Topology.RelCWComplex.cellFrontier n i`)" },
+    doc := "of a CW structure `K`: the image of the unit sphere under a characteristic map: `Let $e$ be a boundary of a cell of $K$.` (Mathlib `Topology.RelCWComplex.cellFrontier n i`)" },
   { sing := phrase!"object of the category of sequential spaces", plural := phrase!"objects of the category of sequential spaces", ty := (.tcon (K0 + 351)), pred := close <| lamT ((.tcon (K0 + 351))) (fun _ => tt) fun _ => tt,
     doc := "a sequential space (a set with the limits of all its convergent sequences is closed), as an object of the large category of these spaces, whose morphisms are the continuous maps: `Let $X$ be an object of the category of sequential spaces.` (Mathlib `X : Sequential`)" },
   { sing := phrase!"object of the category of compactly generated spaces", plural := phrase!"objects of the category of compactly generated spaces", ty := (.tcon (K0 + 352)), pred := close <| lamT ((.tcon (K0 + 352))) (fun _ => tt) fun _ => tt,
@@ -14036,7 +14197,7 @@ def nounsJB31 : List Noun := [
     doc := "a uniform space as an object of the large category of uniform spaces, whose morphisms are the uniformly continuous maps: `Let $X$ be an object of the category of uniform spaces.` (Mathlib `X : UniformSpaceCat`)" },
   { sing := phrase!"object of the category of complete separated uniform spaces", plural := phrase!"objects of the category of complete separated uniform spaces", ty := (.tcon (K0 + 355)), pred := close <| lamT ((.tcon (K0 + 355))) (fun _ => tt) fun _ => tt,
     doc := "a complete uniform space whose topology is Hausdorff, as an object of the large category of these spaces, whose morphisms are the uniformly continuous maps: `Let $Y$ be an object of the category of complete separated uniform spaces.` (Mathlib `Y : CpltSepUniformSpace`)" },
-  { sing := phrase!"object of the category of norm-nonincreasing homomorphisms of seminormed groups", plural := phrase!"objects of the category of norm-nonincreasing homomorphisms of seminormed groups", ty := (.tcon (K0 + 356)), pred := close <| lamT ((.tcon (K0 + 356))) (fun _ => tt) fun _ => tt,
+  { sing := phrase!"object of the category of seminormed groups and norm-nonincreasing homomorphisms", plural := phrase!"objects of the category of seminormed groups and norm-nonincreasing homomorphisms", ty := (.tcon (K0 + 356)), pred := close <| lamT ((.tcon (K0 + 356))) (fun _ => tt) fun _ => tt,
     doc := "a seminormed group as an object of the large category whose morphisms are the homomorphisms `f` with `‖f(x)‖ ≤ ‖x‖` (Mathlib `V : SemiNormedGrp₁`)" },
   { sing := phrase!"subcomplex", plural := phrase!"subcomplexes", ty := SP, pred := close <| lamT (SP) (fun _ => tt) fun _ => tt,
     arg := some ([w!"of"], (cls (K0 + 350)), close <| lamT (cls (K0 + 350)) (fun _ => tt) fun K => lamT SP (fun _ => tt) fun e => app (app (lift (.constAt (C0 + 5082) [P])) K) e), needsArg := true,
@@ -14331,6 +14492,78 @@ def nounsJA41 : List Noun := [
   { sing := phrase!"divided power structure", plural := phrase!"divided power structures", ty := (.real ⟶ (P ⟶ P)), pred := close <| lamT (.real ⟶ (P ⟶ P)) (fun _ => tt) fun _ => tt,
     arg := some ([w!"on", w!"for"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (.real ⟶ (P ⟶ P)) (fun _ => tt) fun x => app (app (lift (.constAt (C0 + 5776) [P])) a) x), needsArg := true,
     doc := "on an ideal `I` of a commutative ring: maps `γ_n`, `n` a natural number, with `γ_0(x) = 1`, `γ_1(x) = x` and `γ_n(x)` in `I` for `n ≥ 1`, `γ_n(x + y) = ∑ γ_k(x) γ_{n-k}(y)`, `γ_n(ax) = a^n γ_n(x)`, `γ_m(x) γ_n(x) = (m+n choose m) γ_{m+n}(x)` and `γ_m(γ_n(x)) = (mn)!/(m! (n!)^m) γ_{mn}(x)` for `x`, `y` in `I` and `a` in the ring; only the values on `I` are used (Mathlib `DividedPowers I`): `Let $\\gamma$ be a divided power structure on $I$.`" }]
+def nounsJB41 : List Noun := [
+  { sing := phrase!"locale", plural := phrase!"locales", ty := (.tcon (K0 + 429)), pred := close <| lamT ((.tcon (K0 + 429))) (fun _ => tt) fun _ => tt,
+    doc := "a frame, as an object of the category of locales, whose morphisms from `L` to `M` are the frame homomorphisms from `M` to `L`: `Let $L$ be a locale.` (Mathlib `L : Locale`)" },
+  { sing := phrase!"object of the category of delta-generated spaces", plural := phrase!"objects of the category of delta-generated spaces", ty := (.tcon (K0 + 430)), pred := close <| lamT ((.tcon (K0 + 430))) (fun _ => tt) fun _ => tt,
+    doc := "a space in which a set is open when its preimage under every continuous map from a space `ℝ^n` is, as an object of the large category of these spaces, whose morphisms are the continuous maps: `Let $X$ be an object of the category of delta-generated spaces.` (Mathlib `X : DeltaGenerated`)" },
+  { sing := phrase!"point", plural := phrase!"points", ty := (.tcon (K0 + 431)), pred := close <| lamT ((.tcon (K0 + 431))) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"of"], (.tcon (K0 + 345)), close <| lamT (.tcon (K0 + 345)) (fun _ => tt) fun x => lamT (.tcon (K0 + 431)) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 5803) [])) p x), needsArg := true,
+    doc := "of a space with a presheaf of commutative rings: `Let $x$ be a point of $X$.` (Mathlib `x : X`)" },
+  { sing := phrase!"sheafed space of commutative rings", plural := phrase!"sheafed spaces of commutative rings", ty := (.tcon (K0 + 345)), pred := close <| lamT ((.tcon (K0 + 345))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5807) [])) x0),
+    doc := "of a space with a presheaf of commutative rings: the presheaf is a sheaf, sections that agree on the overlaps of an open cover come from exactly one section (Mathlib `X.presheaf.IsSheaf`)" },
+  { sing := phrase!"diagram of presheafed spaces of commutative rings", plural := phrase!"diagrams of presheafed spaces of commutative rings", ty := (.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345))), pred := close <| lamT ((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun _ => lamT (.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345))) (fun _ => tt) fun _ => tt), needsArg := true,
+    doc := "on a category `J` of the article: a functor from `J` to the category of spaces with a presheaf of commutative rings: `Let $F$ be a diagram of presheafed spaces of commutative rings on $J$.` (Mathlib `F : J ⥤ PresheafedSpace CommRingCat`)" },
+  { sing := phrase!"section of the structure sheaf", plural := phrase!"sections of the structure sheaf", ty := (.tcon (K0 + 432)), pred := close <| lamT ((.tcon (K0 + 432))) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"of"], (.tcon (K0 + 342)), close <| lamT (.tcon (K0 + 342)) (fun _ => tt) fun x => lamT (.tcon (K0 + 432)) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 5811) [])) p x), needsArg := true,
+    arg2 := some ([w!"over"], (.tcon (K0 + 344)), close <| lamT (.tcon (K0 + 344)) (fun _ => tt) fun U => lamT (.tcon (K0 + 432)) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 5812) [])) U p),
+    doc := "of a locally ringed space over an open subset of it: an element of its ring over the open subset: `Let $s$ be a section of the structure sheaf of $X$ over $U$.` (Mathlib `s : Γ(X, U)`)" },
+  { sing := phrase!"zero", plural := phrase!"zeros", ty := (.tcon (K0 + 343)), pred := close <| lamT ((.tcon (K0 + 343))) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"of"], (.tcon (K0 + 432)), close <| lamT (.tcon (K0 + 432)) (fun _ => tt) fun s => lamT (.tcon (K0 + 343)) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 5818) [])) s p), needsArg := true,
+    doc := "of a section `s` of a locally ringed space: a point that is not in the basic open set of `s`, so that `s` vanishes there where it is defined: `If $x$ is a zero of $s$, …` (Mathlib `x ∈ RingedSpace.zeroLocus X {s}`)" },
+  { sing := phrase!"path", plural := phrase!"paths", ty := (.real ⟶ P), pred := close <| lamT ((.real ⟶ P)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5819) [P])) x0),
+    arg := some ([w!"in"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (.real ⟶ P) (fun _ => tt) fun g => allT .real fun t => app a (app g t)), needsArg := true,
+    doc := "in a topological space: a map `γ` from the real numbers to the space, of which only the values on `[0,1]` matter, where it is continuous; it goes from `γ(0)` to `γ(1)`: `Let $\\gamma$ be a path in $X$ with $\\gamma(0)=x$ and $\\gamma(1)=y$.` (Mathlib `γ : Path x y`, with its extension `γ.extend`)" },
+  { sing := phrase!"one-form", plural := phrase!"one-forms", ty := (P ⟶ P ⟶ .real), pred := close <| lamT ((P ⟶ P ⟶ .real)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5828) [P])) x0),
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (P ⟶ P ⟶ .real) (fun _ => tt) fun _ => allT P fun x => app a x), needsArg := true,
+    doc := "on a real normed space: a map `ω` that gives for every point `x` a continuous linear functional `ω(x)`: `Let $\\omega$ be a one-form on $X$.` (Mathlib `ω : X → X →L[ℝ] ℝ`)" },
+  { sing := phrase!"formal multilinear series", plural := phrase!"formal multilinear series", ty := (.real ⟶ PQ), pred := close <| lamT ((.real ⟶ PQ)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5832) [P, Q])) x0),
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (.real ⟶ PQ) (fun _ => tt) fun _ => allT P fun x => app a x), needsArg := true,
+    arg2 := some ([w!"with", w!"values", w!"in"], SQ, close <| lamT SQ (fun _ => tt) fun a => lamT (.real ⟶ PQ) (fun _ => tt) fun _ => allT Q fun x => app a x),
+    doc := "on a real normed space `X` with values in a real normed space `Y`: a sequence of maps `p_n`, each `p_n(y) = q_n(y, …, y)` for a continuous `n`-linear map `q_n`: `Let $p$ be a formal multilinear series on $X$ with values in $Y$.` (Mathlib `q : FormalMultilinearSeries ℝ X Y`)" },
+  { sing := phrase!"defining system of seminorms", plural := phrase!"defining systems of seminorms", ty := (P ⟶ Q ⟶ .real), pred := close <| lamT ((P ⟶ Q ⟶ .real)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5837) [P, Q])) x0),
+    arg := some ([w!"of"], SQ, close <| lamT SQ (fun _ => tt) fun a => lamT (P ⟶ Q ⟶ .real) (fun _ => tt) fun _ => allT Q fun x => app a x), needsArg := true,
+    doc := "of a real vector space `X` with a topology: a family of seminorms `p_i` such that the sets `{x | p_i(x) < ε for i in F}`, for finite sets `F` of indices and `ε > 0`, are a basis of the neighborhoods of `0`, and the topology is invariant under translations: `Suppose that $p$ is a defining system of seminorms of $X$.` (Mathlib `WithSeminorms p`)" },
+  { sing := phrase!"real function of real vectors", plural := phrase!"real functions of real vectors", ty := ((P ⟶ .real) ⟶ .real), pred := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"over"], SP, close <| lamT SP (fun _ => tt) fun a => lamT ((P ⟶ .real) ⟶ .real) (fun _ => tt) fun _ => allT P fun x => app a x), needsArg := true,
+    doc := "over an index set `I`: a function from the real vectors `(x_i)` with indices in `I`, the maps from `I` to the real numbers, to the real numbers: `Let $f$ be a real function of real vectors over $I$.` (Mathlib `f : (I → ℝ) → ℝ`)" },
+  { sing := phrase!"prepartition", plural := phrase!"prepartitions", ty := (((P ⟶ .real) ⟶ .prop) ⟶ .prop), pred := close <| lamT ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"of"], ((P ⟶ .real) ⟶ .prop), close <| lamT ((P ⟶ .real) ⟶ .prop) (fun _ => tt) fun B => lamT (((P ⟶ .real) ⟶ .prop) ⟶ .prop) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 5848) [P])) B p), needsArg := true,
+    doc := "of a half-open box `B` over an index set: a finite collection of pairwise disjoint half-open boxes in `B`: `Let $\\mathcal{P}$ be a prepartition of $B$.` (Mathlib `π : BoxIntegral.Prepartition B`, with its boxes)" },
+  { sing := phrase!"partition into boxes", plural := phrase!"partitions into boxes", ty := (((P ⟶ .real) ⟶ .prop) ⟶ .prop), pred := close <| lamT ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"of"], ((P ⟶ .real) ⟶ .prop), close <| lamT ((P ⟶ .real) ⟶ .prop) (fun _ => tt) fun B => lamT (((P ⟶ .real) ⟶ .prop) ⟶ .prop) (fun _ => tt) fun p => app2 (lift (.constAt (C0 + 5849) [P])) B p), needsArg := true,
+    doc := "of a half-open box `B` over an index set: a finite collection of pairwise disjoint half-open boxes in `B` with the union `B`: `Let $\\mathcal{P}$ be a partition into boxes of $B$.` (Mathlib `BoxIntegral.Prepartition.IsPartition π`)" },
+  { sing := phrase!"vitali family", plural := phrase!"vitali families", ty := (P ⟶ (SP ⟶ .prop)), pred := close <| lamT ((P ⟶ (SP ⟶ .prop))) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"for"], (cls (K0 + 19)), close <| lamT (cls (K0 + 19)) (fun _ => tt) fun m => lamT (P ⟶ (SP ⟶ .prop)) (fun _ => tt) fun V => app2 (lift (.constAt (C0 + 5852) [P])) m V), needsArg := true,
+    doc := "for a measure `μ` on a metric space: a map that gives for every point `x` a collection `V(x)` of measurable sets with nonempty interior, some of them in every ball about `x`, such that from every fine choice of sets for the points of a set `A` one can take disjoint ones that cover almost all of `A`: `$V$ is a Vitali family for $\\mu$.` (Mathlib `VitaliFamily μ`)" },
+  { sing := phrase!"unconditional schauder basis", plural := phrase!"unconditional schauder bases", ty := PQ, pred := close <| lamT (PQ) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5858) [P, Q])) x0),
+    arg := some ([w!"of"], SQ, close <| lamT SQ (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun _ => allT Q fun x => app a x), needsArg := true,
+    doc := "of a real normed space `X`, as a map `b` from an index set: every `x` in `X` is in exactly one way a sum `∑ a_i b(i)` that converges unconditionally, and the coefficients are continuous: `Suppose that $b$ is an unconditional Schauder basis of $X$.` (Mathlib `UnconditionalSchauderBasis I ℝ X`)" },
+  { sing := phrase!"additive content", plural := phrase!"additive contents", ty := (SP ⟶ (.base 1)), pred := close <| lamT ((SP ⟶ (.base 1))) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"on"], (SP ⟶ .prop), close <| lamT (SP ⟶ .prop) (fun _ => tt) fun c => lamT (SP ⟶ (.base 1)) (fun _ => tt) fun m => app2 (lift (.constAt (C0 + 5864) [P])) c m), needsArg := true,
+    doc := "on a collection `C` of subsets of a set: a map `m` from the subsets to `[0,∞]`, of which only the values on `C` matter, with `m(∅) = 0` and `m(A) = m(A_1) + … + m(A_n)` when `A` and the pairwise disjoint sets `A_i` with the union `A` are in `C` (Mathlib `MeasureTheory.AddContent ℝ≥0∞ C`)" },
+  { sing := phrase!"dynkin system", plural := phrase!"dynkin systems", ty := (SP ⟶ .prop), pred := close <| lamT ((SP ⟶ .prop)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5866) [P])) x0),
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (SP ⟶ .prop) (fun _ => tt) fun _ => allT P fun x => app a x), needsArg := true,
+    doc := "on a set `X`: a collection of subsets that contains `∅` and is closed under complements and under countable unions of pairwise disjoint members: `Let $\\\\mathcal{D}$ be a Dynkin system on $X$.` (Mathlib `MeasurableSpace.DynkinSystem X`)" },
+  { sing := phrase!"pseudometric", plural := phrase!"pseudometrics", ty := (P ⟶ P ⟶ .real), pred := close <| lamT ((P ⟶ P ⟶ .real)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5867) [P])) x0),
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (P ⟶ P ⟶ .real) (fun _ => tt) fun _ => allT P fun x => app a x), needsArg := true,
+    doc := "on a set `X`: a map `d` of two points with real values, `d(x,x) = 0`, `d(x,y) = d(y,x)` and `d(x,z) ≤ d(x,y) + d(y,z)` (Mathlib `PseudoMetric X ℝ`)" },
+  { sing := phrase!"additive group seminorm", plural := phrase!"additive group seminorms", ty := (P ⟶ .real), pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5871) [P])) x0),
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun a => lamT (P ⟶ .real) (fun _ => tt) fun _ => allT P fun x => app a x), needsArg := true,
+    doc := "on a group `G`, written additively: a map `f` from `G` to the real numbers with `f(0) = 0`, `f(x + y) ≤ f(x) + f(y)` and `f(-x) = f(x)` (Mathlib `AddGroupSeminorm G`)" },
+  { sing := phrase!"standard subspace", plural := phrase!"standard subspaces", ty := SP, pred := close <| lamT (SP) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5882) [P])) x0),
+    arg := some ([w!"of"], SP, subOf), needsArg := true,
+    doc := "of a complex inner product space `H`: a closed real subspace `S` with `S ∩ iS = 0` such that `S + iS` is dense (Mathlib `StandardSubspace H`)" },
+  { sing := phrase!"bump covering", plural := phrase!"bump coverings", ty := (P ⟶ Q ⟶ .real), pred := close <| lamT ((P ⟶ Q ⟶ .real)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5887) [P, Q])) x0),
+    arg := some ([w!"of"], SQ, close <| lamT SQ (fun _ => tt) fun a => lamT (P ⟶ Q ⟶ .real) (fun _ => tt) fun _ => allT Q fun x => app a x), needsArg := true,
+    doc := "of a topological space `X`: a family of continuous maps `f_i : X → [0,1]` whose supports are locally finite such that every point has a neighborhood on which some `f_i` is `1`: `Let $(f_i)_{i\\\\in I}$ be a bump covering of $X$.` (Mathlib `BumpCovering ι X`)" },
+  { sing := phrase!"divisor", plural := phrase!"divisors", ty := (P ⟶ .real), pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"on"], SP, close <| lamT SP (fun _ => tt) fun U => lamT (P ⟶ .real) (fun _ => tt) fun D => app2 (lift (.constAt (C0 + 5890) [P])) U D), needsArg := true,
+    doc := "on a subset `U` of a topological space: a function `D` with integer values that is `0` outside `U` and whose support is locally finite at every point of `U`: `Let $D$ be a divisor on $U$.` (Mathlib `D : Function.locallyFinsuppWithin U ℤ`)" },
+  { sing := phrase!"point derivation", plural := phrase!"point derivations", ty := ((P ⟶ .real) ⟶ .real), pred := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun _ => tt,
+    arg := some ([w!"at"], P, close <| lamT P (fun _ => tt) fun x => lamT ((P ⟶ .real) ⟶ .real) (fun _ => tt) fun D => app2 (lift (.constAt (C0 + 5895) [P])) x D), needsArg := true,
+    doc := "at a point `x` of a manifold with corners, as a map `D` from the real functions on the manifold to the real numbers: on the smooth functions it is linear with `D(fg) = f(x)D(g) + g(x)D(f)`; nothing is said of its values at other functions: `Let $D$ be a point derivation at $x$.` (Mathlib `PointDerivation I x`)" }]
 -- «SegA: nouns»
 def nouns : List Noun := [
   { sing := phrase!"van kampen colimit", plural := phrase!"van kampen colimits", ty := Q, pred := close <| lamT (Q) (fun _ => tt) fun _l => tt,
@@ -14473,7 +14706,7 @@ def nouns : List Noun := [
   elemNoun phrase!"commutative ring object" phrase!"commutative ring objects" (fun x => k1 (C0 + 36) x) "of a braided cartesian monoidal category: a ring object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommRingObj X)`)",
   elemNoun phrase!"commutative group object" phrase!"commutative group objects" (fun x => k1 (C0 + 37) x) "of a braided cartesian monoidal category: a group object with commutative multiplication: some such structure on the object exists (Mathlib `Nonempty (CategoryTheory.CommGrpObj X)`)",
   elemNoun phrase!"connecting root" phrase!"connecting roots" (fun x => k1 (C0 + 1) x) "of a quiver: a vertex with a path to every vertex (Mathlib `Quiver.RootedConnected`)"
-] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21 ++ nounsKT21 ++ nounsOP11 ++ nounsHC11 ++ nounsVD11 ++ nounsVA11 ++ nounsQA11 ++ nounsQC11 ++ nounsQT11 ++ nounsJD11 ++ nounsJB11 ++ nounsJA11 ++ nounsJC11 ++ nounsJE11 ++ nounsJF11 ++ nounsJA21 ++ nounsJB21 ++ nounsJC21 ++ nounsJD21 ++ nounsJE21 ++ nounsJF21 ++ nounsJB31 ++ nounsJF31 ++ nounsJC31 ++ nounsJD31 ++ nounsJE31 ++ nounsJA31 ++ nounsRD11 ++ nounsJA41
+] ++ nounsT21 ++ nounsZ1 ++ nounsS1 ++ nounsY3 ++ nounsZ51 ++ nounsWZ11 ++ nounsVZ11 ++ nounsOZ11 ++ nounsWZ21 ++ nounsWZ31 ++ nounsKN11 ++ nounsKN21 ++ nounsWZ41 ++ nounsLZ11 ++ nounsLZ21 ++ nounsLZ2b1 ++ nounsKS11 ++ nounsKS21 ++ nounsKS31 ++ nounsVY21 ++ nounsKT21 ++ nounsOP11 ++ nounsHC11 ++ nounsVD11 ++ nounsVA11 ++ nounsQA11 ++ nounsQC11 ++ nounsQT11 ++ nounsJD11 ++ nounsJB11 ++ nounsJA11 ++ nounsJC11 ++ nounsJE11 ++ nounsJF11 ++ nounsJA21 ++ nounsJB21 ++ nounsJC21 ++ nounsJD21 ++ nounsJE21 ++ nounsJF21 ++ nounsJB31 ++ nounsJF31 ++ nounsJC31 ++ nounsJD31 ++ nounsJE31 ++ nounsJA31 ++ nounsRD11 ++ nounsJA41 ++ nounsJB41
 def modsZ1 : List Modifier := [
   { phrase := phrase!"proper", prenominal := true, ty := (SP ⟶ .prop),
     pred := close <| lamT (SP ⟶ .prop) (fun _ => tt) (k1 (C0 + 752)),
@@ -17940,6 +18173,61 @@ def modsJA41 : List Modifier := [
   { phrase := phrase!"compatible with the divided powers $v$ on $v$ and $v$ on $v$", prenominal := false, ty := PQ,
     pred := close <| lamT (.real ⟶ (P ⟶ P)) (fun _ => tt) fun x0 => lamT SP (fun _ => tt) fun x1 => lamT (.real ⟶ (Q ⟶ Q)) (fun _ => tt) fun x2 => lamT SQ (fun _ => tt) fun x3 => lamT PQ (fun _ => tt) fun x4 => app (app (app (app (app (lift (.constAt (C0 + 5778) [P, Q])) x0) x1) x2) x3) x4,
     doc := "of a map `f` of commutative rings and divided power structures `γ` on an ideal `I` of the first and `δ` on an ideal `K` of the second: a ring homomorphism with `f(I) ⊆ K` and `δ_n(f(x)) = f(γ_n(x))` for all `x` in `I` (Mathlib `DividedPowers.IsDPMorphism`)" }]
+def modsJB41 : List Modifier := [
+  { phrase := phrase!"agreeing with $v$ in a neighborhood of $v$", prenominal := false, ty := (.tcon (K0 + 432)),
+    pred := close <| lamT ((.tcon (K0 + 432))) (fun _ => tt) fun x0 => lamT ((.tcon (K0 + 343))) (fun _ => tt) fun x1 => lamT ((.tcon (K0 + 432))) (fun _ => tt) fun x2 => (app (app (app (lift (.constAt (C0 + 5813) [])) x0) x1) x2),
+    doc := "of two sections `s` and `t` of a locally ringed space and a point `x`: both are defined at `x` and have the same germ at `x`, so that they agree on an open set that contains `x` (Mathlib `X.presheaf.germ U x hx s`)" },
+  { phrase := phrase!"contained in $v$", prenominal := false, ty := (.tcon (K0 + 343)),
+    pred := close <| lamT ((.tcon (K0 + 344))) (fun _ => tt) fun x0 => lamT ((.tcon (K0 + 343))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5814) [])) x0) x1),
+    doc := "of a point of a locally ringed space and an open subset `U` of the same space: it lies in `U` (Mathlib `x ∈ U`)" },
+  { phrase := phrase!"invertible", prenominal := false, ty := (.tcon (K0 + 432)),
+    pred := close <| lamT ((.tcon (K0 + 432))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5816) [])) x0),
+    doc := "of a section `s` of a locally ringed space `X` over an open subset `U`: it has an inverse in the ring of the sections over `U` (Mathlib `IsUnit s`)" },
+  { phrase := phrase!"nilpotent", prenominal := false, ty := (.tcon (K0 + 432)),
+    pred := close <| lamT ((.tcon (K0 + 432))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5817) [])) x0),
+    doc := "of a section `s` of a locally ringed space `X` over an open subset `U`: a power of it is `0` (Mathlib `IsNilpotent s`)" },
+  { phrase := phrase!"path-homotopic to $v$", prenominal := false, ty := (.real ⟶ P),
+    pred := close <| lamT ((.real ⟶ P)) (fun _ => tt) fun x0 => lamT ((.real ⟶ P)) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5825) [P])) x0) x1),
+    doc := "of two paths from `x` to `y`: there is a continuous family of paths from `x` to `y` that joins them, the ends are fixed (Mathlib `Path.Homotopic γ δ`)" },
+  { phrase := phrase!"integrable along the path $v$", prenominal := false, ty := (P ⟶ P ⟶ .real),
+    pred := close <| lamT ((.real ⟶ P)) (fun _ => tt) fun x0 => lamT ((P ⟶ P ⟶ .real)) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5829) [P])) x0) x1),
+    doc := "of a one-form `ω` on a real normed space: the function `t ↦ ω(γ(t))(γ'(t))` is integrable on `[0,1]` (Mathlib `CurveIntegrable ω γ`)" },
+  { phrase := phrase!"represented by the series $v$ at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT ((.real ⟶ PQ)) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => lamT (PQ) (fun _ => tt) fun x2 => (app (app (app (lift (.constAt (C0 + 5833) [P, Q])) x0) x1) x2),
+    doc := "of a map `f` between real normed spaces, a formal multilinear series `p` and a point `x`: `f(x + y) = ∑ p_n(y)` for every `y` in a ball about `0` in which the series converges (Mathlib `HasFPowerSeriesAt f p x`)" },
+  { phrase := phrase!"represented by the series $v$ on the ball of radius $v$ about $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT ((.real ⟶ PQ)) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => lamT (P) (fun _ => tt) fun x2 => lamT (PQ) (fun _ => tt) fun x3 => (app (app (app (app (lift (.constAt (C0 + 5834) [P, Q])) x0) x1) x2) x3),
+    doc := "of a map `f` between real normed spaces, a formal multilinear series `p` and a point `x`: `r > 0` is at most the radius of convergence of `p` and `f(x + y) = ∑ p_n(y)` for every `y` with `‖y‖ < r` (Mathlib `HasFPowerSeriesOnBall f p x r`)" },
+  { phrase := phrase!"represented by the series $v$ within $v$ at $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT ((.real ⟶ PQ)) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => lamT (P) (fun _ => tt) fun x2 => lamT (PQ) (fun _ => tt) fun x3 => (app (app (app (app (lift (.constAt (C0 + 5835) [P, Q])) x0) x1) x2) x3),
+    doc := "of a map `f` between real normed spaces, a formal multilinear series `p` and a point `x`: `f(x + y) = ∑ p_n(y)` for every `y` in a ball about `0` with `x + y` in `s` or `y = 0` (Mathlib `HasFPowerSeriesWithinAt f p s x`)" },
+  { phrase := phrase!"represented by the series $v$ within $v$ on the ball of radius $v$ about $v$", prenominal := false, ty := PQ,
+    pred := close <| lamT ((.real ⟶ PQ)) (fun _ => tt) fun x0 => lamT (SP) (fun _ => tt) fun x1 => lamT (.real) (fun _ => tt) fun x2 => lamT (P) (fun _ => tt) fun x3 => lamT (PQ) (fun _ => tt) fun x4 => (app (app (app (app (app (lift (.constAt (C0 + 5836) [P, Q])) x0) x1) x2) x3) x4),
+    doc := "of a map `f` between real normed spaces, a formal multilinear series `p` and a point `x`: `r > 0` is at most the radius of convergence of `p` and `f(x + y) = ∑ p_n(y)` for every `y` with `‖y‖ < r` and `x + y` in `s` or `y = 0` (Mathlib `HasFPowerSeriesWithinOnBall f p s x r`)" },
+  { phrase := phrase!"riemann-integrable over the box $v$", prenominal := false, ty := ((P ⟶ .real) ⟶ .real),
+    pred := close <| lamT (((P ⟶ .real) ⟶ .prop)) (fun _ => tt) fun x0 => lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5838) [P])) x0) x1),
+    doc := "of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the sums `∑ f(x_J) vol(J)` have a limit, where the tagged partitions of `B` into boxes have their tags in the closed boxes, and one number `δ > 0` bounds the size of all boxes of a partition (Mathlib `BoxIntegral.Integrable B BoxIntegral.IntegrationParams.Riemann f volume`)" },
+  { phrase := phrase!"mcshane-integrable over the box $v$", prenominal := false, ty := ((P ⟶ .real) ⟶ .real),
+    pred := close <| lamT (((P ⟶ .real) ⟶ .prop)) (fun _ => tt) fun x0 => lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5841) [P])) x0) x1),
+    doc := "of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the sums `∑ f(x_J) vol(J)` have a limit, where the tagged partitions of `B` into boxes have any tags in the closed box of `B`, and a function `δ > 0` of the tag bounds the size of a box (Mathlib `BoxIntegral.Integrable B BoxIntegral.IntegrationParams.McShane f volume`)" },
+  { phrase := phrase!"henstock-integrable over the box $v$", prenominal := false, ty := ((P ⟶ .real) ⟶ .real),
+    pred := close <| lamT (((P ⟶ .real) ⟶ .prop)) (fun _ => tt) fun x0 => lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5844) [P])) x0) x1),
+    doc := "of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the sums `∑ f(x_J) vol(J)` have a limit, where the tagged partitions of `B` into boxes have their tags in the closed boxes, and a function `δ > 0` of the tag bounds the size of a box (Mathlib `BoxIntegral.Integrable B BoxIntegral.IntegrationParams.Henstock f volume`)" },
+  { phrase := phrase!"outer regular on compact sets", prenominal := false, ty := (SP ⟶ (.base 1)),
+    pred := close <| lamT ((SP ⟶ (.base 1))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5861) [P])) x0),
+    doc := "of a content `λ`: `λ(K) = inf λ(K')` for every compact set `K`, over the compact sets `K'` whose interior contains `K` (Mathlib `MeasureTheory.Content.ContentRegular`)" },
+  { phrase := phrase!"sigma-subadditive on $v$", prenominal := false, ty := (SP ⟶ (.base 1)),
+    pred := close <| lamT ((SP ⟶ .prop)) (fun _ => tt) fun x0 => lamT ((SP ⟶ (.base 1))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5865) [P])) x0) x1),
+    doc := "of an additive content `m` on a collection `C`: `m(A) ≤ ∑ m(A_n)` when `A` and the sets `A_0, A_1, …` with the union `A` are in `C` (Mathlib `MeasureTheory.AddContent.IsSigmaSubadditive`)" },
+  { phrase := phrase!"nonarchimedean", prenominal := false, ty := (P ⟶ P ⟶ .real),
+    pred := close <| lamT ((P ⟶ P ⟶ .real)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5868) [P])) x0),
+    doc := "of a pseudometric `d` on a set: `d(x,z) ≤ max(d(x,y), d(y,z))` (Mathlib `PseudoMetric.IsUltra d`)" },
+  { phrase := phrase!"smooth", prenominal := true, ty := PQ,
+    pred := close <| lamT (PQ) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5897) [P, Q])) x0),
+    doc := "of a map `f` between real normed spaces: it has continuous derivatives of every order (Mathlib `ContDiff ℝ ∞ f`)" },
+  { phrase := phrase!"smooth", prenominal := true, ty := (P ⟶ .real),
+    pred := close <| lamT ((P ⟶ .real)) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5898) [P])) x0),
+    doc := "of a real function `f` on a real normed space: it has continuous derivatives of every order (Mathlib `ContDiff ℝ ∞ f`)" }]
 -- «SegA: modifiers»
 def mods : List Modifier := [
   { phrase := phrase!"exact in degree $v$", prenominal := false, ty := cls (K0 + 151),
@@ -19104,7 +19392,7 @@ def mods : List Modifier := [
   { phrase := phrase!"point-separating", prenominal := true, ty := (PQ ⟶ .prop),
     pred := close <| lamT (PQ ⟶ .prop) (fun _ => tt) (kk1 (C0 + 131)),
     doc := "of a set of maps: two different points have different values under one of its maps (Mathlib `Set.SeparatesPoints`)" }
-] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21 ++ modsOP11 ++ modsHC11 ++ modsHD21 ++ modsHD31 ++ modsFM11 ++ modsVD11 ++ modsVA11 ++ modsQA11 ++ modsQC11 ++ modsQT11 ++ modsJD11 ++ modsJB11 ++ modsJA11 ++ modsJC11 ++ modsJE11 ++ modsJF11 ++ modsJA21 ++ modsJB21 ++ modsJC21 ++ modsJD21 ++ modsJE21 ++ modsJF21 ++ modsJB31 ++ modsJF31 ++ modsJC31 ++ modsJD31 ++ modsJE31 ++ modsJA31 ++ modsJA41
+] ++ modsT31 ++ modsZ1 ++ modsZ2 ++ modsZ21 ++ modsZ31 ++ modsT1 ++ modsS1 ++ modsZ41 ++ modsY3 ++ modsZ51 ++ modsWZ11 ++ modsVZ11 ++ modsOZ11 ++ modsQN11 ++ modsZ61 ++ modsY4 ++ modsQN21 ++ modsQN31 ++ modsOZ21 ++ modsWZ21 ++ modsWZ31 ++ modsVZ21 ++ modsVZ31 ++ modsKN11 ++ modsKN21 ++ modsMN21 ++ modsMN31 ++ modsVZ41 ++ modsWZ41 ++ modsQB11 ++ modsQB21 ++ modsLZ11 ++ modsLZ21 ++ modsLZ2b1 ++ modsKS11 ++ modsKS21 ++ modsKS31 ++ modsKT11 ++ modsOY11 ++ modsOX11 ++ modsVY11 ++ modsVY21 ++ modsRE1 ++ modsMP11 ++ modsMP21 ++ modsKT21 ++ modsOP11 ++ modsHC11 ++ modsHD21 ++ modsHD31 ++ modsFM11 ++ modsVD11 ++ modsVA11 ++ modsQA11 ++ modsQC11 ++ modsQT11 ++ modsJD11 ++ modsJB11 ++ modsJA11 ++ modsJC11 ++ modsJE11 ++ modsJF11 ++ modsJA21 ++ modsJB21 ++ modsJC21 ++ modsJD21 ++ modsJE21 ++ modsJF21 ++ modsJB31 ++ modsJF31 ++ modsJC31 ++ modsJD31 ++ modsJE31 ++ modsJA31 ++ modsJA41 ++ modsJB41
 def notionsZ1 : List Notion := [
   { name := phrase!"image filter of $v$ under $v$", ty := (SP ⟶ .prop) ⟶ PQ ⟶ (SQ ⟶ .prop), value := close <| lamT (SP ⟶ .prop) (fun _ => tt) fun a => lamT PQ (fun _ => tt) fun f => app2 (kk (C0 + 760)) f a,
     doc := "of a filter `F` on `X` under a map `f` from `X` to `Y`: the filter of the subsets of `Y` whose preimage is a member of `F` (Mathlib `Filter.map f F`; of a set of subsets that is no filter, the filter of all subsets)" },
@@ -24115,13 +24403,13 @@ def notionsJB31 : List Notion := [
     doc := "of a morphism `f : X → Y` of topological spaces: the morphism of their Stone-Čech compactifications that extends `f` (Mathlib `topToCompHaus.map f`)" },
   { name := phrase!"stone-cech compactification of the discrete set $v$", ty := (SP) ⟶ ((.tcon (K0 + 336))), value := close <| lamT (SP) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4889) [P])) x0),
     doc := "of a set `X` of the article, named as the whole set of its elements: the Stone-Čech compactification of `X` with the discrete topology, as an object of the category of extremally disconnected spaces (Mathlib `typeToStonean.obj X`)" },
-  { name := phrase!"canonical extremally disconnected cover of $v$", ty := ((.tcon (K0 + 333))) ⟶ ((.tcon (K0 + 336))), value := close <| lamT ((.tcon (K0 + 333))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4890) [])) x0),
+  { name := phrase!"extremally disconnected cover of $v$", ty := ((.tcon (K0 + 333))) ⟶ ((.tcon (K0 + 336))), value := close <| lamT ((.tcon (K0 + 333))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4890) [])) x0),
     doc := "of an object `X` of the category of compact Hausdorff spaces: the Stone-Čech compactification of the set `X` with the discrete topology, which maps onto `X` (Mathlib `CompHaus.presentation X`)" },
-  { name := phrase!"covering map of the canonical extremally disconnected cover of $v$", ty := ((.tcon (K0 + 333))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))), value := close <| lamT ((.tcon (K0 + 333))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4891) [])) x0),
+  { name := phrase!"canonical morphism to $v$ from its extremally disconnected cover", ty := ((.tcon (K0 + 333))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))), value := close <| lamT ((.tcon (K0 + 333))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4891) [])) x0),
     doc := "of an object `X` of the category of compact Hausdorff spaces: the morphism from its canonical extremally disconnected cover to `X` that extends the identity of the set `X` (Mathlib `CompHaus.presentation.π X`)" },
-  { name := phrase!"canonical extremally disconnected cover of $v$", ty := ((.tcon (K0 + 334))) ⟶ ((.tcon (K0 + 336))), value := close <| lamT ((.tcon (K0 + 334))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4892) [])) x0),
+  { name := phrase!"extremally disconnected cover of $v$", ty := ((.tcon (K0 + 334))) ⟶ ((.tcon (K0 + 336))), value := close <| lamT ((.tcon (K0 + 334))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4892) [])) x0),
     doc := "of an object `X` of the category of profinite spaces: the Stone-Čech compactification of the set `X` with the discrete topology, which maps onto `X` (Mathlib `Profinite.presentation X`)" },
-  { name := phrase!"covering map of the canonical extremally disconnected cover of $v$", ty := ((.tcon (K0 + 334))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))), value := close <| lamT ((.tcon (K0 + 334))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4893) [])) x0),
+  { name := phrase!"canonical morphism to $v$ from its extremally disconnected cover", ty := ((.tcon (K0 + 334))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))), value := close <| lamT ((.tcon (K0 + 334))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4893) [])) x0),
     doc := "of an object `X` of the category of profinite spaces: the morphism from its canonical extremally disconnected cover to `X` that extends the identity of the set `X` (Mathlib `Profinite.presentation.π X`)" },
   { name := phrase!"discrete profinite space on the finite set $v$", ty := (SP) ⟶ ((.tcon (K0 + 334))), value := close <| lamT (SP) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4906) [P])) x0),
     doc := "of a finite set `X` of the article, named as the whole set of its elements: `X` with the discrete topology, as a profinite space (Mathlib `FintypeCat.toProfinite.obj X`)" },
@@ -24238,9 +24526,9 @@ def notionsJB32 : List Notion := [
     doc := "of an object `X` of the category of topological spaces: the pair `(X, ∅)` (Mathlib `TopPair.ofTopCat X`)" },
   { name := phrase!"topological pair of $v$ and itself", ty := ((.tcon (K0 + 167))) ⟶ ((.tcon (K0 + 341))), value := close <| lamT ((.tcon (K0 + 167))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4984) [])) x0),
     doc := "of an object `X` of the category of topological spaces: the pair `(X, X)` (Mathlib `TopPair.diag.obj X`)" },
-  { name := phrase!"topological pair of the whole space and its subset $v$", ty := (SP) ⟶ ((.tcon (K0 + 341))), value := close <| lamT (SP) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4985) [P])) x0),
+  { name := phrase!"topological pair given by the subset $v$", ty := (SP) ⟶ ((.tcon (K0 + 341))), value := close <| lamT (SP) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4985) [P])) x0),
     doc := "of a subset `A` of a topological space `X` of the article: the pair `(X, A)` (Mathlib `TopPair.ofSubset A`)" },
-  { name := phrase!"canonical morphism to $v$ from the pair of its first space and the empty space", ty := ((.tcon (K0 + 341))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 341)))), value := close <| lamT ((.tcon (K0 + 341))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4986) [])) x0),
+  { name := phrase!"canonical morphism of the first space into $v$", ty := ((.tcon (K0 + 341))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 341)))), value := close <| lamT ((.tcon (K0 + 341))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4986) [])) x0),
     doc := "of a topological pair `(X, A)`: the morphism `(X, ∅) → (X, A)` that is the identity of `X` (Mathlib `TopPair.j X`)" },
   { name := phrase!"underlying topological space of $v$", ty := ((.tcon (K0 + 342))) ⟶ ((.tcon (K0 + 167))), value := close <| lamT ((.tcon (K0 + 342))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 4989) [])) x0),
     doc := "of a locally ringed space `X`: its topological space, as an object of the category of topological spaces (Mathlib `X.toTopCat`)" },
@@ -24266,7 +24554,7 @@ def notionsJB32 : List Notion := [
     doc := "of two morphisms `f, g : X → Y` of locally ringed spaces: the quotient of `Y` by `f(x) ∼ g(x)` with the sections `s` with `f^*s = g^*s` (Mathlib `LocallyRingedSpace.coequalizer f g`)" },
   { name := phrase!"projection onto the coequalizer of $v$ and $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5001) [])) x0) x1),
     doc := "of two morphisms `f, g : X → Y` of locally ringed spaces: the morphism from `Y` onto their coequalizer (Mathlib `(coequalizerCofork f g).π`)" },
-  { name := phrase!"image point of $v$ under $v$", ty := ((.tcon (K0 + 343))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))) ⟶ ((.tcon (K0 + 343))), value := close <| lamT ((.tcon (K0 + 343))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5003) [])) x0) x1),
+  { name := phrase!"image of the point $v$ under $v$", ty := ((.tcon (K0 + 343))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))) ⟶ ((.tcon (K0 + 343))), value := close <| lamT ((.tcon (K0 + 343))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 342)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5003) [])) x0) x1),
     doc := "of a point `x` of a locally ringed space `X` and a morphism `f : X → Y`: the point `f(x)` of `Y` (Mathlib `f.base x`)" },
   { name := phrase!"stalk at $v$", ty := ((.tcon (K0 + 343))) ⟶ ((.tcon (K0 + 165))), value := close <| lamT ((.tcon (K0 + 343))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5004) [])) x0),
     doc := "of a point `x` of a locally ringed space `X`: the local ring of `X` at `x`, as an object of the category of commutative rings (Mathlib `X.presheaf.stalk x`)" },
@@ -24324,7 +24612,7 @@ def notionsJB32 : List Notion := [
     doc := "of a real number `r`: the class of the constant sequence `r` (Mathlib `(r : ℝ*)`)" },
   { name := phrase!"hyperreal number of the sequence $v$", ty := (.real ⟶ .real) ⟶ ((.tcon (K0 + 348))), value := close <| lamT (.real ⟶ .real) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5040) [])) x0),
     doc := "of a sequence `a` of real numbers: its class for the ultrafilter (Mathlib `Hyperreal.ofSeq a`)" },
-  { name := phrase!"hyperreal number of the sequence of natural numbers", ty := (.tcon (K0 + 348)), value := .constAt (C0 + 5041) [],
+  { name := phrase!"class of the sequence of natural numbers in the hyperreal numbers", ty := (.tcon (K0 + 348)), value := .constAt (C0 + 5041) [],
     doc := "the class `ω` of the sequence `0, 1, 2, …` (Mathlib `Hyperreal.omega`); its inverse `ε` is `Hyperreal.epsilon`" },
   { name := phrase!"standard part of $v$", ty := ((.tcon (K0 + 348))) ⟶ (.real), value := close <| lamT ((.tcon (K0 + 348))) (fun x0 => (app (lift (.constAt (C0 + 5044) [])) x0)) fun x0 => (app (lift (.constAt (C0 + 5045) [])) x0), doms := [dom1 ((.tcon (K0 + 348))) (fun x0 => (app (lift (.constAt (C0 + 5044) [])) x0))],
     doc := "of a finite hyperreal number `x`: the only real number `r` with `x - r` infinitesimal (Mathlib `ArchimedeanClass.stdPart x`); defined where `|x|` is less than some real number" },
@@ -25049,6 +25337,117 @@ def notionsJA41 : List Notion := [
     doc := "of a grading `(A_n)` of a commutative ring by the natural numbers: the ideal of the elements whose component of degree `0` is `0`, the sum of the `A_n` with `n ≥ 1` (Mathlib `HomogeneousIdeal.irrelevant`)" },
   { name := phrase!"homogeneous core of $v$ with respect to the grading $v$", ty := SP ⟶ (.real ⟶ SP) ⟶ SP, doms := [none, dom2 (.real ⟶ SP) fun x0 x1 => app (app (lift (.constAt (C0 + 5771) [P])) x0) x1], value := close <| lamT SP (fun _ => tt) fun x0 => lamT (.real ⟶ SP) (fun x1 => app (app (lift (.constAt (C0 + 5771) [P])) x0) x1) fun x1 => app (app (lift (.constAt (C0 + 5773) [P])) x0) x1,
     doc := "of an ideal `I` and a grading `(A_n)` of a commutative ring by the natural numbers: the ideal generated by the homogeneous elements of `I`, the largest homogeneous ideal in it (Mathlib `Ideal.homogeneousCore`)" }]
+def notionsJB41 : List Notion := [
+  { name := phrase!"limit of the finite quotients of $v$", ty := ((.tcon (K0 + 334))) ⟶ ((.tcon (K0 + 334))), value := close <| lamT ((.tcon (K0 + 334))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5779) [])) x0),
+    doc := "of an object `S` of the category of profinite spaces: the limit of the quotients of `S` by its partitions into finitely many open sets (Mathlib `(Profinite.limitCone S.diagram).pt`)" },
+  { name := phrase!"canonical morphism of $v$ to the limit of its finite quotients", ty := ((.tcon (K0 + 334))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))), value := close <| lamT ((.tcon (K0 + 334))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5780) [])) x0),
+    doc := "of an object `S` of the category of profinite spaces: the morphism that sends a point to the family of its classes (Mathlib `(Profinite.isoAsLimitConeLift S).hom`)" },
+  { name := phrase!"fiber product of $v$ and $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tcon (K0 + 333))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5781) [])) x0) x1),
+    doc := "of two morphisms `f : X → Z` and `g : Y → Z` of compact Hausdorff spaces: the space of the pairs `(x, y)` with `f(x) = g(y)` (Mathlib `CompHausLike.pullback f g`)" },
+  { name := phrase!"first projection of the fiber product of $v$ and $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5782) [])) x0) x1),
+    doc := "of two morphisms `f : X → Z` and `g : Y → Z` of compact Hausdorff spaces: the morphism from their fiber product to `X` (Mathlib `CompHausLike.pullback.fst f g`)" },
+  { name := phrase!"second projection of the fiber product of $v$ and $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 333)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5783) [])) x0) x1),
+    doc := "of two morphisms `f : X → Z` and `g : Y → Z` of compact Hausdorff spaces: the morphism from their fiber product to `Y` (Mathlib `CompHausLike.pullback.snd f g`)" },
+  { name := phrase!"fiber product of $v$ and $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tcon (K0 + 334))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5784) [])) x0) x1),
+    doc := "of two morphisms `f : X → Z` and `g : Y → Z` of profinite spaces: the space of the pairs `(x, y)` with `f(x) = g(y)` (Mathlib `CompHausLike.pullback f g`)" },
+  { name := phrase!"first projection of the fiber product of $v$ and $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5785) [])) x0) x1),
+    doc := "of two morphisms `f : X → Z` and `g : Y → Z` of profinite spaces: the morphism from their fiber product to `X` (Mathlib `CompHausLike.pullback.fst f g`)" },
+  { name := phrase!"second projection of the fiber product of $v$ and $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 334)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5786) [])) x0) x1),
+    doc := "of two morphisms `f : X → Z` and `g : Y → Z` of profinite spaces: the morphism from their fiber product to `Y` (Mathlib `CompHausLike.pullback.snd f g`)" },
+  { name := phrase!"locale of the frame $v$", ty := (SP) ⟶ ((.tcon (K0 + 429))), value := close <| lamT (SP) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5788) [P])) x0),
+    doc := "of a frame, named as the whole set of its elements: the frame as a locale (Mathlib `Locale.of F`)" },
+  { name := phrase!"locale of open sets of $v$", ty := ((.tcon (K0 + 167))) ⟶ ((.tcon (K0 + 429))), value := close <| lamT ((.tcon (K0 + 167))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5789) [])) x0),
+    doc := "of an object `X` of the category of topological spaces: the frame of its open sets, as a locale (Mathlib `topToLocale.obj X`)" },
+  { name := phrase!"morphism of locales of open sets induced by $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 429)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5790) [])) x0),
+    doc := "of a morphism `f : X → Y` of topological spaces: the morphism of locales that is the preimage under `f` on the open sets (Mathlib `topToLocale.map f`)" },
+  { name := phrase!"space of points of $v$", ty := ((.tcon (K0 + 429))) ⟶ ((.tcon (K0 + 167))), value := close <| lamT ((.tcon (K0 + 429))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5791) [])) x0),
+    doc := "of a locale `L`: the space of the frame homomorphisms from `L` to the truth values, with the open sets `{x | x(u)}` for `u` in `L` (Mathlib `Locale.pt.obj L`)" },
+  { name := phrase!"continuous map of the spaces of points induced by $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 429)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 429)))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5792) [])) x0),
+    doc := "of a morphism `f` of locales: the continuous map `x ↦ x ∘ f` (Mathlib `Locale.pt.map f`)" },
+  { name := phrase!"canonical morphism of $v$ to the space of points of its locale", ty := ((.tcon (K0 + 167))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))), value := close <| lamT ((.tcon (K0 + 167))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5793) [])) x0),
+    doc := "of an object `X` of the category of topological spaces: the continuous map that sends a point to the filter of its open neighborhoods, as a point of the locale of open sets (Mathlib `Locale.adjunctionTopToLocalePT.unit.app X`)" },
+  { name := phrase!"canonical morphism from the locale of the space of points of $v$", ty := ((.tcon (K0 + 429))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 429)))), value := close <| lamT ((.tcon (K0 + 429))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5794) [])) x0),
+    doc := "of a locale `L`: the morphism to `L` that sends `u` in `L` to the open set of the points `x` with `x(u)` (Mathlib `Locale.adjunctionTopToLocalePT.counit.app L`)" },
+  { name := phrase!"underlying topological space of $v$", ty := ((.tcon (K0 + 430))) ⟶ ((.tcon (K0 + 167))), value := close <| lamT ((.tcon (K0 + 430))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5796) [])) x0),
+    doc := "of an object of the category of delta-generated spaces: the topological space, as an object of the category of topological spaces (Mathlib `DeltaGenerated.deltaGeneratedToTop`)" },
+  { name := phrase!"underlying continuous map of $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 430)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 430)))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5797) [])) x0),
+    doc := "of a morphism of delta-generated spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `DeltaGenerated.deltaGeneratedToTop.map f`)" },
+  { name := phrase!"delta-generated coreflection of $v$", ty := ((.tcon (K0 + 167))) ⟶ ((.tcon (K0 + 430))), value := close <| lamT ((.tcon (K0 + 167))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5798) [])) x0),
+    doc := "of an object `X` of the category of topological spaces: the set `X` with the topology in which a set is open when its preimage under every continuous map from a space `ℝ^n` to `X` is (Mathlib `TopCat.toDeltaGenerated.obj X`)" },
+  { name := phrase!"morphism of delta-generated coreflections induced by $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 430)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5799) [])) x0),
+    doc := "of a morphism `f` of topological spaces: the same map between the delta-generated coreflections (Mathlib `TopCat.toDeltaGenerated.map f`)" },
+  { name := phrase!"canonical morphism to $v$ from its delta-generated coreflection", ty := ((.tcon (K0 + 167))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))), value := close <| lamT ((.tcon (K0 + 167))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5800) [])) x0),
+    doc := "of an object `X` of the category of topological spaces: the identity map of the set `X`, from the finer topology of the delta-generated coreflection to the topology of `X` (Mathlib `DeltaGenerated.coreflectorAdjunction.counit.app X`)" },
+  { name := phrase!"topological pair of the embedding $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) ⟶ ((.tcon (K0 + 341))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) (fun x0 => (app (lift (.constAt (C0 + 5801) [])) x0)) fun x0 => (app (lift (.constAt (C0 + 5802) [])) x0), doms := [dom1 ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 167)))) (fun x0 => (app (lift (.constAt (C0 + 5801) [])) x0))],
+    doc := "of a morphism `f : A → X` of the category of topological spaces that is an embedding: the pair `(X, A)` with `f` as its embedding (Mathlib `TopPair.of f`)" },
+  { name := phrase!"image of the point $v$ under $v$", ty := ((.tcon (K0 + 431))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 345)))) ⟶ ((.tcon (K0 + 431))), value := close <| lamT ((.tcon (K0 + 431))) (fun _ => tt) fun x0 => lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 345)))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5804) [])) x0) x1),
+    doc := "of a point `x` of a space `X` with a presheaf of commutative rings and a morphism `f : X → Y`: the point `f(x)` of `Y` (Mathlib `f.base x`)" },
+  { name := phrase!"stalk at $v$", ty := ((.tcon (K0 + 431))) ⟶ ((.tcon (K0 + 165))), value := close <| lamT ((.tcon (K0 + 431))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5805) [])) x0),
+    doc := "of a point `x` of a space `X` with a presheaf of commutative rings: the ring of the germs at `x` of the sections of the presheaf, as an object of the category of commutative rings (Mathlib `X.presheaf.stalk x`)" },
+  { name := phrase!"stalk map of $v$ at $v$", ty := ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 345)))) ⟶ ((.tcon (K0 + 431))) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 165)))), value := close <| lamT ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 345)))) (fun _ => tt) fun x0 => lamT ((.tcon (K0 + 431))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5806) [])) x0) x1),
+    doc := "of a morphism `f : X → Y` of spaces with presheaves of commutative rings and a point `x` of `X`: the homomorphism from the stalk of `Y` at `f(x)` to the stalk of `X` at `x` (Mathlib `f.stalkMap x`)" },
+  { name := phrase!"value of $v$ at $v$", ty := ((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) ⟶ (P) ⟶ ((.tcon (K0 + 345))), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5808) [P])) x0) x1),
+    doc := "of a diagram `F` of presheafed spaces and an object `j` of its shape: the space `F(j)` (Mathlib `F.obj j`)" },
+  { name := phrase!"colimit of $v$", ty := ((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) ⟶ ((.tcon (K0 + 345))), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5809) [P])) x0),
+    doc := "of a diagram `F` of presheafed spaces: the colimit of the topological spaces, with the families of compatible sections as its presheaf (Mathlib `PresheafedSpace.colimit F`)" },
+  { name := phrase!"canonical morphism to the colimit of $v$ from its value at $v$", ty := ((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) ⟶ (P) ⟶ ((.tapp (.tcon (SegA4.K0 + 4)) (.tcon (K0 + 345)))), value := close <| lamT ((.tapp (.tapp (.tcon (K0 + 337)) P) (.tcon (K0 + 345)))) (fun _ => tt) fun x0 => lamT (P) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5810) [P])) x0) x1),
+    doc := "of a diagram `F` of presheafed spaces and an object `j` of its shape: the morphism from `F(j)` to the colimit of `F` (Mathlib `(PresheafedSpace.colimitCocone F).ι.app j`)" },
+  { name := phrase!"basic open set of $v$", ty := ((.tcon (K0 + 432))) ⟶ ((.tcon (K0 + 344))), value := close <| lamT ((.tcon (K0 + 432))) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5815) [])) x0),
+    doc := "of a section `s` of a locally ringed space `X` over an open subset `U`: the set of the points of `U` at which the germ of `s` is invertible (Mathlib `RingedSpace.basicOpen X s`)" },
+  { name := phrase!"concatenation of the paths $v$ and $v$", ty := ((.real ⟶ P)) ⟶ ((.real ⟶ P)) ⟶ ((.real ⟶ P)), value := close <| lamT ((.real ⟶ P)) (fun _ => tt) fun x0 => lamT ((.real ⟶ P)) (fun x1 => (app (app (lift (.constAt (C0 + 5820) [P])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5821) [P])) x0) x1), doms := [none, dom2 ((.real ⟶ P)) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5820) [P])) x0) x1))],
+    doc := "of a path `γ` from `x` to `y` and a path `δ` from `y` to `z`: the path from `x` to `z` that runs through `γ` on `[0, 1/2]` and through `δ` on `[1/2, 1]` (Mathlib `γ.trans δ`)" },
+  { name := phrase!"reverse path of $v$", ty := ((.real ⟶ P)) ⟶ ((.real ⟶ P)), value := close <| lamT ((.real ⟶ P)) (fun x0 => (app (lift (.constAt (C0 + 5822) [P])) x0)) fun x0 => (app (lift (.constAt (C0 + 5823) [P])) x0), doms := [dom1 ((.real ⟶ P)) (fun x0 => (app (lift (.constAt (C0 + 5822) [P])) x0))],
+    doc := "of a path `γ`: the path `t ↦ γ(1 - t)` from its end to its start (Mathlib `γ.symm`)" },
+  { name := phrase!"constant path at $v$", ty := (P) ⟶ ((.real ⟶ P)), value := close <| lamT (P) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5824) [P])) x0),
+    doc := "of a point `x`: the path that stays at `x` (Mathlib `Path.refl x`)" },
+  { name := phrase!"lift of the path $v$ under $v$ from $v$", ty := ((.real ⟶ Q)) ⟶ (PQ) ⟶ (P) ⟶ ((.real ⟶ P)), value := close <| lamT ((.real ⟶ Q)) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun x1 => lamT (P) (fun x2 => (app (app (app (lift (.constAt (C0 + 5826) [P, Q])) x0) x1) x2)) fun x2 => (app (app (app (lift (.constAt (C0 + 5827) [P, Q])) x0) x1) x2), doms := [none, none, dom3 (P) (fun x0 x1 x2 => (app (app (app (lift (.constAt (C0 + 5826) [P, Q])) x0) x1) x2))],
+    doc := "of a path `γ` in `X`, a covering map `p : E → X` and a point `e` of `E` with `p(e) = γ(0)`: the only path in `E` that starts at `e` and whose image under `p` is `γ` (Mathlib `IsCoveringMap.liftPath`); its end is the image of `e` under the monodromy of `γ`" },
+  { name := phrase!"integral of $v$ along the path $v$", ty := ((P ⟶ P ⟶ .real)) ⟶ ((.real ⟶ P)) ⟶ (.real), value := close <| lamT ((P ⟶ P ⟶ .real)) (fun _ => tt) fun x0 => lamT ((.real ⟶ P)) (fun x1 => (app (app (lift (.constAt (C0 + 5830) [P])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5831) [P])) x0) x1), doms := [none, dom2 ((.real ⟶ P)) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5830) [P])) x0) x1))],
+    doc := "of a one-form `ω` and a path `γ` along which it is integrable: `∫₀¹ ω(γ(t))(γ'(t)) dt` (Mathlib `curveIntegral ω γ`)" },
+  { name := phrase!"riemann integral of $v$ over the box $v$", ty := (((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ (.real), value := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun x0 => lamT (((P ⟶ .real) ⟶ .prop)) (fun x1 => (app (app (lift (.constAt (C0 + 5839) [P])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5840) [P])) x0) x1), doms := [none, dom2 (((P ⟶ .real) ⟶ .prop)) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5839) [P])) x0) x1))],
+    doc := "of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the limit of the sums `∑ f(x_J) vol(J)`, where the tagged partitions of `B` into boxes have their tags in the closed boxes, and one number `δ > 0` bounds the size of all boxes of a partition (Mathlib `BoxIntegral.integral B BoxIntegral.IntegrationParams.Riemann f volume`)" },
+  { name := phrase!"mcshane integral of $v$ over the box $v$", ty := (((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ (.real), value := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun x0 => lamT (((P ⟶ .real) ⟶ .prop)) (fun x1 => (app (app (lift (.constAt (C0 + 5842) [P])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5843) [P])) x0) x1), doms := [none, dom2 (((P ⟶ .real) ⟶ .prop)) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5842) [P])) x0) x1))],
+    doc := "of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the limit of the sums `∑ f(x_J) vol(J)`, where the tagged partitions of `B` into boxes have any tags in the closed box of `B`, and a function `δ > 0` of the tag bounds the size of a box (Mathlib `BoxIntegral.integral B BoxIntegral.IntegrationParams.McShane f volume`)" },
+  { name := phrase!"henstock integral of $v$ over the box $v$", ty := (((P ⟶ .real) ⟶ .real)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ (.real), value := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun x0 => lamT (((P ⟶ .real) ⟶ .prop)) (fun x1 => (app (app (lift (.constAt (C0 + 5845) [P])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5846) [P])) x0) x1), doms := [none, dom2 (((P ⟶ .real) ⟶ .prop)) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5845) [P])) x0) x1))],
+    doc := "of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the limit of the sums `∑ f(x_J) vol(J)`, where the tagged partitions of `B` into boxes have their tags in the closed boxes, and a function `δ > 0` of the tag bounds the size of a box (Mathlib `BoxIntegral.integral B BoxIntegral.IntegrationParams.Henstock f volume`)" },
+  { name := phrase!"riemann sum of $v$ over $v$", ty := (((P ⟶ .real) ⟶ .real)) ⟶ ((cls (K0 + 236))) ⟶ (.real), value := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun x0 => lamT ((cls (K0 + 236))) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5847) [P])) x0) x1),
+    doc := "of a real function `f` of the real vectors with a finite index set and a tagged box prepartition `p` over it: the sum of `f(x_J) vol(J)` over the boxes `J` of `p` with their tags `x_J` (Mathlib `BoxIntegral.integralSum f volume p`)" },
+  { name := phrase!"derivative of order $v$ of $v$ at $v$ in the direction $v$", ty := (.real) ⟶ (PQ) ⟶ (P) ⟶ (P) ⟶ (Q), value := close <| lamT (.real) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun x1 => lamT (P) (fun _ => tt) fun x2 => lamT (P) (fun x3 => (app (app (app (app (lift (.constAt (C0 + 5850) [P, Q])) x0) x1) x2) x3)) fun x3 => (app (app (app (app (lift (.constAt (C0 + 5851) [P, Q])) x0) x1) x2) x3), doms := [none, none, none, dom4 (P) (fun x0 x1 x2 x3 => (app (app (app (app (lift (.constAt (C0 + 5850) [P, Q])) x0) x1) x2) x3))],
+    doc := "of a natural number `n`, an `n` times differentiable map `f` between real normed spaces, a point `x` and a vector `y`: the `n`-th derivative of `t ↦ f(x + ty)` at `0`, which is `D^n f(x)(y, …, y)` (Mathlib `iteratedFDeriv ℝ n f x fun _ => y`, the terms of `ftaylorSeries ℝ f x`)" },
+  { name := phrase!"distortion of the prepartition $v$", ty := ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) ⟶ (.real), value := close <| lamT ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) (fun x0 => (app (lift (.constAt (C0 + 5853) [P])) x0)) fun x0 => (app (lift (.constAt (C0 + 5854) [P])) x0), doms := [dom1 ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) (fun x0 => (app (lift (.constAt (C0 + 5853) [P])) x0))],
+    doc := "of a prepartition of a half-open box over a finite index set: the largest of the distortions of its boxes, and `0` if it has no box (Mathlib `BoxIntegral.Prepartition.distortion π`)" },
+  { name := phrase!"restriction of the prepartition $v$ to $v$", ty := ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) ⟶ (((P ⟶ .real) ⟶ .prop)) ⟶ ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)), value := close <| lamT ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)) (fun _ => tt) fun x0 => lamT (((P ⟶ .real) ⟶ .prop)) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5855) [P])) x0) x1),
+    doc := "of a prepartition of a half-open box and a half-open box `D`: the nonempty intersections of its boxes with `D`, a prepartition of `D` (Mathlib `BoxIntegral.Prepartition.restrict π D`)" },
+  { name := phrase!"partition of $v$ into its half-size parts", ty := (((P ⟶ .real) ⟶ .prop)) ⟶ ((((P ⟶ .real) ⟶ .prop) ⟶ .prop)), value := close <| lamT (((P ⟶ .real) ⟶ .prop)) (fun x0 => (app (lift (.constAt (C0 + 5856) [P])) x0)) fun x0 => (app (lift (.constAt (C0 + 5857) [P])) x0), doms := [dom1 (((P ⟶ .real) ⟶ .prop)) (fun x0 => (app (lift (.constAt (C0 + 5856) [P])) x0))],
+    doc := "of a half-open box over a finite index set: the boxes into which the hyperplanes through its center cut it (Mathlib `BoxIntegral.Prepartition.splitCenter B`)" },
+  { name := phrase!"unconditional basis constant of $v$", ty := (PQ) ⟶ ((.base 1)), value := close <| lamT (PQ) (fun x0 => (app (lift (.constAt (C0 + 5859) [P, Q])) x0)) fun x0 => (app (lift (.constAt (C0 + 5860) [P, Q])) x0), doms := [dom1 (PQ) (fun x0 => (app (lift (.constAt (C0 + 5859) [P, Q])) x0))],
+    doc := "of an unconditional Schauder basis `b` of a real normed space: the supremum of the norms of the projections `∑ a_i b(i) ↦ ∑_{i ∈ A} a_i b(i)` for the finite sets `A` of indices, a number in `[0,∞]` (Mathlib `UnconditionalSchauderBasis.enormProjBound`)" },
+  { name := phrase!"measure induced by the content $v$", ty := ((SP ⟶ (.base 1))) ⟶ ((cls (K0 + 19))), value := close <| lamT ((SP ⟶ (.base 1))) (fun x0 => (app (lift (.constAt (C0 + 5862) [P])) x0)) fun x0 => (app (lift (.constAt (C0 + 5863) [P])) x0), doms := [dom1 ((SP ⟶ (.base 1))) (fun x0 => (app (lift (.constAt (C0 + 5862) [P])) x0))],
+    doc := "of a content `λ` on a Hausdorff space with its Borel sets: the Borel measure with the values of the outer measure that `λ` induces (Mathlib `MeasureTheory.Content.measure`)" },
+  { name := phrase!"word norm of $v$ with respect to $v$", ty := (P) ⟶ (SP) ⟶ (.real), value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (SP) (fun x1 => (app (app (lift (.constAt (C0 + 5869) [P])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5870) [P])) x0) x1), doms := [none, dom2 (SP) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5869) [P])) x0) x1))],
+    doc := "of an element `g` of a group and a set `S` that generates the group: the least `n` such that `g` is a product of `n` factors, each in `S` or the inverse of an element of `S` (Mathlib `Group.Generators.groupNorm`)" },
+  { name := phrase!"canonical projection of rank $v$ of the schauder basis $v$", ty := (.real) ⟶ ((.real ⟶ P)) ⟶ ((P ⟶ P)), value := close <| lamT (.real) (fun _ => tt) fun x0 => lamT ((.real ⟶ P)) (fun x1 => (app (app (lift (.constAt (C0 + 5872) [P])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5873) [P])) x0) x1), doms := [none, dom2 ((.real ⟶ P)) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5872) [P])) x0) x1))],
+    doc := "of a natural number `n` and a Schauder basis `(e_n)` of a real normed space: the map that sends `∑ a_k e_k` to the sum of the terms with `k < n` (Mathlib `SchauderBasis.proj b n`)" },
+  { name := phrase!"basis constant of $v$", ty := ((.real ⟶ P)) ⟶ ((.base 1)), value := close <| lamT ((.real ⟶ P)) (fun x0 => (app (lift (.constAt (C0 + 5874) [P])) x0)) fun x0 => (app (lift (.constAt (C0 + 5875) [P])) x0), doms := [dom1 ((.real ⟶ P)) (fun x0 => (app (lift (.constAt (C0 + 5874) [P])) x0))],
+    doc := "of a Schauder basis `(e_n)` of a real normed space: the supremum of the norms of its canonical projections, a number in `[0,∞]` (Mathlib `SchauderBasis.enormProjBound`)" },
+  { name := phrase!"class of $v$ in the largest hausdorff quotient", ty := (P) ⟶ ((cls (K0 + 433))), value := close <| lamT (P) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5878) [P])) x0),
+    doc := "of a point `x` of a topological space: its class for the smallest equivalence relation whose quotient is Hausdorff (Mathlib `T2Quotient.mk x`)" },
+  { name := phrase!"factorization of $v$ through the largest hausdorff quotient", ty := (PQ) ⟶ (((cls (K0 + 433)) ⟶ Q)), value := close <| lamT (PQ) (fun x0 => (app (lift (.constAt (C0 + 5879) [P, Q])) x0)) fun x0 => (app (lift (.constAt (C0 + 5880) [P, Q])) x0), doms := [dom1 (PQ) (fun x0 => (app (lift (.constAt (C0 + 5879) [P, Q])) x0))],
+    doc := "of a continuous map `f` to a Hausdorff space: the map of the largest Hausdorff quotient of the source that sends the class of `x` to `f(x)` (Mathlib `T2Quotient.lift f`)" },
+  { name := phrase!"symplectic complement of $v$", ty := (SP) ⟶ (SP), value := close <| lamT (SP) (fun _ => tt) fun x0 => (app (lift (.constAt (C0 + 5881) [P])) x0),
+    doc := "of a subset `S` of a complex inner product space: the vectors `y` with `Im ⟨x, y⟩ = 0` for every `x` in `S` (Mathlib `ClosedSubmodule.symplComp S`, for a closed real subspace)" },
+  { name := phrase!"measure induced by the additive content $v$ on $v$", ty := ((SP ⟶ (.base 1))) ⟶ ((SP ⟶ .prop)) ⟶ ((cls (K0 + 19))), value := close <| lamT ((SP ⟶ (.base 1))) (fun _ => tt) fun x0 => lamT ((SP ⟶ .prop)) (fun x1 => (app (app (lift (.constAt (C0 + 5883) [P])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5884) [P])) x0) x1), doms := [none, dom2 ((SP ⟶ .prop)) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5883) [P])) x0) x1))],
+    doc := "of an additive content `m` that is sigma-subadditive on a semiring of sets `C`, on a measurable space whose measurable sets are in the sigma-algebra that `C` generates: the measure with the values of the outer measure that `m` induces, which is `m` on `C` (Mathlib `MeasureTheory.AddContent.measure`)" },
+  { name := phrase!"standard bump function at $v$ with inner radius $v$ and outer radius $v$", ty := (P) ⟶ (.real) ⟶ (.real) ⟶ ((P ⟶ .real)), value := close <| lamT (P) (fun _ => tt) fun x0 => lamT (.real) (fun _ => tt) fun x1 => lamT (.real) (fun x2 => (app (app (app (lift (.constAt (C0 + 5885) [P])) x0) x1) x2)) fun x2 => (app (app (app (lift (.constAt (C0 + 5886) [P])) x0) x1) x2), doms := [none, none, dom3 (.real) (fun x0 x1 x2 => (app (app (app (lift (.constAt (C0 + 5885) [P])) x0) x1) x2))],
+    doc := "of a point `c` of a proper real normed space (these are the finite-dimensional ones) and numbers `0 < r < R`: a smooth function with values in `[0,1]` that is `1` on the closed ball of radius `r` about `c` and is not `0` exactly in the open ball of radius `R`, which Mathlib chooses once (Mathlib `ContDiffBump c`)" },
+  { name := phrase!"partition of unity induced by the bump covering $v$", ty := ((P ⟶ Q ⟶ .real)) ⟶ ((P ⟶ Q ⟶ .real)), value := close <| lamT ((P ⟶ Q ⟶ .real)) (fun x0 => (app (lift (.constAt (C0 + 5888) [P, Q])) x0)) fun x0 => (app (lift (.constAt (C0 + 5889) [P, Q])) x0), doms := [dom1 ((P ⟶ Q ⟶ .real)) (fun x0 => (app (lift (.constAt (C0 + 5888) [P, Q])) x0))],
+    doc := "of a bump covering `(f_i)`: the products `f_i ∏ (1 - f_j)` over the indices `j` before `i` in a well-ordering of the index set that Mathlib chooses once (Mathlib `BumpCovering.toPartitionOfUnity`)" },
+  { name := phrase!"divisor of $v$ on $v$", ty := (PQ) ⟶ (SP) ⟶ ((P ⟶ .real)), value := close <| lamT (PQ) (fun _ => tt) fun x0 => lamT (SP) (fun x1 => (app (app (lift (.constAt (C0 + 5891) [P, Q])) x0) x1)) fun x1 => (app (app (lift (.constAt (C0 + 5892) [P, Q])) x0) x1), doms := [none, dom2 (SP) (fun x0 x1 => (app (app (lift (.constAt (C0 + 5891) [P, Q])) x0) x1))],
+    doc := "of a map `f` that is meromorphic on a set `U`: the function that gives the order of `f` at a point of `U`, and `0` where this order is infinite and outside `U` (Mathlib `MeromorphicOn.divisor f U`)" },
+  { name := phrase!"logarithmic counting function of the divisor $v$", ty := ((P ⟶ .real)) ⟶ ((.real ⟶ .real)), value := close <| lamT ((P ⟶ .real)) (fun x0 => (app (lift (.constAt (C0 + 5893) [P])) x0)) fun x0 => (app (lift (.constAt (C0 + 5894) [P])) x0), doms := [dom1 ((P ⟶ .real)) (fun x0 => (app (lift (.constAt (C0 + 5893) [P])) x0))],
+    doc := "of a divisor `D` on a whole proper normed space: the function `r ↦ ∑ D(z) log(r/|z|) + D(0) log r`, over the points `z` with `0 < |z| ≤ r` (Mathlib `Function.locallyFinsuppWithin.logCounting D`)" },
+  { name := phrase!"pushforward of the derivation $v$ under $v$", ty := (((P ⟶ .real) ⟶ .real)) ⟶ (PQ) ⟶ (((Q ⟶ .real) ⟶ .real)), value := close <| lamT (((P ⟶ .real) ⟶ .real)) (fun _ => tt) fun x0 => lamT (PQ) (fun _ => tt) fun x1 => (app (app (lift (.constAt (C0 + 5896) [P, Q])) x0) x1),
+    doc := "of a point derivation `D` at `x` and a map `f` between manifolds: `g ↦ D(g ∘ f)`, the differential of `f` at `x` as a map of point derivations (Mathlib `fdifferential f x D`)" }]
 -- «SegA: notions»
 set_option maxRecDepth 16384 in
 def notions : List Notion := [
@@ -26004,7 +26403,7 @@ def notions : List Notion := [
     doc := "of an arborescence: its root (Mathlib `Quiver.root`)" },
   { name := phrase!"value set of $v$ on $v$", ty := (PQ ⟶ .prop) ⟶ SP ⟶ SQ, value := .constAt (C0 + 132) [P, Q],
     doc := "of a set of maps and a subset of their domain: the values of the maps of the set at the points of the subset (Mathlib `Set.seq`)" }
-] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31 ++ notionsFM11 ++ notionsMO11 ++ notionsVD11 ++ notionsVA11 ++ notionsQA11 ++ notionsQA12 ++ notionsQC11 ++ notionsQC12 ++ notionsQT11 ++ notionsJD11 ++ notionsJB11 ++ notionsJB12 ++ notionsJA11 ++ notionsJA12 ++ notionsJC11 ++ notionsJC12 ++ notionsJE11 ++ notionsJE12 ++ notionsJF11 ++ notionsJA21 ++ notionsJB21 ++ notionsJC21 ++ notionsJD21 ++ notionsJE21 ++ notionsJF21 ++ notionsJB31 ++ notionsJB32 ++ notionsJF31 ++ notionsJC31 ++ notionsJD31 ++ notionsJE31 ++ notionsJA31 ++ notionsRD11 ++ notionsRD21 ++ notionsJA41
+] ++ notionsT41 ++ notionsT31 ++ notionsT21 ++ notionsZ1 ++ notionsZ2 ++ notionsZ21 ++ notionsZ31 ++ notionsT1 ++ notionsS1 ++ notionsZ41 ++ notionsY3 ++ notionsZ51 ++ notionsWZ11 ++ notionsVZ11 ++ notionsOZ11 ++ notionsQN11 ++ notionsZ61 ++ notionsY4 ++ notionsQN21 ++ notionsQN31 ++ notionsOZ21 ++ notionsOZ31 ++ notionsWZ21 ++ notionsWZ31 ++ notionsVZ21 ++ notionsVZ31 ++ notionsKN11 ++ notionsKN21 ++ notionsMN11 ++ notionsMN21 ++ notionsMN31 ++ notionsMN41 ++ notionsOZ41 ++ notionsVZ41 ++ notionsWZ41 ++ notionsQB11 ++ notionsQB21 ++ notionsMN51 ++ notionsVZ51 ++ notionsVZ61 ++ notionsLZ11 ++ notionsLZ21 ++ notionsKS11 ++ notionsKS21 ++ notionsKS31 ++ notionsKT11 ++ notionsOY11 ++ notionsOX11 ++ notionsVY11 ++ notionsVY21 ++ notionsMP11 ++ notionsMP21 ++ notionsKT21 ++ notionsTN21 ++ notionsOP11 ++ notionsHC11 ++ notionsHD21 ++ notionsHD31 ++ notionsFM11 ++ notionsMO11 ++ notionsVD11 ++ notionsVA11 ++ notionsQA11 ++ notionsQA12 ++ notionsQC11 ++ notionsQC12 ++ notionsQT11 ++ notionsJD11 ++ notionsJB11 ++ notionsJB12 ++ notionsJA11 ++ notionsJA12 ++ notionsJC11 ++ notionsJC12 ++ notionsJE11 ++ notionsJE12 ++ notionsJF11 ++ notionsJA21 ++ notionsJB21 ++ notionsJC21 ++ notionsJD21 ++ notionsJE21 ++ notionsJF21 ++ notionsJB31 ++ notionsJB32 ++ notionsJF31 ++ notionsJC31 ++ notionsJD31 ++ notionsJE31 ++ notionsJA31 ++ notionsRD11 ++ notionsRD21 ++ notionsJA41 ++ notionsJB41
 def methodsQC11 : List Method := [
   { ty := (.tapp (.tcon (K0 + 205)) .real), op := .add, const := C0 + 3062, doc := "`\\kappa+\\lambda` of two cardinals: the cardinal of the disjoint union (Mathlib `κ + μ`)" },
   { ty := (.tapp (.tcon (K0 + 205)) .real), op := .mul, const := C0 + 3063, doc := "`\\kappa\\lambda` of two cardinals: the cardinal of the product (Mathlib `κ * μ`)" },
@@ -26194,7 +26593,8 @@ namespace Segments
 @[noinline] def closedMods : List Modifier := mods.filter fun m => !m.ty.hasPar && !m.pred.anyTy Ty.hasPar
 @[noinline] def closedNotions : List Notion := notions.filter fun n => !n.ty.hasPar && !n.value.anyTy Ty.hasPar
 -- (and the nouns of objects of a fixed type: `a complex polynomial`, a polynomial over `ℂ`)
-@[noinline] def closedNouns : List Noun := nouns.filter fun n => !n.ty.hasPar && !n.pred.anyTy Ty.hasPar && n.arg2.isNone &&
+@[noinline] def closedNouns : List Noun := nouns.filter fun n => !n.ty.hasPar && !n.pred.anyTy Ty.hasPar &&
+  (match n.arg2 with | none => true | some (_, .tcon _, r) => !r.anyTy Ty.hasPar | _ => false) &&
   (match n.arg with | none => true | some (_, .tcon _, r) | some (_, .real, r) => !r.anyTy Ty.hasPar | _ => false)
 -- The methods and the symbols of the base types of the field (`[0,∞]`: batch KS).
 @[noinline] def baseMethods : List Method := [

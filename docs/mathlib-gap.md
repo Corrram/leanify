@@ -6,19 +6,19 @@ that the vocabulary does not mean yet. How a row is worked on is in
 [mathlib-gap/README.md](../mathlib-gap/README.md).
 
 Mathlib's mathematical folders have 58592 definitions, structures, classes and
-inductive types; the vocabulary means 9264 declarations of Mathlib (with the
+inductive types; the vocabulary means 9391 declarations of Mathlib (with the
 ones that its own definitions are made of).
 
 ## By shape
 
 | Shape | covered | open | blocked | done | stuck | skip | recipe |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `class-prop` | 1047 | 15 | 62 | 21 | 112 | 220 | kindAdj in Leanify/Library/Types.lean (+ a row of its class table) |
+| `class-prop` | 1048 | 15 | 61 | 21 | 112 | 220 | kindAdj in Leanify/Library/Types.lean (+ a row of its class table) |
 | `class-data` | 355 | 0 | 3 | 3 | 26 | 77 | kindOf / kindOver in Leanify/Library/Types.lean (+ a row of its class table) |
-| `pred` | 1514 | 66 | 207 | 57 | 197 | 293 | an adjective or relation: a constant whose meaning is the Mathlib declaration |
-| `func` | 3640 | 4093 | 10395 | 653 | 3417 | 9532 | a constant (function or number) whose meaning is the Mathlib declaration |
-| `method` | 104 | 5 | 22 | 29 | 70 | 66 | a constant of the field types, written for every type with the class |
-| `type` | 806 | 0 | 5248 | 0 | 0 | 74 | blocked: the core binds no objects of a type built from types |
+| `pred` | 1526 | 67 | 188 | 61 | 199 | 293 | an adjective or relation: a constant whose meaning is the Mathlib declaration |
+| `func` | 3688 | 4121 | 10174 | 680 | 3433 | 9634 | a constant (function or number) whose meaning is the Mathlib declaration |
+| `method` | 104 | 4 | 22 | 29 | 71 | 66 | a constant of the field types, written for every type with the class |
+| `type` | 835 | 0 | 5219 | 0 | 0 | 74 | blocked: the core binds no objects of a type built from types |
 
 Left out as not objects: 16163 instances, parents
 of classes and constructions of instances.
@@ -27,31 +27,31 @@ of classes and constructions of instances.
 
 | Folder | covered | open | blocked |
 | --- | ---: | ---: | ---: |
-| `Mathlib.CategoryTheory` | 1274 | 1181 | 5092 |
+| `Mathlib.CategoryTheory` | 1277 | 1181 | 5089 |
 | `Mathlib.Algebra` | 1191 | 867 | 2393 |
-| `Mathlib.Topology` | 673 | 237 | 1308 |
-| `Mathlib.RingTheory` | 526 | 371 | 824 |
-| `Mathlib.Order` | 414 | 104 | 851 |
-| `Mathlib.AlgebraicTopology` | 194 | 182 | 666 |
-| `Mathlib.Analysis` | 485 | 121 | 666 |
-| `Mathlib.AlgebraicGeometry` | 172 | 212 | 509 |
-| `Mathlib.GroupTheory` | 254 | 166 | 526 |
+| `Mathlib.Topology` | 705 | 240 | 1235 |
+| `Mathlib.RingTheory` | 526 | 368 | 824 |
+| `Mathlib.Order` | 415 | 104 | 851 |
+| `Mathlib.AlgebraicTopology` | 194 | 182 | 664 |
+| `Mathlib.AlgebraicGeometry` | 172 | 218 | 503 |
+| `Mathlib.GroupTheory` | 254 | 170 | 520 |
+| `Mathlib.Analysis` | 517 | 121 | 554 |
 | `Mathlib.Data` | 366 | 46 | 542 |
-| `Mathlib.LinearAlgebra` | 297 | 221 | 339 |
+| `Mathlib.LinearAlgebra` | 297 | 218 | 339 |
 | `Mathlib.Combinatorics` | 368 | 74 | 421 |
-| `Mathlib.Geometry` | 168 | 40 | 339 |
-| `Mathlib.NumberTheory` | 228 | 87 | 272 |
+| `Mathlib.Geometry` | 179 | 61 | 306 |
+| `Mathlib.NumberTheory` | 228 | 87 | 271 |
 | `Mathlib.RepresentationTheory` | 49 | 145 | 172 |
 | `Mathlib.ModelTheory` | 63 | 7 | 304 |
 | `Mathlib.Computability` | 69 | 9 | 196 |
-| `Mathlib.MeasureTheory` | 254 | 21 | 137 |
 | `Mathlib.Condensed` | 0 | 11 | 132 |
+| `Mathlib.MeasureTheory` | 265 | 21 | 105 |
 | `Mathlib.FieldTheory` | 67 | 35 | 86 |
 | `Mathlib.Logic` | 64 | 21 | 42 |
 | `Mathlib.SetTheory` | 79 | 5 | 41 |
 | `Mathlib.Dynamics` | 47 | 4 | 29 |
 | `Mathlib.Basic` | 57 | 2 | 29 |
-| `Mathlib.Probability` | 101 | 10 | 18 |
+| `Mathlib.Probability` | 101 | 10 | 16 |
 | `Mathlib.InformationTheory` | 6 | 0 | 3 |
 
 ## What blocks most
@@ -68,7 +68,6 @@ this type is the only thing missing for (they open once the core reads it).
 | `SimpleGraph.Walk` | 61 | 45 |
 | `CategoryTheory.Sieve` | 64 | 35 |
 | `Stream'.WSeq` | 56 | 35 |
-| `FormalMultilinearSeries` | 57 | 34 |
 | `Stream'.Seq` | 45 | 31 |
 | `Computation` | 50 | 30 |
 | `Finpartition` | 37 | 29 |
@@ -79,16 +78,15 @@ this type is the only thing missing for (they open once the core reads it).
 | `CategoryTheory.MonoOver` | 72 | 26 |
 | `FirstOrder.Language.BoundedFormula` | 43 | 26 |
 | `AlgebraicGeometry.Scheme.OpenCover` | 54 | 24 |
-| `Path` | 59 | 24 |
 | `CategoryTheory.Presieve` | 61 | 23 |
 | `AlgebraicGeometry.Scheme.Cover` | 34 | 23 |
 | `PSet` | 27 | 23 |
 | `TypeVec.Arrow` | 58 | 22 |
 | `PNat.XgcdType` | 30 | 22 |
 | `CategoryTheory.Limits.MonoFactorisation` | 29 | 22 |
-| `TopCat.Presheaf` | 108 | 22 |
 | `CategoryTheory.LocalizerMorphism` | 47 | 22 |
 | `PosNum` | 45 | 21 |
+| `TopCat.Presheaf` | 106 | 21 |
 | `Bimod` | 28 | 21 |
 | `CondensedSet` | 33 | 20 |
 | `CategoryTheory.Limits.FormalCoproduct` | 48 | 20 |
@@ -101,6 +99,8 @@ this type is the only thing missing for (they open once the core reads it).
 | `Bundle.Trivialization` | 71 | 18 |
 | `CategoryTheory.TwoSquare` | 49 | 18 |
 | `CategoryTheory.ObjectProperty.FullSubcategory` | 57 | 18 |
+| `Quiver.Path` | 33 | 18 |
+| `FirstOrder.Language.LHom` | 26 | 18 |
 
 ## Mathlib's curated lists
 
@@ -109,10 +109,10 @@ The entries of `docs/undergrad.yaml` (the undergraduate curriculum) and
 
 | List | covered | open | blocked | done | stuck | skip | not an object (instance) | theorem, or not found |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| undergrad | 192 | 0 | 3 | 3 | 20 | 13 | 14 | 128 |
+| undergrad | 193 | 0 | 2 | 3 | 20 | 13 | 14 | 128 |
 | overview | 170 | 0 | 20 | 1 | 6 | 8 | 6 | 115 |
 
-Of the open rows, 3909 ask for no class that the vocabulary does not give.
+Of the open rows, 3933 ask for no class that the vocabulary does not give.
 
 ## The first open rows
 
@@ -133,14 +133,14 @@ Of the open rows, 3909 ask for no class that the vocabulary does not give.
 | 13 | `CompHausLike.HasExplicitFiniteCoproducts` | class-prop |  | 64 |  |
 | 14 | `AlgebraicGeometry.IsZariskiLocalAtSource` | pred |  | 62 |  |
 | 15 | `AlgebraicGeometry.Scheme.Hom.normalization` | func |  | 61 |  |
-| 16 | `AlgebraicGeometry.Scheme.Spec` | func |  | 53 |  |
-| 17 | `AlgebraicGeometry.Scheme.IsJointlySurjectivePreserving` | class-prop |  | 50 |  |
-| 18 | `CompHausLike.HasProp` | class-prop |  | 50 |  |
-| 19 | `CategoryTheory.Functor.sum'` | func |  | 49 |  |
-| 20 | `NNRat.num` | func |  | 47 |  |
-| 21 | `NNRat.den` | func |  | 46 |  |
-| 22 | `AlgebraicGeometry.Scheme.toSpecΓ` | func |  | 45 |  |
-| 23 | `TopCat.generatedBy` | func |  | 43 |  |
+| 16 | `AlgebraicGeometry.SheafedSpace.IsOpenImmersion` | pred |  | 55 |  |
+| 17 | `AlgebraicGeometry.Scheme.Spec` | func |  | 53 |  |
+| 18 | `AlgebraicGeometry.Scheme.IsJointlySurjectivePreserving` | class-prop |  | 50 |  |
+| 19 | `CompHausLike.HasProp` | class-prop |  | 50 |  |
+| 20 | `CategoryTheory.Functor.sum'` | func |  | 49 |  |
+| 21 | `NNRat.num` | func |  | 47 |  |
+| 22 | `NNRat.den` | func |  | 46 |  |
+| 23 | `AlgebraicGeometry.Scheme.toSpecΓ` | func |  | 45 |  |
 | 24 | `TopCat.ofHom` | func |  | 43 |  |
 | 25 | `CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.precompose` | func |  | 41 |  |
 | 26 | `TopCat.toSSet` | func |  | 41 |  |
@@ -150,21 +150,21 @@ Of the open rows, 3909 ask for no class that the vocabulary does not give.
 | 30 | `SSet.Nonsingular` | class-prop |  | 38 |  |
 | 31 | `AlgebraicGeometry.IsAffineOpen.fromSpec` | func |  | 36 |  |
 | 32 | `CategoryTheory.Sum.functorEquiv` | func |  | 36 |  |
-| 33 | `Option.map₂` | func |  | 34 |  |
-| 34 | `AlgebraicGeometry.geometrically` | func |  | 32 |  |
-| 35 | `List.dlookup` | func |  | 32 |  |
-| 36 | `Topology.RelCWComplex.map` | method |  | 31 |  |
-| 37 | `AlgebraicGeometry.Scheme.Hom.toNormalization` | func |  | 30 |  |
-| 38 | `CommRingCat.mkUnder` | func |  | 30 |  |
-| 39 | `AlgebraicGeometry.Scheme.Hom.fromNormalization` | func |  | 28 |  |
-| 40 | `SSet.Finite` | class-prop |  | 28 |  |
-| 41 | `CategoryTheory.sum.inverseAssociator` | func |  | 26 |  |
-| 42 | `AlgebraicGeometry.Scheme.isoSpec` | func |  | 24 |  |
-| 43 | `Hindman.FP` | pred |  | 24 |  |
-| 44 | `Hindman.FS` | pred |  | 24 |  |
-| 45 | `AlgebraicGeometry.Spec.topObj` | func |  | 23 |  |
-| 46 | `Function.Embedding.some` | func |  | 23 |  |
-| 47 | `MvPolynomial.optionEquivLeft` | func |  | 23 |  |
-| 48 | `Orientation.map` | func |  | 23 |  |
-| 49 | `SSet.Subcomplex.homOfLE` | func |  | 22 |  |
-| 50 | `SSet.stdSimplex.faceSingletonComplIso` | func |  | 22 |  |
+| 33 | `AlgebraicGeometry.LocallyRingedSpace.forgetToSheafedSpace` | func |  | 35 |  |
+| 34 | `AlgebraicGeometry.SheafedSpace.forgetToPresheafedSpace` | func |  | 35 |  |
+| 35 | `Option.map₂` | func |  | 34 |  |
+| 36 | `AlgebraicGeometry.geometrically` | func |  | 32 |  |
+| 37 | `List.dlookup` | func |  | 32 |  |
+| 38 | `AlgebraicGeometry.Scheme.Hom.toNormalization` | func |  | 30 |  |
+| 39 | `CommRingCat.mkUnder` | func |  | 30 |  |
+| 40 | `AlgebraicGeometry.Scheme.Hom.fromNormalization` | func |  | 28 |  |
+| 41 | `SSet.Finite` | class-prop |  | 28 |  |
+| 42 | `CategoryTheory.sum.inverseAssociator` | func |  | 26 |  |
+| 43 | `AlgebraicGeometry.Scheme.isoSpec` | func |  | 24 |  |
+| 44 | `Hindman.FP` | pred |  | 24 |  |
+| 45 | `Hindman.FS` | pred |  | 24 |  |
+| 46 | `AlgebraicGeometry.Spec.topObj` | func |  | 23 |  |
+| 47 | `Function.Embedding.some` | func |  | 23 |  |
+| 48 | `MvPolynomial.optionEquivLeft` | func |  | 23 |  |
+| 49 | `Orientation.map` | func |  | 23 |  |
+| 50 | `AlgebraicGeometry.Spec.sheafedSpaceObj` | func |  | 22 |  |

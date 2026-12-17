@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 4, batch JB4)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{logcounting}
+Let $E$ be a proper normed space. Let $D$ be a divisor on $E$. Suppose that $D(z)\ge0$ for every $z\in E$. Let $N$ be the logarithmic counting function of the divisor $D$. Let $r$ be a real number with $r\ge1$. Then $N(r)\ge0$.
+\end{lemma}
+
+\begin{lemma}\label{derivationpush}
+Let $M$ and $N$ be manifolds with corners. Let $f\colon M\to N$ be a map. Suppose that $f$ is chartwise smooth. Let $x\in M$. Let $D$ be a point derivation at $x$. Then the pushforward of the derivation $D$ under $f$ is a point derivation at $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{prepartdisjoint}
+Let $I$ be a finite index set. Let $B$ be a half-open box over $I$. Let $\mathcal{P}$ be a prepartition of $B$. Let $A,D\in\mathcal{P}$. If $A\ne D$, then $A\cap D=\emptyset$.
+\end{lemma}
+
+\begin{lemma}\label{prepartbox}
+Let $I$ be a finite index set. Let $B$ be a half-open box over $I$. Let $\mathcal{P}$ be a prepartition of $B$. Let $A\in\mathcal{P}$. Then $A\subseteq B$.
+\end{lemma}
+
+\begin{lemma}\label{partitionboxes}
+Let $I$ be a finite index set. Let $B$ be a half-open box over $I$. Let $\mathcal{P}$ be a prepartition of $B$. Suppose that for every $x\in B$ there is an $A\in\mathcal{P}$ with $x\in A$. Then $\mathcal{P}$ is a partition into boxes of $B$.
+\end{lemma}
+
+\begin{lemma}\label{iterderivzero}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a smooth map. Let $x,y\in E$. Then the derivative of order $0$ of $f$ at $x$ in the direction $y$ is $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{iterderivscale}
+Let $E$ and $F$ be real normed spaces. Let $f\colon E\to F$ be a smooth map. Let $x,y\in E$ and let $n\in\mathbb{N}$. Let $a$ be a real number. Let $u$ be the derivative of order $n$ of $f$ at $x$ in the direction $y$. Then the derivative of order $n$ of $f$ at $x$ in the direction $ay$ is $a^nu$.
+\end{lemma}
+
+\end{document}

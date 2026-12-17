@@ -11,7 +11,10 @@ namespace GapUnblockJB24.Proofs
 open GapUnblockJB24 Leanify.Types
 
 theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; exact fun X Y f => AlgebraicGeometry.SheafedSpace.isOpenImmersion_iff_hom f.toShHom⟩
+  unfold claim0; intro X Y f h
+  have h1 : AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion f := h.1
+  have h2 : CategoryTheory.Epi f.base := h.2
+  exact AlgebraicGeometry.LocallyRingedSpace.IsOpenImmersion.to_iso f⟩
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; intro S T f h; have := h; exact CategoryTheory.Functor.map_isIso MeasCat.Measure f⟩
 theorem proof2 : obligation2 := ⟨True.intro, by

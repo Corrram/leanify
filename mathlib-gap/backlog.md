@@ -2203,3 +2203,24 @@ Decisions of JA that were not taken over (the rows stay undecided):
 Wording that is stiff: `the height of $\alpha$ with respect to the system $\Delta$ of simple roots of $\Phi$` (an author writes `the height of $\alpha$` once `$\Delta$` is fixed), `the element obtained from the dual number $x$ by substituting $e$ for the dual unit`,
 `the conductor of the Dirichlet character $\chi$ modulo $N$` (`the conductor of $\chi$`), `Suppose that $f$ is compatible with the divided powers $\gamma$ on $I$ and $\delta$ on $J$`. A phrase has to repeat every object that its meaning needs: the reader could
 take them from the sentence that binds the letter.
+
+# Integration 8, second part: checkpoint 4 of JB (reader 0.15.0)
+
+Reader (met in `tests/GapUnblockJB30` to `JB38`; each sentence was tried at the integration and is refused; R18 and design 34 are in JB's `designs.md`):
+- A noun that takes two objects binds one letter: `Let $p$ and $q$ be formal multilinear series on $E$ with values in $F$.`, `Let $s$ and $t$ be sections of the structure sheaf of $X$ over $U$.` The articles say the sentence twice.
+- One phrase after two subjects, for a modifier with an object: `If $\omega$ and $\psi$ are integrable along the path $\gamma$, …`.
+- A word may not be left out where the letter says it: `integrable along $\gamma$`, `the reverse of $\gamma$`, `Riemann-integrable over $B$`, `the concatenation of $\gamma$ and $\delta$`. (Written: `along the path $\gamma$`, `over the box $B$`.)
+- `Let $\gamma$ be a path from $x$ to $y$.`: `path` is not read as a noun with these two points. Written: `Let $\gamma$ be a path in $X$ with $\gamma(0)=x$ and $\gamma(1)=y$.`
+- `Let $f\colon\mathbb{R}^I\to\mathbb{R}$ be a map.` with an index set `$I$` (`type mismatch`). Written, and stiff: `Let $f$ be a real function of real vectors over $I$.`
+- `the constant path at $\gamma(0)$`: a phrase takes a letter there, so `tests/GapUnblockJB32` introduces `$x$`, `$\delta$`, `$\eta$` and `$c$` for one sentence.
+- `Let $\mu$ be the measure induced by the content $m$.` (`unsupported construction`). Written: `Let $\mu$ be a measure on $X$. If $\mu$ equals the measure induced by …`.
+- `Let $x\in X$.` for a locally ringed space `$X$`. Written: `Let $x$ be a point of $X$.`
+- The fiber product of two continuous maps of profinite spaces that are bound as types is not read, only the one of two morphisms of the category.
+
+Decisions of JB that are doubtful and were kept:
+- skip of `ordinaryHypergeometricSeries` and `schwartzSeminormFamily`: an article can name both. The terms of the series and the seminorms are read as formulas.
+- stuck of `kuratowskiEmbedding`: the note speaks of the space `ℓ^p` of a family. Here it is the space of the bounded real sequences, and that is the only thing to build.
+
+Less general than Mathlib, as documented: curve integrals and power series over the real numbers, box integrals of real functions.
+
+Wording that is stiff: `the embedding of the topological pair of the embedding $f$`, `real function of real vectors over $I$`, `the partition of $B$ into its half-size parts`.

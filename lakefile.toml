@@ -5820,6 +5820,60 @@ name = "GapUnblockJA67"
 srcDir = "tests"
 globs = ["GapUnblockJA67.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB30"
+srcDir = "tests"
+globs = ["GapUnblockJB30.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB31"
+srcDir = "tests"
+globs = ["GapUnblockJB31.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB32"
+srcDir = "tests"
+globs = ["GapUnblockJB32.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB33"
+srcDir = "tests"
+globs = ["GapUnblockJB33.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB34"
+srcDir = "tests"
+globs = ["GapUnblockJB34.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB35"
+srcDir = "tests"
+globs = ["GapUnblockJB35.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB36"
+srcDir = "tests"
+globs = ["GapUnblockJB36.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB37"
+srcDir = "tests"
+globs = ["GapUnblockJB37.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Types of geometry, analysis and measure theory.
+name = "GapUnblockJB38"
+srcDir = "tests"
+globs = ["GapUnblockJB38.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

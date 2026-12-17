@@ -18,9 +18,26 @@ theorem proof1 : obligation1 := ⟨True.intro, by
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; intro S T f h; have := h; exact CategoryTheory.isIso_of_reflects_iso f CompactlyGenerated.compactlyGeneratedToTop⟩
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intro S T f h; have := h; exact CategoryTheory.isIso_of_reflects_iso f (CategoryTheory.forget₂ AlexDisc.{0} TopCat.{0})⟩
+  unfold claim3; intro S T f h
+  refine (TopCat.epi_iff_surjective _).2 fun y => ?_
+  by_contra hy
+  let _ : TopologicalSpace Prop := ⊤
+  have : IndiscreteTopology Prop := ⟨rfl⟩
+  let g (p : T → Prop) : T ⟶ AlexDisc.of Prop := CategoryTheory.ConcreteCategory.ofHom (C := AlexDisc) ⟨p, continuous_of_indiscreteTopology⟩
+  have h1 : CategoryTheory.CategoryStruct.comp f (g fun z => ∃ x, CategoryTheory.ConcreteCategory.hom f x = z) = CategoryTheory.CategoryStruct.comp f (g fun _ => True) := by
+    ext x; exact (iff_of_true ⟨x, rfl⟩ trivial : (∃ z, CategoryTheory.ConcreteCategory.hom f z = CategoryTheory.ConcreteCategory.hom f x) ↔ True)
+  have h2 := CategoryTheory.ConcreteCategory.congr_hom ((CategoryTheory.cancel_epi f).1 h1) y
+  exact hy (of_eq_true h2)⟩
 theorem proof4 : obligation4 := ⟨True.intro, by
-  unfold claim4; intro S T f h; have := h; exact CategoryTheory.Functor.map_isIso (CategoryTheory.forget₂ UniformSpaceCat.{0} TopCat.{0}) f⟩
+  unfold claim4; intro S T f h
+  refine (TopCat.epi_iff_surjective _).2 fun y => ?_
+  by_contra hy
+  let _ : UniformSpace Prop := ⊤
+  let g (p : T → Prop) : T ⟶ UniformSpaceCat.of Prop := CategoryTheory.ConcreteCategory.ofHom (C := UniformSpaceCat) ⟨p, le_top⟩
+  have h1 : CategoryTheory.CategoryStruct.comp f (g fun z => ∃ x, CategoryTheory.ConcreteCategory.hom f x = z) = CategoryTheory.CategoryStruct.comp f (g fun _ => True) := by
+    ext x; exact (iff_of_true ⟨x, rfl⟩ trivial : (∃ z, CategoryTheory.ConcreteCategory.hom f z = CategoryTheory.ConcreteCategory.hom f x) ↔ True)
+  have h2 := CategoryTheory.ConcreteCategory.congr_hom ((CategoryTheory.cancel_epi f).1 h1) y
+  exact hy (of_eq_true h2)⟩
 theorem proof5 : obligation5 := ⟨True.intro, by
   unfold claim5; intro S T f h; have := h; exact CategoryTheory.isIso_of_reflects_iso f (CategoryTheory.forget₂ CpltSepUniformSpace.{0} UniformSpaceCat.{0})⟩
 open CategoryTheory in

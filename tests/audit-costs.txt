@@ -6,8 +6,9 @@
 # Measured by the teams JA, JC, JD and JE in their own worktrees, before integration 7 (with less vocabulary):
 #   GapIncidJC1, GapCatJD41, GapDeviceJE30, GapDeviceJE33, GapDeviceJE41, GapDeviceJE36,
 #   GapUnblockJA32, GapUnblockJA39, GapUnblockJA41, GapUnblockJA42, GapUnblockJA44,
-#   GapUnblockJA46, GapUnblockJA49, GapUnblockJA50, GapUnblockJA53, GapUnblockJA54.
+#   GapUnblockJA46, GapUnblockJA49, GapUnblockJA53, GapUnblockJA54.
 # Measured by the team JA in its own worktree, before integration 8: GapUnblockJA33, 57, 59, 61, 62, 64, 65.
+# Measured by the team JB in its own worktree, before integration 8: GapUnblockJB18, 21, 31, 32, 35, 36, 37.
 tests/BoundObjects/article.tex 705 5270
 tests/BracketPowers/article.tex 688 3625
 tests/CommaCategories/article.tex 189 4451
@@ -20,7 +21,7 @@ tests/GapCatJD21/article.tex 745 7168
 tests/GapCatJD36/article.tex 258 7405
 tests/GapCatJD41/article.tex 927 5134
 tests/GapCatOZ8/article.tex 538 3500
-tests/GapCatU8/article.tex 66 2909
+tests/GapCatU8/article.tex 59 2925
 tests/GapCatVZ9/article.tex 456 3113
 tests/GapCuratedQT2/article.tex 813 6531
 tests/GapCuratedQT8/article.tex 539 3811
@@ -99,9 +100,22 @@ tests/GapUnblockJA65/article.tex 98 2724
 tests/GapUnblockJA66/article.tex 481 3597
 tests/GapUnblockJA67/article.tex 74 3639
 tests/GapUnblockJB12/article.tex 945 4376
+tests/GapUnblockJB18/article.tex 453 3174
+tests/GapUnblockJB19/article.tex 88 3631
+tests/GapUnblockJB21/article.tex 452 4198
 tests/GapUnblockJB22/article.tex 978 3789
-tests/GapUnblockJB24/article.tex 1039 4537
+tests/GapUnblockJB24/article.tex 442 4415
+tests/GapUnblockJB25/article.tex 243 3159
 tests/GapUnblockJB26/article.tex 829 3786
+tests/GapUnblockJB30/article.tex 208 3012
+tests/GapUnblockJB31/article.tex 203 3482
+tests/GapUnblockJB32/article.tex 551 3891
+tests/GapUnblockJB33/article.tex 402 5335
+tests/GapUnblockJB34/article.tex 236 5586
+tests/GapUnblockJB35/article.tex 471 3584
+tests/GapUnblockJB36/article.tex 240 4813
+tests/GapUnblockJB37/article.tex 159 3174
+tests/GapUnblockJB38/article.tex 346 4144
 tests/GapUnblockJB4/article.tex 667 4028
 tests/GapUnblockQA8/article.tex 118 4081
 tests/Graphs/article.tex 86 1450

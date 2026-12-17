@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapUnblockJB19.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapUnblockJB19 "article.tex" "fnv1a64:03babf9c1c4798ed" with GapUnblockJB19.vocabulary
+#leanify_article GapUnblockJB19 "article.tex" "fnv1a64:b198d84e0f20ea69" with GapUnblockJB19.vocabulary

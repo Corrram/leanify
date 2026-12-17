@@ -1,0 +1,54 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 4, batch JB4)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{pshstalk}
+Let $X$ and $Y$ be presheafed spaces of commutative rings. Let $f\colon X\to Y$ be an open immersion. Let $x$ be a point of $X$. Then the stalk map of $f$ at $x$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pshcolimit}
+Let $J$ be a category. Let $F$ be a diagram of presheafed spaces of commutative rings on $J$. Let $j\in J$. If $j$ is a terminal object, then the canonical morphism to the colimit of $F$ from its value at $j$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{pshsheaf}
+Let $X$ be a presheafed space of commutative rings. Let $U$ be an open set of $X$. If $X$ is a sheafed space of commutative rings, then the open subspace on $U$ is a sheafed space of commutative rings.
+\end{lemma}
+
+\begin{lemma}\label{lrssheaf}
+Let $X$ be a locally ringed space. Then the underlying presheafed space of $X$ is a sheafed space of commutative rings.
+\end{lemma}
+
+\begin{lemma}\label{lrsscheme}
+Let $X$ and $Y$ be locally ringed spaces. Let $f\colon X\to Y$ be an open immersion. Let $S$ be a scheme. If $Y$ is the underlying locally ringed space of $S$, then there is a scheme $T$ such that $X$ is the underlying locally ringed space of $T$.
+\end{lemma}
+
+\begin{lemma}\label{lrsspecscheme}
+Let $R$ be an object of the category of commutative rings. Then there is a scheme $S$ such that the spectrum of $R$ as a locally ringed space is the underlying locally ringed space of $S$.
+\end{lemma}
+
+\begin{lemma}\label{sectiongerms}
+Let $X$ be a locally ringed space. Let $U$ be an open set of $X$. Let $s$ be a section of the structure sheaf of $X$ over $U$. Let $t$ be a section of the structure sheaf of $X$ over $U$. Suppose that for every point $x$ of $X$, $s$ agrees with $t$ in a neighborhood of $x$. Then $s=t$.
+\end{lemma}
+
+\begin{lemma}\label{sectionunit}
+Let $X$ be a locally ringed space. Let $U$ be an open set of $X$. Let $s$ be a section of the structure sheaf of $X$ over $U$. Then $s$ is invertible if and only if the basic open set of $s$ is $U$.
+\end{lemma}
+
+\begin{lemma}\label{sectionnil}
+Let $X$ be a locally ringed space. Let $U$ be an open set of $X$. Let $s$ be a section of the structure sheaf of $X$ over $U$. Let $x$ be a point of $X$. If $s$ is nilpotent, then $x$ is a zero of $s$.
+\end{lemma}
+
+\begin{lemma}\label{sectionzero}
+Let $X$ be a locally ringed space. Let $U$ and $V$ be open sets of $X$. Let $s$ be a section of the structure sheaf of $X$ over $U$. Suppose that $V$ is the basic open set of $s$. Let $x$ be a point of $X$. Then $x$ is a zero of $s$ if and only if $x$ is not contained in $V$.
+\end{lemma}
+
+\end{document}

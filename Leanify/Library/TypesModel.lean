@@ -633,6 +633,33 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.Topology.Category.DeltaGenerated
+import Mathlib.Topology.Category.Locale
+import Mathlib.Topology.Order.Category.FrameAdjunction
+import Mathlib.Topology.Category.CompHausLike.Limits
+import Mathlib.Topology.Category.Profinite.AsLimit
+import Mathlib.Geometry.RingedSpace.PresheafedSpace.HasColimits
+import Mathlib.Geometry.RingedSpace.Basic
+import Mathlib.Geometry.RingedSpace.SheafedSpace
+import Mathlib.Topology.Homotopy.Path
+import Mathlib.Topology.Homotopy.Lifting
+import Mathlib.MeasureTheory.Integral.CurveIntegral.Basic
+import Mathlib.Analysis.Analytic.Basic
+import Mathlib.Topology.Algebra.AffineSubspace
+import Mathlib.Analysis.BoxIntegral.Integrability
+import Mathlib.Analysis.BoxIntegral.Partition.Measure
+import Mathlib.MeasureTheory.Covering.VitaliFamily
+import Mathlib.Analysis.Calculus.ContDiff.Basic
+import Mathlib.Analysis.BoxIntegral.Partition.Basic
+import Mathlib.Analysis.BoxIntegral.Partition.SubboxInduction
+import Mathlib.MeasureTheory.Measure.AddContent
+import Mathlib.Topology.MetricSpace.BundledFun
+import Mathlib.Geometry.Group.WordMetric
+import Mathlib.Analysis.InnerProductSpace.StandardSubspace
+import Mathlib.MeasureTheory.OuterMeasure.OfAddContent
+import Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension
+import Mathlib.Analysis.Meromorphic.Divisor
+import Mathlib.Geometry.Manifold.DerivationBundle
 import Mathlib.LinearAlgebra.RootSystem.Base
 import Mathlib.LinearAlgebra.RootSystem.WeylGroup
 import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
@@ -13633,19 +13660,19 @@ noncomputable abbrev JBLightTransitionOf  (S : JBLightProfiniteOf) (m n : ℝ) :
 /-- JB: the one-point compactification of the natural numbers. -/
 noncomputable abbrev JBNatInftyOf   : JBLightProfiniteOf := LightProfinite.NatUnionInfty
 /-- JB: a functor from a category `J` to a large category: a diagram of shape `J`. -/
-abbrev JBDiagramOf.{w} (J : Type) (C : Type w) [SmallCategory J] [SmallCategory.{w} C] : Type w := CategoryTheory.Functor J C
+abbrev JBDiagramOf.{w, u} (J : Type u) (C : Type w) [SmallCategory.{u} J] [SmallCategory.{w} C] : Type (max u w) := CategoryTheory.Functor J C
 /-- of a diagram `F` of profinite spaces and an object `j` of its shape: the object `F(j)` (Mathlib `F.obj j`) -/
-noncomputable abbrev JBProfiniteDiagObjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteOf) (j : J) : JBProfiniteOf := F.obj j
+noncomputable abbrev JBProfiniteDiagObjOf.{u} {J : Type u} [SmallCategory.{u} J] (F : JBDiagramOf J JBProfiniteOf) (j : J) : JBProfiniteOf := F.obj j
 /-- of a diagram `F` of profinite spaces and a morphism `u : i → j` of its shape: the morphism `F(u) : F(i) → F(j)` (Mathlib `F.map u`) -/
-noncomputable abbrev JBProfiniteDiagMapOf {J : Type} [SmallCategory J] {i j : J} (F : JBDiagramOf J JBProfiniteOf) (u : i ⟶ j) : JBProfiniteDiagObjOf F i ⟶ JBProfiniteDiagObjOf F j := F.map u
+noncomputable abbrev JBProfiniteDiagMapOf.{u} {J : Type u} [SmallCategory.{u} J] {i j : J} (F : JBDiagramOf J JBProfiniteOf) (u : i ⟶ j) : JBProfiniteDiagObjOf F i ⟶ JBProfiniteDiagObjOf F j := F.map u
 /-- of a diagram `F` of profinite spaces: its limit, the space of the families of points `x(j)` of the `F(j)` with `F(u)(x(i)) = x(j)` for every morphism `u : i → j` (Mathlib `Profinite.limitCone`) -/
 noncomputable abbrev JBProfiniteLimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteOf) : JBProfiniteOf := (Profinite.limitCone F).pt
 /-- of a diagram `F` of profinite spaces and an object `j` of its shape: the morphism from the limit of `F` to `F(j)` (Mathlib `(Profinite.limitCone F).π.app j`) -/
 noncomputable abbrev JBProfiniteLimitProjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteOf) (j : J) : JBProfiniteLimitOf F ⟶ JBProfiniteDiagObjOf F j := (Profinite.limitCone F).π.app j
 /-- of a diagram `F` of compact hausdorff spaces and an object `j` of its shape: the object `F(j)` (Mathlib `F.obj j`) -/
-noncomputable abbrev JBCompHausDiagObjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBCompHausOf) (j : J) : JBCompHausOf := F.obj j
+noncomputable abbrev JBCompHausDiagObjOf.{u} {J : Type u} [SmallCategory.{u} J] (F : JBDiagramOf J JBCompHausOf) (j : J) : JBCompHausOf := F.obj j
 /-- of a diagram `F` of compact hausdorff spaces and a morphism `u : i → j` of its shape: the morphism `F(u) : F(i) → F(j)` (Mathlib `F.map u`) -/
-noncomputable abbrev JBCompHausDiagMapOf {J : Type} [SmallCategory J] {i j : J} (F : JBDiagramOf J JBCompHausOf) (u : i ⟶ j) : JBCompHausDiagObjOf F i ⟶ JBCompHausDiagObjOf F j := F.map u
+noncomputable abbrev JBCompHausDiagMapOf.{u} {J : Type u} [SmallCategory.{u} J] {i j : J} (F : JBDiagramOf J JBCompHausOf) (u : i ⟶ j) : JBCompHausDiagObjOf F i ⟶ JBCompHausDiagObjOf F j := F.map u
 /-- of a diagram `F` of compact hausdorff spaces: its limit, the space of the families of points `x(j)` of the `F(j)` with `F(u)(x(i)) = x(j)` for every morphism `u : i → j` (Mathlib `CompHaus.limitCone`) -/
 noncomputable abbrev JBCompHausLimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBCompHausOf) : JBCompHausOf := (CompHaus.limitCone F).pt
 /-- of a diagram `F` of compact hausdorff spaces and an object `j` of its shape: the morphism from the limit of `F` to `F(j)` (Mathlib `(CompHaus.limitCone F).π.app j`) -/
@@ -13689,9 +13716,9 @@ abbrev JBProfiniteGrpSurjectiveOf  {X Y : JBProfiniteGrpOf} (f : X ⟶ Y) : Prop
 /-- of a morphism between two profinite groups: injective as a map of the elements (Mathlib `Function.Injective f`) -/
 abbrev JBProfiniteGrpInjectiveOf  {X Y : JBProfiniteGrpOf} (f : X ⟶ Y) : Prop := Function.Injective (CategoryTheory.ConcreteCategory.hom (C := ProfiniteGrp.{0}) f)
 /-- of a diagram `F` of profinite groups and an object `j` of its shape: the object `F(j)` (Mathlib `F.obj j`) -/
-noncomputable abbrev JBProfiniteGrpDiagObjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteGrpOf) (j : J) : JBProfiniteGrpOf := F.obj j
+noncomputable abbrev JBProfiniteGrpDiagObjOf.{u} {J : Type u} [SmallCategory.{u} J] (F : JBDiagramOf J JBProfiniteGrpOf) (j : J) : JBProfiniteGrpOf := F.obj j
 /-- of a diagram `F` of profinite groups and a morphism `u : i → j` of its shape: the morphism `F(u) : F(i) → F(j)` (Mathlib `F.map u`) -/
-noncomputable abbrev JBProfiniteGrpDiagMapOf {J : Type} [SmallCategory J] {i j : J} (F : JBDiagramOf J JBProfiniteGrpOf) (u : i ⟶ j) : JBProfiniteGrpDiagObjOf F i ⟶ JBProfiniteGrpDiagObjOf F j := F.map u
+noncomputable abbrev JBProfiniteGrpDiagMapOf.{u} {J : Type u} [SmallCategory.{u} J] {i j : J} (F : JBDiagramOf J JBProfiniteGrpOf) (u : i ⟶ j) : JBProfiniteGrpDiagObjOf F i ⟶ JBProfiniteGrpDiagObjOf F j := F.map u
 /-- of a diagram `F` of profinite groups: its limit, the space of the families of points `x(j)` of the `F(j)` with `F(u)(x(i)) = x(j)` for every morphism `u : i → j` (Mathlib `ProfiniteGrp.limitCone`) -/
 noncomputable abbrev JBProfiniteGrpLimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteGrpOf) : JBProfiniteGrpOf := ProfiniteGrp.limit F
 /-- of a diagram `F` of profinite groups and an object `j` of its shape: the morphism from the limit of `F` to `F(j)` (Mathlib `(ProfiniteGrp.limitCone F).π.app j`) -/
@@ -13713,9 +13740,9 @@ abbrev JBProfiniteAddGrpSurjectiveOf  {X Y : JBProfiniteAddGrpOf} (f : X ⟶ Y) 
 /-- of a morphism between two additive profinite groups: injective as a map of the elements (Mathlib `Function.Injective f`) -/
 abbrev JBProfiniteAddGrpInjectiveOf  {X Y : JBProfiniteAddGrpOf} (f : X ⟶ Y) : Prop := Function.Injective (CategoryTheory.ConcreteCategory.hom (C := ProfiniteAddGrp.{0}) f)
 /-- of a diagram `F` of additive profinite groups and an object `j` of its shape: the object `F(j)` (Mathlib `F.obj j`) -/
-noncomputable abbrev JBProfiniteAddGrpDiagObjOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteAddGrpOf) (j : J) : JBProfiniteAddGrpOf := F.obj j
+noncomputable abbrev JBProfiniteAddGrpDiagObjOf.{u} {J : Type u} [SmallCategory.{u} J] (F : JBDiagramOf J JBProfiniteAddGrpOf) (j : J) : JBProfiniteAddGrpOf := F.obj j
 /-- of a diagram `F` of additive profinite groups and a morphism `u : i → j` of its shape: the morphism `F(u) : F(i) → F(j)` (Mathlib `F.map u`) -/
-noncomputable abbrev JBProfiniteAddGrpDiagMapOf {J : Type} [SmallCategory J] {i j : J} (F : JBDiagramOf J JBProfiniteAddGrpOf) (u : i ⟶ j) : JBProfiniteAddGrpDiagObjOf F i ⟶ JBProfiniteAddGrpDiagObjOf F j := F.map u
+noncomputable abbrev JBProfiniteAddGrpDiagMapOf.{u} {J : Type u} [SmallCategory.{u} J] {i j : J} (F : JBDiagramOf J JBProfiniteAddGrpOf) (u : i ⟶ j) : JBProfiniteAddGrpDiagObjOf F i ⟶ JBProfiniteAddGrpDiagObjOf F j := F.map u
 /-- of a diagram `F` of additive profinite groups: its limit, the space of the families of points `x(j)` of the `F(j)` with `F(u)(x(i)) = x(j)` for every morphism `u : i → j` (Mathlib `ProfiniteAddGrp.limitCone`) -/
 noncomputable abbrev JBProfiniteAddGrpLimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBProfiniteAddGrpOf) : JBProfiniteAddGrpOf := ProfiniteAddGrp.limit F
 /-- of a diagram `F` of additive profinite groups and an object `j` of its shape: the morphism from the limit of `F` to `F(j)` (Mathlib `(ProfiniteAddGrp.limitCone F).π.app j`) -/
@@ -15542,6 +15569,260 @@ abbrev JASubDividedIdealOf {α : Type} [CommRing α] (g : ℝ → α → α) (I 
   ∃ (J : Ideal α) (D : DividedPowers J) (L : Ideal α), JADividedPowersAre D I g ∧ (L : Set α) = K ∧ D.IsSubDPIdeal L
 abbrev JADividedMorphismOf {α β : Type} [CommRing α] [CommRing β] (g : ℝ → α → α) (I : Set α) (d : ℝ → β → β) (K : Set β) (f : α → β) : Prop :=
   ∃ (J : Ideal α) (D : DividedPowers J) (L : Ideal β) (E : DividedPowers L) (φ : α →+* β), JADividedPowersAre D I g ∧ JADividedPowersAre E K d ∧ ⇑φ = f ∧ D.IsDPMorphism E φ
+/-- of an object `S` of the category of profinite spaces: the limit of the quotients of `S` by its partitions into finitely many open sets (Mathlib `(Profinite.limitCone S.diagram).pt`) -/
+noncomputable abbrev JBProfiniteQuotLimitOf  (S : JBProfiniteOf) : JBProfiniteOf := (Profinite.limitCone (Profinite.diagram S)).pt
+/-- of an object `S` of the category of profinite spaces: the morphism that sends a point to the family of its classes (Mathlib `(Profinite.isoAsLimitConeLift S).hom`) -/
+noncomputable abbrev JBProfiniteToQuotLimitOf  (S : JBProfiniteOf) : S ⟶ JBProfiniteQuotLimitOf S := (Profinite.isoAsLimitConeLift S).hom
+/-- of two morphisms `f : X → Z` and `g : Y → Z` of compact Hausdorff spaces: the space of the pairs `(x, y)` with `f(x) = g(y)` (Mathlib `CompHausLike.pullback f g`) -/
+noncomputable abbrev JBCompHausFiberProdOf  {X Y Z : JBCompHausOf} (f : X ⟶ Z) (g : Y ⟶ Z) : JBCompHausOf := (CompHausLike.pullback f g : CompHaus.{0})
+/-- of two morphisms `f : X → Z` and `g : Y → Z` of compact Hausdorff spaces: the morphism from their fiber product to `X` (Mathlib `CompHausLike.pullback.fst f g`) -/
+noncomputable abbrev JBCompHausFiberProdFstOf  {X Y Z : JBCompHausOf} (f : X ⟶ Z) (g : Y ⟶ Z) : JBCompHausFiberProdOf f g ⟶ X := CompHausLike.pullback.fst f g
+/-- of two morphisms `f : X → Z` and `g : Y → Z` of compact Hausdorff spaces: the morphism from their fiber product to `Y` (Mathlib `CompHausLike.pullback.snd f g`) -/
+noncomputable abbrev JBCompHausFiberProdSndOf  {X Y Z : JBCompHausOf} (f : X ⟶ Z) (g : Y ⟶ Z) : JBCompHausFiberProdOf f g ⟶ Y := CompHausLike.pullback.snd f g
+/-- of two morphisms `f : X → Z` and `g : Y → Z` of profinite spaces: the space of the pairs `(x, y)` with `f(x) = g(y)` (Mathlib `CompHausLike.pullback f g`) -/
+noncomputable abbrev JBProfiniteFiberProdOf  {X Y Z : JBProfiniteOf} (f : X ⟶ Z) (g : Y ⟶ Z) : JBProfiniteOf := (CompHausLike.pullback f g : Profinite.{0})
+/-- of two morphisms `f : X → Z` and `g : Y → Z` of profinite spaces: the morphism from their fiber product to `X` (Mathlib `CompHausLike.pullback.fst f g`) -/
+noncomputable abbrev JBProfiniteFiberProdFstOf  {X Y Z : JBProfiniteOf} (f : X ⟶ Z) (g : Y ⟶ Z) : JBProfiniteFiberProdOf f g ⟶ X := CompHausLike.pullback.fst f g
+/-- of two morphisms `f : X → Z` and `g : Y → Z` of profinite spaces: the morphism from their fiber product to `Y` (Mathlib `CompHausLike.pullback.snd f g`) -/
+noncomputable abbrev JBProfiniteFiberProdSndOf  {X Y Z : JBProfiniteOf} (f : X ⟶ Z) (g : Y ⟶ Z) : JBProfiniteFiberProdOf f g ⟶ Y := CompHausLike.pullback.snd f g
+/-- JB: locale (Mathlib `Locale.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBLocaleOf : Type 1 := Locale.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBLocaleCat : SmallCategory.{1} JBLocaleOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (Locale.{0}))
+/-- of a frame, named as the whole set of its elements: the frame as a locale (Mathlib `Locale.of F`) -/
+noncomputable abbrev JBLocaleMkOf {X : Type} [Order.Frame X] (_s : Set X) : JBLocaleOf := Locale.of X
+/-- of an object `X` of the category of topological spaces: the frame of its open sets, as a locale (Mathlib `topToLocale.obj X`) -/
+noncomputable abbrev JBTopToLocaleObjOf  (X : LZTopCatOf) : JBLocaleOf := (topToLocale).obj X
+/-- of a morphism `f : X → Y` of topological spaces: the morphism of locales that is the preimage under `f` on the open sets (Mathlib `topToLocale.map f`) -/
+noncomputable abbrev JBTopToLocaleMapOf  {X Y : LZTopCatOf} (f : X ⟶ Y) : JBTopToLocaleObjOf X ⟶ JBTopToLocaleObjOf Y := (topToLocale).map f
+/-- of a locale `L`: the space of the frame homomorphisms from `L` to the truth values, with the open sets `{x | x(u)}` for `u` in `L` (Mathlib `Locale.pt.obj L`) -/
+noncomputable abbrev JBLocalePtObjOf  (X : JBLocaleOf) : LZTopCatOf := (Locale.pt).obj X
+/-- of a morphism `f` of locales: the continuous map `x ↦ x ∘ f` (Mathlib `Locale.pt.map f`) -/
+noncomputable abbrev JBLocalePtMapOf  {X Y : JBLocaleOf} (f : X ⟶ Y) : JBLocalePtObjOf X ⟶ JBLocalePtObjOf Y := (Locale.pt).map f
+/-- of an object `X` of the category of topological spaces: the continuous map that sends a point to the filter of its open neighborhoods, as a point of the locale of open sets (Mathlib `Locale.adjunctionTopToLocalePT.unit.app X`) -/
+noncomputable abbrev JBLocaleUnitOf  (X : LZTopCatOf) : X ⟶ JBLocalePtObjOf (JBTopToLocaleObjOf X) := Locale.adjunctionTopToLocalePT.unit.app X
+/-- of a locale `L`: the morphism to `L` that sends `u` in `L` to the open set of the points `x` with `x(u)` (Mathlib `Locale.adjunctionTopToLocalePT.counit.app L`) -/
+noncomputable abbrev JBLocaleCounitOf  (L : JBLocaleOf) : JBTopToLocaleObjOf (JBLocalePtObjOf L) ⟶ L := Locale.adjunctionTopToLocalePT.counit.app L
+/-- JB: delta-generated space as an object of a category (Mathlib `DeltaGenerated.{0}`), a sort of the vocabulary in `Type 1`, whose objects the article binds. -/
+abbrev JBDeltaGeneratedOf : Type 1 := DeltaGenerated.{0}
+/-- JB: the category of these objects, as a category of the vocabulary (its morphisms in `Type`). -/
+instance JBDeltaGeneratedCat : SmallCategory.{1} JBDeltaGeneratedOf where
+  toCategory := inferInstanceAs (CategoryTheory.Category.{0} (DeltaGenerated.{0}))
+/-- of an object of the category of delta-generated spaces: the topological space, as an object of the category of topological spaces (Mathlib `DeltaGenerated.deltaGeneratedToTop`) -/
+noncomputable abbrev JBDeltaToTopObjOf  (X : JBDeltaGeneratedOf) : LZTopCatOf := (DeltaGenerated.deltaGeneratedToTop.{0}).obj X
+/-- of a morphism of delta-generated spaces: the continuous map, as a morphism of the category of topological spaces (Mathlib `DeltaGenerated.deltaGeneratedToTop.map f`) -/
+noncomputable abbrev JBDeltaToTopMapOf  {X Y : JBDeltaGeneratedOf} (f : X ⟶ Y) : JBDeltaToTopObjOf X ⟶ JBDeltaToTopObjOf Y := (DeltaGenerated.deltaGeneratedToTop.{0}).map f
+/-- of an object `X` of the category of topological spaces: the set `X` with the topology in which a set is open when its preimage under every continuous map from a space `ℝ^n` to `X` is (Mathlib `TopCat.toDeltaGenerated.obj X`) -/
+noncomputable abbrev JBTopToDeltaObjOf  (X : LZTopCatOf) : JBDeltaGeneratedOf := (TopCat.toDeltaGenerated.{0}).obj X
+/-- of a morphism `f` of topological spaces: the same map between the delta-generated coreflections (Mathlib `TopCat.toDeltaGenerated.map f`) -/
+noncomputable abbrev JBTopToDeltaMapOf  {X Y : LZTopCatOf} (f : X ⟶ Y) : JBTopToDeltaObjOf X ⟶ JBTopToDeltaObjOf Y := (TopCat.toDeltaGenerated.{0}).map f
+/-- of an object `X` of the category of topological spaces: the identity map of the set `X`, from the finer topology of the delta-generated coreflection to the topology of `X` (Mathlib `DeltaGenerated.coreflectorAdjunction.counit.app X`) -/
+noncomputable abbrev JBDeltaCounitOf  (X : LZTopCatOf) : JBDeltaToTopObjOf (JBTopToDeltaObjOf X) ⟶ X := DeltaGenerated.coreflectorAdjunction.counit.app X
+/-- The condition under which the JBTopPairOfEmbOf is defined. -/
+abbrev JBTopCatIsEmbeddingOf  {X Y : LZTopCatOf} (f : X ⟶ Y) : Prop := Topology.IsEmbedding (CategoryTheory.ConcreteCategory.hom (C := TopCat.{0}) f)
+/-- of a morphism `f : A → X` of the category of topological spaces that is an embedding: the pair `(X, A)` with `f` as its embedding (Mathlib `TopPair.of f`) -/
+noncomputable abbrev JBTopPairOfEmbOf  {X Y : LZTopCatOf} (f : X ⟶ Y) : JBTopPairOf := open Classical in if h : Topology.IsEmbedding (CategoryTheory.ConcreteCategory.hom (C := TopCat.{0}) f) then TopPair.of f h else TopPair.ofTopCat Y
+/-- JB: the points of the spaces with a presheaf, each with its object: a sort in `Type 1`, indexed by the object (`JBPShPointAt`, the guard of role `guard1`). -/
+def JBPShPointsOf : Type 1 := Σ X : JBPresheafedSpaceOf, (X : AlgebraicGeometry.PresheafedSpace.{0} CommRingCat.{0})
+/-- JB: the points of the spaces with a presheaf, of the object `X`. -/
+abbrev JBPShPointAt (X : JBPresheafedSpaceOf) : Type := (X : AlgebraicGeometry.PresheafedSpace.{0} CommRingCat.{0})
+/-- of a point `x` of a space `X` with a presheaf of commutative rings and a morphism `f : X → Y`: the point `f(x)` of `Y` (Mathlib `f.base x`) -/
+noncomputable abbrev JBPShImagePointOf  {X Y : JBPresheafedSpaceOf} (x : JBPShPointAt X) (f : X ⟶ Y) : JBPShPointAt Y := CategoryTheory.ConcreteCategory.hom (C := TopCat.{0}) f.base x
+/-- of a point `x` of a space `X` with a presheaf of commutative rings: the ring of the germs at `x` of the sections of the presheaf, as an object of the category of commutative rings (Mathlib `X.presheaf.stalk x`) -/
+noncomputable abbrev JBPShStalkOf  {X : JBPresheafedSpaceOf} (x : JBPShPointAt X) : LZCommRingCatOf := X.presheaf.stalk x
+/-- of a morphism `f : X → Y` of spaces with presheaves of commutative rings and a point `x` of `X`: the homomorphism from the stalk of `Y` at `f(x)` to the stalk of `X` at `x` (Mathlib `f.stalkMap x`) -/
+noncomputable abbrev JBPShStalkMapOf  {X Y : JBPresheafedSpaceOf} (f : X ⟶ Y) (x : JBPShPointAt X) : JBPShStalkOf (JBPShImagePointOf x f) ⟶ JBPShStalkOf x := AlgebraicGeometry.PresheafedSpace.Hom.stalkMap f x
+/-- of a space with a presheaf of commutative rings: the presheaf is a sheaf, sections that agree on the overlaps of an open cover come from exactly one section (Mathlib `X.presheaf.IsSheaf`) -/
+abbrev JBPShIsSheafOf  (X : JBPresheafedSpaceOf) : Prop := X.presheaf.IsSheaf
+/-- of a diagram `F` of presheafed spaces and an object `j` of its shape: the space `F(j)` (Mathlib `F.obj j`) -/
+noncomputable abbrev JBPShDiagObjOf.{u} {J : Type u} [SmallCategory.{u} J] (F : JBDiagramOf J JBPresheafedSpaceOf) (j : J) : JBPresheafedSpaceOf := F.obj j
+/-- of a diagram `F` of presheafed spaces: the colimit of the topological spaces, with the families of compatible sections as its presheaf (Mathlib `PresheafedSpace.colimit F`) -/
+noncomputable abbrev JBPShColimitOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBPresheafedSpaceOf) : JBPresheafedSpaceOf := AlgebraicGeometry.PresheafedSpace.colimit F
+/-- of a diagram `F` of presheafed spaces and an object `j` of its shape: the morphism from `F(j)` to the colimit of `F` (Mathlib `(PresheafedSpace.colimitCocone F).ι.app j`) -/
+noncomputable abbrev JBPShColimitInclOf {J : Type} [SmallCategory J] (F : JBDiagramOf J JBPresheafedSpaceOf) (j : J) : JBPShDiagObjOf F j ⟶ JBPShColimitOf F := (AlgebraicGeometry.PresheafedSpace.colimitCocone F).ι.app j
+/-- JB: the sections of the structure sheaf of a locally ringed space over its open subsets, each with its space: a sort in `Type 1`, indexed by the space (`JBLRSSectionAt`, the guard of role `guard1`). -/
+def JBLRSSectionsOf : Type 1 := Σ X : JBLocallyRingedSpaceOf, Σ U : TopologicalSpace.Opens (X : AlgebraicGeometry.LocallyRingedSpace.{0}), (X.presheaf.obj (Opposite.op U) : CommRingCat.{0})
+/-- JB: the sections of the structure sheaf of the locally ringed space `X` over its open subsets. -/
+abbrev JBLRSSectionAt (X : JBLocallyRingedSpaceOf) : Type := Σ U : TopologicalSpace.Opens (X : AlgebraicGeometry.LocallyRingedSpace.{0}), (X.presheaf.obj (Opposite.op U) : CommRingCat.{0})
+/-- A section is one over the open set `U`. -/
+abbrev JBLRSSectionOverOf  {X : JBLocallyRingedSpaceOf} (U : JBLRSOpenAt X) (s : JBLRSSectionAt X) : Prop := s.1 = U
+/-- of two sections `s` and `t` of a locally ringed space and a point `x`: both are defined at `x` and have the same germ at `x`, so that they agree on an open set that contains `x` (Mathlib `X.presheaf.germ U x hx s`) -/
+abbrev JBLRSSameGermOf  {X : JBLocallyRingedSpaceOf} (t : JBLRSSectionAt X) (x : JBLRSPointAt X) (s : JBLRSSectionAt X) : Prop := ∃ (hs : x ∈ s.1) (ht : x ∈ t.1), CategoryTheory.ConcreteCategory.hom (X.presheaf.germ s.1 x hs) s.2 = CategoryTheory.ConcreteCategory.hom (X.presheaf.germ t.1 x ht) t.2
+/-- of a point of a locally ringed space and an open subset `U` of the same space: it lies in `U` (Mathlib `x ∈ U`) -/
+abbrev JBLRSPointInOf  {X : JBLocallyRingedSpaceOf} (U : JBLRSOpenAt X) (x : JBLRSPointAt X) : Prop := x ∈ U
+/-- of a section `s` of a locally ringed space `X` over an open subset `U`: the set of the points of `U` at which the germ of `s` is invertible (Mathlib `RingedSpace.basicOpen X s`) -/
+noncomputable abbrev JBLRSBasicOpenOf  {X : JBLocallyRingedSpaceOf} (s : JBLRSSectionAt X) : JBLRSOpenAt X := X.toRingedSpace.basicOpen s.2
+/-- of a section `s` of a locally ringed space `X` over an open subset `U`: it has an inverse in the ring of the sections over `U` (Mathlib `IsUnit s`) -/
+abbrev JBLRSSectionUnitOf  {X : JBLocallyRingedSpaceOf} (s : JBLRSSectionAt X) : Prop := IsUnit s.2
+/-- of a section `s` of a locally ringed space `X` over an open subset `U`: a power of it is `0` (Mathlib `IsNilpotent s`) -/
+abbrev JBLRSSectionNilOf  {X : JBLocallyRingedSpaceOf} (s : JBLRSSectionAt X) : Prop := IsNilpotent s.2
+/-- A point is a zero of the section `s`. -/
+abbrev JBLRSZeroOf  {X : JBLocallyRingedSpaceOf} (s : JBLRSSectionAt X) (x : JBLRSPointAt X) : Prop := x ∈ X.toRingedSpace.zeroLocus {s.2}
+/-- in a topological space: a map `γ` from the real numbers to the space, of which only the values on `[0,1]` matter, where it is continuous; it goes from `γ(0)` to `γ(1)`: `Let $\gamma$ be a path in $X$ with $\gamma(0)=x$ and $\gamma(1)=y$.` (Mathlib `γ : Path x y`, with its extension `γ.extend`) -/
+abbrev JBIsPathOf {X : Type} [TopologicalSpace X] (g : ℝ → X) : Prop := ∃ (x y : X) (p : Path x y), (∀ t : unitInterval, p t = g t)
+/-- The condition under which the JBPathConcatOf is defined. -/
+abbrev JBPathConcatDomOf {X : Type} [TopologicalSpace X] (g h : ℝ → X) : Prop := (∃ (x y : X) (p : Path x y), (∀ t : unitInterval, p t = g t)) ∧ (∃ (x y : X) (p : Path x y), (∀ t : unitInterval, p t = h t)) ∧ g 1 = h 0
+/-- of a path `γ` from `x` to `y` and a path `δ` from `y` to `z`: the path from `x` to `z` that runs through `γ` on `[0, 1/2]` and through `δ` on `[1/2, 1]` (Mathlib `γ.trans δ`) -/
+noncomputable abbrev JBPathConcatOf {X : Type} [TopologicalSpace X] (g h : ℝ → X) : ℝ → X := fun t => if t ≤ 1 / 2 then g (2 * t) else h (2 * t - 1)
+/-- The condition under which the JBPathReverseOf is defined. -/
+abbrev JBPathReverseDomOf {X : Type} [TopologicalSpace X] (g : ℝ → X) : Prop := ∃ (x y : X) (p : Path x y), (∀ t : unitInterval, p t = g t)
+/-- of a path `γ`: the path `t ↦ γ(1 - t)` from its end to its start (Mathlib `γ.symm`) -/
+noncomputable abbrev JBPathReverseOf {X : Type} [TopologicalSpace X] (g : ℝ → X) : ℝ → X := fun t => g (1 - t)
+/-- of a point `x`: the path that stays at `x` (Mathlib `Path.refl x`) -/
+noncomputable abbrev JBPathConstOf {X : Type} (x : X) : ℝ → X := fun _ => x
+/-- of two paths from `x` to `y`: there is a continuous family of paths from `x` to `y` that joins them, the ends are fixed (Mathlib `Path.Homotopic γ δ`) -/
+abbrev JBPathHomotopicOf {X : Type} [TopologicalSpace X] (h g : ℝ → X) : Prop := ∃ (x y : X) (p q : Path x y), (∀ t : unitInterval, p t = g t) ∧ (∀ t : unitInterval, q t = h t) ∧ p.Homotopic q
+/-- The condition under which the JBPathLiftOf is defined. -/
+abbrev JBPathLiftDomOf {E X : Type} [TopologicalSpace E] [TopologicalSpace X] (g : ℝ → X) (p : E → X) (e : E) : Prop := IsCoveringMap p ∧ p e = g 0 ∧ ∃ (x y : X) (q : Path x y), (∀ t : unitInterval, q t = g t)
+/-- of a path `γ` in `X`, a covering map `p : E → X` and a point `e` of `E` with `p(e) = γ(0)`: the only path in `E` that starts at `e` and whose image under `p` is `γ` (Mathlib `IsCoveringMap.liftPath`); its end is the image of `e` under the monodromy of `γ` -/
+noncomputable abbrev JBPathLiftOf {E X : Type} [TopologicalSpace E] [TopologicalSpace X] (g : ℝ → X) (p : E → X) (e : E) : ℝ → E := open Classical in if h : ∃ l : C(unitInterval, E), l 0 = e ∧ ∀ t : unitInterval, p (l t) = g t then Set.IccExtend (zero_le_one : (0:ℝ) ≤ 1) ⇑(Classical.choose h) else fun _ => e
+/-- on a real normed space: a map `ω` that gives for every point `x` a continuous linear functional `ω(x)`: `Let $\omega$ be a one-form on $X$.` (Mathlib `ω : X → X →L[ℝ] ℝ`) -/
+abbrev JBOneFormOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (w : X → X → ℝ) : Prop := ∃ η : X → X →L[ℝ] ℝ, ∀ x v, η x v = w x v
+/-- of a one-form `ω` on a real normed space: the function `t ↦ ω(γ(t))(γ'(t))` is integrable on `[0,1]` (Mathlib `CurveIntegrable ω γ`) -/
+abbrev JBCurveIntegrableOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (g : ℝ → X) (w : X → X → ℝ) : Prop := ∃ (x y : X) (p : Path x y) (η : X → X →L[ℝ] ℝ), (∀ t : unitInterval, p t = g t) ∧ (∀ x v, η x v = w x v) ∧ CurveIntegrable η p
+/-- The condition under which the JBCurveIntegralOf is defined. -/
+abbrev JBCurveIntegralDomOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (w : X → X → ℝ) (g : ℝ → X) : Prop := ∃ (x y : X) (p : Path x y) (η : X → X →L[ℝ] ℝ), (∀ t : unitInterval, p t = g t) ∧ (∀ x v, η x v = w x v) ∧ CurveIntegrable η p
+/-- of a one-form `ω` and a path `γ` along which it is integrable: `∫₀¹ ω(γ(t))(γ'(t)) dt` (Mathlib `curveIntegral ω γ`) -/
+noncomputable abbrev JBCurveIntegralOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (w : X → X → ℝ) (g : ℝ → X) : ℝ := open Classical in if h : ∃ (x y : X) (p : Path x y) (η : X → X →L[ℝ] ℝ), (∀ t : unitInterval, p t = g t) ∧ (∀ x v, η x v = w x v) ∧ CurveIntegrable η p then curveIntegral h.choose_spec.choose_spec.choose_spec.choose h.choose_spec.choose_spec.choose else 0
+/-- on a real normed space `X` with values in a real normed space `Y`: a sequence of maps `p_n`, each `p_n(y) = q_n(y, …, y)` for a continuous `n`-linear map `q_n`: `Let $p$ be a formal multilinear series on $X$ with values in $Y$.` (Mathlib `q : FormalMultilinearSeries ℝ X Y`) -/
+abbrev JBMultilinearSeriesOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (p : ℝ → X → Y) : Prop := ∃ q : FormalMultilinearSeries ℝ X Y, (∀ (n : ℕ) (y : X), q n (fun _ => y) = p n y)
+/-- of a map `f` between real normed spaces, a formal multilinear series `p` and a point `x`: `f(x + y) = ∑ p_n(y)` for every `y` in a ball about `0` in which the series converges (Mathlib `HasFPowerSeriesAt f p x`) -/
+abbrev JBSeriesAtOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (p : ℝ → X → Y) (x : X) (f : X → Y) : Prop := ∃ q : FormalMultilinearSeries ℝ X Y, (∀ (n : ℕ) (y : X), q n (fun _ => y) = p n y) ∧ HasFPowerSeriesAt f q x
+/-- of a map `f` between real normed spaces, a formal multilinear series `p` and a point `x`: `r > 0` is at most the radius of convergence of `p` and `f(x + y) = ∑ p_n(y)` for every `y` with `‖y‖ < r` (Mathlib `HasFPowerSeriesOnBall f p x r`) -/
+abbrev JBSeriesOnBallOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (p : ℝ → X → Y) (r : ℝ) (x : X) (f : X → Y) : Prop := ∃ q : FormalMultilinearSeries ℝ X Y, (∀ (n : ℕ) (y : X), q n (fun _ => y) = p n y) ∧ HasFPowerSeriesOnBall f q x (ENNReal.ofReal r)
+/-- of a map `f` between real normed spaces, a formal multilinear series `p` and a point `x`: `f(x + y) = ∑ p_n(y)` for every `y` in a ball about `0` with `x + y` in `s` or `y = 0` (Mathlib `HasFPowerSeriesWithinAt f p s x`) -/
+abbrev JBSeriesWithinAtOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (p : ℝ → X → Y) (s : Set X) (x : X) (f : X → Y) : Prop := ∃ q : FormalMultilinearSeries ℝ X Y, (∀ (n : ℕ) (y : X), q n (fun _ => y) = p n y) ∧ HasFPowerSeriesWithinAt f q s x
+/-- of a map `f` between real normed spaces, a formal multilinear series `p` and a point `x`: `r > 0` is at most the radius of convergence of `p` and `f(x + y) = ∑ p_n(y)` for every `y` with `‖y‖ < r` and `x + y` in `s` or `y = 0` (Mathlib `HasFPowerSeriesWithinOnBall f p s x r`) -/
+abbrev JBSeriesWithinOnBallOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (p : ℝ → X → Y) (s : Set X) (r : ℝ) (x : X) (f : X → Y) : Prop := ∃ q : FormalMultilinearSeries ℝ X Y, (∀ (n : ℕ) (y : X), q n (fun _ => y) = p n y) ∧ HasFPowerSeriesWithinOnBall f q s x (ENNReal.ofReal r)
+/-- of a real vector space `X` with a topology: a family of seminorms `p_i` such that the sets `{x | p_i(x) < ε for i in F}`, for finite sets `F` of indices and `ε > 0`, are a basis of the neighborhoods of `0`, and the topology is invariant under translations: `Suppose that $p$ is a defining system of seminorms of $X$.` (Mathlib `WithSeminorms p`) -/
+abbrev JBGeneratingSeminormsOf {I X : Type} [AddCommGroup X] [Module ℝ X] [TopologicalSpace X] (p : I → X → ℝ) : Prop := ∃ q : SeminormFamily ℝ X I, (∀ i x, q i x = p i x) ∧ WithSeminorms q
+/-- of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the sums `∑ f(x_J) vol(J)` have a limit, where the tagged partitions of `B` into boxes have their tags in the closed boxes, and one number `δ > 0` bounds the size of all boxes of a partition (Mathlib `BoxIntegral.Integrable B BoxIntegral.IntegrationParams.Riemann f volume`) -/
+abbrev JBRiemannIntegrableOf {ι : Type} [Fintype ι] (B : Set (ι → ℝ)) (f : (ι → ℝ) → ℝ) : Prop := JBIsBoxAux B ∧ BoxIntegral.Integrable (JBBox B) BoxIntegral.IntegrationParams.Riemann f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- The condition under which the JBRiemannIntegralOf is defined. -/
+abbrev JBRiemannIntegralDomOf {ι : Type} [Fintype ι] (f : (ι → ℝ) → ℝ) (B : Set (ι → ℝ)) : Prop := JBIsBoxAux B ∧ BoxIntegral.Integrable (JBBox B) BoxIntegral.IntegrationParams.Riemann f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the limit of the sums `∑ f(x_J) vol(J)`, where the tagged partitions of `B` into boxes have their tags in the closed boxes, and one number `δ > 0` bounds the size of all boxes of a partition (Mathlib `BoxIntegral.integral B BoxIntegral.IntegrationParams.Riemann f volume`) -/
+noncomputable abbrev JBRiemannIntegralOf {ι : Type} [Fintype ι] (f : (ι → ℝ) → ℝ) (B : Set (ι → ℝ)) : ℝ := BoxIntegral.integral (JBBox B) BoxIntegral.IntegrationParams.Riemann f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the sums `∑ f(x_J) vol(J)` have a limit, where the tagged partitions of `B` into boxes have any tags in the closed box of `B`, and a function `δ > 0` of the tag bounds the size of a box (Mathlib `BoxIntegral.Integrable B BoxIntegral.IntegrationParams.McShane f volume`) -/
+abbrev JBMcShaneIntegrableOf {ι : Type} [Fintype ι] (B : Set (ι → ℝ)) (f : (ι → ℝ) → ℝ) : Prop := JBIsBoxAux B ∧ BoxIntegral.Integrable (JBBox B) BoxIntegral.IntegrationParams.McShane f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- The condition under which the JBMcShaneIntegralOf is defined. -/
+abbrev JBMcShaneIntegralDomOf {ι : Type} [Fintype ι] (f : (ι → ℝ) → ℝ) (B : Set (ι → ℝ)) : Prop := JBIsBoxAux B ∧ BoxIntegral.Integrable (JBBox B) BoxIntegral.IntegrationParams.McShane f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the limit of the sums `∑ f(x_J) vol(J)`, where the tagged partitions of `B` into boxes have any tags in the closed box of `B`, and a function `δ > 0` of the tag bounds the size of a box (Mathlib `BoxIntegral.integral B BoxIntegral.IntegrationParams.McShane f volume`) -/
+noncomputable abbrev JBMcShaneIntegralOf {ι : Type} [Fintype ι] (f : (ι → ℝ) → ℝ) (B : Set (ι → ℝ)) : ℝ := BoxIntegral.integral (JBBox B) BoxIntegral.IntegrationParams.McShane f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the sums `∑ f(x_J) vol(J)` have a limit, where the tagged partitions of `B` into boxes have their tags in the closed boxes, and a function `δ > 0` of the tag bounds the size of a box (Mathlib `BoxIntegral.Integrable B BoxIntegral.IntegrationParams.Henstock f volume`) -/
+abbrev JBHenstockIntegrableOf {ι : Type} [Fintype ι] (B : Set (ι → ℝ)) (f : (ι → ℝ) → ℝ) : Prop := JBIsBoxAux B ∧ BoxIntegral.Integrable (JBBox B) BoxIntegral.IntegrationParams.Henstock f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- The condition under which the JBHenstockIntegralOf is defined. -/
+abbrev JBHenstockIntegralDomOf {ι : Type} [Fintype ι] (f : (ι → ℝ) → ℝ) (B : Set (ι → ℝ)) : Prop := JBIsBoxAux B ∧ BoxIntegral.Integrable (JBBox B) BoxIntegral.IntegrationParams.Henstock f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- of a real function `f` of the real vectors with a finite index set and a half-open box `B`: the limit of the sums `∑ f(x_J) vol(J)`, where the tagged partitions of `B` into boxes have their tags in the closed boxes, and a function `δ > 0` of the tag bounds the size of a box (Mathlib `BoxIntegral.integral B BoxIntegral.IntegrationParams.Henstock f volume`) -/
+noncomputable abbrev JBHenstockIntegralOf {ι : Type} [Fintype ι] (f : (ι → ℝ) → ℝ) (B : Set (ι → ℝ)) : ℝ := BoxIntegral.integral (JBBox B) BoxIntegral.IntegrationParams.Henstock f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι))
+/-- of a real function `f` of the real vectors with a finite index set and a tagged box prepartition `p` over it: the sum of `f(x_J) vol(J)` over the boxes `J` of `p` with their tags `x_J` (Mathlib `BoxIntegral.integralSum f volume p`) -/
+noncomputable abbrev JBBoxSumOf {ι : Type} [Fintype ι] (f : (ι → ℝ) → ℝ) (p : QTTaggedOf ι) : ℝ := BoxIntegral.integralSum f (BoxIntegral.BoxAdditiveMap.volume (E := ℝ) (ι := ι)) p.2
+/-- A collection of sets is a prepartition of the box `B`. -/
+abbrev JBIsPrepartitionOf {ι : Type} (B : Set (ι → ℝ)) (p : Set (Set (ι → ℝ))) : Prop := JBIsBoxAux B ∧ ∃ π : BoxIntegral.Prepartition (JBBox B), (∀ A : Set (ι → ℝ), A ∈ p ↔ ∃ J ∈ π, (J : Set (ι → ℝ)) = A)
+/-- A collection of sets is a partition into boxes of the box `B`. -/
+abbrev JBIsBoxPartitionOf {ι : Type} (B : Set (ι → ℝ)) (p : Set (Set (ι → ℝ))) : Prop := JBIsBoxAux B ∧ ∃ π : BoxIntegral.Prepartition (JBBox B), (∀ A : Set (ι → ℝ), A ∈ p ↔ ∃ J ∈ π, (J : Set (ι → ℝ)) = A) ∧ π.IsPartition
+/-- The condition under which the JBIterDerivOf is defined. -/
+abbrev JBIterDerivDomOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (n : ℝ) (f : X → Y) (x _y : X) : Prop := ∃ k : ℕ, n = k ∧ ContDiffAt ℝ k f x
+/-- of a natural number `n`, an `n` times differentiable map `f` between real normed spaces, a point `x` and a vector `y`: the `n`-th derivative of `t ↦ f(x + ty)` at `0`, which is `D^n f(x)(y, …, y)` (Mathlib `iteratedFDeriv ℝ n f x fun _ => y`, the terms of `ftaylorSeries ℝ f x`) -/
+noncomputable abbrev JBIterDerivOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (n : ℝ) (f : X → Y) (x y : X) : Y := iteratedFDeriv ℝ ⌊n⌋₊ f x (fun _ => y)
+/-- A map from the points to collections of sets is a Vitali family for the measure. -/
+abbrev JBVitaliOf {X : Type} [PseudoMetricSpace X] [MeasurableSpace X] (m : MeasureTheory.Measure X) (V : X → Set (Set X)) : Prop := ∃ v : VitaliFamily m, v.setsAt = V
+/-- The condition under which the JBPrepartDistortionOf is defined. -/
+abbrev JBPrepartDistortionDomOf {ι : Type} [Fintype ι] (p : Set (Set (ι → ℝ))) : Prop := ∃ (B : BoxIntegral.Box ι) (π : BoxIntegral.Prepartition B), ∀ A : Set (ι → ℝ), A ∈ p ↔ ∃ J ∈ π, (J : Set (ι → ℝ)) = A
+/-- of a prepartition of a half-open box over a finite index set: the largest of the distortions of its boxes, and `0` if it has no box (Mathlib `BoxIntegral.Prepartition.distortion π`) -/
+noncomputable abbrev JBPrepartDistortionOf {ι : Type} [Fintype ι] (p : Set (Set (ι → ℝ))) : ℝ := open Classical in if h : ∃ (B : BoxIntegral.Box ι) (π : BoxIntegral.Prepartition B), ∀ A : Set (ι → ℝ), A ∈ p ↔ ∃ J ∈ π, (J : Set (ι → ℝ)) = A then (h.choose_spec.choose.distortion : ℝ) else 0
+/-- of a prepartition of a half-open box and a half-open box `D`: the nonempty intersections of its boxes with `D`, a prepartition of `D` (Mathlib `BoxIntegral.Prepartition.restrict π D`) -/
+noncomputable abbrev JBPrepartRestrictOf {ι : Type} (p : Set (Set (ι → ℝ))) (D : Set (ι → ℝ)) : Set (Set (ι → ℝ)) := {A | A.Nonempty ∧ ∃ K ∈ p, A = D ∩ K}
+/-- The condition under which the JBSplitCenterOf is defined. -/
+abbrev JBSplitCenterDomOf {ι : Type} [Fintype ι] (B : Set (ι → ℝ)) : Prop := JBIsBoxAux B
+/-- of a half-open box over a finite index set: the boxes into which the hyperplanes through its center cut it (Mathlib `BoxIntegral.Prepartition.splitCenter B`) -/
+noncomputable abbrev JBSplitCenterOf {ι : Type} [Fintype ι] (B : Set (ι → ℝ)) : Set (Set (ι → ℝ)) := {A | ∃ J ∈ BoxIntegral.Prepartition.splitCenter (JBBox B), (J : Set (ι → ℝ)) = A}
+/-- of a real normed space `X`, as a map `b` from an index set: every `x` in `X` is in exactly one way a sum `∑ a_i b(i)` that converges unconditionally, and the coefficients are continuous: `Suppose that $b$ is an unconditional Schauder basis of $X$.` (Mathlib `UnconditionalSchauderBasis I ℝ X`) -/
+abbrev JBUncondBasisOf {I X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (e : I → X) : Prop := ∃ s : UnconditionalSchauderBasis I ℝ X, ∀ i, s i = e i
+/-- The condition under which the JBUncondConstOf is defined. -/
+abbrev JBUncondConstDomOf {I X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (e : I → X) : Prop := ∃ s : UnconditionalSchauderBasis I ℝ X, ∀ i, s i = e i
+/-- of an unconditional Schauder basis `b` of a real normed space: the supremum of the norms of the projections `∑ a_i b(i) ↦ ∑_{i ∈ A} a_i b(i)` for the finite sets `A` of indices, a number in `[0,∞]` (Mathlib `UnconditionalSchauderBasis.enormProjBound`) -/
+noncomputable abbrev JBUncondConstOf {I X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (e : I → X) : ENNReal := open Classical in if h : ∃ s : UnconditionalSchauderBasis I ℝ X, ∀ i, s i = e i then UnconditionalSchauderBasis.enormProjBound h.choose else 0
+/-- of a content `λ`: `λ(K) = inf λ(K')` for every compact set `K`, over the compact sets `K'` whose interior contains `K` (Mathlib `MeasureTheory.Content.ContentRegular`) -/
+abbrev JBContentRegularOf {X : Type} [TopologicalSpace X] (m : Set X → ENNReal) : Prop := ∃ c : MeasureTheory.Content X, (∀ K : TopologicalSpace.Compacts X, m K = c K) ∧ c.ContentRegular
+/-- The condition under which the JBContentMeasureOf is defined. -/
+abbrev JBContentMeasureDomOf {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] (m : Set X → ENNReal) : Prop := JBContentOf m
+/-- of a content `λ` on a Hausdorff space with its Borel sets: the Borel measure with the values of the outer measure that `λ` induces (Mathlib `MeasureTheory.Content.measure`) -/
+noncomputable abbrev JBContentMeasureOf {X : Type} [TopologicalSpace X] [MeasurableSpace X] [BorelSpace X] [T2Space X] (m : Set X → ENNReal) : MeasureTheory.Measure X := open Classical in if h : JBContentOf m then (Classical.choose h).measure else 0
+/-- A set function is an additive content on the collection `C`. -/
+abbrev JBAddContentOnOf {X : Type} (C : Set (Set X)) (m : Set X → ENNReal) : Prop := ∃ c : MeasureTheory.AddContent ENNReal C, (∀ A ∈ C, c A = m A)
+/-- of an additive content `m` on a collection `C`: `m(A) ≤ ∑ m(A_n)` when `A` and the sets `A_0, A_1, …` with the union `A` are in `C` (Mathlib `MeasureTheory.AddContent.IsSigmaSubadditive`) -/
+abbrev JBSigmaSubadditiveOf {X : Type} (C : Set (Set X)) (m : Set X → ENNReal) : Prop := ∃ c : MeasureTheory.AddContent ENNReal C, (∀ A ∈ C, c A = m A) ∧ c.IsSigmaSubadditive
+/-- on a set `X`: a collection of subsets that contains `∅` and is closed under complements and under countable unions of pairwise disjoint members: `Let $\\mathcal{D}$ be a Dynkin system on $X$.` (Mathlib `MeasurableSpace.DynkinSystem X`) -/
+abbrev JBDynkinOf {X : Type} (D : Set (Set X)) : Prop := ∃ d : MeasurableSpace.DynkinSystem X, ∀ A, d.Has A ↔ A ∈ D
+/-- on a set `X`: a map `d` of two points with real values, `d(x,x) = 0`, `d(x,y) = d(y,x)` and `d(x,z) ≤ d(x,y) + d(y,z)` (Mathlib `PseudoMetric X ℝ`) -/
+abbrev JBPseudometricOf {X : Type} (d : X → X → ℝ) : Prop := ∃ m : PseudoMetric X ℝ, ∀ x y, m x y = d x y
+/-- of a pseudometric `d` on a set: `d(x,z) ≤ max(d(x,y), d(y,z))` (Mathlib `PseudoMetric.IsUltra d`) -/
+abbrev JBPseudometricUltraOf {X : Type} (d : X → X → ℝ) : Prop := ∃ m : PseudoMetric X ℝ, (∀ x y, m x y = d x y) ∧ m.IsUltra
+/-- The condition under which the JBWordNormOf is defined. -/
+abbrev JBWordNormDomOf {G : Type} [Group G] (_g : G) (S : Set G) : Prop := Subgroup.closure S = ⊤
+/-- of an element `g` of a group and a set `S` that generates the group: the least `n` such that `g` is a product of `n` factors, each in `S` or the inverse of an element of `S` (Mathlib `Group.Generators.groupNorm`) -/
+noncomputable abbrev JBWordNormOf {G : Type} [Group G] (g : G) (S : Set G) : ℝ := open Classical in if h : Subgroup.closure S = ⊤ then (Group.Generators.mk (fun x : S => (x : G)) (by simpa using h) : Group.Generators G S).groupNorm g else 0
+/-- on a group `G`, written additively: a map `f` from `G` to the real numbers with `f(0) = 0`, `f(x + y) ≤ f(x) + f(y)` and `f(-x) = f(x)` (Mathlib `AddGroupSeminorm G`) -/
+abbrev JBAddGroupSeminormOf {X : Type} [AddGroup X] (f : X → ℝ) : Prop := ∃ n : AddGroupSeminorm X, ⇑n = f
+/-- JB: the Schauder basis of Mathlib with the vectors `e_n`. -/
+noncomputable def jbschauder {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (e : ℝ → X) (h : ∃ s : SchauderBasis ℝ X, ∀ n : ℕ, s n = e n) : SchauderBasis ℝ X := h.choose
+/-- The condition under which the JBSchauderProjOf is defined. -/
+abbrev JBSchauderProjDomOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (n : ℝ) (e : ℝ → X) : Prop := (∃ k : ℕ, n = k) ∧ ∃ s : SchauderBasis ℝ X, ∀ n : ℕ, s n = e n
+/-- of a natural number `n` and a Schauder basis `(e_n)` of a real normed space: the map that sends `∑ a_k e_k` to the sum of the terms with `k < n` (Mathlib `SchauderBasis.proj b n`) -/
+noncomputable abbrev JBSchauderProjOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (n : ℝ) (e : ℝ → X) : X → X := open Classical in if h : ∃ s : SchauderBasis ℝ X, ∀ n : ℕ, s n = e n then (jbschauder e h).proj ⌊n⌋₊ else 0
+/-- The condition under which the JBSchauderConstOf is defined. -/
+abbrev JBSchauderConstDomOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (e : ℝ → X) : Prop := ∃ s : SchauderBasis ℝ X, ∀ n : ℕ, s n = e n
+/-- of a Schauder basis `(e_n)` of a real normed space: the supremum of the norms of its canonical projections, a number in `[0,∞]` (Mathlib `SchauderBasis.enormProjBound`) -/
+noncomputable abbrev JBSchauderConstOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (e : ℝ → X) : ENNReal := open Classical in if h : ∃ s : SchauderBasis ℝ X, ∀ n : ℕ, s n = e n then (jbschauder e h).enormProjBound else 0
+/-- JB: the largest Hausdorff quotient of a topological space (Mathlib `T2Quotient X`). -/
+abbrev JBT2QuotOf (X : Type) [TopologicalSpace X] : Type := T2Quotient X
+/-- JB: this structure of the quotient, of Mathlib. -/
+noncomputable instance JBT2QuotTop {X : Type} [TopologicalSpace X] : TopologicalSpace (JBT2QuotOf X) := inferInstanceAs (TopologicalSpace (T2Quotient X))
+/-- JB: this structure of the quotient, of Mathlib. -/
+noncomputable instance JBT2QuotT2 {X : Type} [TopologicalSpace X] : T2Space (JBT2QuotOf X) := inferInstanceAs (T2Space (T2Quotient X))
+/-- of a point `x` of a topological space: its class for the smallest equivalence relation whose quotient is Hausdorff (Mathlib `T2Quotient.mk x`) -/
+noncomputable abbrev JBT2QuotMkOf {X : Type} [TopologicalSpace X] (x : X) : JBT2QuotOf X := T2Quotient.mk x
+/-- The condition under which the JBT2QuotLiftOf is defined. -/
+abbrev JBT2QuotLiftDomOf {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : Prop := Continuous f ∧ T2Space Y
+/-- of a continuous map `f` to a Hausdorff space: the map of the largest Hausdorff quotient of the source that sends the class of `x` to `f(x)` (Mathlib `T2Quotient.lift f`) -/
+noncomputable abbrev JBT2QuotLiftOf {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] (f : X → Y) : JBT2QuotOf X → Y := open Classical in if h : Continuous f ∧ T2Space Y then (haveI := h.2; T2Quotient.lift h.1) else fun q => f (T2Quotient.surjective_mk X q).choose
+/-- of a subset `S` of a complex inner product space: the vectors `y` with `Im ⟨x, y⟩ = 0` for every `x` in `S` (Mathlib `ClosedSubmodule.symplComp S`, for a closed real subspace) -/
+noncomputable abbrev JBSymplCompOf {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (S : Set H) : Set H := {y | ∀ x ∈ S, (Inner.inner ℂ x y : ℂ).im = 0}
+/-- of a complex inner product space `H`: a closed real subspace `S` with `S ∩ iS = 0` such that `S + iS` is dense (Mathlib `StandardSubspace H`) -/
+abbrev JBStandardSubspaceOf {H : Type} [NormedAddCommGroup H] [InnerProductSpace ℂ H] (S : Set H) : Prop := ∃ V : StandardSubspace H, (V.toClosedSubmodule : Set H) = S
+/-- The condition under which the JBAddContentMeasureOf is defined. -/
+abbrev JBAddContentMeasureDomOf {X : Type} [MeasurableSpace X] (m : Set X → ENNReal) (C : Set (Set X)) : Prop := MeasureTheory.IsSetSemiring C ∧ (‹MeasurableSpace X› ≤ MeasurableSpace.generateFrom C) ∧ ∃ c : MeasureTheory.AddContent ENNReal C, (∀ A ∈ C, c A = m A) ∧ c.IsSigmaSubadditive
+/-- of an additive content `m` that is sigma-subadditive on a semiring of sets `C`, on a measurable space whose measurable sets are in the sigma-algebra that `C` generates: the measure with the values of the outer measure that `m` induces, which is `m` on `C` (Mathlib `MeasureTheory.AddContent.measure`) -/
+noncomputable abbrev JBAddContentMeasureOf {X : Type} [MeasurableSpace X] (m : Set X → ENNReal) (C : Set (Set X)) : MeasureTheory.Measure X := open Classical in if h : JBAddContentMeasureDomOf m C then (h.2.2.choose).measure h.1 h.2.1 h.2.2.choose_spec.2 else 0
+/-- The condition under which the JBBumpOf is defined. -/
+abbrev JBBumpDomOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [ProperSpace X] (_c : X) (r R : ℝ) : Prop := 0 < r ∧ r < R
+/-- of a point `c` of a proper real normed space (these are the finite-dimensional ones) and numbers `0 < r < R`: a smooth function with values in `[0,1]` that is `1` on the closed ball of radius `r` about `c` and is not `0` exactly in the open ball of radius `R`, which Mathlib chooses once (Mathlib `ContDiffBump c`) -/
+noncomputable abbrev JBBumpOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [ProperSpace X] (c : X) (r R : ℝ) : X → ℝ := haveI : FiniteDimensional ℝ X := FiniteDimensional.of_locallyCompactSpace ℝ; open Classical in if h : 0 < r ∧ r < R then (ContDiffBump.mk r R h.1 h.2 : ContDiffBump c) else 0
+/-- of a topological space `X`: a family of continuous maps `f_i : X → [0,1]` whose supports are locally finite such that every point has a neighborhood on which some `f_i` is `1`: `Let $(f_i)_{i\\in I}$ be a bump covering of $X$.` (Mathlib `BumpCovering ι X`) -/
+abbrev JBBumpCoveringOf {I X : Type} [TopologicalSpace X] (f : I → X → ℝ) : Prop := ∃ p : BumpCovering I X, ∀ i x, p i x = f i x
+/-- The condition under which the JBBumpPartitionOf is defined. -/
+abbrev JBBumpPartitionDomOf {I X : Type} [TopologicalSpace X] (f : I → X → ℝ) : Prop := ∃ p : BumpCovering I X, ∀ i x, p i x = f i x
+/-- of a bump covering `(f_i)`: the products `f_i ∏ (1 - f_j)` over the indices `j` before `i` in a well-ordering of the index set that Mathlib chooses once (Mathlib `BumpCovering.toPartitionOfUnity`) -/
+noncomputable abbrev JBBumpPartitionOf {I X : Type} [TopologicalSpace X] (f : I → X → ℝ) : I → X → ℝ := open Classical in if h : ∃ p : BumpCovering I X, ∀ i x, p i x = f i x then fun i x => h.choose.toPartitionOfUnity i x else 0
+/-- A function is a divisor on the set `U`. -/
+abbrev JBDivisorOnOf {X : Type} [TopologicalSpace X] (U : Set X) (D : X → ℝ) : Prop := ∃ d : Function.locallyFinsuppWithin U ℤ, ∀ z, D z = d z
+/-- The condition under which the JBMeroDivisorOf is defined. -/
+abbrev JBMeroDivisorDomOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (U : Set K) : Prop := MeromorphicOn f U
+/-- of a map `f` that is meromorphic on a set `U`: the function that gives the order of `f` at a point of `U`, and `0` where this order is infinite and outside `U` (Mathlib `MeromorphicOn.divisor f U`) -/
+noncomputable abbrev JBMeroDivisorOf {K E : Type} [NontriviallyNormedField K] [NormedAddCommGroup E] [NormedSpace K E] (f : K → E) (U : Set K) : K → ℝ := fun z => (MeromorphicOn.divisor f U z : ℝ)
+/-- The condition under which the JBLogCountingOf is defined. -/
+abbrev JBLogCountingDomOf {E : Type} [NormedAddCommGroup E] [ProperSpace E] (D : E → ℝ) : Prop := ∃ d : Function.locallyFinsupp E ℤ, ∀ z, D z = d z
+/-- of a divisor `D` on a whole proper normed space: the function `r ↦ ∑ D(z) log(r/|z|) + D(0) log r`, over the points `z` with `0 < |z| ≤ r` (Mathlib `Function.locallyFinsuppWithin.logCounting D`) -/
+noncomputable abbrev JBLogCountingOf {E : Type} [NormedAddCommGroup E] [ProperSpace E] (D : E → ℝ) : ℝ → ℝ := open Classical in if h : ∃ d : Function.locallyFinsupp E ℤ, ∀ z, D z = d z then Function.locallyFinsuppWithin.logCounting h.choose else 0
+/-- A map of the functions on a manifold is a point derivation at `x`. -/
+abbrev JBPointDerivationOf {M : Type} [TopologicalSpace M] [QTManifoldOf M] (x : M) (D : (M → ℝ) → ℝ) : Prop := ∃ d : PointDerivation (QTModelOf M) x, ∀ g : ContMDiffMap (QTModelOf M) (modelWithCornersSelf ℝ ℝ) M ℝ ((⊤ : ℕ∞) : WithTop ℕ∞), (d g : ℝ) = D g
+/-- of a point derivation `D` at `x` and a map `f` between manifolds: `g ↦ D(g ∘ f)`, the differential of `f` at `x` as a map of point derivations (Mathlib `fdifferential f x D`) -/
+noncomputable abbrev JBDerivationPushOf {M N : Type} (D : (M → ℝ) → ℝ) (f : M → N) : (N → ℝ) → ℝ := fun g => D (fun x => g (f x))
+/-- of a map `f` between real normed spaces: it has continuous derivatives of every order (Mathlib `ContDiff ℝ ∞ f`) -/
+abbrev JBSmoothMapOf {X Y : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] [NormedAddCommGroup Y] [NormedSpace ℝ Y] (f : X → Y) : Prop := ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f
+/-- of a real function `f` on a real normed space: it has continuous derivatives of every order (Mathlib `ContDiff ℝ ∞ f`) -/
+abbrev JBSmoothRealMapOf {X : Type} [NormedAddCommGroup X] [NormedSpace ℝ X] (f : X → ℝ) : Prop := ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) f
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

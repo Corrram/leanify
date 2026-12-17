@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 4, batch JB4)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Types of geometry, analysis and measure theory}
+
+\begin{lemma}\label{vitalimeasurable}
+Let $X$ be a Borel metric space. Let $\mu$ be a measure on $X$. Let $(V_x)_{x\in X}$ be a family of sets of subsets of $X$. Suppose that $V$ is a Vitali family for $\mu$. Let $x\in X$. Let $A\in V_x$. Then $A$ is measurable.
+\end{lemma}
+
+\begin{lemma}\label{divisoroutside}
+Let $K$ be a nontrivially normed field. Let $E$ be a normed space over $K$. Let $f\colon K\to E$ be a map. Let $U$ be a subset of $K$. Suppose that $f$ is meromorphic on $U$. Let $D\colon K\to\mathbb{R}$ be a map. Let $z\in K$. If $D$ is the divisor of $f$ on $U$ and $z\notin U$, then $D(z)=0$.
+\end{lemma}
+
+\begin{lemma}\label{hausdorfffactor}
+Let $X$ be a topological space. Let $Y$ be a Hausdorff space. Let $f$ and $g$ be continuous maps from $X$ to $Y$. Let $h$ be the factorization of $f$ through the largest Hausdorff quotient. Let $k$ be the factorization of $g$ through the largest Hausdorff quotient. If $h=k$, then $f=g$.
+\end{lemma}
+
+\begin{lemma}\label{prepartrestrict}
+Let $I$ be a finite index set. Let $B$ be a half-open box over $I$. Let $D$ be a half-open box over $I$ with $D\subseteq B$. Let $\mathcal{P}$ be a partition into boxes of $B$. Then the restriction of the prepartition $\mathcal{P}$ to $D$ is a partition into boxes of $D$.
+\end{lemma}
+
+\begin{lemma}\label{prepartdistortion}
+Let $I$ be a finite index set. Let $B$ be a half-open box over $I$. Let $\mathcal{P}$ be a prepartition of $B$. Let $A\in\mathcal{P}$. Suppose that $A$ is a half-open box over $I$. Then the distortion of the box $A$ is at most the distortion of the prepartition $\mathcal{P}$.
+\end{lemma}
+
+\begin{lemma}\label{prepartcenter}
+Let $I$ be a finite index set. Let $B$ be a half-open box over $I$. Let $\mathcal{P}$ be the partition of $B$ into its half-size parts. Then $\mathcal{P}$ is a partition into boxes of $B$.
+\end{lemma}
+
+\begin{lemma}\label{prepartcenterdist}
+Let $I$ be a finite index set. Let $B$ be a half-open box over $I$. Let $\mathcal{P}$ be the partition of $B$ into its half-size parts. Then the distortion of the prepartition $\mathcal{P}$ is the distortion of the box $B$.
+\end{lemma}
+
+\end{document}
