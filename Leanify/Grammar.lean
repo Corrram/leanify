@@ -6672,6 +6672,35 @@ def unIndex (a n : Codes) (cs : List Chunk) : List Chunk :=
     | .m ts => .m (go (ts.length + 1) ts)
     | c => c
 
+/-- A binder of a `let` (`letBinderCore`); and a morphism with its ends, followed by the category
+that they are in (`$f\colon X\to Y$ be a morphism in $C$`, `$f$ be an isomorphism from $X$ to $Y$ in
+$C$`): `in $C$` belongs to its noun phrase. -/
+def letBinderIn (cs : List Chunk) : Option (Bind × List Chunk) :=
+  let kinds := [w!"morphism", w!"morphisms", w!"isomorphism", w!"isomorphisms", w!"monomorphism",
+    w!"monomorphisms", w!"epimorphism", w!"epimorphisms"]
+  let takes : Bind → Bool := fun b => match b with
+    | .noun np => np.any (fun (c : Chunk) => match c with | .w w => kinds.contains w | _ => false) &&
+        (match np.getLast? with | some (.m ts) => ts.contains (.cmd w!"to") | _ => false)
+    | _ => false
+  match letBinderCore cs with
+  | some (b, .w i :: .m c :: r) =>
+    if i != w!"in" then some (b, .w i :: .m c :: r) else
+    match b with
+    | .noun np => if takes b then some (.noun (np ++ [.w i, .m c]), r) else some (b, .w i :: .m c :: r)
+    | .many bs =>
+      if bs.all takes then
+        some (.many (bs.map fun b => match b with | .noun np => .noun (np ++ [.w i, .m c]) | b => b), r)
+      else some (b, .w i :: .m c :: r)
+    | b => some (b, .w i :: .m c :: r)
+  -- (a signature is put after all the words, `in` among them)
+  | some (.noun np, .m c :: r) =>
+    match np.reverse with
+    | .m ts :: .w i :: pre =>
+      let np' := pre.reverse ++ [.m ts]
+      if i == w!"in" && takes (.noun np') then some (.noun (np' ++ [.w i, .m c]), r) else some (.noun np, .m c :: r)
+    | _ => some (.noun np, .m c :: r)
+  | r => r
+
 /-- A binder of a `let` (`letBinderCore`). `$G=(V,E)$ be a graph`: the object `G` as
 `$G$ be a graph`, then its parts, which the vocabulary names for the objects of the noun
 (the noun phrase `@parts $G$ $V$ $E$`: `V` is the vertex set of `G` and `E` its edge set). -/
@@ -6694,7 +6723,7 @@ def letBinder (cs : List Chunk) : Option (Bind × List Chunk) :=
         match letBinderCore (.m [.id x] :: rest) with
         | some (.noun np, r) => some (.many [.noun np, .ifCond (.chain (.id x) [(.ne, b)])], r)
         | _ => letBinderCore cs
-      | _, _ => letBinderCore cs
+      | _, _ => letBinderIn cs
   | _ => letBinderCore cs
 
 /-- Further variables and definitions of a `let`: `, and let $u\in A$`, `and $v\in B$`,

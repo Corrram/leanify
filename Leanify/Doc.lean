@@ -5260,6 +5260,46 @@ def seqOfElems (V : Vocab) (np : List Chunk) : Option (List Chunk × List MTok �
     | none => some c) none
   some (rest.take i ++ n.sing.filterMap (fun it => match it with | .w w => some (Chunk.w w) | _ => none) ++ rest.drop words.length, vts, conds)
 
+/-- The type of the formula `ts`, where it names a category: a letter bound as one, a category
+that the vocabulary builds (`\mathrm{Kar}(C)`), or one that it names. -/
+def categoryOf (ts : List MTok) (outer : Scope) : M Ty := do
+  let some mt := Math.parseFormula ts | fail E.unsupported
+  let (ty, p) ← domainOf false mt outer
+  if p.isSome then fail E.type
+  let V := (← get).vocab
+  let cat ← Elab.categoryClasses
+  let ok : Bool ← match ty with
+    | .tvar k => do
+      let cs ← Elab.classesOf k
+      pure (!cat.isEmpty && cat.all fun c => V.givesClass cs (V.classAt c ty))
+    | .tcon k | .tapp (.tcon k) _ => pure (Elab.isCategorySort V cat k)
+    | _ => pure false
+  if !ok then fail E.type
+  pure ty
+
+/-- `an object of $C$` with its variable (`object of $C$ $X$`, `object $X$ of $C$`): the variable
+and the category. -/
+def objectPhrase? (np : List Chunk) : Option (Codes × List MTok) :=
+  let isObj (w o : Codes) : Bool := (w == w!"object" || w == w!"objects") && o == w!"of"
+  match np with
+  | [.w w, .w o, .m c, .m v] | [.w w, .m v, .w o, .m c] => if isObj w o then (varName v).map (·, c) else none
+  | [.w w, .w o, .m c] => if isObj w o then some ([], c) else none
+  | _ => none
+
+/-- `a morphism from $X$ to $Y$ in $C$`, `a morphism $f\colon X\to Y$ in $C$`: the phrase without
+`in $C$`, and the category. Only where the ends are named, which say the category already. -/
+def morphismIn? (np : List Chunk) : Option (List Chunk × List MTok) :=
+  let ends : Bool := np.any fun c => match c with
+    | .w w => w == w!"from"
+    | .m ts => (Math.parseSig ts).isSome
+    | _ => false
+  let kinds := [w!"morphism", w!"morphisms", w!"isomorphism", w!"isomorphisms", w!"monomorphism",
+    w!"monomorphisms", w!"epimorphism", w!"epimorphisms"]
+  if !ends || !np.any (fun (c : Chunk) => match c with | .w w => kinds.contains w | _ => false) then none else
+  (List.range np.length).findSome? fun i => match (np[i]? : Option Chunk), (np[i + 1]? : Option Chunk) with
+    | some (.w p), some (.m c) => if p == w!"in" && i > 0 then some (np.take i ++ np.drop (i + 2), c) else none
+    | _, _ => none
+
 /-- `nounPhrase1Core`; and where words stand between the noun and its variable that are a
 modifier of the noun (`an integer coprime $a$ to $n$`, as `Let $a$ be an integer coprime to
 $n$` is read: the variable is put before the last preposition), the phrase with the
@@ -5281,6 +5321,11 @@ def nounPhrase1 (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       else none
     | _ => none
   tryCatch (nounPhrase1Core np outer) fun e => do
+    -- (`an object $X$ of $C$`, of a category: as `$X\in C$`)
+    if let some (v, c) := objectPhrase? np then
+      set st0
+      if let some ty ← tryCatch (some <$> categoryOf c outer) (fun _ => pure none) then return ⟨v, ty, none⟩
+      set st0
     -- (a set of pairs of objects of a noun, `a set $T$ of pairs of subsets of $V$`: both
     -- components of each of its elements are one)
     if let some rest := Grammar.kw [w!"set", w!"of", w!"pairs", w!"of"] np <|>
@@ -5608,7 +5653,7 @@ def ensureEnds (sc : Scope) (x y : Codes) : M Unit := do
 /-- `nounPhrase0`, and `a sequence of dense open subsets of $X$ $(U_n)$`: a function of the
 natural numbers whose terms `U_n` are each as the noun phrase says (its values elsewhere are not
 used). -/
-def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
+def nounPhraseWith (np : List Chunk) (outer : Scope := []) : M BindInfo := do
   -- (the objects of a signature `$f\colon X\to Y$` that are of a sort of the vocabulary which no
   -- type of the article builds, schemes: the entries of one type at that sort, its morphisms
   -- among them, where a built class makes it a category; `Elab.ensureBuiltSort`)
@@ -6281,6 +6326,20 @@ def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
       if let some b ← tryCatch (some <$> nounPhrase0 np' outer) (fun _ => pure none) then return b
       set st00
   throw e00
+
+/-- `nounPhraseWith`; and `a morphism $f$ from $X$ to $Y$ in $C$`: a morphism from `X` to `Y`, whose
+category is the one that the words name. -/
+def nounPhrase (np : List Chunk) (outer : Scope := []) : M BindInfo := do
+  let some (np', c) := morphismIn? np | nounPhraseWith np outer
+  let st0 ← get
+  let some ty ← tryCatch (some <$> categoryOf c outer) (fun _ => pure none) | do set st0; nounPhraseWith np outer
+  set st0
+  let b ← nounPhraseWith np' outer
+  match b.ty with
+  | .tapp (.tcon _) t =>
+    if t == ty then pure b else
+      fail E.finding w!"the ends of the morphism are not objects of the category that the sentence names after `in`"
+  | _ => do set st0; nounPhraseWith np outer
 
 /-- The subformulas of a formula. -/
 def mtChildren : MT → List MT

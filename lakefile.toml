@@ -918,6 +918,14 @@ srcDir = "tests"
 globs = ["ModuleAdjectives.+"]
 
 [[lean_lib]]
+# A test article: `an object of $C$` and `a morphism from $X$ to $Y$ in $C$`, of a category that the
+# article binds, one that is built and one that the vocabulary names, with their Lean statements
+# compared with the ones written by hand.
+name = "ObjectPhrases"
+srcDir = "tests"
+globs = ["ObjectPhrases.+"]
+
+[[lean_lib]]
 # A test article: categories of the vocabulary that a sentence names (`the category of groups`, `the
 # category of modules over $R$`) at the ends of functors, with their Lean statements compared
 # with the ones written by hand.

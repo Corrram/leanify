@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% `an object of $C$` and `a morphism from $X$ to $Y$ in $C$`, of a category that the article binds, of one
+% that the vocabulary builds, and of one that it names: the same as `$X\in C$` and `a morphism $f\colon X\to Y$`.
+
+\begin{lemma}\label{bound}
+Let $C$ be a category and let $X$ and $Y$ be objects of $C$. Let $f$ be a morphism from $X$ to $Y$ in $C$. If $f$ is an isomorphism, then $f$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{signature}
+Let $C$ be a category, let $X$ be an object of $C$ and let $f\colon X\to X$ be a morphism in $C$. If $f$ is an isomorphism, then $f$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{built}
+Let $C$ be a category. Let $X$ be an object of $\mathrm{Kar}(C)$. Then the identity morphism of $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{named}
+Let $X$ and $Y$ be objects of the category of groups. Let $f$ be a morphism from $X$ to $Y$ in the category of groups. If $f$ is an isomorphism, then $f$ is an epimorphism.
+\end{lemma}
+
+\end{document}

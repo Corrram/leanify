@@ -1,0 +1,7 @@
+tests/ObjectPhrases/article.tex:11:108: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in X,\ \forall s\in \operatorname{ArrowsOf}(X)\text{ with }\operatorname{source}(s)(y)\land \operatorname{target}(s)(z),\ \operatorname{IsIso}(s)\Rightarrow \operatorname{Mono}(s)
+tests/ObjectPhrases/article.tex:15:99: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{ArrowsOf}(X)\text{ with }\operatorname{source}(z)(y)\land \operatorname{target}(z)(y),\ \operatorname{IsIso}(z)\Rightarrow \operatorname{Epi}(z)
+tests/ObjectPhrases/article.tex:19:67: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\land \operatorname{JDKarOf}(X)(Y)\land \operatorname{JDIsKar}(Y,X)\Rightarrow \forall z\in Y,\ \operatorname{IsIso}(\mathrm{id}(z))
+tests/ObjectPhrases/article.tex:23:120: info: claim 3: \forall x\in \operatorname{LZGrpCatOf},\ \forall y\in \operatorname{LZGrpCatOf},\ \forall z\in \operatorname{ArrowsOf}(\operatorname{LZGrpCatOf})\text{ with }\operatorname{source}(z)(x)\land \operatorname{target}(z)(y),\ \operatorname{IsIso}(z)\Rightarrow \operatorname{Epi}(z)
+tests/ObjectPhrases/article.tex: 0 definitions, 4 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)
