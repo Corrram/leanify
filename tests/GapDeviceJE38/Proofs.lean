@@ -72,42 +72,39 @@ theorem je_sch {C : Type*} [Category* C] [Preadditive C] {S T : ShortComplex C} 
   · rintro ⟨_, _, h⟩; simpa using h
   · intro h; exact ⟨rfl, rfl, by simpa using h⟩
 
-/- shcrefl -/
-theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; intro C _ _ S T U f g e h k; exact je_sch.2 ⟨.refl f⟩⟩
 /- shcsymm -/
-theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro C _ _ S T U f g e h k H; exact je_sch.2 ((je_sch.1 H).map (·.symm))⟩
+theorem proof0 : obligation0 := ⟨True.intro, by
+  unfold claim0; intro C _ _ S T U f g e h k H; exact je_sch.2 ((je_sch.1 H).map (·.symm))⟩
 /- shctrans -/
-theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; intro C _ _ S T U f g e h k; rintro ⟨H, K⟩; exact je_sch.2 ⟨(je_sch.1 H).some.trans (je_sch.1 K).some⟩⟩
+theorem proof1 : obligation1 := ⟨True.intro, by
+  unfold claim1; intro C _ _ S T U f g e h k; rintro ⟨H, K⟩; exact je_sch.2 ⟨(je_sch.1 H).some.trans (je_sch.1 K).some⟩⟩
 /- shccomp -/
-theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intro C _ _ S T U f g e h k; rintro ⟨H, K⟩; exact je_sch.2 ⟨(je_sch.1 H).some.comp (je_sch.1 K).some⟩⟩
+theorem proof2 : obligation2 := ⟨True.intro, by
+  unfold claim2; intro C _ _ S T U f g e h k; rintro ⟨H, K⟩; exact je_sch.2 ⟨(je_sch.1 H).some.comp (je_sch.1 K).some⟩⟩
 /- shcadd -/
-theorem proof4 : obligation4 := ⟨True.intro, by
-  unfold claim4; intro C _ _ S T U f g e h k H; exact je_sch.2 ⟨(je_sch.1 H).some.add (.refl e)⟩⟩
+theorem proof3 : obligation3 := ⟨True.intro, by
+  unfold claim3; intro C _ _ S T U f g e h k H; exact je_sch.2 ⟨(je_sch.1 H).some.add (.refl e)⟩⟩
 /- shcneg -/
-theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; intro C _ _ S T U f g e h k H; exact je_sch.2 ((je_sch.1 H).map (·.neg))⟩
+theorem proof4 : obligation4 := ⟨True.intro, by
+  unfold claim4; intro C _ _ S T U f g e h k H; exact je_sch.2 ((je_sch.1 H).map (·.neg))⟩
 /- shcsub -/
-theorem proof6 : obligation6 := ⟨True.intro, by
-  unfold claim6; intro C _ _ S T U f g e h k; rintro ⟨H, rfl⟩; exact je_sch.2 ((je_sch.1 H).map (ShortComplex.Homotopy.equivSubZero _ _))⟩
+theorem proof5 : obligation5 := ⟨True.intro, by
+  unfold claim5; intro C _ _ S T U f g e h k; rintro ⟨H, rfl⟩; exact je_sch.2 ((je_sch.1 H).map (ShortComplex.Homotopy.equivSubZero _ _))⟩
 /- sheqcomp -/
-theorem proof7 : obligation7 := ⟨True.intro, by
-  unfold claim7; rintro C _ _ S T U f g ⟨⟨e, rfl⟩, ⟨k, rfl⟩⟩; exact ⟨e.trans k, rfl⟩⟩
+theorem proof6 : obligation6 := ⟨True.intro, by
+  unfold claim6; rintro C _ _ S T U f g ⟨⟨e, rfl⟩, ⟨k, rfl⟩⟩; exact ⟨e.trans k, rfl⟩⟩
 /- sheqiso -/
-theorem proof8 : obligation8 := ⟨True.intro, by
-  unfold claim8; intro C _ _ S T U f g h; exact ⟨⟨f, inv f, .ofEq (by simp), .ofEq (by simp)⟩, rfl⟩⟩
+theorem proof7 : obligation7 := ⟨True.intro, by
+  unfold claim7; intro C _ _ S T U f g h; exact ⟨⟨f, inv f, .ofEq (by simp), .ofEq (by simp)⟩, rfl⟩⟩
 /- schomeq -/
-theorem proof9 : obligation9 := ⟨True.intro, by
-  unfold claim9; rintro C _ _ S T f g X Y u ⟨H, hu⟩; rw [hu, (je_sch.1 H).some.homologyMap_congr]⟩
+theorem proof8 : obligation8 := ⟨True.intro, by
+  unfold claim8; rintro C _ _ S T f g X Y u ⟨H, hu⟩; rw [hu, (je_sch.1 H).some.homologyMap_congr]⟩
 /- sheqhom -/
-theorem proof10 : obligation10 := ⟨True.intro, by
-  unfold claim10; rintro C _ _ S T f g X Y u ⟨e, rfl⟩
+theorem proof9 : obligation9 := ⟨True.intro, by
+  unfold claim9; rintro C _ _ S T f g X Y u ⟨e, rfl⟩
   exact ⟨ShortComplex.homologyMap e.inv, by rw [← ShortComplex.homologyMap_comp, e.homotopyHomInvId.homologyMap_congr, ShortComplex.homologyMap_id], by rw [← ShortComplex.homologyMap_comp, e.homotopyInvHomId.homologyMap_congr, ShortComplex.homologyMap_id]⟩⟩
 /- schtpy -/
-theorem proof11 : obligation11 := ⟨by unfold meaningful11; je_m, by
-  unfold claim11; rintro n hn C _ _ K L f g S T u ⟨⟨H⟩, hu⟩; cases hu; exact je_sch.2 ⟨H.toShortComplex _⟩⟩
+theorem proof10 : obligation10 := ⟨by unfold meaningful10; je_m, by
+  unfold claim10; rintro n hn C _ _ K L f g S T u ⟨⟨H⟩, hu⟩; cases hu; exact je_sch.2 ⟨H.toShortComplex _⟩⟩
 
 end GapDeviceJE38.Proofs

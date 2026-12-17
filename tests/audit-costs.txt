@@ -11,6 +11,7 @@
 # Measured by the team JB in its own worktree, before integration 8: GapUnblockJB18, 21, 31, 32, 35, 36, 37.
 # Measured by the team JF in its own worktree, before integration 9: GapSortJF49, 50, 52 to 57, 60 to 72, 74,
 #   GapSortJF11, 31, 32, 32B, 32C, 33, 37.
+# Measured by the team JE in its own worktree, before integration 9: GapDeviceJE44, 45, 47, 49 to 53, 55 to 58.
 tests/BoundObjects/article.tex 705 5270
 tests/BracketPowers/article.tex 688 3625
 tests/CommaCategories/article.tex 189 4451
@@ -23,8 +24,10 @@ tests/GapCatJD21/article.tex 745 7168
 tests/GapCatJD36/article.tex 258 7405
 tests/GapCatJD41/article.tex 927 5134
 tests/GapCatOZ8/article.tex 538 3500
-tests/GapCatU8/article.tex 59 2925
+tests/GapCatU8/article.tex 55 2982
+tests/GapCatVZ1/article.tex 329 4614
 tests/GapCatVZ9/article.tex 456 3113
+tests/GapCategoryClasses62/article.tex 536 6517
 tests/GapCuratedQT2/article.tex 813 6531
 tests/GapCuratedQT8/article.tex 539 3811
 tests/GapDeviceJE1/article.tex 521 4363
@@ -33,9 +36,27 @@ tests/GapDeviceJE15/article.tex 816 6289
 tests/GapDeviceJE30/article.tex 650 4301
 tests/GapDeviceJE31/article.tex 809 4609
 tests/GapDeviceJE33/article.tex 700 5325
+tests/GapDeviceJE34/article.tex 93 3109
 tests/GapDeviceJE36/article.tex 769 6656
 tests/GapDeviceJE41/article.tex 751 5325
 tests/GapDeviceJE43/article.tex 390 7267
+tests/GapDeviceJE44/article.tex 447 3993
+tests/GapDeviceJE45/article.tex 157 4505
+tests/GapDeviceJE46/article.tex 53 3261
+tests/GapDeviceJE47/article.tex 148 4198
+tests/GapDeviceJE48/article.tex 206 5752
+tests/GapDeviceJE49/article.tex 89 5120
+tests/GapDeviceJE5/article.tex 93 2426
+tests/GapDeviceJE50/article.tex 121 3788
+tests/GapDeviceJE51/article.tex 110 5120
+tests/GapDeviceJE52/article.tex 113 5222
+tests/GapDeviceJE53/article.tex 167 5017
+tests/GapDeviceJE54/article.tex 76 5017
+tests/GapDeviceJE55/article.tex 336 5632
+tests/GapDeviceJE56/article.tex 275 5836
+tests/GapDeviceJE57/article.tex 116 4300
+tests/GapDeviceJE58/article.tex 104 6144
+tests/GapDeviceJE59/article.tex 155 6238
 tests/GapDeviceVA5/article.tex 180 7506
 tests/GapDeviceVD1/article.tex 438 4802
 tests/GapDeviceX2/article.tex 1113 16922

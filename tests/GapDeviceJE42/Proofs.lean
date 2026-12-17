@@ -66,19 +66,16 @@ theorem je_square {C : Type*} [Category* C] {K L M N A B D E : C} {i : K ⟶ M} 
     (ha : (⟨K, ⟨L, a⟩⟩ : Σ X Y : C, X ⟶ Y) = ⟨A, ⟨B, a'⟩⟩) (hb : (⟨M, ⟨N, b⟩⟩ : Σ X Y : C, X ⟶ Y) = ⟨D, ⟨E, b'⟩⟩) (h : i' ≫ b' = a' ≫ j') : i ≫ b = a ≫ j := by
   cases hi; cases hj; obtain rfl := je_arrow ha; obtain rfl := je_arrow hb; exact h
 
-/- shrefl -/
-theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; intro C _ _ X Y Z f g h K L u v; refine ⟨rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; exact ⟨.refl f⟩⟩
 /- shpost -/
-theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; rintro C _ _ X Y Z f g h K L u v ⟨_, _, H⟩; refine ⟨rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H ⊢; exact H.map (·.postcomp h)⟩
+theorem proof0 : obligation0 := ⟨True.intro, by
+  unfold claim0; rintro C _ _ X Y Z f g h K L u v ⟨_, _, H⟩; refine ⟨rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H ⊢; exact H.map (·.postcomp h)⟩
 /- shchain -/
-theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; rintro C _ _ X Y Z f g h K L u v ⟨⟨_, _, H⟩, hu, hv⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H
+theorem proof1 : obligation1 := ⟨True.intro, by
+  unfold claim1; rintro C _ _ X Y Z f g h K L u v ⟨⟨_, _, H⟩, hu, hv⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H
   cases hu; obtain rfl := je_arrow hv; exact H.map (·.toChainHomotopy)⟩
 /- tricomplete -/
-theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; intro C _ _ _ _ T hT S hS A B X Y u v a b hu hv h; cases hu; cases hv
+theorem proof2 : obligation2 := ⟨True.intro, by
+  unfold claim2; intro C _ _ _ _ T hT S hS A B X Y u v a b hu hv h; cases hu; cases hv
   exact ⟨⟨T, S, Pretriangulated.completeDistinguishedTriangleMorphism T S hT hS a b h⟩, ⟨rfl, rfl⟩, rfl, rfl⟩⟩
 
 end GapDeviceJE42.Proofs

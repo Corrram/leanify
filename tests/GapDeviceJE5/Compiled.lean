@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapDeviceJE5.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapDeviceJE5 "article.tex" "fnv1a64:a698d3d64727223a" with GapDeviceJE5.vocabulary
+#leanify_article GapDeviceJE5 "article.tex" "fnv1a64:530490e9ed6749cf" with GapDeviceJE5.vocabulary

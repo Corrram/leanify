@@ -79,42 +79,42 @@ theorem je_holoc {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.
 
 /- lcmk -/
 theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; rintro C _ _ _ _ X Y Z f g h ⟨hX, H⟩; have := hX; exact (HomotopicalAlgebra.LeftHomotopyClass.mk_eq_mk_iff f g).1 (by simpa using H)⟩
+  unfold claim0; rintro C _ _ X Y Z f g h ⟨hX, H⟩; have := hX; exact (HomotopicalAlgebra.LeftHomotopyClass.mk_eq_mk_iff f g).1 (by simpa using H)⟩
 /- rcmk -/
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; rintro C _ _ _ _ X Y Z f g h ⟨hX, H⟩; have := hX; exact (HomotopicalAlgebra.RightHomotopyClass.mk_eq_mk_iff f g).1 (by simpa using H)⟩
+  unfold claim1; rintro C _ _ X Y Z f g h ⟨hX, H⟩; have := hX; exact (HomotopicalAlgebra.RightHomotopyClass.mk_eq_mk_iff f g).1 (by simpa using H)⟩
 /- lcrc -/
 theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; rintro C _ _ _ _ X Y Z f g h ⟨hX, hY, H⟩; have := hX; have := hY; have H1 := (HomotopicalAlgebra.LeftHomotopyClass.mk_eq_mk_iff f g).1 (by simpa using H)
+  unfold claim2; rintro C _ _ X Y Z f g h ⟨hX, hY, H⟩; have := hX; have := hY; have H1 := (HomotopicalAlgebra.LeftHomotopyClass.mk_eq_mk_iff f g).1 (by simpa using H)
   rw [HomotopicalAlgebra.RightHomotopyClass.sound H1.rightHomotopyRel]⟩
 /- lcpost -/
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; rintro C _ _ _ _ X Y Z f g h H; have H1 : HomotopicalAlgebra.LeftHomotopyClass.mk f = HomotopicalAlgebra.LeftHomotopyClass.mk g := by simpa using H
+  unfold claim3; rintro C _ _ X Y Z f g h H; have H1 : HomotopicalAlgebra.LeftHomotopyClass.mk f = HomotopicalAlgebra.LeftHomotopyClass.mk g := by simpa using H
   rw [← HomotopicalAlgebra.LeftHomotopyClass.postcomp_mk, H1, HomotopicalAlgebra.LeftHomotopyClass.postcomp_mk]⟩
 /- holoc -/
 theorem proof4 : obligation4 := ⟨True.intro, by
-  unfold claim4; intro C _ _ _ _ X Y f g α _ _ hα h; exact je_holoc _ f h⟩
+  unfold claim4; intro C _ _ X Y f g α _ _ hα h; exact je_holoc _ f h⟩
 /- holoceq -/
 theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; intro C _ _ _ _ X Y f g α _ _ hα h; exact ((HomotopicalAlgebra.LeftHomotopyRel.factorsThroughLocalization (C := C)) h).map_eq_of_isInvertedBy _ (fun _ _ k hk => je_holoc _ k ((HomotopicalAlgebra.weakEquivalence_iff _).2 hk))⟩
+  unfold claim5; intro C _ _ X Y f g α _ _ hα h; exact ((HomotopicalAlgebra.LeftHomotopyRel.factorsThroughLocalization (C := C)) h).map_eq_of_isInvertedBy _ (fun _ _ k hk => je_holoc _ k ((HomotopicalAlgebra.weakEquivalence_iff _).2 hk))⟩
 /- hoincl -/
 theorem proof6 : obligation6 := ⟨True.intro, by
-  unfold claim6; intro C _ _ _ _ α _ iα hα β _ iβ hβ
+  unfold claim6; intro C _ _ α _ iα hα β _ iβ hβ
   have e1 := je_equiv hα.1 hα.2; have e2 := je_equiv hα.2 hα.1; have e3 := je_equiv hβ.1 hβ.2; have e4 := je_equiv hβ.2 hβ.1
   infer_instance⟩
 /- hoinclf -/
 theorem proof7 : obligation7 := ⟨True.intro, by
-  unfold claim7; intro C _ _ _ _ α _ iα hα β _ iβ hβ
+  unfold claim7; intro C _ _ α _ iα hα β _ iβ hβ
   have e1 := je_equiv hα.1 hα.2; have e2 := je_equiv hα.2 hα.1; have e3 := je_equiv hβ.1 hβ.2; have e4 := je_equiv hβ.2 hβ.1
   infer_instance⟩
 /- horesess -/
 theorem proof8 : obligation8 := ⟨True.intro, by
-  unfold claim8; intro C _ _ _ _ α _ iα hα β _ iβ hβ
+  unfold claim8; intro C _ _ α _ iα hα β _ iβ hβ
   have e1 := je_equiv hα.1 hα.2; have e2 := je_equiv hα.2 hα.1; have e3 := je_equiv hβ.1 hβ.2; have e4 := je_equiv hβ.2 hβ.1
   have := Localization.essSurj (HomotopicalAlgebra.CofibrantObject.HoCat.bifibrantResolution (C := C)) (HomotopicalAlgebra.weakEquivalences (HomotopicalAlgebra.CofibrantObject.HoCat C)); infer_instance⟩
 /- horesadj -/
 theorem proof9 : obligation9 := ⟨True.intro, by
-  unfold claim9; intro C _ _ _ _ α _ iα hα β _ iβ hβ
+  unfold claim9; intro C _ _ α _ iα hα β _ iβ hβ
   have e1 := je_equiv hα.1 hα.2; have e2 := je_equiv hα.2 hα.1; have e3 := je_equiv hβ.1 hβ.2; have e4 := je_equiv hβ.2 hβ.1
   have := (HomotopicalAlgebra.CofibrantObject.HoCat.adj (C := C)).isLeftAdjoint; infer_instance⟩
 

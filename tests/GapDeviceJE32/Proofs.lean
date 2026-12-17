@@ -83,9 +83,10 @@ theorem proof0 : obligation0 := ⟨True.intro, by
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1; rintro X x hx y hy ⟨_, c⟩ hc ⟨_, d⟩ hd h; cases hc; cases hd
   have hs := ((SSet.isConnected_iff _).1 h).1; exact congrArg (Sigma.mk _) (@Subsingleton.elim _ hs c d)⟩
-/- p0in -/
-theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; intro X x hx _ _ _ _ _ _; exact hx⟩
+/- p0surj -/
+theorem proof2 : obligation2 := ⟨by unfold meaningful2; je_m, by
+  unfold claim2; rintro X x hx y hy ⟨_, c⟩ hc d hd; cases hc
+  obtain ⟨a, rfl⟩ := SSet.π₀.mk_surjective c; exact ⟨⟨_, 0, a⟩, rfl, (congrArg (Sigma.mk _) (congrArg SSet.π₀.mk (je_pi _ a))).symm⟩⟩
 /- p0map -/
 theorem proof3 : obligation3 := ⟨by unfold meaningful3; rintro X Y f x hx y hy c hc; exact ⟨fun _ => hx, fun _ => hc⟩, by
   unfold claim3; rintro X Y f ⟨_, m, s⟩ hx y hy c hc; rintro ⟨rfl, rfl⟩; cases hx

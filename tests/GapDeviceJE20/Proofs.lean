@@ -51,7 +51,7 @@ theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; rintro C _ _ r F G X Y rfl rfl ⟨h, rfl⟩; exact (r.shortExact_shortComplexObj _).isIso_g_iff.2 (((Abelian.Preradical.isRadical_iff_isZero _ r).1 h).obj X)⟩
 /- modmap -/
 theorem proof3 : obligation3 := ⟨by unfold meaningful3; je_m, by
-  unfold claim3; intro C _ _ _ _ X hX Y hY f hf; refine Eq.mpr (congrArg (fun g => HomotopicalAlgebra.WeakEquivalence g) (dite_eq_left ⟨hX, hY⟩)) ?_; have := hX; have := hY; have : HomotopicalAlgebra.WeakEquivalence f := hf
+  unfold claim3; intro C _ _ X hX Y hY f hf; refine Eq.mpr (congrArg (fun g => HomotopicalAlgebra.WeakEquivalence g) (dite_eq_left ⟨hX, hY⟩)) ?_; have := hX; have := hY; have : HomotopicalAlgebra.WeakEquivalence f := hf
   have : HomotopicalAlgebra.WeakEquivalence (HomotopicalAlgebra.CofibrantObject.homMk f) := (HomotopicalAlgebra.CofibrantObject.weakEquivalence_homMk_iff f).2 this
   have : HomotopicalAlgebra.WeakEquivalence (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionMap (X₁ := ⟨X, hX⟩) (X₂ := ⟨Y, hY⟩) (HomotopicalAlgebra.CofibrantObject.homMk f)).hom := (HomotopicalAlgebra.BifibrantObject.weakEquivalence_homMk_iff _).1 (inferInstance : HomotopicalAlgebra.WeakEquivalence (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionMap (X₁ := ⟨X, hX⟩) (X₂ := ⟨Y, hY⟩) (HomotopicalAlgebra.CofibrantObject.homMk f)))
   infer_instance⟩

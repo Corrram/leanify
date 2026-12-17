@@ -633,6 +633,26 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.AlgebraicTopology.SimplicialSet.Boundary
+import Mathlib.AlgebraicTopology.SimplicialSet.SubcomplexOp
+import Mathlib.AlgebraicTopology.SimplicialSet.PushoutProduct
+import Mathlib.AlgebraicTopology.SimplicialSet.Skeleton
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives
+import Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives
+import Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology
+import Mathlib.Algebra.Homology.HomologicalBicomplex
+import Mathlib.Algebra.Homology.TotalComplex
+import Mathlib.Algebra.Homology.TotalComplexShift
+import Mathlib.Algebra.Homology.HomotopyCategory
+import Mathlib.Algebra.Homology.HomotopyCategory.Plus
+import Mathlib.Algebra.Homology.HomotopyCategory.Acyclic
+import Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic
+import Mathlib.CategoryTheory.Localization.LocalizerMorphism
+import Mathlib.AlgebraicTopology.SimplicialSet.CompStruct
+import Mathlib.AlgebraicTopology.SimplicialSet.Path
 import Mathlib.Algebra.Category.MonCat.Adjunctions
 import Mathlib.Algebra.Category.Grp.Adjunctions
 import Mathlib.Algebra.Category.Ring.Adjunctions
@@ -3744,7 +3764,7 @@ abbrev SimpleObj.{u₁} {C : Type u₁} [SmallCategory C] [CategoryTheory.Limits
 abbrev IsSeparatorObj.{u₁} {C : Type u₁} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsSeparator X
 abbrev IsCoseparatorObj.{u₁} {C : Type u₁} [SmallCategory C] (X : C) : Prop := CategoryTheory.IsCoseparator X
 abbrev LocallySmallOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.LocallySmall.{0, 0, 0} C
-abbrev HasCoproductsOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasCoproducts.{0, 0, 0} C
+abbrev HasCoproductsOf.{u} (C : Type u) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasCoproducts.{0, 0, u} C
 abbrev HasProductsOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.Limits.HasProducts.{0, 0, 0} C
 abbrev InitiallySmallOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.InitiallySmall.{0, 0, 0} C
 abbrev EssentiallySmallOf (C : Type) [SmallCategory C]  : Prop := CategoryTheory.EssentiallySmall.{0, 0, 0} C
@@ -4234,14 +4254,14 @@ noncomputable abbrev laplacianWithinOf {E F : Type} [NormedAddCommGroup E] [Inne
 noncomputable abbrev gramSchmidtOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : ℝ → E) (n : ℝ) : E := InnerProductSpace.gramSchmidt ℝ (fun k : ℕ => f k) ⌊n⌋₊
 noncomputable abbrev gramSchmidtNormedOf {E : Type} [NormedAddCommGroup E] [InnerProductSpace ℝ E] (f : ℝ → E) (n : ℝ) : E := InnerProductSpace.gramSchmidtNormed ℝ (fun k : ℕ => f k) ⌊n⌋₊
 /-- A pretriangulated category: a preadditive category with a zero object, an additive shift by the integers and distinguished triangles (Mathlib `CategoryTheory.Pretriangulated`, with the shift it is stated for). -/
-class PretriangulatedCat (C : Type) [SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] where
+class PretriangulatedCat.{u₁} (C : Type u₁) [SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] where
   [shift : CategoryTheory.HasShift C ℤ]
   [additive : ∀ n : ℤ, (CategoryTheory.shiftFunctor C n).Additive]
   [pretriangulated : CategoryTheory.Pretriangulated C]
 attribute [instance_reducible, instance] PretriangulatedCat.shift PretriangulatedCat.pretriangulated
 attribute [instance] PretriangulatedCat.additive
 /-- A triangulated category: a pretriangulated category with the octahedron axiom (Mathlib `CategoryTheory.IsTriangulated`). -/
-class TriangulatedCat (C : Type) [SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] extends PretriangulatedCat C where
+class TriangulatedCat.{u₁} (C : Type u₁) [SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] extends PretriangulatedCat C where
   [triangulated : CategoryTheory.IsTriangulated C]
 attribute [instance] TriangulatedCat.triangulated
 /-- A concrete category: types of bundled maps for the morphisms and underlying types for the objects (Mathlib `CategoryTheory.ConcreteCategory`, with its out-parameters in `Type`). -/
@@ -8340,14 +8360,14 @@ abbrev HCChainComplexOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [
   HomologicalComplex C (ComplexShape.down ℕ)
 /-- (batch HC) The cochain complexes of a category with zero morphisms make a small category (Mathlib's: its morphisms are
 the chain maps): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
-instance HCCochainCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (UCochainComplexOf C) where
+instance HCCochainCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (UCochainComplexOf C) where
   toCategory := inferInstanceAs (CategoryTheory.Category (HomologicalComplex C (ComplexShape.up ℤ)))
 /-- (batch HC) The zero morphisms of the category of cochain complexes (Mathlib's). -/
 instance HCCochainZero (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : CategoryTheory.Limits.HasZeroMorphisms (UCochainComplexOf C) :=
   inferInstanceAs (CategoryTheory.Limits.HasZeroMorphisms (HomologicalComplex C (ComplexShape.up ℤ)))
 /-- (batch HC) The chain complexes of a category with zero morphisms make a small category (Mathlib's: its morphisms are
 the chain maps): a `built class` of the sort, read by `Elab.ensureBuiltSort`. -/
-instance HCChainCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (HCChainComplexOf C) where
+instance HCChainCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (HCChainComplexOf C) where
   toCategory := inferInstanceAs (CategoryTheory.Category (HomologicalComplex C (ComplexShape.down ℕ)))
 /-- (batch HC) The zero morphisms of the category of chain complexes (Mathlib's). -/
 instance HCChainZero (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : CategoryTheory.Limits.HasZeroMorphisms (HCChainComplexOf C) :=
@@ -11944,17 +11964,17 @@ open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposit
 open scoped ZeroObject
 /-- JE: the simplicial objects of a category, the functors from the opposite of the simplex category (Mathlib
 `SimplicialObject C`): the sort that `Let $X$ be a simplicial object in $C$.` binds. -/
-abbrev JESimplicialObjectOf (C : Type) [Leanify.Types.SmallCategory C] : Type := SimplicialObject C
+abbrev JESimplicialObjectOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Type u₁ := SimplicialObject C
 /-- JE: the cosimplicial objects of a category, the functors from the simplex category (Mathlib `CosimplicialObject C`). -/
-abbrev JECosimplicialObjectOf (C : Type) [Leanify.Types.SmallCategory C] : Type := CosimplicialObject C
+abbrev JECosimplicialObjectOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Type u₁ := CosimplicialObject C
 /-- JE: the simplex category, the finite nonempty ordinals `[n]` with the monotone maps (Mathlib `SimplexCategory`). -/
 abbrev JESimplexCategoryOf : Type := SimplexCategory
 /-- JE: the simplices of the simplicial sets: a simplicial set `X`, a natural number `n` and an element of `X_n` (Mathlib
 `X _⦋n⦌`). `Let $x$ be a simplex of $X$.` binds one whose simplicial set is `X`. -/
 def JESimplexOf : Type 1 := Σ (X : LZSSetOf) (n : ℕ), X.obj (op (SimplexCategory.mk n))
-instance JESimplicialCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JESimplicialObjectOf C) where
+instance JESimplicialCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JESimplicialObjectOf C) where
   toCategory := inferInstanceAs (Category (SimplicialObject C))
-instance JECosimplicialCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JECosimplicialObjectOf C) where
+instance JECosimplicialCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JECosimplicialObjectOf C) where
   toCategory := inferInstanceAs (Category (CosimplicialObject C))
 instance JESimplexCat : Leanify.Types.SmallCategory JESimplexCategoryOf where
   toCategory := inferInstanceAs (Category SimplexCategory)
@@ -11963,72 +11983,72 @@ abbrev JEArrowEqOf.{u} {C : Type u} [Leanify.Types.SmallCategory C] {X Y Z W : C
   (⟨X, Y, f⟩ : ArrowsOf C) = ⟨Z, W, g⟩
 abbrev JEIsZeroMorphismOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y : C} (f : X ⟶ Y) : Prop :=
   f = 0
-noncomputable abbrev JESimplicialObjOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (n : ℝ) : C :=
+noncomputable abbrev JESimplicialObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (n : ℝ) : C :=
   X.obj (op (SimplexCategory.mk ⌊n⌋₊))
-noncomputable abbrev JECosimplicialObjOf {C : Type} [Leanify.Types.SmallCategory C] (X : JECosimplicialObjectOf C) (n : ℝ) : C :=
+noncomputable abbrev JECosimplicialObjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JECosimplicialObjectOf C) (n : ℝ) : C :=
   X.obj (SimplexCategory.mk ⌊n⌋₊)
-noncomputable abbrev JESimplicialFaceOf {C : Type} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JESimplicialObjectOf C) (n : ℝ) : X.obj (op (SimplexCategory.mk (⌊n⌋₊ + 1))) ⟶ X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
+noncomputable abbrev JESimplicialFaceOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JESimplicialObjectOf C) (n : ℝ) : X.obj (op (SimplexCategory.mk (⌊n⌋₊ + 1))) ⟶ X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
   SimplicialObject.δ X (Fin.ofNat (⌊n⌋₊ + 2) ⌊i⌋₊)
-noncomputable abbrev JESimplicialDegeneracyOf {C : Type} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JESimplicialObjectOf C) (n : ℝ) : X.obj (op (SimplexCategory.mk ⌊n⌋₊)) ⟶ X.obj (op (SimplexCategory.mk (⌊n⌋₊ + 1))) :=
+noncomputable abbrev JESimplicialDegeneracyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JESimplicialObjectOf C) (n : ℝ) : X.obj (op (SimplexCategory.mk ⌊n⌋₊)) ⟶ X.obj (op (SimplexCategory.mk (⌊n⌋₊ + 1))) :=
   SimplicialObject.σ X (Fin.ofNat (⌊n⌋₊ + 1) ⌊i⌋₊)
-noncomputable abbrev JECosimplicialCofaceOf {C : Type} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JECosimplicialObjectOf C) (n : ℝ) : X.obj (SimplexCategory.mk ⌊n⌋₊) ⟶ X.obj (SimplexCategory.mk (⌊n⌋₊ + 1)) :=
+noncomputable abbrev JECosimplicialCofaceOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JECosimplicialObjectOf C) (n : ℝ) : X.obj (SimplexCategory.mk ⌊n⌋₊) ⟶ X.obj (SimplexCategory.mk (⌊n⌋₊ + 1)) :=
   CosimplicialObject.δ X (Fin.ofNat (⌊n⌋₊ + 2) ⌊i⌋₊)
-noncomputable abbrev JECosimplicialCodegeneracyOf {C : Type} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JECosimplicialObjectOf C) (n : ℝ) : X.obj (SimplexCategory.mk (⌊n⌋₊ + 1)) ⟶ X.obj (SimplexCategory.mk ⌊n⌋₊) :=
+noncomputable abbrev JECosimplicialCodegeneracyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (i : ℝ) (X : JECosimplicialObjectOf C) (n : ℝ) : X.obj (SimplexCategory.mk (⌊n⌋₊ + 1)) ⟶ X.obj (SimplexCategory.mk ⌊n⌋₊) :=
   CosimplicialObject.σ X (Fin.ofNat (⌊n⌋₊ + 1) ⌊i⌋₊)
-noncomputable abbrev JEConstSimplicialOf {C : Type} [Leanify.Types.SmallCategory C] (A : C) : JESimplicialObjectOf C :=
+noncomputable abbrev JEConstSimplicialOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : C) : JESimplicialObjectOf C :=
   (SimplicialObject.const C).obj A
-noncomputable abbrev JEConstCosimplicialOf {C : Type} [Leanify.Types.SmallCategory C] (A : C) : JECosimplicialObjectOf C :=
+noncomputable abbrev JEConstCosimplicialOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : C) : JECosimplicialObjectOf C :=
   (CosimplicialObject.const C).obj A
-noncomputable abbrev JESimplicialImageOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : JESimplicialObjectOf C) (F : UFunctorOf C D) : JESimplicialObjectOf D :=
+noncomputable abbrev JESimplicialImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : JESimplicialObjectOf C) (F : UFunctorOf C D) : JESimplicialObjectOf D :=
   ((SimplicialObject.whiskering C D).obj F).obj X
-noncomputable abbrev JESimplicialOppositeOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) : JESimplicialObjectOf C :=
+noncomputable abbrev JESimplicialOppositeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) : JESimplicialObjectOf C :=
   SimplicialObject.opFunctor.obj X
-abbrev JECoskeletalOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (n : ℝ) : Prop :=
+abbrev JECoskeletalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (n : ℝ) : Prop :=
   SimplicialObject.IsCoskeletal X ⌊n⌋₊
-noncomputable abbrev JEAlternatingComplexOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
+noncomputable abbrev JEAlternatingComplexOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
   (AlgebraicTopology.alternatingFaceMapComplex C).obj X
-noncomputable abbrev JEMooreComplexOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
+noncomputable abbrev JEMooreComplexOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
   (AlgebraicTopology.normalizedMooreComplex C).obj X
-noncomputable abbrev JEMooreInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.normalizedMooreComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) :=
+noncomputable abbrev JEMooreInclusionOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.normalizedMooreComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) :=
   AlgebraicTopology.inclusionOfMooreComplexMap X
-noncomputable abbrev JEMooreProjectionOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.normalizedMooreComplex C).obj X : HCChainComplexOf C) :=
+noncomputable abbrev JEMooreProjectionOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.normalizedMooreComplex C).obj X : HCChainComplexOf C) :=
   AlgebraicTopology.DoldKan.PInftyToNormalizedMooreComplex X
-noncomputable abbrev JEDoldKanGammaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : HCChainComplexOf C) : JESimplicialObjectOf C :=
+noncomputable abbrev JEDoldKanGammaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : HCChainComplexOf C) : JESimplicialObjectOf C :=
   (CategoryTheory.Idempotents.DoldKan.Γ : ChainComplex C ℕ ⥤ SimplicialObject C).obj K
-noncomputable abbrev JEDoldKanNOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
+noncomputable abbrev JEDoldKanNOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JESimplicialObjectOf C) : HCChainComplexOf C :=
   (CategoryTheory.Idempotents.DoldKan.N : SimplicialObject C ⥤ ChainComplex C ℕ).obj X
 /-- JE: the augmented simplicial objects of a category: a simplicial object, an object and a morphism to the constant
 simplicial object (Mathlib `SimplicialObject.Augmented C`). -/
-abbrev JEAugmentedSimplicialOf (C : Type) [Leanify.Types.SmallCategory C] : Type := SimplicialObject.Augmented C
+abbrev JEAugmentedSimplicialOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Type u₁ := SimplicialObject.Augmented C
 /-- JE: the augmented cosimplicial objects of a category (Mathlib `CosimplicialObject.Augmented C`). -/
-abbrev JEAugmentedCosimplicialOf (C : Type) [Leanify.Types.SmallCategory C] : Type := CosimplicialObject.Augmented C
-instance JEAugmentedSimplicialCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JEAugmentedSimplicialOf C) where
+abbrev JEAugmentedCosimplicialOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Type u₁ := CosimplicialObject.Augmented C
+instance JEAugmentedSimplicialCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JEAugmentedSimplicialOf C) where
   toCategory := inferInstanceAs (Category (SimplicialObject.Augmented C))
-instance JEAugmentedCosimplicialCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JEAugmentedCosimplicialOf C) where
+instance JEAugmentedCosimplicialCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JEAugmentedCosimplicialOf C) where
   toCategory := inferInstanceAs (Category (CosimplicialObject.Augmented C))
-noncomputable abbrev JEAugDropOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) : JESimplicialObjectOf C :=
+noncomputable abbrev JEAugDropOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) : JESimplicialObjectOf C :=
   SimplicialObject.Augmented.drop.obj X
-noncomputable abbrev JEAugPointOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) : C :=
+noncomputable abbrev JEAugPointOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) : C :=
   SimplicialObject.Augmented.point.obj X
-noncomputable abbrev JEAugArrowOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) (n : ℝ) : (SimplicialObject.Augmented.drop.obj X).obj (op (SimplexCategory.mk ⌊n⌋₊)) ⟶ SimplicialObject.Augmented.point.obj X :=
+noncomputable abbrev JEAugArrowOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) (n : ℝ) : (SimplicialObject.Augmented.drop.obj X).obj (op (SimplexCategory.mk ⌊n⌋₊)) ⟶ SimplicialObject.Augmented.point.obj X :=
   X.hom.app (op (SimplexCategory.mk ⌊n⌋₊))
-noncomputable abbrev JECoaugDropOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) : JECosimplicialObjectOf C :=
+noncomputable abbrev JECoaugDropOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) : JECosimplicialObjectOf C :=
   CosimplicialObject.Augmented.drop.obj X
-noncomputable abbrev JECoaugPointOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) : C :=
+noncomputable abbrev JECoaugPointOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) : C :=
   CosimplicialObject.Augmented.point.obj X
-noncomputable abbrev JECoaugArrowOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) (n : ℝ) : CosimplicialObject.Augmented.point.obj X ⟶ (CosimplicialObject.Augmented.drop.obj X).obj (SimplexCategory.mk ⌊n⌋₊) :=
+noncomputable abbrev JECoaugArrowOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JEAugmentedCosimplicialOf C) (n : ℝ) : CosimplicialObject.Augmented.point.obj X ⟶ (CosimplicialObject.Augmented.drop.obj X).obj (SimplexCategory.mk ⌊n⌋₊) :=
   X.hom.app (SimplexCategory.mk ⌊n⌋₊)
-abbrev JEHasCechNerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop :=
+abbrev JEHasCechNerveOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop :=
   ∀ n : ℕ, HasWidePullback.{0} Y (fun _ : Fin (n + 1) => X) fun _ => f
-abbrev JEHasCechConerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop :=
+abbrev JEHasCechConerveOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : Prop :=
   ∀ n : ℕ, HasWidePushout.{0} X (fun _ : Fin (n + 1) => Y) fun _ => f
-noncomputable abbrev JECechNerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JESimplicialObjectOf C :=
+noncomputable abbrev JECechNerveOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JESimplicialObjectOf C :=
   @dite _ (JEHasCechNerveOf f) (Classical.propDecidable _) (fun h => haveI : ∀ n : ℕ, HasWidePullback.{0} (Arrow.mk f).right (fun _ : Fin (n + 1) => (Arrow.mk f).left) fun _ => (Arrow.mk f).hom := h; (Arrow.mk f).cechNerve) (fun _ => (SimplicialObject.const C).obj X)
-noncomputable abbrev JEAugCechNerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JEAugmentedSimplicialOf C :=
+noncomputable abbrev JEAugCechNerveOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JEAugmentedSimplicialOf C :=
   @dite _ (JEHasCechNerveOf f) (Classical.propDecidable _) (fun h => haveI : ∀ n : ℕ, HasWidePullback.{0} (Arrow.mk f).right (fun _ : Fin (n + 1) => (Arrow.mk f).left) fun _ => (Arrow.mk f).hom := h; (Arrow.mk f).augmentedCechNerve) (fun _ => (SimplicialObject.Augmented.const).obj X)
-noncomputable abbrev JECechConerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JECosimplicialObjectOf C :=
+noncomputable abbrev JECechConerveOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JECosimplicialObjectOf C :=
   @dite _ (JEHasCechConerveOf f) (Classical.propDecidable _) (fun h => haveI : ∀ n : ℕ, HasWidePushout.{0} (Arrow.mk f).left (fun _ : Fin (n + 1) => (Arrow.mk f).right) fun _ => (Arrow.mk f).hom := h; (Arrow.mk f).cechConerve) (fun _ => (CosimplicialObject.const C).obj X)
-noncomputable abbrev JEAugCechConerveOf {C : Type} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JEAugmentedCosimplicialOf C :=
+noncomputable abbrev JEAugCechConerveOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y : C} (f : X ⟶ Y) : JEAugmentedCosimplicialOf C :=
   @dite _ (JEHasCechConerveOf f) (Classical.propDecidable _) (fun h => haveI : ∀ n : ℕ, HasWidePushout.{0} (Arrow.mk f).left (fun _ : Fin (n + 1) => (Arrow.mk f).right) fun _ => (Arrow.mk f).hom := h; (Arrow.mk f).augmentedCechConerve) (fun _ => (CosimplicialObject.Augmented.const).obj X)
 noncomputable abbrev JESimplexDimOf  (a : JESimplexCategoryOf) : ℝ :=
   (a.len : ℝ)
@@ -12062,96 +12082,96 @@ noncomputable abbrev JESSetConstOf  (X : LZSSetOf) (x : JESimplexOf) : X ⟶ x.1
   SSet.const (x.1.map (SimplexCategory.const (SimplexCategory.mk 0) (SimplexCategory.mk x.2.1) 0).op x.2.2)
 /-- The morphism of simplicial sets is a monomorphism: a pair of simplicial sets. -/
 abbrev JESSetMonoOf {A X : LZSSetOf} (i : A ⟶ X) : Prop := Mono i
-noncomputable abbrev JERelativeChainsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (R : C) : HCChainComplexOf C :=
+noncomputable abbrev JERelativeChainsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (R : C) : HCChainComplexOf C :=
   haveI : HasCoproducts.{0} C := inferInstance; @dite _ (Mono i) (Classical.propDecidable _) (fun h => haveI := h; (SSetPair.of (i : (A : SSet.{0}) ⟶ X)).chainComplex R) (fun _ => (SSet.chainComplex (X : SSet.{0}) R))
-noncomputable abbrev JERelativeHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (n : ℝ) (R : C) : C :=
+noncomputable abbrev JERelativeHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (n : ℝ) (R : C) : C :=
   haveI : HasCoproducts.{0} C := inferInstance; @dite _ (Mono i) (Classical.propDecidable _) (fun h => haveI := h; (SSetPair.of (i : (A : SSet.{0}) ⟶ X)).homology R ⌊n⌋₊) (fun _ => R)
 /-- JE: the triangles `X → Y → Z → X[1]` of a pretriangulated category (Mathlib `Triangle C`): the sort that `Let $T$ be a
 triangle in $C$.` binds. -/
-abbrev JETriangleOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type := Triangle C
-abbrev JEDistinguishedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : Prop :=
+abbrev JETriangleOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type u₁ := Triangle C
+abbrev JEDistinguishedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : Prop :=
   T ∈ distTriang C
-noncomputable abbrev JETriangleObj1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
+noncomputable abbrev JETriangleObj1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
   T.obj₁
-noncomputable abbrev JETriangleMor1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₁ ⟶ T.obj₂ :=
+noncomputable abbrev JETriangleMor1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₁ ⟶ T.obj₂ :=
   T.mor₁
-noncomputable abbrev JETriangleObj2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
+noncomputable abbrev JETriangleObj2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
   T.obj₂
-noncomputable abbrev JETriangleMor2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₂ ⟶ T.obj₃ :=
+noncomputable abbrev JETriangleMor2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₂ ⟶ T.obj₃ :=
   T.mor₂
-noncomputable abbrev JETriangleObj3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
+noncomputable abbrev JETriangleObj3Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : C :=
   T.obj₃
-noncomputable abbrev JETriangleMor3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₃ ⟶ (shiftFunctor C (1 : ℤ)).obj T.obj₁ :=
+noncomputable abbrev JETriangleMor3Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : T.obj₃ ⟶ (shiftFunctor C (1 : ℤ)).obj T.obj₁ :=
   T.mor₃
 /-- JE: the morphisms between the triangles of a pretriangulated category: two triangles and three morphisms of their objects
 that commute with the morphisms of the triangles (Mathlib `T ⟶ S` in `Triangle C`). -/
-def JETriangleMorphismOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type := Σ (T S : JETriangleOf C), T ⟶ S
-abbrev JETriangleMorphismFromOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (f : JETriangleMorphismOf C) : Prop :=
+def JETriangleMorphismOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type u₁ := Σ (T S : JETriangleOf C), T ⟶ S
+abbrev JETriangleMorphismFromOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (f : JETriangleMorphismOf C) : Prop :=
   f.1 = T
-abbrev JETriangleMorphismToOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (f : JETriangleMorphismOf C) : Prop :=
+abbrev JETriangleMorphismToOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (f : JETriangleMorphismOf C) : Prop :=
   f.2.1 = T
-noncomputable abbrev JETriangleComp1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₁ ⟶ f.2.1.obj₁ :=
+noncomputable abbrev JETriangleComp1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₁ ⟶ f.2.1.obj₁ :=
   TriangleMorphism.hom₁ f.2.2
-noncomputable abbrev JETriangleComp2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₂ ⟶ f.2.1.obj₂ :=
+noncomputable abbrev JETriangleComp2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₂ ⟶ f.2.1.obj₂ :=
   TriangleMorphism.hom₂ f.2.2
-noncomputable abbrev JETriangleComp3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₃ ⟶ f.2.1.obj₃ :=
+noncomputable abbrev JETriangleComp3Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (f : JETriangleMorphismOf C) : f.1.obj₃ ⟶ f.2.1.obj₃ :=
   TriangleMorphism.hom₃ f.2.2
-abbrev JETriangleIsoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T S : JETriangleOf C) : Prop :=
+abbrev JETriangleIsoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T S : JETriangleOf C) : Prop :=
   Nonempty ((T : Triangle C) ≅ S)
-noncomputable abbrev JERotationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : JETriangleOf C :=
+noncomputable abbrev JERotationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : JETriangleOf C :=
   T.rotate
-noncomputable abbrev JEInvRotationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : JETriangleOf C :=
+noncomputable abbrev JEInvRotationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) : JETriangleOf C :=
   T.invRotate
-noncomputable abbrev JETriangleShiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (n : ℝ) : JETriangleOf C :=
+noncomputable abbrev JETriangleShiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (T : JETriangleOf C) (n : ℝ) : JETriangleOf C :=
   (Triangle.shiftFunctor C ⌊n⌋).obj T
-noncomputable abbrev JEObjShiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) : C :=
+noncomputable abbrev JEObjShiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) : C :=
   (shiftFunctor C ⌊n⌋).obj X
-noncomputable abbrev JEContractibleTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) : JETriangleOf C :=
+noncomputable abbrev JEContractibleTriangleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) : JETriangleOf C :=
   contractibleTriangle X
-noncomputable abbrev JESplitTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X Y : C) : JETriangleOf C :=
+noncomputable abbrev JESplitTriangleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X Y : C) : JETriangleOf C :=
   haveI : HasBinaryBiproducts C := inferInstance; binaryBiproductTriangle X Y
-abbrev JETriangleLegsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] {X Y Z W : C} (_ : X ⟶ Y) (_ : Y ⟶ Z) (_ : Z ⟶ W) : Prop :=
+abbrev JETriangleLegsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] {X Y Z W : C} (_ : X ⟶ Y) (_ : Y ⟶ Z) (_ : Z ⟶ W) : Prop :=
   W = (shiftFunctor C (1 : ℤ)).obj X
-noncomputable abbrev JETriangleMkOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) : JETriangleOf C :=
+noncomputable abbrev JETriangleMkOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] {X Y Z W : C} (f : X ⟶ Y) (g : Y ⟶ Z) (h : Z ⟶ W) : JETriangleOf C :=
   @dite _ (W = (shiftFunctor C (1 : ℤ)).obj X) (Classical.propDecidable _) (fun e => Triangle.mk f g (h ≫ eqToHom e)) (fun _ => Triangle.mk f g 0)
 /-- JE: the triangulated functors from a pretriangulated category `C` to a pretriangulated category `D`: a functor, natural
 isomorphisms `F(X[n]) ≅ F(X)[n]` that are compatible with the addition of the integers, and distinguished triangles go to
 distinguished triangles (Mathlib `F : C ⥤ D` with `F.CommShift ℤ` and `F.IsTriangulated`). -/
-structure JETriangulatedFunctorOf (C D : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] where
+structure JETriangulatedFunctorOf.{u₁, u₂} (C : Type u₁) (D : Type u₂) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] where
   functor : C ⥤ D
   [commShift : functor.CommShift ℤ]
   [triangulated : functor.IsTriangulated]
 attribute [instance] JETriangulatedFunctorOf.commShift
 attribute [instance] JETriangulatedFunctorOf.triangulated
-noncomputable abbrev JETriangulatedUnderlyingOf {C D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] (F : JETriangulatedFunctorOf C D) : UFunctorOf C D :=
+noncomputable abbrev JETriangulatedUnderlyingOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] (F : JETriangulatedFunctorOf C D) : UFunctorOf C D :=
   F.functor
-noncomputable abbrev JETriangleImageOf {C D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] (T : JETriangleOf C) (F : JETriangulatedFunctorOf C D) : JETriangleOf D :=
+noncomputable abbrev JETriangleImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] (T : JETriangleOf C) (F : JETriangulatedFunctorOf C D) : JETriangleOf D :=
   F.functor.mapTriangle.obj T
 /-- JE: the t-structures on a pretriangulated category (Mathlib `Triangulated.TStructure C`). -/
-abbrev JETStructureOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type := Triangulated.TStructure C
-abbrev JETStrLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : Prop :=
+abbrev JETStructureOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type u₁ := Triangulated.TStructure C
+abbrev JETStrLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : Prop :=
   t.IsLE X ⌊n⌋
-abbrev JETStrGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : Prop :=
+abbrev JETStrGEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : Prop :=
   t.IsGE X ⌊n⌋
-abbrev JETStrPlusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (t : JETStructureOf C) : Prop :=
+abbrev JETStrPlusOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (t : JETStructureOf C) : Prop :=
   t.plus X
-abbrev JETStrMinusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (t : JETStructureOf C) : Prop :=
+abbrev JETStrMinusOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (t : JETStructureOf C) : Prop :=
   t.minus X
-noncomputable abbrev JETStrHeartOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (t : JETStructureOf C) : Set C :=
+noncomputable abbrev JETStrHeartOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (t : JETStructureOf C) : Set C :=
   {X | t.heart X}
-noncomputable abbrev JETruncLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
+noncomputable abbrev JETruncLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
   (t.truncLE ⌊n⌋).obj X
-noncomputable abbrev JETruncGTOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
+noncomputable abbrev JETruncGTOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
   (t.truncGT ⌊n⌋).obj X
-noncomputable abbrev JETruncLEInclOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : (t.truncLE ⌊n⌋).obj X ⟶ X :=
+noncomputable abbrev JETruncLEInclOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : (t.truncLE ⌊n⌋).obj X ⟶ X :=
   (t.truncLEι ⌊n⌋).app X
-noncomputable abbrev JETruncGTProjOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : X ⟶ (t.truncGT ⌊n⌋).obj X :=
+noncomputable abbrev JETruncGTProjOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : X ⟶ (t.truncGT ⌊n⌋).obj X :=
   (t.truncGTπ ⌊n⌋).app X
-noncomputable abbrev JETruncTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : JETriangleOf C :=
+noncomputable abbrev JETruncTriangleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : JETriangleOf C :=
   (t.triangleLEGT ⌊n⌋).obj X
-noncomputable abbrev JETruncLECompareOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : (t.truncLE ⌊m⌋).obj X ⟶ (t.truncLE ⌊n⌋).obj X :=
+noncomputable abbrev JETruncLECompareOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : (t.truncLE ⌊m⌋).obj X ⟶ (t.truncLE ⌊n⌋).obj X :=
   @dite _ (⌊m⌋ ≤ ⌊n⌋) (Classical.propDecidable _) (fun h => (t.natTransTruncLEOfLE ⌊m⌋ ⌊n⌋ h).app X) (fun _ => 0)
-noncomputable abbrev JETruncGELTOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : C :=
+noncomputable abbrev JETruncGELTOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : C :=
   (t.truncGELT ⌊m⌋ ⌊n⌋).obj X
 /-- JE: the derived category of an abelian category, with its constructed localization (Mathlib `DerivedCategory C`, with
 `HasDerivedCategory.standard C`): the sort that `Let $X$ be an object of the derived category of $C$.` binds. -/
@@ -12162,144 +12182,144 @@ noncomputable instance JEDerivedCat (C : Type) [Leanify.Types.SmallCategory C] [
   toCategory := inferInstanceAs (Category (DerivedCategory C))
 noncomputable instance JEDerivedPreadditive (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Preadditive (JEDerivedOf C) :=
   inferInstanceAs (Preadditive (DerivedCategory C))
-noncomputable abbrev JEDerivedQOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) : JEDerivedOf C :=
+noncomputable abbrev JEDerivedQOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (K : UCochainComplexOf C) : JEDerivedOf C :=
   DerivedCategory.Q.obj (K : CochainComplex C ℤ)
-noncomputable abbrev JEDerivedQMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : (DerivedCategory.Q.obj (K : CochainComplex C ℤ) : JEDerivedOf C) ⟶ (DerivedCategory.Q.obj (L : CochainComplex C ℤ) : JEDerivedOf C) :=
+noncomputable abbrev JEDerivedQMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : (DerivedCategory.Q.obj (K : CochainComplex C ℤ) : JEDerivedOf C) ⟶ (DerivedCategory.Q.obj (L : CochainComplex C ℤ) : JEDerivedOf C) :=
   (DerivedCategory.Q (C := C)).map f
-noncomputable abbrev JEDerivedSingleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (A : C) (n : ℝ) : JEDerivedOf C :=
+noncomputable abbrev JEDerivedSingleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (A : C) (n : ℝ) : JEDerivedOf C :=
   (DerivedCategory.singleFunctor C ⌊n⌋).obj A
-noncomputable abbrev JEDerivedHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : C :=
+noncomputable abbrev JEDerivedHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : C :=
   (DerivedCategory.homologyFunctor C ⌊n⌋).obj X
-noncomputable abbrev JEDerivedHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : JEDerivedOf C} (f : X ⟶ Y) (n : ℝ) : (DerivedCategory.homologyFunctor C ⌊n⌋).obj X ⟶ (DerivedCategory.homologyFunctor C ⌊n⌋).obj Y :=
+noncomputable abbrev JEDerivedHomologyMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : JEDerivedOf C} (f : X ⟶ Y) (n : ℝ) : (DerivedCategory.homologyFunctor C ⌊n⌋).obj X ⟶ (DerivedCategory.homologyFunctor C ⌊n⌋).obj Y :=
   (DerivedCategory.homologyFunctor C ⌊n⌋).map f
-abbrev JEDerivedLEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : Prop :=
+abbrev JEDerivedLEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : Prop :=
   DerivedCategory.IsLE X ⌊n⌋
-abbrev JEDerivedGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : Prop :=
+abbrev JEDerivedGEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : Prop :=
   DerivedCategory.IsGE X ⌊n⌋
-noncomputable abbrev JEDerivedShiftOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : JEDerivedOf C :=
+noncomputable abbrev JEDerivedShiftOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) (n : ℝ) : JEDerivedOf C :=
   (shiftFunctor (DerivedCategory C) ⌊n⌋).obj X
 /-- JE: the triangles of the derived category of an abelian category (Mathlib `Triangle (DerivedCategory C)`). -/
-noncomputable abbrev JEDerivedTriangleOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type :=
+noncomputable abbrev JEDerivedTriangleOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type u₁ :=
   Triangle (DerivedCategory C)
-abbrev JEDerivedPlusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) : Prop :=
+abbrev JEDerivedPlusOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) : Prop :=
   (DerivedCategory.TStructure.t : Triangulated.TStructure (DerivedCategory C)).plus X
-abbrev JEDerivedMinusOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) : Prop :=
+abbrev JEDerivedMinusOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X : JEDerivedOf C) : Prop :=
   (DerivedCategory.TStructure.t : Triangulated.TStructure (DerivedCategory C)).minus X
-abbrev JEDerivedDistinguishedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : Prop :=
+abbrev JEDerivedDistinguishedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : Prop :=
   T ∈ distTriang (DerivedCategory C)
-noncomputable abbrev JEDerivedTriangleObj1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
+noncomputable abbrev JEDerivedTriangleObj1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
   T.obj₁
-noncomputable abbrev JEDerivedTriangleMor1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₁ : JEDerivedOf C) ⟶ (T.obj₂ : JEDerivedOf C) :=
+noncomputable abbrev JEDerivedTriangleMor1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₁ : JEDerivedOf C) ⟶ (T.obj₂ : JEDerivedOf C) :=
   T.mor₁
-noncomputable abbrev JEDerivedTriangleObj2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
+noncomputable abbrev JEDerivedTriangleObj2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
   T.obj₂
-noncomputable abbrev JEDerivedTriangleMor2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₂ : JEDerivedOf C) ⟶ (T.obj₃ : JEDerivedOf C) :=
+noncomputable abbrev JEDerivedTriangleMor2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₂ : JEDerivedOf C) ⟶ (T.obj₃ : JEDerivedOf C) :=
   T.mor₂
-noncomputable abbrev JEDerivedTriangleObj3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
+noncomputable abbrev JEDerivedTriangleObj3Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : JEDerivedOf C :=
   T.obj₃
-noncomputable abbrev JEDerivedTriangleMor3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₃ : JEDerivedOf C) ⟶ ((shiftFunctor (DerivedCategory C) (1 : ℤ)).obj T.obj₁ : JEDerivedOf C) :=
+noncomputable abbrev JEDerivedTriangleMor3Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) : (T.obj₃ : JEDerivedOf C) ⟶ ((shiftFunctor (DerivedCategory C) (1 : ℤ)).obj T.obj₁ : JEDerivedOf C) :=
   T.mor₃
-noncomputable abbrev JEConeTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEDerivedTriangleOf C :=
+noncomputable abbrev JEConeTriangleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEDerivedTriangleOf C :=
   (DerivedCategory.Q (C := C)).mapTriangle.obj (CochainComplex.mappingCone.triangle (C := C) f)
-abbrev JESESComplexesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) : Prop :=
+abbrev JESESComplexesOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) : Prop :=
   UShortExactBeforeOf f g
-noncomputable abbrev JESESTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) : JEDerivedTriangleOf C :=
+noncomputable abbrev JESESTriangleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) : JEDerivedTriangleOf C :=
   @dite _ (UShortExactBeforeOf f g) (Classical.propDecidable _) (fun h => DerivedCategory.triangleOfSES h.2) (fun _ => contractibleTriangle (0 : DerivedCategory C))
-noncomputable abbrev JESingleTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : JEDerivedTriangleOf C :=
+noncomputable abbrev JESingleTriangleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : JEDerivedTriangleOf C :=
   @dite _ (UShortExactBeforeOf f g) (Classical.propDecidable _) (fun h => ShortComplex.ShortExact.singleTriangle h.2) (fun _ => contractibleTriangle (0 : DerivedCategory C))
-noncomputable abbrev JEDerivedDeltaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) (n : ℝ) : (DerivedCategory.homologyFunctor C ⌊n⌋).obj (Triangle.obj₃ T) ⟶ (DerivedCategory.homologyFunctor C (⌊n⌋ + 1)).obj (Triangle.obj₁ T) :=
+noncomputable abbrev JEDerivedDeltaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (T : JEDerivedTriangleOf C) (n : ℝ) : (DerivedCategory.homologyFunctor C ⌊n⌋).obj (Triangle.obj₃ T) ⟶ (DerivedCategory.homologyFunctor C (⌊n⌋ + 1)).obj (Triangle.obj₁ T) :=
   DerivedCategory.HomologySequence.δ T ⌊n⌋ (⌊n⌋ + 1) rfl
 abbrev JEExactFunctorOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (F : UFunctorOf C D) : Prop :=
   F.Additive ∧ PreservesFiniteLimits F ∧ PreservesFiniteColimits F
-noncomputable abbrev JEDerivedMapOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (X : JEDerivedOf C) (F : UFunctorOf C D) : JEDerivedOf D :=
+noncomputable abbrev JEDerivedMapOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (X : JEDerivedOf C) (F : UFunctorOf C D) : JEDerivedOf D :=
   @dite _ (JEExactFunctorOf F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; F.mapDerivedCategory.obj X) (fun _ => (0 : DerivedCategory D))
 /-- JE: the spectral objects of an abelian category `C` indexed by a category `I` (Mathlib `Abelian.SpectralObject C I`). -/
-abbrev JESpectralObjectOf (C I : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.SmallCategory I] : Type :=
+abbrev JESpectralObjectOf.{u₁, u₂} (C : Type u₁) (I : Type u₂) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.SmallCategory I] : Type (max u₁ u₂) :=
   Abelian.SpectralObject C I
-noncomputable abbrev JESpectralHOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (n : ℝ) : C :=
+noncomputable abbrev JESpectralHOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (n : ℝ) : C :=
   (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f)
-noncomputable abbrev JESpectralCyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : C :=
+noncomputable abbrev JESpectralCyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : C :=
   X.cycles f g ⌊n⌋
-noncomputable abbrev JESpectralOpcyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : C :=
+noncomputable abbrev JESpectralOpcyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : C :=
   X.opcycles f g ⌊n⌋
-noncomputable abbrev JESpectralEOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : C :=
+noncomputable abbrev JESpectralEOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : C :=
   X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl
-noncomputable abbrev JESpectralDeltaOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (m n : ℝ) : (X.H ⌊m⌋).obj (ComposableArrows.mk₁ g) ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) :=
+noncomputable abbrev JESpectralDeltaOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (m n : ℝ) : (X.H ⌊m⌋).obj (ComposableArrows.mk₁ g) ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) :=
   @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => X.δ f g ⌊m⌋ ⌊n⌋ e) (fun _ => 0)
-noncomputable abbrev JESpectralICyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : X.cycles f g ⌊n⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ g) :=
+noncomputable abbrev JESpectralICyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : X.cycles f g ⌊n⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ g) :=
   X.iCycles f g ⌊n⌋
-noncomputable abbrev JESpectralPOpcyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) ⟶ X.opcycles f g ⌊n⌋ :=
+noncomputable abbrev JESpectralPOpcyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) ⟶ X.opcycles f g ⌊n⌋ :=
   X.pOpcycles f g ⌊n⌋
-noncomputable abbrev JESpectralToCyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) ⟶ X.cycles f g ⌊n⌋ :=
+noncomputable abbrev JESpectralToCyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) ⟶ X.cycles f g ⌊n⌋ :=
   X.toCycles f g (f ≫ g) rfl ⌊n⌋
-noncomputable abbrev JESpectralFromOpcyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : X.opcycles f g ⌊n⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) :=
+noncomputable abbrev JESpectralFromOpcyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : X.opcycles f g ⌊n⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) :=
   X.fromOpcycles f g (f ≫ g) rfl ⌊n⌋
-noncomputable abbrev JESpectralPiEOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.cycles f g ⌊n⌋ ⟶ X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl :=
+noncomputable abbrev JESpectralPiEOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.cycles f g ⌊n⌋ ⟶ X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl :=
   X.πE f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl
-noncomputable abbrev JESpectralIotaEOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl ⟶ X.opcycles g h ⌊n⌋ :=
+noncomputable abbrev JESpectralIotaEOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl ⟶ X.opcycles g h ⌊n⌋ :=
   X.ιE f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl
-noncomputable abbrev JESpectralDeltaToCyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : (X.H ⌊m⌋).obj (ComposableArrows.mk₁ h) ⟶ X.cycles f g ⌊n⌋ :=
+noncomputable abbrev JESpectralDeltaToCyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : (X.H ⌊m⌋).obj (ComposableArrows.mk₁ h) ⟶ X.cycles f g ⌊n⌋ :=
   @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => X.δToCycles f g h ⌊m⌋ ⌊n⌋ e) (fun _ => 0)
-noncomputable abbrev JESpectralDeltaFromOpcyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : X.opcycles g h ⌊m⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) :=
+noncomputable abbrev JESpectralDeltaFromOpcyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : X.opcycles g h ⌊m⌋ ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) :=
   @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => X.δFromOpcycles f g h ⌊m⌋ ⌊n⌋ e) (fun _ => 0)
-noncomputable abbrev JESpectralPsiOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : X.cycles g h ⌊m⌋ ⟶ X.opcycles f g ⌊n⌋ :=
+noncomputable abbrev JESpectralPsiOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (m n : ℝ) : X.cycles g h ⌊m⌋ ⟶ X.opcycles f g ⌊n⌋ :=
   @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => X.Ψ f g h ⌊m⌋ ⌊n⌋ e) (fun _ => 0)
-noncomputable abbrev JESpectralDOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i₀ i₁ i₂ i₃ i₄ i₅ : I} (X : JESpectralObjectOf C I) (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅) (m n : ℝ) : X.E f₃ f₄ f₅ (⌊m⌋ - 1) ⌊m⌋ (⌊m⌋ + 1) (by lia) rfl ⟶ X.E f₁ f₂ f₃ (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl :=
+noncomputable abbrev JESpectralDOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i₀ i₁ i₂ i₃ i₄ i₅ : I} (X : JESpectralObjectOf C I) (f₁ : i₀ ⟶ i₁) (f₂ : i₁ ⟶ i₂) (f₃ : i₂ ⟶ i₃) (f₄ : i₃ ⟶ i₄) (f₅ : i₄ ⟶ i₅) (m n : ℝ) : X.E f₃ f₄ f₅ (⌊m⌋ - 1) ⌊m⌋ (⌊m⌋ + 1) (by lia) rfl ⟶ X.E f₁ f₂ f₃ (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl :=
   @dite _ (⌊m⌋ + 1 = ⌊n⌋) (Classical.propDecidable _) (fun e => eqToHom (by simp only [e]) ≫ X.d f₁ f₂ f₃ f₄ f₅ (⌊m⌋ - 1) ⌊m⌋ ⌊n⌋ (⌊n⌋ + 1) (by lia) e rfl ≫ eqToHom (by obtain h : ⌊m⌋ = ⌊n⌋ - 1 := (by lia); simp only [h])) (fun _ => 0)
 /-- JE: the spectral objects of a pretriangulated category `C` indexed by a category `I` (Mathlib
 `Triangulated.SpectralObject C I`). -/
-abbrev JETrSpectralObjectOf (I C : Type) [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type :=
+abbrev JETrSpectralObjectOf.{u₁, u₂} (I : Type u₁) (C : Type u₂) [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] : Type (max u₁ u₂) :=
   Triangulated.SpectralObject C I
-noncomputable abbrev JETrSpectralObjOf {C I : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) : C :=
+noncomputable abbrev JETrSpectralObjOf.{u₁, u₂} {C : Type u₁} {I : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) : C :=
   X.ω₁.obj (ComposableArrows.mk₁ f)
-noncomputable abbrev JETrSpectralTriangleOf {C I : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j k : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) (g : j ⟶ k) : JETriangleOf C :=
+noncomputable abbrev JETrSpectralTriangleOf.{u₁, u₂} {C : Type u₁} {I : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j k : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) (g : j ⟶ k) : JETriangleOf C :=
   X.triangle f g
-noncomputable abbrev JETrSpectralDeltaOf {C I : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j k : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) (g : j ⟶ k) : X.ω₁.obj (ComposableArrows.mk₁ g) ⟶ (shiftFunctor C (1 : ℤ)).obj (X.ω₁.obj (ComposableArrows.mk₁ f)) :=
+noncomputable abbrev JETrSpectralDeltaOf.{u₁, u₂} {C : Type u₁} {I : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] {i j k : I} (X : JETrSpectralObjectOf I C) (f : i ⟶ j) (g : j ⟶ k) : X.ω₁.obj (ComposableArrows.mk₁ g) ⟶ (shiftFunctor C (1 : ℤ)).obj (X.ω₁.obj (ComposableArrows.mk₁ f)) :=
   X.δ f g
 /-- JE: the preradicals of an abelian category, the subfunctors of its identity functor (Mathlib `Abelian.Preradical C`). -/
-abbrev JEPreradicalOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type := Abelian.Preradical C
+abbrev JEPreradicalOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type u₁ := Abelian.Preradical C
 instance JEPreradicalCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Leanify.Types.SmallCategory (JEPreradicalOf C) where
   toCategory := inferInstanceAs (Category (Abelian.Preradical C))
-noncomputable abbrev JEPreradicalFunctorOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : UFunctorOf C C :=
+noncomputable abbrev JEPreradicalFunctorOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : UFunctorOf C C :=
   Φ.r
-noncomputable abbrev JEPreradicalIotaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) (X : C) : Φ.r.obj X ⟶ X :=
+noncomputable abbrev JEPreradicalIotaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) (X : C) : Φ.r.obj X ⟶ X :=
   Φ.ι.app X
-noncomputable abbrev JEPreradicalQuotientOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : UFunctorOf C C :=
+noncomputable abbrev JEPreradicalQuotientOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : UFunctorOf C C :=
   Φ.quotient
-noncomputable abbrev JEPreradicalPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) (X : C) : X ⟶ Φ.quotient.obj X :=
+noncomputable abbrev JEPreradicalPiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) (X : C) : X ⟶ Φ.quotient.obj X :=
   Φ.π.app X
-noncomputable abbrev JEPreradicalColonOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) : JEPreradicalOf C :=
+noncomputable abbrev JEPreradicalColonOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) : JEPreradicalOf C :=
   Φ.colon Ψ
-noncomputable abbrev JEPreradicalToColonOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) : (Φ : JEPreradicalOf C) ⟶ (Φ.colon Ψ : JEPreradicalOf C) :=
+noncomputable abbrev JEPreradicalToColonOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) : (Φ : JEPreradicalOf C) ⟶ (Φ.colon Ψ : JEPreradicalOf C) :=
   Φ.toColon Ψ
-noncomputable abbrev JEPreradicalColonPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) (X : C) : (Φ.colon Ψ).r.obj X ⟶ Ψ.r.obj (Φ.quotient.obj X) :=
+noncomputable abbrev JEPreradicalColonPiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ Ψ : JEPreradicalOf C) (X : C) : (Φ.colon Ψ).r.obj X ⟶ Ψ.r.obj (Φ.quotient.obj X) :=
   (Φ.colonπ Ψ).app X
 /-- JE: the snake diagrams of an abelian category: two exact rows, the upper ending with an epimorphism and the lower
 starting with a monomorphism, a morphism between them, and its kernel and cokernel (Mathlib `ShortComplex.SnakeInput C`). -/
-abbrev JESnakeInputOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type := ShortComplex.SnakeInput C
-noncomputable abbrev JESnakeKernelFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₁ ⟶ S.L₀.X₂ :=
+abbrev JESnakeInputOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type u₁ := ShortComplex.SnakeInput C
+noncomputable abbrev JESnakeKernelFOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₁ ⟶ S.L₀.X₂ :=
   S.L₀.f
-noncomputable abbrev JESnakeKernelGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₂ ⟶ S.L₀.X₃ :=
+noncomputable abbrev JESnakeKernelGOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₂ ⟶ S.L₀.X₃ :=
   S.L₀.g
-noncomputable abbrev JESnakeUpperFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₁.X₁ ⟶ S.L₁.X₂ :=
+noncomputable abbrev JESnakeUpperFOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₁.X₁ ⟶ S.L₁.X₂ :=
   S.L₁.f
-noncomputable abbrev JESnakeUpperGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₁.X₂ ⟶ S.L₁.X₃ :=
+noncomputable abbrev JESnakeUpperGOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₁.X₂ ⟶ S.L₁.X₃ :=
   S.L₁.g
-noncomputable abbrev JESnakeLowerFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₂.X₁ ⟶ S.L₂.X₂ :=
+noncomputable abbrev JESnakeLowerFOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₂.X₁ ⟶ S.L₂.X₂ :=
   S.L₂.f
-noncomputable abbrev JESnakeLowerGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₂.X₂ ⟶ S.L₂.X₃ :=
+noncomputable abbrev JESnakeLowerGOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₂.X₂ ⟶ S.L₂.X₃ :=
   S.L₂.g
-noncomputable abbrev JESnakeCokernelFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₃.X₁ ⟶ S.L₃.X₂ :=
+noncomputable abbrev JESnakeCokernelFOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₃.X₁ ⟶ S.L₃.X₂ :=
   S.L₃.f
-noncomputable abbrev JESnakeCokernelGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₃.X₂ ⟶ S.L₃.X₃ :=
+noncomputable abbrev JESnakeCokernelGOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₃.X₂ ⟶ S.L₃.X₃ :=
   S.L₃.g
-noncomputable abbrev JESnakeDeltaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₃ ⟶ S.L₃.X₁ :=
+noncomputable abbrev JESnakeDeltaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JESnakeInputOf C) : S.L₀.X₃ ⟶ S.L₃.X₁ :=
   S.δ
-noncomputable abbrev JESnakeOfCompositeOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : JESnakeInputOf C :=
+noncomputable abbrev JESnakeOfCompositeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y Z : C} (f : X ⟶ Y) (g : Y ⟶ Z) : JESnakeInputOf C :=
   kernelCokernelCompSequence.snakeInput f g
 noncomputable abbrev JEBifibrantResolutionOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : C :=
   @dite _ (HomotopicalAlgebra.IsCofibrant X) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, h⟩).obj) (fun _ => X)
-noncomputable abbrev JEBifibrantInclusionOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : X ⟶ JEBifibrantResolutionOf X :=
+noncomputable abbrev JEBifibrantInclusionOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (X : C) : X ⟶ JEBifibrantResolutionOf X :=
   @dite _ (HomotopicalAlgebra.IsCofibrant X) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.iBifibrantResolutionObj ⟨X, h⟩).hom ≫ eqToHom (by simp [JEBifibrantResolutionOf, h])) (fun h => eqToHom (by simp [JEBifibrantResolutionOf, h]))
 end JE1
 section JF1
@@ -13290,55 +13310,55 @@ end JD2
 section JE2
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 open scoped ZeroObject
-abbrev JEHomologicalFunctorOf.{u₁} {C : Type} {D : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (F : UFunctorOf C D) : Prop :=
+abbrev JEHomologicalFunctorOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (F : UFunctorOf C D) : Prop :=
   F.IsHomological
-noncomputable abbrev JEHomologyDeltaOf {C D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (F : UFunctorOf C D) (T : JETriangleOf C) (n : ℝ) : F.obj ((shiftFunctor C ⌊n⌋).obj T.obj₃) ⟶ F.obj ((shiftFunctor C (⌊n⌋ + 1)).obj T.obj₁) :=
+noncomputable abbrev JEHomologyDeltaOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (F : UFunctorOf C D) (T : JETriangleOf C) (n : ℝ) : F.obj ((shiftFunctor C ⌊n⌋).obj T.obj₃) ⟶ F.obj ((shiftFunctor C (⌊n⌋ + 1)).obj T.obj₁) :=
   letI := Functor.ShiftSequence.tautological F ℤ; F.homologySequenceδ T ⌊n⌋ (⌊n⌋ + 1) rfl
 /-- JE: the spectral object all of whose objects are zero (a value for functors that are not homological). -/
-noncomputable def JEZeroSpectral (C I : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.SmallCategory I] : JESpectralObjectOf C I where
+noncomputable def JEZeroSpectral.{u₁, u₂} (C : Type u₁) (I : Type u₂) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.SmallCategory I] : JESpectralObjectOf C I where
   H _ := (Functor.const _).obj 0
   δ' _ _ _ := 0
   exact₁' _ _ _ _ := ComposableArrows.exact₂_mk _ (by simp) (ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
   exact₂' _ _ := ComposableArrows.exact₂_mk _ (by simp) (ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
   exact₃' _ _ _ _ := ComposableArrows.exact₂_mk _ (by simp) (ShortComplex.exact_of_isZero_X₂ _ (isZero_zero C))
-noncomputable abbrev JETrSpectralHomologicalOf {C I D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (X : JETrSpectralObjectOf I C) (F : UFunctorOf C D) : JESpectralObjectOf D I :=
+noncomputable abbrev JETrSpectralHomologicalOf.{u₁, u₂, u₃} {C : Type u₁} {I : Type u₂} {D : Type u₃} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian D] (X : JETrSpectralObjectOf I C) (F : UFunctorOf C D) : JESpectralObjectOf D I :=
   @dite _ (JEHomologicalFunctorOf F) (Classical.propDecidable _) (fun h => haveI : F.IsHomological := h; letI := Functor.ShiftSequence.tautological F ℤ; X.mapHomologicalFunctor F) (fun _ => JEZeroSpectral D I)
-noncomputable abbrev JETrSpectralImageOf {C I D : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] (X : JETrSpectralObjectOf I C) (F : JETriangulatedFunctorOf C D) : JETrSpectralObjectOf I D :=
+noncomputable abbrev JETrSpectralImageOf.{u₁, u₂, u₃} {C : Type u₁} {I : Type u₂} {D : Type u₃} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [CategoryTheory.Limits.HasZeroObject D] [Leanify.Types.PretriangulatedCat D] (X : JETrSpectralObjectOf I C) (F : JETriangulatedFunctorOf C D) : JETrSpectralObjectOf I D :=
   X.mapTriangulatedFunctor F.functor
-noncomputable abbrev JETruncGEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
+noncomputable abbrev JETruncGEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
   (t.truncGE ⌊n⌋).obj X
-noncomputable abbrev JETruncLTOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
+noncomputable abbrev JETruncLTOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (n : ℝ) (t : JETStructureOf C) : C :=
   (t.truncLT ⌊n⌋).obj X
-noncomputable abbrev JETruncGELEOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : C :=
+noncomputable abbrev JETruncGELEOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : C :=
   (t.truncGELE ⌊m⌋ ⌊n⌋).obj X
-noncomputable abbrev JETruncTriangleTwoOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : JETriangleOf C :=
+noncomputable abbrev JETruncTriangleTwoOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (m n : ℝ) (t : JETStructureOf C) : JETriangleOf C :=
   @dite _ (⌊m⌋ ≤ ⌊n⌋) (Classical.propDecidable _) (fun h => (t.triangleLTLTGELT ⌊m⌋ ⌊n⌋ h).obj X) (fun _ => contractibleTriangle X)
-abbrev JETStrBoundedOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (t : JETStructureOf C) : Prop :=
+abbrev JETStrBoundedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [CategoryTheory.Limits.HasZeroObject C] [Leanify.Types.PretriangulatedCat C] (X : C) (t : JETStructureOf C) : Prop :=
   t.bounded X
 attribute [local instance] HasDerivedCategory.standard
-noncomputable abbrev JECoconeTriangleOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEDerivedTriangleOf C :=
+noncomputable abbrev JECoconeTriangleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEDerivedTriangleOf C :=
   (DerivedCategory.Q (C := C)).mapTriangle.obj (CochainComplex.mappingCocone.triangle (C := C) f)
 abbrev JEExactEndsOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] {F G : UFunctorOf C D} (_ : F ⟶ G) : Prop :=
   JEExactFunctorOf F ∧ JEExactFunctorOf G
-noncomputable abbrev JEDerivedNatOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] {F G : UFunctorOf C D} (τ : F ⟶ G) (X : JEDerivedOf C) : JEDerivedMapOf X F ⟶ JEDerivedMapOf X G :=
+noncomputable abbrev JEDerivedNatOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] {F G : UFunctorOf C D} (τ : F ⟶ G) (X : JEDerivedOf C) : JEDerivedMapOf X F ⟶ JEDerivedMapOf X G :=
   @dite _ (JEExactFunctorOf F ∧ JEExactFunctorOf G) (Classical.propDecidable _) (fun h => haveI := h.1.1; haveI := h.1.2.1; haveI := h.1.2.2; haveI := h.2.1; haveI := h.2.2.1; haveI := h.2.2.2; eqToHom (dite_eq_left h.1) ≫ (NatTrans.mapDerivedCategory τ).app X ≫ eqToHom (by symm; exact dite_eq_left h.2)) (fun _ => 0)
-noncomputable abbrev JESpectralOpToEOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.opcycles (f ≫ g) h ⌊n⌋ ⟶ X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl :=
+noncomputable abbrev JESpectralOpToEOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.opcycles (f ≫ g) h ⌊n⌋ ⟶ X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl :=
   X.opcyclesToE f g h (f ≫ g) rfl (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl
-noncomputable abbrev JESpectralEToCyclesOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl ⟶ X.cycles f (g ≫ h) ⌊n⌋ :=
+noncomputable abbrev JESpectralEToCyclesOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k l : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (h : k ⟶ l) (n : ℝ) : X.E f g h (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl ⟶ X.cycles f (g ≫ h) ⌊n⌋ :=
   X.EToCycles f g h (g ≫ h) rfl (⌊n⌋ - 1) ⌊n⌋ (⌊n⌋ + 1) (by lia) rfl
-abbrev JEPreradicalIdempotentOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : Prop :=
+abbrev JEPreradicalIdempotentOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : Prop :=
   Φ.IsIdempotent
-abbrev JEPreradicalRadicalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : Prop :=
+abbrev JEPreradicalRadicalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (Φ : JEPreradicalOf C) : Prop :=
   Abelian.Preradical.isRadical C Φ
-noncomputable abbrev JESnakeOfComplexesOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) (n : ℝ) : JESnakeInputOf C :=
+noncomputable abbrev JESnakeOfComplexesOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {K L M : UCochainComplexOf C} (f : K ⟶ L) (g : L ⟶ M) (n : ℝ) : JESnakeInputOf C :=
   @dite _ (JESESComplexesOf f g) (Classical.propDecidable _) (fun h => HomologicalComplex.HomologySequence.snakeInput h.2 ⌊n⌋ (⌊n⌋ + 1) rfl) (fun _ => kernelCokernelCompSequence.snakeInput (𝟙 (0 : C)) (𝟙 (0 : C)))
 abbrev JECofibrantEndsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (_ : X ⟶ Y) : Prop :=
   HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y
-noncomputable abbrev JEBifibrantMapOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (f : X ⟶ Y) : (@dite C (HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, h.1⟩).obj) (fun _ => X) : C) ⟶ (@dite C (HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨Y, h.2⟩).obj) (fun _ => Y) : C) :=
+noncomputable abbrev JEBifibrantMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (f : X ⟶ Y) : (@dite C (HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, h.1⟩).obj) (fun _ => X) : C) ⟶ (@dite C (HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y) (Classical.propDecidable _) (fun h => (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨Y, h.2⟩).obj) (fun _ => Y) : C) :=
   @dite _ (HomotopicalAlgebra.IsCofibrant X ∧ HomotopicalAlgebra.IsCofibrant Y) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; eqToHom (dite_eq_left h) ≫ (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionMap (X₁ := ⟨X, h.1⟩) (X₂ := ⟨Y, h.2⟩) (HomotopicalAlgebra.CofibrantObject.homMk f)).hom ≫ eqToHom (by symm; exact dite_eq_left h)) (fun h => eqToHom (dite_eq_right h) ≫ f ≫ eqToHom (by symm; exact dite_eq_right h))
-noncomputable abbrev JESimplicialFaceIterOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (m n : ℝ) : X.obj (op (SimplexCategory.mk ⌊m⌋₊)) ⟶ X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
+noncomputable abbrev JESimplicialFaceIterOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (m n : ℝ) : X.obj (op (SimplexCategory.mk ⌊m⌋₊)) ⟶ X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
   @dite _ (⌊n⌋₊ ≤ ⌊m⌋₊) (Classical.propDecidable _) (fun h => SimplicialObject.δ₀Iter X (⌊m⌋₊ - ⌊n⌋₊) (Nat.add_sub_of_le h)) (fun _ => X.map (SimplexCategory.const _ _ 0).op)
-noncomputable abbrev JESimplicialDegeneracyIterOf {C : Type} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (m n : ℝ) : X.obj (op (SimplexCategory.mk ⌊m⌋₊)) ⟶ X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
+noncomputable abbrev JESimplicialDegeneracyIterOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JESimplicialObjectOf C) (m n : ℝ) : X.obj (op (SimplexCategory.mk ⌊m⌋₊)) ⟶ X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
   @dite _ (⌊m⌋₊ ≤ ⌊n⌋₊) (Classical.propDecidable _) (fun h => SimplicialObject.σ₀Iter X (⌊n⌋₊ - ⌊m⌋₊) (Nat.add_sub_of_le h)) (fun _ => X.map (SimplexCategory.const _ _ 0).op)
 noncomputable abbrev JECofaceIterOf  (m n : ℝ) : (SimplexCategory.mk ⌊m⌋₊ : JESimplexCategoryOf) ⟶ (SimplexCategory.mk ⌊n⌋₊ : JESimplexCategoryOf) :=
   @dite _ (⌊m⌋₊ ≤ ⌊n⌋₊) (Classical.propDecidable _) (fun h => SimplexCategory.δ₀Iter (⌊n⌋₊ - ⌊m⌋₊) (Nat.add_sub_of_le h)) (fun _ => SimplexCategory.const _ _ 0)
@@ -13348,28 +13368,28 @@ noncomputable abbrev JESimplexCatEdgeOf  (i j n : ℝ) : (SimplexCategory.mk 1 :
   @dite _ ((Fin.ofNat (⌊n⌋₊ + 1) ⌊i⌋₊) ≤ (Fin.ofNat (⌊n⌋₊ + 1) ⌊j⌋₊)) (Classical.propDecidable _) (fun h => SimplexCategory.mkOfLe (Fin.ofNat (⌊n⌋₊ + 1) ⌊i⌋₊) (Fin.ofNat (⌊n⌋₊ + 1) ⌊j⌋₊) h) (fun _ => SimplexCategory.const _ _ 0)
 noncomputable abbrev JESimplexCatIntervalOf  (i j n : ℝ) : (SimplexCategory.mk (⌊j⌋₊ - ⌊i⌋₊) : JESimplexCategoryOf) ⟶ (SimplexCategory.mk ⌊n⌋₊ : JESimplexCategoryOf) :=
   @dite _ (⌊i⌋₊ + (⌊j⌋₊ - ⌊i⌋₊) ≤ ⌊n⌋₊) (Classical.propDecidable _) (fun h => SimplexCategory.subinterval ⌊i⌋₊ (⌊j⌋₊ - ⌊i⌋₊) h) (fun _ => SimplexCategory.const _ _ 0)
-noncomputable abbrev JEConstAugmentedOf {C : Type} [Leanify.Types.SmallCategory C] (A : C) : JEAugmentedSimplicialOf C :=
+noncomputable abbrev JEConstAugmentedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : C) : JEAugmentedSimplicialOf C :=
   SimplicialObject.Augmented.const.obj A
-noncomputable abbrev JEConstCoaugmentedOf {C : Type} [Leanify.Types.SmallCategory C] (A : C) : JEAugmentedCosimplicialOf C :=
+noncomputable abbrev JEConstCoaugmentedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (A : C) : JEAugmentedCosimplicialOf C :=
   CosimplicialObject.Augmented.const.obj A
-noncomputable abbrev JEAugTerminalOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasTerminal C] (X : JESimplicialObjectOf C) : JEAugmentedSimplicialOf C :=
+noncomputable abbrev JEAugTerminalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasTerminal C] (X : JESimplicialObjectOf C) : JEAugmentedSimplicialOf C :=
   SimplicialObject.augmentOfIsTerminal X terminalIsTerminal
-noncomputable abbrev JECoaugInitialOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasInitial C] (X : JECosimplicialObjectOf C) : JEAugmentedCosimplicialOf C :=
+noncomputable abbrev JECoaugInitialOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasInitial C] (X : JECosimplicialObjectOf C) : JEAugmentedCosimplicialOf C :=
   CosimplicialObject.augmentOfIsInitial X initialIsInitial
 /-- JE: `f : A ⟶ B` is an augmentation of the simplicial object `X`: its source is `X_0`, and its composites with the two
 face morphisms `X_1 ⟶ X_0` are equal. -/
-def JEIsAugmentationOf {C : Type} [Leanify.Types.SmallCategory C] {A B : C} (X : JESimplicialObjectOf C) (f : A ⟶ B) : Prop :=
+def JEIsAugmentationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {A B : C} (X : JESimplicialObjectOf C) (f : A ⟶ B) : Prop :=
   ∃ e : X.obj (op (SimplexCategory.mk 0)) = A, SimplicialObject.δ X (0 : Fin 2) ≫ eqToHom e ≫ f = SimplicialObject.δ X (1 : Fin 2) ≫ eqToHom e ≫ f
 /-- JE: `f : A ⟶ B` is a coaugmentation of the cosimplicial object `X`: its target is `X^0`, and its composites with the two
 coface morphisms `X^0 ⟶ X^1` are equal. -/
-def JEIsCoaugmentationOf {C : Type} [Leanify.Types.SmallCategory C] {A B : C} (X : JECosimplicialObjectOf C) (f : A ⟶ B) : Prop :=
+def JEIsCoaugmentationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {A B : C} (X : JECosimplicialObjectOf C) (f : A ⟶ B) : Prop :=
   ∃ e : B = X.obj (SimplexCategory.mk 0), (f ≫ eqToHom e) ≫ CosimplicialObject.δ X (0 : Fin 2) = (f ≫ eqToHom e) ≫ CosimplicialObject.δ X (1 : Fin 2)
 theorem JEsimplex_pair (i : SimplexCategory) (g₁ g₂ : SimplexCategory.mk 0 ⟶ i) :
     ∃ (h : SimplexCategory.mk 1 ⟶ i) (a b : Fin 2), SimplexCategory.δ a ≫ h = g₁ ∧ SimplexCategory.δ b ≫ h = g₂ := by
   rcases le_total (g₁.toOrderHom 0) (g₂.toOrderHom 0) with h | h
   · refine ⟨SimplexCategory.mkOfLe (n := i.len) _ _ h, 1, 0, ?_, ?_⟩ <;> (ext x; fin_cases x; rfl)
   · refine ⟨SimplexCategory.mkOfLe (n := i.len) _ _ h, 0, 1, ?_, ?_⟩ <;> (ext x; fin_cases x; rfl)
-theorem JEaug_comp {C : Type} [Leanify.Types.SmallCategory C] (X : SimplicialObject C) {B : C} (f : X.obj (op (SimplexCategory.mk 0)) ⟶ B)
+theorem JEaug_comp.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : SimplicialObject C) {B : C} (f : X.obj (op (SimplexCategory.mk 0)) ⟶ B)
     (e : SimplicialObject.δ X (0 : Fin 2) ≫ f = SimplicialObject.δ X (1 : Fin 2) ≫ f) (i : SimplexCategory) (g₁ g₂ : SimplexCategory.mk 0 ⟶ i) :
     X.map g₁.op ≫ f = X.map g₂.op ≫ f := by
   obtain ⟨h, a, b, rfl, rfl⟩ := JEsimplex_pair i g₁ g₂
@@ -13379,7 +13399,7 @@ theorem JEaug_comp {C : Type} [Leanify.Types.SmallCategory C] (X : SimplicialObj
     · rfl
     · exact congrArg (X.map h.op ≫ ·) e.symm
   rw [k, k]
-theorem JEcoaug_comp {C : Type} [Leanify.Types.SmallCategory C] (X : CosimplicialObject C) {B : C} (f : B ⟶ X.obj (SimplexCategory.mk 0))
+theorem JEcoaug_comp.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : CosimplicialObject C) {B : C} (f : B ⟶ X.obj (SimplexCategory.mk 0))
     (e : f ≫ CosimplicialObject.δ X (0 : Fin 2) = f ≫ CosimplicialObject.δ X (1 : Fin 2)) (i : SimplexCategory) (g₁ g₂ : SimplexCategory.mk 0 ⟶ i) :
     f ≫ X.map g₁ = f ≫ X.map g₂ := by
   obtain ⟨h, a, b, rfl, rfl⟩ := JEsimplex_pair i g₁ g₂
@@ -13391,33 +13411,33 @@ theorem JEcoaug_comp {C : Type} [Leanify.Types.SmallCategory C] (X : Cosimplicia
   rw [k, k]
 
 
-noncomputable abbrev JEAugmentByOf {C : Type} [Leanify.Types.SmallCategory C] {A B : C} (X : JESimplicialObjectOf C) (f : A ⟶ B) : JEAugmentedSimplicialOf C :=
+noncomputable abbrev JEAugmentByOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {A B : C} (X : JESimplicialObjectOf C) (f : A ⟶ B) : JEAugmentedSimplicialOf C :=
   @dite _ (JEIsAugmentationOf X f) (Classical.propDecidable _) (fun h => SimplicialObject.augment X B (eqToHom h.1 ≫ f) (JEaug_comp X _ h.2)) (fun _ => SimplicialObject.Augmented.const.obj A)
-noncomputable abbrev JECoaugmentByOf {C : Type} [Leanify.Types.SmallCategory C] {A B : C} (X : JECosimplicialObjectOf C) (f : A ⟶ B) : JEAugmentedCosimplicialOf C :=
+noncomputable abbrev JECoaugmentByOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {A B : C} (X : JECosimplicialObjectOf C) (f : A ⟶ B) : JEAugmentedCosimplicialOf C :=
   @dite _ (JEIsCoaugmentationOf X f) (Classical.propDecidable _) (fun h => CosimplicialObject.augment X A (f ≫ eqToHom h.1) (JEcoaug_comp X _ h.2)) (fun _ => CosimplicialObject.Augmented.const.obj A)
-noncomputable abbrev JEAugmentedImageOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : JEAugmentedSimplicialOf C) (F : UFunctorOf C D) : JEAugmentedSimplicialOf D :=
+noncomputable abbrev JEAugmentedImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : JEAugmentedSimplicialOf C) (F : UFunctorOf C D) : JEAugmentedSimplicialOf D :=
   (SimplicialObject.Augmented.whiskeringObj C D F).obj X
-noncomputable abbrev JECoaugmentedImageOf {C D : Type} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : JEAugmentedCosimplicialOf C) (F : UFunctorOf C D) : JEAugmentedCosimplicialOf D :=
+noncomputable abbrev JECoaugmentedImageOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (X : JEAugmentedCosimplicialOf C) (F : UFunctorOf C D) : JEAugmentedCosimplicialOf D :=
   (CosimplicialObject.Augmented.whiskeringObj C D F).obj X
-noncomputable abbrev JECechNerveObjectOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteProducts C] (A : C) : JESimplicialObjectOf C :=
+noncomputable abbrev JECechNerveObjectOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasFiniteProducts C] (A : C) : JESimplicialObjectOf C :=
   cechNerveTerminalFrom A
-noncomputable abbrev JEAlternatingMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y : JESimplicialObjectOf C} (f : X ⟶ Y) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj Y : HCChainComplexOf C) :=
+noncomputable abbrev JEAlternatingMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y : JESimplicialObjectOf C} (f : X ⟶ Y) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj Y : HCChainComplexOf C) :=
   (AlgebraicTopology.alternatingFaceMapComplex C).map f
-noncomputable abbrev JEMooreMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : JESimplicialObjectOf C} (f : X ⟶ Y) : ((AlgebraicTopology.normalizedMooreComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.normalizedMooreComplex C).obj Y : HCChainComplexOf C) :=
+noncomputable abbrev JEMooreMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : JESimplicialObjectOf C} (f : X ⟶ Y) : ((AlgebraicTopology.normalizedMooreComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.normalizedMooreComplex C).obj Y : HCChainComplexOf C) :=
   (AlgebraicTopology.normalizedMooreComplex C).map f
-noncomputable abbrev JESSetChainsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : HCChainComplexOf C :=
+noncomputable abbrev JESSetChainsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : HCChainComplexOf C :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.chainComplex (X : SSet.{0}) R
-noncomputable abbrev JESSetHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (n : ℝ) (R : C) : C :=
+noncomputable abbrev JESSetHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (n : ℝ) (R : C) : C :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.homology (X : SSet.{0}) R ⌊n⌋₊
-noncomputable abbrev JESSetHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {X Y : LZSSetOf} (f : X ⟶ Y) (n : ℝ) (R : C) : JESSetHomologyOf X n R ⟶ JESSetHomologyOf Y n R :=
+noncomputable abbrev JESSetHomologyMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {X Y : LZSSetOf} (f : X ⟶ Y) (n : ℝ) (R : C) : JESSetHomologyOf X n R ⟶ JESSetHomologyOf Y n R :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.homologyMap (X := (X : SSet.{0})) (Y := (Y : SSet.{0})) f R ⌊n⌋₊
-noncomputable abbrev JESSetSummandOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (x : JESimplexOf) (R : C) : R ⟶ (JESSetChainsOf x.1 R).X x.2.1 :=
+noncomputable abbrev JESSetSummandOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (x : JESimplexOf) (R : C) : R ⟶ (JESSetChainsOf x.1 R).X x.2.1 :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.ιChainComplex (R := R) (x.1 : SSet.{0}) x.2.2
-noncomputable abbrev JERelativeChainsPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (R : C) : JESSetChainsOf X R ⟶ JERelativeChainsOf i R :=
+noncomputable abbrev JERelativeChainsPiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (R : C) : JESSetChainsOf X R ⟶ JERelativeChainsOf i R :=
   haveI : HasCoproducts.{0} C := inferInstance; @dite _ (Mono i) (Classical.propDecidable _) (fun h => haveI := h; (SSetPair.of (i : (A : SSet.{0}) ⟶ X)).chainComplexπ R ≫ eqToHom (by symm; exact dite_eq_left h)) (fun _ => 0)
-noncomputable abbrev JERelativeHomologyPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (n : ℝ) (R : C) : JESSetHomologyOf X n R ⟶ JERelativeHomologyOf i n R :=
+noncomputable abbrev JERelativeHomologyPiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (n : ℝ) (R : C) : JESSetHomologyOf X n R ⟶ JERelativeHomologyOf i n R :=
   haveI : HasCoproducts.{0} C := inferInstance; @dite _ (Mono i) (Classical.propDecidable _) (fun h => haveI := h; (SSetPair.of (i : (A : SSet.{0}) ⟶ X)).homologyπ R ⌊n⌋₊ ≫ eqToHom (by symm; exact dite_eq_left h)) (fun _ => 0)
-noncomputable abbrev JERelativeHomologyDeltaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (n : ℝ) (R : C) : JERelativeHomologyOf i (n + 1) R ⟶ JESSetHomologyOf A n R :=
+noncomputable abbrev JERelativeHomologyDeltaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X : LZSSetOf} (i : A ⟶ X) (n : ℝ) (R : C) : JERelativeHomologyOf i (n + 1) R ⟶ JESSetHomologyOf A n R :=
   haveI : HasCoproducts.{0} C := inferInstance; @dite _ (Mono i ∧ ⌊n⌋₊ + 1 = ⌊n + 1⌋₊) (Classical.propDecidable _) (fun h => haveI := h.1; eqToHom (dite_eq_left h.1) ≫ (SSetPair.of (i : (A : SSet.{0}) ⟶ X)).homologyδ R ⌊n + 1⌋₊ ⌊n⌋₊ h.2) (fun _ => 0)
 /-- JE: the dimension of a simplex. -/
 noncomputable def JESimplexDimensionOf (x : JESimplexOf) : ℝ :=
@@ -14758,68 +14778,68 @@ end JD3
 section JE3
 open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
 open scoped ZeroObject
-noncomputable abbrev JEArrowAddOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y : C} (f g : X ⟶ Y) : X ⟶ Y :=
+noncomputable abbrev JEArrowAddOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y : C} (f g : X ⟶ Y) : X ⟶ Y :=
   f + g
-noncomputable abbrev JEArrowSubOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y : C} (f g : X ⟶ Y) : X ⟶ Y :=
+noncomputable abbrev JEArrowSubOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y : C} (f g : X ⟶ Y) : X ⟶ Y :=
   f - g
-noncomputable abbrev JEArrowNegOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y : C} (f : X ⟶ Y) : X ⟶ Y :=
+noncomputable abbrev JEArrowNegOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {X Y : C} (f : X ⟶ Y) : X ⟶ Y :=
   -f
-noncomputable instance JEChainAdd (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : CategoryTheory.Preadditive (HCChainComplexOf C) :=
+noncomputable instance JEChainAdd.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : CategoryTheory.Preadditive (HCChainComplexOf C) :=
   inferInstanceAs (CategoryTheory.Preadditive (ChainComplex C ℕ))
-noncomputable instance JECochainAdd (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : CategoryTheory.Preadditive (UCochainComplexOf C) :=
+noncomputable instance JECochainAdd.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : CategoryTheory.Preadditive (UCochainComplexOf C) :=
   inferInstanceAs (CategoryTheory.Preadditive (CochainComplex C ℤ))
 /-- JE: the split simplicial objects of a category: a simplicial object `X` with objects `N_n` and morphisms `N_n → X_n` that
 make `X_n` the coproduct of the `N_m` over the surjections `[n] → [m]` (Mathlib `SimplicialObject.Split C`). -/
-abbrev JESplitOf (C : Type) [Leanify.Types.SmallCategory C] : Type := SimplicialObject.Split C
-instance JESplitCat (C : Type) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JESplitOf C) where
+abbrev JESplitOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Type u₁ := SimplicialObject.Split C
+instance JESplitCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] : Leanify.Types.SmallCategory (JESplitOf C) where
   toCategory := inferInstanceAs (Category (SimplicialObject.Split C))
-noncomputable abbrev JESplitXOf {C : Type} [Leanify.Types.SmallCategory C] (S : JESplitOf C) : JESimplicialObjectOf C :=
+noncomputable abbrev JESplitXOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (S : JESplitOf C) : JESimplicialObjectOf C :=
   S.X
-noncomputable abbrev JESplitNOf {C : Type} [Leanify.Types.SmallCategory C] (S : JESplitOf C) (n : ℝ) : C :=
+noncomputable abbrev JESplitNOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (S : JESplitOf C) (n : ℝ) : C :=
   S.s.N ⌊n⌋₊
-noncomputable abbrev JESplitIotaOf {C : Type} [Leanify.Types.SmallCategory C] (S : JESplitOf C) (n : ℝ) : S.s.N ⌊n⌋₊ ⟶ S.X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
+noncomputable abbrev JESplitIotaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (S : JESplitOf C) (n : ℝ) : S.s.N ⌊n⌋₊ ⟶ S.X.obj (op (SimplexCategory.mk ⌊n⌋₊)) :=
   S.s.ι ⌊n⌋₊
-noncomputable abbrev JESplitPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JESplitOf C) (n : ℝ) : S.X.obj (op (SimplexCategory.mk ⌊n⌋₊)) ⟶ S.s.N ⌊n⌋₊ :=
+noncomputable abbrev JESplitPiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JESplitOf C) (n : ℝ) : S.X.obj (op (SimplexCategory.mk ⌊n⌋₊)) ⟶ S.s.N ⌊n⌋₊ :=
   S.s.πSummand (SimplicialObject.Splitting.IndexSet.id (op (SimplexCategory.mk ⌊n⌋₊)))
-noncomputable abbrev JESplitComplexOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (S : JESplitOf C) : HCChainComplexOf C :=
+noncomputable abbrev JESplitComplexOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (S : JESplitOf C) : HCChainComplexOf C :=
   S.s.nondegComplex
-noncomputable abbrev JESplitComplexPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (S : JESplitOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj S.X : HCChainComplexOf C) ⟶ (S.s.nondegComplex : HCChainComplexOf C) :=
+noncomputable abbrev JESplitComplexPiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (S : JESplitOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj S.X : HCChainComplexOf C) ⟶ (S.s.nondegComplex : HCChainComplexOf C) :=
   S.s.toNondegComplex
-noncomputable abbrev JESplitComplexIotaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (S : JESplitOf C) : (S.s.nondegComplex : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj S.X : HCChainComplexOf C) :=
+noncomputable abbrev JESplitComplexIotaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (S : JESplitOf C) : (S.s.nondegComplex : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj S.X : HCChainComplexOf C) :=
   S.s.fromNondegComplex
-noncomputable abbrev JESplitFOf {C : Type} [Leanify.Types.SmallCategory C] {S T : JESplitOf C} (f : S ⟶ T) : (S.X : JESimplicialObjectOf C) ⟶ T.X :=
+noncomputable abbrev JESplitFOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {S T : JESplitOf C} (f : S ⟶ T) : (S.X : JESimplicialObjectOf C) ⟶ T.X :=
   SimplicialObject.Split.Hom.F f
-noncomputable abbrev JESplitMapNOf {C : Type} [Leanify.Types.SmallCategory C] {S T : JESplitOf C} (f : S ⟶ T) (n : ℝ) : S.s.N ⌊n⌋₊ ⟶ T.s.N ⌊n⌋₊ :=
+noncomputable abbrev JESplitMapNOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {S T : JESplitOf C} (f : S ⟶ T) (n : ℝ) : S.s.N ⌊n⌋₊ ⟶ T.s.N ⌊n⌋₊ :=
   SimplicialObject.Split.Hom.f f ⌊n⌋₊
-noncomputable abbrev JESplitComplexMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {S T : JESplitOf C} (f : S ⟶ T) : (S.s.nondegComplex : HCChainComplexOf C) ⟶ (T.s.nondegComplex : HCChainComplexOf C) :=
+noncomputable abbrev JESplitComplexMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {S T : JESplitOf C} (f : S ⟶ T) : (S.s.nondegComplex : HCChainComplexOf C) ⟶ (T.s.nondegComplex : HCChainComplexOf C) :=
   (SimplicialObject.Split.nondegComplexFunctor (C := C)).map f
-noncomputable abbrev JEPInftyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) :=
+noncomputable abbrev JEPInftyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) :=
   AlgebraicTopology.DoldKan.PInfty (X := X)
-noncomputable abbrev JEQInftyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) :=
+noncomputable abbrev JEQInftyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (X : JESimplicialObjectOf C) : ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) ⟶ ((AlgebraicTopology.alternatingFaceMapComplex C).obj X : HCChainComplexOf C) :=
   AlgebraicTopology.DoldKan.QInfty (X := X)
-abbrev JEExtraDegOf {C : Type} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) : Prop :=
+abbrev JEExtraDegOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (X : JEAugmentedSimplicialOf C) : Prop :=
   Nonempty (SimplicialObject.Augmented.ExtraDegeneracy X)
-abbrev JESimplicialHomotopicOf {C : Type} [Leanify.Types.SmallCategory C] {X Y Z W : JESimplicialObjectOf C} (g : Z ⟶ W) (f : X ⟶ Y) : Prop :=
+abbrev JESimplicialHomotopicOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] {X Y Z W : JESimplicialObjectOf C} (g : Z ⟶ W) (f : X ⟶ Y) : Prop :=
   ∃ (a : Z = X) (b : W = Y), Nonempty (SimplicialObject.Homotopy f (eqToHom a.symm ≫ g ≫ eqToHom b))
-noncomputable abbrev JENormChainsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : HCChainComplexOf C :=
+noncomputable abbrev JENormChainsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : HCChainComplexOf C :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.normalizedChainComplex (X : SSet.{0}) R
-noncomputable abbrev JENormPiOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : JESSetChainsOf X R ⟶ JENormChainsOf X R :=
+noncomputable abbrev JENormPiOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : JESSetChainsOf X R ⟶ JENormChainsOf X R :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.toNormalizedChainComplex (X : SSet.{0}) R
-noncomputable abbrev JENormIotaOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : JENormChainsOf X R ⟶ JESSetChainsOf X R :=
+noncomputable abbrev JENormIotaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : JENormChainsOf X R ⟶ JESSetChainsOf X R :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.fromNormalizedChainComplex (X : SSet.{0}) R
-noncomputable abbrev JESSetChainsMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {X Y : LZSSetOf} (f : X ⟶ Y) (R : C) : JESSetChainsOf X R ⟶ JESSetChainsOf Y R :=
+noncomputable abbrev JESSetChainsMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {X Y : LZSSetOf} (f : X ⟶ Y) (R : C) : JESSetChainsOf X R ⟶ JESSetChainsOf Y R :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.chainComplexMap f R
-noncomputable abbrev JENormMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {X Y : LZSSetOf} (f : X ⟶ Y) (R : C) : JENormChainsOf X R ⟶ JENormChainsOf Y R :=
+noncomputable abbrev JENormMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] {X Y : LZSSetOf} (f : X ⟶ Y) (R : C) : JENormChainsOf X R ⟶ JENormChainsOf Y R :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.normalizedChainComplexMap f R
-noncomputable abbrev JENormSummandOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (x : JESimplexOf) (R : C) : R ⟶ (JENormChainsOf x.1 R).X x.2.1 :=
+noncomputable abbrev JENormSummandOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (x : JESimplexOf) (R : C) : R ⟶ (JENormChainsOf x.1 R).X x.2.1 :=
   haveI : HasCoproducts.{0} C := inferInstance; SSet.ιNormalizedChainComplex (X := x.1) x.2.2
-noncomputable abbrev JESingularChainsOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZTopCatOf) (R : C) : HCChainComplexOf C :=
+noncomputable abbrev JESingularChainsOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.HasCoproductsOf C] (X : LZTopCatOf) (R : C) : HCChainComplexOf C :=
   haveI : HasCoproducts.{0} C := inferInstance; ((AlgebraicTopology.singularChainComplexFunctor C).obj R).obj (X : TopCat.{0})
-noncomputable abbrev JESingularHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] (X : LZTopCatOf) (n : ℝ) (R : C) : C :=
+noncomputable abbrev JESingularHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] (X : LZTopCatOf) (n : ℝ) (R : C) : C :=
   haveI : HasCoproducts.{0} C := inferInstance; ((AlgebraicTopology.singularHomologyFunctor C ⌊n⌋₊).obj R).obj (X : TopCat.{0})
-noncomputable abbrev JESingularHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {X Y : LZTopCatOf} (f : X ⟶ Y) (n : ℝ) (R : C) : JESingularHomologyOf X n R ⟶ JESingularHomologyOf Y n R :=
+noncomputable abbrev JESingularHomologyMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {X Y : LZTopCatOf} (f : X ⟶ Y) (n : ℝ) (R : C) : JESingularHomologyOf X n R ⟶ JESingularHomologyOf Y n R :=
   haveI : HasCoproducts.{0} C := inferInstance; ((AlgebraicTopology.singularHomologyFunctor C ⌊n⌋₊).obj R).map f
-noncomputable abbrev JESSetAugmentationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : JESSetHomologyOf X 0 R ⟶ R :=
+noncomputable abbrev JESSetAugmentationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] (X : LZSSetOf) (R : C) : JESSetHomologyOf X 0 R ⟶ R :=
   haveI : HasCoproducts.{0} C := inferInstance; eqToHom (by simp [JESSetHomologyOf]) ≫ SSet.homology₀ε (X : SSet.{0}) R
 /-- JE: the connected components of the simplicial sets: a simplicial set `X` and an element of `π₀(X)` (Mathlib `SSet.π₀ X`).
 `Let $c$ be a connected component of $X$.` binds one whose simplicial set is `X`. -/
@@ -14841,171 +14861,171 @@ theorem JEPairSquareOf.arrow {A X B Y A' B' X' Y' : LZSSetOf} {i : A ⟶ X} {j :
     ∃ (a' : A ⟶ B) (b' : X ⟶ Y), a' ≫ j = i ≫ b' ∧ JEArrowEqOf a a' ∧ JEArrowEqOf b b' := by
   obtain ⟨_, _, rfl, rfl, rfl, rfl, e⟩ := h
   exact ⟨a, b, by simpa using e, rfl, rfl⟩
-noncomputable abbrev JERelativeHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X B Y A' B' X' Y' : LZSSetOf} (i : A ⟶ X) (j : B ⟶ Y) (a : A' ⟶ B') (b : X' ⟶ Y') (n : ℝ) (R : C) : JERelativeHomologyOf i n R ⟶ JERelativeHomologyOf j n R :=
+noncomputable abbrev JERelativeHomologyMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.HasCoproductsOf C] {A X B Y A' B' X' Y' : LZSSetOf} (i : A ⟶ X) (j : B ⟶ Y) (a : A' ⟶ B') (b : X' ⟶ Y') (n : ℝ) (R : C) : JERelativeHomologyOf i n R ⟶ JERelativeHomologyOf j n R :=
   haveI : HasCoproducts.{0} C := inferInstance; @dite _ (JEPairSquareOf i j a b) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; eqToHom (dite_eq_left h.1) ≫ SSetPair.homologyMap (P := SSetPair.of (i : (A : SSet.{0}) ⟶ X)) (P' := SSetPair.of (j : (B : SSet.{0}) ⟶ Y)) (SSetPair.homMk h.arrow.choose h.arrow.choose_spec.choose h.arrow.choose_spec.choose_spec.1) R ⌊n⌋₊ ≫ eqToHom (by symm; exact dite_eq_left h.2.1)) (fun _ => 0)
-noncomputable abbrev JEChainTruncateOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) : HCChainComplexOf C :=
+noncomputable abbrev JEChainTruncateOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : HCChainComplexOf C) : HCChainComplexOf C :=
   ChainComplex.truncate.obj K
-abbrev JEChainAugmentationOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A B : C} (K : HCChainComplexOf C) (f : A ⟶ B) : Prop :=
+abbrev JEChainAugmentationOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A B : C} (K : HCChainComplexOf C) (f : A ⟶ B) : Prop :=
   ∃ e : K.X 0 = A, K.d 1 0 ≫ eqToHom e ≫ f = 0
-noncomputable abbrev JEChainAugmentOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A B : C} (K : HCChainComplexOf C) (f : A ⟶ B) : HCChainComplexOf C :=
+noncomputable abbrev JEChainAugmentOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {A B : C} (K : HCChainComplexOf C) (f : A ⟶ B) : HCChainComplexOf C :=
   @dite _ (JEChainAugmentationOf K f) (Classical.propDecidable _) (fun h => ChainComplex.augment K (eqToHom h.choose ≫ f) h.choose_spec) (fun _ => K)
-noncomputable abbrev JEAlternatingConstOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : C) : HCChainComplexOf C :=
+noncomputable abbrev JEAlternatingConstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (A : C) : HCChainComplexOf C :=
   ChainComplex.alternatingConst.obj A
 /-- JE: the short complexes `X₁ → X₂ → X₃` of a category with zero morphisms, two morphisms with composite zero (Mathlib
 `ShortComplex C`). -/
-abbrev JEShortComplexOf (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Type := ShortComplex C
-instance JEShortComplexCat (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (JEShortComplexOf C) where
+abbrev JEShortComplexOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Type u₁ := ShortComplex C
+instance JEShortComplexCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (JEShortComplexOf C) where
   toCategory := inferInstanceAs (Category (ShortComplex C))
-noncomputable instance JEShortComplexAdd (C : Type) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : CategoryTheory.Preadditive (JEShortComplexOf C) :=
+noncomputable instance JEShortComplexAdd.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : CategoryTheory.Preadditive (JEShortComplexOf C) :=
   inferInstanceAs (CategoryTheory.Preadditive (ShortComplex C))
-noncomputable abbrev JEShortX1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : C :=
+noncomputable abbrev JEShortX1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : C :=
   S.X₁
-noncomputable abbrev JEShortTau1Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {S T : JEShortComplexOf C} (f : S ⟶ T) : S.X₁ ⟶ T.X₁ :=
+noncomputable abbrev JEShortTau1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {S T : JEShortComplexOf C} (f : S ⟶ T) : S.X₁ ⟶ T.X₁ :=
   ShortComplex.Hom.τ₁ f
-noncomputable abbrev JEShortX2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : C :=
+noncomputable abbrev JEShortX2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : C :=
   S.X₂
-noncomputable abbrev JEShortTau2Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {S T : JEShortComplexOf C} (f : S ⟶ T) : S.X₂ ⟶ T.X₂ :=
+noncomputable abbrev JEShortTau2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {S T : JEShortComplexOf C} (f : S ⟶ T) : S.X₂ ⟶ T.X₂ :=
   ShortComplex.Hom.τ₂ f
-noncomputable abbrev JEShortX3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : C :=
+noncomputable abbrev JEShortX3Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : C :=
   S.X₃
-noncomputable abbrev JEShortTau3Of {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {S T : JEShortComplexOf C} (f : S ⟶ T) : S.X₃ ⟶ T.X₃ :=
+noncomputable abbrev JEShortTau3Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {S T : JEShortComplexOf C} (f : S ⟶ T) : S.X₃ ⟶ T.X₃ :=
   ShortComplex.Hom.τ₃ f
-noncomputable abbrev JEShortFOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : S.X₁ ⟶ S.X₂ :=
+noncomputable abbrev JEShortFOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : S.X₁ ⟶ S.X₂ :=
   ShortComplex.f S
-noncomputable abbrev JEShortGOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : S.X₂ ⟶ S.X₃ :=
+noncomputable abbrev JEShortGOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (S : JEShortComplexOf C) : S.X₂ ⟶ S.X₃ :=
   ShortComplex.g S
-noncomputable abbrev JEShortHomologyOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JEShortComplexOf C) : C :=
+noncomputable abbrev JEShortHomologyOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JEShortComplexOf C) : C :=
   ShortComplex.homology S
-noncomputable abbrev JEShortHomologyMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {S T : JEShortComplexOf C} (f : S ⟶ T) : ShortComplex.homology S ⟶ ShortComplex.homology T :=
+noncomputable abbrev JEShortHomologyMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {S T : JEShortComplexOf C} (f : S ⟶ T) : ShortComplex.homology S ⟶ ShortComplex.homology T :=
   ShortComplex.homologyMap f
-abbrev JEShortExactAtOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JEShortComplexOf C) : Prop :=
+abbrev JEShortExactAtOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JEShortComplexOf C) : Prop :=
   ShortComplex.Exact S
-abbrev JEShortShortExactOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JEShortComplexOf C) : Prop :=
+abbrev JEShortShortExactOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JEShortComplexOf C) : Prop :=
   ShortComplex.ShortExact S
-abbrev JEShortHomotopicOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {S T U V : JEShortComplexOf C} (g : U ⟶ V) (f : S ⟶ T) : Prop :=
+abbrev JEShortHomotopicOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {S T U V : JEShortComplexOf C} (g : U ⟶ V) (f : S ⟶ T) : Prop :=
   ∃ (a : U = S) (b : V = T), Nonempty (ShortComplex.Homotopy f (eqToHom a.symm ≫ g ≫ eqToHom b))
-abbrev JEShortHomotopyEquivOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {S T : JEShortComplexOf C} (f : S ⟶ T) : Prop :=
+abbrev JEShortHomotopyEquivOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {S T : JEShortComplexOf C} (f : S ⟶ T) : Prop :=
   ∃ e : ShortComplex.HomotopyEquiv S T, e.hom = f
-noncomputable abbrev JEComplexScOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : JEShortComplexOf C :=
+noncomputable abbrev JEComplexScOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : UCochainComplexOf C) (n : ℝ) : JEShortComplexOf C :=
   HomologicalComplex.sc K ⌊n⌋
-noncomputable abbrev JEComplexScMapOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : (HomologicalComplex.sc K ⌊n⌋ : JEShortComplexOf C) ⟶ HomologicalComplex.sc L ⌊n⌋ :=
+noncomputable abbrev JEComplexScMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : UCochainComplexOf C} (f : K ⟶ L) (n : ℝ) : (HomologicalComplex.sc K ⌊n⌋ : JEShortComplexOf C) ⟶ HomologicalComplex.sc L ⌊n⌋ :=
   (HomologicalComplex.shortComplexFunctor C (ComplexShape.up ℤ) ⌊n⌋).map f
-abbrev JECompositeZeroOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) : Prop :=
+abbrev JECompositeZeroOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) : Prop :=
   ∃ e : Y = Z, f ≫ eqToHom e ≫ g = 0
-noncomputable abbrev JEShortMkOf {C : Type} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) : JEShortComplexOf C :=
+noncomputable abbrev JEShortMkOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {X Y Z W : C} (f : X ⟶ Y) (g : Z ⟶ W) : JEShortComplexOf C :=
   @dite _ (JECompositeZeroOf f g) (Classical.propDecidable _) (fun h => ShortComplex.mk f (eqToHom h.choose ≫ g) h.choose_spec) (fun _ => ShortComplex.mk (0 : X ⟶ Y) (𝟙 Y) (by simp))
 /-- JE: the cylinder objects of a model category: an object `A` and a cylinder object of `A` (Mathlib `HomotopicalAlgebra.Cylinder A`).
 `Let $P$ be a cylinder object of $A$.` binds one whose object is `A`. -/
-def JECylinderOf (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Type := Σ A : C, HomotopicalAlgebra.Cylinder A
+def JECylinderOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Type u₁ := Σ A : C, HomotopicalAlgebra.Cylinder A
 /-- JE: the cylinder object `P` is one of the object `A`. -/
-def JECylinderInOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : C) (P : JECylinderOf C) : Prop := P.1 = A
-noncomputable abbrev JECylinderTotalOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : C :=
+def JECylinderInOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : C) (P : JECylinderOf C) : Prop := P.1 = A
+noncomputable abbrev JECylinderTotalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : C :=
   P.2.I
-noncomputable abbrev JECylinderMapOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : P.2.I ⟶ P.1 :=
+noncomputable abbrev JECylinderMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : P.2.I ⟶ P.1 :=
   P.2.π
-noncomputable abbrev JECylinderI0Of {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : P.1 ⟶ P.2.I :=
+noncomputable abbrev JECylinderI0Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : P.1 ⟶ P.2.I :=
   P.2.i₀
-noncomputable abbrev JECylinderI1Of {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : P.1 ⟶ P.2.I :=
+noncomputable abbrev JECylinderI1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : P.1 ⟶ P.2.I :=
   P.2.i₁
-abbrev JECylinderGoodOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : Prop :=
+abbrev JECylinderGoodOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : Prop :=
   P.2.IsGood
-abbrev JECylinderVeryGoodOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : Prop :=
+abbrev JECylinderVeryGoodOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : Prop :=
   P.2.IsVeryGood
-noncomputable abbrev JECylinderSymmOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : JECylinderOf C :=
+noncomputable abbrev JECylinderSymmOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JECylinderOf C) : JECylinderOf C :=
   ⟨P.1, P.2.symm⟩
-abbrev JECylinderGluableOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P Q : JECylinderOf C) : Prop :=
+abbrev JECylinderGluableOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P Q : JECylinderOf C) : Prop :=
   P.1 = Q.1 ∧ HomotopicalAlgebra.IsCofibrant P.1 ∧ Q.2.IsGood
 /-- JE: the gluing of two cylinder objects of one object. -/
-noncomputable def JECylinderGlue {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {A B : C} (P : HomotopicalAlgebra.Cylinder A) (Q : HomotopicalAlgebra.Cylinder B) (e : A = B) (h : HomotopicalAlgebra.IsCofibrant A) (g : Q.IsGood) : HomotopicalAlgebra.Cylinder A := by
+noncomputable def JECylinderGlue.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {A B : C} (P : HomotopicalAlgebra.Cylinder A) (Q : HomotopicalAlgebra.Cylinder B) (e : A = B) (h : HomotopicalAlgebra.IsCofibrant A) (g : Q.IsGood) : HomotopicalAlgebra.Cylinder A := by
   subst e; exact P.trans Q
-noncomputable abbrev JECylinderTransOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P Q : JECylinderOf C) : JECylinderOf C :=
+noncomputable abbrev JECylinderTransOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P Q : JECylinderOf C) : JECylinderOf C :=
   @dite _ (JECylinderGluableOf P Q) (Classical.propDecidable _) (fun h => ⟨P.1, JECylinderGlue P.2 Q.2 h.1 h.2.1 h.2.2⟩) (fun _ => P)
-abbrev JELeftHomotopicThroughOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y Z W : C} (g : Z ⟶ W) (P : JECylinderOf C) (f : X ⟶ Y) : Prop :=
+abbrev JELeftHomotopicThroughOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y Z W : C} (g : Z ⟶ W) (P : JECylinderOf C) (f : X ⟶ Y) : Prop :=
   ∃ (a : Z = X) (b : W = Y) (e : X = P.1), Nonempty (P.2.LeftHomotopy (eqToHom e.symm ≫ f) (eqToHom e.symm ≫ eqToHom a.symm ≫ g ≫ eqToHom b))
 /-- JE: the left homotopy classes of the morphisms of a model category: two objects `X`, `Y` and a class of morphisms from `X`
 to `Y` for the equivalence relation generated by left homotopy (Mathlib `LeftHomotopyClass X Y`). -/
-def JELeftClassOf (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Type := Σ X Y : C, HomotopicalAlgebra.LeftHomotopyClass X Y
-noncomputable abbrev JELeftClassMkOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (f : X ⟶ Y) : JELeftClassOf C :=
+def JELeftClassOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Type u₁ := Σ X Y : C, HomotopicalAlgebra.LeftHomotopyClass X Y
+noncomputable abbrev JELeftClassMkOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (f : X ⟶ Y) : JELeftClassOf C :=
   ⟨X, Y, HomotopicalAlgebra.LeftHomotopyClass.mk f⟩
 /-- JE: the path objects of a model category: an object `A` and a path object of `A` (Mathlib `HomotopicalAlgebra.PathObject A`).
 `Let $P$ be a path object of $A$.` binds one whose object is `A`. -/
-def JEPathObjectOf (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Type := Σ A : C, HomotopicalAlgebra.PathObject A
+def JEPathObjectOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Type u₁ := Σ A : C, HomotopicalAlgebra.PathObject A
 /-- JE: the path object `P` is one of the object `A`. -/
-def JEPathObjectInOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : C) (P : JEPathObjectOf C) : Prop := P.1 = A
-noncomputable abbrev JEPathObjectTotalOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : C :=
+def JEPathObjectInOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : C) (P : JEPathObjectOf C) : Prop := P.1 = A
+noncomputable abbrev JEPathObjectTotalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : C :=
   P.2.P
-noncomputable abbrev JEPathObjectMapOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : P.1 ⟶ P.2.P :=
+noncomputable abbrev JEPathObjectMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : P.1 ⟶ P.2.P :=
   P.2.ι
-noncomputable abbrev JEPathObjectP0Of {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : P.2.P ⟶ P.1 :=
+noncomputable abbrev JEPathObjectP0Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : P.2.P ⟶ P.1 :=
   P.2.p₀
-noncomputable abbrev JEPathObjectP1Of {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : P.2.P ⟶ P.1 :=
+noncomputable abbrev JEPathObjectP1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : P.2.P ⟶ P.1 :=
   P.2.p₁
-abbrev JEPathObjectGoodOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : Prop :=
+abbrev JEPathObjectGoodOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : Prop :=
   P.2.IsGood
-abbrev JEPathObjectVeryGoodOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : Prop :=
+abbrev JEPathObjectVeryGoodOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : Prop :=
   P.2.IsVeryGood
-noncomputable abbrev JEPathObjectSymmOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : JEPathObjectOf C :=
+noncomputable abbrev JEPathObjectSymmOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P : JEPathObjectOf C) : JEPathObjectOf C :=
   ⟨P.1, P.2.symm⟩
-abbrev JEPathObjectGluableOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P Q : JEPathObjectOf C) : Prop :=
+abbrev JEPathObjectGluableOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P Q : JEPathObjectOf C) : Prop :=
   P.1 = Q.1 ∧ HomotopicalAlgebra.IsFibrant P.1 ∧ Q.2.IsGood
 /-- JE: the gluing of two path objects of one object. -/
-noncomputable def JEPathObjectGlue {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {A B : C} (P : HomotopicalAlgebra.PathObject A) (Q : HomotopicalAlgebra.PathObject B) (e : A = B) (h : HomotopicalAlgebra.IsFibrant A) (g : Q.IsGood) : HomotopicalAlgebra.PathObject A := by
+noncomputable def JEPathObjectGlue.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {A B : C} (P : HomotopicalAlgebra.PathObject A) (Q : HomotopicalAlgebra.PathObject B) (e : A = B) (h : HomotopicalAlgebra.IsFibrant A) (g : Q.IsGood) : HomotopicalAlgebra.PathObject A := by
   subst e; exact P.trans Q
-noncomputable abbrev JEPathObjectTransOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P Q : JEPathObjectOf C) : JEPathObjectOf C :=
+noncomputable abbrev JEPathObjectTransOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (P Q : JEPathObjectOf C) : JEPathObjectOf C :=
   @dite _ (JEPathObjectGluableOf P Q) (Classical.propDecidable _) (fun h => ⟨P.1, JEPathObjectGlue P.2 Q.2 h.1 h.2.1 h.2.2⟩) (fun _ => P)
-abbrev JERightHomotopicThroughOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y Z W : C} (g : Z ⟶ W) (P : JEPathObjectOf C) (f : X ⟶ Y) : Prop :=
+abbrev JERightHomotopicThroughOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y Z W : C} (g : Z ⟶ W) (P : JEPathObjectOf C) (f : X ⟶ Y) : Prop :=
   ∃ (a : Z = X) (b : W = Y) (e : Y = P.1), Nonempty (P.2.RightHomotopy (f ≫ eqToHom e) ((eqToHom a.symm ≫ g ≫ eqToHom b) ≫ eqToHom e))
 /-- JE: the right homotopy classes of the morphisms of a model category: two objects `X`, `Y` and a class of morphisms from `X`
 to `Y` for the equivalence relation generated by right homotopy (Mathlib `RightHomotopyClass X Y`). -/
-def JERightClassOf (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Type := Σ X Y : C, HomotopicalAlgebra.RightHomotopyClass X Y
-noncomputable abbrev JERightClassMkOf {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (f : X ⟶ Y) : JERightClassOf C :=
+def JERightClassOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Type u₁ := Σ X Y : C, HomotopicalAlgebra.RightHomotopyClass X Y
+noncomputable abbrev JERightClassMkOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] {X Y : C} (f : X ⟶ Y) : JERightClassOf C :=
   ⟨X, Y, HomotopicalAlgebra.RightHomotopyClass.mk f⟩
 /-- JE: a small category `A` that is the homotopy category of the model category `C`: the cofibrant and fibrant objects with the homotopy classes of morphisms, given by functors to and from Mathlib's `BifibrantObject.HoCat C`. The reading binds `\mathrm{Ho}(C)` as a type of the article with this class (role `built:Ho`), and the
 translator states it as Mathlib's category, where the functors are identities. -/
-class JEHoOf (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : Type) [Leanify.Types.SmallCategory A] where
+class JEHoOf.{u₁, u₂} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : Type u₂) [Leanify.Types.SmallCategory A] where
   toM : CategoryTheory.Functor A (HomotopicalAlgebra.BifibrantObject.HoCat C)
   ofM : CategoryTheory.Functor (HomotopicalAlgebra.BifibrantObject.HoCat C) A
-instance JESmallHo {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Leanify.Types.SmallCategory (HomotopicalAlgebra.BifibrantObject.HoCat C) where
+instance JESmallHo.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Leanify.Types.SmallCategory (HomotopicalAlgebra.BifibrantObject.HoCat C) where
   toCategory := inferInstance
-@[reducible] instance JEHoOf.instM (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEHoOf C (HomotopicalAlgebra.BifibrantObject.HoCat C) := ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
-abbrev JEIsHoOf (A C : Type) [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] : Prop :=
+@[reducible] instance JEHoOf.instM.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEHoOf C (HomotopicalAlgebra.BifibrantObject.HoCat C) := ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+abbrev JEIsHoOf.{u₁, u₂} (A : Type u₁) (C : Type u₂) [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] : Prop :=
   CategoryTheory.Functor.comp (JEHoOf.ofM (C := C) (A := A)) (JEHoOf.toM (C := C) (A := A)) = CategoryTheory.Functor.id _ ∧ CategoryTheory.Functor.comp (JEHoOf.toM (C := C) (A := A)) (JEHoOf.ofM (C := C) (A := A)) = CategoryTheory.Functor.id _
-theorem jeho_built (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEIsHoOf (HomotopicalAlgebra.BifibrantObject.HoCat C) C := ⟨rfl, rfl⟩
+theorem jeho_built.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEIsHoOf (HomotopicalAlgebra.BifibrantObject.HoCat C) C := ⟨rfl, rfl⟩
 /-- JE: a small category `A` that is the category of the cofibrant objects of the model category `C` modulo right homotopy, given by functors to and from Mathlib's `CofibrantObject.HoCat C`. The reading binds `\mathrm{HoCof}(C)` as a type of the article with this class (role `built:HoCof`), and the
 translator states it as Mathlib's category, where the functors are identities. -/
-class JEHoCofOf (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : Type) [Leanify.Types.SmallCategory A] where
+class JEHoCofOf.{u₁, u₂} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : Type u₂) [Leanify.Types.SmallCategory A] where
   toM : CategoryTheory.Functor A (HomotopicalAlgebra.CofibrantObject.HoCat C)
   ofM : CategoryTheory.Functor (HomotopicalAlgebra.CofibrantObject.HoCat C) A
-instance JESmallHoCof {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Leanify.Types.SmallCategory (HomotopicalAlgebra.CofibrantObject.HoCat C) where
+instance JESmallHoCof.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Leanify.Types.SmallCategory (HomotopicalAlgebra.CofibrantObject.HoCat C) where
   toCategory := inferInstance
-@[reducible] instance JEHoCofOf.instM (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEHoCofOf C (HomotopicalAlgebra.CofibrantObject.HoCat C) := ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
-abbrev JEIsHoCofOf (A C : Type) [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoCofOf C A] : Prop :=
+@[reducible] instance JEHoCofOf.instM.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEHoCofOf C (HomotopicalAlgebra.CofibrantObject.HoCat C) := ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+abbrev JEIsHoCofOf.{u₁, u₂} (A : Type u₁) (C : Type u₂) [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoCofOf C A] : Prop :=
   CategoryTheory.Functor.comp (JEHoCofOf.ofM (C := C) (A := A)) (JEHoCofOf.toM (C := C) (A := A)) = CategoryTheory.Functor.id _ ∧ CategoryTheory.Functor.comp (JEHoCofOf.toM (C := C) (A := A)) (JEHoCofOf.ofM (C := C) (A := A)) = CategoryTheory.Functor.id _
-theorem jehocof_built (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEIsHoCofOf (HomotopicalAlgebra.CofibrantObject.HoCat C) C := ⟨rfl, rfl⟩
+theorem jehocof_built.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEIsHoCofOf (HomotopicalAlgebra.CofibrantObject.HoCat C) C := ⟨rfl, rfl⟩
 /-- JE: a small category `A` that is the category of the fibrant objects of the model category `C` modulo left homotopy, given by functors to and from Mathlib's `FibrantObject.HoCat C`. The reading binds `\mathrm{HoFib}(C)` as a type of the article with this class (role `built:HoFib`), and the
 translator states it as Mathlib's category, where the functors are identities. -/
-class JEHoFibOf (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : Type) [Leanify.Types.SmallCategory A] where
+class JEHoFibOf.{u₁, u₂} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] (A : Type u₂) [Leanify.Types.SmallCategory A] where
   toM : CategoryTheory.Functor A (HomotopicalAlgebra.FibrantObject.HoCat C)
   ofM : CategoryTheory.Functor (HomotopicalAlgebra.FibrantObject.HoCat C) A
-instance JESmallHoFib {C : Type} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Leanify.Types.SmallCategory (HomotopicalAlgebra.FibrantObject.HoCat C) where
+instance JESmallHoFib.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : Leanify.Types.SmallCategory (HomotopicalAlgebra.FibrantObject.HoCat C) where
   toCategory := inferInstance
-@[reducible] instance JEHoFibOf.instM (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEHoFibOf C (HomotopicalAlgebra.FibrantObject.HoCat C) := ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
-abbrev JEIsHoFibOf (A C : Type) [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoFibOf C A] : Prop :=
+@[reducible] instance JEHoFibOf.instM.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEHoFibOf C (HomotopicalAlgebra.FibrantObject.HoCat C) := ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+abbrev JEIsHoFibOf.{u₁, u₂} (A : Type u₁) (C : Type u₂) [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoFibOf C A] : Prop :=
   CategoryTheory.Functor.comp (JEHoFibOf.ofM (C := C) (A := A)) (JEHoFibOf.toM (C := C) (A := A)) = CategoryTheory.Functor.id _ ∧ CategoryTheory.Functor.comp (JEHoFibOf.toM (C := C) (A := A)) (JEHoFibOf.ofM (C := C) (A := A)) = CategoryTheory.Functor.id _
-theorem jehofib_built (C : Type) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEIsHoFibOf (HomotopicalAlgebra.FibrantObject.HoCat C) C := ⟨rfl, rfl⟩
-noncomputable abbrev JEHoInclOf {A B C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] [JEHoCofOf C B] (_ : Set A) (_ : Set B) : UFunctorOf A B :=
+theorem jehofib_built.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] : JEIsHoFibOf (HomotopicalAlgebra.FibrantObject.HoCat C) C := ⟨rfl, rfl⟩
+noncomputable abbrev JEHoInclOf.{u₁, u₂, u₃} {A : Type u₁} {B : Type u₂} {C : Type u₃} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] [JEHoCofOf C B] (_ : Set A) (_ : Set B) : UFunctorOf A B :=
   CategoryTheory.Functor.comp (JEHoOf.toM (C := C) (A := A)) (CategoryTheory.Functor.comp (HomotopicalAlgebra.BifibrantObject.HoCat.ιCofibrantObject (C := C)) (JEHoCofOf.ofM (C := C) (A := B)))
-noncomputable abbrev JEHoResolutionOf {A B C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoCofOf C A] [JEHoOf C B] (_ : Set A) (_ : Set B) : UFunctorOf A B :=
+noncomputable abbrev JEHoResolutionOf.{u₁, u₂, u₃} {A : Type u₁} {B : Type u₂} {C : Type u₃} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoCofOf C A] [JEHoOf C B] (_ : Set A) (_ : Set B) : UFunctorOf A B :=
   CategoryTheory.Functor.comp (JEHoCofOf.toM (C := C) (A := A)) (CategoryTheory.Functor.comp (HomotopicalAlgebra.CofibrantObject.HoCat.bifibrantResolution (C := C)) (JEHoOf.ofM (C := C) (A := B)))
-noncomputable abbrev JEHoInclFibOf {A B C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] [JEHoFibOf C B] (_ : Set A) (_ : Set B) : UFunctorOf A B :=
+noncomputable abbrev JEHoInclFibOf.{u₁, u₂, u₃} {A : Type u₁} {B : Type u₂} {C : Type u₃} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] [JEHoFibOf C B] (_ : Set A) (_ : Set B) : UFunctorOf A B :=
   CategoryTheory.Functor.comp (JEHoOf.toM (C := C) (A := A)) (CategoryTheory.Functor.comp (HomotopicalAlgebra.BifibrantObject.HoCat.ιFibrantObject (C := C)) (JEHoFibOf.ofM (C := C) (A := B)))
-noncomputable abbrev JECofResolutionOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoCofOf C A] (_ : Set C) (_ : Set A) : UFunctorOf C A :=
+noncomputable abbrev JECofResolutionOf.{u₁, u₂} {A : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoCofOf C A] (_ : Set C) (_ : Set A) : UFunctorOf C A :=
   CategoryTheory.Functor.comp (HomotopicalAlgebra.CofibrantObject.HoCat.resolution (C := C)) (JEHoCofOf.ofM (C := C) (A := A))
-noncomputable abbrev JEFibResolutionOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoFibOf C A] (_ : Set C) (_ : Set A) : UFunctorOf C A :=
+noncomputable abbrev JEFibResolutionOf.{u₁, u₂} {A : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoFibOf C A] (_ : Set C) (_ : Set A) : UFunctorOf C A :=
   CategoryTheory.Functor.comp (HomotopicalAlgebra.FibrantObject.HoCat.resolution (C := C)) (JEHoFibOf.ofM (C := C) (A := A))
-noncomputable abbrev JEHoLocalizationOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] (_ : Set C) (_ : Set A) : UFunctorOf C A :=
+noncomputable abbrev JEHoLocalizationOf.{u₁, u₂} {A : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] (_ : Set C) (_ : Set A) : UFunctorOf C A :=
   CategoryTheory.Functor.comp (CategoryTheory.Functor.comp (HomotopicalAlgebra.CofibrantObject.HoCat.resolution (C := C)) (HomotopicalAlgebra.CofibrantObject.HoCat.bifibrantResolution (C := C))) (JEHoOf.ofM (C := C) (A := A))
-noncomputable abbrev JEHoLocalizationMapOf {A C : Type} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] {X Y : C} (f : X ⟶ Y) (_ : Set A) : (JEHoLocalizationOf (Set.univ : Set C) (Set.univ : Set A)).obj X ⟶ (JEHoLocalizationOf (Set.univ : Set C) (Set.univ : Set A)).obj Y :=
+noncomputable abbrev JEHoLocalizationMapOf.{u₁, u₂} {A : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [HomotopicalAlgebra.ModelCategory C] [JEHoOf C A] {X Y : C} (f : X ⟶ Y) (_ : Set A) : (JEHoLocalizationOf (Set.univ : Set C) (Set.univ : Set A)).obj X ⟶ (JEHoLocalizationOf (Set.univ : Set C) (Set.univ : Set A)).obj Y :=
   (JEHoLocalizationOf (Set.univ : Set C) (Set.univ : Set A)).map f
 /-- JE: the augmented simplex category, the finite ordinals with the monotone maps: the simplex category with a new initial
 object, the empty ordinal (Mathlib `AugmentedSimplexCategory`). -/
@@ -15045,9 +15065,9 @@ abbrev JEGenRelPDeltaOf {a b : JEGenRelOf} (f : a ⟶ b) : Prop :=
   SimplexCategoryGenRel.P_δ f
 abbrev JEGenRelPSigmaOf {a b : JEGenRelOf} (f : a ⟶ b) : Prop :=
   SimplexCategoryGenRel.P_σ f
-noncomputable abbrev JESpectralToCompOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) :=
+noncomputable abbrev JESpectralToCompOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ f) ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) :=
   (X.H ⌊n⌋).map (ComposableArrows.twoδ₂Toδ₁ f g (f ≫ g) rfl)
-noncomputable abbrev JESpectralFromCompOf {I C : Type} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ g) :=
+noncomputable abbrev JESpectralFromCompOf.{u₁, u₂} {I : Type u₁} {C : Type u₂} [Leanify.Types.SmallCategory I] [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {i j k : I} (X : JESpectralObjectOf C I) (f : i ⟶ j) (g : j ⟶ k) (n : ℝ) : (X.H ⌊n⌋).obj (ComposableArrows.mk₁ (f ≫ g)) ⟶ (X.H ⌊n⌋).obj (ComposableArrows.mk₁ g) :=
   (X.H ⌊n⌋).map (ComposableArrows.twoδ₁Toδ₀ f g (f ≫ g) rfl)
 end JE3
 /-! ## Batch JA, checkpoint 3: classes of ring homomorphisms, skew polynomials, ideal classes, tropical numbers, symmetrized, symmetric
@@ -16124,6 +16144,227 @@ noncomputable abbrev JFModuleCokerOf {R : Type} [Ring R] {X Y : JFModuleCatOf R}
 open Classical in
 noncomputable abbrev JFModuleProdOf {R : Type} [Ring R] (X : JFModuleCatOf R) (Y : JFModuleCatOf R) : JFModuleCatOf R := ModuleCat.of R (X × Y)
 end JF4
+section JE4
+open CategoryTheory CategoryTheory.Limits CategoryTheory.Pretriangulated Opposite
+open scoped ZeroObject
+/-- JE: the simplicial subsets: a simplicial set `X` and a family of simplices of `X` that is closed under the faces and the
+degeneracies (Mathlib `SSet.Subcomplex X`). `Let $A$ be a simplicial subset of $X$.` binds one whose simplicial set is `X`. -/
+def JESubcomplexOf : Type 1 := Σ X : LZSSetOf, SSet.Subcomplex (X : SSet.{0})
+/-- JE: `A` is a simplicial subset of the simplicial set `X`. -/
+def JESubcomplexInOf (X : LZSSetOf) (A : JESubcomplexOf) : Prop := A.1 = X
+noncomputable abbrev JESubcomplexSetOf  (A : JESubcomplexOf) : LZSSetOf :=
+  A.2.toSSet
+noncomputable abbrev JESubcomplexIotaOf  (A : JESubcomplexOf) : (A.2.toSSet : LZSSetOf) ⟶ A.1 :=
+  A.2.ι
+abbrev JESimplexInSubcomplexOf  (A : JESubcomplexOf) (x : JESimplexOf) : Prop :=
+  ∃ h : x.1 = A.1, (h ▸ x.2.2 : A.1.obj (op (SimplexCategory.mk x.2.1))) ∈ A.2.obj _
+abbrev JESubcomplexLEOf  (B A : JESubcomplexOf) : Prop :=
+  ∃ h : A.1 = B.1, (h ▸ A.2 : SSet.Subcomplex (B.1 : SSet.{0})) ≤ B.2
+/-- JE: two simplicial subsets of one simplicial set. -/
+def JESubcomplexSameOf (A B : JESubcomplexOf) : Prop := B.1 = A.1
+noncomputable abbrev JESubcomplexUnionOf  (A B : JESubcomplexOf) : JESubcomplexOf :=
+  @dite _ (JESubcomplexSameOf A B) (Classical.propDecidable _) (fun h => ⟨A.1, A.2 ⊔ (h ▸ B.2 : SSet.Subcomplex (A.1 : SSet.{0}))⟩) (fun _ => A)
+noncomputable abbrev JESubcomplexInterOf  (A B : JESubcomplexOf) : JESubcomplexOf :=
+  @dite _ (JESubcomplexSameOf A B) (Classical.propDecidable _) (fun h => ⟨A.1, A.2 ⊓ (h ▸ B.2 : SSet.Subcomplex (A.1 : SSet.{0}))⟩) (fun _ => A)
+noncomputable abbrev JESubcomplexGenOf  (x : JESimplexOf) : JESubcomplexOf :=
+  ⟨x.1, SSet.Subcomplex.ofSimplex x.2.2⟩
+noncomputable abbrev JESubcomplexRangeOf  {X Y : LZSSetOf} (f : X ⟶ Y) : JESubcomplexOf :=
+  ⟨Y, SSet.Subcomplex.range f⟩
+/-- JE: `A` is a simplicial subset of the source of `f`. -/
+def JESubcomplexInSourceOf {X Y : LZSSetOf} (_ : X ⟶ Y) (A : JESubcomplexOf) : Prop := A.1 = X
+/-- JE: `A` is a simplicial subset of the target of `f`. -/
+def JESubcomplexInTargetOf {X Y : LZSSetOf} (_ : X ⟶ Y) (A : JESubcomplexOf) : Prop := A.1 = Y
+noncomputable abbrev JESubcomplexImageOf  {X Y : LZSSetOf} (A : JESubcomplexOf) (f : X ⟶ Y) : JESubcomplexOf :=
+  @dite _ (A.1 = X) (Classical.propDecidable _) (fun h => ⟨Y, SSet.Subcomplex.image (h ▸ A.2 : SSet.Subcomplex (X : SSet.{0})) f⟩) (fun _ => A)
+noncomputable abbrev JESubcomplexPreimageOf  {X Y : LZSSetOf} (A : JESubcomplexOf) (f : X ⟶ Y) : JESubcomplexOf :=
+  @dite _ (A.1 = Y) (Classical.propDecidable _) (fun h => ⟨X, SSet.Subcomplex.preimage (h ▸ A.2 : SSet.Subcomplex (Y : SSet.{0})) f⟩) (fun _ => A)
+noncomputable abbrev JEBoundarySubOf  (n : ℝ) : JESubcomplexOf :=
+  ⟨SSet.stdSimplex.obj (SimplexCategory.mk ⌊n⌋₊), SSet.boundary ⌊n⌋₊⟩
+noncomputable abbrev JEHornSubOf  (n i : ℝ) : JESubcomplexOf :=
+  ⟨SSet.stdSimplex.obj (SimplexCategory.mk ⌊n⌋₊), SSet.horn ⌊n⌋₊ (Fin.ofNat (⌊n⌋₊ + 1) ⌊i⌋₊)⟩
+noncomputable abbrev JEFaceSubOf  (n : ℝ) (S : Set ℝ) : JESubcomplexOf :=
+  ⟨SSet.stdSimplex.obj (SimplexCategory.mk ⌊n⌋₊), SSet.stdSimplex.face (@Finset.filter _ (fun i : Fin (⌊n⌋₊ + 1) => ((i : ℕ) : ℝ) ∈ S) (Classical.decPred _) Finset.univ)⟩
+noncomputable abbrev JESkeletonSubOf  (X : LZSSetOf) (n : ℝ) : JESubcomplexOf :=
+  ⟨X, SSet.skeleton (X : SSet.{0}) (⌊n⌋₊ + 1)⟩
+noncomputable abbrev JESubcomplexProdOf  (A B : JESubcomplexOf) : JESubcomplexOf :=
+  ⟨(CategoryTheory.MonoidalCategoryStruct.tensorObj (A.1 : SSet.{0}) (B.1 : SSet.{0}) : SSet.{0}), SSet.Subcomplex.prod A.2 B.2⟩
+noncomputable abbrev JESubcomplexUnionProdOf  (A B : JESubcomplexOf) : JESubcomplexOf :=
+  ⟨(CategoryTheory.MonoidalCategoryStruct.tensorObj (A.1 : SSet.{0}) (B.1 : SSet.{0}) : SSet.{0}), SSet.Subcomplex.unionProd A.2 B.2⟩
+noncomputable abbrev JESubcomplexOpOf  (A : JESubcomplexOf) : JESubcomplexOf :=
+  ⟨(SSet.op (A.1 : SSet.{0}) : SSet.{0}), SSet.Subcomplex.op A.2⟩
+theorem jeHasExt.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : CategoryTheory.HasExt.{u₁} C := CategoryTheory.HasExt.standard C
+attribute [local instance] jeHasExt
+theorem jeExtTy.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X X' Y Y' : C} {n n' : ℕ} (h : X' = X) (h' : Y' = Y) (h'' : n' = n) : CategoryTheory.Abelian.Ext.{u₁} X' Y' n' = CategoryTheory.Abelian.Ext.{u₁} X Y n := by
+  subst h h' h''; rfl
+/-- JE: the extension classes of an abelian category: two objects `X`, `Y`, a natural number `n` and an element of the group
+`Ext^n(X,Y)` (Mathlib `Abelian.Ext X Y n`). -/
+def JEExtClassOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] : Type u₁ := Σ (X Y : C) (n : ℕ), CategoryTheory.Abelian.Ext.{u₁} X Y n
+abbrev JEExtOfByOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (X Y : C) (e : JEExtClassOf C) : Prop :=
+  e.1 = X ∧ e.2.1 = Y
+abbrev JEExtDegreeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (n : ℝ) (e : JEExtClassOf C) : Prop :=
+  ((e.2.2.1 : ℕ) : ℝ) = n
+abbrev JEExtTrivialOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (e : JEExtClassOf C) : Prop :=
+  e.2.2.2 = 0
+/-- JE: the target of the first extension class is the source of the second. -/
+def JEExtComposableOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (e e' : JEExtClassOf C) : Prop := e'.1 = e.2.1
+noncomputable abbrev JEExtCompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (e e' : JEExtClassOf C) : JEExtClassOf C :=
+  @dite _ (JEExtComposableOf e e') (Classical.propDecidable _) (fun h => ⟨e.1, e'.2.1, e.2.2.1 + e'.2.2.1, e.2.2.2.comp (cast (jeExtTy h rfl rfl) e'.2.2.2 : CategoryTheory.Abelian.Ext.{u₁} e.2.1 e'.2.1 e'.2.2.1) rfl⟩) (fun _ => e)
+/-- JE: two extension classes of one group `Ext^n(X,Y)`. -/
+def JEExtSameGroupOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (e e' : JEExtClassOf C) : Prop := e'.1 = e.1 ∧ e'.2.1 = e.2.1 ∧ e'.2.2.1 = e.2.2.1
+noncomputable abbrev JEExtAddOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (e e' : JEExtClassOf C) : JEExtClassOf C :=
+  @dite _ (JEExtSameGroupOf e e') (Classical.propDecidable _) (fun h => ⟨e.1, e.2.1, e.2.2.1, e.2.2.2 + (cast (jeExtTy h.1 h.2.1 h.2.2) e'.2.2.2 : CategoryTheory.Abelian.Ext.{u₁} e.1 e.2.1 e.2.2.1)⟩) (fun _ => e)
+noncomputable abbrev JEExtNegOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (e : JEExtClassOf C) : JEExtClassOf C :=
+  ⟨e.1, e.2.1, e.2.2.1, -e.2.2.2⟩
+noncomputable abbrev JEExtMkOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] {X Y : C} (f : X ⟶ Y) : JEExtClassOf C :=
+  ⟨X, Y, 0, CategoryTheory.Abelian.Ext.mk₀ f⟩
+noncomputable abbrev JEExtOfShortOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] (S : JEShortComplexOf C) : JEExtClassOf C :=
+  @dite _ (JEShortShortExactOf S) (Classical.propDecidable _) (fun h => ⟨S.X₃, S.X₁, 1, CategoryTheory.ShortComplex.ShortExact.extClass h⟩) (fun _ => ⟨S.X₃, S.X₁, 1, 0⟩)
+noncomputable abbrev JEExtMapOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] [CategoryTheory.Abelian C] [CategoryTheory.Abelian D] (e : JEExtClassOf C) (F : UFunctorOf C D) : JEExtClassOf D :=
+  @dite _ (JEExactFunctorOf F) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2.1; haveI := h.2.2; ⟨F.obj e.1, F.obj e.2.1, e.2.2.1, CategoryTheory.Abelian.Ext.mapExactFunctor F e.2.2.2⟩) (fun _ => ⟨F.obj e.1, F.obj e.2.1, e.2.2.1, 0⟩)
+theorem jeCochainTy.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K K' L L' : UCochainComplexOf C} {n n' : ℤ} (h : K' = K) (h' : L' = L) (h'' : n' = n) : CochainComplex.HomComplex.Cochain (K' : CochainComplex C ℤ) L' n' = CochainComplex.HomComplex.Cochain (K : CochainComplex C ℤ) L n := by
+  subst h h' h''; rfl
+/-- JE: the cochains between cochain complexes: two cochain complexes `K`, `L`, an integer `n` and a family of morphisms
+`K^p → L^{p+n}` (Mathlib `CochainComplex.HomComplex.Cochain K L n`). -/
+def JEHomCochainOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : Type u₁ := Σ (K L : UCochainComplexOf C) (n : ℤ), CochainComplex.HomComplex.Cochain (K : CochainComplex C ℤ) L n
+abbrev JEHomCochainFromToOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K L : UCochainComplexOf C) (z : JEHomCochainOf C) : Prop :=
+  z.1 = K ∧ z.2.1 = L
+abbrev JEHomCochainDegreeOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (n : ℝ) (z : JEHomCochainOf C) : Prop :=
+  ((z.2.2.1 : ℤ) : ℝ) = n
+noncomputable abbrev JEHomCochainVOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z : JEHomCochainOf C) (p : ℝ) : z.1.X ⌊p⌋ ⟶ z.2.1.X (⌊p⌋ + z.2.2.1) :=
+  CochainComplex.HomComplex.Cochain.v z.2.2.2 ⌊p⌋ (⌊p⌋ + z.2.2.1) rfl
+noncomputable abbrev JEHomCochainDOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z : JEHomCochainOf C) : JEHomCochainOf C :=
+  ⟨z.1, z.2.1, z.2.2.1 + 1, CochainComplex.HomComplex.δ z.2.2.1 (z.2.2.1 + 1) z.2.2.2⟩
+/-- JE: the target of the first cochain is the source of the second. -/
+def JEHomCochainComposableOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z w : JEHomCochainOf C) : Prop := w.1 = z.2.1
+noncomputable abbrev JEHomCochainCompOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z w : JEHomCochainOf C) : JEHomCochainOf C :=
+  @dite _ (JEHomCochainComposableOf z w) (Classical.propDecidable _) (fun h => ⟨z.1, w.2.1, z.2.2.1 + w.2.2.1, CochainComplex.HomComplex.Cochain.comp z.2.2.2 (cast (jeCochainTy h rfl rfl) w.2.2.2 : CochainComplex.HomComplex.Cochain z.2.1 w.2.1 w.2.2.1) rfl⟩) (fun _ => z)
+noncomputable abbrev JEHomCochainOfHomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEHomCochainOf C :=
+  ⟨K, L, 0, CochainComplex.HomComplex.Cochain.ofHom f⟩
+/-- JE: two cochains between the same complexes and of the same degree. -/
+def JEHomCochainSameOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z w : JEHomCochainOf C) : Prop := w.1 = z.1 ∧ w.2.1 = z.2.1 ∧ w.2.2.1 = z.2.2.1
+noncomputable abbrev JEHomCochainAddOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z w : JEHomCochainOf C) : JEHomCochainOf C :=
+  @dite _ (JEHomCochainSameOf z w) (Classical.propDecidable _) (fun h => ⟨z.1, z.2.1, z.2.2.1, z.2.2.2 + (cast (jeCochainTy h.1 h.2.1 h.2.2) w.2.2.2 : CochainComplex.HomComplex.Cochain z.1 z.2.1 z.2.2.1)⟩) (fun _ => z)
+noncomputable abbrev JEHomCochainSubOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z w : JEHomCochainOf C) : JEHomCochainOf C :=
+  @dite _ (JEHomCochainSameOf z w) (Classical.propDecidable _) (fun h => ⟨z.1, z.2.1, z.2.2.1, z.2.2.2 - (cast (jeCochainTy h.1 h.2.1 h.2.2) w.2.2.2 : CochainComplex.HomComplex.Cochain z.1 z.2.1 z.2.2.1)⟩) (fun _ => z)
+noncomputable abbrev JEHomCochainNegOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z : JEHomCochainOf C) : JEHomCochainOf C :=
+  ⟨z.1, z.2.1, z.2.2.1, -z.2.2.2⟩
+abbrev JEHomCocycleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z : JEHomCochainOf C) : Prop :=
+  z.2.2.2 ∈ CochainComplex.HomComplex.cocycle z.1 z.2.1 z.2.2.1
+abbrev JEHomCoboundaryOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (z : JEHomCochainOf C) : Prop :=
+  ∃ (m : ℤ) (_ : m + 1 = z.2.2.1) (y : CochainComplex.HomComplex.Cochain (z.1 : CochainComplex C ℤ) z.2.1 m), CochainComplex.HomComplex.δ m z.2.2.1 y = z.2.2.2
+noncomputable abbrev JEConeInlOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEHomCochainOf C :=
+  @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; ⟨K, CochainComplex.mappingCone f, -1, CochainComplex.mappingCone.inl f⟩) (fun _ => ⟨K, L, -1, 0⟩)
+noncomputable abbrev JEConeFstOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEHomCochainOf C :=
+  @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; ⟨CochainComplex.mappingCone f, K, 1, (CochainComplex.mappingCone.fst f).1⟩) (fun _ => ⟨K, L, 1, 0⟩)
+noncomputable abbrev JEConeSndOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : UCochainComplexOf C} (f : K ⟶ L) : JEHomCochainOf C :=
+  @dite _ (HCCochainHasCofiberOf f) (Classical.propDecidable _) (fun h => haveI := h; ⟨CochainComplex.mappingCone f, L, 0, CochainComplex.mappingCone.snd f⟩) (fun _ => ⟨K, L, 0, 0⟩)
+/-- JE: the double complexes in a category with zero morphisms: objects `X^{p,q}` for integers `p`, `q`, with horizontal
+differentials `X^{p,q} → X^{p+1,q}` and vertical differentials `X^{p,q} → X^{p,q+1}` that commute and have square zero
+(Mathlib `HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)`). -/
+abbrev JEDoubleComplexOf.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Type u₁ := HomologicalComplex₂ C (ComplexShape.up ℤ) (ComplexShape.up ℤ)
+instance JEDoubleComplexCat.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] : Leanify.Types.SmallCategory (JEDoubleComplexOf C) where
+  toCategory := inferInstanceAs (CategoryTheory.Category (HomologicalComplex (HomologicalComplex C (ComplexShape.up ℤ)) (ComplexShape.up ℤ)))
+noncomputable abbrev JEDoubleXOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : JEDoubleComplexOf C) (p q : ℝ) : C :=
+  (K.X ⌊p⌋).X ⌊q⌋
+noncomputable abbrev JEDoubleD1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : JEDoubleComplexOf C) (p q : ℝ) : (K.X ⌊p⌋).X ⌊q⌋ ⟶ (K.X (⌊p⌋ + 1)).X ⌊q⌋ :=
+  (K.d ⌊p⌋ (⌊p⌋ + 1)).f ⌊q⌋
+noncomputable abbrev JEDoubleD2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : JEDoubleComplexOf C) (p q : ℝ) : (K.X ⌊p⌋).X ⌊q⌋ ⟶ (K.X ⌊p⌋).X (⌊q⌋ + 1) :=
+  (K.X ⌊p⌋).d ⌊q⌋ (⌊q⌋ + 1)
+noncomputable abbrev JEDoubleHomOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : JEDoubleComplexOf C} (f : K ⟶ L) (p q : ℝ) : (K.X ⌊p⌋).X ⌊q⌋ ⟶ (L.X ⌊p⌋).X ⌊q⌋ :=
+  (f.f ⌊p⌋).f ⌊q⌋
+noncomputable abbrev JEDoubleFlipOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (K : JEDoubleComplexOf C) : JEDoubleComplexOf C :=
+  HomologicalComplex₂.flip K
+noncomputable abbrev JEDoubleFlipMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] {K L : JEDoubleComplexOf C} (f : K ⟶ L) : (HomologicalComplex₂.flip K : JEDoubleComplexOf C) ⟶ (HomologicalComplex₂.flip L : JEDoubleComplexOf C) :=
+  (HomologicalComplex₂.flipFunctor C (ComplexShape.up ℤ) (ComplexShape.up ℤ)).map f
+abbrev JEDoubleHasTotalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : JEDoubleComplexOf C) : Prop :=
+  HomologicalComplex₂.HasTotal K (ComplexShape.up ℤ)
+/-- JE: the total complex of a double complex that has one, else the double complex's first column. -/
+noncomputable def JETotal.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : JEDoubleComplexOf C) : UCochainComplexOf C :=
+  @dite _ (JEDoubleHasTotalOf K) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex₂.total K (ComplexShape.up ℤ)) (fun _ => K.X 0)
+theorem JETotal_eq.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : JEDoubleComplexOf C) [h : HomologicalComplex₂.HasTotal K (ComplexShape.up ℤ)] : JETotal K = HomologicalComplex₂.total K (ComplexShape.up ℤ) := by
+  unfold JETotal; exact dite_eq_left h
+noncomputable abbrev JEDoubleTotalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : JEDoubleComplexOf C) : UCochainComplexOf C :=
+  JETotal K
+noncomputable abbrev JEDoubleIotaOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : JEDoubleComplexOf C) (p q : ℝ) : (K.X ⌊p⌋).X ⌊q⌋ ⟶ (JETotal K).X (⌊p⌋ + ⌊q⌋) :=
+  @dite _ (JEDoubleHasTotalOf K) (Classical.propDecidable _) (fun h => haveI := h; HomologicalComplex₂.ιTotal K (ComplexShape.up ℤ) ⌊p⌋ ⌊q⌋ (⌊p⌋ + ⌊q⌋) rfl ≫ eqToHom (by rw [JETotal_eq])) (fun _ => 0)
+/-- JE: the source and the target of a morphism of double complexes have total complexes. -/
+def JEDoubleHomHasTotalOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : JEDoubleComplexOf C} (_ : K ⟶ L) : Prop := JEDoubleHasTotalOf K ∧ JEDoubleHasTotalOf L
+noncomputable abbrev JEDoubleTotalMapOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] {K L : JEDoubleComplexOf C} (f : K ⟶ L) : JETotal K ⟶ JETotal L :=
+  @dite _ (JEDoubleHasTotalOf K ∧ JEDoubleHasTotalOf L) (Classical.propDecidable _) (fun h => haveI := h.1; haveI := h.2; eqToHom (JETotal_eq K) ≫ HomologicalComplex₂.total.map f (ComplexShape.up ℤ) ≫ eqToHom (JETotal_eq L).symm) (fun _ => 0)
+noncomputable abbrev JEDoubleShift1Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : JEDoubleComplexOf C) (x : ℝ) : JEDoubleComplexOf C :=
+  (HomologicalComplex₂.shiftFunctor₁ C ⌊x⌋).obj K
+noncomputable abbrev JEDoubleShift2Of.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (K : JEDoubleComplexOf C) (x : ℝ) : JEDoubleComplexOf C :=
+  (HomologicalComplex₂.shiftFunctor₂ C ⌊x⌋).obj K
+/-- JE: a small category `A` that is the homotopy category of the cochain complexes of the preadditive category `C`: the cochain complexes indexed by the integers with the homotopy classes of their morphisms, given by functors to and from Mathlib's `HomotopyCategory C (ComplexShape.up ℤ)`. The reading binds `\mathrm{K}(C)` as a type of the article with this class (role `built:K`), and the
+translator states it as Mathlib's category, where the functors are identities. -/
+class JEKCatOf.{u₁, u₂} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] (A : Type u₂) [Leanify.Types.SmallCategory A] where
+  toM : CategoryTheory.Functor A (HomotopyCategory C (ComplexShape.up ℤ))
+  ofM : CategoryTheory.Functor (HomotopyCategory C (ComplexShape.up ℤ)) A
+instance JESmallKCat.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : Leanify.Types.SmallCategory (HomotopyCategory C (ComplexShape.up ℤ)) where
+  toCategory := inferInstance
+@[reducible] instance JEKCatOf.instM.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : JEKCatOf C (HomotopyCategory C (ComplexShape.up ℤ)) := ⟨CategoryTheory.Functor.id _, CategoryTheory.Functor.id _⟩
+abbrev JEIsKCatOf.{u₁, u₂} (A : Type u₁) (C : Type u₂) [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [JEKCatOf C A] : Prop :=
+  CategoryTheory.Functor.comp (JEKCatOf.ofM (C := C) (A := A)) (JEKCatOf.toM (C := C) (A := A)) = CategoryTheory.Functor.id _ ∧ CategoryTheory.Functor.comp (JEKCatOf.toM (C := C) (A := A)) (JEKCatOf.ofM (C := C) (A := A)) = CategoryTheory.Functor.id _
+theorem jekcat_built.{u₁} (C : Type u₁) [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] : JEIsKCatOf (HomotopyCategory C (ComplexShape.up ℤ)) C := ⟨rfl, rfl⟩
+noncomputable abbrev JEKObjOf.{u₁, u₂} {C : Type u₁} {A : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.SmallCategory A] [JEKCatOf C A] (K : UCochainComplexOf C) (_ : Set A) : A :=
+  (JEKCatOf.ofM (C := C) (A := A)).obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K)
+noncomputable abbrev JEKMapOf.{u₁, u₂} {C : Type u₁} {A : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.SmallCategory A] [JEKCatOf C A] {K L : UCochainComplexOf C} (f : K ⟶ L) (_ : Set A) : (JEKCatOf.ofM (C := C) (A := A)).obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj K) ⟶ (JEKCatOf.ofM (C := C) (A := A)).obj ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).obj L) :=
+  (JEKCatOf.ofM (C := C) (A := A)).map ((HomotopyCategory.quotient C (ComplexShape.up ℤ)).map f)
+noncomputable abbrev JEKHomologyOf.{u₁, u₂} {C : Type u₁} {A : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.SmallCategory A] [JEKCatOf C A] (n : ℝ) (_ : Set A) (_ : Set C) : UFunctorOf A C :=
+  CategoryTheory.Functor.comp (JEKCatOf.toM (C := C) (A := A)) (HomotopyCategory.homologyFunctor C (ComplexShape.up ℤ) ⌊n⌋)
+abbrev JEKPlusOf.{u₁, u₂} {C : Type u₁} {A : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.SmallCategory A] [JEKCatOf C A] (_ : Set A) (X : A) : Prop :=
+  HomotopyCategory.plus C ((JEKCatOf.toM (C := C) (A := A)).obj X)
+abbrev JEKAcyclicOf.{u₁, u₂} {C : Type u₁} {A : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.SmallCategory A] [JEKCatOf C A] (_ : Set A) (X : A) : Prop :=
+  HomotopyCategory.subcategoryAcyclic C ((JEKCatOf.toM (C := C) (A := A)).obj X)
+abbrev JEKQisOf.{u₁, u₂} {C : Type u₁} {A : Type u₂} [Leanify.Types.SmallCategory C] [CategoryTheory.Abelian C] [Leanify.Types.SmallCategory A] [JEKCatOf C A] {X Y : A} (_ : Set A) (f : X ⟶ Y) : Prop :=
+  HomotopyCategory.quasiIso C (ComplexShape.up ℤ) ((JEKCatOf.toM (C := C) (A := A)).map f)
+/-- JE: there is a functor between the homotopy categories of cochain complexes when there is one between the categories
+(the value for functors that are not additive is some functor). -/
+theorem jeKFunctor_nonempty.{u₁, u₂, u₃, u₄} {C : Type u₁} {D : Type u₂} {A : Type u₃} {B : Type u₄} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [JEKCatOf C A] [JEKCatOf D B] (F : UFunctorOf C D) : Nonempty (UFunctorOf A B) := by
+  by_cases h : Nonempty A
+  · obtain ⟨a⟩ := h
+    let L : CochainComplex D ℤ := { X := fun _ => F.obj (((JEKCatOf.toM (C := C) (A := A)).obj a).as.X 0), d := fun _ _ => 0 }
+    exact ⟨(CategoryTheory.Functor.const _).obj ((JEKCatOf.ofM (C := D) (A := B)).obj ((HomotopyCategory.quotient D (ComplexShape.up ℤ)).obj L))⟩
+  · exact ⟨{ obj := fun a => (h ⟨a⟩).elim, map := fun {a _} _ => (h ⟨a⟩).elim, map_id := fun a => (h ⟨a⟩).elim, map_comp := fun {a _ _} _ _ => (h ⟨a⟩).elim }⟩
+noncomputable abbrev JEKFunctorOf.{u₁, u₂, u₃, u₄} {C : Type u₁} {D : Type u₂} {A : Type u₃} {B : Type u₄} [Leanify.Types.SmallCategory C] [CategoryTheory.Preadditive C] [Leanify.Types.SmallCategory D] [CategoryTheory.Preadditive D] [Leanify.Types.SmallCategory A] [Leanify.Types.SmallCategory B] [JEKCatOf C A] [JEKCatOf D B] (_ : Set A) (_ : Set B) (F : UFunctorOf C D) : UFunctorOf A B :=
+  @dite _ (CategoryTheory.Functor.Additive F) (Classical.propDecidable _) (fun h => haveI := h; CategoryTheory.Functor.comp (JEKCatOf.toM (C := C) (A := A)) (CategoryTheory.Functor.comp (CategoryTheory.Functor.mapHomotopyCategory F (ComplexShape.up ℤ)) (JEKCatOf.ofM (C := D) (A := B)))) (fun _ => Classical.choice (jeKFunctor_nonempty (C := C) (D := D) F))
+abbrev JELocCompatibleOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (V : Set (ArrowsOf D)) (F : UFunctorOf C D) : Prop :=
+  UMorphismPropertyOf W ≤ (UMorphismPropertyOf V).inverseImage F
+abbrev JELocEquivOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (V : Set (ArrowsOf D)) (F : UFunctorOf C D) : Prop :=
+  ∃ h : UMorphismPropertyOf W ≤ (UMorphismPropertyOf V).inverseImage F, CategoryTheory.LocalizerMorphism.IsLocalizedEquivalence (CategoryTheory.LocalizerMorphism.mk F h : CategoryTheory.LocalizerMorphism (UMorphismPropertyOf W) (UMorphismPropertyOf V))
+abbrev JELocFFOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (V : Set (ArrowsOf D)) (F : UFunctorOf C D) : Prop :=
+  ∃ h : UMorphismPropertyOf W ≤ (UMorphismPropertyOf V).inverseImage F, CategoryTheory.LocalizerMorphism.IsLocalizedFullyFaithful (CategoryTheory.LocalizerMorphism.mk F h : CategoryTheory.LocalizerMorphism (UMorphismPropertyOf W) (UMorphismPropertyOf V))
+abbrev JELocRightOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (V : Set (ArrowsOf D)) (F : UFunctorOf C D) : Prop :=
+  ∃ h : UMorphismPropertyOf W ≤ (UMorphismPropertyOf V).inverseImage F, CategoryTheory.LocalizerMorphism.HasRightResolutions (CategoryTheory.LocalizerMorphism.mk F h : CategoryTheory.LocalizerMorphism (UMorphismPropertyOf W) (UMorphismPropertyOf V))
+abbrev JELocLeftOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (V : Set (ArrowsOf D)) (F : UFunctorOf C D) : Prop :=
+  ∃ h : UMorphismPropertyOf W ≤ (UMorphismPropertyOf V).inverseImage F, CategoryTheory.LocalizerMorphism.HasLeftResolutions (CategoryTheory.LocalizerMorphism.mk F h : CategoryTheory.LocalizerMorphism (UMorphismPropertyOf W) (UMorphismPropertyOf V))
+abbrev JELocRightDerOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (V : Set (ArrowsOf D)) (F : UFunctorOf C D) : Prop :=
+  ∃ h : UMorphismPropertyOf W ≤ (UMorphismPropertyOf V).inverseImage F, CategoryTheory.LocalizerMorphism.IsRightDerivabilityStructure (CategoryTheory.LocalizerMorphism.mk F h : CategoryTheory.LocalizerMorphism (UMorphismPropertyOf W) (UMorphismPropertyOf V))
+abbrev JELocLeftDerOf.{u₁, u₂} {C : Type u₁} {D : Type u₂} [Leanify.Types.SmallCategory C] [Leanify.Types.SmallCategory D] (W : Set (ArrowsOf C)) (V : Set (ArrowsOf D)) (F : UFunctorOf C D) : Prop :=
+  ∃ h : UMorphismPropertyOf W ≤ (UMorphismPropertyOf V).inverseImage F, CategoryTheory.LocalizerMorphism.IsLeftDerivabilityStructure (CategoryTheory.LocalizerMorphism.mk F h : CategoryTheory.LocalizerMorphism (UMorphismPropertyOf W) (UMorphismPropertyOf V))
+abbrev JEIsoCochainOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (Y X : UCochainComplexOf C) : Prop :=
+  CategoryTheory.IsIsomorphic X Y
+abbrev JEIsoChainOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (Y X : HCChainComplexOf C) : Prop :=
+  CategoryTheory.IsIsomorphic X Y
+abbrev JEIsoDoubleOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (Y X : JEDoubleComplexOf C) : Prop :=
+  CategoryTheory.IsIsomorphic X Y
+abbrev JEIsoSimplicialOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (Y X : JESimplicialObjectOf C) : Prop :=
+  CategoryTheory.IsIsomorphic X Y
+abbrev JEIsoCosimplicialOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (Y X : JECosimplicialObjectOf C) : Prop :=
+  CategoryTheory.IsIsomorphic X Y
+abbrev JEIsoAugmentedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (Y X : JEAugmentedSimplicialOf C) : Prop :=
+  CategoryTheory.IsIsomorphic X Y
+abbrev JEIsoCoaugmentedOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] (Y X : JEAugmentedCosimplicialOf C) : Prop :=
+  CategoryTheory.IsIsomorphic X Y
+abbrev JEIsoShortOf.{u₁} {C : Type u₁} [Leanify.Types.SmallCategory C] [CategoryTheory.Limits.HasZeroMorphisms C] (Y X : JEShortComplexOf C) : Prop :=
+  CategoryTheory.IsIsomorphic X Y
+abbrev JEEdgeSimplexOf  (s : JESimplexOf) : Prop :=
+  s.2.1 = 1
+abbrev JEEdgeFromToOf  (x y s : JESimplexOf) : Prop :=
+  ∃ (X : LZSSetOf) (a b : (X : SSet.{0}).obj (op (SimplexCategory.mk 0))) (e : SSet.Edge a b), x = ⟨X, 0, a⟩ ∧ y = ⟨X, 0, b⟩ ∧ s = ⟨X, 1, e.edge⟩
+noncomputable abbrev JESimplexVertexAtOf  (s : JESimplexOf) (i : ℝ) : JESimplexOf :=
+  ⟨s.1, 0, (SSet.spine (s.1 : SSet.{0}) s.2.1 s.2.2).vertex (Fin.ofNat (s.2.1 + 1) ⌊i⌋₊)⟩
+end JE4
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

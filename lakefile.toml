@@ -6096,3 +6096,102 @@ globs = ["GapSortJF74.+"]
 
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: simplicial subsets.
+name = "GapDeviceJE44"
+srcDir = "tests"
+globs = ["GapDeviceJE44.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: skeleta, boundaries and horns.
+name = "GapDeviceJE45"
+srcDir = "tests"
+globs = ["GapDeviceJE45.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: edges of a simplicial set.
+name = "GapDeviceJE46"
+srcDir = "tests"
+globs = ["GapDeviceJE46.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: the Yoneda product of extension classes.
+name = "GapDeviceJE47"
+srcDir = "tests"
+globs = ["GapDeviceJE47.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: the long exact sequence of extension classes.
+name = "GapDeviceJE48"
+srcDir = "tests"
+globs = ["GapDeviceJE48.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: extension classes and exact functors.
+name = "GapDeviceJE49"
+srcDir = "tests"
+globs = ["GapDeviceJE49.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: cochains between cochain complexes.
+name = "GapDeviceJE50"
+srcDir = "tests"
+globs = ["GapDeviceJE50.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: the cochains of a mapping cone.
+name = "GapDeviceJE51"
+srcDir = "tests"
+globs = ["GapDeviceJE51.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: double complexes.
+name = "GapDeviceJE52"
+srcDir = "tests"
+globs = ["GapDeviceJE52.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: total complexes.
+name = "GapDeviceJE53"
+srcDir = "tests"
+globs = ["GapDeviceJE53.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: the homotopy category of cochain complexes.
+name = "GapDeviceJE54"
+srcDir = "tests"
+globs = ["GapDeviceJE54.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: functors that are equivalences after localization.
+name = "GapDeviceJE55"
+srcDir = "tests"
+globs = ["GapDeviceJE55.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: functors to a category of groups.
+name = "GapDeviceJE56"
+srcDir = "tests"
+globs = ["GapDeviceJE56.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: the values of augmented simplicial objects.
+name = "GapDeviceJE57"
+srcDir = "tests"
+globs = ["GapDeviceJE57.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: acyclic complexes and quasi-isomorphisms in the homotopy category.
+name = "GapDeviceJE58"
+srcDir = "tests"
+globs = ["GapDeviceJE58.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homological algebra, batch JE: exact functors and extra degeneracies in categories of groups.
+name = "GapDeviceJE59"
+srcDir = "tests"
+globs = ["GapDeviceJE59.+"]
+
+# (end of segment A)
+# «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers

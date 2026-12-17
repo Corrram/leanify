@@ -30,24 +30,24 @@ macro "je_m" : tactic => `(tactic| (
 
 /- modhtp -/
 theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; intro C _ _ _ _ X hX Y hY f g h; have := hX; have := hY; exact HomotopicalAlgebra.leftHomotopyRel_iff_rightHomotopyRel⟩
+  unfold claim0; intro C _ _ X hX Y hY f g h; have := hX; have := hY; exact HomotopicalAlgebra.leftHomotopyRel_iff_rightHomotopyRel⟩
 /- modltrans -/
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro C _ _ _ _ X hX Y hY f g h; have := hX; have := hY; exact fun ⟨a, b⟩ => a.trans b⟩
+  unfold claim1; intro C _ _ X hX Y hY f g h; have := hX; have := hY; exact fun ⟨a, b⟩ => a.trans b⟩
 /- modrtrans -/
 theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; intro C _ _ _ _ X hX Y hY f g h; have := hX; have := hY; exact fun ⟨a, b⟩ => a.trans b⟩
+  unfold claim2; intro C _ _ X hX Y hY f g h; have := hX; have := hY; exact fun ⟨a, b⟩ => a.trans b⟩
 /- modres -/
 theorem proof3 : obligation3 := ⟨by unfold meaningful3; je_m, by
-  unfold claim3; intro C _ _ _ _ X hX; rw [dite_eq_left hX]; exact (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, hX⟩).2.2⟩
+  unfold claim3; intro C _ _ X hX; rw [dite_eq_left hX]; exact (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, hX⟩).2.2⟩
 /- modresc -/
 theorem proof4 : obligation4 := ⟨by unfold meaningful4; je_m, by
-  unfold claim4; intro C _ _ _ _ X hX; rw [dite_eq_left hX]; exact (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, hX⟩).2.1⟩
+  unfold claim4; intro C _ _ X hX; rw [dite_eq_left hX]; exact (HomotopicalAlgebra.CofibrantObject.bifibrantResolutionObj ⟨X, hX⟩).2.1⟩
 /- modincl -/
 theorem proof5 : obligation5 := ⟨by unfold meaningful5; je_m, by
-  unfold claim5; intro C _ _ _ _ X hX; rw [dite_eq_left hX]; infer_instance⟩
+  unfold claim5; intro C _ _ X hX; rw [dite_eq_left hX]; infer_instance⟩
 /- modwe -/
 theorem proof6 : obligation6 := ⟨by unfold meaningful6; je_m, by
-  unfold claim6; intro C _ _ _ _ X hX; rw [dite_eq_left hX]; infer_instance⟩
+  unfold claim6; intro C _ _ X hX; rw [dite_eq_left hX]; infer_instance⟩
 
 end GapDeviceJE13.Proofs

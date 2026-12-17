@@ -661,6 +661,13 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JE: end (checkpoint 3)
+# JE, checkpoint 4: simplicial subsets with their skeleta, edges, extension classes, cochains of the Hom complex, double complexes,
+# the homotopy category of cochain complexes, and functors between categories with classes of morphisms
+READABLE |= {"SSet.Subcomplex", "SSet.S", "SSet.N", "SSet.Edge", "CategoryTheory.Abelian.Ext", "CochainComplex.HomComplex.Cochain",
+             "CochainComplex.HomComplex.Cocycle", "HomologicalComplex₂", "HomotopyCategory"}
+# (a functor that carries one class of morphisms into the other: `$F$ is compatible with $W$ and $V$`)
+DEVICES["arrow"] = (DEVICES.get("arrow", "") + " CategoryTheory.LocalizerMorphism").strip()
+# JE: end (checkpoint 4)
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

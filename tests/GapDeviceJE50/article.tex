@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): cochains between cochain complexes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: cochains between cochain complexes}
+
+\begin{lemma}\label{ccdd}
+Let $C$ be a preadditive category. Let $K$, $L$, $M$ and $N$ be cochain complexes in $C$. Let $m$, $n$ and $k$ be integers. Let $z$ be a cochain in $C$ from $K$ to $L$ of degree $m$. Let $w$ be a cochain in $C$ from $L$ to $M$ of degree $n$. Let $t$ be a cochain in $C$ from $M$ to $N$ of degree $k$. Let $u$ and $v$ be cochains in $C$. Then the differential of $z$ is a cocycle in $C$. If $u$ is a coboundary in $C$, then $u$ is a cocycle in $C$. If $u$ is the composite of $z$ and then $w$ and $v$ is the composite of $w$ and then $t$, then the composite of $u$ and then $t$ is equal to the composite of $z$ and then $v$. If $z$ is a cocycle in $C$ and $w$ is a cocycle in $C$, then the composite of $z$ and then $w$ is a cocycle in $C$.
+\end{lemma}
+
+\begin{lemma}\label{ccof}
+Let $C$ be a preadditive category. Let $K$ and $L$ be cochain complexes in $C$. Let $f,g\colon K\to L$ be morphisms. Let $z$ be a cochain in $C$ from $K$ to $L$ of degree $0$. Let $w$ be a cochain in $C$ from $K$ to $L$ of degree $0$. Then the cochain of $f$ is a cocycle in $C$. If $z$ is the cochain of $f$ and $w$ is the cochain of $g$, then $f$ is homotopic to $g$ if and only if $z-w$ is a coboundary in $C$. If $z$ is a cocycle in $C$, then there is a morphism $h\colon K\to L$ such that $z$ is the cochain of $h$.
+\end{lemma}
+
+\end{document}

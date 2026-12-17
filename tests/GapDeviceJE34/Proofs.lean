@@ -68,41 +68,38 @@ theorem je_square {C : Type*} [Category* C] {K L M N A B D E : C} {i : K ⟶ M} 
 
 /- cyweq -/
 theorem proof0 : obligation0 := ⟨True.intro, by
-  unfold claim0; rintro C _ _ _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v; exact inferInstanceAs (HomotopicalAlgebra.WeakEquivalence P.i₀)⟩
+  unfold claim0; rintro C _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v; exact inferInstanceAs (HomotopicalAlgebra.WeakEquivalence P.i₀)⟩
 /- cyproj -/
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; rintro C _ _ _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hu, hv⟩; exact je_idcomp hu hv P.i₁_π⟩
+  unfold claim1; rintro C _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hu, hv⟩; exact je_idcomp hu hv P.i₁_π⟩
 /- cygoodcof -/
 theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; rintro C _ _ _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP⟩; have := hA; have := hP; exact inferInstanceAs (HomotopicalAlgebra.Cofibration P.i₀)⟩
+  unfold claim2; rintro C _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP⟩; have := hA; have := hP; exact inferInstanceAs (HomotopicalAlgebra.Cofibration P.i₀)⟩
 /- cygoodI -/
 theorem proof3 : obligation3 := ⟨True.intro, by
-  unfold claim3; rintro C _ _ _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP⟩; have := hA; have := hP; exact inferInstanceAs (HomotopicalAlgebra.IsCofibrant P.I)⟩
+  unfold claim3; rintro C _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP⟩; have := hA; have := hP; exact inferInstanceAs (HomotopicalAlgebra.IsCofibrant P.I)⟩
 /- cyverygoodfib -/
 theorem proof4 : obligation4 := ⟨True.intro, by
-  unfold claim4; rintro C _ _ _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP⟩; have := hA; have := hP; exact inferInstanceAs (HomotopicalAlgebra.IsFibrant P.I)⟩
+  unfold claim4; rintro C _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP⟩; have := hA; have := hP; exact inferInstanceAs (HomotopicalAlgebra.IsFibrant P.I)⟩
 /- cysymm -/
 theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; rintro C _ _ _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v hP; have := hP; exact inferInstanceAs P.symm.IsGood⟩
+  unfold claim5; rintro C _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v hP; have := hP; exact inferInstanceAs P.symm.IsGood⟩
 /- cytrans -/
-theorem proof6 : obligation6 := ⟨by unfold meaningful6; rintro C _ _ _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP, hg⟩; cases hQ; exact ⟨rfl, hA, hg⟩, by
-  unfold claim6; rintro C _ _ _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP, hg⟩; cases hQ; have hA : HomotopicalAlgebra.IsCofibrant _ := hA; have hP : P.IsGood := hP; have hg : Q.IsGood := hg
+theorem proof6 : obligation6 := ⟨by unfold meaningful6; rintro C _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP, hg⟩; cases hQ; exact ⟨rfl, hA, hg⟩, by
+  unfold claim6; rintro C _ _ A ⟨_, P⟩ rfl ⟨_, Q⟩ hQ X u v ⟨hA, hP, hg⟩; cases hQ; have hA : HomotopicalAlgebra.IsCofibrant _ := hA; have hP : P.IsGood := hP; have hg : Q.IsGood := hg
   have key : ∀ R : JECylinderOf C, R = ⟨_, P.trans Q⟩ → R.2.IsGood := by rintro _ rfl; exact inferInstanceAs (P.trans Q).IsGood
   exact key _ (dite_eq_left ⟨rfl, hA, hg⟩)⟩
-/- lhrefl -/
-theorem proof7 : obligation7 := ⟨True.intro, by
-  unfold claim7; rintro C _ _ _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ; refine ⟨rfl, rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; exact ⟨.refl P f⟩⟩
 /- lhsymm -/
-theorem proof8 : obligation8 := ⟨True.intro, by
-  unfold claim8; rintro C _ _ _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ ⟨h1, _, _, _, H⟩; cases h1; refine ⟨rfl, rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H ⊢; exact H.map (·.symm)⟩
+theorem proof7 : obligation7 := ⟨True.intro, by
+  unfold claim7; rintro C _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ ⟨h1, _, _, _, H⟩; cases h1; refine ⟨rfl, rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H ⊢; exact H.map (·.symm)⟩
 /- lhpost -/
-theorem proof9 : obligation9 := ⟨True.intro, by
-  unfold claim9; rintro C _ _ _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ ⟨_, _, _, H⟩; refine ⟨rfl, rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H ⊢; exact H.map (·.postcomp h)⟩
+theorem proof8 : obligation8 := ⟨True.intro, by
+  unfold claim8; rintro C _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ ⟨_, _, _, H⟩; refine ⟨rfl, rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H ⊢; exact H.map (·.postcomp h)⟩
 /- lhweq -/
-theorem proof10 : obligation10 := ⟨True.intro, by
-  unfold claim10; rintro C _ _ _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ ⟨⟨_, _, _, H⟩, hf⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H; obtain ⟨H⟩ := H; exact H.weakEquivalence_iff.1 hf⟩
+theorem proof9 : obligation9 := ⟨True.intro, by
+  unfold claim9; rintro C _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ ⟨⟨_, _, _, H⟩, hf⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id] at H; obtain ⟨H⟩ := H; exact H.weakEquivalence_iff.1 hf⟩
 /- lhany -/
-theorem proof11 : obligation11 := ⟨True.intro, by
-  unfold claim11; rintro C _ _ _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ ⟨hX, hY, hP, H⟩; have := hX; have := hY; have := hP; refine ⟨rfl, rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; exact ⟨H.leftHomotopy P⟩⟩
+theorem proof10 : obligation10 := ⟨True.intro, by
+  unfold claim10; rintro C _ _ X Y Z f g e h ⟨_, P⟩ rfl ⟨_, Q⟩ hQ ⟨hX, hY, hP, H⟩; have := hX; have := hY; have := hP; refine ⟨rfl, rfl, rfl, ?_⟩; simp only [eqToHom_refl, Category.id_comp, Category.comp_id]; exact ⟨H.leftHomotopy P⟩⟩
 
 end GapDeviceJE34.Proofs

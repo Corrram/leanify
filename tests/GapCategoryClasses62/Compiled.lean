@@ -18,4 +18,4 @@ set_option maxHeartbeats 0
 def GapCategoryClasses62.vocabulary : Leanify.Vocab :=
   Leanify.Fields.select ["types"]
 
-#leanify_article GapCategoryClasses62 "article.tex" "fnv1a64:35d0c4e0cb3ee9c6" with GapCategoryClasses62.vocabulary
+#leanify_article GapCategoryClasses62 "article.tex" "fnv1a64:dd34c4cf43b85990" with GapCategoryClasses62.vocabulary

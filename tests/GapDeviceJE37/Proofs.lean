@@ -69,31 +69,25 @@ theorem je_square {C : Type*} [Category* C] {K L M N A B D E : C} {i : K ⟶ M} 
 /- scexact -/
 theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0; intro C _ _ S X Y Z f g; exact ShortComplex.exact_iff_isZero_homology S⟩
-/- scmono -/
-theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro C _ _ S X Y Z f g h; exact h.mono_f⟩
-/- scepi -/
-theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; intro C _ _ S X Y Z f g h; exact h.epi_g⟩
+/- scshort -/
+theorem proof1 : obligation1 := ⟨by unfold meaningful1; intro C _ _ S X Y Z f g h; exact ⟨rfl, by simpa using h⟩, by
+  unfold claim1; intro C _ _ S X Y Z f g; rintro ⟨w, hS, h1, h2, h⟩; rw [dite_eq_left (⟨rfl, by simpa using w⟩ : JECompositeZeroOf f g)] at hS
+  subst hS; exact { exact := h, mono_f := by simpa using h1, epi_g := by simpa using h2 }⟩
 /- scmk -/
-theorem proof3 : obligation3 := ⟨by unfold meaningful3; intro C _ _ S X Y Z f g h; exact ⟨rfl, by simpa using h⟩, by
-  unfold claim3; intro C _ _ S X Y Z f g; rintro ⟨w, hS, w2, h⟩; rw [dite_eq_left (⟨rfl, by simpa using w⟩ : JECompositeZeroOf f g)] at hS
+theorem proof2 : obligation2 := ⟨by unfold meaningful2; intro C _ _ S X Y Z f g h; exact ⟨rfl, by simpa using h⟩, by
+  unfold claim2; intro C _ _ S X Y Z f g; rintro ⟨w, hS, w2, h⟩; rw [dite_eq_left (⟨rfl, by simpa using w⟩ : JECompositeZeroOf f g)] at hS
   subst hS; simpa using h⟩
-/- scmkobj -/
-theorem proof4 : obligation4 := ⟨by unfold meaningful4; intro C _ _ S X Y Z f g h; exact ⟨rfl, by simpa using h⟩, by
-  unfold claim4; intro C _ _ S X Y Z f g; rintro ⟨w, hS⟩; rw [dite_eq_left (⟨rfl, by simpa using w⟩ : JECompositeZeroOf f g)] at hS
-  subst hS; rfl⟩
 /- schomiso -/
-theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; intro C _ _ S T f h; exact inferInstanceAs (IsIso ((ShortComplex.homologyFunctor C).map f))⟩
+theorem proof3 : obligation3 := ⟨True.intro, by
+  unfold claim3; intro C _ _ S T f h; exact inferInstanceAs (IsIso ((ShortComplex.homologyFunctor C).map f))⟩
 /- scexiso -/
-theorem proof6 : obligation6 := ⟨True.intro, by
-  unfold claim6; rintro C _ _ S T f ⟨h, hS⟩; exact ShortComplex.exact_of_iso (asIso f) hS⟩
+theorem proof4 : obligation4 := ⟨True.intro, by
+  unfold claim4; rintro C _ _ S T f ⟨h, hS⟩; exact ShortComplex.exact_of_iso (asIso f) hS⟩
 /- scquasi -/
-theorem proof7 : obligation7 := ⟨True.intro, by
-  unfold claim7; intro C _ _ S T f h1 h2 h3; exact ShortComplex.quasiIso_of_epi_of_isIso_of_mono f |>.isIso⟩
+theorem proof5 : obligation5 := ⟨True.intro, by
+  unfold claim5; intro C _ _ S T f h1 h2 h3; exact ShortComplex.quasiIso_of_epi_of_isIso_of_mono f |>.isIso⟩
 /- sccomplex -/
-theorem proof8 : obligation8 := ⟨by unfold meaningful8; je_m, by
-  unfold claim8; intro n hn C _ _ K; exact Iff.rfl⟩
+theorem proof6 : obligation6 := ⟨by unfold meaningful6; je_m, by
+  unfold claim6; intro n hn C _ _ K; exact Iff.rfl⟩
 
 end GapDeviceJE37.Proofs

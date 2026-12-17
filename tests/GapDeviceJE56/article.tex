@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): functors to a category of groups.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: functors to a category of groups}
+
+\begin{lemma}\label{nctri1}
+Let $C$ be a pretriangulated preadditive category with zero object. Let $F$ be a functor from $C$ to the category of abelian groups. Suppose that $F$ is homological. Let $T$ be a triangle in $C$. Suppose that $T$ is distinguished. Let $X,Y,Z,W\in C$. Let $f\colon X\to Y$, $g\colon Y\to Z$ and $h\colon Z\to W$ be morphisms. Suppose that $g$ is the second morphism of $T$. If $f$ is the first morphism of $T$, then $F(f)$ is exact before $F(g)$. If $h$ is the third morphism of $T$, then $F(g)$ is exact before $F(h)$.
+\end{lemma}
+
+\begin{lemma}\label{ncext}
+Let $C$ be an abelian category. Let $F$ be a functor from $C$ to the category of abelian groups. Suppose that $F$ is exact between abelian categories. Let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism. Let $a$ and $c$ be extension classes in $C$. If $c$ is the extension class of $f$, then the image of $c$ under $F$ is equal to the extension class of $F(f)$. If $a$ is trivial, then the image of $a$ under $F$ is trivial.
+\end{lemma}
+
+\end{document}

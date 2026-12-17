@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): the Yoneda product of extension classes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: the Yoneda product of extension classes}
+
+\begin{lemma}\label{exdeg}
+Let $C$ be an abelian category. Let $X,Y,Z,W\in C$. Let $m$ and $n$ be nonnegative integers. Let $a$ be an extension class in $C$ of $X$ by $Y$ of degree $m$. Let $b$ be an extension class in $C$ of $Y$ by $Z$ of degree $n$. Let $c$ be an extension class in $C$ of $Z$ by $W$. Let $u$ and $v$ be extension classes in $C$. If $u$ is the yoneda product of $a$ and $b$, then $u$ is of degree $m+n$. If $u$ is the yoneda product of $a$ and $b$ and $v$ is the yoneda product of $b$ and $c$, then the yoneda product of $u$ and $c$ is equal to the yoneda product of $a$ and $v$.
+\end{lemma}
+
+\begin{lemma}\label{exmk}
+Let $C$ be an abelian category. Let $X,Y,Z\in C$. Let $n$ be a nonnegative integer. Let $a$ be an extension class in $C$ of $X$ by $Y$ of degree $n$. Let $b$ be an extension class in $C$ of $X$ by $Y$ of degree $n$. Let $c$, $u$ and $v$ be extension classes in $C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. If $u$ is the extension class of $f$ and $v$ is the extension class of $g$, then the yoneda product of $u$ and $v$ is equal to the extension class of $g\circ f$. Moreover, $a+b=b+a$. Moreover, $a+(-a)$ is trivial. If $c$ is the extension class of $g$ and $u$ is the yoneda product of $a$ and $c$ and $v$ is the yoneda product of $b$ and $c$, then the yoneda product of $a+b$ and $c$ is equal to $u+v$. If $X$ is a projective object and $n\ge1$, then $a$ is trivial. If $Y$ is an injective object and $n\ge1$, then $a$ is trivial.
+\end{lemma}
+
+\end{document}

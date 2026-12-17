@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Homological algebra and simplicial sets (agent JE, checkpoint 4): the values of augmented simplicial objects.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homological algebra, batch JE: the values of augmented simplicial objects}
+
+\begin{lemma}\label{avcon}
+Let $C$ be a category. Let $X$ be an augmented simplicial object in $C$. Let $Y$ be an augmented cosimplicial object in $C$. Let $S$ be a simplicial object in $C$. Let $A,B\in C$. Let $f\colon A\to B$ be a morphism. Let $n$ be a nonnegative integer. If $X$ is the constant augmented simplicial object at $A$, then the augmentation object of $X$ is equal to $A$. If $X$ is the constant augmented simplicial object at $A$, then the augmentation of $X$ in degree $n$ is equal to $\mathrm{id}_A$. If $f$ admits a cech nerve and $X$ is the augmented cech nerve of $f$, then the augmentation object of $X$ is equal to $B$. If $f$ admits a cech nerve and $X$ is the augmented cech nerve of $f$, then the underlying simplicial object of $X$ is equal to the cech nerve of $f$. If $Y$ is the constant augmented cosimplicial object at $A$, then the augmentation of $Y$ in degree $n$ is equal to $\mathrm{id}_A$.
+\end{lemma}
+
+\end{document}
