@@ -1,20 +1,20 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.15.0 for the article with pin `fnv1a64:cd33f6da9a429706`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.15.0 for the article with pin `fnv1a64:a5c2234d6f057d59`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
 - **Claims:** 3 read from the article: 0 derived in the text from the claims they cite, 3 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 13 of 13 are read. Of the 12 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 12 of 12 are read. Of the 11 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
 | Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
 |---|---|---|---|---|---|---|
 | lemma `syvalue` | 17 | 4 of 4 | 1 | 1 companion proof | no proof |  |
-| lemma `syadd` | 21 | 4 of 4 | 1 | 1 companion proof | no proof |  |
+| lemma `syadd` | 21 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `syconst` | 25 | 4 of 4 | 1 | 1 companion proof | no proof |  |
 
 ## Claims in the running text

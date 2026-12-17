@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): Systems of simple roots.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Systems of simple roots}
+
+Throughout, let $K$ be a field and let $V$ be a vector space over $K$. Let $\Phi$ be a root system in $V$. Let $\Delta$ be a system of simple roots of $\Phi$.
+
+\begin{lemma}\label{rbsimple}
+Let $\alpha\in\Delta$. Then the height of $\alpha$ with respect to the system $\Delta$ of simple roots of $\Phi$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{rbadd}
+Let $\alpha,\beta\in\Phi$ with $\alpha+\beta\in\Phi$. Let $a$ be the height of $\alpha$ with respect to the system $\Delta$ of simple roots of $\Phi$, let $b$ be the height of $\beta$ with respect to the system $\Delta$ of simple roots of $\Phi$ and let $c$ be the height of $\alpha+\beta$ with respect to the system $\Delta$ of simple roots of $\Phi$. Then $c=a+b$.
+\end{lemma}
+
+\begin{lemma}\label{rbpos}
+Let $\alpha\in\Phi$. Then $\alpha$ is positive with respect to the system $\Delta$ of simple roots of $\Phi$ or $-\alpha$ is positive with respect to the system $\Delta$ of simple roots of $\Phi$.
+\end{lemma}
+
+\begin{lemma}\label{rbcartan}
+Suppose that $\Phi$ is crystallographic. Let $\alpha,\beta\in\Delta$ with $\alpha\ne\beta$ and let $s$ be the reflection in the root $\alpha$ of $\Phi$. Then $s(\beta)\in\{\beta,\beta+\alpha,\beta+2\alpha,\beta+3\alpha\}$.
+\end{lemma}
+
+\end{document}

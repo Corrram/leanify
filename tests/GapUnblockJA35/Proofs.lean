@@ -16,11 +16,9 @@ theorem proof0 : obligation0 := ⟨by
 theorem proof1 : obligation1 := ⟨by
   unfold meaningful1; intro R _ _ y z s t a ha b hb p; exact ⟨ha, fun _ => ⟨⟨ha, fun _ => hb⟩, fun _ => ha⟩⟩, by
   unfold claim1; rintro R _ _ p q a b m - n - c rfl ⟨rfl, rfl⟩; rw [SkewPolynomial.coeff_add, SkewPolynomial.coeff_monomial, ite_eq_left rfl]⟩
-theorem proof2 : obligation2 := ⟨by
-  unfold meaningful2; intros; assumption, by
-  unfold claim2; rintro _ ⟨n, rfl⟩ R _ _ p a rfl ⟨m, hm, e⟩
-  obtain rfl : n = m := by exact_mod_cast e
-  rw [Nat.floor_natCast]; exact SkewPolynomial.mem_support_iff.1 hm⟩
+theorem proof2 : obligation2 := ⟨True.intro, by
+  unfold claim2; rintro R _ _ p a ha _ ⟨n, rfl⟩ rfl
+  exact ⟨n, SkewPolynomial.mem_support_iff.2 (by rw [Nat.floor_natCast, SkewPolynomial.coeff_monomial, ite_eq_left rfl]; exact ha), rfl⟩⟩
 theorem proof3 : obligation3 := ⟨True.intro, by
   unfold claim3; intro R _ _ p q h; exact SkewPolynomial.ext_iff.2 fun n => by simpa using h n ⟨n, rfl⟩⟩
 theorem proof4 : obligation4 := ⟨True.intro, by

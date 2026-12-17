@@ -34,7 +34,9 @@ theorem proof0 : obligation0 := ⟨by
   rw [e1, e2, Ideal.span_singleton_one, Ideal.top_mul]; ext x
   rw [Ideal.mem_span_singleton_mul, ← hJ]; simp [hf]⟩
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; intro R _ _ _ c d; exact mul_comm c d⟩
+  unfold claim1; intro R _ _ _ c d _
+  obtain ⟨⟨I, hI⟩, rfl⟩ := ClassGroup.mk0_surjective c
+  rw [(ClassGroup.mk0_eq_one_iff hI).2 (IsPrincipalIdealRing.principal I), one_mul]⟩
 theorem proof2 : obligation2 := ⟨by
   unfold meaningful2; intros; rename_i z h
   refine ⟨z, rfl, ?_⟩; rintro rfl; exact h (by ext; exact Submodule.mem_bot _), by

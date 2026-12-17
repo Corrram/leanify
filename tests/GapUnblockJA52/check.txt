@@ -1,6 +1,6 @@
 tests/GapUnblockJA52/article.tex:17:177: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{JAFreeLieOf}(Y)(X),\ \forall s\in \operatorname{JAFreeLieOf}(Y)(X),\ \forall T\in \mathrm{Type},\ \operatorname{LieRing}(T)\land \operatorname{LieAlgebra}(Y)(T)\Rightarrow \forall a\in X\to T,\ \forall b\in X,\ \forall p\in X\text{ with }z=\operatorname{JAFreeLieOfGen}(b)\land s=\operatorname{JAFreeLieOfGen}(p),\ \operatorname{JAFreeLieLift}(\operatorname{JAFreeLieAdd}(z)(s))(a)=a(b)+a(p)
-tests/GapUnblockJA52/article.tex:21:190: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{JAFreeLieOf}(Y)(X),\ \forall s\in \operatorname{JAFreeLieOf}(Y)(X),\ \forall t\in \operatorname{JAFreeLieOf}(Y)(X)\text{ with }t=\operatorname{JAFreeLieBracket}(z)(s),\ \operatorname{JAFreeLieNeg}(t)=\operatorname{JAFreeLieBracket}(s)(z)
+tests/GapUnblockJA52/article.tex:21:362: info: claim 1: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \forall z\in \operatorname{JAFreeLieOf}(Y)(X),\ \forall s\in \operatorname{JAFreeLieOf}(Y)(X),\ \forall t\in \operatorname{JAFreeLieOf}(Y)(X),\ \forall A\in \mathrm{Type},\ \operatorname{LieRing}(A)\land \operatorname{LieAlgebra}(Y)(A)\Rightarrow \forall b\in X\to A,\ \forall p\in A\text{ with }p=\operatorname{JAFreeLieLift}(z)(b),\ \forall q\in A\text{ with }q=\operatorname{JAFreeLieLift}(s)(b),\ t=\operatorname{JAFreeLieBracket}(z)(s)\Rightarrow \operatorname{JAFreeLieLift}(t)(b)=[p,q]
 tests/GapUnblockJA52/article.tex: 0 definitions, 2 claims
   text: 1 compiled, 0 failed, 0 prose (of 1)
-  results: 8 compiled, 0 failed, 0 prose (of 8)
-  all: 9 compiled, 0 failed, 0 prose (of 9)
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

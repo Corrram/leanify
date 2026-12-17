@@ -16,7 +16,11 @@ theorem proof0 : obligation0 := ⟨by
   have h : ∃ φ : M →ₗ[R] A, ⇑φ = f := ⟨hl.mk' f, rfl⟩
   rw [dite_eq_left h, map_mul, SymmetricAlgebra.lift_ι_apply, SymmetricAlgebra.lift_ι_apply, congrFun h.choose_spec, congrFun h.choose_spec]⟩
 theorem proof1 : obligation1 := ⟨True.intro, by
-  unfold claim1; rintro R _ M _ _ _ _ m n ⟨rfl, rfl⟩; exact (map_add _ m n).symm⟩
+  unfold claim1; rintro R _ M _ _ _ m n ⟨rfl, h⟩
+  let := Module.compHom M ((RingHom.id R).fromOpposite mul_comm)
+  have : IsCentralScalar R M := ⟨fun r m => rfl⟩
+  have := congrArg (SymmetricAlgebra.lift (TrivSqZeroExt.inrHom R M)) h
+  rw [SymmetricAlgebra.lift_ι_apply, SymmetricAlgebra.lift_ι_apply] at this; exact TrivSqZeroExt.inr_injective this⟩
 theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2; rintro R _ M _ _ _ y m rfl
   rw [map_mul]; exact (congrArg (· * _) (SymmetricAlgebra.algebraMapInv_ι m)).trans (zero_mul _)⟩

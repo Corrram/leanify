@@ -2175,3 +2175,31 @@ What reads now: `docs/writing.md`, `tests/ConcreteCategories`, `tests/NamedCateg
 - `$\mathrm{StructuredArrow}(X,F)^{\mathrm{op}}$`, and `\mathrm{Comma}(F,G)` of functors to a named category, are refused.
 - `\mathrm{Rep}_K(G)` and `\mathrm{Act}(G,C)` are in `Type 1` and are built from a group and a field (a category): they need a named category with two
   arguments (`Elab.categoryName` has one letter). The reading of the arguments is there (`Elab.builtArgs`).
+
+
+# Integration 8: checkpoint 4 of JA (reader 0.15.0)
+
+Reader (JA; R12 of its designs, and what it met while writing the articles; its `designs.md` has more):
+- A family of objects of a sort: `Let $(x_i)_{i\in I}$ be a summable family of Hahn series over $R$.` A noun binds one object of a sort, and `family of` is read as `set of`.
+- The condition that makes a phrase meaningful is not found in a later `Suppose`: `Let $p,q\in S$. Let $c$ be the incenter of the simplex with vertex set $S$. Suppose that $p\ne q$.` Give it where you bind
+  (`let $p,q\in S$ with $p\ne q$`).
+- A phrase of a field cannot contain a formula that names no object of the article: `root system of type $G_2$`.
+- One phrase after two subjects (tried at the integration, refused): `Then $\alpha$ or $-\alpha$ is positive with respect to the system $\Delta$ of simple roots of $\Phi$.` (`type mismatch`), `Then either $\alpha$ or $-\alpha$ is …`.
+- One phrase for several objects (refused): `Let $a$, $b$ and $c$ be the heights of $\alpha$, $\beta$ and $\alpha+\beta$ with respect to ….` So `tests/GapUnblockJA58` says the whole phrase three times.
+- `Let $(A_n)$ be a nonnegative grading of $R$.` does not define the letter `$A$` (`A is not defined`); `tests/GapUnblockJA64` writes `Let $(A_n)$ be a sequence of subsets of $R$. Suppose that $A$ is a nonnegative grading of $R$.`
+- `Suppose that $\chi(a)\notin\{0,1\}$ for some integer $a$.` with complex values is a type mismatch.
+
+Decisions of JA that were not taken over (the rows stay undecided):
+- skip of `LieDerivation.ad`: `every derivation of $L$ is inner` is a theorem that articles state (Mathlib `LieDerivation.IsKilling.range_ad_eq_top`), and no phrase says `inner derivation`.
+- skip of `Orientation.map`: an article says that a linear map preserves the orientation, and that this holds exactly where the determinant is positive (Mathlib `Orientation.map_eq_iff_det_pos`).
+- stuck of `LieModule.Weight.IsNonZero`, `IsZero`, `toLinear`, `LieModule.chainTopCoeff`, `chainBotCoeff`, `chainTop`: the note says that a weight is a form on a subalgebra of the article. Here it is a function on the nilpotent Lie algebra `L` itself, a type that a
+  sentence binds. (For `LieSubalgebra.root` and `LieAlgebra.IsKilling.…` the note is right.)
+- stuck of `ContRepresentation.restrict`, `invariants`, `coind₁`: the note says `an object of a category`. `ContRepresentation` is a homomorphism of a group into the continuous linear maps, no category is in it.
+- stuck of 16 rows of `Algebra.Generators`, `Algebra.Presentation`, `Algebra.PreSubmersivePresentation`, `Algebra.SubmersivePresentation`: the note says that the types of the variables and relations are inside. They are parameters there: generators are a
+  family `I → S` with a section, a presentation has a family of polynomials too. For `Algebra.Extension` and `Module.Relations` the note is right.
+- done of `Orientation.volumeForm`: JA's area form is the one of a plane, Mathlib's has `n` vectors of an oriented space of dimension `n`. Now stuck.
+- Doubtful, kept as stuck: `RootPairing.CorootForm`, `coreflection`, `corootSpan` (the note says that the dual space is no type of the article, but the coroots and the dual root system are read as linear forms on `V`).
+
+Wording that is stiff: `the height of $\alpha$ with respect to the system $\Delta$ of simple roots of $\Phi$` (an author writes `the height of $\alpha$` once `$\Delta$` is fixed), `the element obtained from the dual number $x$ by substituting $e$ for the dual unit`,
+`the conductor of the Dirichlet character $\chi$ modulo $N$` (`the conductor of $\chi$`), `Suppose that $f$ is compatible with the divided powers $\gamma$ on $I$ and $\delta$ on $J$`. A phrase has to repeat every object that its meaning needs: the reader could
+take them from the sentence that binds the letter.

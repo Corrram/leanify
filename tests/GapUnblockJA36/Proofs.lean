@@ -30,21 +30,5 @@ theorem proof3 : obligation3 := ⟨by
   have key : ∀ k : ℕ, k = 2 → LinearRecurrence.IsSolution (⟨k, fun i => c (i : ℕ)⟩ : LinearRecurrence K) (fun m => u (m : ℝ)) → u 2 = c 0 * u 0 + c 1 * u 1 := by
     rintro _ rfl h; have := h 0; simpa [Fin.sum_univ_two] using this
   exact key _ (Nat.floor_ofNat 2) h⟩
-theorem proof4 : obligation4 := ⟨True.intro, by
-  unfold claim4; rintro _ - _ - _ - _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ ⟨D, X, Y, h, rfl, rfl, rfl, hf⟩ ⟨e, ha⟩
-  exact_mod_cast hf.x_le_x (a := Pell.Solution₁.mk a b (by exact_mod_cast e)) (by exact_mod_cast ha)⟩
-theorem proof5 : obligation5 := ⟨True.intro, by
-  unfold claim5; rintro _ - _ - _ - _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ ⟨D, X, Y, h, rfl, rfl, rfl, hf⟩ ⟨⟨e, ha⟩, hb⟩
-  exact_mod_cast hf.y_le_y (a := Pell.Solution₁.mk a b (by exact_mod_cast e)) (by exact_mod_cast ha) (by exact_mod_cast hb)⟩
-theorem proof6 : obligation6 := ⟨True.intro, by
-  unfold claim6; rintro _ - _ - _ - ⟨D, X, Y, h, rfl, rfl, rfl, hf⟩; exact_mod_cast hf.d_pos⟩
-theorem proof7 : obligation7 := ⟨True.intro, by
-  unfold claim7; rintro _ - _ - ⟨D, X, Y, h, hD, rfl, rfl, hf⟩
-  obtain rfl : D = 2 := by exact_mod_cast hD
-  have h1 : 1 < X := hf.1
-  have h3 : X ≤ 3 := hf.x_le_x (a := Pell.Solution₁.mk 3 2 (by norm_num)) (by show (1 : ℤ) < 3; norm_num)
-  have h2 : X ≠ 2 := by rintro rfl; omega
-  have : X = 3 := by omega
-  exact_mod_cast this⟩
 
 end GapUnblockJA36.Proofs

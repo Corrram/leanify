@@ -27,10 +27,16 @@ theorem proof0 : obligation0 := ⟨by
   rw [Nat.floor_one, h1]; exact GenContFract.IntFractPair.nth_stream_fr_nonneg_lt_one h1⟩
 theorem proof1 : obligation1 := ⟨by
   unfold meaningful1; intros; exact ⟨⟨0, by norm_num⟩, by simp [GenContFract.IntFractPair.stream]⟩, by
-  unfold claim1; rintro K _ _ _ _ x r rfl
-  rw [Nat.floor_zero]; exact ⟨Int.fract_nonneg x, Int.fract_lt_one x⟩⟩
+  unfold claim1; rintro K _ _ _ _ x r h0 rfl
+  rw [Nat.floor_zero]; exact Int.fract_eq_self.2 ⟨h0.1, h0.2⟩⟩
 theorem proof2 : obligation2 := ⟨True.intro, by
-  unfold claim2; rintro _ _ ⟨⟨z, rfl⟩, w, rfl⟩; exact ⟨z * w, map_mul _ z w⟩⟩
+  unfold claim2; rintro _ _ ⟨z, rfl⟩ ⟨w, rfl⟩ h
+  have h1 : z * w = 1 := GaussianInt.toComplex_injective (by simpa using h)
+  have h2 : z.norm = 1 := by
+    have := congrArg Zsqrtd.norm h1; rw [Zsqrtd.norm_mul, Zsqrtd.norm_one] at this
+    exact Int.eq_one_of_mul_eq_one_right (GaussianInt.norm_nonneg z) this
+  have h3 : ‖GaussianInt.toComplex z‖ ^ 2 = 1 := by rw [← Complex.normSq_eq_norm_sq, ← GaussianInt.intCast_real_norm, h2]; simp
+  exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 h3⟩
 theorem proof3 : obligation3 := ⟨True.intro, by
   unfold claim3; rintro _ ⟨⟨z, rfl⟩, h⟩
   have h1 : ((z.norm : ℤ) : ℝ) < 1 := by

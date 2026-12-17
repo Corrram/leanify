@@ -633,6 +633,23 @@ import Mathlib.Analysis.Convex.GaugeRescale
 import Mathlib.Analysis.Normed.Algebra.Exponential
 -- (the imports of segment F are written above this line; nothing else is written here)
 -- «SegA: imports» (after this line)
+import Mathlib.LinearAlgebra.RootSystem.Base
+import Mathlib.LinearAlgebra.RootSystem.WeylGroup
+import Mathlib.LinearAlgebra.RootSystem.CartanMatrix
+import Mathlib.LinearAlgebra.RootSystem.Finite.CanonicalBilinear
+import Mathlib.LinearAlgebra.RootSystem.Reduced
+import Mathlib.LinearAlgebra.RootSystem.Irreducible
+import Mathlib.GroupTheory.Coxeter.Inversion
+import Mathlib.Geometry.Euclidean.Incenter
+import Mathlib.Geometry.Euclidean.NinePointCircle
+import Mathlib.Geometry.Euclidean.Altitude
+import Mathlib.Geometry.Euclidean.SignedDist
+import Mathlib.Analysis.Normed.Affine.Simplex
+import Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation
+import Mathlib.Analysis.InnerProductSpace.TwoDim
+import Mathlib.RingTheory.GradedAlgebra.Homogeneous.Maps
+import Mathlib.RingTheory.DividedPowers.DPMorphism
+import Mathlib.RingTheory.DividedPowers.SubDPIdeal
 import Mathlib.RingTheory.RingHomProperties
 import Mathlib.RingTheory.LocalProperties.Basic
 import Mathlib.RingTheory.RingHom.Locally
@@ -15357,6 +15374,174 @@ abbrev JAIsTriangleOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ
   AffineIndependent ℝ ![a, b, c]
 open Classical in noncomputable abbrev JAOrthocenterOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (a : α) (b : α) (c : α) : α :=
   if h : AffineIndependent ℝ ![a, b, c] then Affine.Triangle.orthocenter (⟨![a, b, c], h⟩ : Affine.Triangle ℝ α) else 0
+/-! ## Batch JA, checkpoint 4: root systems as subsets of a vector space, Coxeter generators, simplices, rotations of an oriented
+plane, Dirichlet characters, homogeneous ideals -/
+/-- JA: the root pairing `P` is indexed by the set `S` itself, with its elements as the roots, the dual space as the space of the coroots and
+evaluation as the pairing, and it is a root system: the roots span the space and the coroots its dual. -/
+def JARootPairingOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) (P : RootPairing S β α (Module.Dual β α)) : Prop :=
+  P.toLinearMap = Module.Dual.eval β α ∧ (∀ i, P.root i = i) ∧ P.IsRootSystem
+abbrev JARootSystemOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) : Prop :=
+  CharZero β ∧ S.Finite ∧ ∃ P : RootPairing S β α (Module.Dual β α), JARootPairingOf S P
+abbrev JARootInOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (a : α) (S : Set α) : Prop :=
+  JARootSystemOf (β := β) S ∧ a ∈ S
+open Classical in noncomputable abbrev JACorootOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (a : α) (S : Set α) : α → β :=
+  if h : JARootSystemOf (β := β) S ∧ a ∈ S then ⇑(h.1.2.2.choose.coroot ⟨a, h.2⟩) else 0
+open Classical in noncomputable abbrev JARootReflectionOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (a : α) (S : Set α) : α → α :=
+  if h : JARootSystemOf (β := β) S ∧ a ∈ S then ⇑(h.1.2.2.choose.reflection ⟨a, h.2⟩) else id
+open Classical in noncomputable abbrev JAWeylGroupOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) : Set (α → α) :=
+  if h : JARootSystemOf (β := β) S then {w | ∃ g ∈ h.2.2.choose.weylGroup, w = fun x ↦ g • x} else ∅
+open Classical in noncomputable abbrev JADualRootSystemOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) : Set (α → β) :=
+  if h : JARootSystemOf (β := β) S then Set.range fun i ↦ ⇑(h.2.2.choose.coroot i) else ∅
+open Classical in noncomputable abbrev JARootFormOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) : α → α → β :=
+  if h : JARootSystemOf (β := β) S then (letI := h.2.1.fintype; fun x y ↦ h.2.2.choose.RootForm x y) else fun _ _ ↦ 0
+abbrev JARootReducedOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) : Prop :=
+  ∃ h : JARootSystemOf (β := β) S, h.2.2.choose.IsReduced
+abbrev JARootCrystOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) : Prop :=
+  ∃ h : JARootSystemOf (β := β) S, h.2.2.choose.IsCrystallographic
+abbrev JARootIrreducibleOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) : Prop :=
+  ∃ h : JARootSystemOf (β := β) S, h.2.2.choose.IsIrreducible
+abbrev JARootInvariantOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) (W : Set α) : Prop :=
+  ∃ h : JARootSystemOf (β := β) S, ∃ U : Submodule β α, (U : Set α) = W ∧ U ∈ h.2.2.choose.invtRootSubmodule
+open Classical in abbrev JARootBaseOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (S : Set α) (D : Set α) : Prop :=
+  ∃ h : JARootSystemOf (β := β) S, ∃ b : h.2.2.choose.Base, (Subtype.val '' (b.support : Set S)) = D
+open Classical in abbrev JARootBaseAtOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (a : α) (D : Set α) (S : Set α) : Prop :=
+  ∃ h : JARootSystemOf (β := β) S, ∃ b : h.2.2.choose.Base, (Subtype.val '' (b.support : Set S)) = D ∧ a ∈ S
+open Classical in noncomputable abbrev JARootHeightOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (a : α) (D : Set α) (S : Set α) : ℝ :=
+  if h : ∃ h : JARootSystemOf (β := β) S, ∃ b : h.2.2.choose.Base, (Subtype.val '' (b.support : Set S)) = D ∧ a ∈ S then (haveI := h.choose.1; (h.choose_spec.choose.height ⟨a, h.choose_spec.choose_spec.2⟩ : ℝ)) else 0
+open Classical in abbrev JARootPosOf {α β : Type} [AddCommGroup α] [Field β] [Module β α] (D : Set α) (S : Set α) (a : α) : Prop :=
+  ∃ (h : JARootSystemOf (β := β) S) (b : h.2.2.choose.Base), (Subtype.val '' (b.support : Set S)) = D ∧ ∃ i : S, (i : α) = a ∧ (haveI := h.1; b.IsPos i)
+abbrev JACoxeterGeneratorsOf {α : Type} [Group α] (S : Set α) : Prop :=
+  ∃ (M : CoxeterMatrix S) (cs : CoxeterSystem M α), ∀ s : S, cs.simple s = s
+open Classical in noncomputable abbrev JACoxeterLengthOf {α : Type} [Group α] (w : α) (S : Set α) : ℝ :=
+  if h : JACoxeterGeneratorsOf S then (h.choose_spec.choose.length w : ℝ) else 0
+abbrev JAConjugateToOf {α : Type} [Group α] (S : Set α) (t : α) : Prop :=
+  ∃ s ∈ S, IsConj s t
+abbrev JACoxeterReducedOf {α : Type} [Group α] (S : Set α) (w : List α) : Prop :=
+  ∃ h : JACoxeterGeneratorsOf S, ∃ l : List S, l.map Subtype.val = w ∧ h.choose_spec.choose.IsReduced l
+abbrev JAListProductOf {α : Type} [Group α] (x : α) (w : List α) : Prop :=
+  w.prod = x
+noncomputable abbrev JAListProdOf {α : Type} [Monoid α] (w : List α) : α :=
+  w.prod
+abbrev JACoxeterWordOf {α : Type} [Group α] (w : List α) (S : Set α) : Prop :=
+  JACoxeterGeneratorsOf S ∧ ∃ l : List S, l.map Subtype.val = w
+open Classical in noncomputable abbrev JACoxeterLeftInvOf {α : Type} [Group α] (w : List α) (S : Set α) : List α :=
+  if h : JACoxeterGeneratorsOf S ∧ ∃ l : List S, l.map Subtype.val = w then h.1.choose_spec.choose.leftInvSeq h.2.choose else []
+open Classical in noncomputable abbrev JACoxeterRightInvOf {α : Type} [Group α] (w : List α) (S : Set α) : List α :=
+  if h : JACoxeterGeneratorsOf S ∧ ∃ l : List S, l.map Subtype.val = w then h.1.choose_spec.choose.rightInvSeq h.2.choose else []
+abbrev JAAffIndepSetOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Prop :=
+  AffineIndependent ℝ ((↑) : S → α)
+abbrev JASimplexOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Prop :=
+  ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n)), Set.range s.points = S
+abbrev JASimplexOneOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Prop :=
+  ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)), Set.range s.points = S
+abbrev JASimplexTwoOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Prop :=
+  ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 2)), Set.range s.points = S
+abbrev JASimplexVertexOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (p : α) (S : Set α) : Prop :=
+  ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n)) (i : Fin (n + 1)), Set.range s.points = S ∧ s.points i = p
+abbrev JASimplexVertexOneOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (p : α) (S : Set α) : Prop :=
+  ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)) (i : Fin (n + 1 + 1)), Set.range s.points = S ∧ s.points i = p
+abbrev JASimplexVertexTwoOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (p : α) (S : Set α) : Prop :=
+  ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 2)) (i : Fin (n + 2 + 1)), Set.range s.points = S ∧ s.points i = p
+open Classical in noncomputable abbrev JASimplexHullOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Set α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n)), Set.range s.points = S then h.choose_spec.choose.closedInterior else ∅
+open Classical in noncomputable abbrev JASimplexInteriorOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : Set α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)), Set.range s.points = S then h.choose_spec.choose.interior else ∅
+open Classical in noncomputable abbrev JASimplexCircumcenterOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n)), Set.range s.points = S then h.choose_spec.choose.circumcenter else 0
+open Classical in noncomputable abbrev JASimplexCircumradiusOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : ℝ :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n)), Set.range s.points = S then h.choose_spec.choose.circumradius else 0
+open Classical in noncomputable abbrev JASimplexCentroidOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n)), Set.range s.points = S then h.choose_spec.choose.centroid else 0
+open Classical in noncomputable abbrev JASimplexIncenterOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)), Set.range s.points = S then h.choose_spec.choose.incenter else 0
+open Classical in noncomputable abbrev JASimplexInradiusOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : ℝ :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)), Set.range s.points = S then h.choose_spec.choose.inradius else 0
+open Classical in noncomputable abbrev JASimplexMongeOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 2)), Set.range s.points = S then h.choose_spec.choose.mongePoint else 0
+open Classical in noncomputable abbrev JASimplexNineCenterOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)), Set.range s.points = S then h.choose_spec.choose.ninePointCircle.center else 0
+open Classical in noncomputable abbrev JASimplexNineRadiusOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (S : Set α) : ℝ :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)), Set.range s.points = S then h.choose_spec.choose.ninePointCircle.radius else 0
+open Classical in noncomputable abbrev JASimplexAltitudeOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (p : α) (S : Set α) : Set α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n)) (i : Fin (n + 1)), Set.range s.points = S ∧ s.points i = p then (h.choose_spec.choose.altitude h.choose_spec.choose_spec.choose : Set α) else ∅
+open Classical in noncomputable abbrev JASimplexAltitudeFootOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (p : α) (S : Set α) : α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)) (i : Fin (n + 1 + 1)), Set.range s.points = S ∧ s.points i = p then h.choose_spec.choose.altitudeFoot h.choose_spec.choose_spec.choose else 0
+open Classical in noncomputable abbrev JASimplexExcenterOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (p : α) (S : Set α) : α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 2)) (i : Fin (n + 2 + 1)), Set.range s.points = S ∧ s.points i = p then h.choose_spec.choose.excenter {h.choose_spec.choose_spec.choose} else 0
+open Classical in noncomputable abbrev JASimplexExradiusOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (p : α) (S : Set α) : ℝ :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 2)) (i : Fin (n + 2 + 1)), Set.range s.points = S ∧ s.points i = p then h.choose_spec.choose.exradius {h.choose_spec.choose_spec.choose} else 0
+open Classical in noncomputable abbrev JASimplexTouchOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (p : α) (S : Set α) : α :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)) (i : Fin (n + 1 + 1)), Set.range s.points = S ∧ s.points i = p then h.choose_spec.choose.touchpoint ∅ h.choose_spec.choose_spec.choose else 0
+open Classical in noncomputable abbrev JASimplexSignedOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] (x : α) (p : α) (S : Set α) : ℝ :=
+  if h : ∃ (n : ℕ) (s : Affine.Simplex ℝ α (n + 1)) (i : Fin (n + 1 + 1)), Set.range s.points = S ∧ s.points i = p then h.choose_spec.choose.signedInfDist h.choose_spec.choose_spec.choose x else 0
+section
+variable {V : Type} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [i : JBOrientedPlaneOf V]
+/-- JA: the oriented angle of two vectors, for the chosen orientation of the plane. -/
+noncomputable def JAOangleAux (x y : V) : Real.Angle :=
+  haveI : Fact (Module.finrank ℝ V = 2) := ⟨i.dim⟩
+  i.orientation.oangle x y
+/-- JA: the rotation of the oriented plane by an angle. -/
+noncomputable def JARotationAux (t : Real.Angle) : V → V :=
+  haveI : Fact (Module.finrank ℝ V = 2) := ⟨i.dim⟩
+  i.orientation.rotation t
+/-- JA: the area form of the oriented plane. -/
+noncomputable def JAAreaFormAux (x y : V) : ℝ :=
+  haveI : Fact (Module.finrank ℝ V = 2) := ⟨i.dim⟩
+  i.orientation.areaForm x y
+/-- JA: the rotation of the oriented plane by a right angle. -/
+noncomputable def JARightAngleAux : V → V :=
+  haveI : Fact (Module.finrank ℝ V = 2) := ⟨i.dim⟩
+  i.orientation.rightAngleRotation
+/-- JA: the hermitian form of the oriented plane, with the rotation by a right angle as the multiplication by `i`. -/
+noncomputable def JAKahlerAux (x y : V) : ℂ :=
+  haveI : Fact (Module.finrank ℝ V = 2) := ⟨i.dim⟩
+  i.orientation.kahler x y
+end
+abbrev JANonzeroVecOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] [JBOrientedPlaneOf α] (x : α) : Prop :=
+  x ≠ 0
+noncomputable abbrev JAVectorAngleOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] [JBOrientedPlaneOf α] (x : α) (y : α) : ℝ :=
+  (JAOangleAux x y).toReal
+noncomputable abbrev JAPlaneRotationOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] [JBOrientedPlaneOf α] (t : ℝ) : α → α :=
+  JARotationAux (t : Real.Angle)
+noncomputable abbrev JAPlaneRightAngleOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] [JBOrientedPlaneOf α]  : α → α :=
+  JARightAngleAux
+noncomputable abbrev JAPlaneAreaOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] [JBOrientedPlaneOf α]  : α → α → ℝ :=
+  fun x y ↦ JAAreaFormAux x y
+noncomputable abbrev JAPlaneKahlerOf {α : Type} [NormedAddCommGroup α] [InnerProductSpace ℝ α] [JBOrientedPlaneOf α]  : α → α → ℂ :=
+  fun x y ↦ JAKahlerAux x y
+abbrev JADirichletCharacterOf  (f : ℝ → ℂ) (N : ℝ) : Prop :=
+  ∃ (m : ℕ) (_ : NeZero m) (ψ : DirichletCharacter ℂ m), (m : ℝ) = N ∧ ∀ n : ℤ, f n = ψ (n : ZMod m)
+open Classical in noncomputable abbrev JADirichletConductorOf  (f : ℝ → ℂ) (N : ℝ) : ℝ :=
+  if h : JADirichletCharacterOf f N then (h.choose_spec.choose_spec.choose.conductor : ℝ) else 0
+abbrev JADirichletLevelOf  (N : ℝ) (f : ℝ → ℂ) (d : ℝ) : Prop :=
+  ∃ (m k : ℕ) (_ : NeZero m) (ψ : DirichletCharacter ℂ k) (_ : k ∣ m), (m : ℝ) = N ∧ (k : ℝ) = d ∧ ∀ n : ℤ, f n = ψ (n : ZMod k)
+open Classical in noncomputable abbrev JADirichletInducedOf  (N : ℝ) (f : ℝ → ℂ) (d : ℝ) : ℝ → ℂ :=
+  if h : ∃ (m k : ℕ) (_ : NeZero m) (ψ : DirichletCharacter ℂ k) (_ : k ∣ m), (m : ℝ) = N ∧ (k : ℝ) = d ∧ ∀ n : ℤ, f n = ψ (n : ZMod k) then (fun x ↦ (DirichletCharacter.changeLevel h.choose_spec.choose_spec.choose_spec.choose_spec.choose h.choose_spec.choose_spec.choose_spec.choose) ((⌊x⌋ : ℤ) : ZMod h.choose)) else 0
+abbrev JADirichletNonprincipalOf  (f : ℝ → ℂ) (N : ℝ) : Prop :=
+  ∃ h : JADirichletCharacterOf f N, h.choose_spec.choose_spec.choose ≠ 1
+open Classical in noncomputable abbrev JADirichletLOf  (f : ℝ → ℂ) (N : ℝ) : ℂ → ℂ :=
+  if h : JADirichletCharacterOf f N then (haveI := h.choose_spec.choose; DirichletCharacter.LFunction h.choose_spec.choose_spec.choose) else 0
+abbrev JAGradingOkOf {α : Type} [CommRing α] (A : ℝ → Set α) : Prop :=
+  Nonempty (JFNatGradingData A)
+abbrev JAGradingIdealOf {α : Type} [CommRing α] (I : Set α) (A : ℝ → Set α) : Prop :=
+  Nonempty (JFNatGradingData A) ∧ ∃ J : Ideal α, (J : Set α) = I
+open Classical in noncomputable abbrev JAGradedIrrelevantOf {α : Type} [CommRing α] (A : ℝ → Set α) : Set α :=
+  if h : Nonempty (JFNatGradingData A) then ((HomogeneousIdeal.irrelevant h.some.fam).toIdeal : Set α) else ∅
+open Classical in noncomputable abbrev JAGradedCoreOf {α : Type} [CommRing α] (I : Set α) (A : ℝ → Set α) : Set α :=
+  if h : Nonempty (JFNatGradingData A) ∧ ∃ J : Ideal α, (J : Set α) = I then ((h.2.choose.homogeneousCore h.1.some.fam).toIdeal : Set α) else ∅
+abbrev JAGradedHomogeneousOf {α : Type} [CommRing α] (A : ℝ → Set α) (I : Set α) : Prop :=
+  ∃ (D : JFNatGradingData A) (J : Ideal α), (J : Set α) = I ∧ J.IsHomogeneous D.fam
+abbrev JAGradedMapOf {α β : Type} [CommRing α] [CommRing β] (A : ℝ → Set α) (B : ℝ → Set β) (f : α → β) : Prop :=
+  ∃ (D : JFNatGradingData A) (E : JFNatGradingData B) (φ : α →+* β), ⇑φ = f ∧ ∀ (n : ℕ) (a : α), a ∈ D.fam n → f a ∈ E.fam n
+/-- JA: the maps `g n`, `n` a natural number, are on the set `I` the divided powers of the structure `D`. -/
+def JADividedPowersAre {α : Type} [CommRing α] {J : Ideal α} (D : DividedPowers J) (I : Set α) (g : ℝ → α → α) : Prop :=
+  (J : Set α) = I ∧ ∀ (n : ℕ), ∀ x ∈ I, g n x = D.dpow n x
+abbrev JADividedPowersOf {α : Type} [CommRing α] (I : Set α) (g : ℝ → α → α) : Prop :=
+  ∃ (J : Ideal α) (D : DividedPowers J), JADividedPowersAre D I g
+abbrev JASubDividedIdealOf {α : Type} [CommRing α] (g : ℝ → α → α) (I : Set α) (K : Set α) : Prop :=
+  ∃ (J : Ideal α) (D : DividedPowers J) (L : Ideal α), JADividedPowersAre D I g ∧ (L : Set α) = K ∧ D.IsSubDPIdeal L
+abbrev JADividedMorphismOf {α β : Type} [CommRing α] [CommRing β] (g : ℝ → α → α) (I : Set α) (d : ℝ → β → β) (K : Set β) (f : α → β) : Prop :=
+  ∃ (J : Ideal α) (D : DividedPowers J) (L : Ideal β) (E : DividedPowers L) (φ : α →+* β), JADividedPowersAre D I g ∧ JADividedPowersAre E K d ∧ ⇑φ = f ∧ D.IsDPMorphism E φ
 noncomputable abbrev argminOf {α β : Type} [Nonempty α] [LT β] [WellFoundedLT β] (f : α → β) : α := Function.argmin f
 
 -- (end of segment A)

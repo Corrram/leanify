@@ -1,19 +1,19 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.15.0 for the article with pin `fnv1a64:c2adac407e134657`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.15.0 for the article with pin `fnv1a64:f090835759be6372`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
 - **Claims:** 7 read from the article: 0 derived in the text from the claims they cite, 7 justified by companion proofs, 0 quoted from the literature and assumed, 0 refuted, 0 not verified.
 - **Definitions:** 0, of which 0 are shown to be well defined.
 - **Axioms of the certificate:** `propext`, `Classical.choice`, `Quot.sound` (the standard axioms of Lean). Nothing else is assumed.
-- **Sentences:** 22 of 22 are read. Of the 21 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 23 of 23 are read. Of the 22 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
 | Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
 |---|---|---|---|---|---|---|
-| lemma `ifgabriel` | 17 | 2 of 2 | 1 | 1 companion proof | no proof |  |
+| lemma `ifgabriel` | 17 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `iftorsion` | 21 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `iftorsionsmul` | 25 | 3 of 3 | 1 | 1 companion proof | no proof |  |
 | lemma `sigen` | 29 | 3 of 3 | 1 | 1 companion proof | no proof |  |

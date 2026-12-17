@@ -1,0 +1,44 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): Dirichlet characters.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Dirichlet characters}
+
+Throughout, let $N$ be a positive integer and let $\chi$ be a Dirichlet character modulo $N$.
+
+\begin{lemma}\label{dcmul}
+Let $m,n\in\mathbb{Z}$. Then $\chi(mn)=\chi(m)\chi(n)$.
+\end{lemma}
+
+\begin{lemma}\label{dcper}
+Let $n\in\mathbb{Z}$. Then $\chi(n+N)=\chi(n)$.
+\end{lemma}
+
+\begin{lemma}\label{dceven}
+Let $n\in\mathbb{Z}$. If $\chi(-1)=1$, then $\chi(-n)=\chi(n)$.
+\end{lemma}
+
+\begin{lemma}\label{dccond}
+The conductor of the Dirichlet character $\chi$ modulo $N$ divides $N$.
+\end{lemma}
+
+\begin{lemma}\label{dcind}
+Let $M$ be a positive integer with $N\mid M$. Let $\psi$ be the character modulo $M$ induced by the Dirichlet character $\chi$ modulo $N$. Let $n\in\mathbb{Z}$. If $\psi(n)\ne0$, then $\psi(n)=\chi(n)$.
+\end{lemma}
+
+\begin{lemma}\label{dcindcond}
+Let $M$ be a positive integer with $N\mid M$. Let $\psi$ be the character modulo $M$ induced by the Dirichlet character $\chi$ modulo $N$. Let $a$ be the conductor of the Dirichlet character $\chi$ modulo $N$. Then the conductor of the Dirichlet character $\psi$ modulo $M$ is $a$.
+\end{lemma}
+
+\begin{lemma}\label{dcl}
+Let $a\in\mathbb{Z}$ with $\chi(a)\ne0$ and $\chi(a)\ne1$. Then the L-function of the Dirichlet character $\chi$ modulo $N$ is entire.
+\end{lemma}
+
+\end{document}

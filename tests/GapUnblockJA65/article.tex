@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): Homomorphisms of graded rings.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homomorphisms of graded rings}
+
+Throughout, let $R$ and $S$ be commutative rings, let $A$ be a nonnegative grading of $R$ and let $B$ be a nonnegative grading of $S$. Let $f\colon R\to S$ be a map.
+
+\begin{lemma}\label{grcomap}
+Suppose that $f$ is compatible with the gradings $A$ and $B$. Let $J$ be an ideal of $S$ that is homogeneous with respect to the grading $B$. Then $f^{-1}(J)$ is homogeneous with respect to the grading $A$.
+\end{lemma}
+
+\begin{lemma}\label{grmap}
+Suppose that $f$ is compatible with the gradings $A$ and $B$. Let $I$ be an ideal of $R$ that is homogeneous with respect to the grading $A$. Then the extension of $I$ along $f$ is homogeneous with respect to the grading $B$.
+\end{lemma}
+
+\end{document}

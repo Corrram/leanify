@@ -453,6 +453,21 @@ for _d, _hs in {
     "class of elements": "ConjRootClass",
 }.items():
     DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JA, checkpoint 4 (batch JA4): `Let $\Phi$ be a root system in $V$`, `a Coxeter generating set of $W$`, `an affinely independent subset
+# of $V$` (the simplex with this vertex set), `an oriented euclidean plane`, `a Dirichlet character modulo $N$`
+for _d, _hs in {
+    # (a root system is the set of its roots, a Coxeter system the set of its generators, a base the set of the simple roots, a
+    # simplex the set of its vertices, a homogeneous ideal and a subideal with divided powers a subset with the property)
+    "subset": """RootPairing RootSystem RootPairing.Base CoxeterSystem Affine.Simplex HomogeneousIdeal
+        DividedPowers.SubDPIdeal""",
+    # (a Dirichlet character is a function on the integers)
+    "map": "DirichletCharacter DividedPowers.DPMorphism",
+    # (divided powers are the sequence of the maps `γ_n`)
+    "sequence": "DividedPowers",
+    # (an oriented plane is a space with its orientation)
+    "oriented space": "Orientation",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
 # JA: end
 # JC
 # Sorts of the field `types`: `a matroid on $X$` (with its ground set: `on $A$` for a subset `A`), `a multigraph on $V$ with

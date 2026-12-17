@@ -18,10 +18,11 @@ theorem proof0 : obligation0 := ⟨by
   rw [dite_eq_left h, e] at hx; exact Submonoid.mem_saturation_iff.1 hx⟩
 theorem proof1 : obligation1 := ⟨by
   unfold meaningful1; intros; assumption, by
-  unfold claim1; rintro R _ _ ⟨N, rfl⟩ x y hx
+  unfold claim1; rintro R _ _ ⟨N, rfl⟩ x h1 hx
   have h : ∃ L : Submonoid R, (L : Set R) = N := ⟨N, rfl⟩
   have e : h.choose = N := SetLike.coe_injective h.choose_spec
-  rw [dite_eq_left h, e]; exact Submonoid.mem_saturation_iff.2 ⟨y, hx⟩⟩
+  rw [dite_eq_left h, e] at hx; obtain ⟨y, hy⟩ := Submonoid.mem_saturation_iff.1 hx
+  have := (h1 _).1 hy; exact ⟨trivial, y, trivial, this, by rw [mul_comm]; exact this⟩⟩
 theorem proof2 : obligation2 := ⟨by
   unfold meaningful2; intros; assumption, by
   unfold claim2; rintro R _ _ ⟨N, rfl⟩ x hx

@@ -6,11 +6,7 @@ tests/GapUnblockJA36/article.tex:25:128: info: claim 2: \forall X\in \mathrm{Typ
 tests/GapUnblockJA36/article.tex:25:128: info: claim 2 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \mathbb{N},\ \forall z\in \mathbb{R}\to X,\ \forall s\in \mathbb{R}\to X,\ \forall t\in \mathbb{R}\to X,\ y\in \mathbb{N}
 tests/GapUnblockJA36/article.tex:29:46: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ \forall z\in \mathbb{R}\to X\text{ with }\operatorname{JALinRecSolution}(2)(y)(z),\ z(2)=y(0)\,z(0)+y(1)\,z(1)
 tests/GapUnblockJA36/article.tex:29:46: info: claim 3 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \mathbb{R}\to X,\ \forall z\in \mathbb{R}\to X\text{ with }\operatorname{JALinRecSolution}(2)(y)(z),\ 2\in \mathbb{N}\land (0\in \mathbb{N}\land 0\in \mathbb{N})\land 1\in \mathbb{N}\land 1\in \mathbb{N}
-tests/GapUnblockJA36/article.tex:33:129: info: claim 4: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \forall z\in \mathbb{Z},\ \forall s\in \mathbb{Z},\ \forall t\in \mathbb{Z},\ \operatorname{JAPellFundamental}(z)(x)(y)\Rightarrow {s}^{2}-x\,{t}^{2}=1\land 1<s\Rightarrow y\le s
-tests/GapUnblockJA36/article.tex:37:129: info: claim 5: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \forall z\in \mathbb{Z},\ \forall s\in \mathbb{Z},\ \forall t\in \mathbb{Z},\ \operatorname{JAPellFundamental}(z)(x)(y)\Rightarrow ({s}^{2}-x\,{t}^{2}=1\land 1<s)\land 0<t\Rightarrow z\le t
-tests/GapUnblockJA36/article.tex:41:31: info: claim 6: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \forall z\in \mathbb{Z},\ \operatorname{JAPellFundamental}(z)(x)(y)\Rightarrow 0<x
-tests/GapUnblockJA36/article.tex:45:31: info: claim 7: \forall x\in \mathbb{Z},\ \forall y\in \mathbb{Z},\ \operatorname{JAPellFundamental}(y)(2)(x)\Rightarrow x=3
-tests/GapUnblockJA36/article.tex: 0 definitions, 8 claims
+tests/GapUnblockJA36/article.tex: 0 definitions, 4 claims
   text: 1 compiled, 0 failed, 0 prose (of 1)
-  results: 26 compiled, 0 failed, 0 prose (of 26)
-  all: 27 compiled, 0 failed, 0 prose (of 27)
+  results: 16 compiled, 0 failed, 0 prose (of 16)
+  all: 17 compiled, 0 failed, 0 prose (of 17)

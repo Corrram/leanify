@@ -5748,6 +5748,78 @@ name = "GapUnblockJA55"
 srcDir = "tests"
 globs = ["GapUnblockJA55.+"]
 
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Root systems.
+name = "GapUnblockJA56"
+srcDir = "tests"
+globs = ["GapUnblockJA56.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): The canonical bilinear form of a root system.
+name = "GapUnblockJA57"
+srcDir = "tests"
+globs = ["GapUnblockJA57.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Systems of simple roots.
+name = "GapUnblockJA58"
+srcDir = "tests"
+globs = ["GapUnblockJA58.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Coxeter generating sets.
+name = "GapUnblockJA59"
+srcDir = "tests"
+globs = ["GapUnblockJA59.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Simplices.
+name = "GapUnblockJA60"
+srcDir = "tests"
+globs = ["GapUnblockJA60.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): The inscribed sphere of a simplex.
+name = "GapUnblockJA61"
+srcDir = "tests"
+globs = ["GapUnblockJA61.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Excenters, altitudes and the nine-point circle.
+name = "GapUnblockJA62"
+srcDir = "tests"
+globs = ["GapUnblockJA62.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Rotations of an oriented plane.
+name = "GapUnblockJA63"
+srcDir = "tests"
+globs = ["GapUnblockJA63.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homogeneous ideals.
+name = "GapUnblockJA64"
+srcDir = "tests"
+globs = ["GapUnblockJA64.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Homomorphisms of graded rings.
+name = "GapUnblockJA65"
+srcDir = "tests"
+globs = ["GapUnblockJA65.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Dirichlet characters.
+name = "GapUnblockJA66"
+srcDir = "tests"
+globs = ["GapUnblockJA66.+"]
+
+[[lean_lib]]
+# Entries added from the ledger of what Mathlib has (mathlib-gap/): Divided power structures.
+name = "GapUnblockJA67"
+srcDir = "tests"
+globs = ["GapUnblockJA67.+"]
+
 # (end of segment A)
 # «Numbers: test articles» (after this line): the articles of the worker on the fields of numbers
 

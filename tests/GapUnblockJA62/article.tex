@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 4): Excenters, altitudes and the nine-point circle.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Excenters, altitudes and the nine-point circle}
+
+Throughout, let $V$ be a real inner product space. Let $p,q,r\in V$ with $p\ne q$, $q\ne r$ and $p\ne r$. Let $S$ be an affinely independent subset of $V$ with $S=\{p,q,r\}$.
+
+\begin{lemma}\label{sxexc}
+Let $c$ be the excenter opposite $p$ of the simplex with vertex set $S$. Let $t$ be the exradius opposite $p$ of the simplex with vertex set $S$. Then the signed distance of $c$ from the facet opposite $p$ of the simplex with vertex set $S$ is $-t$.
+\end{lemma}
+
+\begin{lemma}\label{sxmonge}
+Let $A$ be the altitude through $p$ of the simplex with vertex set $S$. Then the Monge point of the simplex with vertex set $S$ lies in $A$.
+\end{lemma}
+
+\begin{lemma}\label{sxnine}
+Let $z$ be the foot of the altitude through $p$ of the simplex with vertex set $S$. Let $c$ be the center of the nine-point circle of the simplex with vertex set $S$. Then $\|z-c\|$ is the radius of the nine-point circle of the simplex with vertex set $S$.
+\end{lemma}
+
+\end{document}
