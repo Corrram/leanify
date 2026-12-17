@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Regular functions on Weierstrass curves.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Regular functions on Weierstrass curves}
+
+\begin{lemma}\label{componentsexist}
+Let $R$ be a commutative ring. Let $W$ be a Weierstrass curve over $R$. Let $u$ be an element of the coordinate ring of $W$. There exists a polynomial $r$ over $R$ and a polynomial $s$ over $R$ such that $u$ is the regular function on $W$ with components $r$ and $s$.
+\end{lemma}
+
+\begin{lemma}\label{affinepolynomial}
+Let $R$ be a commutative ring. Let $W$ be a Weierstrass curve over $R$. Let $u$ be an element of the coordinate ring of $W$. Let $p$ be a bivariate polynomial over $R$. Let $J$ be an ideal of the coordinate ring of $W$. Suppose that $p$ is the affine polynomial of $W$ and that $u$ is the regular function $p$ on $W$. Then $u$ belongs to $J$.
+\end{lemma}
+
+\begin{lemma}\label{linebasechange}
+Let $R$ be a commutative ring. Let $S$ be a commutative ring. Let $f\colon R\to S$ be a ring homomorphism. Let $W$ be a Weierstrass curve over $R$. Let $V$ be a Weierstrass curve over $S$. Let $a\in R$. Let $u$ be an element of the coordinate ring of $W$. Let $v$ be an element of the coordinate ring of $V$. If $V$ equals the base change of $W$ along $f$, $u$ is the vertical line function at $a$ on $W$ and $v$ is the vertical line function at $f(a)$ on $V$, then $v$ equals the base change of $u$ along $f$.
+\end{lemma}
+
+\end{document}

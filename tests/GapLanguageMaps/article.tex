@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Language homomorphisms}
+
+\begin{lemma}\label{functionarity}
+Let $L$ and $M$ be first-order languages and let $h$ be a language homomorphism. Let $f$ be a function symbol of $L$ and let $g$ be a function symbol of $M$. If $f$ is carried to $g$ by $h$, then the arity of $g$ equals the arity of $f$.
+\end{lemma}
+
+\begin{lemma}\label{relationarity}
+Let $L$ and $M$ be first-order languages and let $h$ be a language homomorphism. Let $R$ be a relation symbol of $L$ and let $S$ be a relation symbol of $M$. If $R$ is carried to $S$ by $h$, then the arity of $S$ equals the arity of $R$.
+\end{lemma}
+
+\begin{lemma}\label{sourcelanguage}
+Let $L$ and $M$ be first-order languages and let $h$ be a language homomorphism. Let $f$ be a function symbol of $L$ and let $g$ be a function symbol of $M$. If $f$ is carried to $g$ by $h$, then the source language of $h$ equals $L$.
+\end{lemma}
+
+\begin{lemma}\label{targetlanguage}
+Let $L$ and $M$ be first-order languages and let $h$ be a language homomorphism. Let $R$ be a relation symbol of $L$ and let $S$ be a relation symbol of $M$. If $R$ is carried to $S$ by $h$, then the target language of $h$ equals $M$.
+\end{lemma}
+
+\section{Formulas in context}
+
+\begin{lemma}\label{contextatomic}
+Let $X$ be a set and let $n$ be a nonnegative integer. Let $\varphi$ be a formula over $X$ in a context of size $n$. If $\varphi$ is atomic, then $\varphi$ is quantifier-free.
+\end{lemma}
+
+\begin{lemma}\label{contextnormal}
+Let $X$ be a set and let $n$ be a nonnegative integer. Let $\varphi$ be a formula over $X$ in a context of size $n$. Then the prenex normal form of $\varphi$ is in prenex normal form.
+\end{lemma}
+
+\begin{lemma}\label{contextsize}
+Let $X$ be a set and let $n$ be a nonnegative integer. Let $\varphi$ be a formula over $X$ in a context of size $n$. Then the context size of the prenex normal form of $\varphi$ equals $n$.
+\end{lemma}
+
+\end{document}

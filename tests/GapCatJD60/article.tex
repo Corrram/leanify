@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): exact sequences of any length.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: exact sequences of any length}
+
+\begin{lemma}\label{exacts}
+Let $C$ be an abelian category. Let $X,Y,Z\in C$. Let $f\colon X\to Y$ and $g\colon Y\to Z$ be morphisms. Let $S$ be a chain of composable morphisms in $C$.  If $S$ is the chain formed by $f$ and $g$ and $S$ is exact, then $g\circ f$ is a zero morphism. Let $W\in C$ and let $h\colon Z\to W$ be a morphism. If $S$ is the chain formed by $f$, $g$ and $h$ and $S$ is exact and $h$ is a monomorphism, then $f$ is an epimorphism. Let $W\in C$ and let $h\colon Z\to W$ be a morphism. If $S$ is the chain formed by $f$, $g$ and $h$ and $S$ is exact and $X$ is a zero object and $W$ is a zero object, then $g$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{exactsub}
+Let $C$ be an abelian category. Let $S$ be a chain of composable morphisms in $C$.  If $S$ is of length $1$, then $S$ is exact. Suppose that the length of $S$ is at least $1$. If $S$ is exact, then the chain obtained from $S$ by removing the first object is exact. If $S$ is exact, then the chain obtained from $S$ by removing the last object is exact.
+\end{lemma}
+
+\begin{lemma}\label{exactfunctor}
+Let $C$ and $D$ be abelian categories. Let $F\colon C\to D$ be a functor. Let $S$ be a chain of composable morphisms in $C$.  Suppose that $F$ is additive. Suppose that $F$ preserves finite limits and preserves finite colimits. If $S$ is exact, then the image of $S$ under $F$ is exact.
+\end{lemma}
+
+\end{document}

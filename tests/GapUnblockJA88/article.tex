@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Jacobian determinants of polynomials.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Jacobian determinants of polynomials}
+
+Throughout, let $R$ be a commutative ring, let $I$ be a nonempty set and let $J$ be a finite set.
+
+\begin{lemma}\label{jcentry}
+Let $(f_j)_{j\in J}$ be a family of multivariate polynomials over $R$ with variables in $I$. Let $a\colon J\to I$ be a map. Let $i,j\in J$. Suppose that $a(i)\ne a(j)$. Let $p$ be a multivariate polynomial over $R$ with variables in $I$. Suppose that $p$ is the entry in row $i$ and column $j$ of the Jacobian matrix of $f$ with respect to the variables $a$. Suppose that $f_j$ is the indeterminate of $a(j)$ over $R$. Let $x\colon I\to R$ be a map. Then the value of $p$ at $x$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{jcequal}
+Let $(f_j)_{j\in J}$ be a family of multivariate polynomials over $R$ with variables in $I$. Let $a\colon J\to I$ be a map. Let $d$ be a multivariate polynomial over $R$ with variables in $I$. Suppose that $d$ is the Jacobian determinant of $f$ with respect to the variables $a$. Let $i,j\in J$ with $i\ne j$. Suppose that $f_i=f_j$. Let $x\colon I\to R$ be a map. Then the value of $d$ at $x$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{jcone}
+Let $(f_j)_{j\in J}$ be a family of multivariate polynomials over $R$ with variables in $I$. Let $a\colon J\to I$ be a map. Let $i\in J$. Suppose that $j=i$ for all $j\in J$. Then the Jacobian determinant of $f$ with respect to the variables $a$ is the formal partial derivative in the variable $a(i)$ of $f_i$.
+\end{lemma}
+
+\begin{lemma}\label{gncoef}
+Let $R$ be a commutative ring and let $I$ be a nonempty set. Let $A$ be a subring of $R$. Let $p$ be a multivariate polynomial over $R$ with variables in $I$. Let $q$ be a multivariate polynomial over $R$ with variables in $I$. Let $C$ be the coefficient set of $p$, let $D$ be the coefficient set of $q$ and let $E$ be the coefficient set of $pq$. If $C\subseteq A$ and $D\subseteq A$, then $E\subseteq A$.
+\end{lemma}
+
+\end{document}

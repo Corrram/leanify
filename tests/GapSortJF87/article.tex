@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Sheaves of modules.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Sheaves of modules}
+
+\begin{lemma}\label{presentedfinite}
+Let $X$ be a scheme. Let $M$ be a sheaf of modules on $X$. If $M$ is of finite presentation, then $M$ is of finite type and quasi-coherent. If $M$ is locally free, then $M$ is quasi-coherent.
+\end{lemma}
+
+\begin{lemma}\label{freeonset}
+Let $X$ be a scheme. Let $I$ be a set. The free sheaf of modules on $X$ with basis $I$ is free. The free sheaf of modules on $X$ with basis $I$ is locally free.
+\end{lemma}
+
+\begin{lemma}\label{sumfree}
+Let $X$ be a scheme. Let $M$ and $N$ be sheaves of modules on $X$. If $M$ and $N$ are free, then the direct sum of $M$ and $N$ is free.
+\end{lemma}
+
+\begin{lemma}\label{sumsymmetric}
+Let $X$ be a scheme. Let $M$, $N$ and $P$ be sheaves of modules on $X$. If $P$ is the direct sum of $N$ and $M$, then the direct sum of $M$ and $N$ is isomorphic as a sheaf of modules to $P$.
+\end{lemma}
+
+\end{document}

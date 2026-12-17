@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Homogeneous hulls and classes of ring homomorphisms.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Homogeneous hulls and classes of ring homomorphisms}
+
+Throughout, let $R$ be a commutative ring.
+
+\begin{lemma}\label{ghsub}
+Let $A$ be a nonnegative grading of $R$. Let $I$ be an ideal of $R$ and let $H$ be the homogeneous hull of $I$ with respect to the grading $A$. Then $I\subseteq H$.
+\end{lemma}
+
+\begin{lemma}\label{ghhom}
+Let $A$ be a nonnegative grading of $R$. Let $I$ be an ideal of $R$ and let $H$ be the homogeneous hull of $I$ with respect to the grading $A$. Then $H$ is homogeneous with respect to the grading $A$.
+\end{lemma}
+
+\begin{lemma}\label{ghmin}
+Let $A$ be a nonnegative grading of $R$. Let $I$ be an ideal of $R$ and let $H$ be the homogeneous hull of $I$ with respect to the grading $A$. Let $J$ be an ideal of $R$ with $I\subseteq J$. If $J$ is homogeneous with respect to the grading $A$, then $H\subseteq J$.
+\end{lemma}
+
+\begin{lemma}\label{rheq}
+Let $P$ be a class of ring homomorphisms. If $P$ consists of the integral ring homomorphisms, then $P$ is stable under equalizers.
+\end{lemma}
+
+\begin{lemma}\label{rhprime}
+Let $P$ be a class of ring homomorphisms. If $P$ consists of the flat ring homomorphisms, then $P$ is local at the prime ideals of the target.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Generators and relations of an algebra.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Generators and relations of an algebra}
+
+Throughout, let $R$ be a commutative ring, let $S$ be a commutative algebra over $R$ and let $I$ be a nonempty set.
+
+\begin{lemma}\label{gnlift}
+Let $x\colon I\to S$ be a map. Suppose that $x$ is a family of algebra generators of $S$ over $R$. Let $s\in S$. Then there exists a multivariate polynomial $p$ over $R$ with variables in $I$ such that the value of $p$ at $x$ is $s$.
+\end{lemma}
+
+\begin{lemma}\label{gnrel}
+Let $x\colon I\to S$ be a map. Let $A$ be the ideal of relations of the family $x$ over $R$. Let $p$ be a multivariate polynomial over $R$ with variables in $I$. Let $q$ be a multivariate polynomial over $R$ with variables in $I$. Let $s$ be the value of $p$ at $x$ and let $t$ be the value of $q$ at $x$. Then $s=t$ if and only if $p-q\in A$.
+\end{lemma}
+
+\begin{lemma}\label{gnmul}
+Let $x\colon I\to S$ be a map. Let $p$ be a multivariate polynomial over $R$ with variables in $I$. Let $q$ be a multivariate polynomial over $R$ with variables in $I$. Let $s$ be the value of $p$ at $x$ and let $t$ be the value of $q$ at $x$. Then the value of $pq$ at $x$ is $st$.
+\end{lemma}
+
+\begin{lemma}\label{gncomp}
+Let $T$ be a commutative algebra over $S$ and over $R$ and let $J$ and $N$ be nonempty sets. Suppose that $T$ is compatible through $S$. Let $x\colon I\to S$, $y\colon J\to T$ and $z\colon N\to T$ be maps. Suppose that $x$ is a family of algebra generators of $S$ over $R$ and that $y$ is a family of algebra generators of $T$ over $S$. Let $a\colon I\to N$ and $b\colon J\to N$ be maps. Suppose that $z(a(i))t=x(i)t$ for all $i\in I$ and $t\in T$ and that $z(b(j))=y(j)$ for all $j\in J$. Then $z$ is a family of algebra generators of $T$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{gnself}
+Let $x\colon S\to S$ be a map with $x(s)=s$ for all $s\in S$. Then $x$ is an algebra generating family of $S$ over $R$.
+\end{lemma}
+
+\begin{lemma}\label{gnloc}
+Let $x\colon I\to S$ be a map. Let $r\in R$. Suppose that $r$ is localization-defining for $S$. If $rx(i)=1$ for all $i\in I$, then $x$ is a family of algebra generators of $S$ over $R$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapUnblockJB39/article.tex:15:35: info: claim 0: \forall x\in \operatorname{JBLightCondSetOf},\ \operatorname{JBTopIsSequentialOf}(\operatorname{JBLCTopOf}(x))
+tests/GapUnblockJB39/article.tex:19:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBLightCondModOf}(X),\ \operatorname{JBLMIsDiscreteOf}(y)\Leftrightarrow \operatorname{JBLCIsDiscreteOf}(\operatorname{JBLMUnderOf}(y))
+tests/GapUnblockJB39/article.tex:23:45: info: claim 2: \forall x\in \operatorname{JBLightCondAbOf},\ \operatorname{JBLCAIsDiscreteOf}(x)\Leftrightarrow \operatorname{JBLCIsDiscreteOf}(\operatorname{JBLCAUnderOf}(x))
+tests/GapUnblockJB39/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

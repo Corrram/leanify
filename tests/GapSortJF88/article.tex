@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Sections of sheaves of sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Sections of sheaves of sets}
+
+\begin{lemma}\label{sheafifysheaf}
+Let $X$ be a topological space. Let $F$ be a sheaf of sets on $X$. Let $P$ be a presheaf of sets on the open subsets of $X$. If $P$ is the underlying presheaf of $F$, then the sheafification of $P$ is isomorphic to $F$.
+\end{lemma}
+
+\begin{lemma}\label{flasqueextends}
+Let $X$ be a topological space. Let $F$ be a sheaf of sets on $X$. Let $U$ be an open subset of $X$. Let $V$ be an open subset of $X$. Let $s$ be a section of $F$ over $U$. If $F$ is flasque and $U\subseteq V$, then there exists a section $t$ of $F$ over $V$ such that $s$ equals the restriction of $t$ to $U$.
+\end{lemma}
+
+\begin{lemma}\label{restricttwice}
+Let $X$ be a topological space. Let $F$ be a sheaf of sets on $X$. Let $U$, $V$ and $W$ be open subsets of $X$. Let $s$ be a section of $F$ over $U$. Let $t$ be a section of $F$ over $V$. Let $a$ be a section of $F$ over $W$. Suppose that $W\subseteq V$ and $V\subseteq U$. If $t$ equals the restriction of $s$ to $V$ and $a$ equals the restriction of $t$ to $W$, then $a$ equals the restriction of $s$ to $W$.
+\end{lemma}
+
+\begin{lemma}\label{locality}
+Let $X$ be a topological space. Let $F$ be a sheaf of sets on $X$. Let $U$, $V$ and $W$ be open subsets of $X$ with $W=U\cup V$. Let $s$ be a section of $F$ over $W$. Let $t$ be a section of $F$ over $W$. Let $a$ be a section of $F$ over $U$. Let $b$ be a section of $F$ over $V$. If $a$ equals the restriction of $s$ to $U$, $a$ equals the restriction of $t$ to $U$, $b$ equals the restriction of $s$ to $V$ and $b$ equals the restriction of $t$ to $V$, then $s=t$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Orientations and the volume form.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Orientations and the volume form}
+
+Throughout, let $K$ be an ordered field, let $I$ be a finite set and let $V$ be an oriented module over $K$ and over $I$ and a finite-dimensional vector space over $K$.
+
+\begin{lemma}\label{opdet}
+Suppose that $|I|=\dim V$. Let $f\colon V\to V$ be a linear map. Let $d$ be the determinant of $f$. Then $f$ is orientation-preserving if and only if $d>0$.
+\end{lemma}
+
+\begin{lemma}\label{opcomp}
+Let $f\colon V\to V$ and $g\colon V\to V$ be maps. Suppose that $f$ and $g$ are orientation-preserving. Then $g\circ f$ is orientation-preserving.
+\end{lemma}
+
+\begin{lemma}\label{ovle}
+Let $V$ be an oriented euclidean space and let $I$ be a finite totally ordered set. Let $(x_i)_{i\in I}$ be a family of elements of $V$. Suppose that the real dimension of $V$ is $|I|$. Let $w\in\mathbb{R}$. If $w$ is the volume form of $V$ at the family $x$, then $|w|\le\prod_{i\in I}\|x_i\|$.
+\end{lemma}
+
+\begin{lemma}\label{ovorth}
+Let $V$ be an oriented euclidean space and let $I$ be a finite totally ordered set. Let $(x_i)_{i\in I}$ be a family of elements of $V$. Suppose that the real dimension of $V$ is $|I|$. Suppose that $\langle x_i,x_j\rangle=0$ for all $i,j\in I$ with $i\ne j$. Let $w\in\mathbb{R}$. If $w$ is the volume form of $V$ at the family $x$, then $|w|=\prod_{i\in I}\|x_i\|$.
+\end{lemma}
+
+\end{document}

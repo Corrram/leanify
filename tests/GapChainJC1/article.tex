@@ -1,0 +1,66 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): finite chains of a relation, equipartitions and uniform partitions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite chains and equipartitions, batch JC4}
+
+\begin{lemma}\label{r5trans}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $c$ be a finite chain of $R$. Let $x$ be the first term of $c$ and let $y$ be the last term of $c$. Suppose that $R$ is transitive. If the length of $c$ is at least $1$, then $R(x,y)$.
+\end{lemma}
+
+\begin{lemma}\label{r5list}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $c$ be a finite chain of $R$. Let $n$ be the length of $c$. Then the length of the sequence of the terms of $c$ equals $n+1$.
+\end{lemma}
+
+\begin{lemma}\label{r5snoc}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $c$ be a finite chain of $R$. Let $x$ be the last term of $c$ and let $y\in X$ with $R(x,y)$. Then the chain obtained from $c$ by appending $y$ is a finite chain of $R$. Moreover, the last term of the chain obtained from $c$ by appending $y$ equals $y$.
+\end{lemma}
+
+\begin{lemma}\label{r5cons}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $c$ be a finite chain of $R$. Let $x$ be the first term of $c$ and let $y\in X$ with $R(y,x)$. Then the chain obtained from $c$ by prepending $y$ is a finite chain of $R$. Moreover, the first term of the chain obtained from $c$ by prepending $y$ equals $y$.
+\end{lemma}
+
+\begin{lemma}\label{r5erase}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $c$ be a finite chain of $R$. Then the first term of the chain obtained from $c$ by removing the last term equals the first term of $c$.
+\end{lemma}
+
+\begin{lemma}\label{r5reverse}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $c$ be a finite chain of $R$. Then the first term of the reverse of $c$ equals the last term of $c$. Moreover, the length of the reverse of $c$ equals the length of $c$.
+\end{lemma}
+
+\begin{lemma}\label{r5append}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $c$ and $d$ be finite chains of $R$. Let $m$ be the length of $c$ and let $n$ be the length of $d$. Let $x$ be the last term of $c$ and let $y$ be the first term of $d$. If $R(x,y)$, then the length of the concatenation of $c$ and $d$ equals $m+n+1$.
+\end{lemma}
+
+\begin{lemma}\label{r5smash}
+Let $X$ be a set, let $R$ be a relation on $X$ and let $c$ and $d$ be finite chains of $R$. Let $m$ be the length of $c$ and let $n$ be the length of $d$. Let $x$ be the last term of $c$ and let $y$ be the first term of $d$. If $x=y$, then the length of the chain obtained by joining $c$ and $d$ at their common end equals $m+n$.
+\end{lemma}
+
+\begin{lemma}\label{p5equi}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be an equipartition of $A$. Let $B,D\in\mathcal{C}$. Then $|B|\le|D|+1$.
+\end{lemma}
+
+\begin{lemma}\label{p5part}
+Let $X$ be a set, let $A\subseteq X$ and let $\mathcal{C}$ be an equipartition of $A$. Then $A$ is finite and $\mathcal{C}$ is a partition of $A$.
+\end{lemma}
+
+\begin{lemma}\label{p5uniform}
+Let $X$ be a set, let $G$ be a simple graph on $X$ and let $\mathcal{C}$ be a set of subsets of $X$. Let $\varepsilon$ and $\delta$ be real numbers with $\varepsilon\le\delta$. If $\mathcal{C}$ is $\varepsilon$-uniform for $G$, then $\mathcal{C}$ is $\delta$-uniform for $G$.
+\end{lemma}
+
+\begin{lemma}\label{p5energy}
+Let $X$ be a set, let $A\subseteq X$, let $G$ be a simple graph on $X$ and let $\mathcal{C}$ be an equipartition of $A$. Let $q$ be the energy of $\mathcal{C}$ in $G$. Then $0\le q\le 1$.
+\end{lemma}
+
+\begin{lemma}\label{p5atoms}
+Let $X$ be a finite set, let $A\subseteq X$ and let $\mathcal{F}$ be a set of subsets of $X$. Let $\mathcal{C}$ be the partition of $A$ into the atoms of $\mathcal{F}$. Let $C\in\mathcal{C}$, let $x,y\in C$ and let $B\in\mathcal{F}$. If $x\in B$, then $y\in B$.
+\end{lemma}
+
+\end{document}

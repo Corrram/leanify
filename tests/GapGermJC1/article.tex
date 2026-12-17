@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): germs of maps along a filter.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Germs along filters, batch JC4}
+
+\begin{lemma}\label{g5eq}
+Let $X$ and $Y$ be sets, let $\mathcal{F}$ be a filter on $X$ and let $f,g\colon X\to Y$ be maps. If the germ of $f$ along $\mathcal{F}$ equals the germ of $g$ along $\mathcal{F}$, then there is $A\in\mathcal{F}$ such that $f(x)=g(x)$ for all $x\in A$.
+\end{lemma}
+
+\begin{lemma}\label{g5const}
+Let $X$ and $Y$ be sets, let $\mathcal{F}$ be a filter on $X$. Let $g$ be a germ on $X$ with values in $Y$ along the filter $\mathcal{F}$. If $g$ is constant, then there is $y\in Y$ such that $g$ is the constant germ along $\mathcal{F}$ with the value $y$.
+\end{lemma}
+
+\begin{lemma}\label{g5tendsto}
+Let $X$ and $Y$ be sets, let $\mathcal{F}$ be a filter on $X$, let $\mathcal{G}$ be a filter on $Y$, let $B\subseteq Y$ and let $f\colon X\to Y$ be a map. Let $g$ be a germ on $X$ with values in $Y$. Suppose that $g$ equals the germ of $f$ along $\mathcal{F}$. If $g$ tends to $\mathcal{G}$ and $B\in\mathcal{G}$, then the preimage of $B$ under $f$ lies in $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{g5lift}
+Let $X$ and $Y$ be sets, let $\mathcal{F}$ be a filter on $X$, let $B\subseteq Y$ and let $f\colon X\to Y$ be a map. Let $g$ be a germ on $X$ with values in $Y$. Suppose that $g$ equals the germ of $f$ along $\mathcal{F}$. Then $g$ takes values in $B$ if and only if the preimage of $B$ under $f$ lies in $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{g5map}
+Let $X$, $Y$ and $Z$ be sets, let $\mathcal{F}$ be a filter on $X$, let $f\colon X\to Y$ be a map and let $h\colon Y\to Z$ be a map. Let $g$ be a germ on $X$ with values in $Y$ along the filter $\mathcal{F}$. If $g$ equals the germ of $f$ along $\mathcal{F}$, then the image of $g$ under $h$ equals the germ of $h\circ f$ along $\mathcal{F}$.
+\end{lemma}
+
+\begin{lemma}\label{g5value}
+Let $X$ be a topological space, let $Y$ be a set, let $f\colon X\to Y$ be a map and let $x\in X$. Let $\mathcal{F}$ be the neighbourhood filter of $\{x\}$ and let $g$ be a germ on $X$ with values in $Y$. If $g$ equals the germ of $f$ along $\mathcal{F}$, then the value of $g$ at $x$ equals $f(x)$.
+\end{lemma}
+
+\end{document}

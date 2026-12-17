@@ -1,0 +1,36 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,numbers}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Dirichlet inverses and Brauer equivalence.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Dirichlet inverses and Brauer equivalence}
+
+Throughout, let $K$ be a field, let $f\colon\mathbb{N}\to K$ be a map with $f(1)\ne0$.
+
+\begin{lemma}\label{dione}
+Let $g$ be the Dirichlet inverse of $f$. Then $f(1)g(1)=1$.
+\end{lemma}
+
+\begin{lemma}\label{diprime}
+Let $g$ be the Dirichlet inverse of $f$. Let $p$ be a prime. Then $f(1)g(p)+f(p)g(1)=0$.
+\end{lemma}
+
+\begin{lemma}\label{didouble}
+Let $g$ be the Dirichlet inverse of $f$. Let $h$ be the Dirichlet inverse of $g$ and let $n\ge1$ be an integer. Then $h(n)=f(n)$.
+\end{lemma}
+
+\begin{lemma}\label{besym}
+Let $K$ be a field, let $A$ be an algebra over $K$, let $B$ be an algebra over $K$ and let $D$ be an algebra over $K$. Suppose that $A$ is Brauer equivalent to $B$. Then $B$ is Brauer equivalent to $A$.
+\end{lemma}
+
+\begin{lemma}\label{betrans}
+Let $K$ be a field, let $A$ be an algebra over $K$, let $B$ be an algebra over $K$ and let $D$ be an algebra over $K$. Suppose that $A$ is Brauer equivalent to $B$. Suppose that $B$ is Brauer equivalent to $D$. Then $D$ is Brauer equivalent to $A$.
+\end{lemma}
+
+\end{document}

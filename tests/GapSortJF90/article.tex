@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Images of sheaves along continuous maps.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Images of sheaves along continuous maps}
+
+\begin{lemma}\label{inverseidentity}
+Let $X$ be a topological space. Let $f\colon X\to X$. Let $F$ be a sheaf of sets on $X$. If $f(x)=x$ for every $x\in X$, then the inverse image of $F$ along $f$ is isomorphic to $F$.
+\end{lemma}
+
+\begin{lemma}\label{directskyscraper}
+Let $X$ be a topological space. Let $Y$ be a topological space. Let $f\colon X\to Y$ be a continuous map. Let $x\in X$. Let $A$ be an object of the category of sets. Let $F$ be a sheaf of sets on $X$. Let $G$ be a sheaf of sets on $Y$. If $F$ is the skyscraper sheaf at $x$ with value $A$ and $G$ is the skyscraper sheaf at $f(x)$ with value $A$, then the direct image of $F$ along $f$ is isomorphic to $G$.
+\end{lemma}
+
+\end{document}

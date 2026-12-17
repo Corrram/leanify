@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+\section{Galois insertions and coinsertions}
+
+\begin{lemma}\label{insertion0}
+Let $X$ and $Y$ be partially ordered sets and let $l\colon X\to Y$ and $u\colon Y\to X$ be maps. Let $y\in Y$. If $l$ forms a Galois insertion with $u$, then $l(u(y))=y$.
+\end{lemma}
+
+\begin{lemma}\label{insertion1}
+Let $X$ and $Y$ be partially ordered sets and let $l\colon X\to Y$ and $u\colon Y\to X$ be maps. If $l$ forms a Galois insertion with $u$, then $u$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{insertion2}
+Let $X$ and $Y$ be partially ordered sets and let $l\colon X\to Y$ and $u\colon Y\to X$ be maps. If $l$ forms a Galois insertion with $u$, then $l$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{coinsertion0}
+Let $X$ and $Y$ be partially ordered sets and let $l\colon X\to Y$ and $u\colon Y\to X$ be maps. Let $x\in X$. If $l$ forms a Galois coinsertion with $u$, then $u(l(x))=x$.
+\end{lemma}
+
+\begin{lemma}\label{coinsertion1}
+Let $X$ and $Y$ be partially ordered sets and let $l\colon X\to Y$ and $u\colon Y\to X$ be maps. If $l$ forms a Galois coinsertion with $u$, then $l$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{coinsertion2}
+Let $X$ and $Y$ be partially ordered sets and let $l\colon X\to Y$ and $u\colon Y\to X$ be maps. If $l$ forms a Galois coinsertion with $u$, then $u$ is surjective.
+\end{lemma}
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): the object of a category that an ordered set gives, the morphism that a map of ordered sets induces.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ordered sets as objects of categories, batch JC4}
+
+\begin{lemma}\label{a4objFinBoolAlg}
+Let $M$ be a finite boolean algebra. Let $X$ be an object of the category of finite boolean algebras. Let $F$ be a functor from the category of finite boolean algebras to the category of boolean algebras. Suppose that $F$ is the forgetful functor from the category of finite boolean algebras to the category of boolean algebras. Suppose that $X$ equals the object of the category of finite boolean algebras given by $M$. Then $F(X)$ equals the object of the category of boolean algebras given by $M$.
+\end{lemma}
+
+\begin{lemma}\label{a4objPointed}
+Let $M$ be a set and let $x,y\in M$. Let $X$ be an object of the category of pointed sets. If $X$ equals the object of the category of pointed sets given by $M$ with the base point $x$ and $X$ equals the object of the category of pointed sets given by $M$ with the base point $y$, then $x=y$.
+\end{lemma}
+
+\end{document}

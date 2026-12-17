@@ -1,0 +1,31 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Ordered and unordered tuples}
+
+Throughout, let $X$ be a set and let $n$ be a nonnegative integer.
+
+\begin{lemma}\label{appendlength}
+Let $v$ be a tuple in $X$ of length $n$ and let $x\in X$. Then the length of the tuple obtained by appending $x$ to $v$ equals $n+1$.
+\end{lemma}
+
+\begin{lemma}\label{appendreverse}
+Let $v$ be a tuple in $X$ of length $n$ and let $x\in X$. Let $u$ be a list of elements of $X$. If $u$ is the reverse of $v$, then the reverse of the tuple obtained by appending $x$ to $v$ equals the list obtained from $u$ by prepending $x$.
+\end{lemma}
+
+\begin{lemma}\label{forgetorder}
+Let $v$ be a tuple in $X$ of length $n$. Then the cardinality of the unordered tuple underlying $v$ equals $n$.
+\end{lemma}
+
+\begin{lemma}\label{unorderedlength}
+Let $s$ be an unordered tuple in $X$ of length $n$ and let $x\in X$. Then the cardinality of the unordered tuple obtained by adjoining $x$ to $s$ equals $n+1$.
+\end{lemma}
+
+\begin{lemma}\label{unorderedexchange}
+Let $s$ be an unordered tuple in $X$ of length $n$ and let $x,y\in X$. Let $t$ and $u$ be multisets of elements of $X$. If $t$ is the unordered tuple obtained by adjoining $x$ to $s$ and $u$ is the unordered tuple obtained by adjoining $y$ to $s$, then the unordered tuple obtained by adjoining $y$ to $t$ equals the unordered tuple obtained by adjoining $x$ to $u$.
+\end{lemma}
+
+\end{document}

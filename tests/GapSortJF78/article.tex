@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Open covers by open subschemes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Open covers by open subschemes}
+
+\begin{lemma}\label{subschemescover}
+Let $X$ be a scheme. Let $I$ be a set. Let $U_i$ be an open subscheme of $X$ for every $i\in I$. If $I$ is finite and $X$ is covered by the open subschemes $U$, then the open cover of $X$ by the open subschemes $U$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{basicopen}
+Let $R$ be a commutative ring. Let $I$ be a set. Let $s\colon I\to R$. If $s$ is unimodular, then the open cover of the spectrum by the basic open subsets of $s$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{coproductaffine}
+Let $I$ be a set. Let $X_i$ be an affine scheme for every $i\in I$. Then the open cover of the coproduct by the members of $X$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{twomembers}
+Let $X$ and $Y$ be schemes. The open cover of the coproduct by $X$ and $Y$ is finite. If $X$ and $Y$ are affine, then the open cover of the coproduct by $X$ and $Y$ is affine.
+\end{lemma}
+
+\begin{lemma}\label{subschemecover}
+Let $X$ be a scheme. Let $I$ be a quasi-coherent ideal sheaf on $X$. The standard affine open cover of the closed subscheme defined by $I$ is affine.
+\end{lemma}
+
+\end{document}

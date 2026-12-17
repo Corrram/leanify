@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about open covers, rational maps, Weierstrass curves, sieves and sheaves (agent JF, checkpoint 5): Birational schemes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Covers, curves and sheaves, batch JF: Birational schemes}
+
+\begin{lemma}\label{birationalsymmetric}
+Let $X$ and $Y$ be schemes. If $X$ is birational to $Y$, then $Y$ is birational to $X$.
+\end{lemma}
+
+\begin{lemma}\label{birationaltransitive}
+Let $X$, $Y$ and $Z$ be schemes. If $X$ is birational to $Y$ and $Y$ is birational to $Z$, then $X$ is birational to $Z$.
+\end{lemma}
+
+\begin{lemma}\label{densebirational}
+Let $X$ be a scheme. Let $U$ be an open subscheme of $X$. If $U$ is dense, then the underlying scheme of $U$ is birational to $X$.
+\end{lemma}
+
+\begin{lemma}\label{oversymmetric}
+Let $X$, $Y$ and $Z$ be schemes. Let $f\colon X\to Z$ be a morphism. Let $g\colon Y\to Z$ be a morphism. If $f$ is birationally equivalent to $g$, then $g$ is birationally equivalent to $f$. If $f$ is birationally equivalent to $g$, then $X$ is birational to $Y$. If $f$ is birationally equivalent to $g$ and $f$ is birational to an affine space over the base, then $g$ is birational to an affine space over the base.
+\end{lemma}
+
+\begin{lemma}\label{isorational}
+Let $X$ and $Y$ be schemes. Let $f\colon X\to Y$ be a morphism. If $f$ is an isomorphism, then $f$ is birational to an affine space over the base.
+\end{lemma}
+
+\end{document}

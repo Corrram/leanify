@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): monads and comonads on a category.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: monads and comonads on a category}
+
+\begin{lemma}\label{monads}
+Let $C$ be a category. Let $T$ be a monad on $C$. Let $X\in C$. Let $F\colon C\to C$ be a functor. Suppose that $F$ is the underlying functor of $T$. Then the multiplication of $T$ at $X$ is an epimorphism. Let $Y,Z\in C$, let $f\colon X\to Y$ and $g\colon Z\to Y$ be morphisms and let $S$ be a chain of composable morphisms in $C$. Suppose that $f$ is the unit of $T$ at $X$ and $g$ is the multiplication of $T$ at $X$. If $S$ is the chain formed by $F(f)$ and $g$, then the composite of $S$ is equal to $\mathrm{id}_Y$.
+\end{lemma}
+
+\begin{lemma}\label{monadadj}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ and $G\colon D\to C$ be functors. Let $T$ be a monad on $C$. Let $X\in C$. Suppose that $T$ is induced by an adjunction between $F$ and $G$. Then the underlying functor of $T$ is equal to $G\circ F$. If $F$ is fully faithful, then the unit of $T$ at $X$ is an isomorphism. If $G$ is fully faithful, then the multiplication of $T$ at $X$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{comonads}
+Let $C$ be a category. Let $T$ be a comonad on $C$. Let $X\in C$. Let $F\colon C\to C$ be a functor. Suppose that $F$ is the underlying functor of $T$. Then the comultiplication of $T$ at $X$ is a monomorphism. Let $Y,Z\in C$, let $f\colon Y\to X$ and $g\colon Y\to Z$ be morphisms and let $S$ be a chain of composable morphisms in $C$. Suppose that $f$ is the counit of $T$ at $X$ and $g$ is the comultiplication of $T$ at $X$. If $S$ is the chain formed by $g$ and $F(f)$, then the composite of $S$ is equal to $\mathrm{id}_Y$.
+\end{lemma}
+
+\begin{lemma}\label{comonadadj}
+Let $C$ and $D$ be categories. Let $F\colon C\to D$ and $G\colon D\to C$ be functors. Let $T$ be a comonad on $D$. Let $X\in D$. Suppose that $T$ is induced by an adjunction between $F$ and $G$. Then the underlying functor of $T$ is equal to $F\circ G$. If $G$ is fully faithful, then the counit of $T$ at $X$ is an isomorphism. If $F$ is fully faithful, then the comultiplication of $T$ at $X$ is an isomorphism.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,40 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Laurent series.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Laurent series}
+
+Throughout, let $R$ be a commutative ring.
+
+\begin{lemma}\label{lsres}
+Let $f$ be a Laurent series over $R$. Let $g$ be a Laurent series over $R$. If $g$ is the derivative of the Laurent series $f$, then the coefficient of the Laurent series $g$ in degree $-1$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{lsleib}
+Let $f$ be a Laurent series over $R$. Let $g$ be a Laurent series over $R$. Let $u$ be a Laurent series over $R$. Let $v$ be a Laurent series over $R$. If $u$ is the derivative of the Laurent series $f$ and $v$ is the derivative of the Laurent series $g$, then the derivative of the Laurent series $fg$ is $ug+fv$.
+\end{lemma}
+
+\begin{lemma}\label{lshasse}
+Let $f$ be a Laurent series over $R$. Let $g$ be a Laurent series over $R$. Let $h$ be a Laurent series over $R$. If $g$ is the derivative of the Laurent series $f$ and $h$ is the Hasse derivative of order $2$ of the Laurent series $f$, then the derivative of the Laurent series $g$ is $h+h$.
+\end{lemma}
+
+\begin{lemma}\label{lsmono}
+Let $a,b\in R$ and $m,n\in\mathbb{Z}$. Let $f$ be a Laurent series over $R$. Let $g$ be a Laurent series over $R$. If $f$ is the Laurent series with the single term of coefficient $a$ and degree $m$ and $g$ is the Laurent series with the single term of coefficient $b$ and degree $n$, then $fg$ is the Laurent series with the single term of coefficient $ab$ and degree $m+n$.
+\end{lemma}
+
+\begin{lemma}\label{lsord}
+Let $K$ be a field. Let $f$ be a nonzero Laurent series over $K$. Let $g$ be a nonzero Laurent series over $K$. Let $m$ be the order of the Laurent series $f$ and let $n$ be the order of the Laurent series $g$. Then $m+n$ is the order of the Laurent series $fg$.
+\end{lemma}
+
+\begin{lemma}\label{lspower}
+Let $K$ be a field. Let $f$ be a nonzero Laurent series over $K$. Let $n$ be the order of the Laurent series $f$. If $n\ge 0$, then there exists a formal power series $p$ over $K$ such that $f$ is the Laurent series of the power series $p$.
+\end{lemma}
+
+\end{document}

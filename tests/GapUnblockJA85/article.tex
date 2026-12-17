@@ -1,0 +1,52 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Weights of a representation of a nilpotent Lie algebra.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Weights of a representation of a nilpotent Lie algebra}
+
+Throughout, let $K$ be a field of characteristic zero, let $L$ be a nilpotent Lie algebra over $K$ and let $M$ be a finite-dimensional vector space over $K$.
+
+\begin{lemma}\label{wtdisj}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ and $\beta$ be maps from $L$ to $K$. Suppose that $\alpha(x)\ne\beta(x)$ for some $x\in L$. Let $m\in M$. If $m$ lies in the generalized weight space of $r$ for $\alpha$ and $m$ lies in the generalized weight space of $r$ for $\beta$, then $m=0$.
+\end{lemma}
+
+\begin{lemma}\label{wtin}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ and $\beta$ be maps from $L$ to $K$. Suppose that $\alpha(x)\ne0$ for some $x\in L$ and that $\beta$ is a weight of $r$. Let $\gamma$ be a map from $L$ to $K$. Suppose that $\gamma$ is the highest weight of the $\alpha$-string of weights of $r$ through $\beta$. Then $\gamma$ is a weight of $r$.
+\end{lemma}
+
+\begin{lemma}\label{wttop}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ and $\beta$ be maps from $L$ to $K$. Suppose that $\alpha(x)\ne0$ for some $x\in L$ and that $\beta$ is a weight of $r$. Let $\gamma$ and $\delta$ be maps from $L$ to $K$. Suppose that $\gamma$ is the highest weight of the $\alpha$-string of weights of $r$ through $\beta$ and that $\delta(x)=\gamma(x)+\alpha(x)$ for all $x\in L$. Then $\delta$ is not a weight of $r$.
+\end{lemma}
+
+\begin{lemma}\label{wtbot}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ and $\beta$ be maps from $L$ to $K$. Suppose that $\alpha(x)\ne0$ for some $x\in L$ and that $\beta$ is a weight of $r$. Let $\gamma$ be a map from $L$ to $K$. Suppose that $\gamma$ is the lowest weight of the $\alpha$-string of weights of $r$ through $\beta$. If the number of weights below $\beta$ in the $\alpha$-string of weights of $r$ is $1$, then $\gamma(x)=\beta(x)-\alpha(x)$ for all $x\in L$.
+\end{lemma}
+
+\begin{lemma}\label{wtnz}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ and $\beta$ be maps from $L$ to $K$. Suppose that $\alpha(x)\ne0$ for some $x\in L$ and that $\beta$ is a weight of $r$. Suppose that $\alpha$ is a weight of $r$. Let $\gamma$ be a map from $L$ to $K$. Suppose that $\gamma$ is the highest weight of the $\alpha$-string of weights of $r$ through $\beta$. Then $\gamma(x)\ne0$ for some $x\in L$.
+\end{lemma}
+
+\begin{lemma}\label{wtzero}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ and $\beta$ be maps from $L$ to $K$. Suppose that $\alpha(x)\ne0$ for some $x\in L$ and that $\beta$ is a weight of $r$. Let $\delta$ be a map from $L$ to $K$ with $\delta(x)=\beta(x)+\alpha(x)$ for all $x\in L$. If $\delta$ is not a weight of $r$, then the number of weights above $\beta$ in the $\alpha$-string of weights of $r$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{wtneg}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ and $\beta$ be maps from $L$ to $K$. Suppose that $\alpha(x)\ne0$ for some $x\in L$ and that $\beta$ is a weight of $r$. Let $\delta$ be a map from $L$ to $K$ with $\delta(x)=-\alpha(x)$ for all $x\in L$. Then the number of weights below $\beta$ in the $\alpha$-string of weights of $r$ is the number of weights above $\beta$ in the $\delta$-string of weights of $r$.
+\end{lemma}
+
+\begin{lemma}\label{wtlin}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ be a map from $L$ to $K$. Suppose that $\alpha$ is a weight of $r$. Let $x,y\in L$. Then $\alpha(x+y)=\alpha(x)+\alpha(y)$.
+\end{lemma}
+
+\begin{lemma}\label{wttriv}
+Let $(r_x)_{x\in L}$ be a family of maps from $M$ to $M$. Suppose that $r$ is a Lie algebra representation of $L$ on $M$. Let $\alpha$ be a map from $L$ to $K$. Suppose that $r_x(m)=0$ for all $x\in L$ and $m\in M$. If $\alpha$ is a weight of $r$, then $\alpha(x)=0$ for all $x\in L$.
+\end{lemma}
+
+\end{document}

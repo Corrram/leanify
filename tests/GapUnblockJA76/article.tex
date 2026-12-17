@@ -1,0 +1,32 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Universal enveloping algebras.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Universal enveloping algebras}
+
+Throughout, let $R$ be a commutative ring, let $L$ be a Lie algebra over $R$ and let $A$ be an algebra over $R$.
+
+\begin{lemma}\label{uebracket}
+Let $u$ be an element of the universal enveloping algebra of $L$ over $R$. Let $v$ be an element of the universal enveloping algebra of $L$ over $R$. Let $x,y\in L$. If $u$ is the image of $x$ in the universal enveloping algebra over $R$ and $v$ is the image of $y$ in the universal enveloping algebra over $R$, then $uv-vu$ is the image of $[x,y]$ in the universal enveloping algebra over $R$.
+\end{lemma}
+
+\begin{lemma}\label{uecomm}
+Let $u$ be an element of the universal enveloping algebra of $L$ over $R$. Let $v$ be an element of the universal enveloping algebra of $L$ over $R$. Let $x,y\in L$ with $[x,y]=0$. If $u$ is the image of $x$ in the universal enveloping algebra over $R$ and $v$ is the image of $y$ in the universal enveloping algebra over $R$, then $uv=vu$.
+\end{lemma}
+
+\begin{lemma}\label{uelift}
+Let $f\colon L\to A$ be a linear map. Suppose that $f([x,y])=f(x)f(y)-f(y)f(x)$ for all $x,y\in L$. Let $x\in L$. Let $u$ be an element of the universal enveloping algebra of $L$ over $R$. If $u$ is the image of $x$ in the universal enveloping algebra over $R$, then the image of $u$ under the homomorphism that extends $f$ is $f(x)$.
+\end{lemma}
+
+\begin{lemma}\label{uemul}
+Let $f\colon L\to A$ be a linear map. Suppose that $f([x,y])=f(x)f(y)-f(y)f(x)$ for all $x,y\in L$. Let $u$ be an element of the universal enveloping algebra of $L$ over $R$. Let $v$ be an element of the universal enveloping algebra of $L$ over $R$. Let $a,b\in A$. If $a$ is the image of $u$ under the homomorphism that extends $f$ and $b$ is the image of $v$ under the homomorphism that extends $f$, then the image of $uv$ under the homomorphism that extends $f$ is $ab$.
+\end{lemma}
+
+\end{document}

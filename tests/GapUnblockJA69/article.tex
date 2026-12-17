@@ -1,0 +1,28 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Euler points and Monge planes.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Euler points and Monge planes}
+
+Throughout, let $V$ be a real inner product space. Let $p,q,r\in V$ with $p\ne q$, $q\ne r$ and $p\ne r$. Let $S$ be an affinely independent subset of $V$ with $S=\{p,q,r\}$.
+
+\begin{lemma}\label{euler}
+Let $e$ be the Euler point at the vertex $p$ of the simplex with vertex set $S$. Let $m$ be the Monge point of the simplex with vertex set $S$. Then $2e=p+m$.
+\end{lemma}
+
+\begin{lemma}\label{eulernine}
+Let $e$ be the Euler point at the vertex $p$ of the simplex with vertex set $S$. Let $c$ be the center of the nine-point circle of the simplex with vertex set $S$. Then $\|e-c\|$ is the radius of the nine-point circle of the simplex with vertex set $S$.
+\end{lemma}
+
+\begin{lemma}\label{mongepl}
+Let $A$ be the Monge plane perpendicular to the edge from $p$ to $q$ of the simplex with vertex set $S$. Then the Monge point of the simplex with vertex set $S$ lies in $A$.
+\end{lemma}
+
+\end{document}

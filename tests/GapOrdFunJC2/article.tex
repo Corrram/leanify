@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): order duality, forgetful functors, the free constructions on ordered sets and pointed sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors between categories of ordered sets, batch JC4}
+
+\begin{lemma}\label{d4dualFinBddDistLat}
+Let $X$ be an object of the category of finite bounded distributive lattices. Let $D$ be a functor from the category of finite bounded distributive lattices to the category of finite bounded distributive lattices. Suppose that $D$ is the order duality functor on the category of finite bounded distributive lattices. Then $D(D(X))=X$.
+\end{lemma}
+
+\begin{lemma}\label{d4dualFinBoolAlg}
+Let $X$ be an object of the category of finite boolean algebras. Let $D$ be a functor from the category of finite boolean algebras to the category of finite boolean algebras. Suppose that $D$ is the order duality functor on the category of finite boolean algebras. Then $D(D(X))=X$.
+\end{lemma}
+
+\begin{lemma}\label{d4dualFinLinOrd}
+Let $X$ be an object of the category of nonempty finite linearly ordered sets. Let $D$ be a functor from the category of nonempty finite linearly ordered sets to the category of nonempty finite linearly ordered sets. Suppose that $D$ is the order duality functor on the category of nonempty finite linearly ordered sets. Then $D(D(X))=X$.
+\end{lemma}
+
+\begin{lemma}\label{d4dualPartOrdEmb}
+Let $X$ be an object of the category of order embeddings. Let $D$ be a functor from the category of order embeddings to the category of order embeddings. Suppose that $D$ is the order duality functor on the category of order embeddings. Then $D(D(X))=X$.
+\end{lemma}
+
+\begin{lemma}\label{d4adj}
+Let $D$ be a functor from the category of lattices to the category of lattices. Suppose that $D$ is the order duality functor on the category of lattices. Then $D$ is fully faithful and $D$ is left adjoint to $D$.
+\end{lemma}
+
+\begin{lemma}\label{d4semi}
+Let $D$ be a functor from the category of bounded join semilattices to the category of bounded meet semilattices. Let $E$ be a functor from the category of bounded meet semilattices to the category of bounded join semilattices. Suppose that $D$ is the order duality functor from the category of bounded join semilattices to the category of bounded meet semilattices. Suppose moreover that $E$ is the order duality functor from the category of bounded meet semilattices to the category of bounded join semilattices. Then $D$ is left adjoint to $E$.
+\end{lemma}
+
+\begin{lemma}\label{e4anti}
+Let $A$ be a functor from the category of preordered sets to the category of partially ordered sets. Let $U$ be a functor from the category of partially ordered sets to the category of preordered sets. Suppose that $A$ is the antisymmetrization functor from the category of preordered sets to the category of partially ordered sets. Suppose moreover that $U$ is the forgetful functor from the category of partially ordered sets to the category of preordered sets. Then $A$ is left adjoint to $U$ and $U$ is fully faithful.
+\end{lemma}
+
+\begin{lemma}\label{e4free}
+Let $F$ be a functor from the category of lattices to the category of bounded lattices. Let $U$ be a functor from the category of bounded lattices to the category of lattices. Suppose that $F$ is the free bounded lattice functor from the category of lattices to the category of bounded lattices. Suppose moreover that $U$ is the forgetful functor from the category of bounded lattices to the category of lattices. Then $F$ is left adjoint to $U$.
+\end{lemma}
+
+\begin{lemma}\label{e4pointed}
+Let $F$ be a functor from the category of sets to the category of pointed sets. Let $U$ be a functor from the category of pointed sets to the category of sets. Suppose that $F$ is the free pointed set functor from the category of sets to the category of pointed sets. Suppose moreover that $U$ is the forgetful functor from the category of pointed sets to the category of sets. Then $F$ is left adjoint to $U$.
+\end{lemma}
+
+\begin{lemma}\label{e4partial}
+Let $F$ be a functor from the category of partial functions to the category of pointed sets. Let $J$ be a functor from the category of sets to the category of partial functions. Suppose that $F$ is the free pointed set functor from the category of partial functions to the category of pointed sets. Suppose moreover that $J$ is the inclusion functor from the category of sets to the category of partial functions. Then $F$ is fully faithful and $J$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{e4removing}
+Let $F$ be a functor from the category of partial functions to the category of pointed sets. Let $G$ be a functor from the category of pointed sets to the category of partial functions. Suppose that $F$ is the free pointed set functor from the category of partial functions to the category of pointed sets. Suppose moreover that $G$ is the functor removing the base point from the category of pointed sets to the category of partial functions. Then $G$ is fully faithful and $F$ is left adjoint to $G$.
+\end{lemma}
+
+\end{document}

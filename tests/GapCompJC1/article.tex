@@ -1,0 +1,82 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): compositions of a natural number, integer partitions.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Compositions and partitions of numbers, batch JC4}
+
+\begin{lemma}\label{m5len}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Then the length of $c$ is at most $n$.
+\end{lemma}
+
+\begin{lemma}\label{m5part}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Let $k$ be the length of $c$ and let $i\in\mathbb{N}$ with $1\le i\le k$. Let $a$ be the $i$-th part of $c$. Then $a\ge 1$.
+\end{lemma}
+
+\begin{lemma}\label{m5sum}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Let $k$ be the length of $c$ and let $s$ be the sum of the first $k$ parts of $c$. Then $s=n$.
+\end{lemma}
+
+\begin{lemma}\label{m5ones}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Then the length of $c$ equals $n$ if and only if $c$ equals the composition of $n$ into ones.
+\end{lemma}
+
+\begin{lemma}\label{m5single}
+Let $n\in\mathbb{N}$ with $n\ge 1$ and let $c$ be a composition of $n$. Then the length of $c$ equals $1$ if and only if $c$ equals the composition of $n$ with one part.
+\end{lemma}
+
+\begin{lemma}\label{m5reverse}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Then the reverse of $c$ is a composition of $n$. Moreover, the reverse of the reverse of $c$ equals $c$.
+\end{lemma}
+
+\begin{lemma}\label{m5append}
+Let $m,n\in\mathbb{N}$, let $c$ be a composition of $m$ and let $d$ be a composition of $n$. Let $k=m+n$. Then the concatenation of $c$ and $d$ is a composition of $k$.
+\end{lemma}
+
+\begin{lemma}\label{m5index}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Let $j\in\mathbb{N}$ with $1\le j\le n$ and let $i$ be the number of the part of $c$ containing $j$. Then the sum of the first $i$ parts of $c$ is at least $j$.
+\end{lemma}
+
+\begin{lemma}\label{m5partial}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Let $m$ be a partial sum of $c$. Then $m\le n$.
+\end{lemma}
+
+\begin{lemma}\label{m5gather}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Let $k$ be the length of $c$ and let $d$ be a composition of $k$. Then the length of the composition obtained from $c$ by adding up parts according to $d$ equals the length of $d$.
+\end{lemma}
+
+\begin{lemma}\label{m5ofcomp}
+Let $n\in\mathbb{N}$ and let $c$ be a composition of $n$. Then the integer partition given by $c$ is an integer partition of $n$.
+\end{lemma}
+
+\begin{lemma}\label{m5indiscrete}
+Let $n\in\mathbb{N}$ with $n\ge 1$ and let $c$ be a composition of $n$. If the length of $c$ equals $1$, then the integer partition given by $c$ equals the integer partition of $n$ with one part.
+\end{lemma}
+
+\begin{lemma}\label{m5euler}
+Let $n\in\mathbb{N}$. Then the number of the integer partitions of $n$ into odd parts equals the number of the integer partitions of $n$ into distinct parts.
+\end{lemma}
+
+\begin{lemma}\label{m5odddistinct}
+Let $n\in\mathbb{N}$ and let $\mu$ be an integer partition of $n$ with distinct odd parts. Then $\mu$ has distinct parts and $\mu$ has odd parts.
+\end{lemma}
+
+\begin{lemma}\label{m5restricted}
+Let $n\in\mathbb{N}$ and let $A,B\subseteq\mathbb{R}$ with $A\subseteq B$. Let $\mu$ be an integer partition of $n$ with parts in $A$. Then $\mu$ has parts in $B$.
+\end{lemma}
+
+\begin{lemma}\label{m5copies}
+Let $n\in\mathbb{N}$ and let $\mu$ be an integer partition of $n$ with fewer than $2$ copies of each part. Then $\mu$ has distinct parts.
+\end{lemma}
+
+\begin{lemma}\label{m5conjugate}
+Let $n\in\mathbb{N}$ and let $\mu$ be an integer partition of $n$. Then the conjugate partition of $\mu$ is an integer partition of $n$. Moreover, the conjugate partition of the conjugate partition of $\mu$ equals $\mu$.
+\end{lemma}
+
+\end{document}

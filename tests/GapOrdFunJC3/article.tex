@@ -1,0 +1,58 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows of the ledger (full Mathlib support, the tail, batch JC4): order duality, forgetful functors, the free constructions on ordered sets and pointed sets.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Functors between categories of ordered sets, batch JC4}
+
+\begin{lemma}\label{e4partialcomp}
+Let $F$ be a functor from the category of partial functions to the category of pointed sets. Suppose that $F$ is the free pointed set functor from the category of partial functions to the category of pointed sets. Then $F$ is essentially surjective.
+\end{lemma}
+
+\begin{lemma}\label{e4graph}
+Let $F$ be a functor from the category of sets to the category of relations. Suppose that $F$ is the graph functor from the category of sets to the category of relations. Then $F$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{e4bipfst}
+Let $F$ be a functor from the category of pointed sets to the category of bipointed sets. Let $U$ be a functor from the category of bipointed sets to the category of pointed sets. Suppose that $F$ is the functor adjoining a second base point from the category of pointed sets to the category of bipointed sets. Suppose moreover that $U$ is the functor forgetting the second base point from the category of bipointed sets to the category of pointed sets. Then $F$ is left adjoint to $U$.
+\end{lemma}
+
+\begin{lemma}\label{e4bipsnd}
+Let $F$ be a functor from the category of pointed sets to the category of bipointed sets. Let $U$ be a functor from the category of bipointed sets to the category of pointed sets. Suppose that $F$ is the functor adjoining a first base point from the category of pointed sets to the category of bipointed sets. Suppose moreover that $U$ is the functor forgetting the first base point from the category of bipointed sets to the category of pointed sets. Then $F$ is left adjoint to $U$.
+\end{lemma}
+
+\begin{lemma}\label{e4locale}
+Let $O$ be a functor from the category of topological spaces to the category of locales. Let $P$ be a functor from the category of locales to the category of topological spaces. Suppose that $O$ is the functor of open sets from the category of topological spaces to the category of locales. Suppose moreover that $P$ is the functor of points from the category of locales to the category of topological spaces. Then $O$ is left adjoint to $P$.
+\end{lemma}
+
+\begin{lemma}\label{e4spec}
+Let $S$ be a functor from the category of topological spaces to the category of preordered sets. Suppose that $S$ is the specialization functor from the category of topological spaces to the category of preordered sets. Then $S$ is faithful.
+\end{lemma}
+
+\begin{lemma}\label{e4stone}
+Let $F$ be a functor from the category of boolean rings to the category of boolean algebras. Let $G$ be a functor from the category of boolean algebras to the category of boolean rings. Suppose that $F$ is the forgetful functor from the category of boolean rings to the category of boolean algebras. Suppose moreover that $G$ is the forgetful functor from the category of boolean algebras to the category of boolean rings. Then $F$ is left adjoint to $G$ and $F$ is fully faithful.
+\end{lemma}
+
+\begin{lemma}\label{f4bool}
+Let $F$ be a functor from the category of boolean algebras to the category of heyting algebras. Let $G$ be a functor from the category of heyting algebras to the category of bounded distributive lattices. Let $H$ be a functor from the category of boolean algebras to the category of bounded distributive lattices. Suppose that $F$ is the forgetful functor from the category of boolean algebras to the category of heyting algebras. Suppose moreover that $G$ is the forgetful functor from the category of heyting algebras to the category of bounded distributive lattices. Suppose moreover that $H$ is the forgetful functor from the category of boolean algebras to the category of bounded distributive lattices. Then $G\circ F=H$.
+\end{lemma}
+
+\begin{lemma}\label{f4square}
+Let $F$ be a functor from the category of bounded lattices to the category of lattices. Let $G$ be a functor from the category of lattices to the category of partially ordered sets. Let $H$ be a functor from the category of bounded lattices to the category of bounded partially ordered sets. Let $K$ be a functor from the category of bounded partially ordered sets to the category of partially ordered sets. Suppose that $F$ is the forgetful functor from the category of bounded lattices to the category of lattices. Suppose moreover that $G$ is the forgetful functor from the category of lattices to the category of partially ordered sets. Suppose moreover that $H$ is the forgetful functor from the category of bounded lattices to the category of bounded partially ordered sets. Suppose moreover that $K$ is the forgetful functor from the category of bounded partially ordered sets to the category of partially ordered sets. Then $G\circ F=K\circ H$.
+\end{lemma}
+
+\begin{lemma}\label{f4dist}
+Let $F$ be a functor from the category of bounded distributive lattices to the category of bounded lattices. Let $G$ be a functor from the category of bounded lattices to the category of lattices. Let $H$ be a functor from the category of bounded distributive lattices to the category of distributive lattices. Let $K$ be a functor from the category of distributive lattices to the category of lattices. Suppose that $F$ is the forgetful functor from the category of bounded distributive lattices to the category of bounded lattices. Suppose moreover that $G$ is the forgetful functor from the category of bounded lattices to the category of lattices. Suppose moreover that $H$ is the forgetful functor from the category of bounded distributive lattices to the category of distributive lattices. Suppose moreover that $K$ is the forgetful functor from the category of distributive lattices to the category of lattices. Then $G\circ F=K\circ H$.
+\end{lemma}
+
+\begin{lemma}\label{f4lin}
+Let $F$ be a functor from the category of linearly ordered sets to the category of lattices. Let $G$ be a functor from the category of nonempty finite linearly ordered sets to the category of linearly ordered sets. Suppose that $F$ is the forgetful functor from the category of linearly ordered sets to the category of lattices. Suppose moreover that $G$ is the forgetful functor from the category of nonempty finite linearly ordered sets to the category of linearly ordered sets. Then $F$ and $G$ are fully faithful.
+\end{lemma}
+
+\end{document}

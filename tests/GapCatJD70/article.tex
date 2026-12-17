@@ -1,0 +1,18 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): Rows about categories (full Mathlib support, batch JD, checkpoint 4): the comparison functor of an adjunction.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Categories, batch JD: the comparison functor of an adjunction}
+
+\begin{lemma}\label{comparison}
+Let $C$ be a category. Let $D$ be a category. Let $F\colon C\to D$ and $G\colon D\to C$ be functors. Let $T$ be a monad on $C$. Let $K\colon D\to\mathrm{EM}(T)$ be a functor. Let $U\colon\mathrm{EM}(T)\to C$ be a functor. Suppose that $K$ is induced by the adjunction between $F$ and $G$ and $U$ is the forgetful functor from $\mathrm{EM}(T)$ to $C$. Then $G=U\circ K$. If $K$ is an equivalence of categories, then $G$ is monadic.
+\end{lemma}
+
+\end{document}

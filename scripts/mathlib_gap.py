@@ -244,9 +244,16 @@ DEVICES = {
     # shape-embedding for $R$ and $S$`; a complex along one by the embeddings of `ℕ` into `ℤ` at a degree `p`
     # (`embeddingUpIntLE p`), since a complex of an arbitrary shape is no object of an article)
     "shape embedding": "ComplexShape.Embedding",
-    # (the elements of an object of a concrete category are the elements of the type that the object bundles)
+    # (the elements of an object of a concrete category are the elements of the type that the object bundles,
+    # checked on the constructors of the vocabulary in tests/ModelsCheck/Carriers.lean)
     "bundled carrier": """CategoryTheory.Bundled.α CommRingCat.carrier ModuleCat.carrier RingCat.carrier
-        AddCommGrpCat.carrier GrpCat.carrier MonCat.carrier AddGrpCat.carrier""",
+        AddCommGrpCat.carrier GrpCat.carrier MonCat.carrier AddGrpCat.carrier Rep.V
+        Preord.carrier PartOrd.carrier PartOrdEmb.carrier LinOrd.carrier Lat.carrier DistLat.carrier
+        BoolAlg.carrier Frm.carrier HeytAlg.carrier CompleteLat.carrier MagmaCat.carrier
+        AddMagmaCat.carrier Semigrp.carrier AddSemigrp.carrier AddMonCat.carrier AddCommMonCat.carrier
+        CommMonCat.carrier CommGrpCat.carrier SemiRingCat.carrier CommSemiRingCat.carrier
+        BoolRing.carrier SemimoduleCat.carrier AlgCat.carrier CommAlgCat.carrier BialgCat.carrier
+        CommBialgCat.carrier HopfAlgCat.carrier FGModuleCat.carrier""",
     # (a morphism of schemes is a morphism of the category; a partial map from `X` to `Y` is a morphism `f : U ⟶ Y`
     # along a dominant open immersion `j : U ⟶ X`, `$f$ is partial-map-forming along $j$`; a rational map is said by a
     # partial map of its class, a partial isomorphism by two dominant open immersions of one scheme)
@@ -468,6 +475,18 @@ for _d, _hs in {
     "oriented space": "Orientation",
 }.items():
     DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
+# JA, checkpoint 5 (batch JA5): `Let $f$ be a Laurent series over $R$`, `a formal group law over $R$`, `an element of the universal enveloping
+# algebra of $L$ over $R$`, `a projective subspace of $V$ over $K$`, `a generating set of $G$`, `a finite place`, `a Lie algebra two-cocycle`
+READABLE |= {"LaurentSeries", "FormalGroup", "UniversalEnvelopingAlgebra"}
+for _d, _hs in {
+    # (a finite Galois subextension is the set of its elements, a generating set the set of the generators)
+    "subset": "FiniteGaloisIntermediateField Projectivization.Subspace Group.Generators",
+    # (a finite place is its absolute value, a cochain the map of two arguments)
+    "map": "NumberField.FinitePlace LieModule.Cohomology.twoCochain LieModule.Weight LieDerivation ContRepresentation",
+    # (generators of an algebra are the family of their values)
+    "family": "Algebra.Generators",
+}.items():
+    DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
 # JA: end
 # JC
 # Sorts of the field `types`: `a matroid on $X$` (with its ground set: `on $A$` for a subset `A`), `a multigraph on $V$ with
@@ -551,6 +570,10 @@ DEVICES["class of morphisms"] = DEVICES.get("class of morphisms", "") + " Algebr
 # that it is on
 READABLE |= {"CategoryTheory.Sieve", "CategoryTheory.Presieve", "CategoryTheory.PreZeroHypercover", "CategoryTheory.GrothendieckTopology.Point",
              "AlgebraicGeometry.Scheme.Opens", "AlgebraicGeometry.Scheme.IdealSheafData", "AlgebraicGeometry.Scheme.Modules"}
+# JF, checkpoint 5: open covers of schemes, rational maps, rational points and coordinate rings of Weierstrass curves, presheaves and
+# sheaves of sets on a topological space as sorts, each element with the scheme, the curve or the space that it is on
+READABLE |= {"AlgebraicGeometry.Scheme.OpenCover", "AlgebraicGeometry.Scheme.AffineOpenCover", "AlgebraicGeometry.Scheme.RationalMap", "WeierstrassCurve.Affine.Point",
+             "WeierstrassCurve.Affine.CoordinateRing", "TopCat.Presheaf", "TopCat.Sheaf"}
 # JF: end
 # JB, checkpoint 3: the categories of spaces, of profinite and of seminormed groups, topological pairs, locally ringed and presheafed
 # spaces, hyperreal numbers, the points of the Gromov-Hausdorff space and the cell structures as sorts
@@ -584,6 +607,16 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JB: end (checkpoint 4)
+# JB5: light condensed sets and modules. A local trivialization is represented
+# by its fibre coordinate. A restricted product is a subset of the choosing maps.
+READABLE |= {"LightCondSet", "LightCondMod", "LightCondAb"}
+DEVICES["map"] += " Bundle.Trivialization"
+DEVICES["subset"] += " RestrictedProduct"
+# JB6: WithLp keeps the values and changes the norm. PreLp and PiLp are
+# indexed families. The disjoint union represents the total space of a bundle.
+DEVICES["synonym"] += " WithLp"
+DEVICES["family"] += " PreLp PiLp"
+DEVICES["member"] += " Bundle.TotalSpace"
 # JD: categories built from a category or a set, and gluing data as a sort (`$P\in\mathrm{Center}(C)$`, `$X\in\mathrm{Disc}(I)$`,
 # `Let $D$ be a gluing datum in $C$.`; batch JD2)
 READABLE |= {"CategoryTheory.Center", "CategoryTheory.FreeMonoidalCategory",
@@ -621,13 +654,32 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES[_d] + " " + _hs) if _d in DEVICES else _hs
 # JD: end (batch JD3)
+# JD: categories built from a category with a functor or an object (`$P\in\mathrm{StructuredArrow}(X,F)$`, `$\mathrm{Join}(C,D)$`,
+# `$\mathrm{EM}(T)$`, `$\mathrm{CoEM}(T)$`, `$\mathrm{Alg}(F)$`, `$\mathrm{Coalg}(F)$`, `$\mathrm{El}(F)$`, `$\mathrm{Mono}(X)$`), and sorts for
+# `Let $T$ be a monad on $C$.`, `a comonad on $C$`, `a chain of composable morphisms in $C$`, `a subfunctor of $F$` (batch JD4)
+READABLE |= {"CategoryTheory.StructuredArrow", "CategoryTheory.CostructuredArrow", "CategoryTheory.Join", "CategoryTheory.Comonad",
+             "CategoryTheory.Monad.Algebra", "CategoryTheory.Comonad.Coalgebra", "CategoryTheory.Endofunctor.Algebra",
+             "CategoryTheory.Endofunctor.Coalgebra", "CategoryTheory.Functor.Elements", "CategoryTheory.MonoOver",
+             "CategoryTheory.ComposableArrows", "CategoryTheory.Subfunctor"}
+# JD: end (batch JD4)
+# The lower and upper adjoints determine the choice function by choice_eq.
+DEVICES["adjoint pair"] = "GaloisInsertion GaloisCoinsertion"
+# JC, checkpoint 4: the categories of ordered sets, of pointed sets, of relations and of locales; walks, compositions, integer
+# partitions, directed paths, chains, germs, terms, sentences and Turing machines (with their indices, as sorts of the vocabulary)
+READABLE |= {"Preord", "PartOrd", "LinOrd", "Lat", "DistLat", "BddOrd", "BddLat", "BddDistLat", "BoolAlg", "HeytAlg", "Frm",
+             "CompleteLat", "SemilatSupCat", "SemilatInfCat", "FinPartOrd", "FinBddDistLat", "FinBoolAlg", "NonemptyFinLinOrd",
+             "PartOrdEmb", "ωCPO", "Pointed", "Bipointed", "PartialFun", "CategoryTheory.RelCat",
+             "SimpleGraph.Walk", "SimpleGraph.ConnectedComponent", "Composition", "Nat.Partition", "Quiver.Path", "RelSeries",
+             "Filter.Germ", "FirstOrder.Language.Term", "FirstOrder.Language.Sentence", "Turing.TM0.Machine"}
+DEVICES["arrow"] += """ Preord.Hom PartOrd.Hom LinOrd.Hom Lat.Hom DistLat.Hom BddOrd.Hom BddLat.Hom BddDistLat.Hom BoolAlg.Hom
+    HeytAlg.Hom Frm.Hom CompleteLat.Hom SemilatSupCat.Hom SemilatInfCat.Hom PartOrdEmb.Hom Pointed.Hom Bipointed.Hom"""
 # JC, checkpoint 3: partial bijections, Dedekind cuts, hypergraphs, digraphs, edge labelings, context-free rules, codes of partial
 # recursive functions, incidence algebras, antisymmetrizations and strict chains as sorts
 READABLE |= {"PEquiv", "DedekindCut", "Hypergraph", "Digraph", "SimpleGraph.EdgeLabeling", "ContextFreeRule", "Nat.Partrec.Code",
              "IncidenceAlgebra", "Antisymmetrization", "LTSeries"}
 for _d, _hs in {
     # (a partition, a filter basis: the set of its sets, `$\mathcal{C}$ is a partition of $A$`; an indexed one is a family)
-    "sets of subsets": "Partition FilterBasis SimpleGraph.Partition",
+    "sets of subsets": "Partition FilterBasis SimpleGraph.Partition Finpartition",
     "family": "IndexedPartition",
     # (a subset with the property; a component outside a set is the set of its vertices)
     "subset": "BooleanSubalgebra Sublocale Order.PFilter Interval NonemptyInterval SimpleGraph.ComponentCompl",
@@ -640,6 +692,18 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JC: end (checkpoint 3)
+# A first-order symbol carries its language and arity. A formula carries its language and context size.
+READABLE |= {"FirstOrder.Language.LHom", "FirstOrder.Language.Functions",
+             "FirstOrder.Language.Relations", "FirstOrder.Language.BoundedFormula"}
+# Index categories of finite diagrams. The two labels are objects of the discrete category.
+READABLE |= {"CategoryTheory.Limits.WalkingParallelPair", "CategoryTheory.Limits.WalkingSpan",
+             "CategoryTheory.Limits.WalkingCospan", "CategoryTheory.Limits.WalkingReflexivePair",
+             "CategoryTheory.WalkingIso"}
+DEVICES["object of the discrete category"] = "CategoryTheory.Limits.WalkingPair"
+DEVICES["arrow"] += " CategoryTheory.Limits.WalkingParallelPairHom CategoryTheory.Limits.WalkingCospan.Hom CategoryTheory.Limits.WalkingReflexivePair.Hom"
+# Tuples carry the length equality of List.Vector and Sym.
+DEVICES["list"] += " List.Vector"
+DEVICES["multiset"] = (DEVICES.get("multiset", "") + " Sym").strip()
 # JE, checkpoint 3: chain complexes, short complexes, split simplicial objects, connected components of simplicial sets, cylinder and
 # path objects, homotopy classes, the homotopy categories of a model category, the augmented simplex category and the category
 # presented by the simplicial identities as sorts
@@ -668,6 +732,15 @@ READABLE |= {"SSet.Subcomplex", "SSet.S", "SSet.N", "SSet.Edge", "CategoryTheory
 # (a functor that carries one class of morphisms into the other: `$F$ is compatible with $W$ and $V$`)
 DEVICES["arrow"] = (DEVICES.get("arrow", "") + " CategoryTheory.LocalizerMorphism").strip()
 # JE: end (checkpoint 4)
+# A sheaf is a presheaf F with the condition that F is a sheaf for J.
+# Morphisms are natural transformations between two such presheaves.
+DEVICES["sheaf"] = "CategoryTheory.Sheaf"
+# A presheaf of modules carries its presheaf of rings, tested in GapSiteModules.
+READABLE |= {"PresheafOfModules"}
+# A sheaf of modules is a presheaf of modules satisfying both sheaf conditions.
+DEVICES["sheaf of modules"] = "SheafOfModules"
+# Resolutions with their objects, truncated simplicial sets with their levels.
+READABLE |= {"CategoryTheory.ProjectiveResolution", "CategoryTheory.InjectiveResolution", "SSet.Truncated"}
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run

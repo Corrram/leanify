@@ -1,0 +1,5 @@
+tests/GapUnblockJB41/article.tex:15:150: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \operatorname{TypeFamilyOf}(X)(Y)\Rightarrow \forall z\in Y\to \mathrm{Prop},\ \forall s\in Y\to \mathrm{Prop}\text{ with }(\forall t\in Y\text{ with }z(t),\ s(t)),\ \forall t\in X\to Y\text{ with }\operatorname{JBRestrictedProductOf}(b\mapsto \top)(b\mapsto \top)(z)(t),\ \operatorname{JBRestrictedProductOf}(b\mapsto \top)(b\mapsto \top)(s)(t)
+tests/GapUnblockJB41/article.tex:15:150: info: claim 0 is meaningful if: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \operatorname{TypeFamilyOf}(X)(Y)\Rightarrow \forall z\in Y\to \mathrm{Prop},\ \forall s\in Y\to \mathrm{Prop}\text{ with }(\forall t\in Y\text{ with }z(t),\ s(t)),\ \forall t\in X\to Y,\ \operatorname{JBRestrictedProductDomOf}(b\mapsto \top)(b\mapsto \top)(z)\land (\operatorname{JBRestrictedProductOf}(b\mapsto \top)(b\mapsto \top)(z)(t)\Rightarrow \operatorname{JBRestrictedProductDomOf}(b\mapsto \top)(b\mapsto \top)(s))
+tests/GapUnblockJB41/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

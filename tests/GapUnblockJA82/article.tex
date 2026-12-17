@@ -1,0 +1,48 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab={types,complex}]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): The types that blocked rows of the ledger, team A (batch JA, checkpoint 5): Modular forms of level one.
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Modular forms of level one}
+
+Throughout, let $z$ be a complex number with $\operatorname{Im}(z)>0$.
+
+\begin{lemma}\label{mfproduct}
+Let $f$ be a level-one modular form. Let $g$ be a level-one modular form. Let $a$ be the value of the modular form $f$ at $z$ and let $b$ be the value of the modular form $g$ at $z$. Then the value of the modular form $fg$ at $z$ is $ab$.
+\end{lemma}
+
+\begin{lemma}\label{mfweight}
+Let $f$ be a level-one modular form. Let $g$ be a level-one modular form. Let $k$ be the weight of the modular form $f$ and let $m$ be the weight of the modular form $g$. Then the weight of the modular form $fg$ is $k+m$.
+\end{lemma}
+
+\begin{lemma}\label{mfpower}
+Let $f$ be a level-one modular form. Let $n\in\mathbb{N}$. Let $a$ be the value of the modular form $f$ at $z$. Then the value of the modular form $f^n$ at $z$ is $a^n$.
+\end{lemma}
+
+\begin{lemma}\label{mfcusp}
+Let $f$ be a level-one modular form. Then $f$ is a level-one cusp form if and only if the Fourier coefficient of the modular form $f$ of index $0$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{mfsmall}
+Let $f$ be a level-one cusp form. If the weight of the modular form $f$ is less than $12$, then the value of the modular form $f$ at $z$ is $0$.
+\end{lemma}
+
+\begin{lemma}\label{mfconst}
+Let $k\ge 2$ be an integer. Let $E$ be a level-one modular form. If $E$ is the normalized Eisenstein series of weight $2k$, then the Fourier coefficient of the modular form $E$ of index $0$ is $1$.
+\end{lemma}
+
+\begin{lemma}\label{mffour}
+Let $E$ be a level-one modular form. If $E$ is the normalized Eisenstein series of weight $4$, then the Fourier coefficient of the modular form $E$ of index $1$ is $240$.
+\end{lemma}
+
+\begin{lemma}\label{mfdelta}
+Let $E$ be a level-one modular form. Let $F$ be a level-one modular form. Let $a$ be the value of the modular form $E$ at $z$ and let $b$ be the value of the modular form $F$ at $z$. Let $d$ be the modular discriminant at $z$. If $E$ is the normalized Eisenstein series of weight $4$ and $F$ is the normalized Eisenstein series of weight $6$, then $1728d=a^3-b^2$.
+\end{lemma}
+
+\end{document}
