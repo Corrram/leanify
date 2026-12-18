@@ -1,0 +1,25 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Adjunctions and ambient cells}
+
+\begin{lemma}\label{triangle}
+Let $C$ be a bicategory and let $A$ be a bicategorical adjunction in $C$.
+Then $A$ is triangular at the left adjoint.
+\end{lemma}
+
+\begin{lemma}\label{mates}
+Let $C$ be a bicategory and let $A$ be an adjunction two-cell in $C$.
+Then $A$ is conjugate on the adjoints.
+\end{lemma}
+
+\begin{lemma}\label{domain}
+Let $C$ be a bicategory and let $A$ be an induced two-cell over $C$.
+Let $f$ be an induced one-cell over $C$ and let $B$ be a bicategorical two-cell in $C$.
+If $f$ is the source cell of $A$ and $B$ is the ambient two-cell of $A$, then the domain one-cell of $B$ is the ambient one-cell of $f$.
+\end{lemma}
+
+\end{document}

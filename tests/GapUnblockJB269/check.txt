@@ -1,0 +1,5 @@
+tests/GapUnblockJB269/article.tex:15:126: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{PseudoEMetricSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PseudoEMetricSpace}(Y)\Rightarrow \forall z\in \operatorname{JBIsometricArrowOf}(X)(Y),\ \operatorname{Bijective}(\operatorname{isometricArrowFun}(z))
+tests/GapUnblockJB269/article.tex:19:125: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{PseudoEMetricSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PseudoEMetricSpace}(Y)\Rightarrow \forall z\in \operatorname{JBSimilarityArrowOf}(X)(Y),\ \operatorname{Bijective}(\operatorname{similarityArrowFun}(z))
+tests/GapUnblockJB269/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,33 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Objects and induced arrows}
+
+\begin{lemma}\label{strict}
+Let $C$ be a category and let $A$ be an outgoing category isomorphism on $C$.
+Then $A$ is strictly invertible on the source.
+\end{lemma}
+
+\begin{lemma}\label{induced}
+Let $C$ be a category and let $A$ be an induced category arrow over $C$.
+Then $A$ is represented in the base category.
+\end{lemma}
+
+\begin{lemma}\label{closure}
+Let $C$ be a category and let $R$ be a hom-relation of $C$. Then $R$ is contained in its composition closure.
+\end{lemma}
+
+\begin{lemma}\label{discrete}
+Let $C$ be a set and let $A$ be a discrete category object over $C$. Let $X\in C$.
+If $X$ is the underlying discrete element of $A$, then $A$ is the discrete category point of $X$.
+\end{lemma}
+
+\begin{lemma}\label{tensor}
+Let $C$ be a monoidal category and let $A$ be a reversed tensor object over $C$. Let $X\in C$.
+If $X$ is the original tensor object of $A$, then $A$ is the reversed tensor object of $X$.
+\end{lemma}
+
+\end{document}

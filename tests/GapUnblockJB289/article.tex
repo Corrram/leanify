@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 64, batch JB64)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Delone configurations}
+
+\begin{lemma}\label{packing}
+Let $X$ be a metric space. Let $D$ be a Delone configuration in $X$. Then the specified packing radius of $D$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{covering}
+Let $X$ be a metric space. Let $D$ be a Delone configuration in $X$. Then the specified covering radius of $D$ is positive.
+\end{lemma}
+
+\begin{lemma}\label{separation}
+Let $X$ be a metric space. Let $D$ be a Delone configuration in $X$. Then $D$ is separated at the specified packing radius.
+\end{lemma}
+
+\begin{lemma}\label{carrier}
+Let $X$ be a metric space. Let $D$ be a Delone configuration in $X$. Then the point set of $D$ is a Delone set.
+\end{lemma}
+
+\end{document}

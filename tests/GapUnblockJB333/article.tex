@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 82, batch JB82)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Discrete probability laws}
+
+\begin{lemma}\label{binomial}
+Let $p$ be a binomial parameter pair. Then the binomial law of $p$ is normalized to unit mass.
+\end{lemma}
+
+\begin{lemma}\label{geometric}
+Let $p$ be a positive success probability. Then the geometric law of $p$ is normalized to unit mass.
+\end{lemma}
+
+\begin{lemma}\label{poisson}
+Let $p$ be a Poisson rate. Then the Poisson law of $p$ is normalized to unit mass.
+\end{lemma}
+
+\begin{lemma}\label{bernoulli}
+Let $X$ be a measurable space and let $p$ be a Bernoulli parameter triple on $X$. Then the Bernoulli law of $p$ is a probability measure on $X$.
+\end{lemma}
+
+\end{document}

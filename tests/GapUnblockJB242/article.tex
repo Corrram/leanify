@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 46, batch JB46)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Values and preorders}
+
+\begin{lemma}\label{value}
+Let $B$ be a monoid with zero and let $x$ be a value monoid element over $B$. Then the value in the codomain of $x$ belongs to the associated monoid range of $x$.
+\end{lemma}
+
+\begin{lemma}\label{preorder}
+Let $R$ be a commutative ring with a valuative relation and let $x$ be an element of the valuative preorder copy of $R$. Then the valuative copy of the original ring element of $x$ equals $x$.
+\end{lemma}
+
+\end{document}

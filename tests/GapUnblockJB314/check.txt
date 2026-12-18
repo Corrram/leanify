@@ -1,0 +1,5 @@
+tests/GapUnblockJB314/article.tex:15:96: info: claim 0: \forall x\in \operatorname{JBPrescribedMapOf},\ \forall y\in \operatorname{JBSimpHomotopyOf}\text{ with }\operatorname{simpHomotopyIn}(x)(y),\ \operatorname{cylinderStart}(\operatorname{cylinderHomotopy}(y))=\operatorname{relativeArrow}(\operatorname{firstRelative}(y))
+tests/GapUnblockJB314/article.tex:19:96: info: claim 1: \forall x\in \operatorname{JBPrescribedMapOf},\ \forall y\in \operatorname{JBSimpHomotopyOf}\text{ with }\operatorname{simpHomotopyIn}(x)(y),\ \operatorname{cylinderEnd}(\operatorname{cylinderHomotopy}(y))=\operatorname{relativeArrow}(\operatorname{lastRelative}(y))
+tests/GapUnblockJB314/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

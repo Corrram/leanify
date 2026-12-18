@@ -2765,6 +2765,462 @@ except a notion whose meanings take arguments of different types, which the type
 | machine tape record | C2749 | A tape with its original machine, alphabet and blank symbol. |
 | last component element | C2750 | An element of the last type in a nonempty vector of types. |
 | separated component element | C2751 | An element of the final type supplied separately from the other components. |
+| bounded category code | C2852 | A coded category whose arrow category has cardinality below the specified bound (Mathlib `CategoryTheory.SmallCategoryCardinalLT`) |
+| walking multicospan arrow | C2864 | An arrow of the walking multicospan with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingMulticospan.Hom`) |
+| walking multispan arrow | C2865 | An arrow of the walking multispan with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingMultispan.Hom`) |
+| walking cospan arrow | C2866 | An arrow of the walking cospan with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingCospan.Hom`) |
+| walking span arrow | C2867 | An arrow of the walking span with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingSpan.Hom`) |
+| walking parallel pair arrow | C2868 | An arrow of the walking parallel pair with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingParallelPairHom`) |
+| walking reflexive pair arrow | C2869 | An arrow of the walking reflexive pair with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingReflexivePair.Hom`) |
+| list of positive block sizes | C3081 | a finite list of positive integers, possibly empty |
+| region in a group action | C3143 | a subset of a space together with its group action |
+| finite depth approximation of a coinductive tree | C3150 | a polynomial functor, a natural depth and a tree truncated at that depth (`PFunctor.Approx.CofixA`), with no extension to a complete tree required |
+| depth-marked coinductive tree | C3151 | a coinductive tree for a polynomial functor with a natural number specifying a level in its consistent sequence of approximations (`PFunctor.MIntl`) |
+| polynomial branch index | C3152 | a polynomial functor together with a node label and one of its branching positions (`PFunctor.Idx`) |
+| formal tree address | C3153 | a polynomial functor and a finite list of its branch indices (`PFunctor.Approx.Path`), without a condition of reachability in any particular tree |
+| multivariate coinductive tree | C3154 | a polynomial functor with one recursion variable and finitely many parameter sorts, a type for each parameter and a possibly infinite tree with labels of the specified sorts (`MvPFunctor.M`) |
+| parameter occurrence in a multivariate coinductive tree | C3155 | a multivariate coinductive tree, a parameter sort and a finite path through recursive branches ending at a parameter position of this sort (`MvPFunctor.M.Path`) |
+| element of the initial algebra of a unary quotient polynomial functor | C3156 | a unary quotient of a polynomial functor, with an element of its initial algebra (Mathlib `QPF.Fix`) |
+| layer of the initial algebra of a unary quotient polynomial functor | C3157 | a unary quotient of a polynomial functor, with an element of the functor applied to its initial algebra |
+| element of the final coalgebra of a unary quotient polynomial functor | C3158 | a unary quotient of a polynomial functor, with an element of its final coalgebra (Mathlib `QPF.Cofix`) |
+| layer of the final coalgebra of a unary quotient polynomial functor | C3159 | a unary quotient of a polynomial functor, with an element of the functor applied to its final coalgebra |
+| element of the initial algebra of a multivariate quotient polynomial functor | C3160 | a multivariate quotient of a polynomial functor and a finite vector of parameter types, with an element of its initial algebra in the final variable (Mathlib `MvQPF.Fix`) |
+| layer of the initial algebra of a multivariate quotient polynomial functor | C3161 | a multivariate quotient of a polynomial functor and a finite vector of parameter types, with an element of the functor applied to its initial algebra in the final variable |
+| element of the final coalgebra of a multivariate quotient polynomial functor | C3162 | a multivariate quotient of a polynomial functor and a finite vector of parameter types, with an element of its final coalgebra in the final variable (Mathlib `MvQPF.Cofix`) |
+| layer of the final coalgebra of a multivariate quotient polynomial functor | C3163 | a multivariate quotient of a polynomial functor and a finite vector of parameter types, with an element of the functor applied to its final coalgebra in the final variable |
+| element of a multivariate quotient polynomial functor | C3164 | a finite arity, a quotient polynomial functor of that arity, a vector of argument types and an element at these arguments (Mathlib `MvQPF`) |
+| element of a composite of quotient polynomial functors | C3167 | an outer multivariate quotient polynomial functor, one inner quotient polynomial functor of common arity for each outer argument, a vector of input types and an element of the substitution (`MvQPF.Comp`) |
+| relation class of a quotient polynomial functor | C3169 | a multivariate quotient polynomial functor, a relation on each value, a vector of argument types and an element of the pointwise quotient by the equivalence relation generated at those arguments (`MvQPF.Quot1`), without a requirement of naturality |
+| selberg sieve | C3172 | a bounding sieve with real level at least one (Mathlib `SelbergSieve`) |
+| complex embedding of a field | C3173 | a field and a unital ring homomorphism to the complex numbers |
+| extension of a complex embedding | C3174 | a field extension, an embedding of the base field into the complex numbers, and an embedding of the extension field restricting to the original embedding (Mathlib `NumberField.ComplexEmbedding.Extension`) |
+| relative derivation of a module presheaf | C3182 | two small categories, a functor between them, a map from a commutative ring presheaf to the pullback of a second, a module presheaf over the second and a natural family of additive maps into that module satisfying Leibniz and vanishing on the image (`PresheafOfModulesOfCommRing.Derivation`) |
+| relative derivation over a single category | C3183 | relative derivation of a module presheaf along the identity functor of a small category (`PresheafOfModulesOfCommRing.Derivation'`), using no topology |
+| universal derivation of a module presheaf | C3184 | a relative derivation with a factorization of every other derivation through it by a unique map of module presheaves (`PresheafOfModulesOfCommRing.Derivation.Universal`) |
+| generator index of a module sheaf on a scheme | C3185 | a sheaf of modules on a scheme, a generating system of sections with epimorphic free sheaf map, and an index for a section (`SheafOfModules.GeneratingSections.I`) |
+| cover index for local generators of a module sheaf | C3186 | a sheaf of modules on a scheme with a cover and generating sections over every member, together with a chosen cover index (`SheafOfModules.LocalGeneratorsData.I`) |
+| cover index for local presentations of a module sheaf | C3187 | a sheaf of modules on a scheme with a cover and a free presentation on each member, together with a chosen cover index (`SheafOfModules.QuasicoherentData.I`) |
+| arrow of the free simplex quiver | C3188 | a single formal face or degeneracy symbol with one of its allowed indices, including its source and target dimensions (`FreeSimplexQuiver.Hom`) |
+| morphism in the presented simplex category | C3189 | a morphism between two objects in the presentation of the simplex category by faces, degeneracies and the simplicial identities |
+| generating simplicial identity | C3190 | two parallel paths in the free simplex quiver related by one of the generating simplicial identities (`FreeSimplexQuiver.homRel`) |
+| morphism of the semi-simplex category | C3191 | an order embedding between two finite nonempty standard ordinals (`SemiSimplexCategory.Hom`) |
+| inner horn inclusion | C3192 | the inclusion of a horn into its standard simplex with omitted face index strictly between the two extreme indices (`SSet.innerHornInclusions`) |
+| triangle relation in a two-truncated simplicial set | C3193 | a two-truncated simplicial set and a pair of parallel edge paths in the free category of the reflexive quiver, identified by a two-simplex (`SSet.OneTruncation₂.HoRel₂`) |
+| morphism of the homotopy category of a two-truncated quasicategory | C3194 | a two-truncated quasicategory, two objects of its homotopy category and a homotopy class of edges from the first to the second (`SSet.Truncated.HomotopyCategory₂.Hom`) |
+| marked reedy structure | C3199 | a small category with a chosen arrow, two multiplicative classes of maps, a well-founded linearly ordered degree set with bottom and successor structure, and a degree assignment strictly lowered and raised respectively on nonidentity maps of the classes, with unique factorization in that order (`HomotopicalAlgebra.ReedyStructure`) |
+| ring map test for an affine target | C3200 | a morphism of schemes with affine target and a property of maps of commutative rings, with no stability assumptions |
+| marked partial section of a diagram of spaces | C3201 | a small diagram of topological spaces with a finite set of objects and finite set of selected arrows between them, a point at every object compatible with those arrows, and a choice of a selected arrow (`TopCat.partialSections`) |
+| simplex of a product of two standard simplices | C3202 | a pair of simplices of the same dimension in two specified standard simplices, in arbitrary dimensions |
+| weak chain in a product of two finite ordinals | C3203 | a monotone map from a nonempty finite standard ordinal to the product of two nonempty finite standard ordinals, ordered coordinatewise |
+| cochain degree triple | C3209 | three integers giving source degree, shift and target degree, with the first plus the second equal to the third (`CochainComplex.HomComplex.Triplet`) |
+| arrow of a simplicial category | C3218 | a small category enriched over simplicial sets compatibly with its ordinary category, two objects and an ordinary arrow between them (`CategoryTheory.SimplicialCategory`) |
+| vertex of a enriched hom of a simplicial category | C3219 | a small simplicial category, two objects and a zero-simplex of the enriched hom between them |
+| generating edge of a free groupoid | C3220 | a small groupoid equipped with a generating quiver on its objects and a map from the edges to groupoid arrows such that every group labelling extends to a unique functor to the associated one-object category, with one specified edge (`IsFreeGroupoid.Generators`) |
+| module map out of the target of a relative presheaf derivation | C3234 | a relative derivation of module presheaves and a morphism of module presheaves from its target to a second module over the same presheaf of rings |
+| component of a relative presheaf derivation | C3235 | a relative derivation over one small category together with a chosen object at which it is evaluated (`PresheafOfModulesOfCommRing.Derivation'.app`) |
+| rooted spanning tree for a free groupoid | C3236 | a small groupoid whose generating quiver has the unique lifting property for all labellings by groups, together with a wide subquiver of the symmetrized generating quiver carrying an arborescence (`IsFreeGroupoid.SpanningTree`) |
+| root path in a free groupoid spanning tree | C3237 | a rooted spanning tree for a free groupoid, an endpoint and a directed path in that tree from its root to the endpoint |
+| arrow of a free groupoid relative to a rooted spanning tree | C3238 | a rooted spanning tree for a free groupoid and a morphism between two objects of the groupoid |
+| loop at the root of a free groupoid spanning tree | C3239 | a rooted spanning tree of the symmetrized generating quiver of a free groupoid and an endomorphism at its root |
+| homology-preserving additive functor for a chosen complex shape | C3241 | an additive functor preserving homology between small preadditive categories with homology, an index type and complex shape, and a localization of complexes of that shape at quasi-isomorphisms on each side |
+| comparison functor between localized complex categories | C3242 | a homology-preserving additive functor with specified shape and localizations and a functor between those localizations, without a requirement of compatibility |
+| system of homotopy components | C3243 | two complexes of a common shape in a small preadditive category and maps from the source term in degree i to the target term in degree j for every pair for which j can map to i in the shape |
+| map of complexes in a preadditive category | C3244 | a morphism between two complexes of the same shape in a small preadditive category |
+| property of commutative rings | C3245 | a predicate on small commutative rings |
+| morphism property in the category of commutative rings | C3246 | a property of arrows in the category of small commutative rings |
+| unary witt vector operation | C3247 | a natural number p and a self-map of the Witt vectors of parameter p over each small commutative ring |
+| binary witt vector operation | C3248 | a natural number p and a binary operation on Witt vectors of parameter p over each small commutative ring |
+| finite type of cardinality zero | C3249 | a small type equipped with a finite enumeration and a proof that its cardinality is zero |
+| bijection onto the empty type | C3250 | a small type and a bijection from it to the empty type |
+| map from the true proposition | C3251 | a small type and a function from the proposition True to it |
+| map from the false proposition | C3252 | a small type and a function from the proposition False to it |
+| point in the chosen cardinal representative of a type | C3253 | a small type A and a point of the chosen representative of its cardinality |
+| akra-bazzi recurrence | C3266 | An Akra-Bazzi recurrence with a positive finite number of indexed subproblems and its base threshold. |
+| stack machine record | C3268 | The optional next label, internal state and stack memory, with their signature. |
+| tape machine record | C3269 | The optional next label, internal state and tape memory, with their signature. |
+| order relation symbol | C3270 | A relation symbol of the pure order language, carrying its arity. |
+| graph relation symbol | C3271 | A relation symbol of the pure graph language, carrying its arity. |
+| constant language symbol | C3272 | A function symbol of a language containing only constants indexed by a set. |
+| multistack internal state | C3273 | An element of the internal state set together with its finite multistack machine. |
+| equivalence source point | C3276 | A point of the source carried together with its equivalence. |
+| equivalence target point | C3277 | A point of the target carried together with its equivalence. |
+| partial equivalence source point | C3278 | A point of the source carried together with its partial equivalence. |
+| partial equivalence target point | C3279 | A point of the target carried together with its partial equivalence. |
+| continuous algebra map between coordinate algebras | C3287 | A continuous algebra map between real function algebras with pointwise operations and the product topology. |
+| algebra map between coordinate algebras | C3288 | A algebra map between real function algebras with pointwise operations and the product topology. |
+| ring map between coordinate algebras | C3289 | A ring map between real function algebras with pointwise operations and the product topology. |
+| nonunital ring map between coordinate algebras | C3290 | A nonunital ring map between real function algebras with pointwise operations and the product topology. |
+| monoid map between coordinate algebras | C3291 | A monoid map between real function algebras with pointwise operations and the product topology. |
+| multiplicative map between coordinate algebras | C3292 | A multiplicative map between real function algebras with pointwise operations and the product topology. |
+| continuous linear map between coordinate algebras | C3293 | A continuous linear map between real function algebras with pointwise operations and the product topology. |
+| linear map between coordinate algebras | C3294 | A linear map between real function algebras with pointwise operations and the product topology. |
+| additive map between coordinate algebras | C3295 | A additive map between real function algebras with pointwise operations and the product topology. |
+| comparison glyph | C3297 | The printed symbol for a comparison sign. |
+| bundled first-order structure | C3299 | A first-order language, a carrier and an interpretation, with no theory specified. |
+| standard tape symbol | C3302 | A blank, a binary digit, an opening or closing bracket, or a comma. |
+| partition block index | C3306 | An index with its indexed partition, including the specified representatives. |
+| stack output witness | C3307 | A machine, input, optional output and a step count witnessing the specified evaluation. |
+| bounded stack output witness | C3308 | An output witness with a natural number bounding the number of steps. |
+| tape program state | C3309 | A tape program with an optional label, internal state and tape. |
+| expanded control state | C3310 | The program together with a configuration whose control includes the internal state. |
+| program store value | C3311 | A value of the store carried together with its signature. |
+| pair of dependent sections | C3312 | A pair of sections for two indexed families of types. |
+| section over a disjoint union | C3313 | A section of the combined family on a disjoint union. |
+| marked injection source | C3314 | An injection equipped with a left inverse whenever the source is inhabited and a point of its source. |
+| marked injection range | C3315 | An injection with a specified left inverse for inhabited source and a point in its range. |
+| erased carrier | C3319 | A small type retained in the logic but erased at runtime. |
+| erased carrier point | C3320 | A point of the type recovered from an erased carrier. |
+| marked machine input | C3322 | An input word together with its multistack machine and a chosen stack index. |
+| rational cauchy class | C3324 | An equivalence class of Cauchy sequences for the usual absolute value on the rational numbers. |
+| tile footprint | C3329 | a set of points together with its ambient group action |
+| set of motions | C3330 | a set of group elements together with its ambient group action |
+| finite borel measure on the real line | C3332 | a finite measure on the Borel sets of the real line |
+| measurable event | C3333 | a measurable space together with a measurable subset of its underlying set |
+| partial scheme map | C3335 | a morphism from a specified dense open subscheme of a source scheme to a target scheme |
+| partial scheme isomorphism | C3336 | an isomorphism between specified dense open subschemes of two schemes |
+| bundled scheme morphism | C3337 | a morphism together with its source and target schemes |
+| composable relation pair | C3342 | Two arrows in the category of relations with a common middle set (Mathlib `CategoryTheory.RelCat.Hom`) |
+| bundled groupoid | C3345 | An object of the category of small groupoids (Mathlib `CategoryTheory.Grpd`) |
+| bundled quiver | C3360 | An object of the category of small quivers (Mathlib `CategoryTheory.Quiv`) |
+| bundled reflexive quiver | C3361 | An object of the category of small reflexive quivers (Mathlib `CategoryTheory.ReflQuiv`) |
+| limiting pullback cone of sets | C3382 | A cone over two maps of sets together with its limiting structure |
+| morphism of preordered sets | C3383 | A categorical arrow with its source and target (Mathlib `Preord.Hom`) |
+| morphism of partially ordered sets | C3384 | A categorical arrow with its source and target (Mathlib `PartOrd.Hom`) |
+| morphism of partially ordered sets in the embedding category | C3385 | A categorical arrow with its source and target (Mathlib `PartOrdEmb.Hom`) |
+| morphism of lattices | C3386 | A categorical arrow with its source and target (Mathlib `Lat.Hom`) |
+| morphism of distributive lattices | C3387 | A categorical arrow with its source and target (Mathlib `DistLat.Hom`) |
+| morphism of bounded partially ordered sets | C3388 | A categorical arrow with its source and target (Mathlib `BddOrd.Hom`) |
+| morphism of bounded lattices | C3389 | A categorical arrow with its source and target (Mathlib `BddLat.Hom`) |
+| morphism of bounded distributive lattices | C3390 | A categorical arrow with its source and target (Mathlib `BddDistLat.Hom`) |
+| morphism of boolean algebras | C3391 | A categorical arrow with its source and target (Mathlib `BoolAlg.Hom`) |
+| morphism of heyting algebras | C3392 | A categorical arrow with its source and target (Mathlib `HeytAlg.Hom`) |
+| morphism of frames | C3393 | A categorical arrow with its source and target (Mathlib `Frm.Hom`) |
+| morphism of linearly ordered sets | C3394 | A categorical arrow with its source and target (Mathlib `LinOrd.Hom`) |
+| discrete diagram of sets | C3397 | A family of small sets over a small index set |
+| initial set presentation | C3398 | A set and a chosen isomorphism to the initial object in the category of sets |
+| terminal set presentation | C3399 | A set and a chosen isomorphism to the terminal object in the category of sets |
+| pair of indexed object tuples | C3402 | Two families of objects, each indexed by its own small family of categories |
+| lax monoidal right adjoint datum | C3403 | An adjunction between monoidal categories together with a lax monoidal structure on the right adjoint |
+| pointed set morphism | C3405 | An arrow of sets preserving a distinguished point (Mathlib `Pointed.Hom`) |
+| bipointed set morphism | C3406 | An arrow of sets preserving the two ordered distinguished points (Mathlib `Bipointed.Hom`) |
+| bipointed function | C3407 | An element of the subtype of functions preserving both distinguished points (Mathlib `Bipointed.HomSubtype`) |
+| equivariant function of monoid actions | C3408 | The subtype of maps of sets commuting with the two actions of a common monoid (Mathlib `Action.HomSubtype`) |
+| finite set skeleton object | C3409 | An object of the standard skeleton of finite sets |
+| cardinal-bounded subset | C3410 | A subset whose cardinality is strictly less than the chosen bound (Mathlib `HasCardinalLT.Set`) |
+| infinite-cardinal subset diagram | C3411 | The inclusion diagram of subsets of a given set strictly smaller than the given infinite cardinal |
+| pointed set equivalence | C3413 | A bijection preserving the chosen point |
+| multiplicative equivalence of groups extended by zero | C3415 | A multiplicative bijection between groups with zero |
+| relative derivation comparison | C3419 | A universal derivation of a module presheaf and a second derivation over the same map of ring presheaves, with its own target module presheaf |
+| pairwise diagram vertex label | C3420 | A pairwise diagram vertex label carries one index or an ordered pair of indices along with the indexing shape (Mathlib `CategoryTheory.Pairwise.proxyType`) |
+| pairwise diagram vertex | C3421 | An object of the indexing category, together with the shape (Mathlib `CategoryTheory.Pairwise`) |
+| multicospan vertex label | C3422 | A multicospan vertex label carries a left or right vertex index tagged by its side along with the indexing shape (Mathlib `CategoryTheory.Limits.WalkingMulticospan.proxyType`) |
+| multicospan vertex | C3423 | An object of the indexing category, together with the shape (Mathlib `CategoryTheory.Limits.WalkingMulticospan`) |
+| multispan vertex label | C3424 | A multispan vertex label carries a left or right vertex index tagged by its side along with the indexing shape (Mathlib `CategoryTheory.Limits.WalkingMultispan.proxyType`) |
+| multispan vertex | C3425 | An object of the indexing category, together with the shape (Mathlib `CategoryTheory.Limits.WalkingMultispan`) |
+| element of a product of dihedral groups | C3448 | a list of rotation moduli together with an element of the corresponding finite direct product |
+| element of a dihedral quandle | C3449 | a modulus n and a residue in the associated dihedral quandle with action 2a minus b |
+| positive tolerance | C3450 | a strictly positive real error tolerance |
+| rational circle character of the integers | C3453 | an additive homomorphism from the integers to the rationals modulo the integers |
+| filled cell | C3458 | a position belonging to the Young diagram of the given tableau |
+| element of the carrier | C3463 | an element of the carrier of this bundled object |
+| ascending sequence in the order | C3464 | a monotone sequence indexed by the natural numbers in the given omega complete order |
+| abelian group element | C3466 | an element of the carrier of the given object in the category of abelian groups |
+| element of the carrier | C3489 | an element of the underlying set of this object |
+| element of the carrier | C3490 | an element of the underlying set of this object |
+| element of the carrier | C3491 | an element of the underlying set of this object |
+| element of the carrier | C3492 | an element of the underlying set of this object |
+| arrow in the category of magmas | C3506 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive magmas | C3507 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of semigroups | C3508 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive semigroups | C3509 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of monoids | C3510 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive monoids | C3511 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative monoids | C3512 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive commutative monoids | C3513 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of groups | C3514 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive groups | C3515 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative groups | C3516 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of abelian groups | C3517 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of rings | C3518 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative rings | C3519 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of semirings | C3520 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative semirings | C3521 | the two objects and a morphism between them in the indicated category |
+| arrow in the category of boolean rings | C3522 | the two objects and a morphism between them in the indicated category |
+| formal product of natural numbers | C3532 | a nonempty fully parenthesized product of natural numbers with no evaluation |
+| printed product expression | C3533 | the flat expression obtained by printing all parentheses and the natural numbers in decimal notation |
+| formal sum of natural numbers | C3534 | a nonempty fully parenthesized sum of natural numbers with no evaluation |
+| printed sum expression | C3535 | the flat expression obtained by printing all parentheses and the natural numbers in decimal notation |
+| operator in the weak operator topology | C3536 | a continuous semilinear map viewed in the weak operator topology, over a specified homomorphism of semirings, with source and target modules on small additive commutative groups equipped with topologies |
+| continuous semilinear operator | C3537 | a homomorphism of semirings, two modules on small additive commutative groups equipped with topologies, and a continuous map semilinear over that homomorphism |
+| continuous alternating map | C3538 | a continuous alternating map from an arbitrary family of copies of a module into a module over the same semiring, each module equipped with a topology |
+| continuous multilinear map on equal factors | C3539 | a continuous multilinear map from an arbitrary family of copies of a module to another module over the same semiring, each equipped with a topology |
+| multilinear map on equal factors with specified topologies | C3540 | a multilinear map from an arbitrary family of copies of a module to another module over the same semiring, with topologies on both modules |
+| bicontinuous algebra isomorphism | C3541 | a bicontinuous algebra equivalence between small semirings with topologies and algebra structures over the same commutative semiring |
+| algebra isomorphism between spaces with specified topologies | C3542 | an algebra equivalence between small semirings with topologies and algebra structures over the same commutative semiring |
+| function of prescribed differentiability supported in a specified compact set | C3543 | a map of real normed spaces, a compact subset of its domain and a differentiability order n, finite or infinite, such that the map is C^n and zero outside that subset |
+| function with a specified compact set and regularity index | C3544 | a map of real normed spaces with a compact subset of the domain and an extended natural index, without any condition on the map |
+| point of a restricted product relative to a filter | C3551 | a small family of types, specified subsets of the factors, a filter on the index type and a tuple belonging to the respective subsets eventually along that filter |
+| tuple in a product with specified subsets and a filter | C3552 | a small family of types, a subset in each factor, a filter on its index type and a tuple in the product |
+| closed cone over an ordered semiring | C3553 | a module over a partially ordered semiring satisfying IsOrderedRing, with a topology on the module and a closed subset containing zero and closed under addition and multiplication by nonnegative scalars |
+| subset with a specified ambient topology | C3554 | a small topological space and a subset of its underlying set |
+| sequence in a hilbert space | C3555 | a sequence indexed by the natural numbers in a complete normed inner product space over an RCLike scalar field |
+| local trivialization of a bundle projection | C3556 | a projection to a topological base with a specified model fiber and a local trivialization in the sense of Bundle.Trivialization, with all three spaces small |
+| local pretrivialization of a bundle projection | C3557 | a projection to a topological base with a specified model fiber and a local pretrivialization, without a topology on the total space |
+| open partial homeomorphism over a specified base set | C3558 | a projection and base subset together with an open partial homeomorphism from the total space to the product of base and model fiber, with no compatibility assumed |
+| partial equivalence over a specified base set | C3559 | a projection and base subset together with a partial equivalence from the total space to the product of base and model fiber, with no compatibility assumed |
+| family of pretrivializations | C3560 | a family of fibers over a topological base, a topological model fiber and a set of pretrivializations of the total space projection |
+| fiber prebundle | C3561 | a family of small topological spaces over a topological base, a model fiber and fiber prebundle data with compatible pretrivializations covering the base |
+| vector prebundle | C3562 | a family of modules with topologies over a topological base, a nontrivially normed scalar field, a normed model space and vector prebundle data with compatible linear pretrivializations covering the base |
+| point in an overlap of two bundle charts | C3563 | fiber bundle core data, two chart indices and a point of the intersection of their base sets |
+| pair of fiber coordinate maps | C3564 | a model fiber and two self-maps of that fiber |
+| point of the tangent bundle of a charted space | C3565 | a charted space with a specified model with corners over a nontrivially normed field, a point and a tangent vector there |
+| base point for a tangent bundle | C3566 | a point of a charted space together with a model with corners over a nontrivially normed field |
+| corner model | C3567 | a model with corners from a topological space to a normed space over a nontrivially normed field |
+| partial equivalence between two types | C3568 | a partial equivalence between arbitrary small types with its source and target |
+| charted space core | C3569 | a topological model space and a system of partial equivalences on a type, with preferred charts covering the type and continuous changes of charts on open domains |
+| family of partial equivalences between two types | C3570 | a set of partial equivalences of fixed source and target types |
+| pair of vectors in one fiber of a riemannian vector bundle | C3571 | a real vector bundle over a charted space with a model with corners, a Riemannian metric of specified regularity and two vectors in a common fiber |
+| implicit function system on banach spaces | C3572 | two functions from a common Banach space to two Banach spaces over a nontrivially normed field, with a point and surjective strict derivatives at that point whose kernels are complementary |
+| function with a proposed strict derivative at a point | C3573 | a map of normed spaces over a nontrivially normed field, a point and a continuous linear map between the spaces |
+| bounded right inverse of a continuous semilinear map | C3574 | a continuous semilinear map of normed spaces over nontrivially normed fields, a possibly nonlinear right inverse and a specified nonnegative coefficient bounding its norm by that coefficient times the input norm |
+| rank-one decomposition for a schauder basis | C3575 | nested commuting continuous linear projections of ranks n starting at zero and tending pointwise to the identity on a normed space, and one nonzero vector in the range of each successive difference |
+| sequence of vectors in a normed space | C3576 | a natural-number indexed sequence of vectors in a small normed space over a nontrivially normed field |
+| fredholm decomposition of an operator | C3577 | a continuous linear map between modules with topologies over a nontrivially normed field, Fredholm decompositions of both spaces and a continuous linear equivalence of the essential summands factoring the map |
+| subset with an ambient type | C3578 | a small type together with a subset |
+| member of a vector-valued bessel potential space | C3579 | a real order, an extended exponent from one to infinity, a finite-dimensional real inner product space with its Borel structure and a tempered distribution valued in a complex Banach space whose Bessel potential is represented by a specified Lp class |
+| pair of a tempered distribution and an lebesgue space element | C3580 | a tempered distribution and an Lp class over a finite-dimensional real inner product space with Borel structure and values in a complex Banach space with a specified real order and exponent from one to infinity, without requiring the representing equality |
+| test function of prescribed differentiability on an open set | C3581 | a function between real normed spaces of specified differentiability order, finite or infinite, with compact support contained in a specified open subset of its domain |
+| candidate test function of specified order | C3582 | a map of real normed spaces with an open subset and a differentiability index, without requiring regularity or support conditions |
+| member of a tagged box prepartition | C3583 | a tagged prepartition of a half-open box with one of its member boxes selected |
+| point with a specified ambient box | C3584 | a real coordinate tuple and a half-open box in the same space |
+| box-additive map on a specified domain | C3585 | a map of half-open boxes to an additive commutative monoid, additive on partitions of every box in the specified domain of subboxes or all boxes |
+| function of boxes on a specified domain | C3586 | a map of half-open boxes to an additive commutative monoid with additivity domain specified by a bounding box or no bound |
+| pair of possibly empty boxes | C3587 | two half-open boxes over one coordinate type, each of which can also be the empty box |
+| bicontinuous semilinear equivalence | C3588 | a semilinear equivalence of modules with topologies over a pair of mutually inverse semiring homomorphisms, continuous in both directions |
+| semilinear equivalence of spaces with topologies | C3589 | a semilinear equivalence of modules equipped with topologies over a pair of mutually inverse semiring homomorphisms |
+| isometric semilinear equivalence | C3590 | a norm-preserving semilinear equivalence of modules with seminormed additive groups, over mutually inverse semiring homomorphisms |
+| semilinear equivalence of seminormed modules | C3591 | a semilinear equivalence of modules with seminormed additive groups, over mutually inverse semiring homomorphisms |
+| affine isometric equivalence | C3592 | a distance-preserving affine equivalence between normed additive torsors over seminormed spaces over a common normed field |
+| affine equivalence of normed torsors | C3593 | an affine equivalence between normed additive torsors over seminormed spaces over a common normed field |
+| family of subsets with a specified ground set | C3596 | a small ground set and a set of subsets of it |
+| inverse sequence of finite sets | C3597 | a functor from the opposite of the natural numbers to the category of small finite sets |
+| profinite cone over an inverse sequence of finite sets | C3598 | a cone in profinite spaces over an inverse sequence of finite discrete spaces |
+| continuous map between specified topological spaces | C3599 | a pair of small topological spaces and a continuous map from the first to the second |
+| section subject to a prelocal predicate | C3600 | a dependent function on an open set and a fixed predicate preserved under restriction, without requiring the predicate to hold |
+| restriction problem for a prelocal predicate | C3601 | a dependent function on an open set, a prelocal predicate and an inclusion of a smaller open set |
+| cocone of sets under a diagram of topological spaces | C3602 | a small diagram of topological spaces and a cocone on the underlying sets |
+| partial shrinking of a cover subject to a condition | C3603 | a family of sets, a subset to cover, a condition on sets and a partial refinement covering the subset by open sets, with the closures of refined members contained in the original sets, the condition holding on these members and the others unchanged |
+| subfamily with a prescribed condition | C3604 | an indexed family of subsets with a distinguished set of indices and a predicate on the subsets |
+| point in the étale space of a presheaf | C3605 | a presheaf on a small topological space with values in a concrete category admitting small colimits, and a point of its étale space |
+| germ of a presheaf at a specified point | C3606 | an element of the stalk at a given point, retaining the presheaf and the base point |
+| distinguished block of an ordered chain partition | C3607 | a finite chain partitioned into nonempty blocks ordered by increasing maximum, together with a selected block |
+| map between standard finite chains | C3608 | a function between two finite chains of natural numbers starting at zero |
+| subcomplex of a relative cw complex | C3609 | a topological space with a specified relative CW structure on a subset and a subcomplex given by a closed subset and selected cells |
+| homology pretheory in a specified degree | C3610 | a homology pretheory on topological pairs with a target category with zero morphisms, a complex shape and a selected degree |
+| natural transformation of functors on topological spaces | C3611 | two functors from small topological spaces into one target category and a natural transformation between them |
+| categorical left homotopy | C3612 | a small category, two parallel arrows, a precylinder and a map from the precylinder object to the common target satisfying the endpoint equations |
+| candidate left homotopy arrow | C3613 | a small category, two parallel arrows, a precylinder and a map from the precylinder object to the common target, with no endpoint condition |
+| precylinder in a small category | C3614 | an object A, an object I with two maps from A and a common retraction |
+| categorical right homotopy | C3615 | a small category, two parallel arrows, a prepath object and a map from the common source to the prepath object satisfying the endpoint equations |
+| candidate right homotopy arrow | C3616 | a small category, two parallel arrows, a prepath object and a map from the common source to the prepath object, with no endpoint condition |
+| prepath object in a small category | C3617 | an object A, an object P with two maps to A and a common section |
+| degree in a specified indexing type | C3618 | an indexing type and an element of that type |
+| simplicial set pair | C3620 | a monomorphism of simplicial sets |
+| simplicial arrow | C3621 | a simplicial map with its source and target |
+| nondegenerate simplex representative | C3622 | a simplicial set and a simplex certified to be nondegenerate |
+| paired simplex of the first kind | C3623 | a pairing on a simplicial subset and a simplex in its first class |
+| paired simplex of the second kind | C3624 | a pairing on a simplicial subset and a simplex in its second class |
+| ranked simplex of the second kind | C3625 | a pairing equipped with a natural number rank function and a simplex of its second class |
+| weakly ranked core index | C3626 | an index of a pairing core equipped with a natural number weak rank function |
+| one-simplex in a two-truncation | C3627 | a two-truncated simplicial set and a simplex of dimension one |
+| two-simplex in a two-truncation | C3628 | a two-truncated simplicial set and a simplex of dimension two |
+| path step in a one-truncation | C3629 | a one-truncated simplicial set, a finite path in it and an index of an arrow in the path |
+| edge in a one-truncation | C3630 | a one-truncated simplicial set and a simplex of dimension one |
+| vertex in a one-truncation | C3631 | a one-truncated simplicial set and a simplex of dimension zero |
+| strict segal path | C3632 | a simplicial set equipped with a strict Segal structure and a finite path |
+| strict segal simplex | C3633 | a simplicial set equipped with a strict Segal structure and a simplex |
+| admissible truncated segal path | C3634 | a positive truncation equipped with a strict Segal structure and a path of length at most its truncation degree |
+| truncated segal simplex | C3635 | a positive truncation equipped with a strict Segal structure and a simplex of dimension at most its truncation degree |
+| segal concatenation datum | C3636 | a simplicial set with a strict Segal core in a specified degree, an edge and a simplex in that degree whose initial vertex equals the target of the edge |
+| simplicial cylinder map | C3637 | an arrow from the product of a simplicial set and the standard one-simplex to a simplicial set |
+| union product simplex of the first kind | C3638 | a type one simplex in the standard pairing of the union product of a horn missing a nonfinal face and a simplex boundary, with the dimension and index prescribed by the pairing |
+| profinite tower cone | C3640 | a cone in profinite spaces over an inverse sequence of finite sets |
+| comparison cone for a light diagram | C3641 | a light profinite diagram together with a cone over its underlying inverse sequence |
+| augmented simplex index code | C3643 | the canonical finite sum encoding of a vertex index or the extra circumcenter index |
+| submodule rank recursion datum | C3651 | a free module over a domain with basis, target submodule and type family on submodules, with a construction at each submodule from values at submodules admitting an independent extension inside it |
+| finite basis rank recursion | C3652 | submodule rank recursion data with a finite basis over a domain satisfying the strong rank condition |
+| bounded rank recursion | C3653 | submodule rank recursion data with a bound on lengths of independent families in the target submodule |
+| submodule recursion value | C3654 | submodule rank recursion data with a value of the specified type at the target submodule |
+| hahn module element | C3655 | a Hahn series viewed in the Hahn module with its specified scalar action |
+| hahn series for a scalar action | C3656 | a Hahn series over a partially ordered exponent type with a zero and a specified scalar action on its coefficients |
+| cyclotomic ring element | C3660 | a natural exponent, commutative base ring and field over that ring, together with an element of the subalgebra generated by all solutions of the power equation with this exponent and right side one |
+| ambient cyclotomic field element | C3661 | a natural exponent, commutative base ring, field over that ring and an element of its corresponding cyclotomic field |
+| reduced polynomial over a finite field | C3662 | a finite field, finite variable set and polynomial of individual degrees strictly below the field size |
+| function on a finite field power | C3663 | a finite field, finite coordinate set and function from this power to the field |
+| ordered pair of simplices | C3666 | a simplicial set with two specified simplices in any dimensions |
+| scheme gluing index | C3667 | a gluing datum of schemes and a choice of one of its pieces |
+| affine chart embedding | C3668 | an affine atlas with a marked chart and its specified morphism into the scheme |
+| scheme subset | C3669 | a scheme and a subset of its underlying space |
+| affine target condition | C3670 | a property of morphisms from arbitrary schemes to affine schemes |
+| comparison patch | C3671 | a comparison of lifts together with an index of the pulled back affine cover |
+| patch endomorphism system | C3672 | a colimit gluing datum with one endomorphism of each local cocone point |
+| pointed affine atlas | C3673 | an affine atlas of a scheme with a point of the scheme |
+| marked ringed space | C3674 | a space with a sheaf of commutative rings and a point |
+| marked presheafed space | C3675 | a space with a presheaf of commutative rings and a point |
+| presheafed space gluing index | C3676 | a gluing datum with one distinguished piece |
+| ringed space gluing index | C3677 | a gluing datum with one distinguished piece |
+| locally ringed space gluing index | C3678 | a gluing datum with one distinguished piece |
+| arrow of commutative rings | C3679 | a morphism in the category of commutative rings together with its source and target |
+| rational closed ball | C3680 | a closed ball on the real line specified by a rational center and a nonnegative rational radius |
+| prime weighting | C3682 | a real number assigned to each prime |
+| prime power weighting | C3683 | a real number assigned to each positive power of a prime |
+| enumerated finite set | C3687 | a finite type with a specified enumeration |
+| set with a distinguished element | C3688 | a type with one specified element |
+| admissible galois insertion input | C3689 | a Galois insertion with an element satisfying the reverse unit inequality |
+| admissible galois coinsertion input | C3690 | a Galois coinsertion with an element satisfying the reverse counit inequality |
+| inhabited carrier | C3691 | a type whose inhabitants are known to exist |
+| finiteness alternative | C3692 | a finite enumeration or a proof that the carrier is infinite |
+| singleton alternative | C3693 | either two distinct elements exist or the unique element is supplied |
+| partially ordered carrier | C3694 | a type with a partial order |
+| extended order point | C3695 | a point after adjoining a new bottom and a new top |
+| listed finite set | C3696 | a finite type with its exhaustive finite set of elements |
+| carrier admitting an enumeration | C3697 | a type with evidence of a bijection to a finite ordinal, without selecting a particular ordering |
+| local plot test | C3698 | a system of plots, an open Euclidean domain and a map into its underlying set |
+| diffeological subset | C3699 | a system of plots and a subset of its underlying set |
+| marked smooth partition of unity | C3700 | a smooth partition on a smooth manifold with a specified index and evaluation point |
+| marked singular manifold | C3701 | a singular smooth manifold with a distinguished point of the source manifold |
+| coordinate change test | C3702 | a structure groupoid and an open partial homeomorphism of its model space |
+| diffeomorphism test | C3703 | a smooth diffeomorphism together with a source point and a target point |
+| sampled integer recurrence | C3704 | real initial values below an integer threshold, a rule using earlier values at every later index and a sampling index |
+| ascending stage | C3705 | a marked point of a well-founded SuccOrder |
+| descending stage | C3706 | a marked point of a well-founded PredOrder |
+| empty carrier | C3707 | a type with no elements |
+| local presentation generator | C3708 | an open in a system of presentations and an index for a generator there |
+| indexed local sheaf generator | C3709 | a local generating family with a chosen open and an index in that family |
+| local presentation relation | C3710 | an open in a system of presentations and an index for a relation there |
+| logical transport problem | C3712 | a family indexed by propositions, two equivalent indices and an element at the first index |
+| marked proposition fiber | C3713 | a family of types over propositions and an element in one fiber |
+| double negation rule | C3714 | a nonempty type and a function producing an element from a refutation of emptiness |
+| weakly regular quotient tower | C3715 | a module over a commutative ring with a weakly regular sequence |
+| regular quotient tower | C3716 | a module over a commutative ring with a regular sequence |
+| unsigned decimal measurement | C3717 | a nonnegative integer coefficient and a signed base-ten exponent, with true denoting a negative exponent |
+| exact nonnegative magnitude | C3718 | a nonnegative rational value without a chosen decimal representation |
+| tape symbol code | C3722 | a sum of unit types with one summand per standard tape symbol |
+| measure on the natural numbers | C3763 | a measure on the natural numbers with all subsets measurable |
+| borel measure on the real line | C3764 | a measure on the Borel sets of the real line |
+| binomial parameter pair | C3765 | a natural trial count and a success probability in the closed unit interval |
+| positive success probability | C3766 | a real number strictly above zero and at most one |
+| poisson rate | C3767 | a nonnegative real number |
+| positive parameter pair | C3768 | an ordered pair of strictly positive real numbers |
+| cauchy parameter pair | C3769 | a real location and strictly positive scale |
+| transition kernel | C3771 | a source and a target measurable space with a measure kernel from the source to the target |
+| joint transition kernel | C3772 | a kernel with values in measures on the product of two specified measurable spaces |
+| composable pair of markov kernels | C3773 | two Markov kernels with the target of the first equal to the source of the second |
+| conditional pair of markov kernels | C3774 | a Markov kernel followed by a Markov kernel taking both the original input and the first output |
+| common-source pair of markov kernels | C3775 | two Markov kernels on the same source space |
+| ordered pair of markov kernels | C3776 | two Markov kernels with arbitrary measurable sources and targets |
+| kernel on a pointed product | C3777 | a kernel whose source is a product of two measurable spaces, with a chosen point in each |
+| kernel extension datum | C3778 | a transition kernel and a specified extra measurable space |
+| kernel relabelling | C3779 | a transition kernel and a measurable equivalence from its target to another measurable space |
+| measure on a specified space | C3780 | a measurable space and a measure on it |
+| joint measure | C3781 | two measurable spaces and a measure on their product |
+| measure on a space of measures | C3782 | a measurable space and a measure on the space of measures over it |
+| probability and kernel pair | C3783 | a probability measure and a Markov kernel from its space to another measurable space |
+| enumerated system of probability measures | C3784 | an encodable finite index type with a probability measure on each of an indexed family of measurable spaces |
+| bernoulli subset parameter pair | C3785 | a specified subset of an ambient set and an inclusion probability in the closed unit interval |
+| random subset experiment | C3786 | a countable index set, a measure space, a set-valued map, a specified subset and an inclusion probability in the closed unit interval |
+| multivariate gaussian parameter pair | C3787 | a mean vector and positive semidefinite covariance matrix over a specified finite coordinate type |
+| real schwartz function on the line | C3788 | a smooth real-valued function on the real line with rapid decay of every derivative including order zero |
+| dual-valued schwartz function on the line | C3789 | a Schwartz function on the real line with values in its continuous real dual |
+| bounded continuous real function on the line | C3790 | a bounded continuous function from the real line to itself |
+| continuous real function vanishing at infinity on the line | C3791 | a continuous real-valued function on the real line vanishing at infinity |
+| complex schwartz function on the line | C3792 | a smooth complex-valued function on the real line with rapid decay of every derivative including order zero |
+| ordered pair of complex schwartz functions on the line | C3793 | two complex Schwartz functions on the real line, with the first used as symbol in a multiplier |
+| schwartz space endomorphism | C3794 | a complex-linear endomorphism of complex Schwartz functions on the real line |
+| schwartz space endomorphism continuous in the schwartz topology | C3795 | a continuous complex-linear endomorphism of complex Schwartz functions on the real line |
+| complex tempered distribution on the line | C3796 | a continuous complex-linear functional on complex Schwartz functions on the real line |
+| square integrable complex function class on the line | C3797 | a Lebesgue almost everywhere equivalence class of square-integrable complex functions on the real line |
+| complex test function on the line | C3798 | a smooth compactly supported complex-valued function on the real line |
+| constant family entry | C3818 | a tagged element of a constant family of sets |
+| ordinary product entry | C3819 | a point of the product of the index and value sets |
+| jointly indexed triple | C3820 | a value indexed by a dependent pair |
+| successively indexed triple | C3821 | a pair of an index and an indexed entry in the corresponding fibre |
+| product indexed entry | C3822 | a value indexed by an ordered pair |
+| doubly indexed entry | C3823 | a tagged row with a tagged column entry |
+| parametrized tagged entry | C3824 | a tagged entry together with an extra parameter |
+| tagged product entry | C3825 | a tagged pair with the parameter inside the fibre |
+| entry at a fixed index | C3826 | an entry whose index is the specified point |
+| selected fibre element | C3827 | an element of the fibre over that point |
+| entry at fixed coordinates | C3828 | a doubly indexed entry at the specified coordinates |
+| selected cell element | C3829 | an element of the corresponding cell |
+| admissibly indexed entry | C3830 | a family entry whose index satisfies a predicate |
+| restricted family entry | C3831 | an entry of the family restricted to the admissible indices |
+| pullback family entry | C3832 | a point of a family pulled back along a bijection |
+| original family entry | C3833 | a point of the family over the original index set |
+| source family entry | C3834 | a tagged element of a family equipped with a change of indices |
+| relabelled family entry | C3835 | an element labelled by the corresponding target index |
+| trivialized family entry | C3836 | an entry of a family with a chosen bijection from each fibre to a fixed set |
+| trivialization coordinate | C3837 | an index paired with the image of the entry in the model fibre |
+| tagged preimage point | C3838 | a point tagged by the singleton whose inverse image contains it |
+| map domain point | C3839 | a point in the domain of the same map |
+| restricted range entry | C3840 | a point in a fibre indexed by an admissible value |
+| constrained map point | C3841 | a point of a map whose image satisfies the given condition |
+| admissible fibre point | C3842 | a point of a fibre with a label satisfying the target predicate |
+| admissible domain point | C3843 | a domain point satisfying the corresponding pullback condition |
+| related ordered pair | C3844 | a pair satisfying a given binary relation |
+| relation section point | C3845 | a first coordinate and a point of its section |
+| product subset point | C3846 | a point of a specified subset of a product of two sets |
+| vertical section point | C3847 | a point labelled by its vertical section |
+| jointly constrained entry | C3848 | a family entry satisfying both an index condition and a fibre condition |
+| restricted section point | C3849 | an admissible index paired with a point of the restricted fibre |
+| unit tagged point | C3850 | a base point carrying a redundant unit label |
+| untagged base point | C3851 | the base point without its label |
+| singleton indexed entry | C3852 | an element of a family indexed by a singleton |
+| sole fibre point | C3853 | an element of the only fibre |
+| uniquely labelled point | C3854 | a point with a label from a specified singleton fibre |
+| unique label base point | C3855 | a point admitting exactly one label |
+| pending record update | C3856 | a proposed key and value together with a list of records whose value type depends on the key |
+| record key sequence | C3857 | a key type and a finite sequence of keys in order |
+| matching value sequence | C3858 | a key and a list of values of its type |
+| typed finite list | C3859 | a finite list together with the set of allowable entries |
+| variable length tuple | C3860 | a tuple together with its length and set of allowable entries |
+| distinct list position | C3861 | a position in a list without repetition |
+| listed element | C3862 | an element of that list |
+| enumeration position | C3863 | a position in a complete list without repetition |
+| enumerated point | C3864 | a point of the enumerated set |
+| unit multiplicity position | C3865 | a position in a list containing each possible element exactly once |
+| unit multiplicity point | C3866 | the corresponding element of the listed set |
+| sparse coordinate decomposition | C3869 | a natural number and a finitely supported vector of natural numbers with its length |
+| nonempty sparse vector | C3870 | a finitely supported vector of natural numbers of positive length |
+| sparse count table | C3871 | a natural count at each pair of indices with only finitely many nonzero entries |
+| sparse row family | C3872 | finitely many nonzero rows each with finitely many nonzero counts |
+| labelled support | C3873 | a finite set of cells labelled with a natural number |
+| finite cell set | C3874 | a finite set of pairs of indices |
+| record multiset | C3875 | a multiset of pairs of a key and a value of its corresponding type |
+| indexed multiset family | C3876 | a multiset of indices and a multiset in the fibre over each index |
+| key multiset | C3877 | a multiset together with its set of possible keys |
+| multiset factor pair | C3878 | a multiset on each of two given sets |
+| pair multiset | C3879 | a multiset of ordered pairs |
+| profinite locally constant table | C3880 | a locally constant map on a finite set with values in the sections over a point |
+| profinite finite value table | C3881 | the underlying function on the finite set |
+| profinite finite section | C3882 | a section of a finite product preserving presheaf over a finite set |
+| profinite pointwise section table | C3883 | a table of sections over the singleton indexed by the finite set |
+| light profinite locally constant table | C3884 | a locally constant map on a finite set with values in the sections over a point |
+| light profinite finite value table | C3885 | the underlying function on the finite set |
+| light profinite finite section | C3886 | a section of a finite product preserving presheaf over a finite set |
+| light profinite pointwise section table | C3887 | a table of sections over the singleton indexed by the finite set |
+| finite profinite section | C3888 | a section of a finite product preserving presheaf on a given finite space |
+| finite profinite evaluation | C3889 | a function from the space to the sections over a singleton |
+| profinite extension source section | C3890 | a section of a left Kan extension with a chosen comparison on finite sets |
+| profinite extension target section | C3891 | the corresponding section of the other extension |
+| finite light profinite section | C3892 | a section of a finite product preserving presheaf on a given finite space |
+| finite light profinite evaluation | C3893 | a function from the space to the sections over a singleton |
+| light profinite extension source section | C3894 | a section of a left Kan extension with a chosen comparison on finite sets |
+| light profinite extension target section | C3895 | the corresponding section of the other extension |
+| finite profinite point assignment | C3896 | a function from the points of a finite profinite space to a profinite space |
+| finite source profinite arrow | C3897 | a morphism from a finite profinite space |
+| finite light profinite point assignment | C3898 | a function from the points of a finite light profinite space to a light profinite space |
+| finite source light profinite arrow | C3899 | a morphism from a finite light profinite space |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -3144,6 +3600,194 @@ except a notion whose meanings take arguments of different types, which the type
 | valid in the reverse direction | C2737 | the partial inverse returns the proposed input |
 | valid in the forward direction | C2738 | the bijection sends the input to the proposed output |
 | valid in the reverse direction | C2738 | the inverse bijection sends the output to the proposed input |
+| compatible with the arrow bound | C2852 | The cardinality of the set of arrows is strictly below the bound |
+| trivial at coincident endpoints | C2864 | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | C2865 | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | C2866 | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | C2867 | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | C2868 | If the two endpoints agree, this arrow is the identity |
+| idempotent at coincident endpoints | C2869 | An arrow with equal endpoints composes with itself to give the same arrow |
+| of an inhabited parameter sort | C3155 | the type of the specified parameter sort has an element |
+| recovered from its polynomial representative | C3159 | the abstraction of the chosen representative is the original layer (`QPF.abs`, `QPF.repr`) |
+| recovered by polynomial abstraction | C3164 | abstracting the chosen representative returns the element |
+| represented by an original element | C3169 | the quotient map at the given argument vector takes some element to this class |
+| trivial on the base presheaf | C3182 | all values coming from the first ring presheaf have zero derivative |
+| unique in its universal structure | C3184 | every choice of universal structure on this fixed derivation coincides with the given one |
+| equipped with generators on the selected open | C3186 | the corresponding restriction admits a generating system of sections |
+| equipped with a presentation on the selected open | C3187 | the corresponding restriction admits a presentation |
+| elementary in the simplex presentation | C3189 | the morphism is a single generating face or degeneracy (`SimplexCategoryGenRel.faces`, `SimplexCategoryGenRel.degeneracies`) |
+| vertex-injective | C3191 | the associated map of finite ordinals is injective |
+| monic in simplicial sets | C3192 | the inclusion is a monomorphism in the category of simplicial sets |
+| valid in the homotopy category | C3193 | the two edge paths have equal images in the quotient by the triangle relations |
+| represented by an edge | C3194 | the class is the image of some edge between the given vertices |
+| uniquely factorizable at the marked arrow | C3199 | the marked arrow has a unique factorization into the first class followed by the second |
+| globally admissible with affine source | C3200 | the source is affine and the map on global sections has the specified property (`AlgebraicGeometry.affineAnd`) |
+| admissible on every affine source open | C3200 | the map from global sections of the target to sections on each affine open of the source has the specified property (`AlgebraicGeometry.sourceAffineLocally`) |
+| compatible along the marked arrow | C3201 | the arrow takes the specified source point to the specified target point |
+| invertible in the groupoid | C3220 | the image of this generating edge in the groupoid is an isomorphism |
+| trivial on the base after postcomposition | C3234 | the composite derivation kills all elements from the base presheaf |
+| trivial on the base ring | C3235 | the evaluated derivation vanishes on the image of the ring at the chosen object in the base presheaf |
+| trivial at the root | C3236 | the canonical tree arrow from the root to itself is the identity |
+| compatible with localization up to natural isomorphism | C3242 | localizing then applying the comparison functor is naturally isomorphic to applying the original functor to complexes then localizing |
+| homotopic to the zero map | C3244 | there exists a homotopy from this map to zero |
+| equivalent to reducedness | C3245 | the ring has no nonzero nilpotent elements |
+| preserved by localization | C3245 | the property passes from a ring to its localization at every submonoid |
+| detected at maximal ideals | C3245 | if the property holds after localization at every maximal ideal of the ring, it holds for the ring itself |
+| invariant under isomorphisms of arrows | C3246 | the morphism property respects isomorphisms |
+| local for finite standard coverings of the source | C1236 | membership follows if it holds after localization at each member of a finite set generating the unit ideal of the source |
+| local for finite standard coverings of the target | C1236 | membership follows if it holds after localizing the target at each member of a finite set generating its unit ideal |
+| stable under composition on either side with localizations at elements | C1236 | closed under precomposition and postcomposition with localization maps at a single element |
+| stable with respect to equalizers under base change | C1236 | for two algebra maps between algebras whose structure maps belong to the class, the canonical comparison from the base change of their equalizer to the equalizer after base change is bijective for every change of scalars |
+| polynomial in the witt coordinates | C3247 | each output coordinate is given by an integer polynomial in the input coordinates independent of the ring |
+| polynomial in the witt coordinates | C3248 | each output coordinate is given by an integer polynomial in both sets of input coordinates independent of the ring |
+| defined on an empty type | C3250 | the domain of the bijection is empty |
+| composed by existential quantification | C3342 | The composite relates two endpoints exactly when they have a common intermediate witness (Mathlib `CategoryTheory.RelCat.Hom.rel`) |
+| groupoidal | C3345 | Every arrow in the groupoid is an isomorphism |
+| looped at every vertex | C3360 | Each vertex supports at least one loop |
+| recoverable from the two projections | C3382 | The inverse of the canonical bijection recovers each vertex element from its two projections (Mathlib `CategoryTheory.Limits.PullbackCone.isLimitEquivBijective`) |
+| determined by its action on elements | C2473 | Parallel arrows agree if the underlying bounded lattice homomorphisms agree on all elements (Mathlib `FinBddDistLat.Hom.hom'`) |
+| determined by its action on elements | C3383 | Parallel arrows agree if the underlying monotone maps agree on all elements (Mathlib `Preord.Hom.hom'`) |
+| determined by its action on elements | C3384 | Parallel arrows agree if the underlying monotone maps agree on all elements (Mathlib `PartOrd.Hom.hom'`) |
+| determined by its action on elements | C3385 | Parallel arrows agree if the underlying order embeddings agree on all elements (Mathlib `PartOrdEmb.Hom.hom'`) |
+| determined by its action on elements | C3386 | Parallel arrows agree if the underlying lattice homomorphisms agree on all elements (Mathlib `Lat.Hom.hom'`) |
+| determined by its action on elements | C3387 | Parallel arrows agree if the underlying lattice homomorphisms agree on all elements (Mathlib `DistLat.Hom.hom'`) |
+| determined by its action on elements | C3388 | Parallel arrows agree if the underlying bounded order homomorphisms agree on all elements (Mathlib `BddOrd.Hom.hom'`) |
+| determined by its action on elements | C3389 | Parallel arrows agree if the underlying bounded lattice homomorphisms agree on all elements (Mathlib `BddLat.Hom.hom'`) |
+| determined by its action on elements | C3390 | Parallel arrows agree if the underlying bounded lattice homomorphisms agree on all elements (Mathlib `BddDistLat.Hom.hom'`) |
+| determined by its action on elements | C3391 | Parallel arrows agree if the underlying bounded lattice homomorphisms agree on all elements (Mathlib `BoolAlg.Hom.hom'`) |
+| determined by its action on elements | C3392 | Parallel arrows agree if the underlying Heyting homomorphisms agree on all elements (Mathlib `HeytAlg.Hom.hom'`) |
+| determined by its action on elements | C3393 | Parallel arrows agree if the underlying frame homomorphisms agree on all elements (Mathlib `Frm.Hom.hom'`) |
+| determined by its action on elements | C3394 | Parallel arrows agree if the underlying monotone maps agree on all elements (Mathlib `LinOrd.Hom.hom'`) |
+| represented bijectively by the small product comparison | C3397 | The comparison from the categorical product to the resized type of dependent tuples is bijective (Mathlib `CategoryTheory.Limits.Types.Small.productIso`) |
+| bijective onto the standard initial set | C3398 | The presentation composed with the canonical isomorphism gives a bijection to the empty set (Mathlib `CategoryTheory.Limits.Types.initialIso`) |
+| bijective onto the standard terminal set | C3399 | The presentation composed with the canonical isomorphism gives a bijection to the standard singleton (Mathlib `CategoryTheory.Limits.Types.terminalIso`) |
+| recovered by restricting the combined family | C3402 | Restriction along each injection of the disjoint sum recovers the corresponding input family (Mathlib `CategoryTheory.Pi.sum`) |
+| unchanged by the two monoidal transfers | C3403 | Passing to the oplax structure on the left adjoint and back recovers the lax structure (Mathlib `CategoryTheory.Adjunction.laxMonoidalEquivOplaxMonoidal`) |
+| preserving the distinguished point | C3405 | The underlying map preserves a distinguished point (Mathlib `Pointed.Hom.toFun`) |
+| preserving both distinguished points | C3406 | The underlying map preserves the two ordered distinguished points (Mathlib `Bipointed.Hom.toFun`) |
+| compatible with every acting element | C3408 | The equivariance identity holds at every point |
+| of cardinality equal to its index | C3409 | The cardinality of the image of a skeletal object equals the natural number indexing it (Mathlib `FintypeCat.Skeleton.incl`) |
+| recovered from its index | C3409 | The object indexed by the length is the original object (Mathlib `FintypeCat.Skeleton.mk`) The length is the index of the skeletal object (Mathlib `FintypeCat.Skeleton.len`) |
+| below the bound after passage to the subtype | C3410 | The inclusion diagram sends each subset to the set of its elements and preserves the strict size bound (Mathlib `HasCardinalLT.Set.functor`) |
+| normalized on the inclusion cocone | C3411 | The inclusion cocone is colimiting and its universal comparison to itself is the identity (Mathlib `HasCardinalLT.Set.isColimitCocone`) The inclusion cocone has the ambient set as vertex (Mathlib `HasCardinalLT.Set.cocone`) |
+| marked by two distinct elements | C1526 | There are distinct elements of the underlying set (Mathlib `TwoP.X`) The elements are precisely the two marked points in order (Mathlib `TwoP.toTwoPointing`) |
+| nontrivial for distinct marked points | C1307 | The carrier has two distinct elements whenever the marked points differ (Mathlib `Bipointed.X`) The points used are the ordered pair of marks (Mathlib `Bipointed.toProd`) |
+| invertible as a pointed map | C3413 | The pointed morphism associated to a point-preserving bijection is invertible (Mathlib `Pointed.Iso.mk`) |
+| compatible with zero as a categorical arrow | C3415 | The arrow of the associated categorical isomorphism preserves zero (Mathlib `GrpWithZero.Iso.mk`) |
+| factored uniquely through the universal derivation | C3419 | The canonical comparison of module presheaves takes the universal derivation to the given one and is unique with this property (Mathlib `PresheafOfModulesOfCommRing.Derivation.Universal.desc`) |
+| recovered from its vertex | C3420 | Decoding the label and reading off the indices returns the original label |
+| recovered from its vertex | C3422 | Decoding the label and reading off the indices returns the original label |
+| recovered from its vertex | C3424 | Decoding the label and reading off the indices returns the original label |
+| bounded above | C3464 | a single element bounds every term |
+| idempotent | C3489 | combining the element with itself gives the same element |
+| idempotent | C3490 | combining the element with itself gives the same element |
+| bijective on carriers | C3506 | the underlying map of sets is bijective |
+| bijective on carriers | C3507 | the underlying map of sets is bijective |
+| bijective on carriers | C3508 | the underlying map of sets is bijective |
+| bijective on carriers | C3509 | the underlying map of sets is bijective |
+| bijective on carriers | C3510 | the underlying map of sets is bijective |
+| bijective on carriers | C3511 | the underlying map of sets is bijective |
+| bijective on carriers | C3512 | the underlying map of sets is bijective |
+| bijective on carriers | C3513 | the underlying map of sets is bijective |
+| bijective on carriers | C3514 | the underlying map of sets is bijective |
+| bijective on carriers | C3515 | the underlying map of sets is bijective |
+| bijective on carriers | C3516 | the underlying map of sets is bijective |
+| bijective on carriers | C3517 | the underlying map of sets is bijective |
+| bijective on carriers | C3518 | the underlying map of sets is bijective |
+| bijective on carriers | C3519 | the underlying map of sets is bijective |
+| bijective on carriers | C3520 | the underlying map of sets is bijective |
+| bijective on carriers | C3521 | the underlying map of sets is bijective |
+| bijective on carriers | C3522 | the underlying map of sets is bijective |
+| trivial as a group | C998 | the underlying group has just one element |
+| trivial as a group | C1142 | the underlying group has just one element |
+| trivial as a group | C1143 | the underlying group has just one element |
+| trivial as a group | C999 | the underlying group has just one element |
+| compound | C3533 | a parenthesized product of two printed expressions |
+| compound | C3535 | a parenthesized sum of two printed expressions |
+| zero on repeated arguments | C3540 | the value is zero whenever two distinct indices carry equal arguments |
+| bicontinuous | C3542 | both the forward and inverse functions are continuous |
+| zero off the specified compact set | C3544 | the function is zero at each point outside that set |
+| eventually in the specified subsets | C3552 | the set of indices at which the coordinate belongs to the corresponding subset belongs to the index filter |
+| closed | C3554 | closed in the specified topology |
+| nonempty | C3554 | containing a point |
+| cauchy | C3555 | a Cauchy sequence in the norm uniformity |
+| convergent | C3555 | converges in the norm topology to a point of the given Hilbert space |
+| compatible with the projection over the base set | C3558 | the source is the inverse image of the specified base set, the target its product with the model fiber and the first coordinate equals the projection on the source |
+| compatible with the projection over the base set | C3559 | the source is the inverse image of the specified base set, the target its product with the model fiber and the first coordinate equals the projection on the source |
+| exhaustive over the base | C3560 | each base point belongs to the base set of some member of the family |
+| mutually inverse | C3564 | both composites are the identity on the model fiber |
+| defined on the entire source type | C3568 | the source set of the partial equivalence is the whole type |
+| exhaustive on the source type | C3570 | every point of the source type lies in the source of at least one member |
+| valid with surjective derivative | C3573 | the proposed map is a strict Fréchet derivative at the specified point and is onto |
+| termwise nonzero | C3576 | each term is nonzero |
+| given by projection followed by the essential isomorphism and inclusion | C3577 | the operator first projects onto the essential domain summand, then applies the specified equivalence and includes the result in the codomain |
+| related by the bessel potential operator | C3580 | the Bessel potential of the distribution equals the tempered distribution represented by the Lp class |
+| compactly supported inside the open set | C3582 | the closure of the nonzero locus is compact and contained in the given open set |
+| in the closed hull of the ambient box | C3584 | every coordinate lies between the ambient bounds including both endpoints |
+| additive over partitions | C3586 | the sum of the values on the member boxes of each partition equals the value on the partitioned box, for every box in the specified domain |
+| disjoint in the box order | C3587 | the meet of the two boxes is the empty box |
+| disjoint as sets | C3587 | the sets of points of the two boxes have empty intersection |
+| bicontinuous | C3589 | the forward and inverse functions are both continuous |
+| norm-preserving | C3591 | the norm of every vector is equal to the norm of its image |
+| distance-preserving | C3593 | every pair of points has the same distance as its image pair |
+| commutative under multiplication | C995 | every pair of elements commutes under multiplication |
+| inclusive of all singletons | C3596 | each singleton in the ground set belongs to this family |
+| closed under arbitrary unions | C3596 | the union of every subfamily belongs to the family |
+| finite | C3596 | the family has finitely many members |
+| limiting | C3598 | the cone satisfies the universal property of a limit |
+| realizable by a limiting cone in profinite spaces | C3597 | the diagram of associated discrete profinite spaces has a categorical limit |
+| continuous by the open set criterion | C3599 | the preimage of every open set is open |
+| admissible | C3600 | the given prelocal predicate holds of this section |
+| admissible at every selected index | C3604 | the prescribed condition holds at every selected index |
+| strictly increasing | C3608 | strict inequalities are preserved |
+| the union of the base and the selected open cells | C3609 | the underlying subset equals the union of the relative base and the open cells indexed in the subcomplex in each dimension |
+| invertible | C3611 | an isomorphism in the category of functors |
+| compatible with both endpoints | C3613 | the composites with the two inclusions are the given arrows in order |
+| split at both endpoints | C3614 | both inclusions have the designated common retraction |
+| compatible with both endpoints | C3616 | the composites with the two projections are the given arrows in order |
+| split at both endpoints | C3617 | both projections have the designated common section |
+| monic as a simplicial map | C3621 | a monomorphism in the category of simplicial sets |
+| closed at its source | C3630 | an edge with equal source and target vertices |
+| tail-preserving | C3636 | the zeroth face of the concatenation is the specified tail simplex |
+| given by an inner horn inclusion | C3621 | the inclusion of a standard horn whose missing face is neither first nor last |
+| universal over its tower | C3640 | a limit cone over the given inverse sequence |
+| factored by its canonical lift | C3641 | composing its lift into the limit with each projection gives the corresponding leg |
+| solvable at the target | C3651 | the specified type at the target submodule is inhabited |
+| in the root-generated subalgebra | C3661 | in the subalgebra generated over the chosen ring by all solutions of the specified power equation with right side one |
+| representable by a reduced polynomial | C3663 | the evaluation function of a polynomial in the same variables of individual degrees below the field size |
+| formed by simplices generating the same simplicial subset | C3666 | the two simplices generate the same simplicial subset |
+| formed by simplices having the same nondegenerate representative | C3666 | the canonical nondegenerate representatives of the two simplices coincide |
+| covered at its selected index | C3673 | the marked point is in the image of the specified chart |
+| of size zero | C3687 | the enumeration has no elements |
+| on the finite side | C3692 | the carrier satisfies Finite |
+| on the singleton side | C3693 | the carrier satisfies Subsingleton |
+| above every original element | C3695 | a common upper bound for all points of the original set |
+| below every original element | C3695 | a common lower bound for all points of the original set |
+| of finite cardinality | C3697 | the underlying type is finite |
+| valid on its domain | C3698 | the map is a plot on the specified open set |
+| open in the plot topology | C3699 | the subset is open in the D-topology |
+| open along all global plots | C3699 | the preimage by every global plot is open |
+| charted at its marked point | C3701 | the marked point is in the source of the preferred chart |
+| allowed by its groupoid | C3702 | the partial homeomorphism belongs to the given groupoid |
+| of limit type | C3705 | a prelimit distinct from every minimal element |
+| of limit type | C3706 | a prelimit distinct from every maximal element |
+| normalized to unit mass | C3763 | the total mass on the natural numbers is one |
+| normalized to unit mass | C3764 | the total mass on the real line is one |
+| markov | C3771 | a probability measure at every input |
+| s-finite | C3771 | a countable sum of uniformly finite kernels |
+| markov unless zero | C3771 | either the zero kernel or a Markov kernel |
+| markov before extension | C3778 | the original kernel is probability-valued |
+| of unit mass | C3780 | the measure has total mass one |
+| disintegrated by its kernel | C3783 | the kernel is a conditional kernel for the joint measure |
+| bernoulli on the specified subset | C3786 | the map is almost everywhere measurable and has the specified Bernoulli subset distribution |
+| almost surely contained in the specified subset | C3786 | the sampled subset lies inside the specified subset almost everywhere |
+| lebesgue integrable on the line | C3788 | absolutely integrable for Lebesgue measure |
+| fourier commuting | C3794 | commutes with Fourier transform on all complex Schwartz functions |
+| fourier commuting | C3795 | commutes with Fourier transform on all complex Schwartz functions |
+| compactly supported on the line | C3792 | the closure of the nonzero set is compact |
+| free of duplicate keys | C3856 | no two records in the current list have the same key |
+| keyed without repetition | C3875 | no two records have the same key |
+| without repeated keys | C3877 | all keys are distinct |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -4147,6 +4791,632 @@ except a notion whose meanings take arguments of different types, which the type
 | snapshot tape of $a$ | C2748 → C2749 | the tape in the indicated configuration |
 | joined component of $a$ | C2751 → C2750 | append the final type to the parameter vector |
 | separated component of $a$ | C2750 → C2751 | separate the last type from the preceding parameters |
+| first multispan endpoint of $a$ | C2385 → C2386 | The first right index attached to the given left index (Mathlib `CategoryTheory.Limits.MultispanShape.fst`) |
+| second multispan endpoint of $a$ | C2385 → C2386 | The second right index attached to the given left index (Mathlib `CategoryTheory.Limits.MultispanShape.snd`) |
+| decoded category of $a$ | C2852 → C1349 | The small category represented by this bounded code (Mathlib `CategoryTheory.SmallCategoryCardinalLT.categoryFamily`) |
+| list of block sizes of $a$ | C1311 → C3081 | the ordered list of block sizes |
+| list of block sizes of $a$ | C1384 → C3081 | the ordered list of block sizes |
+| number of entries in $a$ | C3081 → ℝ | the number of sizes in the list, counting repetitions |
+| source region of $a$ | C2289 → C3143 | the source set of the partial equivalence in the given action |
+| target region of $a$ | C2289 → C3143 | the target set of the partial equivalence in the given action |
+| approximation depth of $a$ | C3150 → ℝ | the level of truncation |
+| polynomial functor of $a$ | C3150 → C1461 | the functor determining node labels and branching sets |
+| unmarked coinductive tree of $a$ | C3151 → C1464 | the tree with the depth marker forgotten |
+| marked approximation of $a$ | C3151 → C3150 | the approximation at the marked depth |
+| truncated next approximation of $a$ | C3151 → C3150 | the next approximation truncated by one level |
+| branching functor of $a$ | C3152 → C1461 | the polynomial functor supplying the shape and branch |
+| single step address of $a$ | C3152 → C3153 | the address consisting of just that branch index |
+| address length of $a$ | C3153 → ℝ | the number of formal steps |
+| reversed address of $a$ | C3153 → C3153 | the list of branch indices in reverse order |
+| coinductive shape of $a$ | C3154 → C1464 | the tree of node shapes and recursive branches without parameter labels |
+| number of parameter sorts of $a$ | C3154 → ℝ | the number of nonrecursive sorts |
+| labelled coinductive tree of $a$ | C3155 → C3154 | the labelled tree in which this position occurs |
+| outer layer of $a$ | C3156 → C3157 | the element exposed by the structure map from the fixed point to one layer (QPF.Fix.dest) |
+| assembly of $a$ | C3157 → C3156 | the element built from one layer (QPF.Fix.mk) |
+| outer layer of $a$ | C3158 → C3159 | the element exposed by the structure map from the fixed point to one layer (QPF.Cofix.dest) |
+| outer layer of $a$ | C3160 → C3161 | the element exposed by the structure map from the fixed point to one layer (MvQPF.Fix.dest) |
+| assembly of $a$ | C3161 → C3160 | the element built from one layer (MvQPF.Fix.mk) |
+| outer layer of $a$ | C3162 → C3163 | the element exposed by the structure map from the fixed point to one layer (MvQPF.Cofix.dest) |
+| assembly of $a$ | C3163 → C3162 | the element built from one layer (MvQPF.Cofix.mk) |
+| functor arity of $a$ | C3164 → ℝ | the number of argument types |
+| outer functor element of $a$ | C3167 → C3164 | the same element of the outer functor applied to the vector of inner values |
+| underlying bounding sieve of $a$ | C3172 → C941 ℝ | the sieve with the level forgotten |
+| sieve level of $a$ | C3172 → ℝ | the real level of this Selberg sieve |
+| base embedding of $a$ | C3174 → C3173 | the specified complex embedding of the base field |
+| restricted embedding of $a$ | C3174 → C3173 | the extension composed with the inclusion of the base field |
+| identity base derivation of $a$ | C3183 → C3182 | the same derivation viewed as relative to the identity functor |
+| associated relative derivation of $a$ | C3184 → C3182 | the derivation with the universal structure forgotten |
+| indexed generating section of $a$ | C3185 → C1723 | the indicated global section |
+| indexed generating system of $a$ | C3185 → C1721 | the full system containing that section |
+| locally generated sheaf of $a$ | C3186 → C1269 | the original sheaf of modules on the scheme |
+| system of presentations of $a$ | C3187 → C1724 | the family of local presentations |
+| presented image of $a$ | C3188 → C3189 | the morphism of the presented category induced by this generating arrow |
+| presented source of $a$ | C3189 → C1235 | the source object |
+| presented target of $a$ | C3189 → C1235 | the target object |
+| left morphism of $a$ | C3190 → C3189 | the image of the first path in the presented category |
+| right morphism of $a$ | C3190 → C3189 | the image of the second path in the presented category |
+| source ordinal of $a$ | C3191 → C1119 | the underlying source in the simplex category |
+| target ordinal of $a$ | C3191 → C1119 | the underlying target in the simplex category |
+| horn domain of $a$ | C3192 → C1000 | the inner horn as a simplicial set |
+| horn codomain of $a$ | C3192 → C1000 | the ambient standard simplex as a simplicial set |
+| source homotopy object of $a$ | C3194 → C1883 | the source of this edge class |
+| target homotopy object of $a$ | C3194 → C1883 | the target of this edge class |
+| opposite reedy structure of $a$ | C3199 → C3199 | the marked arrow reversed in the opposite category with the two classes interchanged |
+| source scheme of $a$ | C3200 → C994 | the domain of the given morphism |
+| target scheme of $a$ | C3200 → C994 | the affine codomain of the given morphism |
+| marked source space of $a$ | C3201 → C997 | the space at the source of the marked arrow |
+| marked target space of $a$ | C3201 → C997 | the space at the target of the marked arrow |
+| coordinate chain of $a$ | C3202 → C3203 | the coordinatewise monotone map associated to a product simplex (`SSet.prodStdSimplex.objEquiv`) |
+| product simplex of $a$ | C3203 → C3202 | the pair of coordinate projections interpreted as simplices of the two factors |
+| degree shift of $a$ | C3209 → ℝ | the cochain degree |
+| source degree of $a$ | C3209 → ℝ | the degree before the shift |
+| target degree of $a$ | C3209 → ℝ | the degree after the shift |
+| enriched vertex of $a$ | C3218 → C3219 | the corresponding zero-simplex of the mapping space |
+| ordinary arrow of $a$ | C3219 → C3218 | the ordinary arrow corresponding to this vertex |
+| enriched hom object of $a$ | C3218 → C1000 | the enriched hom from source to target |
+| postcomposed derivation of $a$ | C3234 → C3182 | postcomposition with the specified map of modules (`PresheafOfModulesOfCommRing.Derivation.postcomp`) |
+| canonical tree arrow of $a$ | C3237 → C3238 | the arrow along the unique path from the root to the indicated endpoint (`IsFreeGroupoid.SpanningTree.treeHom`) |
+| path composite of $a$ | C3237 → C3238 | compose generating arrows along the path and use inverses for backwards steps (`IsFreeGroupoid.SpanningTree.homOfPath`) |
+| spanning tree of $a$ | C3238 → C3236 | the specified tree of the groupoid |
+| contracted loop of $a$ | C3238 → C3239 | the tree arrow to the source followed by the given arrow and the inverse tree arrow from the target (`IsFreeGroupoid.SpanningTree.loopOfHom`) |
+| spanning tree of $a$ | C3239 → C3236 | the tree whose root carries this loop |
+| induced functor on localized complexes of $a$ | C3241 → C3242 | the functor induced by applying the given functor to complexes (`CategoryTheory.Functor.mapHomologicalComplexUpToQuasiIso`) |
+| original additive functor of $a$ | C3242 → C3241 | the given functor with its shape and localization data |
+| homotopy boundary of $a$ | C3243 → C3244 | the chain map formed by adding the two composites with the differentials (`Homotopy.nullHomotopicMap'`) |
+| induced morphism property of $a$ | C1236 → C3246 | an arrow of the category of commutative rings has the property if its underlying homomorphism belongs to the class |
+| finite type part of $a$ | C1236 → C1236 | the subclass of ring homomorphisms of finite type |
+| diagonal operation of $a$ | C3248 → C3247 | the unary operation obtained by using the same vector in both arguments |
+| second iterate of $a$ | C3247 → C3247 | the given operation composed with itself |
+| canonical empty bijection of $a$ | C3249 → C3250 | the equivalence to the empty type obtained from the proof of zero cardinality |
+| finite domain of $a$ | C3250 → C3249 | the domain with its empty enumeration, obtained from the bijection to the empty type |
+| pointed codomain of $a$ | C3251 → C1306 | the codomain pointed at the value of the map on the unique proof of True |
+| base point map of $a$ | C1306 → C3251 | the map from True taking its sole argument to the distinguished point |
+| canonical map from the false proposition to the codomain of $a$ | C3252 → C3252 | the unique function from False to that codomain, obtained from the equivalence with the unit type |
+| transported base point of $a$ | C1306 → C3253 | transport the base point to the chosen representative of the cardinality by the inverse of Cardinal.outMkEquiv |
+| represented pointed set of $a$ | C3253 → C1306 | the original type pointed by transporting the given point through Cardinal.outMkEquiv |
+| base threshold of $a$ | C3266 → ℝ | first input governed by the recurrence |
+| machine record of $a$ | C2248 → C3268 | the current control, state and memory |
+| configuration of $a$ | C3268 → C2248 | assemble the configuration with those three fields |
+| halted version of $a$ | C2248 → C2248 | clear only the next label |
+| machine record of $a$ | C2252 → C3269 | the current control, state and memory |
+| configuration of $a$ | C3269 → C2252 | assemble the configuration with those three fields |
+| halted version of $a$ | C2252 → C2252 | clear only the next label |
+| symbol arity of $a$ | C3270 → ℝ | the number of relation arguments |
+| symbol arity of $a$ | C3271 → ℝ | the number of relation arguments |
+| symbol arity of $a$ | C3272 → ℝ | the number of function arguments |
+| initial internal state of $a$ | C1448 → C3273 | initial value of the machine state |
+| machine of $a$ | C3273 → C1448 | the machine to which the state belongs |
+| input alphabet size of $a$ | C1448 → ℝ | number of letters in the alphabet of the input stack |
+| transported point of $a$ | C3276 → C3277 | apply the specified equivalence at its marked source point |
+| inverse transport of $a$ | C3277 → C3276 | apply the inverse on its target |
+| transported point of $a$ | C3278 → C3279 | apply the specified equivalence at its marked source point |
+| inverse transport of $a$ | C3279 → C3278 | apply the inverse on its target |
+| algebra reduct of $a$ | C3287 → C3288 | retain the algebra structure of the same coordinate map |
+| ring reduct of $a$ | C3288 → C3289 | retain the ring structure of the same coordinate map |
+| nonunital reduct of $a$ | C3289 → C3290 | retain the nonunital structure of the same coordinate map |
+| monoid reduct of $a$ | C3289 → C3291 | retain the monoid structure of the same coordinate map |
+| multiplicative reduct of $a$ | C3291 → C3292 | retain the multiplicative structure of the same coordinate map |
+| multiplicative reduct of $a$ | C3290 → C3292 | retain the multiplicative structure of the same coordinate map |
+| linear reduct of $a$ | C3293 → C3294 | retain the linear structure of the same coordinate map |
+| additive reduct of $a$ | C3294 → C3295 | retain the additive structure of the same coordinate map |
+| continuous linear reduct of $a$ | C3287 → C3293 | retain the continuous linear structure of the same coordinate map |
+| linear reduct of $a$ | C3288 → C3294 | retain the linear structure of the same coordinate map |
+| printed sign of $a$ | C2728 → C3297 | the symbol representing the comparison |
+| underlying structure of $a$ | C1528 → C3299 | forget the theory and retain the language and interpretation of its model |
+| language of $a$ | C3299 → C1038 | the language interpreted by the structure |
+| bit reversal of $a$ | C3302 → C3302 | interchange the two digits and leave every other symbol unchanged |
+| bracket reversal of $a$ | C3302 → C3302 | exchange the two brackets and leave every other symbol unchanged |
+| representative point of $a$ | C3306 → C2288 | the representative supplied by the indexed partition |
+| block index of $a$ | C2288 → C3306 | the index of the unique block containing the point |
+| underlying output witness of $a$ | C3308 → C3307 | forget the bound while retaining the actual step count |
+| step count of $a$ | C3307 → ℝ | number of steps witnessed |
+| step bound of $a$ | C3308 → ℝ | the specified upper bound on the number of steps |
+| expanded control of $a$ | C3309 → C3310 | replace the label by its instruction and carry the store in the control |
+| stored value of $a$ | C3309 → C3311 | the internal state of the program |
+| stored value of $a$ | C3310 → C3311 | the internal state in the expanded control |
+| combined section of $a$ | C3312 → C3313 | combine the sections on the two summands |
+| section pair of $a$ | C3313 → C3312 | restrict the section to each summand |
+| range image of $a$ | C3314 → C3315 | map the source point into the actual range |
+| source preimage of $a$ | C3315 → C3314 | invert the injection on its range |
+| erased carrier of $a$ | C3320 → C3319 | the specified erased carrier |
+| reconstructed carrier of $a$ | C3320 → C3319 | erase the recovered type again |
+| initial stack length of $a$ | C3322 → ℝ | length of the chosen stack in the initial configuration |
+| assigned input length of $a$ | C3322 → ℝ | length of the input word for the input stack and zero for any other stack |
+| cauchy class of $a$ | ℝ → C3324 | the canonical class of rational Cauchy sequences representing the real number |
+| represented number of $a$ | C3324 → ℝ | the real number determined by the whole class |
+| up step count of $a$ | C1042 → ℝ | number of up steps in the word |
+| down step count of $a$ | C1042 → ℝ | number of down steps in the word |
+| cell count of $a$ | C1113 → ℝ | cardinality of the finite set of cells |
+| boundary count of $a$ | C1606 → ℝ | number of distinct cuts, including both endpoints |
+| first function of $a$ | C1503 → ℝ → $\mathbb{C}$ | first function of the weak FE-pair |
+| first constant term of $a$ | C1503 → $\mathbb{C}$ | first constant term at infinity of the weak FE-pair |
+| second function of $a$ | C1503 → ℝ → $\mathbb{C}$ | second function of the weak FE-pair |
+| second constant term of $a$ | C1503 → $\mathbb{C}$ | second constant term at infinity of the weak FE-pair |
+| root number of $a$ | C1503 → $\mathbb{C}$ | nonzero complex factor in the functional equation |
+| sifting product of $a$ | C941 ℝ → ℝ | squarefree product of the primes used for sifting |
+| sieve support size of $a$ | C941 ℝ → ℝ | number of elements in the support before sifting |
+| unit weight of $a$ | C941 ℝ → ℝ | weight assigned to the natural number one, whether or not it belongs to the support |
+| unit density of $a$ | C941 ℝ → ℝ | value at one of the multiplicative density |
+| footprint of $a$ | C2237 → C3329 | the underlying set of a prototile in its original position |
+| fully symmetric version of $a$ | C2237 → C2237 | the same set with its full stabilizer as specified symmetry group |
+| initial placement of $a$ | C2239 → C2239 | same tile index placed by the identity of the acting group |
+| placement coset of $a$ | C2239 → C3330 | all motions representing this placement modulo the declared symmetries |
+| specified symmetries of $a$ | C2237 → C3330 | the specified symmetries as a subset of the acting group |
+| underlying finite measure of $a$ | C2135 → C3332 | the underlying Borel probability measure viewed as a finite measure |
+| total mass of $a$ | C3332 → ℝ | mass of the real line, finite by hypothesis |
+| ambient space of $a$ | C3333 → C1177 | the measurable space in which the event is defined |
+| complementary event of $a$ | C3333 → C3333 | the complement in the same measurable space |
+| impossible event of $a$ | C1177 → C3333 | the empty event in the given measurable space |
+| entry sum of $a$ | C1937 → ℝ | sum of all entries in the shape of the tableau |
+| row index sum of $a$ | C1113 → ℝ | sum of the zero-based row indices over all cells |
+| bottom subgraph of $a$ | C2675 → C2675 | the bottom subgraph with its own empty vertex type |
+| empty graph identification of $a$ | C2675 → C2676 | canonical isomorphism from the bottom subgraph to the graph on the empty type |
+| forward partial map of $a$ | C3336 → C3335 | include the target open subscheme into the target |
+| source open subscheme of $a$ | C3336 → C994 | the specified dense open in the source |
+| domain scheme of $a$ | C3335 → C994 | the specified open subscheme on which the morphism is defined |
+| defining morphism of $a$ | C3335 → C3337 | the morphism on the specified dense open |
+| source scheme of $a$ | C3337 → C994 | the source scheme of a bundled morphism |
+| target open subscheme of $a$ | C3336 → C994 | the specified dense open in the target |
+| open part of $a$ | C3336 → C3337 | the morphism of the two specified open subschemes |
+| target scheme of $a$ | C3337 → C994 | the target scheme of a bundled morphism |
+| underlying category of the groupoid $a$ | C3345 → C1349 | The small category obtained from the groupoid structure of this bundled object (Mathlib `CategoryTheory.Bundled.str`) (Mathlib `CategoryTheory.SmallGroupoid`) |
+| underlying quiver of $a$ | C3361 → C3360 | The underlying quiver after forgetting the choice of loops (Mathlib `CategoryTheory.ReflQuiv.toQuiv`) |
+| source of the finite bounded distributive lattice morphism $a$ | C2473 → C1301 | Source object in the category of finite bounded distributive lattices |
+| target of the finite bounded distributive lattice morphism $a$ | C2473 → C1301 | Target object in the category of finite bounded distributive lattices |
+| source of the morphism of preordered sets $a$ | C3383 → C1286 | Source object in the category of preordered sets |
+| target of the morphism of preordered sets $a$ | C3383 → C1286 | Target object in the category of preordered sets |
+| source of the morphism of partially ordered sets $a$ | C3384 → C1287 | Source object in the category of partially ordered sets |
+| target of the morphism of partially ordered sets $a$ | C3384 → C1287 | Target object in the category of partially ordered sets |
+| source of the morphism of partially ordered sets in the embedding category $a$ | C3385 → C1304 | Source object in the category of partially ordered sets in the embedding category |
+| target of the morphism of partially ordered sets in the embedding category $a$ | C3385 → C1304 | Target object in the category of partially ordered sets in the embedding category |
+| source of the morphism of lattices $a$ | C3386 → C1289 | Source object in the category of lattices |
+| target of the morphism of lattices $a$ | C3386 → C1289 | Target object in the category of lattices |
+| source of the morphism of distributive lattices $a$ | C3387 → C1290 | Source object in the category of distributive lattices |
+| target of the morphism of distributive lattices $a$ | C3387 → C1290 | Target object in the category of distributive lattices |
+| source of the morphism of bounded partially ordered sets $a$ | C3388 → C1291 | Source object in the category of bounded partially ordered sets |
+| target of the morphism of bounded partially ordered sets $a$ | C3388 → C1291 | Target object in the category of bounded partially ordered sets |
+| source of the morphism of bounded lattices $a$ | C3389 → C1292 | Source object in the category of bounded lattices |
+| target of the morphism of bounded lattices $a$ | C3389 → C1292 | Target object in the category of bounded lattices |
+| source of the morphism of bounded distributive lattices $a$ | C3390 → C1293 | Source object in the category of bounded distributive lattices |
+| target of the morphism of bounded distributive lattices $a$ | C3390 → C1293 | Target object in the category of bounded distributive lattices |
+| source of the morphism of boolean algebras $a$ | C3391 → C1294 | Source object in the category of Boolean algebras |
+| target of the morphism of boolean algebras $a$ | C3391 → C1294 | Target object in the category of Boolean algebras |
+| source of the morphism of heyting algebras $a$ | C3392 → C1295 | Source object in the category of Heyting algebras |
+| target of the morphism of heyting algebras $a$ | C3392 → C1295 | Target object in the category of Heyting algebras |
+| source of the morphism of frames $a$ | C3393 → C1296 | Source object in the category of frames |
+| target of the morphism of frames $a$ | C3393 → C1296 | Target object in the category of frames |
+| source of the morphism of linearly ordered sets $a$ | C3394 → C1288 | Source object in the category of linearly ordered sets |
+| target of the morphism of linearly ordered sets $a$ | C3394 → C1288 | Target object in the category of linearly ordered sets |
+| bipointed function underlying $a$ | C3406 → C3407 | The map and both point-preservation laws |
+| pairwise diagram vertex labelled by $a$ | C3420 → C3421 | Decode a vertex label without changing its shape (Mathlib `CategoryTheory.Pairwise.proxyTypeEquiv`) |
+| label of the pairwise diagram vertex $a$ | C3421 → C3420 | Recover the original index or indices from the vertex |
+| multicospan vertex labelled by $a$ | C3422 → C3423 | Decode a vertex label without changing its shape (Mathlib `CategoryTheory.Limits.WalkingMulticospan.proxyTypeEquiv`) |
+| label of the multicospan vertex $a$ | C3423 → C3422 | Recover the original index or indices from the vertex |
+| multispan vertex labelled by $a$ | C3424 → C3425 | Decode a vertex label without changing its shape (Mathlib `CategoryTheory.Limits.WalkingMultispan.proxyTypeEquiv`) |
+| label of the multispan vertex $a$ | C3425 → C3424 | Recover the original index or indices from the vertex |
+| inverse of $a$ | C3448 → C3448 | the componentwise inverse in the given product |
+| factor count of $a$ | C3448 → ℝ | the number of factors in this product |
+| self action of $a$ | C3449 → C3449 | the action of the element on itself in the same quandle |
+| slash-invariant form associated to $a$ | C1501 → C1502 | the slash-invariant form obtained by forgetting holomorphy and the cusp condition |
+| additive inverse of $a$ | C3453 → C3453 | the pointwise negative of the character |
+| entry in $a$ | C3458 → ℝ | the nonnegative integer in this cell of the semistandard tableau |
+| square of $a$ | C3463 → C3463 | the product of the element with itself |
+| multiplicative unit of $a$ | C1525 → C3463 | the identity of the underlying group with zero |
+| carrier size of $a$ | C1194 → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | C1195 → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | C1300 → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | C1301 → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | C1302 → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | C1303 → ℝ | the cardinality of the underlying finite set |
+| additive inverse of $a$ | C3466 → C3466 | the additive inverse in the given abelian group |
+| square of $a$ | C3489 → C3489 | the product of the element with itself |
+| double of $a$ | C3490 → C3490 | the sum of the element with itself |
+| square of $a$ | C3491 → C3491 | the product of the element with itself |
+| multiplicative unit of $a$ | C1191 → C3491 | the identity for multiplication in the semiring |
+| square of $a$ | C3492 → C3492 | the product of the element with itself |
+| multiplicative unit of $a$ | C1192 → C3492 | the identity for multiplication in the semiring |
+| order predecessor of $a$ | C1932 → C1932 | the parent in the tree order with the root fixed |
+| identity on the source of $a$ | C3506 → C3506 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3507 → C3507 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3508 → C3508 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3509 → C3509 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3510 → C3510 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3511 → C3511 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3512 → C3512 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3513 → C3513 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3514 → C3514 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3515 → C3515 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3516 → C3516 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3517 → C3517 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3518 → C3518 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3519 → C3519 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3520 → C3520 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3521 → C3521 | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | C3522 → C3522 | the identity arrow on the domain of the given morphism |
+| additive form of $a$ | C998 → C1142 | the same object with the group operation written additively |
+| multiplicative form of $a$ | C1142 → C998 | the same object with the group operation written multiplicatively |
+| additive form of $a$ | C1143 → C999 | the same object with the group operation written additively |
+| multiplicative form of $a$ | C999 → C1143 | the same object with the group operation written multiplicatively |
+| underlying group of $a$ | C1143 → C998 | the same operations without requiring commutativity |
+| underlying additive group of $a$ | C999 → C1142 | the same operations without requiring commutativity |
+| printed form of $a$ | C3532 → C3533 | the fully parenthesized display of the formal product |
+| formal product of $a$ and $b$ | C3532 → C3532 → C3532 | the formal expression with the given operands and outermost operation of multiplication |
+| printed form of $a$ | C3534 → C3535 | the fully parenthesized display of the formal sum |
+| formal sum of $a$ and $b$ | C3534 → C3534 → C3534 | the formal expression with the given operands and outermost operation of addition |
+| underlying continuous semilinear operator of $a$ | C3536 → C3537 | forgetting the weak operator topology retains the original continuous semilinear map |
+| weak operator realization of $a$ | C3537 → C3536 | the same operator as a point of the operator space equipped with the weak operator topology |
+| underlying continuous multilinear map of $a$ | C3538 → C3539 | the continuous multilinear map obtained by forgetting alternation |
+| underlying multilinear map of $a$ | C3539 → C3540 | the multilinear map obtained by forgetting continuity, retaining the topologies |
+| underlying algebra isomorphism of $a$ | C3541 → C3542 | the underlying algebra equivalence with both topologies retained |
+| underlying indexed function of $a$ | C3543 → C3544 | the function with the prescribed differentiability order and compact set retained as data |
+| underlying tuple of $a$ | C3551 → C3552 | the tuple of coordinates with the filter and subsets retained as data |
+| underlying subset of $a$ | C3553 → C3554 | the subset of the ambient space with its topology |
+| underlying open partial homeomorphism of $a$ | C3556 → C3558 | the partial homeomorphism with the projection and base set retained |
+| underlying partial equivalence of $a$ | C3557 → C3559 | the partial equivalence with the projection and base set retained |
+| pretrivialization atlas of $a$ | C3561 → C3560 | the specified set of pretrivializations of the fiber prebundle |
+| pretrivialization atlas of $a$ | C3562 → C3560 | the specified set of pretrivializations of the vector prebundle |
+| pair of transition maps of $a$ | C3563 → C3564 | the two changes of coordinates in opposite directions at the given point of overlap |
+| tangent bundle projection of $a$ | C3565 → C3566 | the base point of this tangent vector, retaining the charted space and its model |
+| zero tangent vector of $a$ | C3566 → C3565 | the zero section evaluated at the indicated point |
+| underlying partial equivalence of $a$ | C3567 → C3568 | the partial equivalence associated to the model with corners |
+| atlas of $a$ | C3569 → C3570 | the set of charts before topologizing the underlying type |
+| reversed pair of $a$ | C3571 → C3571 | the two vectors in the opposite order, in the same fiber with the same metric |
+| fiberwise inner product of $a$ | C3571 → ℝ | the real inner product of the two vectors under the specified Riemannian metric |
+| left component of $a$ | C3572 → C3573 | the left function with its point and strict derivative |
+| right component of $a$ | C3572 → C3573 | the right function with its point and strict derivative |
+| specified norm bound of $a$ | C3574 → ℝ | the specified nonnegative coefficient, not necessarily optimal |
+| sequence of candidate basis vectors of $a$ | C3575 → C3576 | the specified vectors in the ranges of the successive projection differences |
+| operator range of $a$ | C3577 → C3578 | the range of the operator as a subset of its codomain |
+| essential codomain summand of $a$ | C3577 → C3578 | the essential summand as a subset of the codomain |
+| distribution and function pair of $a$ | C3579 → C3580 | the underlying tempered distribution and the specified Lp class at the given order and exponent |
+| underlying candidate test function of $a$ | C3581 → C3582 | the function with its specified order and open subset |
+| tag of $a$ | C3583 → C3584 | the tag of the selected member, retaining the ambient box |
+| underlying function of boxes of $a$ | C3585 → C3586 | the underlying map with its specified domain for additivity |
+| underlying semilinear equivalence of $a$ | C3588 → C3589 | the semilinear equivalence with the two topologies retained as data |
+| underlying semilinear equivalence of $a$ | C3590 → C3591 | the semilinear equivalence with both seminorms retained as data |
+| underlying affine equivalence of $a$ | C3592 → C3593 | the affine equivalence with both pseudometrics retained as data |
+| topology of $a$ | C1181 → C3596 | the collection of open subsets of the underlying space |
+| topology of $a$ | C1182 → C3596 | the collection of open subsets of the underlying space |
+| topology of $a$ | C1521 → C3596 | the collection of open subsets of the underlying space |
+| topology of $a$ | C1522 → C3596 | the collection of open subsets of the underlying space |
+| underlying commutative ring of $a$ | C1522 → C995 | the object of the category of commutative rings obtained by forgetting the topology |
+| bornology of $a$ | C1524 → C3596 | the collection of subsets bounded in the given bornology |
+| number of points of $a$ | C1521 → ℝ | the cardinality of the underlying finite type |
+| underlying inverse sequence of $a$ | C1726 → C3597 | the diagram of finite sets in the light profinite presentation |
+| underlying inverse sequence of $a$ | C1751 → C3597 | the inverse sequence viewed in the category of finite sets via the equivalence from its skeleton |
+| specified profinite cone of $a$ | C1726 → C3598 | the chosen cone over the finite discrete spaces |
+| subspace homotopy of $a$ | C1747 → C1746 | the second component of the homotopy of maps of pairs, on the embedded subspaces |
+| underlying continuous map of $a$ | C1745 → C3599 | the continuous map underlying the arrow of topological spaces |
+| original section of $a$ | C3601 → C3600 | the function on the larger open set with the specified predicate |
+| restricted section of $a$ | C3601 → C3600 | the function restricted to the indicated open subset with the same predicate |
+| apex with the final topology of $a$ | C3602 → C997 | the set of the apex equipped with the final topology induced by the cocone legs |
+| apex of the lifted cocone of $a$ | C3602 → C997 | the apex of the canonical lift of this cocone to topological spaces |
+| subfamily of refined members of $a$ | C3603 → C3604 | the new family restricted to the carrier of the partial refinement, with its predicate retained |
+| associated germ of $a$ | C3605 → C3606 | the point of the base and corresponding element of the stalk |
+| corresponding étale point of $a$ | C3606 → C3605 | the point of the étale space determined by this germ |
+| increasing enumeration of $a$ | C3607 → C3608 | the canonical map from positions of the chosen block to the ambient chain |
+| comparison transformation of $a$ | C3610 → C3611 | the natural comparison from ordinary homology to relative homology restricted along the inclusion of spaces into pairs in this degree |
+| underlying homotopy arrow of $a$ | C3612 → C3613 | a map from the precylinder object to the common target with both specified endpoints retained |
+| underlying precylinder of $a$ | C3612 → C3614 | the specified precylinder |
+| underlying homotopy arrow of $a$ | C3615 → C3616 | a map from the common source to the prepath object with both specified endpoints retained |
+| underlying prepath object of $a$ | C3615 → C3617 | the specified prepath object |
+| source degree of $a$ | C3199 → C3618 | the degree of the domain of the marked arrow |
+| target degree of $a$ | C3199 → C3618 | the degree of the codomain of the marked arrow |
+| structure arrow of $a$ | C3620 → C3621 | the monomorphism specifying this simplicial set pair |
+| nondegenerate representative of $a$ | C1120 → C3622 | the unique nondegenerate simplex of which this simplex is a degeneracy, allowing the identity |
+| underlying simplex of $a$ | C3622 → C1120 | the represented simplex in its ambient simplicial set |
+| first partner of $a$ | C3624 → C3623 | the image under the pairing bijection from the second class to the first |
+| second partner of $a$ | C3623 → C3624 | the inverse image under the pairing bijection |
+| designated face of $a$ | C1876 → C1120 | the face specified by the pairing core at this index |
+| pairing rank of $a$ | C3625 → ℝ | the natural number rank of the chosen simplex |
+| weak core rank of $a$ | C3626 → ℝ | the natural number weak rank at the chosen index |
+| edge simplex of $a$ | C1601 → C3627 | the underlying one-simplex of this truncated edge |
+| triangle simplex of $a$ | C1602 → C3628 | the two-simplex witnessing composition in the truncated triangle |
+| middle face of $a$ | C3628 → C3627 | the face opposite vertex one |
+| initial vertex object of $a$ | C3627 → C1603 | the source vertex viewed as an object of the homotopy category |
+| step arrow of $a$ | C3629 → C3630 | the arrow at the specified index of the path |
+| starting vertex of $a$ | C3629 → C3631 | the vertex at the specified index |
+| ending vertex of $a$ | C3629 → C3631 | the vertex following the specified index |
+| source vertex of $a$ | C3630 → C3631 | the face opposite vertex one |
+| target vertex of $a$ | C3630 → C3631 | the face opposite vertex zero |
+| segal filling of $a$ | C3632 → C3633 | the unique simplex having this path as spine |
+| segal spine of $a$ | C3633 → C3632 | the path of consecutive edges of this simplex |
+| truncated segal filling of $a$ | C3634 → C3635 | the unique simplex in the truncated simplicial set having the given spine |
+| truncated segal spine of $a$ | C3635 → C3634 | the path of consecutive edges in the truncation |
+| concatenated simplex of $a$ | C3636 → C1120 | the simplex obtained by prepending the chosen edge |
+| cylinder map of $a$ | C1712 → C3637 | the underlying map on the simplicial cylinder |
+| initial restriction of $a$ | C3637 → C3621 | the restriction at vertex zero |
+| final restriction of $a$ | C3637 → C3621 | the restriction at vertex one |
+| extension arrow of $a$ | C1710 → C3621 | the simplicial arrow extending the prescribed map |
+| second inverse triangle of $a$ | C1599 → C1598 | the triangle composing the inverse edge with the original edge |
+| middle face arrow of $a$ | C1707 → C3621 | the face of the witnessing simplex at the successor of the multiplication index |
+| pointed simplex arrow of $a$ | C1706 → C3621 | the arrow from the standard simplex representing the pointed simplex |
+| union pairing index of $a$ | C3638 → ℝ | the index attached to the paired simplex of the second kind |
+| union simplex dimension of $a$ | C3638 → ℝ | the dimension of this first kind simplex |
+| tower cone of $a$ | C1726 → C3640 | the specified limit cone of this light diagram |
+| profinite vertex of $a$ | C3640 → C1164 | the profinite space at the vertex of this cone |
+| index code of $a$ | C1544 → C3643 | the finite sum code for this augmented index |
+| decoded index of $a$ | C3643 → C1544 | the vertex or circumcenter index represented by this code |
+| finite basis datum of $a$ | C3652 → C3651 | the recursion datum without the finite basis and strong rank conditions |
+| bounded recursion datum of $a$ | C3653 → C3651 | the recursion datum without the rank bound |
+| finite basis result of $a$ | C3652 → C3654 | the value constructed by induction using the finite basis |
+| bounded recursion result of $a$ | C3653 → C3654 | the value constructed by induction on the supplied rank bound |
+| recursion datum of $a$ | C3654 → C3651 | the original recursion datum of this value |
+| hahn expansion of $a$ | C3655 → C3656 | the underlying Hahn series obtained by reduction to the series type |
+| hahn module representative of $a$ | C3656 → C3655 | the series viewed in its corresponding Hahn module |
+| cyclotomic field image of $a$ | C3660 → C3661 | the image of the ring element in the corresponding cyclotomic field |
+| evaluation function of $a$ | C3662 → C3663 | evaluation of the reduced polynomial at all tuples over its field |
+| reversal of $a$ | C3666 → C3666 | the two simplices in reverse order |
+| gluing datum of $a$ | C3667 → C1151 | the whole datum containing the chosen piece |
+| gluing piece of $a$ | C3667 → C994 | the piece selected by the index |
+| cover member of $a$ | C3667 → C994 | the indexed member of the open cover of the glued scheme |
+| chart embedding of $a$ | C1719 → C3668 | the morphism of the affine chart into its scheme |
+| chart index of $a$ | C3668 → C1719 | the index specifying the chart embedding |
+| support locus of $a$ | C1267 → C3669 | support of the closed subscheme defined by the ideal sheaf |
+| common zero locus of $a$ | C1267 → C3669 | intersection over all affine opens of the zero loci of the component ideals |
+| base point of $a$ | C1720 → C1023 | base point in the base scheme of this pullback triple |
+| left image of $a$ | C1720 → C1023 | left image in the base scheme of this pullback triple |
+| right image of $a$ | C1720 → C1023 | right image in the base scheme of this pullback triple |
+| upper composite of $a$ | C2201 → C685 C994 | upper route from the spectrum of the fraction field to the target of the given morphism |
+| lower composite of $a$ | C2201 → C685 C994 | lower route from the spectrum of the fraction field to the target of the given morphism |
+| opposite condition of $a$ | C3670 → C3670 | the negation on each morphism with affine target |
+| restriction to affine targets of $a$ | (C685 C994 → Prop) → C3670 | restrict a class of scheme morphisms to affine targets |
+| extension by false of $a$ | C3670 → C685 C994 → Prop | the class where the target is affine and the condition holds |
+| base cover of $a$ | C2126 → C1277 | the chosen affine open cover of the base |
+| local refinement of $a$ | C3671 → C1277 | the specified open cover of this patch |
+| patch scheme of $a$ | C3671 → C994 | the indexed member of the pulled back cover |
+| covered scheme of $a$ | C1277 → C994 | the scheme on which this open cover is given |
+| canonical self-lift of $a$ | C2126 → C685 C994 | the lift of the limit cone through itself |
+| identity on the limit of $a$ | C2126 → C685 C994 | identity morphism of the chosen limit scheme |
+| local identity system of $a$ | C2128 → C3672 | the family of identity endomorphisms on the local colimits |
+| local comparison system of $a$ | C2128 → C3672 | the canonical comparison of each local colimit with itself |
+| opposite class of $a$ | C2652 → C2652 | the opposite class at the same prime, scheme and cohomological degree |
+| zero class in the group of $a$ | C2652 → C2652 | the zero class in the group at the same prime, scheme and cohomological degree |
+| selected chart index of $a$ | C3673 → C1719 | the chart index supplied by the atlas at the marked point |
+| unmarked atlas of $a$ | C3673 → C1718 | the original atlas without the marked point |
+| parent atlas of $a$ | C1719 → C1718 | the atlas in which the chart was indexed |
+| unmarked space of $a$ | C3674 → C2649 | forget the point on the ringed space |
+| unmarked space of $a$ | C3675 → C1175 | forget the point on the presheafed space |
+| presheafed space of $a$ | C2649 → C1175 | regard the structure sheaf as a presheaf |
+| marked presheafed space of $a$ | C3674 → C3675 | keep the marked point and regard the structure sheaf as a presheaf |
+| ambient space of $a$ | C3674 → C997 | the topological space carrying the marked point |
+| ambient space of $a$ | C3675 → C997 | the topological space carrying the marked point |
+| indexed piece of $a$ | C3676 → C1175 | the space specified by the index |
+| indexed piece of $a$ | C3677 → C2649 | the space specified by the index |
+| reduced piece of $a$ | C3677 → C1175 | forget the extra structure on the specified piece |
+| induced index of $a$ | C3677 → C3676 | keep the piece and forget one layer of structure |
+| indexed piece of $a$ | C3678 → C1172 | the space specified by the index |
+| reduced piece of $a$ | C3678 → C2649 | forget the extra structure on the specified piece |
+| induced index of $a$ | C3678 → C3677 | keep the piece and forget one layer of structure |
+| global section arrow of $a$ | C1757 → C3679 | the morphism of presheaves evaluated on the whole target space |
+| source ring of $a$ | C3679 → C995 | the source of the ring morphism |
+| global sections on the target of $a$ | C1757 → C995 | the ring of sections on the entire target space |
+| target ring of $a$ | C3679 → C995 | the target of the ring morphism |
+| global sections on the source of $a$ | C1757 → C995 | the ring of sections on the entire source space |
+| denominator of the center of $a$ | C3680 → ℝ | the positive denominator of the center in lowest terms |
+| center of the rational ball $a$ | C3680 → ℝ | the center as a real number |
+| denominator of the radius of $a$ | C3680 → ℝ | the positive denominator of the radius in lowest terms |
+| radius of the rational ball $a$ | C3680 → ℝ | the radius as a real number |
+| significant length of $a$ | C2628 → ℝ | the number of bits after deleting leading zeros, zero for the zero word |
+| hamming weight of $a$ | C2628 → ℝ | the number of one bits |
+| completely multiplicative extension of $a$ | C3682 → C1364 | multiply prime weights with multiplicity, with value zero at zero |
+| strongly additive extension of $a$ | C3682 → C1364 | sum the weights of the distinct primes dividing each positive integer, with value zero at zero |
+| multiplicative extension of $a$ | C3683 → C1364 | multiply the weights of the maximal prime powers dividing each positive integer, with value zero at zero |
+| additive extension of $a$ | C3683 → C1364 | sum the weights of the maximal prime powers dividing each positive integer, with value zero at zero |
+| binary labeling count of $a$ | C3687 → ℝ | the number of labelings with two possible labels for each element |
+| ternary labeling count of $a$ | C3687 → ℝ | the number of labelings with three possible labels for each element |
+| tree size of $a$ | C1936 → ℝ | the total number of nonzero nodes, including those inside exponents |
+| summand count of $a$ | C1936 → ℝ | the number of top-level summands in Cantor normal form |
+| chosen image of $a$ | C3689 → C3688 | the specified choice of image, paired with its target set |
+| adjoint image of $a$ | C3689 → C3688 | the image under the lower adjoint, paired with its target set |
+| chosen image of $a$ | C3690 → C3688 | the specified choice of image, paired with its target set |
+| adjoint image of $a$ | C3690 → C3688 | the image under the upper adjoint, paired with its target set |
+| finiteness alternative of $a$ | C3691 → C3692 | classify by finiteness, choosing an enumeration in the finite case |
+| singleton alternative of $a$ | C3691 → C3693 | classify by whether there is exactly one element |
+| classified carrier of $a$ | C3693 → C3691 | the classified carrier |
+| upper endpoint of $a$ | C3694 → C3695 | use the original upper endpoint if it exists and the newly adjoined one otherwise |
+| lower endpoint of $a$ | C3694 → C3695 | use the original lower endpoint if it exists and the newly adjoined one otherwise |
+| enumeration class of $a$ | C3696 → C3697 | retain the existence of an enumeration without choosing one |
+| global test of $a$ | C3698 → C3698 | test the same map on its entire Euclidean source |
+| selected weight of $a$ | C3700 → ℝ | the selected partition function at the marked point |
+| weight sum of $a$ | C3700 → ℝ | the sum of the locally finite family at the marked point |
+| inverse test of $a$ | C3702 → C3702 | test the inverse coordinate change in the same groupoid |
+| underlying bijection test of $a$ | C3703 → C2738 | keep the marked points and forget smoothness |
+| reversed diffeomorphism test of $a$ | C3703 → C3703 | exchange the source and target points and invert the diffeomorphism |
+| sampled value of $a$ | C3704 → ℝ | the unique recursively specified value at the sampling index |
+| last initial sample of $a$ | C3704 → C3704 | move the sampling index to the integer immediately below the threshold |
+| last prescribed value of $a$ | C3704 → ℝ | the initial value supplied just before the threshold |
+| prelimit indicator of $a$ | C3705 → ℝ | one at a prelimit and zero at a proper step |
+| limit indicator of $a$ | C3705 → ℝ | one at a limit and zero otherwise |
+| step count of $a$ | C3705 → ℝ | the number of consecutive proper steps since a prelimit |
+| block length of $a$ | C3705 → ℝ | the length of the current block, counting its initial or limit stage |
+| prelimit indicator of $a$ | C3706 → ℝ | one at a prelimit and zero at a proper step |
+| limit indicator of $a$ | C3706 → ℝ | one at a limit and zero otherwise |
+| step count of $a$ | C3706 → ℝ | the number of consecutive proper steps since a prelimit |
+| block length of $a$ | C3706 → ℝ | the length of the current block, counting its initial or limit stage |
+| empty carrier of $a$ | C3250 → C3707 | the domain with the evidence of emptiness supplied by the bijection |
+| empty correspondence of $a$ | C3707 → C3250 | the unique equivalence from this carrier to the empty type |
+| presentation patch of $a$ | C3708 → C3187 | the selected member of the presentation cover |
+| presentation patch of $a$ | C3710 → C3187 | the selected member of the presentation cover |
+| generator patch of $a$ | C3709 → C3186 | the selected member of the generating cover |
+| induced generator patch of $a$ | C3187 → C3186 | the same index after forgetting relations |
+| induced sheaf generator of $a$ | C3708 → C3709 | the selected generator after forgetting the relations |
+| initial fiber point of $a$ | C3712 → C3713 | the element in the starting fiber |
+| transported fiber point of $a$ | C3712 → C3713 | transport along equality of the logically equivalent indices |
+| reversed transport of $a$ | C3712 → C3712 | interchange the indices and start with the transported element |
+| selected pointed set of $a$ | C3714 → C1306 | mark the witness obtained by applying the rule to nonemptiness |
+| constant witness rule of $a$ | C1306 → C3714 | always return the chosen base point |
+| sequence length of $a$ | C3715 → ℝ | the number of elements in the sequence |
+| module step count of $a$ | C3715 → ℝ | the number of stages before the terminal module when quotienting the module over its original ring |
+| terminal group after module reduction of $a$ | C3715 → C999 | the additive group of the final quotient obtained by quotienting the module over its original ring |
+| simultaneous step count of $a$ | C3715 → ℝ | the number of stages before the terminal module when quotienting both the ring and module |
+| terminal group after simultaneous reduction of $a$ | C3715 → C999 | the additive group of the final quotient obtained by quotienting both the ring and module |
+| sequence length of $a$ | C3716 → ℝ | the number of elements in the sequence |
+| module step count of $a$ | C3716 → ℝ | the number of stages before the terminal module when quotienting the module over its original ring |
+| terminal group after module reduction of $a$ | C3716 → C999 | the additive group of the final quotient obtained by quotienting the module over its original ring |
+| simultaneous step count of $a$ | C3716 → ℝ | the number of stages before the terminal module when quotienting both the ring and module |
+| terminal group after simultaneous reduction of $a$ | C3716 → C999 | the additive group of the final quotient obtained by quotienting both the ring and module |
+| decimal value of $a$ | C3717 → ℝ | the real value of the given unsigned decimal |
+| rational magnitude of $a$ | C3717 → C3718 | its exact value as a nonnegative rational |
+| real magnitude of $a$ | C3718 → ℝ | the real image of the nonnegative rational |
+| signed rational image of $a$ | C3718 → ℝ | the same value mapped first to the rationals and then to the reals |
+| code of $a$ | C3302 → C3722 | the label for the chosen tape symbol |
+| decoded symbol of $a$ | C3722 → C3302 | the symbol with this label |
+| binomial law of $a$ | C3765 → C3763 | the law of the number of successes in the specified number of independent trials |
+| geometric law of $a$ | C3766 → C3763 | the law of the number of failures before the first success in independent trials |
+| poisson law of $a$ | C3767 → C3763 | the Poisson distribution at this rate |
+| beta law of $a$ | C3768 → C3764 | the beta distribution with the two indicated shape parameters |
+| gamma law of $a$ | C3768 → C3764 | the gamma distribution in shape and rate order |
+| pareto law of $a$ | C3768 → C3764 | the Pareto distribution in scale and shape order |
+| cauchy law of $a$ | C3769 → C3764 | the Cauchy distribution in location and scale order |
+| kernel composite of $a$ | C3773 → C3771 | first apply the first kernel and then the second |
+| conditional product of $a$ | C3774 → C3772 | sample the first output and then the second conditioned on that output and the original input |
+| independent kernel product of $a$ | C3775 → C3772 | the pointwise product of the two output measures at the common input |
+| parallel kernel product of $a$ | C3776 → C3772 | apply the two kernels independently to the respective components of a pair of inputs |
+| first marginal kernel of $a$ | C3772 → C3771 | the image kernel under the first projection |
+| second marginal kernel of $a$ | C3772 → C3771 | the image kernel under the second projection |
+| initial kernel of $a$ | C3774 → C3771 | the kernel of the first output |
+| second factor kernel of $a$ | C3775 → C3771 | the second kernel on the common source |
+| discard kernel of $a$ | C3771 → C3771 | the deterministic kernel from the same source to the one-point space |
+| input reversal of $a$ | C3777 → C3777 | swap the input factors and the two selected points |
+| left kernel section of $a$ | C3777 → C3771 | fix the right input at its selected point |
+| right kernel section of $a$ | C3777 → C3771 | fix the left input at its selected point |
+| output reversal of $a$ | C3772 → C3772 | interchange the two output factors |
+| left input extension of $a$ | C3778 → C3771 | add the auxiliary space on the left and ignore that input |
+| right input extension of $a$ | C3778 → C3771 | add the auxiliary space on the right and ignore that input |
+| forward image of $a$ | C3779 → C3771 | the image of the kernel under the measurable equivalence |
+| inverse pullback of $a$ | C3779 → C3771 | pull each output measure back along the inverse measurable embedding |
+| dirac lift of $a$ | C3780 → C3782 | the point mass on the space of measures at this measure |
+| mixture measure of $a$ | C3782 → C3780 | integrate the value of each measurable set against the outer measure |
+| first marginal measure of $a$ | C3781 → C3780 | the image measure under the first projection |
+| second marginal measure of $a$ | C3781 → C3780 | the image measure under the second projection |
+| input distribution of $a$ | C3783 → C3780 | the probability measure in the pair |
+| joint distribution of $a$ | C3783 → C3781 | the measure obtained by sampling an input and then the output of the kernel |
+| product distribution of $a$ | C3784 → C3780 | the finite product measure with these marginals |
+| enumerated product distribution of $a$ | C3784 → C3780 | the measure transferred from the iterated product in the order of the enumeration |
+| bernoulli subset law of $a$ | C3785 → C3780 | the law of the subset obtained by independent inclusion with the specified probability on the given subset and exclusion elsewhere |
+| multivariate gaussian law of $a$ | C3787 → C3780 | the Gaussian probability with the specified mean and positive semidefinite covariance |
+| ordinary schwartz derivative of $a$ | C3788 → C3788 | the derivative in the real coordinate as a Schwartz function |
+| schwartz differential of $a$ | C3788 → C3789 | the Fréchet derivative as a dual-valued Schwartz function |
+| unit evaluation of $a$ | C3789 → C3788 | evaluate each continuous linear functional at one |
+| schwartz integral of $a$ | C3788 → ℝ | the Lebesgue integral, finite by rapid decay |
+| pointwise negative of $a$ | C3788 → C3788 | postcomposition by negation on the values |
+| reflection of $a$ | C3788 → C3788 | precomposition by negation on the real line |
+| unit right translate of $a$ | C3788 → C3788 | precomposition by subtraction of one |
+| unit left translate of $a$ | C3788 → C3788 | precomposition by addition of one |
+| bounded continuous representative of $a$ | C3788 → C3790 | the same function viewed as a bounded continuous function |
+| bounded inclusion image of $a$ | C3788 → C3790 | the image under the continuous linear inclusion into the bounded continuous functions |
+| representative vanishing at infinity of $a$ | C3788 → C3791 | the same function viewed in the space of continuous functions vanishing at infinity |
+| vanishing inclusion image of $a$ | C3788 → C3791 | the image under the continuous linear inclusion into the functions vanishing at infinity |
+| schwartz fourier transform of $a$ | C3792 → C3792 | Fourier transform on the line with exponent minus two pi times the imaginary unit times the product of the arguments |
+| inverse schwartz fourier transform of $a$ | C3792 → C3792 | the inverse transform with the opposite sign in the exponent |
+| fourier multiplier output of $a$ | C3793 → C3792 | multiply the Fourier transform of the second function by the first function and transform back |
+| weighted fourier transform of $a$ | C3793 → C3792 | the first function times the Fourier transform of the second |
+| pointwise product of $a$ | C3793 → C3792 | the pairing given by pointwise complex multiplication |
+| multiplication operator output of $a$ | C3793 → C3792 | apply multiplication by the first function to the second function |
+| fourier conjugate of $a$ | C3794 → C3794 | compose on the left with Fourier transform and on the right with its inverse |
+| continuous fourier conjugate of $a$ | C3795 → C3795 | conjugation by the continuous Fourier transform on Schwartz space |
+| underlying linear operator of $a$ | C3795 → C3794 | forget the continuity of this endomorphism |
+| schwartz extension of $a$ | C3798 → C3792 | the test function viewed as a Schwartz function |
+| regular tempered distribution of $a$ | C3792 → C3796 | the functional integrating the product against Lebesgue measure without complex conjugation |
+| classical schwartz derivative of $a$ | C3792 → C3792 | the ordinary derivative of a complex Schwartz function of one real variable |
+| tempered derivative of $a$ | C3796 → C3796 | the distribution acting by the negative of differentiation on test functions |
+| delta distribution of $a$ | ℝ → C3796 | evaluation of a Schwartz function at the given point |
+| distribution of the point mass of $a$ | ℝ → C3796 | the functional integrating a Schwartz function against the indicated Dirac measure |
+| schwartz convolution of $a$ | C3793 → C3792 | convolution with respect to Lebesgue measure using complex multiplication |
+| pair of fourier transforms of $a$ | C3793 → C3793 | the two Fourier transforms taken in the given order |
+| plancherel transform of $a$ | C3797 → C3797 | the isometric extension of Fourier transform to square integrable equivalence classes |
+| inverse plancherel transform of $a$ | C3797 → C3797 | the inverse of the Fourier isometry on square integrable equivalence classes |
+| ordinary pair of $a$ | C3818 → C3819 | a point of the product of the index and value sets (Mathlib `Equiv.sigmaEquivProd`) |
+| constant family pair of $a$ | C3819 → C3818 | a tagged element of a constant family of sets (Mathlib `Equiv.sigmaEquivProd`) |
+| successive indexing of $a$ | C3820 → C3821 | a pair of an index and an indexed entry in the corresponding fibre (Mathlib `Equiv.sigmaAssoc`) |
+| joint indexing of $a$ | C3821 → C3820 | a value indexed by a dependent pair (Mathlib `Equiv.sigmaAssoc`) |
+| separate indexing of $a$ | C3822 → C3823 | a tagged row with a tagged column entry (Mathlib `Equiv.sigmaAssocProd`) |
+| product indexing of $a$ | C3823 → C3822 | a value indexed by an ordered pair (Mathlib `Equiv.sigmaAssocProd`) |
+| distributed pair of $a$ | C3824 → C3825 | a tagged pair with the parameter inside the fibre (Mathlib `Equiv.sigmaProdDistrib`) |
+| extracted pair of $a$ | C3825 → C3824 | a tagged entry together with an extra parameter (Mathlib `Equiv.sigmaProdDistrib`) |
+| fibre element of $a$ | C3826 → C3827 | an element of the fibre over that point (Mathlib `Equiv.sigmaSubtype`) |
+| indexed representative of $a$ | C3827 → C3826 | an entry whose index is the specified point (Mathlib `Equiv.sigmaSubtype`) |
+| cell value of $a$ | C3828 → C3829 | an element of the corresponding cell (Mathlib `Equiv.sigmaSigmaSubtypeEq`) |
+| coordinate representative of $a$ | C3829 → C3828 | a doubly indexed entry at the specified coordinates (Mathlib `Equiv.sigmaSigmaSubtypeEq`) |
+| restricted family element of $a$ | C3830 → C3831 | an entry of the family restricted to the admissible indices (Mathlib `Equiv.subtypeSigmaEquiv`) |
+| ambient family element of $a$ | C3831 → C3830 | a family entry whose index satisfies a predicate (Mathlib `Equiv.subtypeSigmaEquiv`) |
+| original indexed value of $a$ | C3832 → C3833 | a point of the family over the original index set (Mathlib `Equiv.sigmaCongrLeft`) |
+| pulled back value of $a$ | C3833 → C3832 | a point of a family pulled back along a bijection (Mathlib `Equiv.sigmaCongrLeft`) |
+| relabelled value of $a$ | C3834 → C3835 | an element labelled by the corresponding target index (Mathlib `Equiv.sigmaCongrLeft'`) |
+| source indexed value of $a$ | C3835 → C3834 | a tagged element of a family equipped with a change of indices (Mathlib `Equiv.sigmaCongrLeft'`) |
+| product coordinate of $a$ | C3836 → C3837 | an index paired with the image of the entry in the model fibre (Mathlib `Equiv.sigmaEquivProdOfEquiv`) |
+| trivialized entry of $a$ | C3837 → C3836 | an entry of a family with a chosen bijection from each fibre to a fixed set (Mathlib `Equiv.sigmaEquivProdOfEquiv`) |
+| untagged preimage of $a$ | C3838 → C3839 | a point in the domain of the same map (Mathlib `Equiv.sigmaPreimageEquiv`) |
+| preimage representative of $a$ | C3839 → C3838 | a point tagged by the singleton whose inverse image contains it (Mathlib `Equiv.sigmaPreimageEquiv`) |
+| domain representative of $a$ | C3840 → C3841 | a point of a map whose image satisfies the given condition (Mathlib `Equiv.sigmaSubtypeFiberEquiv`) |
+| range fibre entry of $a$ | C3841 → C3840 | a point in a fibre indexed by an admissible value (Mathlib `Equiv.sigmaSubtypeFiberEquiv`) |
+| admissible preimage of $a$ | C3842 → C3843 | a domain point satisfying the corresponding pullback condition (Mathlib `Equiv.sigmaSubtypeFiberEquivSubtype`) |
+| labelled preimage of $a$ | C3843 → C3842 | a point of a fibre with a label satisfying the target predicate (Mathlib `Equiv.sigmaSubtypeFiberEquivSubtype`) |
+| section representative of $a$ | C3844 → C3845 | a first coordinate and a point of its section (Mathlib `Equiv.subtypeProdEquivSigmaSubtype`) |
+| related pair of $a$ | C3845 → C3844 | a pair satisfying a given binary relation (Mathlib `Equiv.subtypeProdEquivSigmaSubtype`) |
+| vertical section representative of $a$ | C3846 → C3847 | a point labelled by its vertical section (Mathlib `Equiv.setProdEquivSigma`) |
+| product subset representative of $a$ | C3847 → C3846 | a point of a specified subset of a product of two sets (Mathlib `Equiv.setProdEquivSigma`) |
+| separately constrained point of $a$ | C3848 → C3849 | an admissible index paired with a point of the restricted fibre (Mathlib `Equiv.subtypeSigmaEquivSigma`) |
+| jointly constrained point of $a$ | C3849 → C3848 | a family entry satisfying both an index condition and a fibre condition (Mathlib `Equiv.subtypeSigmaEquivSigma`) |
+| base representative of $a$ | C3850 → C3851 | the base point without its label (Mathlib `Equiv.sigmaPUnit`) |
+| unit extension of $a$ | C3851 → C3850 | a base point carrying a redundant unit label (Mathlib `Equiv.sigmaPUnit`) |
+| sole value of $a$ | C3852 → C3853 | an element of the only fibre (Mathlib `Equiv.uniqueSigma`) |
+| singleton indexed value of $a$ | C3853 → C3852 | an element of a family indexed by a singleton (Mathlib `Equiv.uniqueSigma`) |
+| unlabelled point of $a$ | C3854 → C3855 | a point admitting exactly one label (Mathlib `Equiv.sigmaUnique`) |
+| unique extension of $a$ | C3855 → C3854 | a point with a label from a specified singleton fibre (Mathlib `Equiv.sigmaUnique`) |
+| replacement update of $a$ | C3856 → C3856 | replace the first value with the given key if present and retain the proposed record |
+| deletion update of $a$ | C3856 → C3856 | remove the first occurrence of the proposed key and retain the proposed record |
+| insertion update of $a$ | C3856 → C3856 | prepend the pair after deleting the first earlier occurrence of its key and retain the proposed record |
+| prefixed update of $a$ | C3856 → C3856 | prepend the pair without deleting any entries and retain the proposed record |
+| deduplicated update of $a$ | C3856 → C3856 | keep only the first entry for each key and retain the proposed record |
+| priority update of $a$ | C3856 → C3856 | merge the singleton update into the list with priority on the left and retain the proposed record |
+| key sequence of $a$ | C3856 → C3857 | the sequence of keys in the current record list |
+| matching value sequence of $a$ | C3856 → C3858 | all values with the proposed key in list order |
+| associated tuple of $a$ | C3859 → C3860 | a tuple together with its length and set of allowable entries (Mathlib `List.equivSigmaTuple`) |
+| associated list of $a$ | C3860 → C3859 | a finite list together with the set of allowable entries (Mathlib `List.equivSigmaTuple`) |
+| listed value of $a$ | C3861 → C3862 | an element of that list (Mathlib `List.Nodup.getEquiv`) |
+| list position of $a$ | C3862 → C3861 | a position in a list without repetition (Mathlib `List.Nodup.getEquiv`) |
+| enumerated value of $a$ | C3863 → C3864 | a point of the enumerated set (Mathlib `List.Nodup.getEquivOfForallMemList`) |
+| enumeration index of $a$ | C3864 → C3863 | a position in a complete list without repetition (Mathlib `List.Nodup.getEquivOfForallMemList`) |
+| corresponding point of $a$ | C3865 → C3866 | the corresponding element of the listed set (Mathlib `List.getEquivOfForallCountEqOne`) |
+| corresponding position of $a$ | C3866 → C3865 | a position in a list containing each possible element exactly once (Mathlib `List.getEquivOfForallCountEqOne`) |
+| assembled vector of $a$ | C3869 → C3870 | prepend the distinguished coordinate to the vector |
+| coordinate decomposition of $a$ | C3870 → C3869 | split off the first coordinate and retain the remaining vector |
+| row decomposition of $a$ | C3871 → C3872 | group the entries by the first coordinate |
+| flattened table of $a$ | C3872 → C3871 | put each row back into the corresponding cells |
+| labelled support of $a$ | C3871 → C3873 | the nonzero cells labelled by their counts |
+| occupied cells of $a$ | C3871 → C3874 | the set of cells carrying a positive count |
+| cell projection of $a$ | C3873 → C3874 | forget the labels and keep the cells |
+| collected records of $a$ | C3876 → C3875 | tag each fibre entry by its index with repetition according to the index multiplicity |
+| record count of $a$ | C3875 → ℝ | the number of records counting repetitions |
+| sum of fibre sizes of $a$ | C3876 → ℝ | sum the fibre sizes over the multiset of indices |
+| key multiset of $a$ | C3875 → C3877 | retain the key of each record |
+| key count of $a$ | C3877 → ℝ | the number of keys counted with multiplicity |
+| multiset product of $a$ | C3878 → C3879 | form all pairs of occurrences of the two factors |
+| concatenated rows of $a$ | C3878 → C3879 | take the multiset sum over first coordinates of the corresponding rows |
+| pair count of $a$ | C3879 → ℝ | count all ordered pairs with repetition |
+| product of factor sizes of $a$ | C3878 → ℝ | multiply the two multiset cardinalities |
+| value table of $a$ | C3880 → C3881 | the underlying function on the finite set (Mathlib `Condensed.locallyConstantIsoFinYoneda`) |
+| locally constant table of $a$ | C3881 → C3880 | a locally constant map on a finite set with values in the sections over a point (Mathlib `Condensed.locallyConstantIsoFinYoneda`) |
+| pointwise table of $a$ | C3882 → C3883 | a table of sections over the singleton indexed by the finite set (Mathlib `Condensed.isoFinYoneda`) |
+| assembled section of $a$ | C3883 → C3882 | a section of a finite product preserving presheaf over a finite set (Mathlib `Condensed.isoFinYoneda`) |
+| value table of $a$ | C3884 → C3885 | the underlying function on the finite set (Mathlib `LightCondensed.locallyConstantIsoFinYoneda`) |
+| locally constant table of $a$ | C3885 → C3884 | a locally constant map on a finite set with values in the sections over a point (Mathlib `LightCondensed.locallyConstantIsoFinYoneda`) |
+| pointwise table of $a$ | C3886 → C3887 | a table of sections over the singleton indexed by the finite set (Mathlib `LightCondensed.isoFinYoneda`) |
+| assembled section of $a$ | C3887 → C3886 | a section of a finite product preserving presheaf over a finite set (Mathlib `LightCondensed.isoFinYoneda`) |
+| evaluation table of $a$ | C3888 → C3889 | a function from the space to the sections over a singleton (Mathlib `Condensed.isoFinYonedaComponents`) |
+| recovered section of $a$ | C3889 → C3888 | a section of a finite product preserving presheaf on a given finite space (Mathlib `Condensed.isoFinYonedaComponents`) |
+| transported extension section of $a$ | C3890 → C3891 | the corresponding section of the other extension (Mathlib `Condensed.lanPresheafExt`) |
+| original extension section of $a$ | C3891 → C3890 | a section of a left Kan extension with a chosen comparison on finite sets (Mathlib `Condensed.lanPresheafExt`) |
+| evaluation table of $a$ | C3892 → C3893 | a function from the space to the sections over a singleton (Mathlib `LightCondensed.isoFinYonedaComponents`) |
+| recovered section of $a$ | C3893 → C3892 | a section of a finite product preserving presheaf on a given finite space (Mathlib `LightCondensed.isoFinYonedaComponents`) |
+| transported extension section of $a$ | C3894 → C3895 | the corresponding section of the other extension (Mathlib `LightCondensed.lanPresheafExt`) |
+| original extension section of $a$ | C3895 → C3894 | a section of a left Kan extension with a chosen comparison on finite sets (Mathlib `LightCondensed.lanPresheafExt`) |
+| continuous extension of $a$ | C3896 → C3897 | the morphism induced by the coproduct of the singleton spaces |
+| point assignment of $a$ | C3897 → C3896 | evaluate the morphism on points |
+| continuous extension of $a$ | C3898 → C3899 | the morphism induced by the coproduct of the singleton spaces |
+| point assignment of $a$ | C3899 → C3898 | evaluate the morphism on points |
 
 | Symbol | Type | Meaning |
 | --- | --- | --- |
@@ -4194,6 +5464,10 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 
 | Noun of types | Meaning |
 | --- | --- |
+| topological space with multiplication | a topological space with a specified binary multiplication |
+| topological space with addition | a topological space with a specified binary addition |
+| preordered topological space | a topological space with a preorder |
+| topological space with zero | a topological space with a distinguished point denoted by zero |
 | set | a type (Lean `Type`) |
 | monoid | (Mathlib `Monoid`) |
 | group | (Mathlib `Group`) |
@@ -4411,8 +5685,8 @@ A sentence binds a type by one of these nouns (`Let $G$ be a group`), with the a
 | idempotent semiring | a semiring with `a + a = a`, ordered by `a ≤ b ↔ a + b = b` (Mathlib `IdemSemiring`) |
 | idempotent commutative semiring | (Mathlib `IdemCommSemiring`) |
 | kleene algebra | an idempotent semiring with a star `a∗` (Mathlib `KleeneAlgebra`) |
-| quantale | a semigroup that is a complete lattice, with multiplication distributing over arbitrary joins (Mathlib `Semigroup`, `CompleteLattice`, `IsQuantale`) |
-| additive quantale | (Mathlib `AddSemigroup`, `CompleteLattice`, `IsAddQuantale`) |
+| quantale | a semigroup that is a complete lattice, with multiplication distributing over arbitrary joins (Mathlib `Quantale` abbreviates the assumptions `Semigroup`, `CompleteLattice`, `IsQuantale`) |
+| additive quantale | an additive semigroup that is a complete lattice, with addition distributing over arbitrary joins (Mathlib `AddQuantale` abbreviates the assumptions `AddSemigroup`, `CompleteLattice`, `IsAddQuantale`) |
 | nonunital nonassociative commutative semiring | (Mathlib `NonUnitalNonAssocCommSemiring`) |
 | nonunital commutative semiring | `non-unital commutative semiring` (Mathlib `NonUnitalCommSemiring`) |
 | nonassociative commutative semiring | (Mathlib `NonAssocCommSemiring`) |
@@ -6840,6 +8114,167 @@ that the three make it the product. A theorem of the last column gives Lean's ty
 | indexed | `Leanify.Types.JFPDnTransfiniteForOf` |  |
 | indexed | `Leanify.Types.JFPDnInitialOf` |  |
 | indexed | `Leanify.Types.JFPDnEffectiveArrowOf` |  |
+| indexed | `Leanify.Types.JFDPrPullOneOf` |  |
+| indexed | `Leanify.Types.JFDPrPullTwoOf` |  |
+| indexed | `Leanify.Types.JFDPrPullBaseOf` |  |
+| indexed | `Leanify.Types.JFDPrPullLiftOf` |  |
+| indexed | `Leanify.Types.JFDPrDiagonalOf` |  |
+| indexed | `Leanify.Types.JFDPrFirstOf` |  |
+| indexed | `Leanify.Types.JFDPrSecondOf` |  |
+| indexed | `Leanify.Types.JFDPrLeftOf` |  |
+| indexed | `Leanify.Types.JFDPrRightOf` |  |
+| indexed | `Leanify.Types.JFDPrLeft0Of` |  |
+| indexed | `Leanify.Types.JFDPrLeft1Of` |  |
+| indexed | `Leanify.Types.JFDPrRight0Of` |  |
+| indexed | `Leanify.Types.JFDPrRight1Of` |  |
+| indexed | `Leanify.Types.JFDPrCompareOf` |  |
+| indexed | `Leanify.Types.JFDPrH0Of` |  |
+| indexed | `Leanify.Types.JFDPrH1Of` |  |
+| indexed | `Leanify.Types.JFDPrH2Of` |  |
+| indexed | `Leanify.Types.JFDPrH3Of` |  |
+| indexed | `Leanify.Types.JFIOSMonUnitOf` |  |
+| indexed | `Leanify.Types.JFIOSMonProductOf` |  |
+| indexed | `Leanify.Types.JFIOSAddMonUnitOf` |  |
+| indexed | `Leanify.Types.JFIOSAddMonProductOf` |  |
+| indexed | `Leanify.Types.JFIOSComonCounitOf` |  |
+| indexed | `Leanify.Types.JFIOSComonComulOf` |  |
+| indexed | `Leanify.Types.JFIOSCommMonUnitOf` |  |
+| indexed | `Leanify.Types.JFIOSCommMonProductOf` |  |
+| indexed | `Leanify.Types.JFIOSGrpInverseOf` |  |
+| indexed | `Leanify.Types.JFIOSAddGrpInverseOf` |  |
+| indexed | `Leanify.Types.JFIOSCommGrpInverseOf` |  |
+| indexed | `Leanify.Types.JFFCpCoreMapOf` |  |
+| indexed | `Leanify.Types.JFFCpMonadComponentOf` |  |
+| indexed | `Leanify.Types.JFFCpComonadComponentOf` |  |
+| indexed | `Leanify.Types.JFFCpUnitOf` |  |
+| indexed | `Leanify.Types.JFPbSComparisonOf` |  |
+| indexed | `Leanify.Types.JFPbSMapFirstOf` |  |
+| indexed | `Leanify.Types.JFPbSMapSecondOf` |  |
+| indexed | `Leanify.Types.JFCvPRelationFirstOf` |  |
+| indexed | `Leanify.Types.JFCvPRelationSecondOf` |  |
+| indexed | `Leanify.Types.JFCvPRefineMapOf` |  |
+| indexed | `Leanify.Types.JFCvPDenseMapFirstOf` |  |
+| indexed | `Leanify.Types.JFCvPDenseMapSecondOf` |  |
+| indexed | `Leanify.Types.JFCvPThroughFirstOf` |  |
+| indexed | `Leanify.Types.JFCvPThroughSecondOf` |  |
+| indexed | `Leanify.Types.JFCArBaseOf` |  |
+| indexed | `Leanify.Types.JFCArKaroubiMapOf` |  |
+| indexed | `Leanify.Types.JFCArLowerLeftOf` |  |
+| indexed | `Leanify.Types.JFCArLowerRightOf` |  |
+| indexed | `Leanify.Types.JFCArVertexMapOf` |  |
+| indexed | `Leanify.Types.JFCArSnakeKernelOf` |  |
+| indexed | `Leanify.Types.JFCArSnakeCokernelOf` |  |
+| indexed | `Leanify.Types.JFCArDialForwardOf` |  |
+| indexed | `Leanify.Types.JFCArDialBackwardOf` |  |
+| indexed | `Leanify.Types.JFFrCLeftFractionFirstOf` |  |
+| indexed | `Leanify.Types.JFFrCLeftPairDenOf` |  |
+| indexed | `Leanify.Types.JFFrCLeftPairFirstOf` |  |
+| indexed | `Leanify.Types.JFFrCLeftPairSecondOf` |  |
+| indexed | `Leanify.Types.JFFrCLeftTripleDenOf` |  |
+| indexed | `Leanify.Types.JFFrCLeftTripleFirstOf` |  |
+| indexed | `Leanify.Types.JFFrCLeftTripleSecondOf` |  |
+| indexed | `Leanify.Types.JFFrCLeftTripleThirdOf` |  |
+| indexed | `Leanify.Types.JFFrCRightFractionFirstOf` |  |
+| indexed | `Leanify.Types.JFFrCRightPairDenOf` |  |
+| indexed | `Leanify.Types.JFFrCRightPairFirstOf` |  |
+| indexed | `Leanify.Types.JFFrCRightPairSecondOf` |  |
+| indexed | `Leanify.Types.JFClPComponentsOf` |  |
+| indexed | `Leanify.Types.JFFAzMonoForOf` |  |
+| indexed | `Leanify.Types.JFFAzMonoInverseOf` |  |
+| indexed | `Leanify.Types.JFFAzEpiForOf` |  |
+| indexed | `Leanify.Types.JFFAzEpiInverseOf` |  |
+| indexed | `Leanify.Types.JFFAzAbelianForOf` |  |
+| indexed | `Leanify.Types.JFFAzKernelOf` |  |
+| indexed | `Leanify.Types.JFFAzCokernelOf` |  |
+| indexed | `Leanify.Types.JFFAzInclusionOf` |  |
+| indexed | `Leanify.Types.JFFAzProjectionOf` |  |
+| indexed | `Leanify.Types.JFSCzApexOf` |  |
+| indexed | `Leanify.Types.JFSCzVertexOf` |  |
+| indexed | `Leanify.Types.JFMCzRingArrowOf` |  |
+| indexed | `Leanify.Types.JFMCzCommRingArrowOf` |  |
+| indexed | `Leanify.Types.JFMCzCentralOf` |  |
+| indexed | `Leanify.Types.JFFCzRightOf` |  |
+| indexed | `Leanify.Types.JFFCzSecondOf` |  |
+| indexed | `Leanify.Types.JFUCzSecondOf` |  |
+| indexed | `Leanify.Types.JFRCzSymmetryOf` |  |
+| indexed | `Leanify.Types.JFRCzEquivalenceCompositionOf` |  |
+| indexed | `Leanify.Types.JFRCzTransitiveCompositionOf` |  |
+| indexed | `Leanify.Types.JFRCzMonoLeftOf` |  |
+| indexed | `Leanify.Types.JFRCzMonoRightOf` |  |
+| indexed | `Leanify.Types.JFRCzEpiLeftOf` |  |
+| indexed | `Leanify.Types.JFRCzEpiRightOf` |  |
+| indexed | `Leanify.Types.JFCCzArrowOf` |  |
+| indexed | `Leanify.Types.JFFNzEqualizerLeftOf` |  |
+| indexed | `Leanify.Types.JFFNzEqualizerRightOf` |  |
+| indexed | `Leanify.Types.JFFNzCoequalizerLeftOf` |  |
+| indexed | `Leanify.Types.JFFNzCoequalizerRightOf` |  |
+| indexed | `Leanify.Types.JFRSzConnectionOf` |  |
+| indexed | `Leanify.Types.JFFAzGrothendieckBaseOf` |  |
+| indexed | `Leanify.Types.JFFAzCoGrothendieckBaseOf` |  |
+| indexed | `Leanify.Types.JFCCxBackOf` |  |
+| indexed | `Leanify.Types.JFSCzLiftingOf` |  |
+| indexed | `Leanify.Types.JFSPzConeSecondOf` |  |
+| indexed | `Leanify.Types.JFSPzFibreSecondOf` |  |
+| indexed | `Leanify.Types.JFSTzComparisonOf` |  |
+| indexed | `Leanify.Types.JFUAzKleisliUnderlyingOf` |  |
+| indexed | `Leanify.Types.JFUAzCokleisliUnderlyingOf` |  |
+| indexed | `Leanify.Types.JFUAzLeftDiagonalOf` |  |
+| indexed | `Leanify.Types.JFUAzRightDiagonalOf` |  |
+| indexed | `Leanify.Types.JFSSzSectionOf` |  |
+| indexed | `Leanify.Types.JFMCzAntipodeOf` |  |
+| indexed | `Leanify.Types.JFRAzFirstOf` |  |
+| indexed | `Leanify.Types.JFRAzSecondOf` |  |
+| indexed | `Leanify.Types.JFSIzCategoryOf` |  |
+| indexed | `Leanify.Types.JFSIzGroupoidOf` |  |
+| indexed | `Leanify.Types.JFZCzCanonicalOf` |  |
+| indexed | `Leanify.Types.JFZCzSourceComparisonOf` |  |
+| indexed | `Leanify.Types.JFZCzTargetComparisonOf` |  |
+| indexed | `Leanify.Types.JFZCzEndComparisonOf` |  |
+| indexed | `Leanify.Types.JFHSzTopOf` |  |
+| indexed | `Leanify.Types.JFDCzProjectorOf` |  |
+| indexed | `Leanify.Types.JFDCzTruthArrowOf` |  |
+| indexed | `Leanify.Types.JFULzBimoduleOf` |  |
+| indexed | `Leanify.Types.JFMOzLeftOf` |  |
+| indexed | `Leanify.Types.JFMOzRightOf` |  |
+| indexed | `Leanify.Types.JFScAQuasiOf` |  |
+| indexed | `Leanify.Types.JFScACyclesMapOf` |  |
+| indexed | `Leanify.Types.JFScAOpcyclesMapOf` |  |
+| indexed | `Leanify.Types.JFScALeftMapOf` |  |
+| indexed | `Leanify.Types.JFScARightMapOf` |  |
+| indexed | `Leanify.Types.JFScACyclesIsoOf` |  |
+| indexed | `Leanify.Types.JFScAOpcyclesIsoOf` |  |
+| indexed | `Leanify.Types.JFScALeftIsoOf` |  |
+| indexed | `Leanify.Types.JFScARightIsoOf` |  |
+| indexed | `Leanify.Types.JFScAHomologyIsoOf` |  |
+| indexed | `Leanify.Types.JFScBLeftProjOf` |  |
+| indexed | `Leanify.Types.JFScBRightInclOf` |  |
+| indexed | `Leanify.Types.JFScBInclOf` |  |
+| indexed | `Leanify.Types.JFScBProjOf` |  |
+| indexed | `Leanify.Types.JFScBToOf` |  |
+| indexed | `Leanify.Types.JFScBFromOf` |  |
+| indexed | `Leanify.Types.JFScBKernelOf` |  |
+| indexed | `Leanify.Types.JFScBCokernelOf` |  |
+| indexed | `Leanify.Types.JFScBLeftOf` |  |
+| indexed | `Leanify.Types.JFScBRightOf` |  |
+| indexed | `Leanify.Types.JFScBHomologyCokernelOf` |  |
+| indexed | `Leanify.Types.JFScBHomologyKernelOf` |  |
+| indexed | `Leanify.Types.JFScCLeftOutOf` |  |
+| indexed | `Leanify.Types.JFScCLeftBackOf` |  |
+| indexed | `Leanify.Types.JFScCRightOutOf` |  |
+| indexed | `Leanify.Types.JFScCRightBackOf` |  |
+| indexed | `Leanify.Types.JFScCHomologyOutOf` |  |
+| indexed | `Leanify.Types.JFScCHomologyBackOf` |  |
+| indexed | `Leanify.Types.JFScDSquaresOf` |  |
+| indexed | `Leanify.Types.JFFWHForwardOf` |  |
+| indexed | `Leanify.Types.JFSMCUnitOf` |  |
+| indexed | `Leanify.Types.JFSMCCounitOf` |  |
+| indexed | `Leanify.Types.JFSMCTensorOf` |  |
+| indexed | `Leanify.Types.JFSMCCotensorOf` |  |
+| indexed | `Leanify.Types.JFSLPFirstOf` |  |
+| indexed | `Leanify.Types.JFSLPCounitOf` |  |
+| indexed | `Leanify.Types.JFSLPSecondOf` |  |
+| indexed | `Leanify.Types.JFSLPArrowOf` |  |
+| indexed | `Leanify.Types.JFSLPCompareOf` |  |
 
 The words below are read at every such type `α` whose classes have what they need; those about
 maps `α → β`, between two such types (or from one into the numbers):
@@ -9179,6 +10614,1155 @@ maps `α → β`, between two such types (or from one into the numbers):
 | machine tape record | Leanify.Types.MachineTapeRecord | A tape with its original machine, alphabet and blank symbol. |
 | last component element | Leanify.Types.FinalComponentPoint | An element of the last type in a nonempty vector of types. |
 | separated component element | Leanify.Types.SeparatedComponentPoint | An element of the final type supplied separately from the other components. |
+| binary product point | Leanify.Types.JFLoSPairOf α | A point of the categorical product of the specified set with a second set. |
+| binary coproduct point | Leanify.Types.JFLoSSumOf α | A point of the categorical coproduct of the given set and another set. |
+| indexed product point | Leanify.Types.JFLoSProductOf α | A point of the categorical product of a family of sets on this index set. |
+| indexed coproduct point | Leanify.Types.JFLoSCoproductOf α | A point of the categorical coproduct of a family of sets on this index set. |
+| set equalizer point | Leanify.Types.JFLoSEqOf α | A point of the equalizer of parallel arrows out of the given set. |
+| set coequalizer point | Leanify.Types.JFLoSCoeqOf α | A point of the coequalizer of parallel arrows out of the given set. |
+| set pullback point | Leanify.Types.JFLoSPullOf α | A point of the pullback of two functions with the specified common codomain. |
+| set image point | Leanify.Types.JFLoSImageOf α | A point in the image of a function into the specified set. |
+| image factorization point | Leanify.Types.JFLoSFactorOf α | An element of the intermediate set of a factorization through a monomorphism into the specified set. |
+| bifunctor end element | Leanify.Types.JFLoSEndOf α | A compatible family of diagonal elements of a bifunctor into sets. |
+| bifunctor coend element | Leanify.Types.JFLoSCoendOf α | A class in the quotient of the sum of the diagonal values of a bifunctor into sets. |
+| wide pushout vertex | Leanify.Types.JFCMdPushOf α | A vertex of the wide pushout diagram indexed by the specified set. |
+| final model object | Leanify.Types.JFCMdFinalOf α | An object of the chosen final model of the given category. |
+| filtered final model object | Leanify.Types.JFCMdFilteredFinalOf α | An object of the chosen filtered final model of the given category. |
+| initial model object | Leanify.Types.JFCMdInitialOf α | An object of the chosen initial model of the given category. |
+| cofiltered initial model object | Leanify.Types.JFCMdCofilteredInitialOf α | An object of the chosen cofiltered initial model of the given category. |
+| object reduction point | Leanify.Types.JFCMdObjOf α | An object in the countable model obtained by shrinking objects. |
+| morphism reduction point | Leanify.Types.JFCMdHomOf α | An object in the countable model obtained by shrinking objects and morphisms. |
+| chosen localization object | Leanify.Types.JFCMdLocalOf α | An object of a chosen localization at a morphism property, including the category and its localization functor. |
+| concrete bundled function | Leanify.Types.JFCMdConcreteOf α | A function bundled in the morphism type of the given concrete category. |
+| sheaf cohomology class | Leanify.Types.JFCoDSheafOf α | A cohomology class of an abelian sheaf, with the site, degree and instances for sheafification and Ext. |
+| subpresheaf generator index | Leanify.Types.JFCoDGeneratorOf α | An index of the chosen finite generating family of a finitely generated subpresheaf. |
+| restricted cover index | Leanify.Types.JFCoDRestrictOf α | An index of the chosen small restriction of a covering family for a precoverage. |
+| dense presentation index | Leanify.Types.JFCoDDenseOf α | A base index in a presentation of a one hypercover by objects in the source of a functor, prior to imposing the covering conditions. |
+| shift twist | Leanify.Types.JFCoDTwistOf α | A central twist of the shift by an additive monoid. |
+| twisted shift object | Leanify.Types.JFCoDTwistedOf α | An object of the category with the twisted shift structure. |
+| short exact sequence | Leanify.Types.JFCoDExactOf α | A short complex with monic first arrow and epic second arrow, exact in the middle. |
+| embedding ring element | Leanify.Types.JFCoDFreydOf α | An element of the ring of the Freyd Mitchell embedding of the given abelian category. |
+| opposite embedding ring element | Leanify.Types.JFCoDOppOf α | An element of the ring for the module embedding associated to a functor into the opposite of a Grothendieck abelian category. |
+| chosen pullback | Leanify.Types.JFDPrPullOf α | A cospan together with a chosen pullback and its structure maps (Mathlib `CategoryTheory.Limits.ChosenPullback`) |
+| pullback lift presentation | Leanify.Types.JFDPrLiftOf α | A lift into the chosen vertex with specified composites to the two factors and base (Mathlib `CategoryTheory.Limits.ChosenPullback.LiftStruct`) |
+| arrow category lift | Leanify.Types.JFDPrArrowOf α | A morphism of arrows equipped with a diagonal filler (Mathlib `CategoryTheory.Arrow.LiftStruct`) |
+| binary bicone | Leanify.Types.JFDPrBiOf α | Two projections and two inclusions satisfying the four bicone identities (Mathlib `CategoryTheory.Limits.BinaryBicone`) |
+| homology presentation | Leanify.Types.JFDPrHomologyOf α | A short complex with left and right homology data and a compatible comparison isomorphism (Mathlib `CategoryTheory.ShortComplex.HomologyData`) |
+| left homology presentation | Leanify.Types.JFDPrLeftDataOf α | The left homology data of a short complex (Mathlib `CategoryTheory.ShortComplex.LeftHomologyData`) |
+| right homology presentation | Leanify.Types.JFDPrRightDataOf α | The right homology data of a short complex (Mathlib `CategoryTheory.ShortComplex.RightHomologyData`) |
+| homology map presentation | Leanify.Types.JFDPrMapsOf α | A morphism of short complexes with source and target presentations and compatible induced maps on either side (Mathlib `CategoryTheory.ShortComplex.HomologyMapData`) |
+| short complex homotopy | Leanify.Types.JFDPrHomotopyOf α | A homotopy between morphisms of short complexes in a preadditive category (Mathlib `CategoryTheory.ShortComplex.Homotopy`) |
+| core arrow | Leanify.Types.JFFCpCoreOf α | An arrow in the maximal subgroupoid of the given category (Mathlib `CategoryTheory.CoreHom`) |
+| monad morphism | Leanify.Types.JFFCpMonadOf α | A morphism of monads on the given category (Mathlib `CategoryTheory.MonadHom`) |
+| comonad morphism | Leanify.Types.JFFCpComonadOf α | A morphism of comonads on the given category (Mathlib `CategoryTheory.ComonadHom`) |
+| outgoing equivalence | Leanify.Types.JFFCpEquivalenceOf α | A specified equivalence from the given category to a target category. |
+| adjoint triple | Leanify.Types.JFFCpTripleOf α | Three functors with two adjacent adjunctions, starting at the specified category (Mathlib `CategoryTheory.Adjunction.Triple`) |
+| presheaf representation | Leanify.Types.JFFCpRepresentableByOf α | A functor into sets and a representing object with the specified natural bijections (Mathlib `CategoryTheory.Functor.RepresentableBy`) |
+| functor corepresentation | Leanify.Types.JFFCpCorepresentableByOf α | A functor into sets and a representing object with the specified natural bijections (Mathlib `CategoryTheory.Functor.CorepresentableBy`) |
+| specified limit cone | Leanify.Types.JFFCpLimitOf α | A diagram in the given category together with a chosen limit cone and its universal structure (Mathlib `CategoryTheory.Limits.LimitCone`) |
+| specified colimit cocone | Leanify.Types.JFFCpColimitOf α | A diagram in the given category together with a chosen colimit cocone and its universal structure (Mathlib `CategoryTheory.Limits.ColimitCocone`) |
+| categorical pullback object | Leanify.Types.JFPbSPairOf α | Objects in the two source categories together with an isomorphism between their images (Mathlib `CategoryTheory.Limits.CategoricalPullback`) |
+| categorical pullback arrow | Leanify.Types.JFPbSMapOf α | A pair of arrows intertwining the two comparison isomorphisms (Mathlib `CategoryTheory.Limits.CategoricalPullback.Hom`) |
+| categorical cospan square | Leanify.Types.JFPbSSquareOf α | Two functors with common domain and an isomorphism between their composites to the base (Mathlib `CategoryTheory.Limits.CategoricalPullback.CatCommSqOver`) |
+| categorical cospan square map | Leanify.Types.JFPbSNatOf α | Natural transformations of the two functors respecting the comparisons (Mathlib `CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.Hom`) |
+| cospan modification | Leanify.Types.JFPbSModOf α | Natural transformations between the three functors of two cospan transformations, respecting both side squares (Mathlib `CategoryTheory.Limits.CatCospanTransformMorphism`) |
+| covering family relation | Leanify.Types.JFCvPRelationOf α | Two arrows from one object to two members of a family, with equal composites to the base (Mathlib `CategoryTheory.PreZeroHypercover.Relation`) |
+| refined overlap | Leanify.Types.JFCvPRefineOf α | An index at level one of the source of a refinement of pre-one-hypercovers (Mathlib projection `CategoryTheory.PreOneHypercover.I₁`) |
+| dense presentation overlap | Leanify.Types.JFCvPDenseOf α | A level one index above two specified members of a dense presentation before imposing the covering conditions (Mathlib projection `CategoryTheory.Functor.PreOneHypercoverDenseData.I₁`) |
+| image object factorization | Leanify.Types.JFCvPThroughOf α | A factorization of an arrow through an object in the image of a functor (Mathlib `CategoryTheory.Presieve.CoverByImageStructure`) |
+| presieve presentation | Leanify.Types.JFCvPFamilyOf α | An indexed family of arrows into a common base. |
+| presieve refinement | Leanify.Types.JFCvPRefinementOf α | A presieve on each member of an indexed presentation. |
+| singleton base change | Leanify.Types.JFCvPChangeOf α | Two arrows into the same base with a pullback, the first generating a singleton presieve. |
+| element category arrow | Leanify.Types.JFCArElementsOf α | A morphism in the category of elements of a set-valued functor (Mathlib `CategoryTheory.Functor.Elements.Hom`) |
+| karoubi arrow | Leanify.Types.JFCArKaroubiOf α | A morphism in the idempotent completion (Mathlib `CategoryTheory.Idempotents.Karoubi.Hom`) |
+| binary bicone map | Leanify.Types.JFCArBiOf α | A morphism of binary bicones over a common pair of objects (Mathlib `CategoryTheory.Limits.BinaryBiconeMorphism`) |
+| bicategorical two-cell | Leanify.Types.JFBiZCellOf α | A morphism between two parallel one-cells |
+| adjunction two-cell | Leanify.Types.JFBiZMateOf α | A pair of conjugate transformations (Mathlib projection `CategoryTheory.Bicategory.Adj.Hom₂`) |
+| monic splitting | Leanify.Types.JFFAzMonoOf α | A specified left inverse for the given morphism (Mathlib `CategoryTheory.SplitMono`) |
+| epic splitting | Leanify.Types.JFFAzEpiOf α | A specified right inverse for the given morphism (Mathlib `CategoryTheory.SplitEpi`) |
+| abelian factorization | Leanify.Types.JFFAzAbelianOf α | Chosen kernel, cokernel and image with the image a kernel and a cokernel (Mathlib `CategoryTheory.Abelian.AbelianStruct`) |
+| restricted span map | Leanify.Types.JFSCzMapOf α | A map of apices commuting with both legs of restricted spans with fixed endpoints (Mathlib `CategoryTheory.Span.Hom`) |
+| choice of pullbacks | Leanify.Types.JFSCzPullOf α | Pullback functors right adjoint to postcomposition along every arrow (Mathlib `CategoryTheory.ChosenPullbacks`) |
+| indexed bicone map | Leanify.Types.JFSCzBiconeOf α | A morphism between bicones on a common indexed family (Mathlib `CategoryTheory.Limits.BiconeMorphism`) |
+| binary biproduct presentation | Leanify.Types.JFSCzBinaryOf α | The binary bicone together with a limiting cone and a colimiting cocone |
+| indexed biproduct presentation | Leanify.Types.JFSCzFamilyOf α | The indexed bicone together with a limiting cone and a colimiting cocone |
+| descent morphism | Leanify.Types.JFDCzOrdinaryOf α | A compatible family of component maps for two descent data over a common family of arrows (Mathlib `CategoryTheory.Pseudofunctor.DescentData.Hom`) |
+| chosen pullback descent morphism | Leanify.Types.JFDCzChosenOf α | A compatible family of component maps for two descent data over a common family of arrows (Mathlib `CategoryTheory.Pseudofunctor.DescentData'.Hom`) |
+| coalgebra descent morphism | Leanify.Types.JFDCzCoalgebraOf α | A compatible family of component maps for two descent data over a common family of arrows (Mathlib `CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.Hom`) |
+| internal ring map | Leanify.Types.JFMCzRingOf α | A morphism of internal ring objects with their specified operations (Mathlib `CategoryTheory.RingObjCat.Hom`) |
+| internal commutative ring map | Leanify.Types.JFMCzCommRingOf α | A morphism of internal commutative ring objects with their specified operations (Mathlib `CategoryTheory.CommRingObjCat.Hom`) |
+| central object map | Leanify.Types.JFMCzCenterOf α | A morphism in the Drinfeld center (Mathlib `CategoryTheory.Center.Hom`) |
+| morphism of lax monoidal functors | Leanify.Types.JFMCzLaxOf α β | A morphism between bundled lax monoidal functors (Mathlib `CategoryTheory.LaxMonoidalFunctor.Hom`) |
+| morphism of day functors | Leanify.Types.JFMCzDayOf α β | A morphism between the given functors viewed in the category used for Day convolution (Mathlib `CategoryTheory.MonoidalCategory.DayFunctor.Hom`) |
+| bundled functor | Leanify.Types.JFFCzCatHomOf α | A morphism in the category of small categories with the given domain (Mathlib `CategoryTheory.Cat.Hom`) |
+| two-cell of small categories | Leanify.Types.JFFCzTwoOf α β | A two-cell of the bicategory of small categories between the specified functors (Mathlib projection `CategoryTheory.Cat.Hom₂`) |
+| full faithfulness datum | Leanify.Types.JFFCzFaithfulOf α β | A specified inverse to each map on arrows (Mathlib `CategoryTheory.Functor.FullyFaithful`) |
+| restricted limit presentation | Leanify.Types.JFUCzLimitShapeOf α | A limit presentation with all diagram objects in a specified class (Mathlib `CategoryTheory.ObjectProperty.LimitOfShape`) |
+| cone morphism | Leanify.Types.JFUCzConeOf α | A morphism between two cones on the same diagram (Mathlib `CategoryTheory.Limits.ConeMorphism`) |
+| restricted colimit presentation | Leanify.Types.JFUCzColimitShapeOf α | A colimit presentation with all diagram objects in a specified class (Mathlib `CategoryTheory.ObjectProperty.ColimitOfShape`) |
+| cocone morphism | Leanify.Types.JFUCzCoconeOf α | A morphism between two cocones on the same diagram (Mathlib `CategoryTheory.Limits.CoconeMorphism`) |
+| subobject classifier datum | Leanify.Types.JFUCzClassifierOf α | A truth morphism and the characteristic maps exhibiting it as a classifier (Mathlib `CategoryTheory.Subobject.Classifier`) |
+| two-class factorization | Leanify.Types.JFUCzFactorOf α | A factorization with its first and second arrows in two specified classes (Mathlib `CategoryTheory.MorphismProperty.MapFactorizationData`) |
+| chosen pullback diagonal | Leanify.Types.JFUCzDiagonalOf α | A diagonal map into a specified pullback of an arrow along itself (Mathlib `CategoryTheory.Limits.ChosenPullback.Diagonal`) |
+| universally effective internal equivalence relation | Leanify.Types.JFRCzUniversalOf α | An effective equivalence relation whose quotient map is universally an effective epimorphism (Mathlib `CategoryTheory.UniversallyEffectiveEquivalenceRelation`) |
+| regular monomorphism presentation | Leanify.Types.JFRCzMonoOf α | A morphism presented as the equalizer of a specified parallel pair (Mathlib `CategoryTheory.RegularMono`) |
+| regular epimorphism presentation | Leanify.Types.JFRCzEpiOf α | A morphism presented as the coequalizer of a specified parallel pair (Mathlib `CategoryTheory.RegularEpi`) |
+| fiber system | Leanify.Types.JFFPzSystemOf α β | A choice of small categories over base objects with inclusion functors identifying them with the standard fibers (Mathlib `HasFibers`) |
+| fiber object | Leanify.Types.JFFPzPointOf α β | An object of one of the chosen fibers with its base object |
+| outgoing category isomorphism | Leanify.Types.JFCCzIsoOf α | An isomorphism from the given category to a specified small category (Mathlib `CategoryTheory.IsoCat`) |
+| induced category arrow | Leanify.Types.JFCCzInducedOf α | A morphism of the category induced by a function into the objects of the base category (Mathlib `CategoryTheory.InducedCategory.Hom`) |
+| quotient category object | Leanify.Types.JFCCzQuotOf α | An object of the category obtained by imposing the given relation on parallel arrows |
+| reversed tensor object | Leanify.Types.JFCCzReversedOf α | An object in the category with the tensor product reversed |
+| discrete category object | Leanify.Types.JFCCzDiscreteOf α | An object of the discrete category attached to a set |
+| bounded category code | Leanify.Types.JFCCzBoundOf | A coded category whose arrow category has cardinality below the specified bound (Mathlib `CategoryTheory.SmallCategoryCardinalLT`) |
+| binary fan | Leanify.Types.JFFNzBinaryFanOf α | A cone on a pair of objects (Mathlib `CategoryTheory.Limits.BinaryFan`) |
+| binary cofan | Leanify.Types.JFFNzBinaryCofanOf α | A cocone on a pair of objects (Mathlib `CategoryTheory.Limits.BinaryCofan`) |
+| indexed fan | Leanify.Types.JFFNzFanOf α | A cone on a family of objects (Mathlib `CategoryTheory.Limits.Fan`) |
+| indexed cofan | Leanify.Types.JFFNzCofanOf α | A cocone on a family of objects (Mathlib `CategoryTheory.Limits.Cofan`) |
+| pushout cocone | Leanify.Types.JFFNzPushOf α | A cocone over a span with the two arrows of the span specified (Mathlib `CategoryTheory.Limits.PushoutCocone`) |
+| binary biproduct map | Leanify.Types.JFFNzBinaryMapOf α | A map of binary bicones each equipped with both universal properties (Mathlib `CategoryTheory.Limits.BinaryBiproductData`) |
+| indexed biproduct map | Leanify.Types.JFFNzIndexedMapOf α | A map of indexed bicones each equipped with both universal properties (Mathlib `CategoryTheory.Limits.LimitBicone`) |
+| parallel family arrow | Leanify.Types.JFWAzWalkingParallelFamilyOf α | An arrow of the parallel family indexed by the given set (Mathlib `CategoryTheory.Limits.WalkingParallelFamily.Hom`) |
+| pairwise diagram arrow | Leanify.Types.JFWAzPairwiseOf α | An arrow of the pairwise diagram indexed by the given set (Mathlib `CategoryTheory.Pairwise.Hom`) |
+| wide pullback shape arrow | Leanify.Types.JFWAzWidePullbackShapeOf α | An arrow of the wide pullback shape indexed by the given set (Mathlib `CategoryTheory.Limits.WidePullbackShape.Hom`) |
+| wide pushout shape arrow | Leanify.Types.JFWAzWidePushoutShapeOf α | An arrow of the wide pushout shape indexed by the given set (Mathlib `CategoryTheory.Limits.WidePushoutShape.Hom`) |
+| walking multicospan arrow | Leanify.Types.JFWAzWalkingMulticospanOf | An arrow of the walking multicospan with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingMulticospan.Hom`) |
+| walking multispan arrow | Leanify.Types.JFWAzWalkingMultispanOf | An arrow of the walking multispan with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingMultispan.Hom`) |
+| walking cospan arrow | Leanify.Types.JFWAzWalkingCospanOf | An arrow of the walking cospan with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingCospan.Hom`) |
+| walking span arrow | Leanify.Types.JFWAzWalkingSpanOf | An arrow of the walking span with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingSpan.Hom`) |
+| walking parallel pair arrow | Leanify.Types.JFWAzWalkingParallelPairOf | An arrow of the walking parallel pair with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingParallelPairHom`) |
+| walking reflexive pair arrow | Leanify.Types.JFWAzWalkingReflexivePairOf | An arrow of the walking reflexive pair with its two endpoints (Mathlib `CategoryTheory.Limits.WalkingReflexivePair.Hom`) |
+| restricted comma object | Leanify.Types.JFRSzCommaOf α | An object for a pair of functors into the given category with properties on the connecting arrow and both component maps (Mathlib `CategoryTheory.MorphismProperty.Comma`) |
+| restricted under object | Leanify.Types.JFRSzUnderOf α | An object under a chosen source with prescribed properties of its structure map and of arrows between such objects (Mathlib `CategoryTheory.MorphismProperty.Under`) |
+| essential image object | Leanify.Types.JFRSzImageOf α | An object of the essential image of a functor with the given target category (Mathlib `CategoryTheory.Functor.EssImageSubcategory`) |
+| partial left adjoint domain object | Leanify.Types.JFRSzLeftOf α | An object of the partial left adjoint domain of a functor with the given target category (Mathlib `CategoryTheory.Functor.PartialLeftAdjointSource`) |
+| partial right adjoint domain object | Leanify.Types.JFRSzRightOf α | An object of the partial right adjoint domain of a functor with the given target category (Mathlib `CategoryTheory.Functor.PartialRightAdjointSource`) |
+| effective epimorphism datum | Leanify.Types.JFRSzEpiOf α | An arrow equipped with effective epimorphism data for descent of morphisms (Mathlib `CategoryTheory.EffectiveEpiStruct`) |
+| choice of additive monoid structure | Leanify.Types.ChosenAddMonoid α | a specified additive monoid structure on the given set (Mathlib AddMonoid), with its own addition and zero |
+| choice of additive commutative monoid structure | Leanify.Types.ChosenAddCommMonoid α | a specified additive commutative monoid structure on the given set (Mathlib AddCommMonoid), with its own addition and zero |
+| choice of left cancellative additive monoid structure | Leanify.Types.ChosenAddLeftCancelMonoid α | a specified left cancellative additive monoid structure on the given set (Mathlib AddLeftCancelMonoid), with its own addition and zero |
+| choice of right cancellative additive monoid structure | Leanify.Types.ChosenAddRightCancelMonoid α | a specified right cancellative additive monoid structure on the given set (Mathlib AddRightCancelMonoid), with its own addition and zero |
+| choice of cancellative additive monoid structure | Leanify.Types.ChosenAddCancelMonoid α | a specified cancellative additive monoid structure on the given set (Mathlib AddCancelMonoid), with its own addition and zero |
+| choice of cancellative additive commutative monoid structure | Leanify.Types.ChosenAddCancelCommMonoid α | a specified cancellative additive commutative monoid structure on the given set (Mathlib AddCancelCommMonoid), with its own addition and zero |
+| choice of pointed additive monoid structure | Leanify.Types.ChosenAddMonoidWithOne α | a specified additive monoid with one structure on the given set (Mathlib AddMonoidWithOne), with its own addition and zero, and a distinguished element called one |
+| choice of pointed additive commutative monoid structure | Leanify.Types.ChosenAddCommMonoidWithOne α | a specified additive commutative monoid with one structure on the given set (Mathlib AddCommMonoidWithOne), with its own addition and zero, and a distinguished element called one |
+| choice of pointed additive group structure | Leanify.Types.ChosenAddGroupWithOne α | a specified additive group with one structure on the given set (Mathlib AddGroupWithOne), with its own addition and zero, and a distinguished element called one |
+| choice of pointed additive commutative group structure | Leanify.Types.ChosenAddCommGroupWithOne α | a specified additive commutative group with one structure on the given set (Mathlib AddCommGroupWithOne), with its own addition and zero, and a distinguished element called one |
+| choice of subtraction monoid structure | Leanify.Types.ChosenSubtractionMonoid α | a specified subtraction monoid structure on the given set (Mathlib SubtractionMonoid), with its own addition and zero |
+| choice of commutative subtraction monoid structure | Leanify.Types.ChosenSubtractionCommMonoid α | a specified commutative subtraction monoid structure on the given set (Mathlib SubtractionCommMonoid), with its own addition and zero |
+| choice of nonunital ring structure | Leanify.Types.ChosenNonUnitalRing α | a specified nonunital ring structure on the given set (Mathlib NonUnitalRing), with its own addition and multiplication |
+| choice of nonunital semiring structure | Leanify.Types.ChosenNonUnitalSemiring α | a specified nonunital semiring structure on the given set (Mathlib NonUnitalSemiring), with its own addition and multiplication |
+| choice of nonunital commutative ring structure | Leanify.Types.ChosenNonUnitalCommRing α | a specified nonunital commutative ring structure on the given set (Mathlib NonUnitalCommRing), with its own addition and multiplication |
+| choice of nonunital commutative semiring structure | Leanify.Types.ChosenNonUnitalCommSemiring α | a specified nonunital commutative semiring structure on the given set (Mathlib NonUnitalCommSemiring), with its own addition and multiplication |
+| choice of nonunital nonassociative ring structure | Leanify.Types.ChosenNonUnitalNonAssocRing α | a specified nonunital nonassociative ring structure on the given set (Mathlib NonUnitalNonAssocRing), with its own addition and multiplication |
+| choice of nonunital nonassociative semiring structure | Leanify.Types.ChosenNonUnitalNonAssocSemiring α | a specified nonunital nonassociative semiring structure on the given set (Mathlib NonUnitalNonAssocSemiring), with its own addition and multiplication |
+| choice of nonunital nonassociative commutative ring structure | Leanify.Types.ChosenNonUnitalNonAssocCommRing α | a specified nonunital nonassociative commutative ring structure on the given set (Mathlib NonUnitalNonAssocCommRing), with its own addition and multiplication |
+| choice of nonunital nonassociative commutative semiring structure | Leanify.Types.ChosenNonUnitalNonAssocCommSemiring α | a specified nonunital nonassociative commutative semiring structure on the given set (Mathlib NonUnitalNonAssocCommSemiring), with its own addition and multiplication |
+| choice of semigroup structure | Leanify.Types.ChosenSemigroup α | a specified semigroup structure on the given set (Mathlib Semigroup) |
+| choice of commutative semigroup structure | Leanify.Types.ChosenCommSemigroup α | a specified commutative semigroup structure on the given set (Mathlib CommSemigroup) |
+| choice of left cancellative semigroup structure | Leanify.Types.ChosenLeftCancelSemigroup α | a specified left cancellative semigroup structure on the given set (Mathlib LeftCancelSemigroup) |
+| choice of right cancellative semigroup structure | Leanify.Types.ChosenRightCancelSemigroup α | a specified right cancellative semigroup structure on the given set (Mathlib RightCancelSemigroup) |
+| choice of semigroup law admitting an absorbing zero | Leanify.Types.ChosenSemigroupWithZero α | a specified semigroup with zero structure on the given set (Mathlib SemigroupWithZero) |
+| choice of additive semigroup structure | Leanify.Types.ChosenAddSemigroup α | a specified additive semigroup structure on the given set (Mathlib AddSemigroup) |
+| choice of additive commutative semigroup structure | Leanify.Types.ChosenAddCommSemigroup α | a specified additive commutative semigroup structure on the given set (Mathlib AddCommSemigroup) |
+| choice of left cancellative additive semigroup structure | Leanify.Types.ChosenAddLeftCancelSemigroup α | a specified left cancellative additive semigroup structure on the given set (Mathlib AddLeftCancelSemigroup) |
+| choice of right cancellative additive semigroup structure | Leanify.Types.ChosenAddRightCancelSemigroup α | a specified right cancellative additive semigroup structure on the given set (Mathlib AddRightCancelSemigroup) |
+| choice of commutative magma structure | Leanify.Types.ChosenCommMagma α | a specified commutative magma structure on the given set (Mathlib CommMagma) |
+| choice of additive commutative magma structure | Leanify.Types.ChosenAddCommMagma α | a specified additive commutative magma structure on the given set (Mathlib AddCommMagma) |
+| choice of preorder | Leanify.Types.ChosenPreorder α | a specified preorder on the given set (Mathlib Preorder) |
+| choice of partial order | Leanify.Types.ChosenPartialOrder α | a specified partial order on the given set (Mathlib PartialOrder) |
+| choice of conditionally complete partial order | Leanify.Types.ChosenConditionallyCompletePartialOrder α | a specified conditionally complete partial order on the given set (Mathlib ConditionallyCompletePartialOrder) |
+| choice of conditionally directed complete partial order | Leanify.Types.ChosenConditionallyCompletePartialOrderSup α | a specified conditionally directed complete partial order on the given set (Mathlib ConditionallyCompletePartialOrderSup) |
+| choice of conditionally filtered complete partial order | Leanify.Types.ChosenConditionallyCompletePartialOrderInf α | a specified conditionally filtered complete partial order on the given set (Mathlib ConditionallyCompletePartialOrderInf) |
+| choice of complete partial order | Leanify.Types.ChosenCompletePartialOrder α | a specified complete partial order on the given set (Mathlib CompletePartialOrder) |
+| choice of chain complete partial order | Leanify.Types.ChosenChainCompletePartialOrder α | a specified chain complete partial order on the given set (Mathlib ChainCompletePartialOrder) |
+| choice of omega complete partial order | Leanify.Types.ChosenOmegaCompletePartialOrder α | a specified omega complete partial order on the given set (Mathlib OmegaCompletePartialOrder) |
+| choice of complete join semilattice | Leanify.Types.ChosenCompleteSemilatticeSup α | a specified complete join semilattice on the given set (Mathlib CompleteSemilatticeSup) |
+| choice of complete meet semilattice | Leanify.Types.ChosenCompleteSemilatticeInf α | a specified complete meet semilattice on the given set (Mathlib CompleteSemilatticeInf) |
+| choice of lattice structure | Leanify.Types.ChosenLattice α | a specified lattice structure on the given set (Mathlib Lattice) |
+| choice of distributive lattice structure | Leanify.Types.ChosenDistribLattice α | a specified distributive lattice structure on the given set (Mathlib DistribLattice) |
+| choice of meet semilattice structure | Leanify.Types.ChosenSemilatticeInf α | a specified meet semilattice structure on the given set (Mathlib SemilatticeInf) |
+| choice of join semilattice structure | Leanify.Types.ChosenSemilatticeSup α | a specified join semilattice structure on the given set (Mathlib SemilatticeSup) |
+| choice of complete lattice structure | Leanify.Types.ChosenCompleteLattice α | a specified complete lattice structure on the given set (Mathlib CompleteLattice) |
+| choice of complete linear order structure | Leanify.Types.ChosenCompleteLinearOrder α | a specified complete linear order structure on the given set (Mathlib CompleteLinearOrder) |
+| choice of conditionally complete lattice structure | Leanify.Types.ChosenConditionallyCompleteLattice α | a specified conditionally complete lattice structure on the given set (Mathlib ConditionallyCompleteLattice) |
+| choice of conditionally complete linear order structure | Leanify.Types.ChosenConditionallyCompleteLinearOrder α | a specified conditionally complete linear order structure on the given set (Mathlib ConditionallyCompleteLinearOrder) |
+| choice of a bounded below conditionally complete linear order | Leanify.Types.ChosenConditionallyCompleteLinearOrderBot α | a specified conditionally complete linear order with bottom structure on the given set (Mathlib ConditionallyCompleteLinearOrderBot) |
+| choice of complete distributive lattice structure | Leanify.Types.ChosenCompleteDistribLattice α | a specified complete distributive lattice structure on the given set (Mathlib CompleteDistribLattice) |
+| choice of completely distributive lattice structure | Leanify.Types.ChosenCompletelyDistribLattice α | a specified completely distributive lattice structure on the given set (Mathlib CompletelyDistribLattice) |
+| choice of boolean algebra structure | Leanify.Types.ChosenBooleanAlgebra α | a specified Boolean algebra structure on the given set (Mathlib BooleanAlgebra) |
+| choice of heyting algebra structure | Leanify.Types.ChosenHeytingAlgebra α | a specified Heyting algebra structure on the given set (Mathlib HeytingAlgebra) |
+| choice of co-heyting algebra structure | Leanify.Types.ChosenCoheytingAlgebra α | a specified co-Heyting algebra structure on the given set (Mathlib CoheytingAlgebra) |
+| choice of bi-heyting algebra structure | Leanify.Types.ChosenBiheytingAlgebra α | a specified bi-Heyting algebra structure on the given set (Mathlib BiheytingAlgebra) |
+| choice of frame structure | Leanify.Types.ChosenOrderFrame α | a specified frame structure on the given set (Mathlib Order.Frame) |
+| choice of coframe structure | Leanify.Types.ChosenOrderCoframe α | a specified coframe structure on the given set (Mathlib Order.Coframe) |
+| choice of complete boolean algebra structure | Leanify.Types.ChosenCompleteBooleanAlgebra α | a specified complete Boolean algebra structure on the given set (Mathlib CompleteBooleanAlgebra) |
+| choice of complete atomic boolean algebra structure | Leanify.Types.ChosenCompleteAtomicBooleanAlgebra α | a specified complete atomic Boolean algebra structure on the given set (Mathlib CompleteAtomicBooleanAlgebra) |
+| weak betweenness relation | Leanify.Types.ChosenBtw α | a ternary relation recording weak betweenness, without order axioms |
+| strict betweenness relation | Leanify.Types.ChosenSBtw α | a ternary relation recording strict betweenness, without order axioms |
+| choice of circular order | Leanify.Types.ChosenCircularOrder α | a specified circular order on the given set |
+| choice of circular partial order | Leanify.Types.ChosenCircularPartialOrder α | a specified circular partial order on the given set |
+| choice of circular preorder | Leanify.Types.ChosenCircularPreorder α | a specified circular preorder on the given set |
+| choice of rack structure | Leanify.Types.ChosenRack α | a specified rack structure on this set, with a left self-distributive action |
+| choice of quandle structure | Leanify.Types.ChosenQuandle α | a specified quandle structure on this set, with a left self-distributive action |
+| choice of shelf structure | Leanify.Types.ChosenShelf α | a specified shelf structure on this set, with a left self-distributive action |
+| choice of unital shelf structure | Leanify.Types.ChosenUnitalShelf α | a specified unital shelf structure on this set, with a left self-distributive action |
+| choice of extreme elements | Leanify.Types.ChosenBounds α | a least element and a greatest element for the specified partial order |
+| semigroup action | Leanify.Types.ChosenSemigroupAction β α | a specified semigroup action on the given carrier (Mathlib SemigroupAction) |
+| additive semigroup action | Leanify.Types.ChosenAddSemigroupAction β α | a specified additive semigroup action on the given carrier (Mathlib AddSemigroupAction) |
+| distributive additive action | Leanify.Types.ChosenAddDistribAddAction β α | a specified distributive additive action on the given carrier (Mathlib AddDistribAddAction) |
+| monoid action preserving both zeros | Leanify.Types.ChosenMulActionWithZero β α | a specified monoid action preserving both zeros on the given carrier (Mathlib MulActionWithZero) |
+| multiplicatively distributive action | Leanify.Types.ChosenMulDistribMulAction β α | a specified multiplicatively distributive action on the given carrier (Mathlib MulDistribMulAction) |
+| semiring endomorphism action | Leanify.Types.ChosenMulSemiringAction β α | a specified semiring endomorphism action on the given carrier (Mathlib MulSemiringAction) |
+| scalar operation preserving both zeros | Leanify.Types.ChosenSMulWithZero β α | a specified scalar operation preserving both zeros on the given carrier (Mathlib SMulWithZero) |
+| zero preserving scalar operation | Leanify.Types.ChosenSMulZeroClass β α | a specified zero preserving scalar operation on the given carrier (Mathlib SMulZeroClass) |
+| distributive scalar operation | Leanify.Types.ChosenDistribSMul β α | a specified distributive scalar operation on the given carrier (Mathlib DistribSMul) |
+| multiplicative torsor structure | Leanify.Types.ChosenTorsor β α | a specified multiplicative torsor structure on the given carrier (Mathlib Torsor) |
+| additive torsor structure | Leanify.Types.ChosenAddTorsor β α | a specified additive torsor structure on the given carrier (Mathlib AddTorsor) |
+| choice of star operation | Leanify.Types.ChosenStar α | an explicit unary operation on this set, without any involution axiom |
+| multiplication reversing involution | Leanify.Types.ChosenStarMul α | a chosen involutive operation reversing multiplication |
+| additive involution | Leanify.Types.ChosenStarAddMonoid α | a chosen involutive operation preserving addition |
+| semiring involution | Leanify.Types.ChosenStarRing α | a chosen involutive operation preserving addition and reversing multiplication |
+| choice of boolean ring structure | Leanify.Types.ChosenBooleanRing α | a ring structure on this set in which every element is idempotent |
+| choice of differential ring structure | Leanify.Types.ChosenDifferential α | a chosen derivation over the integers on the given commutative ring |
+| normalization structure | Leanify.Types.ChosenNormalizationMonoid α | a choice of normalizing units on the monoid with zero |
+| strong normalization structure | Leanify.Types.ChosenStrongNormalizationMonoid α | a choice of normalizing units on the monoid with zero, multiplicative on nonzero factors and reversing units |
+| normalized gcd structure | Leanify.Types.ChosenNormalizedGCDMonoid α | a choice of normalizing units on the monoid with zero, with normalized greatest common divisors and least common multiples |
+| strong normalized gcd structure | Leanify.Types.ChosenStrongNormalizedGCDMonoid α | a choice of normalizing units on the monoid with zero, multiplicative on nonzero factors and reversing units, with normalized greatest common divisors and least common multiples |
+| choice of unital magma structure | Leanify.Types.ChosenMulOneClass α | a chosen unital magma (Mathlib MulOneClass) |
+| choice of additive unital magma structure | Leanify.Types.ChosenAddZeroClass α | a chosen additive unital magma (Mathlib AddZeroClass) |
+| choice of magma law admitting an absorbing zero | Leanify.Types.ChosenMulZeroClass α | a chosen magma law admitting an absorbing zero (Mathlib MulZeroClass) |
+| choice of unital magma law admitting an absorbing zero | Leanify.Types.ChosenMulZeroOneClass α | a chosen unital magma law admitting an absorbing zero (Mathlib MulZeroOneClass) |
+| choice of negation fixing zero | Leanify.Types.ChosenNegZeroClass α | a unary operation and a named point fixed by that operation (Mathlib NegZeroClass) |
+| choice of inversion fixing one | Leanify.Types.ChosenInvOneClass α | a unary operation and a named point fixed by that operation (Mathlib InvOneClass) |
+| choice of monoid law equipped for formal division | Leanify.Types.ChosenDivInvMonoid α | a chosen monoid law equipped for formal division with formal inverse and integer powers, division given by multiplication by the formal inverse (Mathlib DivInvMonoid) |
+| choice of monoid law equipped for formal division fixing one under inversion | Leanify.Types.ChosenDivInvOneMonoid α | a chosen monoid law equipped for formal division fixing one under inversion with formal inverse and integer powers, division given by multiplication by the formal inverse (Mathlib DivInvOneMonoid) |
+| choice of additive monoid law equipped for subtraction | Leanify.Types.ChosenSubNegMonoid α | a chosen additive monoid law equipped for subtraction with negation and integer multiples, subtraction given by addition of the negative (Mathlib SubNegMonoid) |
+| choice of additive monoid law equipped for subtraction fixing zero under negation | Leanify.Types.ChosenSubNegZeroMonoid α | a chosen additive monoid law equipped for subtraction fixing zero under negation with negation and integer multiples, subtraction given by addition of the negative (Mathlib SubNegZeroMonoid) |
+| choice of right pre-lie ring structure | Leanify.Types.ChosenRightPreLieRing α | an additive commutative group and a distributive multiplication whose associator is symmetric in the last two variables |
+| choice of right pre-lie algebra structure | Leanify.Types.ChosenRightPreLieAlgebra β α | a compatible module structure over the scalar ring on the given right pre-Lie ring |
+| system of natural number divisions | Leanify.Types.ChosenDivisionData α | a chosen preimage of every element under every positive natural multiple map |
+| system of natural number roots | Leanify.Types.ChosenRootData α | a chosen root of every element for each positive natural exponent |
+| choice of binomial ring structure | Leanify.Types.ChosenBinomialRing α | a multichoose operation on an additively torsion free ring which gives the ascending factorial after multiplication by the appropriate factorial |
+| translation law | Leanify.Types.ChosenVAdd β α | a specified binary operation from a parameter and a point to a point without additional axioms (Mathlib VAdd) |
+| displacement law | Leanify.Types.ChosenVSub β α | a specified binary operation from two points to the parameter set without additional axioms (Mathlib VSub) |
+| torsor quotient law | Leanify.Types.ChosenSDiv β α | a specified binary operation from two points to the parameter set without additional axioms (Mathlib SDiv) |
+| bracket operation | Leanify.Types.ChosenBracket β α | a specified binary operation from a parameter and a point to a point without additional axioms (Mathlib Bracket) |
+| choice of left pre-lie ring structure | Leanify.Types.ChosenLeftPreLieRing α | an additive commutative group and a distributive multiplication whose associator is symmetric in the first two variables |
+| choice of left pre-lie algebra structure | Leanify.Types.ChosenLeftPreLieAlgebra β α | a compatible module structure over the scalar ring on the given left pre-Lie ring |
+| choice of lie-admissible ring structure | Leanify.Types.ChosenAdmissibleRing α | a ring law without assumed unit or associativity whose commutator is a Lie bracket |
+| choice of lie-admissible algebra structure | Leanify.Types.ChosenAdmissibleAlgebra β α | a compatible module structure over the scalar ring on the given Lie-admissible ring |
+| choice of lie ring structure | Leanify.Types.ChosenLieRing α | a commutative additive group structure and a biadditive alternating bracket satisfying the Jacobi identity |
+| choice of lie algebra structure | Leanify.Types.ChosenLieAlgebra β α | a module structure making the given Lie bracket bilinear |
+| choice of lie ring module structure | Leanify.Types.ChosenLieRingModule β α | a biadditive action of the Lie ring on the additive group satisfying the module Jacobi identity |
+| choice of coalgebra data | Leanify.Types.ChosenCoalgebraStruct β α | a comultiplication and a linear map to the base ring without coalgebra axioms (Mathlib CoalgebraStruct) |
+| choice of coalgebra structure | Leanify.Types.ChosenCoalgebra β α | a choice of coalgebra structure over the scalar ring (Mathlib Coalgebra) |
+| choice of bialgebra structure | Leanify.Types.ChosenBialgebra β α | a choice of bialgebra structure over the scalar ring (Mathlib Bialgebra) |
+| choice of bialgebra and antipode data | Leanify.Types.ChosenHopfAlgebraStruct β α | a bialgebra structure and a chosen linear endomorphism without the antipode axioms (Mathlib HopfAlgebraStruct) |
+| choice of hopf algebra structure | Leanify.Types.ChosenHopfAlgebra β α | a choice of Hopf algebra structure over the scalar ring (Mathlib HopfAlgebra) |
+| choice of gcd structure | Leanify.Types.ChosenGCDMonoid α | a choice of greatest common divisors and least common multiples on the commutative monoid with zero |
+| element of a graded family indexed | Leanify.Types.GradedFamilyPoint α | a family of components and a homogeneous element carrying its degree in the given additive monoid |
+| choice of graded unit indexed | Leanify.Types.GradedUnitChoice α | a graded family with a chosen element of degree zero, without multiplication axioms |
+| graded multiplication indexed | Leanify.Types.GradedMultiplicationChoice α | a family of components with multiplication adding degrees |
+| graded monoid structure indexed | Leanify.Types.GradedMonoidChoice α | a family with associative graded multiplication and a degree zero unit |
+| graded commutative monoid structure indexed | Leanify.Types.CommutativeGradedMonoidChoice α | a family with associative graded multiplication and a degree zero unit, with commutative multiplication |
+| graded scalar multiplication indexed | Leanify.Types.GradedScalarChoice α | a graded monoid acting on a graded family by a degree shift without action axioms |
+| graded monoid action indexed | Leanify.Types.GradedMonoidActionChoice α | a graded monoid acting on a graded family by a degree shift with the monoid action axioms |
+| internal ring grading | Leanify.Types.InternalRingGrading α | a decomposition into homogeneous additive components with a compatible graded multiplication |
+| internal lie algebra grading | Leanify.Types.InternalLieGrading β α | a direct sum decomposition into submodules whose bracket adds the degrees |
+| choice of generalized heyting algebra structure | Leanify.Types.ChosenGeneralizedHeytingAlgebra α | a specified generalized Heyting algebra structure on the set (Mathlib GeneralizedHeytingAlgebra) |
+| choice of generalized co-heyting algebra structure | Leanify.Types.ChosenGeneralizedCoheytingAlgebra α | a specified generalized co-Heyting algebra structure on the set (Mathlib GeneralizedCoheytingAlgebra) |
+| choice of generalized boolean algebra structure | Leanify.Types.ChosenGeneralizedBooleanAlgebra α | a specified generalized Boolean algebra structure on the set (Mathlib GeneralizedBooleanAlgebra) |
+| choice of implication operation | Leanify.Types.ChosenHImp α | a chosen binary implication operation without the adjunction axiom |
+| choice of co-heyting negation | Leanify.Types.ChosenHNot α | an explicitly chosen unary operation with no lattice axioms (Mathlib HNot) |
+| choice of complement operation | Leanify.Types.ChosenCompl α | an explicitly chosen unary operation with no lattice axioms (Mathlib Compl) |
+| choice of idempotent semiring structure | Leanify.Types.ChosenIdemSemiring α | a specified idempotent semiring structure whose addition is the join operation |
+| choice of idempotent commutative semiring structure | Leanify.Types.ChosenIdemCommSemiring α | a specified idempotent commutative semiring structure whose addition is the join operation |
+| choice of kleene algebra structure | Leanify.Types.ChosenKleeneAlgebra α | a specified Kleene algebra structure whose addition is the join operation |
+| choice of kleene star operation | Leanify.Types.ChosenKStar α | the unary star operation without the Kleene algebra axioms |
+| successor structure | Leanify.Types.ChosenSuccOrder α | a specified successor structure in the given order (Mathlib SuccOrder) |
+| predecessor structure | Leanify.Types.ChosenPredOrder α | a specified predecessor structure in the given order (Mathlib PredOrder) |
+| unit step successor structure | Leanify.Types.ChosenSuccAddOrder α | a specified unit step successor structure in the given order (Mathlib SuccAddOrder) |
+| unit step predecessor structure | Leanify.Types.ChosenPredSubOrder α | a specified unit step predecessor structure in the given order (Mathlib PredSubOrder) |
+| order grading | Leanify.Types.ChosenGradeOrder β α | a strictly monotone grading preserving covers |
+| grading preserving minimal elements | Leanify.Types.ChosenGradeMinOrder β α | a strictly monotone grading preserving covers and mapping minimal elements to minimal elements |
+| grading preserving maximal elements | Leanify.Types.ChosenGradeMaxOrder β α | a strictly monotone grading preserving covers and mapping maximal elements to maximal elements |
+| grading preserving both kinds of extrema | Leanify.Types.ChosenGradeBoundedOrder β α | a strictly monotone grading preserving covers and preserving minimal and maximal elements |
+| finite interval system | Leanify.Types.ChosenLocallyFiniteOrder α | finite sets enumerating all bounded intervals in the given preorder, for both open and closed endpoints |
+| finite upper ray system | Leanify.Types.ChosenLocallyFiniteOrderTop α | finite sets enumerating all upper rays in the given preorder, for both open and closed endpoints |
+| finite lower ray system | Leanify.Types.ChosenLocallyFiniteOrderBot α | finite sets enumerating all lower rays in the given preorder, for both open and closed endpoints |
+| choice of bijection | Leanify.Types.ChoiceOfBijection β α | a bijection together with its inverse map (Mathlib Equiv) |
+| choice of additive isomorphism | Leanify.Types.ChosenAddEquiv β α | a additive isomorphism together with its inverse map (Mathlib AddEquiv) |
+| choice of multiplicative isomorphism | Leanify.Types.ChosenMulEquiv β α | a multiplicative isomorphism together with its inverse map (Mathlib MulEquiv) |
+| choice of ring isomorphism | Leanify.Types.ChosenRingEquiv β α | a ring isomorphism together with its inverse map (Mathlib RingEquiv) |
+| choice of linear automorphism | Leanify.Types.ChosenLinearAuto β α | a linear equivalence of the module with itself, including its inverse |
+| choice of linear endomorphism | Leanify.Types.ChosenLinearEnd β α | an endomorphism of this module as a linear map |
+| choice of lie algebra automorphism | Leanify.Types.ChosenLieAuto β α | a Lie algebra equivalence of this algebra with itself |
+| choice of lie algebra endomorphism | Leanify.Types.ChosenLieEnd β α | a linear endomorphism preserving the Lie bracket |
+| choice of permutation | Leanify.Types.ChosenPermutationData α | a bijection of the given set with itself, with its inverse |
+| choice of algebra automorphism | Leanify.Types.ChosenAlgebraAuto β α | an algebra equivalence of the specified commutative algebra with itself |
+| linear map between modules | Leanify.Types.ModulePairMap α | two modules over the given scalar ring and a linear map from the first to the second |
+| intertwiner of representations | Leanify.Types.ChosenIntertwiner β α | two representations of the given monoid and an equivariant linear map between their modules |
+| equivalence of representations | Leanify.Types.ChosenRepIso β α | two representations of the given monoid and an equivariant linear equivalence between their modules |
+| morphism of coalgebras | Leanify.Types.ChosenCoalgebraMap α | two coalgebras over the given scalar ring and a coalgebra morphism from the first to the second |
+| isomorphism of coalgebras | Leanify.Types.ChosenCoalgebraIso α | two coalgebras over the given scalar ring and a coalgebra isomorphism from the first to the second |
+| choice of submodule | Leanify.Types.ChoiceOfSubmodule β α | a submodule for the given module (Mathlib Submodule) |
+| choice of lie subalgebra | Leanify.Types.ChoiceOfLieSubalgebra β α | a Lie subalgebra for the given Lie algebra (Mathlib LieSubalgebra) |
+| choice of intermediate field | Leanify.Types.ChoiceOfIntermediateField β α | a intermediate field for the given field extension (Mathlib IntermediateField) |
+| choice of subring | Leanify.Types.ChoiceOfSubring α | a subring in the given structure (Mathlib Subring) |
+| choice of valuation subring | Leanify.Types.ChoiceOfValuationSubring α | a valuation subring in the given structure (Mathlib ValuationSubring) |
+| choice of normal subgroup of finite index | Leanify.Types.ChoiceOfFiniteIndexNormalSubgroup α | a normal subgroup of finite index in the given structure (Mathlib FiniteIndexNormalSubgroup) |
+| choice of normal additive subgroup of finite index | Leanify.Types.ChoiceOfFiniteIndexNormalAddSubgroup α | a normal additive subgroup of finite index in the given structure (Mathlib FiniteIndexNormalAddSubgroup) |
+| choice of nonunital subsemiring | Leanify.Types.ChoiceOfNonUnitalSubsemiring α | a nonunital subsemiring in the given structure (Mathlib NonUnitalSubsemiring) |
+| choice of monotone map | Leanify.Types.ChoiceOfOrderMap β α | a monotone map from the first ordered set to the second (Mathlib OrderHom) |
+| choice of lower adjoint | Leanify.Types.ChoiceOfLowerAdjoint β α | an upper map and a lower adjoint to it from the first ordered set to the second (Mathlib LowerAdjoint) |
+| choice of join homomorphism | Leanify.Types.ChoiceOfJoinMap β α | a join homomorphism from the first ordered set to the second (Mathlib SupHom) |
+| choice of meet homomorphism | Leanify.Types.ChoiceOfMeetMap β α | a meet homomorphism from the first ordered set to the second (Mathlib InfHom) |
+| choice of lattice map | Leanify.Types.ChoiceOfLatticeMap β α | a lattice map from the first ordered set to the second (Mathlib LatticeHom) |
+| choice of affine automorphism | Leanify.Types.ChosenAffineAutomorphism β α | an affine equivalence of this module with itself |
+| choice of affine endomorphism | Leanify.Types.ChosenAffineEndomorphism β α | an affine map from this module to itself |
+| choice of lie derivation | Leanify.Types.ChosenLieDerivation β α | a Lie derivation acting on the given algebra (Mathlib LieDerivation) |
+| choice of endomorphism of the adjoint module | Leanify.Types.ChosenAdjointModuleMap β α | a endomorphism of the adjoint module acting on the given algebra (Mathlib LieModuleHom) |
+| choice of algebra derivation | Leanify.Types.ChosenDerivation β α | a algebra derivation acting on the given algebra (Mathlib Derivation) |
+| choice of bilinear operation | Leanify.Types.ChosenBinaryMap β α | a binary operation on the module that is linear in both arguments |
+| choice of alternating bilinear operation | Leanify.Types.ChosenAlternatingOperation β α | a bilinear operation that vanishes on equal inputs |
+| choice of equivalence relation | Leanify.Types.ChosenEquivalenceRelation α | an equivalence relation on the specified set with its equivalence laws |
+| choice of multiplicative congruence | Leanify.Types.ChosenMultiplicativeCongruence α | a multiplicative congruence on the specified Monoid (Mathlib Con) |
+| choice of additive congruence | Leanify.Types.ChosenAdditiveCongruence α | a additive congruence on the specified AddMonoid (Mathlib AddCon) |
+| choice of ring congruence | Leanify.Types.ChosenRingCongruence α | a ring congruence on the specified Ring (Mathlib RingCon) |
+| choice of subfield | Leanify.Types.ChosenSubfield α | a subfield in the given field (Mathlib Subfield) |
+| choice of ring preordering | Leanify.Types.ChosenRingPreordering α | a ring preordering in the given commutative ring (Mathlib RingPreordering) |
+| choice of nonunital subring | Leanify.Types.ChosenNonUnitalSubring α | a nonunital subring in the given ring (Mathlib NonUnitalSubring) |
+| choice of equivariant self map | Leanify.Types.ChosenEquivariantEnd β α | a self map of a module commuting with the action of its scalar ring |
+| choice of additive equivariant self map | Leanify.Types.ChosenAdditiveEquivariantEnd β α | an additive endomorphism commuting with the scalar action |
+| choice of nonunital algebra endomorphism | Leanify.Types.ChosenNonUnitalAlgebraEnd β α | an algebra self map respecting addition, multiplication and the scalar action, with no requirement on the unit |
+| choice of additive monoid endomorphism | Leanify.Types.ChosenAdditiveMonoidEnd α | a self map of the given structure (Mathlib AddMonoidHom) |
+| choice of zero preserving monoid endomorphism | Leanify.Types.ChosenZeroMonoidEnd α | a self map of the given structure (Mathlib MonoidWithZeroHom) |
+| choice of star ring automorphism | Leanify.Types.ChosenStarRingAuto α | a self map of the given structure (Mathlib StarRingEquiv) |
+| finitely supported coefficient sequence | Leanify.Types.FiniteCoefficientSequence α | a finitely supported sequence of coefficients indexed by the natural numbers |
+| ordered finite module basis | Leanify.Types.FiniteModuleBasisFamily β α | a finite basis of the algebra as a module, indexed in order starting at zero |
+| family of polynomials in the presentation variables | Leanify.Types.RelationFamilyOfPresentation β α | a polynomial for each relation index, in the ring of the specified presentation |
+| choice of principal segment embedding | Leanify.Types.ChosenPrincipalSegment β α | an order embedding and a specified endpoint such that the image is precisely the set of elements strictly below the endpoint |
+| list of positive block sizes | Leanify.Types.BlockSizeList | a finite list of positive integers, possibly empty |
+| relation on exponent vectors | Leanify.Types.ExponentComparison α | a binary relation on finitely supported vectors of natural exponents indexed by the specified set |
+| sequence of partial numerator and denominator pairs | Leanify.Types.PartialFractionPairs α | a finite or infinite sequence of ordered pairs over the given set |
+| family of permutations of root indices | Leanify.Types.RootIndexPermutationFamily β α | one permutation of the root indices for every root index of the given root pairing |
+| bijection of root indices | Leanify.Types.RootPairingIndexBijection β α | a bijection from the first root index set to the second |
+| ring map of extension rings | Leanify.Types.ExtensionRingMap β α | a ring homomorphism from the first extension ring to the second |
+| polynomial assignment | Leanify.Types.GeneratorAssignment β α | one polynomial in the second system of variables for each generator of the first system |
+| assignment of variables to relations | Leanify.Types.RelationIndexAssignment β α | a function from the relation indices to the variable indices of the given presentation |
+| single polynomial presentation | Leanify.Types.AdjoinRootPresentation β α | a polynomial and a surjective algebra map from the polynomial ring whose kernel is generated by that polynomial |
+| polynomial evaluation homomorphism | Leanify.Types.PolynomialAlgebraMorphism β α | an algebra homomorphism from the polynomial ring over the scalar ring to the given algebra |
+| indexed generating system | Leanify.Types.GroupGeneratorSystem α | an indexed family whose values generate the group |
+| choice of sublattice | Leanify.Types.ChosenSublattice α | a sublattice in the given ordered set (Mathlib Sublattice) |
+| choice of complete sublattice | Leanify.Types.ChosenCompleteSublattice α | a complete sublattice in the given ordered set (Mathlib CompleteSublattice) |
+| choice of lower set | Leanify.Types.ChosenLowerSet α | a lower set in the given ordered set (Mathlib LowerSet) |
+| choice of order ideal | Leanify.Types.ChosenOrderIdeal α | a order ideal in the given ordered set (Mathlib Order.Ideal) |
+| choice of bounded order homomorphism | Leanify.Types.ChosenBoundedOrderMorphism β α | a monotone map preserving both bounds (Mathlib BoundedOrderHom) |
+| choice of bounded lattice homomorphism | Leanify.Types.ChosenBoundedLatticeMorphism β α | a lattice map preserving both bounds (Mathlib BoundedLatticeHom) |
+| choice of finite meet homomorphism | Leanify.Types.ChosenInfTopMorphism β α | a map preserving binary meets and the greatest element (Mathlib InfTopHom) |
+| choice of finite join homomorphism | Leanify.Types.ChosenSupBotMorphism β α | a map preserving binary joins and the least element (Mathlib SupBotHom) |
+| choice of arbitrary meet homomorphism | Leanify.Types.ChosenArbitraryInfMorphism β α | a function preserving arbitrary infima (Mathlib sInfHom) |
+| choice of arbitrary join homomorphism | Leanify.Types.ChosenArbitrarySupMorphism β α | a function preserving arbitrary suprema (Mathlib sSupHom) |
+| choice of complete lattice homomorphism | Leanify.Types.ChosenCompleteLatticeMorphism β α | a map preserving arbitrary joins and meets (Mathlib CompleteLatticeHom) |
+| choice of nonunital subalgebra | Leanify.Types.ChosenNonUnitalSubalgebra β α | a subalgebra without a requirement to contain the unit |
+| choice of nonunital star subalgebra | Leanify.Types.ChosenNonUnitalStarSubalgebra β α | a nonunital subalgebra closed under the star operation |
+| choice of star subsemiring | Leanify.Types.ChosenStarSubsemiring α | a subsemiring closed under the star operation |
+| choice of two sided ideal | Leanify.Types.ChosenTwoSidedIdeal α | a two-sided ideal of the given ring (Mathlib TwoSidedIdeal) |
+| choice of star algebra automorphism | Leanify.Types.ChosenStarAlgEquiv β α | a star algebra automorphism of the given algebra (Mathlib StarAlgEquiv) |
+| choice of star algebra endomorphism | Leanify.Types.ChosenStarAlgHom β α | a star algebra endomorphism of the given algebra (Mathlib StarAlgHom) |
+| choice of nonunital star algebra endomorphism | Leanify.Types.ChosenNonUnitalStarAlgHom β α | a nonunital star algebra endomorphism of the given algebra (Mathlib NonUnitalStarAlgHom) |
+| list of signed group letters | Leanify.Types.SignedLetterList α | a list of pairs, each a sign and a group element, representing successive stable letters with their following coefficients |
+| word in the free product of the factors | Leanify.Types.AmalgamLetterWord α | a reduced free product word on the factor groups of this amalgam |
+| system of factor subsets | Leanify.Types.AmalgamSubsets α | one subset for each factor group in the amalgam |
+| derivation in the rack presentation | Leanify.Types.RackWordDerivation α | a formal derivation between the specified words using the group laws and the rack conjugation relations (Mathlib Rack.PreEnvelGroupRel') |
+| integer matrix indexed by the roots | Leanify.Types.LieBasisMatrixData β α | an integer matrix on the finite index set of this choice of root generators |
+| system indexed by the roots | Leanify.Types.LieBasisFamilyData β α | a system of Lie algebra elements indexed by the chosen finite set of root generators |
+| map from the kernel to the middle algebra | Leanify.Types.LieExtensionKernelMap β α | a function from the kernel algebra to the middle algebra of the extension |
+| choice of quadratic form | Leanify.Types.ChosenQuadraticForm β α | a scalar-valued quadratic form on the specified module |
+| isometry of forms | Leanify.Types.ChosenFormIsometry β α | a linear map preserving the values of the specified quadratic forms |
+| isometric equivalence of forms | Leanify.Types.ChosenFormIsometryEquiv β α | a linear equivalence preserving the values of the specified quadratic forms |
+| linear endomorphism of the dual | Leanify.Types.RootCoweightEndomorphism β α | a linear map on the dual of the given vector space |
+| element of the acted upon lie algebra | Leanify.Types.LieActionKernelPoint β α | an element of the Lie algebra acted upon through this derivation action |
+| automorphism of the adjoint module | Leanify.Types.AdjointModuleAutomorphism β α | an invertible linear map commuting with the adjoint action |
+| bundled multiplicative unit | Leanify.Types.MultiplicativeUnitChoice α | a monoid element with a specified two-sided inverse |
+| element of the fraction field of the polynomial ring | Leanify.Types.PolynomialFractionPoint α | a fraction of polynomials over the specified field |
+| function with specified target | Leanify.Types.FunctionWithTarget α | a type and a function from the given set into that type |
+| choice of lie algebra isomorphism | Leanify.Types.LieEquivalenceOnto β α | a source Lie algebra and an isomorphism from it to the given target over the scalar ring |
+| ordered finite row matrix | Leanify.Types.RowFiniteMatrix α | a matrix over a commutative ring with a finite linearly ordered row index set and a linearly ordered column index set |
+| echelon decomposition | Leanify.Types.RowEchelonData α | a row permutation and lower triangular transformation with nonzero diagonal together with a certified pivot map for the resulting echelon matrix |
+| square matrix on the ordered rows | Leanify.Types.RowTransformation α | a square matrix indexed by the rows of the given matrix |
+| element of the completion at infinity of the rational function field | Leanify.Types.InfinityCompletionPoint α | an element of the completion of the rational functions for the valuation at infinity |
+| element of the absolute completion at an infinite place | Leanify.Types.PlaceAbsoluteCompletion α | an infinite place of the field and a point of the completion for its absolute value |
+| element of the completion for a prime valuation | Leanify.Types.PrimeValuationCompletion β α | a prime of the Dedekind domain and a point of the fraction field completion for its valuation |
+| choice of divided power ideal | Leanify.Types.ChosenDividedIdeal α | an ideal equipped with divided powers |
+| divided power subideal | Leanify.Types.ChosenSubDividedIdeal α | a subideal stable under all positive divided powers of the given ideal |
+| morphism of divided power ideals | Leanify.Types.DividedPowerMap β α | a ring map taking the first ideal into the second and preserving divided powers |
+| choice of multiplicative order equivalence | Leanify.Types.ChosenOrderMonoidIso β α | an isomorphism of the two algebraic structures that also preserves and reflects the partial order |
+| choice of additive order equivalence | Leanify.Types.ChosenOrderAddMonoidIso β α | an isomorphism of the two algebraic structures that also preserves and reflects the partial order |
+| choice of ring order equivalence | Leanify.Types.ChosenOrderRingIso β α | an isomorphism of the two algebraic structures that also preserves and reflects the partial order |
+| choice of bialgebra automorphism | Leanify.Types.ChosenBialgebraAuto β α | a bijective bialgebra endomorphism with its inverse |
+| conjugacy of translations | Leanify.Types.TranslationConjugacy β α | a bijection intertwining right addition by the first element with right addition by the second |
+| coefficient submodule | Leanify.Types.RinehartSubmodule α | a submodule over the coefficient algebra of the Lie-Rinehart algebra |
+| factor letter | Leanify.Types.AmalgamFactorLetter α | an index and an element of the corresponding factor group |
+| region in a group action | Leanify.Types.ActionRegion | a subset of a space together with its group action |
+| almost monochromatic combinatorial line | Leanify.Types.JBMainLineOf α | over the indicated alphabet with one extra endpoint symbol: a coordinate set, a color set, a coloring of the words, a combinatorial line and a main color taken at every original letter (Mathlib `Combinatorics.Line.AlmostMono`) |
+| color-focused multiset of lines | Leanify.Types.JBFocusLinesOf α | a coloring of words on the given alphabet with an extra endpoint symbol, a focus word and a finite multiset of almost monochromatic lines with that endpoint and pairwise distinct main colors (Mathlib `Combinatorics.Line.ColorFocused`), with arbitrary coordinate and color sets |
+| matroid in the restriction order | Leanify.Types.JBRestrictedOrderOf α | a matroid on the given ambient set, with the order given by restriction (Mathlib `Matroid.Matroidᵣ`) |
+| countable filter basis | Leanify.Types.JBCountBasisOf α | a nonempty countable family of subsets such that the intersection of two members contains a member (`Filter.CountableFilterBasis`) |
+| vertex of the edgeless quiver | Leanify.Types.JBEmptyVertexOf α | an element of the indicated set taken as a vertex of the quiver without arrows (`Quiver.Empty`) |
+| point of the delta-generated coreflection | Leanify.Types.JBDeltaCopyOf α | a point with the topology generated by continuous maps from finite-dimensional real coordinate spaces (`DeltaGeneratedSpace.of`) |
+| finite depth approximation of a coinductive tree | Leanify.Types.JBApproxLevelOf | a polynomial functor, a natural depth and a tree truncated at that depth (`PFunctor.Approx.CofixA`), with no extension to a complete tree required |
+| depth-marked coinductive tree | Leanify.Types.JBCoindDepthOf | a coinductive tree for a polynomial functor with a natural number specifying a level in its consistent sequence of approximations (`PFunctor.MIntl`) |
+| polynomial branch index | Leanify.Types.JBBranchIndexOf | a polynomial functor together with a node label and one of its branching positions (`PFunctor.Idx`) |
+| formal tree address | Leanify.Types.JBFormalAddressOf | a polynomial functor and a finite list of its branch indices (`PFunctor.Approx.Path`), without a condition of reachability in any particular tree |
+| multivariate coinductive tree | Leanify.Types.JBSortedCoindOf | a polynomial functor with one recursion variable and finitely many parameter sorts, a type for each parameter and a possibly infinite tree with labels of the specified sorts (`MvPFunctor.M`) |
+| parameter occurrence in a multivariate coinductive tree | Leanify.Types.JBSortedPathOf | a multivariate coinductive tree, a parameter sort and a finite path through recursive branches ending at a parameter position of this sort (`MvPFunctor.M.Path`) |
+| element of the initial algebra of a unary quotient polynomial functor | Leanify.Types.JBQuotFixOf | a unary quotient of a polynomial functor, with an element of its initial algebra (Mathlib `QPF.Fix`) |
+| layer of the initial algebra of a unary quotient polynomial functor | Leanify.Types.JBQuotLayerOf | a unary quotient of a polynomial functor, with an element of the functor applied to its initial algebra |
+| element of the final coalgebra of a unary quotient polynomial functor | Leanify.Types.JBQuotCofixOf | a unary quotient of a polynomial functor, with an element of its final coalgebra (Mathlib `QPF.Cofix`) |
+| layer of the final coalgebra of a unary quotient polynomial functor | Leanify.Types.JBQuotCoLayerOf | a unary quotient of a polynomial functor, with an element of the functor applied to its final coalgebra |
+| element of the initial algebra of a multivariate quotient polynomial functor | Leanify.Types.JBManyFixOf | a multivariate quotient of a polynomial functor and a finite vector of parameter types, with an element of its initial algebra in the final variable (Mathlib `MvQPF.Fix`) |
+| layer of the initial algebra of a multivariate quotient polynomial functor | Leanify.Types.JBManyFixLayerOf | a multivariate quotient of a polynomial functor and a finite vector of parameter types, with an element of the functor applied to its initial algebra in the final variable |
+| element of the final coalgebra of a multivariate quotient polynomial functor | Leanify.Types.JBManyCofixOf | a multivariate quotient of a polynomial functor and a finite vector of parameter types, with an element of its final coalgebra in the final variable (Mathlib `MvQPF.Cofix`) |
+| layer of the final coalgebra of a multivariate quotient polynomial functor | Leanify.Types.JBManyCofixLayerOf | a multivariate quotient of a polynomial functor and a finite vector of parameter types, with an element of the functor applied to its final coalgebra in the final variable |
+| element of a multivariate quotient polynomial functor | Leanify.Types.JBMultiValueOf | a finite arity, a quotient polynomial functor of that arity, a vector of argument types and an element at these arguments (Mathlib `MvQPF`) |
+| element of a dependent sum of quotient polynomial functors | Leanify.Types.JBSumValueOf α | a family of multivariate quotient polynomial functors of common finite arity, a vector of arguments, an index and an element of that summand (`MvQPF.Sigma`) |
+| marked element of a dependent product of quotient polynomial functors | Leanify.Types.JBProdValueOf α | a family of multivariate quotient polynomial functors of common finite arity, a vector of arguments, an element at those arguments in each factor and one specified index (`MvQPF.Pi`) |
+| element of a composite of quotient polynomial functors | Leanify.Types.JBComposedValueOf | an outer multivariate quotient polynomial functor, one inner quotient polynomial functor of common arity for each outer argument, a vector of input types and an element of the substitution (`MvQPF.Comp`) |
+| element of a multivariate functor constant | Leanify.Types.JBConstValueOf α | a vector of argument types and an element of the indicated constant value (`MvQPF.Const`) |
+| relation class of a quotient polynomial functor | Leanify.Types.JBRelatedValueOf | a multivariate quotient polynomial functor, a relation on each value, a vector of argument types and an element of the pointwise quotient by the equivalence relation generated at those arguments (`MvQPF.Quot1`), without a requirement of naturality |
+| integral hecke combination | Leanify.Types.JBHeckeSumOf α | a Hecke triple in the given group and a finitely supported integer combination of its double cosets (`HeckeCosetModule`), with the two subgroups allowed to differ |
+| element of an integral hecke ring | Leanify.Types.JBHeckeRingOf α | a Hecke triple with identical subgroups in the given group and an element of the corresponding Hecke ring over the integers (`HeckeRing`) |
+| selberg sieve | Leanify.Types.JBSelbergOf | a bounding sieve with real level at least one (Mathlib `SelbergSieve`) |
+| complex embedding of a field | Leanify.Types.JBFieldEmbeddingOf | a field and a unital ring homomorphism to the complex numbers |
+| extension of a complex embedding | Leanify.Types.JBExtensionOf | a field extension, an embedding of the base field into the complex numbers, and an embedding of the extension field restricting to the original embedding (Mathlib `NumberField.ComplexEmbedding.Extension`) |
+| element of the rational function completion at infinity | Leanify.Types.JBInftyPointOf α | an element of the completion of the rational function field in one variable for the valuation at infinity (`RatFunc.CompletionAtInfty`) |
+| class in an adic hausdorffification | Leanify.Types.JBSeparatedOf α | an ideal in the given ring, a module over it and an element of the quotient by the intersection of all powers of the ideal times the module (`Hausdorffification`) |
+| formal group point | Leanify.Types.JBLawPointOf α | a one-dimensional formal group law, a set of variables and a multivariate formal power series over the ring having nilpotent constant coefficient (`FormalGroup.Point`) |
+| element of the positive de rham period ring | Leanify.Types.JBPeriodPlusOf α | a specified nonunit prime number in the ring, completeness and separatedness for its powers, and an element of the completion of the Witt vectors of the pretilt after inverting the prime, at the kernel of the resulting Fontaine map (`BDeRhamPlus`) |
+| element of the de rham period ring | Leanify.Types.JBPeriodOf α | a specified nonunit prime number in the ring, completeness and separatedness for its powers, and an element of the positive period ring localized at the images of all single generators of the kernel of the Fontaine map after inversion of the prime (`BDeRham`) |
+| element of a tilt | Leanify.Types.JBTiltedOf α | a valuation of the field with nonnegative real values, its specified ring of integers, a prime with valuation different from one, and an element of the fraction field of the perfection of the residue ring modulo this prime (`Tilt`) |
+| element of the abelianized absolute galois group | Leanify.Types.JBGaloisAbOf α | an element of the quotient of the absolute Galois group by the closure of its commutator subgroup (`Field.absoluteGaloisGroupAbelianization`) |
+| relative derivation of a module presheaf | Leanify.Types.JBPresheafDerivOf | two small categories, a functor between them, a map from a commutative ring presheaf to the pullback of a second, a module presheaf over the second and a natural family of additive maps into that module satisfying Leibniz and vanishing on the image (`PresheafOfModulesOfCommRing.Derivation`) |
+| relative derivation over a single category | Leanify.Types.JBPresheafSimpleOf | relative derivation of a module presheaf along the identity functor of a small category (`PresheafOfModulesOfCommRing.Derivation'`), using no topology |
+| universal derivation of a module presheaf | Leanify.Types.JBUniversalDiffOf | a relative derivation with a factorization of every other derivation through it by a unique map of module presheaves (`PresheafOfModulesOfCommRing.Derivation.Universal`) |
+| generator index of a module sheaf on a scheme | Leanify.Types.JBGlobalIndexOf | a sheaf of modules on a scheme, a generating system of sections with epimorphic free sheaf map, and an index for a section (`SheafOfModules.GeneratingSections.I`) |
+| cover index for local generators of a module sheaf | Leanify.Types.JBLocalIndexOf | a sheaf of modules on a scheme with a cover and generating sections over every member, together with a chosen cover index (`SheafOfModules.LocalGeneratorsData.I`) |
+| cover index for local presentations of a module sheaf | Leanify.Types.JBPresentIndexOf | a sheaf of modules on a scheme with a cover and a free presentation on each member, together with a chosen cover index (`SheafOfModules.QuasicoherentData.I`) |
+| arrow of the free simplex quiver | Leanify.Types.JBSimplexSymbolOf | a single formal face or degeneracy symbol with one of its allowed indices, including its source and target dimensions (`FreeSimplexQuiver.Hom`) |
+| morphism in the presented simplex category | Leanify.Types.JBPresentedArrowOf | a morphism between two objects in the presentation of the simplex category by faces, degeneracies and the simplicial identities |
+| generating simplicial identity | Leanify.Types.JBSimplexIdentityOf | two parallel paths in the free simplex quiver related by one of the generating simplicial identities (`FreeSimplexQuiver.homRel`) |
+| morphism of the semi-simplex category | Leanify.Types.JBSemiArrowOf | an order embedding between two finite nonempty standard ordinals (`SemiSimplexCategory.Hom`) |
+| inner horn inclusion | Leanify.Types.JBInnerHornOf | the inclusion of a horn into its standard simplex with omitted face index strictly between the two extreme indices (`SSet.innerHornInclusions`) |
+| triangle relation in a two-truncated simplicial set | Leanify.Types.JBEdgeRelOf | a two-truncated simplicial set and a pair of parallel edge paths in the free category of the reflexive quiver, identified by a two-simplex (`SSet.OneTruncation₂.HoRel₂`) |
+| morphism of the homotopy category of a two-truncated quasicategory | Leanify.Types.JBTwoHoMapOf | a two-truncated quasicategory, two objects of its homotopy category and a homotopy class of edges from the first to the second (`SSet.Truncated.HomotopyCategory₂.Hom`) |
+| cofibrant brown factorization | Leanify.Types.JBCofibrantBrownOf α | a map factored as a cofibration followed by a trivial fibration with a specified section that is a cofibration (`HomotopicalAlgebra.CofibrantBrownFactorization`) |
+| coproduct factorization for the brown lemma | Leanify.Types.JBCofibrantInputOf α | a map between cofibrant objects together with a factorization of the coproduct map [f, identity of the target] into a cofibration followed by a trivial fibration (`HomotopicalAlgebra.CofibrantBrownFactorization.mk'`) |
+| fibrant brown factorization | Leanify.Types.JBFibrantBrownOf α | a map factored as a trivial cofibration admitting a specified retraction that is a fibration, followed by a fibration (`HomotopicalAlgebra.FibrantBrownFactorization`) |
+| product factorization for the brown lemma | Leanify.Types.JBFibrantInputOf α | a map between fibrant objects together with a factorization of the product map (f, identity of the source) into a trivial cofibration followed by a fibration (`HomotopicalAlgebra.FibrantBrownFactorization.mk'`) |
+| marked reedy structure | Leanify.Types.JBReedyOf | a small category with a chosen arrow, two multiplicative classes of maps, a well-founded linearly ordered degree set with bottom and successor structure, and a degree assignment strictly lowered and raised respectively on nonidentity maps of the classes, with unique factorization in that order (`HomotopicalAlgebra.ReedyStructure`) |
+| ring map test for an affine target | Leanify.Types.JBAffineTestOf | a morphism of schemes with affine target and a property of maps of commutative rings, with no stability assumptions |
+| marked partial section of a diagram of spaces | Leanify.Types.JBPartialSectionOf | a small diagram of topological spaces with a finite set of objects and finite set of selected arrows between them, a point at every object compatible with those arrows, and a choice of a selected arrow (`TopCat.partialSections`) |
+| simplex of a product of two standard simplices | Leanify.Types.JBGridSimplexOf | a pair of simplices of the same dimension in two specified standard simplices, in arbitrary dimensions |
+| weak chain in a product of two finite ordinals | Leanify.Types.JBGridChainOf | a monotone map from a nonempty finite standard ordinal to the product of two nonempty finite standard ordinals, ordered coordinatewise |
+| choice of derived category | Leanify.Types.JBDerivedChoiceOf α | a chosen localization of integer cochain complexes at quasi-isomorphisms, with small morphism types (`HasDerivedCategory`) |
+| object in a chosen derived category | Leanify.Types.JBDerivedMarkedOf α | a choice of derived category of the given abelian category and an object of this localization |
+| object of a localization of complexes | Leanify.Types.JBQuasiObjectOf α | an index type and complex shape, a chosen localization of complexes of the given shape at quasi-isomorphisms, and an object of it (`HomologicalComplexUpToQuasiIso`) |
+| object of the bounded derived category | Leanify.Types.JBDerivedBoundedOf α | an object of the standard derived category with cohomology vanishing outside some bounded interval (`DerivedCategory.Bounded`) |
+| object of the bounded-above derived category | Leanify.Types.JBDerivedAboveOf α | an object of the standard derived category with cohomology vanishing in all sufficiently large degrees (`DerivedCategory.Minus`) |
+| cochain degree triple | Leanify.Types.JBShiftTripletOf | three integers giving source degree, shift and target degree, with the first plus the second equal to the third (`CochainComplex.HomComplex.Triplet`) |
+| morphism of spectral sequences | Leanify.Types.JBSpectralArrowOf α | two spectral sequences with a common index type, page shapes and starting page in the abelian category, and maps of their complexes compatible with the homology isomorphisms (`CategoryTheory.SpectralSequence.Hom`) |
+| morphism of spectral objects | Leanify.Types.JBSpectralNaturalOf α | two spectral objects indexed by one small category in the given abelian category, with natural transformations in every degree respecting the connecting maps (`CategoryTheory.Abelian.SpectralObject.Hom`) |
+| cohomological spectral sequence | Leanify.Types.JBCohomOf α | a spectral sequence indexed by the integer plane with differential of bidegree (r, 1-r) on page r, beginning at a specified integer (`CategoryTheory.CohomologicalSpectralSequence`) |
+| cohomological spectral sequence starting on page two | Leanify.Types.JBSecondOf α | a spectral sequence indexed by the integer plane with differential of bidegree (r, 1-r) on page r, beginning at page two (`CategoryTheory.E₂CohomologicalSpectralSequence`) |
+| first-quadrant cohomological spectral sequence | Leanify.Types.JBCohomNatOf α | a spectral sequence indexed by pairs of natural numbers with differential of bidegree (r, 1-r) on page r, beginning at a specified integer (`CategoryTheory.CohomologicalSpectralSequenceNat`) |
+| first-quadrant cohomological spectral sequence starting on page two | Leanify.Types.JBSecondNatOf α | a spectral sequence indexed by pairs of natural numbers with differential of bidegree (r, 1-r) on page r, beginning at page two (`CategoryTheory.E₂CohomologicalSpectralSequenceNat`) |
+| finite-row cohomological spectral sequence | Leanify.Types.JBCohomFinOf α | a spectral sequence indexed by the product of the integers with a specified finite ordinal of rows with differential of bidegree (r, 1-r) on page r, beginning at a specified integer (`CategoryTheory.CohomologicalSpectralSequenceFin`) |
+| finite-row cohomological spectral sequence starting on page two | Leanify.Types.JBSecondFinOf α | a spectral sequence indexed by the product of the integers with a specified finite ordinal of rows with differential of bidegree (r, 1-r) on page r, beginning at page two (`CategoryTheory.CohomologicalSpectralSequenceFin C l 2`) |
+| arrow of a simplicial category | Leanify.Types.JBSimplicialHomOf | a small category enriched over simplicial sets compatibly with its ordinary category, two objects and an ordinary arrow between them (`CategoryTheory.SimplicialCategory`) |
+| vertex of a enriched hom of a simplicial category | Leanify.Types.JBSimplicialVertexOf | a small simplicial category, two objects and a zero-simplex of the enriched hom between them |
+| generating edge of a free groupoid | Leanify.Types.JBGeneratingEdgeOf | a small groupoid equipped with a generating quiver on its objects and a map from the edges to groupoid arrows such that every group labelling extends to a unique functor to the associated one-object category, with one specified edge (`IsFreeGroupoid.Generators`) |
+| value monoid element | Leanify.Types.JBValuePointOf α | a morphism of monoids with zero into the given monoid, and an element of the submonoid of units whose values belong to the range with a formal zero adjoined (`MonoidWithZeroHom.ValueMonoid₀`) |
+| element of the valuative preorder copy | Leanify.Types.JBValuedCopyOf α | a point in the copy of the given commutative ring preordered by its valuative relation (`ValuativeRel.WithPreorder`) |
+| brauer representative | Leanify.Types.JBCentralSimpleOf α | a bundled finite-dimensional central simple algebra over the field (`CSA`) |
+| brauer class | Leanify.Types.JBBrauerClassOf α | an equivalence class of finite-dimensional central simple algebras under isomorphism after passage to matrix algebras of suitable positive sizes (`BrauerGroup`) |
+| element of the canonical separable closure | Leanify.Types.JBSepFieldOf α | an element of the separable closure of the given field inside its standard algebraic closure (`SeparableClosure`) |
+| element of the local cotangent space | Leanify.Types.JBLocalCotangentOf α | a class in the maximal ideal of the local commutative ring modulo its square (`IsLocalRing.CotangentSpace`) |
+| element of a module localized away from a scalar | Leanify.Types.JBAwayPointOf α | a module over the specified commutative ring, an element of the ring and an element of the module localized at the powers of that scalar (`LocalizedModule.Away`) |
+| element of a module localized at a prime ideal | Leanify.Types.JBAtPrimePointOf α | a module over the specified commutative ring, a prime ideal and an element of the module localized at its complement (`LocalizedModule.AtPrime`) |
+| element of a normal closure of domains | Leanify.Types.JBClosurePointOf α | a domain extension of the specified base domain with torsion-free scalar action and a point of the integral closure of the larger domain in the normal closure of the extension of fraction fields (`Ring.NormalClosure`) |
+| element of a cyclotomic ring | Leanify.Types.JBCycloPointOf α | a positive integer and an element of the subalgebra generated over the given domain by the roots of unity whose orders divide the integer in the cyclotomic field over its fraction field (`CyclotomicRing`) |
+| degree-marked complex | Leanify.Types.JBMarkedComplexOf α | a complex in the indicated abelian category with any small index type and shape, a specified index, and a chosen localization at quasi-isomorphisms |
+| marked module | Leanify.Types.JBPointedModuleOf α | a module over this commutative ring with a specified element |
+| marked linear map to an adically separated module | Leanify.Types.JBAdicDescentOf α | an ideal in the given ring, a linear map of modules into a target separated for the ideal-adic filtration, and a marked source element |
+| module map out of the target of a relative presheaf derivation | Leanify.Types.JBDerivMapOf | a relative derivation of module presheaves and a morphism of module presheaves from its target to a second module over the same presheaf of rings |
+| component of a relative presheaf derivation | Leanify.Types.JBDerivComponentOf | a relative derivation over one small category together with a chosen object at which it is evaluated (`PresheafOfModulesOfCommRing.Derivation'.app`) |
+| rooted spanning tree for a free groupoid | Leanify.Types.JBSpanningOf | a small groupoid whose generating quiver has the unique lifting property for all labellings by groups, together with a wide subquiver of the symmetrized generating quiver carrying an arborescence (`IsFreeGroupoid.SpanningTree`) |
+| root path in a free groupoid spanning tree | Leanify.Types.JBTreePathOf | a rooted spanning tree for a free groupoid, an endpoint and a directed path in that tree from its root to the endpoint |
+| arrow of a free groupoid relative to a rooted spanning tree | Leanify.Types.JBTreeArrowOf | a rooted spanning tree for a free groupoid and a morphism between two objects of the groupoid |
+| loop at the root of a free groupoid spanning tree | Leanify.Types.JBRootLoopOf | a rooted spanning tree of the symmetrized generating quiver of a free groupoid and an endomorphism at its root |
+| marked representation of a root group | Leanify.Types.JBLoopRepOf α | a rooted spanning tree for a free groupoid, an arrow of the groupoid, and a monoid homomorphism from the vertex group at the root to the indicated monoid |
+| homology-preserving additive functor for a chosen complex shape | Leanify.Types.JBHomologyMapDataOf | an additive functor preserving homology between small preadditive categories with homology, an index type and complex shape, and a localization of complexes of that shape at quasi-isomorphisms on each side |
+| comparison functor between localized complex categories | Leanify.Types.JBLocalizedMapOf | a homology-preserving additive functor with specified shape and localizations and a functor between those localizations, without a requirement of compatibility |
+| system of homotopy components | Leanify.Types.JBNullFamilyOf | two complexes of a common shape in a small preadditive category and maps from the source term in degree i to the target term in degree j for every pair for which j can map to i in the shape |
+| map of complexes in a preadditive category | Leanify.Types.JBMapComplexOf | a morphism between two complexes of the same shape in a small preadditive category |
+| property of commutative rings | Leanify.Types.JBRingLawOf | a predicate on small commutative rings |
+| morphism property in the category of commutative rings | Leanify.Types.JBCatRingLawOf | a property of arrows in the category of small commutative rings |
+| unary witt vector operation | Leanify.Types.JBUnaryWittOf | a natural number p and a self-map of the Witt vectors of parameter p over each small commutative ring |
+| binary witt vector operation | Leanify.Types.JBBinaryWittOf | a natural number p and a binary operation on Witt vectors of parameter p over each small commutative ring |
+| finite type of cardinality zero | Leanify.Types.JBZeroCardTypeOf | a small type equipped with a finite enumeration and a proof that its cardinality is zero |
+| bijection onto the empty type | Leanify.Types.JBEmptyEquivOf | a small type and a bijection from it to the empty type |
+| map from the true proposition | Leanify.Types.JBFromTrueOf | a small type and a function from the proposition True to it |
+| map from the false proposition | Leanify.Types.JBFromFalseOf | a small type and a function from the proposition False to it |
+| point in the chosen cardinal representative of a type | Leanify.Types.JBCardinalPointOf | a small type A and a point of the chosen representative of its cardinality |
+| member of the space of bounded continuous functions | Leanify.Types.JBBoundedContOf β α | a continuous function into a pseudometric space whose range has bounded diameter |
+| member of the space of locally constant functions | Leanify.Types.JBLocConstOf β α | a function constant on some neighborhood of each point, with arbitrary codomain |
+| member of the space of compactly supported continuous functions | Leanify.Types.JBCompactSupportContOf β α | a continuous function whose nonzero locus has compact closure |
+| member of the space of zero-preserving continuous functions | Leanify.Types.JBZeroContOf β α | a continuous function between spaces with zero which sends zero to zero |
+| member of the lattice of closed sets | Leanify.Types.JBClosedLatticeOf α | a closed subset viewed as a member of the lattice of closed sets |
+| member of the boolean algebra of clopen sets | Leanify.Types.JBClopenAlgebraOf α | an open and closed subset viewed as a member of the Boolean algebra of clopen sets |
+| point of the hyperspace of compact sets | Leanify.Types.JBCompactHyperOf α | a compact subset, possibly empty |
+| point of the hyperspace of nonempty compact sets | Leanify.Types.JBNonemptyHyperOf α | a compact subset with at least one point |
+| member of the space of dilations | Leanify.Types.JBDilationMapOf α β | a function multiplying all extended distances by a single positive finite factor |
+| member of the space of spectral maps | Leanify.Types.JBSpectralMapArrowOf α β | a continuous function for which inverse images of compact open sets are compact |
+| member of the space of bornological maps | Leanify.Types.JBBornologicalMapOf α β | a function taking bounded sets to bounded sets |
+| member of the space of esakia morphisms | Leanify.Types.JBEsakiaArrowOf α β | a continuous monotone map f such that whenever f(a) ≤ b there exists c ≥ a with f(c) = b |
+| akra-bazzi recurrence | Leanify.Types.AkraBazziSystem | An Akra-Bazzi recurrence with a positive finite number of indexed subproblems and its base threshold. |
+| pair of tape rays | Leanify.Types.TapeHalves α | two tape rays ordered from the marked cell outwards, left ray first |
+| stack machine record | Leanify.Types.StackControlMemory | The optional next label, internal state and stack memory, with their signature. |
+| tape machine record | Leanify.Types.TapeControlMemory | The optional next label, internal state and tape memory, with their signature. |
+| order relation symbol | Leanify.Types.OrderSymbolArity | A relation symbol of the pure order language, carrying its arity. |
+| graph relation symbol | Leanify.Types.GraphSymbolArity | A relation symbol of the pure graph language, carrying its arity. |
+| constant language symbol | Leanify.Types.NamedConstantArity | A function symbol of a language containing only constants indexed by a set. |
+| multistack internal state | Leanify.Types.StackControlValue | An element of the internal state set together with its finite multistack machine. |
+| erased value | Leanify.Types.ErasedDatum α | an element retained in the logic but erased at runtime (Mathlib `Erased`) |
+| defined partial value | Leanify.Types.WitnessedResult α | a partial value equipped with a proof of its domain proposition |
+| equivalence source point | Leanify.Types.TotalSourceElement | A point of the source carried together with its equivalence. |
+| equivalence target point | Leanify.Types.TotalTargetElement | A point of the target carried together with its equivalence. |
+| partial equivalence source point | Leanify.Types.PartialSourceElement | A point of the source carried together with its partial equivalence. |
+| partial equivalence target point | Leanify.Types.PartialTargetElement | A point of the target carried together with its partial equivalence. |
+| multiplicity-free multiset | Leanify.Types.DistinctMultiset α | a finite selection with each element present at most once (Mathlib `Finset`) |
+| monoid endomorphism | Leanify.Types.MultiplicativeEndValue α | a self-map preserving the operation and its identity |
+| unit-preserving self-map | Leanify.Types.MultiplicativeIdentitySelfMap α | a self-map required to preserve only the unit |
+| multiplication-preserving self-map | Leanify.Types.MultiplicativeLawSelfMap α | a self-map required to preserve only the multiplication |
+| additive monoid endomorphism | Leanify.Types.AdditiveEndValue α | a self-map preserving the operation and its identity |
+| zero-preserving self-map | Leanify.Types.AdditiveIdentitySelfMap α | a self-map required to preserve only the zero |
+| addition-preserving self-map | Leanify.Types.AdditiveLawSelfMap α | a self-map required to preserve only the addition |
+| continuous algebra map between coordinate algebras | Leanify.Types.CoordContAlg | A continuous algebra map between real function algebras with pointwise operations and the product topology. |
+| algebra map between coordinate algebras | Leanify.Types.CoordAlg | A algebra map between real function algebras with pointwise operations and the product topology. |
+| ring map between coordinate algebras | Leanify.Types.CoordRing | A ring map between real function algebras with pointwise operations and the product topology. |
+| nonunital ring map between coordinate algebras | Leanify.Types.CoordNonunit | A nonunital ring map between real function algebras with pointwise operations and the product topology. |
+| monoid map between coordinate algebras | Leanify.Types.CoordMon | A monoid map between real function algebras with pointwise operations and the product topology. |
+| multiplicative map between coordinate algebras | Leanify.Types.CoordMul | A multiplicative map between real function algebras with pointwise operations and the product topology. |
+| continuous linear map between coordinate algebras | Leanify.Types.CoordContLin | A continuous linear map between real function algebras with pointwise operations and the product topology. |
+| linear map between coordinate algebras | Leanify.Types.CoordLin | A linear map between real function algebras with pointwise operations and the product topology. |
+| additive map between coordinate algebras | Leanify.Types.CoordAdd | A additive map between real function algebras with pointwise operations and the product topology. |
+| stream generator | Leanify.Types.StreamGeneratorState α | a transition emitting one value and one successor state at each step, with its initial state |
+| comparison glyph | Leanify.Types.ComparisonGlyph | The printed symbol for a comparison sign. |
+| marked partial automorphism | Leanify.Types.PartialModelPoint α | a partial automorphism marked by an element of its domain substructure |
+| bundled first-order structure | Leanify.Types.LanguageStructureBundle | A first-order language, a carrier and an interpretation, with no theory specified. |
+| homotopy between self-maps | Leanify.Types.EndMapHomotopy α | two continuous self-maps together with a homotopy from the first to the second |
+| homotopy self-equivalence | Leanify.Types.SelfHomotopyEquivalence α | a continuous self-map with a specified homotopy inverse |
+| standard tape symbol | Leanify.Types.StandardTapeSymbol | A blank, a binary digit, an opening or closing bracket, or a comma. |
+| marked basis presentation | Leanify.Types.BasisLocalMark α | a coded topological basis with a distinguished point |
+| marked basis intersection | Leanify.Types.BasisIntersectionMark α | two indices of a coded basis with a point belonging to both sets |
+| marked filter base | Leanify.Types.FilterMemberMark α | an indexed filter base with a specified index in addition to its distinguished one |
+| partition block index | Leanify.Types.PartitionBlockIndex | An index with its indexed partition, including the specified representatives. |
+| stack output witness | Leanify.Types.StackOutputWitness | A machine, input, optional output and a step count witnessing the specified evaluation. |
+| bounded stack output witness | Leanify.Types.TimedStackOutputWitness | An output witness with a natural number bounding the number of steps. |
+| tape program state | Leanify.Types.PostProgramState | A tape program with an optional label, internal state and tape. |
+| expanded control state | Leanify.Types.CompiledPostState | The program together with a configuration whose control includes the internal state. |
+| program store value | Leanify.Types.ProgramStoreValue | A value of the store carried together with its signature. |
+| pair of dependent sections | Leanify.Types.PairedSection | A pair of sections for two indexed families of types. |
+| section over a disjoint union | Leanify.Types.CoproductSection | A section of the combined family on a disjoint union. |
+| marked injection source | Leanify.Types.RangeSourcePoint | An injection equipped with a left inverse whenever the source is inhabited and a point of its source. |
+| marked injection range | Leanify.Types.RangeImagePoint | An injection with a specified left inverse for inhabited source and a point in its range. |
+| parameterized self-embedding | Leanify.Types.MarkedLanguageMap α | a self-embedding with a set of parameters to name and a marked argument |
+| parameterized elementary self-embedding | Leanify.Types.MarkedElementaryMap α | an elementary self-embedding with a set of parameters and an argument |
+| expanded target point | Leanify.Types.NamedCodomainPoint α | a target point in the expansion interpreting each parameter by its image |
+| erased carrier | Leanify.Types.ErasedSmallCarrier | A small type retained in the logic but erased at runtime. |
+| erased carrier point | Leanify.Types.ErasedCarrierPoint | A point of the type recovered from an erased carrier. |
+| local incidence | Leanify.Types.LocalMeetingIndex α | a local finiteness witness and an index for a set meeting its specified neighborhood |
+| marked machine input | Leanify.Types.StackLoadingPoint | An input word together with its multistack machine and a chosen stack index. |
+| support certificate | Leanify.Types.FiniteSupportEvidence α | a dependent family with truncated evidence that a finite multiset contains every nonzero index |
+| rational cauchy class | Leanify.Types.RationalCauchyClass | An equivalence class of Cauchy sequences for the usual absolute value on the rational numbers. |
+| marked transition kernel | Leanify.Types.MarkedEndKernel α | a measure kernel from a measurable space to itself with a specified input point, without normalization |
+| self-homeomorphism | Leanify.Types.HomeomorphSelfData α | a self-homeomorphism together with its inverse |
+| bimeasurable automorphism | Leanify.Types.MeasurableEquivSelfData α | a bimeasurable automorphism together with its inverse |
+| untagged box prepartition | Leanify.Types.PlainBoxPrepartition α | a box with a finite disjoint family of subboxes, with no covering condition |
+| tile footprint | Leanify.Types.TileFootprint | a set of points together with its ambient group action |
+| set of motions | Leanify.Types.PlacementSet | a set of group elements together with its ambient group action |
+| related pair | Leanify.Types.RelatedPairOf α | a binary relation with an ordered pair that belongs to it |
+| finite borel measure on the real line | Leanify.Types.FiniteBorelReal | a finite measure on the Borel sets of the real line |
+| measurable event | Leanify.Types.BundledEvent | a measurable space together with a measurable subset of its underlying set |
+| binary edge coloring | Leanify.Types.BinaryEdgeColoring α | a simple graph with a choice of one of two colors on each actual edge, with no restriction at neighboring edges |
+| partial scheme map | Leanify.Types.DenseOpenMap | a morphism from a specified dense open subscheme of a source scheme to a target scheme |
+| partial scheme isomorphism | Leanify.Types.DenseOpenEquivalence | an isomorphism between specified dense open subschemes of two schemes |
+| bundled scheme morphism | Leanify.Types.DenseOpenArrow | a morphism together with its source and target schemes |
+| covariant grothendieck arrow | Leanify.Types.JFFAzGrothendieckOf α | An arrow in the Grothendieck construction of a covariant category-valued pseudofunctor (Mathlib `CategoryTheory.Pseudofunctor.Grothendieck.Hom`) |
+| contravariant grothendieck arrow | Leanify.Types.JFFAzCoGrothendieckOf α | An arrow in the Grothendieck construction of a contravariant category-valued pseudofunctor (Mathlib `CategoryTheory.Pseudofunctor.CoGrothendieck.Hom`) |
+| site point morphism | Leanify.Types.JFFAzPointOf α | A morphism between two points for the same Grothendieck topology (Mathlib `CategoryTheory.GrothendieckTopology.Point.Hom`) |
+| enriched comparison cell | Leanify.Types.JFFAzEnrichedOf α | A two-cell between parallel arrows of an ordinary category enriched in small categories (Mathlib `CategoryTheory.CatEnrichedOrdinary.Hom`) |
+| composable relation pair | Leanify.Types.JFFAzRelationsOf | Two arrows in the category of relations with a common middle set (Mathlib `CategoryTheory.RelCat.Hom`) |
+| short complex homotopy equivalence | Leanify.Types.JFCCxEquivOf α | A pair of chain maps equipped with homotopies from their composites to the identities (Mathlib `CategoryTheory.ShortComplex.HomotopyEquiv`) |
+| free groupoid arrow | Leanify.Types.JFGAzFreeOf α | An arrow in the quotient of the free groupoid of the underlying quiver by the identity and composition relations (Mathlib `CategoryTheory.FreeGroupoid.homRel`) (Mathlib `CategoryTheory.Quotient.Hom`) |
+| bundled groupoid | Leanify.Types.JFGAzGrpdOf | An object of the category of small groupoids (Mathlib `CategoryTheory.Grpd`) |
+| restricted transfinite decomposition | Leanify.Types.JFSCzRestrictedOf α | A transfinite decomposition with a specified morphism property on every successor step (Mathlib `CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape`) |
+| partial transfinite lift | Leanify.Types.JFSCzStageOf α | A compatible lifting arrow at a specified stage of a well-ordered diagram with a cocone (Mathlib `CategoryTheory.HasLiftingProperty.transfiniteComposition.SqStruct`) |
+| triangulated spectral map | Leanify.Types.JFSPzMapOf α | A morphism between two triangulated spectral objects with a common indexing category (Mathlib `CategoryTheory.Triangulated.SpectralObject.Hom`) |
+| categorical filtration | Leanify.Types.JFFDzFiltrationOf α | A diagram in the category of monomorphisms into a fixed object (Mathlib `CategoryTheory.Filtration`) |
+| graded enriched transformation | Leanify.Types.JFFDzGradedOf α | A transformation between two enriched functors with grade in the monoidal center (Mathlib `CategoryTheory.GradedNatTrans`) |
+| integrally shifted bifunctor | Leanify.Types.JFSTzBifunctorOf α | A bifunctor into the given preadditive category equipped with integral shift comparisons in both variables and their signed commutation rule (Mathlib projection `CategoryTheory.Functor.CommShift₂Int`) |
+| slice arrow | Leanify.Types.JFUAzOverOf α | An arrow of the slice category at a given object (Mathlib `CategoryTheory.Over.Hom`) |
+| coslice arrow | Leanify.Types.JFUAzUnderOf α | An arrow of the coslice category at a given object (Mathlib `CategoryTheory.Under.Hom`) |
+| morphism of structured arrows | Leanify.Types.JFUAzStructuredArrowOf α | A morphism between two structured arrows for a functor with the given target category (Mathlib `CategoryTheory.StructuredArrow.Hom`) |
+| morphism of costructured arrows | Leanify.Types.JFUAzCostructuredArrowOf α | A morphism between two costructured arrows for a functor with the given target category (Mathlib `CategoryTheory.CostructuredArrow.Hom`) |
+| left arrow homotopy | Leanify.Types.JFUAzLeftOf α | A diagonal map witnessing a left homotopy between parallel commutative squares (Mathlib `CategoryTheory.Arrow.Hom`) |
+| right arrow homotopy | Leanify.Types.JFUAzRightOf α | A diagonal map witnessing a right homotopy between parallel commutative squares (Mathlib `CategoryTheory.Arrow.Hom`) |
+| extra degeneracy datum | Leanify.Types.JFSSzExtraOf α | An augmented simplicial object with a specified extra degeneracy (Mathlib `CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy`) |
+| simplicial homotopy datum | Leanify.Types.JFSSzHomotopyOf α | A simplicial homotopy between two given maps of simplicial objects (Mathlib `CategoryTheory.SimplicialObject.Homotopy`) |
+| bundled quiver | Leanify.Types.JFSSzQuivOf | An object of the category of small quivers (Mathlib `CategoryTheory.Quiv`) |
+| bundled reflexive quiver | Leanify.Types.JFSSzReflQuivOf | An object of the category of small reflexive quivers (Mathlib `CategoryTheory.ReflQuiv`) |
+| convolution morphism | Leanify.Types.JFMCzConvOf α | An arrow from a comonoid object to a monoid object with convolution as the multiplication (Mathlib `CategoryTheory.Conv`) |
+| bundled commutative comonoid | Leanify.Types.JFMCzCommOf α | An object equipped with a cocommutative comonoid structure in the given braided category (Mathlib `CategoryTheory.CommComon`) |
+| bundled hopf monoid | Leanify.Types.JFMCzHopfOf α | A bimonoid object with a specified antipode (Mathlib `CategoryTheory.Hopf`) |
+| sieve factorization | Leanify.Types.JFRAzSieveOf α | A factorization of a chosen arrow through a member of a presieve by an arrow in the sieve assigned to that member (Mathlib `CategoryTheory.Sieve.BindStruct`) |
+| zero hypercover refinement | Leanify.Types.JFRAzRefineOf α | A refinement between two zero hypercovers of the same object for the same precoverage (Mathlib `CategoryTheory.Precoverage.ZeroHypercover.Hom`) |
+| orthogonal reflection pair | Leanify.Types.JFRAzOrthogonalOf α | Parallel arrows into the first step of orthogonal reflection agreeing after precomposition with a specified arrow of the selected class (Mathlib projection `CategoryTheory.OrthogonalReflection.D₂`) |
+| strict localization datum | Leanify.Types.JFCHzLocalizationOf α | A functor with the strict localization property for a class of arrows and a fixed target (Mathlib `CategoryTheory.Localization.StrictUniversalPropertyFixedTarget`) |
+| choice of ends | Leanify.Types.JFCHzEndsOf α | A choice of ends for all diagrams of every small shape (Mathlib `CategoryTheory.Limits.ChosenEnds`) |
+| choice of coends | Leanify.Types.JFCHzCoendsOf α | A choice of coends for all diagrams of every small shape (Mathlib `CategoryTheory.Limits.ChosenCoends`) |
+| categorical radical | Leanify.Types.JFCHzRadicalOf α | A preradical in the full subcategory of radicals (Mathlib `CategoryTheory.Abelian.Radical`) |
+| finite row cohomological spectral sequence starting on page two | Leanify.Types.JFSIzFiniteOf α | A cohomological spectral sequence starting on page two and supported on finitely many rows (Mathlib `CategoryTheory.CohomologicalSpectralSequenceFin`) |
+| two row cohomological spectral sequence | Leanify.Types.JFSIzTwoOf α | A cohomological spectral sequence with two rows and a chosen nonnegative first page, as defined in this Mathlib revision (Mathlib projection `CategoryTheory.E₂CohomologicalSpectralSequenceFin`) |
+| subobject invariant | Leanify.Types.JFDMzInvariantOf α | A function on monomorphisms into a fixed object, with values in a given set, invariant under isomorphism over the target |
+| shifted differential module map | Leanify.Types.JFDMzDifferentialOf α | A linear map of differential objects in the category of modules for a chosen shift indexed by an additive monoid with one (Mathlib `CategoryTheory.DifferentialObject.HomSubtype`) |
+| categorical zero object | Leanify.Types.JFZCzVanishOf α | An object whose identity endomorphism is the zero morphism |
+| invertible zero morphism | Leanify.Types.JFZCzInvertibleOf α | The source and target of a zero morphism together with its invertibility |
+| invertible zero endomorphism | Leanify.Types.JFZCzEndoOf α | An object equipped with the fact that its zero endomorphism is invertible |
+| dold-kan component family | Leanify.Types.JFHSzDoldOf α | A map from degree n+1 of a simplicial object and n+1 maps from degree n with a common target (Mathlib `AlgebraicTopology.DoldKan.MorphComponents`) |
+| biproduct-equipped pullback square | Leanify.Types.JFHSzPullbackOf α | A pullback square whose two intermediate objects admit a biproduct (Mathlib `CategoryTheory.Square.IsPullback`) |
+| biproduct-equipped pushout square | Leanify.Types.JFHSzPushoutOf α | A pushout square whose two intermediate objects admit a biproduct (Mathlib `CategoryTheory.Square.IsPushout`) |
+| limiting pullback cone of sets | Leanify.Types.JFHSzSetOf | A cone over two maps of sets together with its limiting structure |
+| morphism of preordered sets | Leanify.Types.JFOArPreordOf | A categorical arrow with its source and target (Mathlib `Preord.Hom`) |
+| morphism of partially ordered sets | Leanify.Types.JFOArPartOrdOf | A categorical arrow with its source and target (Mathlib `PartOrd.Hom`) |
+| morphism of partially ordered sets in the embedding category | Leanify.Types.JFOArPartOrdEmbOf | A categorical arrow with its source and target (Mathlib `PartOrdEmb.Hom`) |
+| morphism of lattices | Leanify.Types.JFOArLatOf | A categorical arrow with its source and target (Mathlib `Lat.Hom`) |
+| morphism of distributive lattices | Leanify.Types.JFOArDistLatOf | A categorical arrow with its source and target (Mathlib `DistLat.Hom`) |
+| morphism of bounded partially ordered sets | Leanify.Types.JFOArBddOrdOf | A categorical arrow with its source and target (Mathlib `BddOrd.Hom`) |
+| morphism of bounded lattices | Leanify.Types.JFOArBddLatOf | A categorical arrow with its source and target (Mathlib `BddLat.Hom`) |
+| morphism of bounded distributive lattices | Leanify.Types.JFOArBddDistLatOf | A categorical arrow with its source and target (Mathlib `BddDistLat.Hom`) |
+| morphism of boolean algebras | Leanify.Types.JFOArBoolAlgOf | A categorical arrow with its source and target (Mathlib `BoolAlg.Hom`) |
+| morphism of heyting algebras | Leanify.Types.JFOArHeytAlgOf | A categorical arrow with its source and target (Mathlib `HeytAlg.Hom`) |
+| morphism of frames | Leanify.Types.JFOArFrmOf | A categorical arrow with its source and target (Mathlib `Frm.Hom`) |
+| morphism of linearly ordered sets | Leanify.Types.JFOArLinOrdOf | A categorical arrow with its source and target (Mathlib `LinOrd.Hom`) |
+| category structure enriched in sets | Leanify.Types.JFCCzEnrichedOf α | A category enriched in sets with object set C |
+| ordinary category structure | Leanify.Types.JFCCzOrdinaryOf α | An ordinary small category with object set C |
+| discrete diagram of sets | Leanify.Types.JFCCzFamilyOf | A family of small sets over a small index set |
+| initial set presentation | Leanify.Types.JFCCzInitialOf | A set and a chosen isomorphism to the initial object in the category of sets |
+| terminal set presentation | Leanify.Types.JFCCzTerminalOf | A set and a chosen isomorphism to the terminal object in the category of sets |
+| terminal classifier presentation | Leanify.Types.JFDCzTruthOf α | A terminal object, a truth arrow out of it and the unique characteristic maps realizing each monomorphism as a pullback |
+| opposite diagram admitting a limit | Leanify.Types.JFDCzDiagramOf α | A diagram in the opposite category indexed by a small category, together with existence of its limit |
+| pair of indexed object tuples | Leanify.Types.JFDCzFamiliesOf | Two families of objects, each indexed by its own small family of categories |
+| lax monoidal right adjoint datum | Leanify.Types.JFDCzAdjunctionOf | An adjunction between monoidal categories together with a lax monoidal structure on the right adjoint |
+| opposite two-cell | Leanify.Types.JFCTzOppositeOf α | A two-cell in the bicategory with the directions of one-cells reversed (Mathlib `Bicategory.Opposite.Hom2`) |
+| pointed set morphism | Leanify.Types.JFCTzPointedOf | An arrow of sets preserving a distinguished point (Mathlib `Pointed.Hom`) |
+| bipointed set morphism | Leanify.Types.JFCTzBipointedOf | An arrow of sets preserving the two ordered distinguished points (Mathlib `Bipointed.Hom`) |
+| bipointed function | Leanify.Types.JFCTzSubtypeOf | An element of the subtype of functions preserving both distinguished points (Mathlib `Bipointed.HomSubtype`) |
+| equivariant function of monoid actions | Leanify.Types.JFCTzActionOf | The subtype of maps of sets commuting with the two actions of a common monoid (Mathlib `Action.HomSubtype`) |
+| finite set skeleton object | Leanify.Types.JFCTzFiniteOf | An object of the standard skeleton of finite sets |
+| cardinal-bounded subset | Leanify.Types.JFCTzBoundOf | A subset whose cardinality is strictly less than the chosen bound (Mathlib `HasCardinalLT.Set`) |
+| infinite-cardinal subset diagram | Leanify.Types.JFCTzCoconeOf | The inclusion diagram of subsets of a given set strictly smaller than the given infinite cardinal |
+| commutative hopf algebra isomorphism | Leanify.Types.JFULzHopfOf α | An isomorphism in the category of commutative Hopf algebras over a given commutative ring |
+| pointed set equivalence | Leanify.Types.JFMOzEquivOf | A bijection preserving the chosen point |
+| discrete continuous action object | Leanify.Types.JFDAzActionOf α | An object in a concrete category over spaces equipped with a continuous monoid action and a discrete underlying topology (Mathlib `DiscreteContAction`) |
+| multiplicative equivalence of groups extended by zero | Leanify.Types.JFDAzEquivOf | A multiplicative bijection between groups with zero |
+| bundled bounded below cochain complex | Leanify.Types.JFLBzComplexOf α | An integer-indexed cochain complex strictly zero below some integer (Mathlib `CochainComplex.Plus`) |
+| object of the bounded below derived category | Leanify.Types.JFLBzDerivedOf α | An object in the bounded below full subcategory of the standard derived category (Mathlib `DerivedCategory.Plus`) |
+| null-homotopy component system | Leanify.Types.JFLBzHomotopyOf α | Two complexes of a common shape and the components in the degrees allowed for a homotopy |
+| relative derivation comparison | Leanify.Types.JFUDzComparisonOf | A universal derivation of a module presheaf and a second derivation over the same map of ring presheaves, with its own target module presheaf |
+| pairwise diagram vertex label | Leanify.Types.JFDLzPairwiseLabelOf | A pairwise diagram vertex label carries one index or an ordered pair of indices along with the indexing shape (Mathlib `CategoryTheory.Pairwise.proxyType`) |
+| pairwise diagram vertex | Leanify.Types.JFDLzPairwiseVertexOf | An object of the indexing category, together with the shape (Mathlib `CategoryTheory.Pairwise`) |
+| multicospan vertex label | Leanify.Types.JFDLzMulticospanLabelOf | A multicospan vertex label carries a left or right vertex index tagged by its side along with the indexing shape (Mathlib `CategoryTheory.Limits.WalkingMulticospan.proxyType`) |
+| multicospan vertex | Leanify.Types.JFDLzMulticospanVertexOf | An object of the indexing category, together with the shape (Mathlib `CategoryTheory.Limits.WalkingMulticospan`) |
+| multispan vertex label | Leanify.Types.JFDLzMultispanLabelOf | A multispan vertex label carries a left or right vertex index tagged by its side along with the indexing shape (Mathlib `CategoryTheory.Limits.WalkingMultispan.proxyType`) |
+| multispan vertex | Leanify.Types.JFDLzMultispanVertexOf | An object of the indexing category, together with the shape (Mathlib `CategoryTheory.Limits.WalkingMultispan`) |
+| composable pair of commutative hopf algebra maps | Leanify.Types.JFHCzPairOf α | Two arrows of commutative Hopf algebras over a given ring, with a common intermediate algebra |
+| tagged symbol string | Leanify.Types.JFSEzStringOf α β | A finite string in the disjoint sum of the terminal and nonterminal alphabets, keeping the tag even if the alphabets coincide (Mathlib `Symbol.proxyType`) |
+| choice of monotone monoid homomorphism | Leanify.Types.OrderedMultiplicativeChoice β α | a bundled monotone monoid homomorphism between the given monoids |
+| choice of monotone additive monoid homomorphism | Leanify.Types.OrderedAdditiveChoice β α | a bundled monotone additive monoid homomorphism between the given monoids |
+| choice of monotone zero preserving monoid homomorphism | Leanify.Types.OrderedZeroChoice β α | a bundled monotone zero preserving monoid homomorphism between the given monoids |
+| choice of star monoid homomorphism | Leanify.Types.StarMonoidChoice β α | a bundled star monoid homomorphism between the given monoids |
+| choice of star monoid isomorphism | Leanify.Types.StarMultiplicativeChoice β α | a bundled star monoid isomorphism between the given monoids |
+| isomorphism of middle groups | Leanify.Types.MiddleGroupIso β α | an isomorphism of the two middle groups, without requiring the diagrams to commute |
+| isomorphism of middle additive groups | Leanify.Types.AddMiddleGroupIso β α | an isomorphism of the two middle groups, without requiring the diagrams to commute |
+| choice of galois insertion | Leanify.Types.GaloisInsertionData β α | a lower and an upper adjoint with Galois insertion data |
+| closed input | Leanify.Types.ClosedInput β α | an element fixed by the closure operator of the adjunction |
+| choice of galois coinsertion | Leanify.Types.GaloisCoinsertionData β α | a lower and an upper adjoint with Galois coinsertion data |
+| open input | Leanify.Types.OpenInput β α | an element fixed by the interior operator of the adjunction |
+| choice of coalgebra automorphism | Leanify.Types.CoalgebraAutomorphismChoice β α | a bijective coalgebra map from the given coalgebra to itself |
+| coxeter system | Leanify.Types.MarkedCoxeterGroup β α | a specified isomorphism of the group with the Coxeter group of this matrix |
+| action block | Leanify.Types.MulPointedBlock β α | a block for the given action containing the specified point |
+| right transversal | Leanify.Types.RightTransversalData α | a set containing a single representative of each right coset of this subgroup |
+| additive action block | Leanify.Types.AddPointedBlock β α | a block for the given action containing the specified point |
+| additive right transversal | Leanify.Types.AddRightTransversalData α | a set containing a single representative of each right coset of this subgroup |
+| transversal difference class | Leanify.Types.DifferenceClassData α | a class of left transversals of an abelian subgroup of finite index, identified when their difference product is one |
+| square integer matrix | Leanify.Types.IntegerSquareMatrix α | a matrix of integers whose rows and columns have the same finite index set |
+| element of the serre lie algebra | Leanify.Types.SerrePoint β α | a member of the quotient of the free Lie algebra over the ring by the Serre relations for the matrix |
+| element of a product of dihedral groups | Leanify.Types.DihedralTuple | a list of rotation moduli together with an element of the corresponding finite direct product |
+| element of a dihedral quandle | Leanify.Types.DihedralQuandlePoint | a modulus n and a residue in the associated dihedral quandle with action 2a minus b |
+| positive tolerance | Leanify.Types.AdmissibleTolerance | a strictly positive real error tolerance |
+| matrix with marked pivots | Leanify.Types.EchelonOutput α | a matrix on the same row and column sets together with one proposed pivot position per row, allowing an absent pivot |
+| isometry between bilinear forms | Leanify.Types.BilinearFormIsometry β α | two bilinear forms on the module and an invertible linear map carrying the first form to the second |
+| rational circle character of the integers | Leanify.Types.IntegerCircleChar | an additive homomorphism from the integers to the rationals modulo the integers |
+| linear recurrence | Leanify.Types.RecurrenceSpecification α | an order together with the ordered family of coefficients over the ring |
+| equivalence of linear representations | Leanify.Types.RepresentationIsoData β α | a linear equivalence intertwining the two actions |
+| submodule of the representation space | Leanify.Types.RepresentationSubmodule β α | a submodule of the underlying space without requiring invariance under the action |
+| simplicial face | Leanify.Types.MarkedFaceData α | a finite vertex subset belonging to the face family |
+| filled cell | Leanify.Types.FilledTableauCell | a position belonging to the Young diagram of the given tableau |
+| word on the coordinates | Leanify.Types.FocusWord α | an assignment of a letter or a blank to each coordinate of the line collection |
+| choice of top-preserving map | Leanify.Types.TopMapChoice β α | a function taking the greatest element to the greatest element without requiring monotonicity |
+| choice of bottom-preserving map | Leanify.Types.BottomMapChoice β α | a function taking the least element to the least element without requiring monotonicity |
+| weight of the adjoint module | Leanify.Types.AdjointWeightData β α | a map on the nilpotent Lie algebra with nontrivial generalized weight space for the adjoint action |
+| element of the carrier | Leanify.Types.GroupZeroPoint | an element of the carrier of this bundled object |
+| ascending sequence in the order | Leanify.Types.OmegaObjectChain | a monotone sequence indexed by the natural numbers in the given omega complete order |
+| element of the opposite additive monoid | Leanify.Types.OppositeSummand α | a value in the opposite copy of the additive monoid in which addition reverses the order of the summands |
+| abelian group element | Leanify.Types.AbelianCarrierElement | an element of the carrier of the given object in the category of abelian groups |
+| element of the power algebra quotient | Leanify.Types.FreeProductPowerClass β α | a class in the power algebra presentation of the free product of the given family of associative algebras |
+| infinite-degree separable algebraic extension | Leanify.Types.InfiniteSeparableExtension α | a field extension that is algebraic, separable and of infinite vector space dimension |
+| algebraic closure embedding | Leanify.Types.AlgebraicEmbedding α | an embedding of this extension into its algebraic closure fixing the base field |
+| system of embedding coordinates | Leanify.Types.EmbeddingCoordinates α | one embedding of the simple extension at each successor step of the basis filtration, indexed by the initial ordinal of the extension degree |
+| element of the serre lie algebra of type a | Leanify.Types.CartanPointA α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| element of the serre lie algebra of type b | Leanify.Types.CartanPointB α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| element of the serre lie algebra of type c | Leanify.Types.CartanPointC α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| element of the serre lie algebra of type d | Leanify.Types.CartanPointD α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| element of the serre lie algebra of type e-six | Leanify.Types.CartanPointE6 α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| element of the serre lie algebra of type e-seven | Leanify.Types.CartanPointE7 α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| element of the serre lie algebra of type e-eight | Leanify.Types.CartanPointE8 α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| element of the serre lie algebra of type f-four | Leanify.Types.CartanPointF4 α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| element of the serre lie algebra of type g-two | Leanify.Types.CartanPointG2 α | a class of Lie polynomials in the Serre presentation for the specified Cartan matrix |
+| root datum | Leanify.Types.IntegralRootDatum α | an integral root pairing indexed by the given set between two finitely generated abelian groups in perfect duality |
+| conjugacy class of splittings | Leanify.Types.SplittingOrbit β α | the class of a splitting under conjugation by elements of the kernel of this extension |
+| additive conjugacy class of splittings | Leanify.Types.AddSplittingOrbit β α | the class of a splitting under conjugation by elements of the kernel of this extension |
+| relation vector | Leanify.Types.FiniteModulePresentationRelation α | an element of the relation submodule of this presentation |
+| defining relation polynomial | Leanify.Types.AlgebraQuotientDatumRelation α | an element of the defining ideal of this presentation |
+| element of the carrier | Leanify.Types.SemimoduleCatElement α | an element of the underlying set of this object |
+| element of the carrier | Leanify.Types.CommAlgCatElement α | an element of the underlying set of this object |
+| element of the carrier | Leanify.Types.CommBialgCatElement α | an element of the underlying set of this object |
+| element of the carrier | Leanify.Types.CommHopfAlgCatElement α | an element of the underlying set of this object |
+| element of the carrier | Leanify.Types.MagmaCatElement | an element of the underlying set of this object |
+| element of the carrier | Leanify.Types.AddMagmaCatElement | an element of the underlying set of this object |
+| element of the carrier | Leanify.Types.SemiRingCatElement | an element of the underlying set of this object |
+| element of the carrier | Leanify.Types.CommSemiRingCatElement | an element of the underlying set of this object |
+| chain homotopy equivalence | Leanify.Types.ChainEquivDatum α | a pair of maps of complexes with two specified homotopies from their composites to the identities |
+| chain homotopy | Leanify.Types.ChainHomotopyDatum α | two maps of complexes together with a chosen homotopy between them |
+| cochain homotopy equivalence | Leanify.Types.CochainEquivDatum α | a pair of maps of complexes with two specified homotopies from their composites to the identities |
+| cochain homotopy | Leanify.Types.CochainHomotopyDatum α | two maps of complexes together with a chosen homotopy between them |
+| arrow in the category of semimodules | Leanify.Types.NamedSemimoduleCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of modules | Leanify.Types.NamedModuleCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of algebras | Leanify.Types.NamedAlgCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative algebras | Leanify.Types.NamedCommAlgCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of coalgebras | Leanify.Types.NamedCoalgCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of bialgebras | Leanify.Types.NamedBialgCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative bialgebras | Leanify.Types.NamedCommBialgCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of hopf algebras | Leanify.Types.NamedHopfAlgCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative hopf algebras | Leanify.Types.NamedCommHopfAlgCatArrow α | the two objects and a morphism between them in the indicated category |
+| arrow in the category of magmas | Leanify.Types.NamedMagmaCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive magmas | Leanify.Types.NamedAddMagmaCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of semigroups | Leanify.Types.NamedSemigrpArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive semigroups | Leanify.Types.NamedAddSemigrpArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of monoids | Leanify.Types.NamedMonCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive monoids | Leanify.Types.NamedAddMonCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative monoids | Leanify.Types.NamedCommMonCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive commutative monoids | Leanify.Types.NamedAddCommMonCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of groups | Leanify.Types.NamedGrpCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of additive groups | Leanify.Types.NamedAddGrpCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative groups | Leanify.Types.NamedCommGrpCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of abelian groups | Leanify.Types.NamedAddCommGrpCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of rings | Leanify.Types.NamedRingCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative rings | Leanify.Types.NamedCommRingCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of semirings | Leanify.Types.NamedSemiRingCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of commutative semirings | Leanify.Types.NamedCommSemiRingCatArrow | the two objects and a morphism between them in the indicated category |
+| arrow in the category of boolean rings | Leanify.Types.NamedBoolRingArrow | the two objects and a morphism between them in the indicated category |
+| saturated submonoid | Leanify.Types.SaturatedMonoidChoice α | a submonoid containing both factors of any product that belongs to it |
+| saturated additive submonoid | Leanify.Types.SaturatedAddMonoidChoice α | a submonoid containing both summands of any sum that belongs to it |
+| additive automorphism | Leanify.Types.AdditiveAutomorphismChoice α | a bijective endomorphism of the given additive monoid |
+| choice of star subalgebra | Leanify.Types.UnitalStarAlgebraChoice β α | a unital subalgebra closed under the involution |
+| homogeneous ideal | Leanify.Types.GradingIdealData α | an ideal closed under taking the homogeneous components of its elements in the given grading |
+| graded ring endomorphism | Leanify.Types.GradingEndoData α | a ring endomorphism preserving each component of the given grading |
+| unit in the quotient | Leanify.Types.QuotientUnitClass α | an invertible class modulo the specified congruence |
+| additive unit in the quotient | Leanify.Types.AddQuotientUnitClass α | an invertible class modulo the specified congruence |
+| coinvariant class of a representation | Leanify.Types.RepresentationCoinvariant β α | a representation together with a vector modulo the span of all differences between vectors and their translates |
+| formal product of natural numbers | Leanify.Types.NaturalProductExpression | a nonempty fully parenthesized product of natural numbers with no evaluation |
+| printed product expression | Leanify.Types.PrintedProductExpressionData | the flat expression obtained by printing all parentheses and the natural numbers in decimal notation |
+| formal sum of natural numbers | Leanify.Types.NaturalSumExpression | a nonempty fully parenthesized sum of natural numbers with no evaluation |
+| printed sum expression | Leanify.Types.PrintedSumExpressionData | the flat expression obtained by printing all parentheses and the natural numbers in decimal notation |
+| operator in the weak operator topology | Leanify.Types.JBWeakOperatorOf | a continuous semilinear map viewed in the weak operator topology, over a specified homomorphism of semirings, with source and target modules on small additive commutative groups equipped with topologies |
+| continuous semilinear operator | Leanify.Types.JBSemiOperatorOf | a homomorphism of semirings, two modules on small additive commutative groups equipped with topologies, and a continuous map semilinear over that homomorphism |
+| continuous alternating map | Leanify.Types.JBContinuousAltOf | a continuous alternating map from an arbitrary family of copies of a module into a module over the same semiring, each module equipped with a topology |
+| continuous multilinear map on equal factors | Leanify.Types.JBContMultiOf | a continuous multilinear map from an arbitrary family of copies of a module to another module over the same semiring, each equipped with a topology |
+| multilinear map on equal factors with specified topologies | Leanify.Types.JBEqualFactorMultiOf | a multilinear map from an arbitrary family of copies of a module to another module over the same semiring, with topologies on both modules |
+| bicontinuous algebra isomorphism | Leanify.Types.JBContAlgebraIsoOf | a bicontinuous algebra equivalence between small semirings with topologies and algebra structures over the same commutative semiring |
+| algebra isomorphism between spaces with specified topologies | Leanify.Types.JBBareAlgebraIsoOf | an algebra equivalence between small semirings with topologies and algebra structures over the same commutative semiring |
+| function of prescribed differentiability supported in a specified compact set | Leanify.Types.JBSupportedDerivativeOf | a map of real normed spaces, a compact subset of its domain and a differentiability order n, finite or infinite, such that the map is C^n and zero outside that subset |
+| function with a specified compact set and regularity index | Leanify.Types.JBFunctionWithCompactOf | a map of real normed spaces with a compact subset of the domain and an extended natural index, without any condition on the map |
+| member of the space of isometric equivalences | Leanify.Types.JBIsometricArrowOf α β | a distance-preserving bijection for the extended distances |
+| member of the space of dilation equivalences | Leanify.Types.JBSimilarityArrowOf α β | a bijection scaling all extended distances by a single positive finite factor |
+| member of the space of uniform equivalences | Leanify.Types.JBUniformArrowOf α β | a bijection uniformly continuous in both directions |
+| member of the space of pseudo-epimorphisms | Leanify.Types.JBLiftingArrowOf α β | a monotone map f such that for every b above f(a) there exists c above a with f(c) = b |
+| member of the space of multiplicative homeomorphisms | Leanify.Types.JBHomeoMulOf α β | a homeomorphism preserving the specified binary multiplication |
+| member of the space of additive homeomorphisms | Leanify.Types.JBHomeoAddOf α β | a homeomorphism preserving the specified binary addition |
+| point of a restricted product relative to a filter | Leanify.Types.JBFamilyRestrictedOf | a small family of types, specified subsets of the factors, a filter on the index type and a tuple belonging to the respective subsets eventually along that filter |
+| tuple in a product with specified subsets and a filter | Leanify.Types.JBFamilyUnrestrictedOf | a small family of types, a subset in each factor, a filter on its index type and a tuple in the product |
+| closed cone over an ordered semiring | Leanify.Types.JBClosedOrderedConeOf | a module over a partially ordered semiring satisfying IsOrderedRing, with a topology on the module and a closed subset containing zero and closed under addition and multiplication by nonnegative scalars |
+| subset with a specified ambient topology | Leanify.Types.JBTopSubsetOf | a small topological space and a subset of its underlying set |
+| sequence in a hilbert space | Leanify.Types.JBHilbertSeqOf | a sequence indexed by the natural numbers in a complete normed inner product space over an RCLike scalar field |
+| local trivialization of a bundle projection | Leanify.Types.JBTrivializationDatumOf | a projection to a topological base with a specified model fiber and a local trivialization in the sense of Bundle.Trivialization, with all three spaces small |
+| local pretrivialization of a bundle projection | Leanify.Types.JBPretrivializationDatumOf | a projection to a topological base with a specified model fiber and a local pretrivialization, without a topology on the total space |
+| open partial homeomorphism over a specified base set | Leanify.Types.JBTrivializationChartOf | a projection and base subset together with an open partial homeomorphism from the total space to the product of base and model fiber, with no compatibility assumed |
+| partial equivalence over a specified base set | Leanify.Types.JBPretrivializationChartOf | a projection and base subset together with a partial equivalence from the total space to the product of base and model fiber, with no compatibility assumed |
+| family of pretrivializations | Leanify.Types.JBAtlasFamilyOf | a family of fibers over a topological base, a topological model fiber and a set of pretrivializations of the total space projection |
+| fiber prebundle | Leanify.Types.JBFiberPreDataOf | a family of small topological spaces over a topological base, a model fiber and fiber prebundle data with compatible pretrivializations covering the base |
+| vector prebundle | Leanify.Types.JBVectorPreDataOf | a family of modules with topologies over a topological base, a nontrivially normed scalar field, a normed model space and vector prebundle data with compatible linear pretrivializations covering the base |
+| point in an overlap of two bundle charts | Leanify.Types.JBFibreOverlapOf | fiber bundle core data, two chart indices and a point of the intersection of their base sets |
+| pair of fiber coordinate maps | Leanify.Types.JBFibreTransitionsOf | a model fiber and two self-maps of that fiber |
+| point of the tangent bundle of a charted space | Leanify.Types.JBTangentBundlePointOf | a charted space with a specified model with corners over a nontrivially normed field, a point and a tangent vector there |
+| base point for a tangent bundle | Leanify.Types.JBChartedBasePointOf | a point of a charted space together with a model with corners over a nontrivially normed field |
+| corner model | Leanify.Types.JBCornerPresentationOf | a model with corners from a topological space to a normed space over a nontrivially normed field |
+| partial equivalence between two types | Leanify.Types.JBModelPartialOf | a partial equivalence between arbitrary small types with its source and target |
+| charted space core | Leanify.Types.JBChartedSeedOf | a topological model space and a system of partial equivalences on a type, with preferred charts covering the type and continuous changes of charts on open domains |
+| family of partial equivalences between two types | Leanify.Types.JBChartSeedAtlasOf | a set of partial equivalences of fixed source and target types |
+| pair of vectors in one fiber of a riemannian vector bundle | Leanify.Types.JBRiemannianVectorsOf | a real vector bundle over a charted space with a model with corners, a Riemannian metric of specified regularity and two vectors in a common fiber |
+| implicit function system on banach spaces | Leanify.Types.JBImplicitGeneralOf | two functions from a common Banach space to two Banach spaces over a nontrivially normed field, with a point and surjective strict derivatives at that point whose kernels are complementary |
+| function with a proposed strict derivative at a point | Leanify.Types.JBStrictJetOf | a map of normed spaces over a nontrivially normed field, a point and a continuous linear map between the spaces |
+| bounded right inverse of a continuous semilinear map | Leanify.Types.JBRightSectionOf | a continuous semilinear map of normed spaces over nontrivially normed fields, a possibly nonlinear right inverse and a specified nonnegative coefficient bounding its norm by that coefficient times the input norm |
+| rank-one decomposition for a schauder basis | Leanify.Types.JBSchauderPiecesOf | nested commuting continuous linear projections of ranks n starting at zero and tending pointwise to the identity on a normed space, and one nonzero vector in the range of each successive difference |
+| sequence of vectors in a normed space | Leanify.Types.JBVectorSeqOf | a natural-number indexed sequence of vectors in a small normed space over a nontrivially normed field |
+| fredholm decomposition of an operator | Leanify.Types.JBFredholmPiecesOf | a continuous linear map between modules with topologies over a nontrivially normed field, Fredholm decompositions of both spaces and a continuous linear equivalence of the essential summands factoring the map |
+| subset with an ambient type | Leanify.Types.JBFredholmPartOf | a small type together with a subset |
+| member of a vector-valued bessel potential space | Leanify.Types.JBGeneralPotentialOf | a real order, an extended exponent from one to infinity, a finite-dimensional real inner product space with its Borel structure and a tempered distribution valued in a complex Banach space whose Bessel potential is represented by a specified Lp class |
+| pair of a tempered distribution and an lebesgue space element | Leanify.Types.JBPotentialPairOf | a tempered distribution and an Lp class over a finite-dimensional real inner product space with Borel structure and values in a complex Banach space with a specified real order and exponent from one to infinity, without requiring the representing equality |
+| test function of prescribed differentiability on an open set | Leanify.Types.JBOpenTestFunctionOf | a function between real normed spaces of specified differentiability order, finite or infinite, with compact support contained in a specified open subset of its domain |
+| candidate test function of specified order | Leanify.Types.JBOpenTestCandidateOf | a map of real normed spaces with an open subset and a differentiability index, without requiring regularity or support conditions |
+| member of a tagged box prepartition | Leanify.Types.JBTaggedMemberOf | a tagged prepartition of a half-open box with one of its member boxes selected |
+| point with a specified ambient box | Leanify.Types.JBAmbientBoxPointOf | a real coordinate tuple and a half-open box in the same space |
+| box-additive map on a specified domain | Leanify.Types.JBBoxAdditiveDataOf | a map of half-open boxes to an additive commutative monoid, additive on partitions of every box in the specified domain of subboxes or all boxes |
+| function of boxes on a specified domain | Leanify.Types.JBBoxValuesOf | a map of half-open boxes to an additive commutative monoid with additivity domain specified by a bounding box or no bound |
+| pair of possibly empty boxes | Leanify.Types.JBPossiblyEmptyBoxesOf | two half-open boxes over one coordinate type, each of which can also be the empty box |
+| bicontinuous semilinear equivalence | Leanify.Types.JBBicontSemiOf | a semilinear equivalence of modules with topologies over a pair of mutually inverse semiring homomorphisms, continuous in both directions |
+| semilinear equivalence of spaces with topologies | Leanify.Types.JBTopologicalSemiOf | a semilinear equivalence of modules equipped with topologies over a pair of mutually inverse semiring homomorphisms |
+| isometric semilinear equivalence | Leanify.Types.JBIsometricSemiOf | a norm-preserving semilinear equivalence of modules with seminormed additive groups, over mutually inverse semiring homomorphisms |
+| semilinear equivalence of seminormed modules | Leanify.Types.JBNormedSemiOf | a semilinear equivalence of modules with seminormed additive groups, over mutually inverse semiring homomorphisms |
+| affine isometric equivalence | Leanify.Types.JBAffineIsometryDataOf | a distance-preserving affine equivalence between normed additive torsors over seminormed spaces over a common normed field |
+| affine equivalence of normed torsors | Leanify.Types.JBAffineNormedEquivOf | an affine equivalence between normed additive torsors over seminormed spaces over a common normed field |
+| delone configuration | Leanify.Types.JBDeloneConfigurationOf α | a subset with specified positive packing and covering radii, with strict separation of distinct points by the first and coverage by closed balls of the second |
+| doubly marked isometric realization | Leanify.Types.JBMarkedRealizationOf α | an isometric embedding of the given space in a metric space and an ordered pair of points of the given space |
+| family of subsets with a specified ground set | Leanify.Types.JBSetCollectionOf | a small ground set and a set of subsets of it |
+| inverse sequence of finite sets | Leanify.Types.JBFinitaryTowerOf | a functor from the opposite of the natural numbers to the category of small finite sets |
+| profinite cone over an inverse sequence of finite sets | Leanify.Types.JBProfiniteConeOf | a cone in profinite spaces over an inverse sequence of finite discrete spaces |
+| continuous map between specified topological spaces | Leanify.Types.JBContinuousPairOf | a pair of small topological spaces and a continuous map from the first to the second |
+| section subject to a prelocal predicate | Leanify.Types.JBPrelocalSectionOf | a dependent function on an open set and a fixed predicate preserved under restriction, without requiring the predicate to hold |
+| restriction problem for a prelocal predicate | Leanify.Types.JBPrelocalTestOf | a dependent function on an open set, a prelocal predicate and an inclusion of a smaller open set |
+| cocone of sets under a diagram of topological spaces | Leanify.Types.JBTopSetCoconeOf | a small diagram of topological spaces and a cocone on the underlying sets |
+| partial shrinking of a cover subject to a condition | Leanify.Types.JBRefinementDatumOf | a family of sets, a subset to cover, a condition on sets and a partial refinement covering the subset by open sets, with the closures of refined members contained in the original sets, the condition holding on these members and the others unchanged |
+| subfamily with a prescribed condition | Leanify.Types.JBRefinementMembersOf | an indexed family of subsets with a distinguished set of indices and a predicate on the subsets |
+| point in the étale space of a presheaf | Leanify.Types.JBEtalePointOf | a presheaf on a small topological space with values in a concrete category admitting small colimits, and a point of its étale space |
+| germ of a presheaf at a specified point | Leanify.Types.JBPresheafGermOf | an element of the stalk at a given point, retaining the presheaf and the base point |
+| distinguished block of an ordered chain partition | Leanify.Types.JBMarkedChainBlockOf | a finite chain partitioned into nonempty blocks ordered by increasing maximum, together with a selected block |
+| map between standard finite chains | Leanify.Types.JBFiniteChainMapOf | a function between two finite chains of natural numbers starting at zero |
+| subcomplex of a relative cw complex | Leanify.Types.JBCWSubcomplexDataOf | a topological space with a specified relative CW structure on a subset and a subcomplex given by a closed subset and selected cells |
+| homology pretheory in a specified degree | Leanify.Types.JBPretheoryDegreeOf | a homology pretheory on topological pairs with a target category with zero morphisms, a complex shape and a selected degree |
+| natural transformation of functors on topological spaces | Leanify.Types.JBComparisonTheoryOf | two functors from small topological spaces into one target category and a natural transformation between them |
+| categorical left homotopy | Leanify.Types.JBLeftHomotopyDataOf | a small category, two parallel arrows, a precylinder and a map from the precylinder object to the common target satisfying the endpoint equations |
+| candidate left homotopy arrow | Leanify.Types.JBLeftHomotopyMapOf | a small category, two parallel arrows, a precylinder and a map from the precylinder object to the common target, with no endpoint condition |
+| precylinder in a small category | Leanify.Types.JBPrecylinderDataOf | an object A, an object I with two maps from A and a common retraction |
+| categorical right homotopy | Leanify.Types.JBRightHomotopyDataOf | a small category, two parallel arrows, a prepath object and a map from the common source to the prepath object satisfying the endpoint equations |
+| candidate right homotopy arrow | Leanify.Types.JBRightHomotopyMapOf | a small category, two parallel arrows, a prepath object and a map from the common source to the prepath object, with no endpoint condition |
+| prepath object in a small category | Leanify.Types.JBPrepathDataOf | an object A, an object P with two maps to A and a common section |
+| degree in a specified indexing type | Leanify.Types.JBReedyDegreeOf | an indexing type and an element of that type |
+| nonterminal stage of a relative cell complex | Leanify.Types.JBAttachmentStageOf α | a relative cell complex together with a chosen stage that is not maximal |
+| simplicial set pair | Leanify.Types.JBSimplicialPairOf | a monomorphism of simplicial sets |
+| simplicial arrow | Leanify.Types.JBSimplicialArrowOf | a simplicial map with its source and target |
+| nondegenerate simplex representative | Leanify.Types.JBNDSimplexOf | a simplicial set and a simplex certified to be nondegenerate |
+| paired simplex of the first kind | Leanify.Types.JBFirstKindOf | a pairing on a simplicial subset and a simplex in its first class |
+| paired simplex of the second kind | Leanify.Types.JBSecondKindOf | a pairing on a simplicial subset and a simplex in its second class |
+| ranked simplex of the second kind | Leanify.Types.JBRankedSimplexOf | a pairing equipped with a natural number rank function and a simplex of its second class |
+| weakly ranked core index | Leanify.Types.JBWeakRankedIndexOf | an index of a pairing core equipped with a natural number weak rank function |
+| one-simplex in a two-truncation | Leanify.Types.JBTruncOneOf | a two-truncated simplicial set and a simplex of dimension one |
+| two-simplex in a two-truncation | Leanify.Types.JBTruncTwoOf | a two-truncated simplicial set and a simplex of dimension two |
+| path step in a one-truncation | Leanify.Types.JBOneStepOf | a one-truncated simplicial set, a finite path in it and an index of an arrow in the path |
+| edge in a one-truncation | Leanify.Types.JBOneArrowOf | a one-truncated simplicial set and a simplex of dimension one |
+| vertex in a one-truncation | Leanify.Types.JBOneTruncVertexOf | a one-truncated simplicial set and a simplex of dimension zero |
+| strict segal path | Leanify.Types.JBSegalPathOf | a simplicial set equipped with a strict Segal structure and a finite path |
+| strict segal simplex | Leanify.Types.JBSegalSimplexOf | a simplicial set equipped with a strict Segal structure and a simplex |
+| admissible truncated segal path | Leanify.Types.JBShortSegalPathOf | a positive truncation equipped with a strict Segal structure and a path of length at most its truncation degree |
+| truncated segal simplex | Leanify.Types.JBShortSegalSimplexOf | a positive truncation equipped with a strict Segal structure and a simplex of dimension at most its truncation degree |
+| segal concatenation datum | Leanify.Types.JBSegalJoinOf | a simplicial set with a strict Segal core in a specified degree, an edge and a simplex in that degree whose initial vertex equals the target of the edge |
+| simplicial cylinder map | Leanify.Types.JBSimpCylinderMapOf | an arrow from the product of a simplicial set and the standard one-simplex to a simplicial set |
+| union product simplex of the first kind | Leanify.Types.JBUnionFirstOf | a type one simplex in the standard pairing of the union product of a horn missing a nonfinal face and a simplex boundary, with the dimension and index prescribed by the pairing |
+| hilbert structure | Leanify.Types.JBRealHilbertCertOf α | the witness of the complete real inner product structure of this Hilbert space |
+| profinite tower cone | Leanify.Types.JBLightConeOf | a cone in profinite spaces over an inverse sequence of finite sets |
+| comparison cone for a light diagram | Leanify.Types.JBLightCandidateOf | a light profinite diagram together with a cone over its underlying inverse sequence |
+| possibly empty box | Leanify.Types.JBExtendedBoxOf α | a product of real intervals open on the left and closed on the right, or the empty box |
+| augmented simplex index code | Leanify.Types.JBAugCodeOf | the canonical finite sum encoding of a vertex index or the extra circumcenter index |
+| element of the lattice of open subsets | Leanify.Types.JBOOpenOf α | an open subset regarded as an element of the lattice of opens |
+| element of the subgroup lattice | Leanify.Types.JBOGroupOf α | a subgroup regarded as an element of the subgroup lattice |
+| element of the additive subgroup lattice | Leanify.Types.JBOAddGroupOf α | an additive subgroup in the lattice of additive subgroups |
+| ordered affine triangle | Leanify.Types.JBAffineTriangleOf α | three ordered affinely independent points in a real normed vector space |
+| real ray vector | Leanify.Types.JBRealRayVectorOf α | a nonzero vector representing a ray over the real numbers |
+| constant value along a filter | Leanify.Types.JBDependsValueOf α | a filter on this set, a value space and an element of that space |
+| section along a filter | Leanify.Types.JBDependsSectionOf α | a filter on this set, a family of types and a section defined on the whole set |
+| submodule rank recursion datum | Leanify.Types.JBRankStepOf | a free module over a domain with basis, target submodule and type family on submodules, with a construction at each submodule from values at submodules admitting an independent extension inside it |
+| finite basis rank recursion | Leanify.Types.JBRankFiniteOf | submodule rank recursion data with a finite basis over a domain satisfying the strong rank condition |
+| bounded rank recursion | Leanify.Types.JBRankBoundOf | submodule rank recursion data with a bound on lengths of independent families in the target submodule |
+| submodule recursion value | Leanify.Types.JBRankResultOf | submodule rank recursion data with a value of the specified type at the target submodule |
+| hahn module element | Leanify.Types.JBHahnElementOf | a Hahn series viewed in the Hahn module with its specified scalar action |
+| hahn series for a scalar action | Leanify.Types.JBHahnSeriesOf | a Hahn series over a partially ordered exponent type with a zero and a specified scalar action on its coefficients |
+| finite galois intermediate field | Leanify.Types.JBGaloisPartOf α | a base field and its algebra structure on the ambient field, with an intermediate field finite and Galois over the base |
+| conjugate root class | Leanify.Types.JBConjugateClassOf α | a base field and its algebra structure on the ambient field, with an equivalence class for equality of minimal polynomials over the base |
+| orbit class | Leanify.Types.JBOrbitClassOf α | a group, an action on the ambient set and an element of the corresponding orbit quotient |
+| cyclotomic ring element | Leanify.Types.JBCycloRingEltOf | a natural exponent, commutative base ring and field over that ring, together with an element of the subalgebra generated by all solutions of the power equation with this exponent and right side one |
+| ambient cyclotomic field element | Leanify.Types.JBCycloImageEltOf | a natural exponent, commutative base ring, field over that ring and an element of its corresponding cyclotomic field |
+| reduced polynomial over a finite field | Leanify.Types.JBReducedPolyOf | a finite field, finite variable set and polynomial of individual degrees strictly below the field size |
+| function on a finite field power | Leanify.Types.JBFiniteFunctionOf | a finite field, finite coordinate set and function from this power to the field |
+| marked universal lifting datum | Leanify.Types.JBFreeLiftOf α | an indexed family in the group with a distinguished index, and equivalences from functions on the indices to homomorphisms into every group extending those functions |
+| marked additive lifting datum | Leanify.Types.JBFreeAddLiftOf α | an indexed family in the additive group with a distinguished index, and equivalences from functions on the indices to additive homomorphisms into every additive group extending those functions |
+| ordered pair of simplices | Leanify.Types.JBSimplexPairOf | a simplicial set with two specified simplices in any dimensions |
+| scheme gluing index | Leanify.Types.SchemePatchIndex | a gluing datum of schemes and a choice of one of its pieces |
+| affine chart embedding | Leanify.Types.AffineChartEmbedding | an affine atlas with a marked chart and its specified morphism into the scheme |
+| scheme subset | Leanify.Types.SchemeSubsetData | a scheme and a subset of its underlying space |
+| affine target condition | Leanify.Types.AffineTargetCondition | a property of morphisms from arbitrary schemes to affine schemes |
+| comparison patch | Leanify.Types.LiftComparisonPatch | a comparison of lifts together with an index of the pulled back affine cover |
+| patch endomorphism system | Leanify.Types.LocalColimitMaps | a colimit gluing datum with one endomorphism of each local cocone point |
+| pointed affine atlas | Leanify.Types.PointedAtlas | an affine atlas of a scheme with a point of the scheme |
+| marked ringed space | Leanify.Types.MarkedRingedSpace | a space with a sheaf of commutative rings and a point |
+| marked presheafed space | Leanify.Types.MarkedPresheafSpace | a space with a presheaf of commutative rings and a point |
+| presheafed space gluing index | Leanify.Types.PresheafPatchIndex | a gluing datum with one distinguished piece |
+| ringed space gluing index | Leanify.Types.RingedPatchIndex | a gluing datum with one distinguished piece |
+| locally ringed space gluing index | Leanify.Types.LocalPatchIndex | a gluing datum with one distinguished piece |
+| arrow of commutative rings | Leanify.Types.SectionRingArrow | a morphism in the category of commutative rings together with its source and target |
+| rational closed ball | Leanify.Types.RationalBallSpec | a closed ball on the real line specified by a rational center and a nonnegative rational radius |
+| pointed transition system | Leanify.Types.MarkedTransitionSystem α | a starting state and a set of successors for each state |
+| prime weighting | Leanify.Types.RealPrimeWeight | a real number assigned to each prime |
+| prime power weighting | Leanify.Types.RealPowerWeight | a real number assigned to each positive power of a prime |
+| preorder comparison | Leanify.Types.WeakComparisonRule α | comparison rules for a Preorder with two specified elements |
+| partial order comparison | Leanify.Types.PartialComparisonRule α | comparison rules for a PartialOrder with two specified elements |
+| linear order comparison | Leanify.Types.TotalComparisonRule α | comparison rules for a LinearOrder with two specified elements |
+| enumerated finite set | Leanify.Types.FiniteEnumerationData | a finite type with a specified enumeration |
+| set with a distinguished element | Leanify.Types.PointedCarrierData | a type with one specified element |
+| admissible galois insertion input | Leanify.Types.InsertionChoiceInput | a Galois insertion with an element satisfying the reverse unit inequality |
+| admissible galois coinsertion input | Leanify.Types.CoinsertionChoiceInput | a Galois coinsertion with an element satisfying the reverse counit inequality |
+| inhabited carrier | Leanify.Types.InhabitedCarrierData | a type whose inhabitants are known to exist |
+| finiteness alternative | Leanify.Types.CardinalityDichotomy | a finite enumeration or a proof that the carrier is infinite |
+| singleton alternative | Leanify.Types.SingletonDichotomy | either two distinct elements exist or the unique element is supplied |
+| partially ordered carrier | Leanify.Types.OrderedCarrierForBounds | a type with a partial order |
+| extended order point | Leanify.Types.AdjoinedOrderPoint | a point after adjoining a new bottom and a new top |
+| listed finite set | Leanify.Types.FintypeCarrierData | a finite type with its exhaustive finite set of elements |
+| carrier admitting an enumeration | Leanify.Types.EnumerationExistenceData | a type with evidence of a bijection to a finite ordinal, without selecting a particular ordering |
+| local plot test | Leanify.Types.OpenPlotTest | a system of plots, an open Euclidean domain and a map into its underlying set |
+| diffeological subset | Leanify.Types.DiffeologicalSubset | a system of plots and a subset of its underlying set |
+| marked smooth partition of unity | Leanify.Types.SmoothWeightSample | a smooth partition on a smooth manifold with a specified index and evaluation point |
+| marked singular manifold | Leanify.Types.SingularChartPoint | a singular smooth manifold with a distinguished point of the source manifold |
+| coordinate change test | Leanify.Types.GroupoidCoordinateChange | a structure groupoid and an open partial homeomorphism of its model space |
+| diffeomorphism test | Leanify.Types.SmoothPairSample | a smooth diffeomorphism together with a source point and a target point |
+| sampled integer recurrence | Leanify.Types.IntegerHistorySample | real initial values below an integer threshold, a rule using earlier values at every later index and a sampling index |
+| ascending stage | Leanify.Types.SuccStageSample | a marked point of a well-founded SuccOrder |
+| descending stage | Leanify.Types.PredStageSample | a marked point of a well-founded PredOrder |
+| empty carrier | Leanify.Types.EmptyCarrierWitness | a type with no elements |
+| local presentation generator | Leanify.Types.LocalPresentationGenerator | an open in a system of presentations and an index for a generator there |
+| indexed local sheaf generator | Leanify.Types.MarkedSheafGenerator | a local generating family with a chosen open and an index in that family |
+| local presentation relation | Leanify.Types.LocalPresentationRelation | an open in a system of presentations and an index for a relation there |
+| balanced multiset pair | Leanify.Types.BalancedMultisets α | two multisets of the same cardinality, counting repetitions |
+| logical transport problem | Leanify.Types.LogicalTransport | a family indexed by propositions, two equivalent indices and an element at the first index |
+| marked proposition fiber | Leanify.Types.PropositionFiberPoint | a family of types over propositions and an element in one fiber |
+| double negation rule | Leanify.Types.DoubleNegationRule | a nonempty type and a function producing an element from a refutation of emptiness |
+| weakly regular quotient tower | Leanify.Types.WeakRegularTower | a module over a commutative ring with a weakly regular sequence |
+| regular quotient tower | Leanify.Types.RegularTower | a module over a commutative ring with a regular sequence |
+| unsigned decimal measurement | Leanify.Types.ExactDecimalSample | a nonnegative integer coefficient and a signed base-ten exponent, with true denoting a negative exponent |
+| exact nonnegative magnitude | Leanify.Types.NonnegativeRationalSample | a nonnegative rational value without a chosen decimal representation |
+| lazy list | Leanify.Types.PureLazyList α | a lazy list with pure evaluation |
+| semiring endomorphism | Leanify.Types.ChosenSelfHom α | a unital semiring homomorphism to the same semiring |
+| compatible self action | Leanify.Types.TowerSelfAction α | a module action satisfying the scalar tower law for right multiplication |
+| tape symbol code | Leanify.Types.TapeSymbolCode | a sum of unit types with one summand per standard tape symbol |
+| pointed predicate equivalence | Leanify.Types.PredicateTransport α | two predicates on the same set, a witness for the first, and a pointwise equivalence |
+| short complex isomorphism | Leanify.Types.JFScAIsoOf α | An isomorphism of short complexes together with its source and target |
+| quasi-isomorphism | Leanify.Types.ArrowsOf Leanify.Types.JEShortComplexOf α | A morphism of short complexes inducing an isomorphism on homology (Mathlib `CategoryTheory.ShortComplex.QuasiIso`) |
+| dual short complex | Leanify.Types.JFScCDualOf α | A short complex in the opposite category |
+| diagram of short complexes | Leanify.Types.JFScDDiagramOf α | A functor into short complexes together with its small indexing category |
+| short complex of diagrams | Leanify.Types.JFScDRowOf α | A short complex in a functor category with the small indexing category specified |
+| natural comparison of short complex images | Leanify.Types.JFScDCompareOf α | A complex and a natural comparison between two functors preserving zero morphisms |
+| natural isomorphism of short complex images | Leanify.Types.JFScDIsoOf α | A complex and a natural isomorphism between two functors preserving zero morphisms |
+| contravariant diagram | Leanify.Types.JFFVaContraOf α | a small category J and a functor from its opposite into C |
+| diagram in the opposite | Leanify.Types.JFFVaDualOf α | a small category J and a functor from J into the opposite of C |
+| diagram | Leanify.Types.JFFVaCovOf α | a small category J and a functor from J into C |
+| contravariant diagram in the opposite | Leanify.Types.JFFVaTwiceOf α | a small category J and a functor from its opposite into the opposite of C |
+| curried bifunctor | Leanify.Types.JFFBCBiOf α | small source categories and a functor from A into the functor category from B to C |
+| product diagram | Leanify.Types.JFFBCProdOf α | small source categories and a functor from the product A × B into C |
+| curried trifunctor | Leanify.Types.JFFBCTriOf α | small source categories and a functor of three successive arguments in A, B and D taking values in C |
+| pointed functor chain | Leanify.Types.JFFWHChainOf α | three composable functors to C and an object of the first source |
+| pointed bifunctor restriction | Leanify.Types.JFFWHRestrictionOf α | two functors out of the same source, a bifunctor to C on their targets and a source object |
+| base change cospan | Leanify.Types.JFSLPCospanOf α | A cospan with a chosen pullback functor right adjoint to postcomposition along its second leg (Mathlib `CategoryTheory.ChosenPullbacksAlong`) |
+| subgroup of the galois group | Leanify.Types.ExtensionAutomorphismSubgroup β α | a subgroup of the automorphisms of the extension fixing its base field |
+| endomorphism of the left regular action | Leanify.Types.LeftRegularActionEnd α | a self map of this monoid commuting with all left translations |
+| endomorphism of the right regular action | Leanify.Types.RightRegularActionEnd α | a self map of this monoid commuting with all right translations |
+| endomorphism of the left regular additive action | Leanify.Types.LeftAddRegularActionEnd α | a self map of this additive monoid commuting with all left translations |
+| endomorphism of the right regular additive action | Leanify.Types.RightAddRegularActionEnd α | a self map of this additive monoid commuting with all right translations |
+| equivariant monoid automorphism | Leanify.Types.EquivariantMonoidAutomorphism β α | a bijective endomorphism commuting with the given action |
+| equivariant ring automorphism | Leanify.Types.EquivariantRingAutomorphism β α | a bijective endomorphism commuting with the given action |
+| equivariant module automorphism | Leanify.Types.EquivariantModuleAutomorphism β α | a bijective endomorphism commuting with the given action |
+| equivariant self map | Leanify.Types.MulEquivariantSelf β α | a self map commuting with the action |
+| equivariant map into the square | Leanify.Types.MulEquivariantIntoSquare β α | a map from the given set into its square with the diagonal action commuting with the actions |
+| equivariant self map of the square | Leanify.Types.MulEquivariantSquareEnd β α | a self map of the square commuting with the diagonal action |
+| translation equivariant self map | Leanify.Types.AddEquivariantSelf β α | a self map commuting with the action |
+| translation equivariant map into the square | Leanify.Types.AddEquivariantIntoSquare β α | a map from the given set into its square with the diagonal action commuting with the actions |
+| translation equivariant self map of the square | Leanify.Types.AddEquivariantSquareEnd β α | a self map of the square commuting with the diagonal action |
+| quotient by a monic polynomial | Leanify.Types.MonicPolynomialResidue α | a polynomial quotient with a specified monic defining polynomial |
+| residue class | Leanify.Types.MonicResidueClass α | an element of the polynomial quotient with this specified monic modulus |
+| quotient by a nonzero polynomial | Leanify.Types.NonzeroPolynomialResidue α | a polynomial quotient with a specified nonzero defining polynomial |
+| choice of lie module | Leanify.Types.LieRepresentationObject β α | a module over this commutative ring equipped with a linear action of the given Lie algebra |
+| module vector | Leanify.Types.LieRepresentationVector β α | an element of the underlying module |
+| action tensor | Leanify.Types.LieRepresentationTensor β α | an element of the tensor product of the Lie algebra and this module over the base ring |
+| lie submodule | Leanify.Types.LieRepresentationPart β α | a submodule stable under the action of this Lie algebra |
+| even block matrix | Leanify.Types.EvenBlockMatrix α | a square matrix indexed by two equal blocks, with the common block size included |
+| odd block matrix | Leanify.Types.OddBlockMatrix α | a square matrix indexed by one singleton and two equal blocks, with the common block size included |
+| measure on the natural numbers | Leanify.Types.JBNatLawMeasureOf | a measure on the natural numbers with all subsets measurable |
+| borel measure on the real line | Leanify.Types.JBRealLawMeasureOf | a measure on the Borel sets of the real line |
+| binomial parameter pair | Leanify.Types.JBBinomialParametersOf | a natural trial count and a success probability in the closed unit interval |
+| positive success probability | Leanify.Types.JBSuccessProbabilityOf | a real number strictly above zero and at most one |
+| poisson rate | Leanify.Types.JBPoissonRateOf | a nonnegative real number |
+| positive parameter pair | Leanify.Types.JBPositiveParametersOf | an ordered pair of strictly positive real numbers |
+| cauchy parameter pair | Leanify.Types.JBCauchyParametersOf | a real location and strictly positive scale |
+| bernoulli parameter triple | Leanify.Types.JBBernoulliParametersOf α | two outcomes in this space and a probability in the closed unit interval assigned to the first outcome |
+| transition kernel | Leanify.Types.JBKernelArrowOf | a source and a target measurable space with a measure kernel from the source to the target |
+| joint transition kernel | Leanify.Types.JBJointKernelOf | a kernel with values in measures on the product of two specified measurable spaces |
+| composable pair of markov kernels | Leanify.Types.JBMarkovChainPairOf | two Markov kernels with the target of the first equal to the source of the second |
+| conditional pair of markov kernels | Leanify.Types.JBMarkovConditionalOf | a Markov kernel followed by a Markov kernel taking both the original input and the first output |
+| common-source pair of markov kernels | Leanify.Types.JBMarkovCommonOf | two Markov kernels on the same source space |
+| ordered pair of markov kernels | Leanify.Types.JBMarkovParallelOf | two Markov kernels with arbitrary measurable sources and targets |
+| kernel on a pointed product | Leanify.Types.JBKernelSectionOf | a kernel whose source is a product of two measurable spaces, with a chosen point in each |
+| kernel extension datum | Leanify.Types.JBAugmentedKernelOf | a transition kernel and a specified extra measurable space |
+| kernel relabelling | Leanify.Types.JBKernelRelabelOf | a transition kernel and a measurable equivalence from its target to another measurable space |
+| measure on a specified space | Leanify.Types.JBSpaceMeasureOf | a measurable space and a measure on it |
+| joint measure | Leanify.Types.JBBivariateLawOf | two measurable spaces and a measure on their product |
+| measure on a space of measures | Leanify.Types.JBNestedMeasureOf | a measurable space and a measure on the space of measures over it |
+| probability and kernel pair | Leanify.Types.JBMeasureAndKernelOf | a probability measure and a Markov kernel from its space to another measurable space |
+| enumerated system of probability measures | Leanify.Types.JBProbabilityFamilyOf | an encodable finite index type with a probability measure on each of an indexed family of measurable spaces |
+| bernoulli subset parameter pair | Leanify.Types.JBSubsetParametersOf | a specified subset of an ambient set and an inclusion probability in the closed unit interval |
+| random subset experiment | Leanify.Types.JBSubsetExperimentOf | a countable index set, a measure space, a set-valued map, a specified subset and an inclusion probability in the closed unit interval |
+| multivariate gaussian parameter pair | Leanify.Types.JBGaussianParametersOf | a mean vector and positive semidefinite covariance matrix over a specified finite coordinate type |
+| real schwartz function on the line | Leanify.Types.JBRealSchwartzOf | a smooth real-valued function on the real line with rapid decay of every derivative including order zero |
+| dual-valued schwartz function on the line | Leanify.Types.JBDualSchwartzOf | a Schwartz function on the real line with values in its continuous real dual |
+| bounded continuous real function on the line | Leanify.Types.JBBoundedRealLineOf | a bounded continuous function from the real line to itself |
+| continuous real function vanishing at infinity on the line | Leanify.Types.JBVanishingRealLineOf | a continuous real-valued function on the real line vanishing at infinity |
+| complex schwartz function on the line | Leanify.Types.JBComplexSchwartzOf | a smooth complex-valued function on the real line with rapid decay of every derivative including order zero |
+| ordered pair of complex schwartz functions on the line | Leanify.Types.JBSchwartzFactorsOf | two complex Schwartz functions on the real line, with the first used as symbol in a multiplier |
+| schwartz space endomorphism | Leanify.Types.JBSchwartzEndOf | a complex-linear endomorphism of complex Schwartz functions on the real line |
+| schwartz space endomorphism continuous in the schwartz topology | Leanify.Types.JBSchwartzContinuousEndOf | a continuous complex-linear endomorphism of complex Schwartz functions on the real line |
+| complex tempered distribution on the line | Leanify.Types.JBRealLineDistributionOf | a continuous complex-linear functional on complex Schwartz functions on the real line |
+| square integrable complex function class on the line | Leanify.Types.JBRealLineLTwoOf | a Lebesgue almost everywhere equivalence class of square-integrable complex functions on the real line |
+| complex test function on the line | Leanify.Types.JBRealLineTestOf | a smooth compactly supported complex-valued function on the real line |
+| indexed vector space basis | Leanify.Types.JBBasisSpaceOf α | a vector space over the field with an index type and a basis |
+| finite ordered basis | Leanify.Types.JBOrderedBasisSpaceOf α | a vector space and a basis indexed in order by the first n natural numbers |
+| spanning configuration | Leanify.Types.JBSpanningSetOf α | a vector space over the field with a spanning set |
+| independent configuration | Leanify.Types.JBIndependentSetOf α | a vector space over the field with a linearly independent set |
+| basis extension problem | Leanify.Types.JBBasisSandwichOf α | a linearly independent set inside a spanning set of a vector space |
+| finite-dimensional space | Leanify.Types.JBFiniteSpaceOf α | a finite-dimensional vector space over this field |
+| space of specified finite dimension | Leanify.Types.JBRankedSpaceOf α | a finite-dimensional vector space and a natural number equal to its dimension |
+| vector line | Leanify.Types.JBLineSpaceOf α | a one-dimensional vector space over this field |
+| complete subspace flag | Leanify.Types.JBBasisFlagOf α | a vector space and a maximal chain of subspaces |
+| pair of indexed bases | Leanify.Types.JBBasisPairOf α | two vector spaces over the same field equipped with indexed bases |
+| matrix basis datum | Leanify.Types.JBMatrixShapeOf α | a vector space basis with natural numbers of rows and columns |
+| exterior power datum | Leanify.Types.JBExteriorDegreeOf α | a finite ordered basis and a natural exterior degree |
+| ordered orthonormal basis | Leanify.Types.JBOrderedOrthoOf α | a finite orthonormal basis indexed in order by the first natural numbers |
+| finite ordered hilbert basis | Leanify.Types.JBOrderedHilbertOf α | a Hilbert basis indexed by an initial segment of the natural numbers |
+| indexed hilbert basis | Leanify.Types.JBGeneralHilbertOf α | an index type and a Hilbert basis with these indices |
+| spanning orthonormal list | Leanify.Types.JBOrthoSpanOf α | an orthonormal list with full linear span |
+| total orthonormal list | Leanify.Types.JBOrthoTotalOf α | an orthonormal list whose span has zero orthogonal complement |
+| orthonormal system of dense span | Leanify.Types.JBOrthoDenseOf α | an indexed orthonormal system with dense linear span |
+| total orthonormal system | Leanify.Types.JBOrthoCompleteOf α | an indexed orthonormal system with zero orthogonal complement |
+| constant family entry | Leanify.Types.ConstantIndexSource | a tagged element of a constant family of sets |
+| ordinary product entry | Leanify.Types.ConstantIndexTarget | a point of the product of the index and value sets |
+| jointly indexed triple | Leanify.Types.NestedIndexSource | a value indexed by a dependent pair |
+| successively indexed triple | Leanify.Types.NestedIndexTarget | a pair of an index and an indexed entry in the corresponding fibre |
+| product indexed entry | Leanify.Types.IndependentIndexSource | a value indexed by an ordered pair |
+| doubly indexed entry | Leanify.Types.IndependentIndexTarget | a tagged row with a tagged column entry |
+| parametrized tagged entry | Leanify.Types.DistributeIndexSource | a tagged entry together with an extra parameter |
+| tagged product entry | Leanify.Types.DistributeIndexTarget | a tagged pair with the parameter inside the fibre |
+| entry at a fixed index | Leanify.Types.FixedIndexSource | an entry whose index is the specified point |
+| selected fibre element | Leanify.Types.FixedIndexTarget | an element of the fibre over that point |
+| entry at fixed coordinates | Leanify.Types.FixedIndicesSource | a doubly indexed entry at the specified coordinates |
+| selected cell element | Leanify.Types.FixedIndicesTarget | an element of the corresponding cell |
+| admissibly indexed entry | Leanify.Types.RestrictedIndexSource | a family entry whose index satisfies a predicate |
+| restricted family entry | Leanify.Types.RestrictedIndexTarget | an entry of the family restricted to the admissible indices |
+| pullback family entry | Leanify.Types.PullIndexSource | a point of a family pulled back along a bijection |
+| original family entry | Leanify.Types.PullIndexTarget | a point of the family over the original index set |
+| source family entry | Leanify.Types.PushIndexSource | a tagged element of a family equipped with a change of indices |
+| relabelled family entry | Leanify.Types.PushIndexTarget | an element labelled by the corresponding target index |
+| trivialized family entry | Leanify.Types.TrivializeIndexSource | an entry of a family with a chosen bijection from each fibre to a fixed set |
+| trivialization coordinate | Leanify.Types.TrivializeIndexTarget | an index paired with the image of the entry in the model fibre |
+| tagged preimage point | Leanify.Types.TaggedInverseSource | a point tagged by the singleton whose inverse image contains it |
+| map domain point | Leanify.Types.TaggedInverseTarget | a point in the domain of the same map |
+| restricted range entry | Leanify.Types.TaggedRangeSource | a point in a fibre indexed by an admissible value |
+| constrained map point | Leanify.Types.TaggedRangeTarget | a point of a map whose image satisfies the given condition |
+| admissible fibre point | Leanify.Types.TaggedConditionSource | a point of a fibre with a label satisfying the target predicate |
+| admissible domain point | Leanify.Types.TaggedConditionTarget | a domain point satisfying the corresponding pullback condition |
+| related ordered pair | Leanify.Types.RelationSliceSource | a pair satisfying a given binary relation |
+| relation section point | Leanify.Types.RelationSliceTarget | a first coordinate and a point of its section |
+| product subset point | Leanify.Types.SetSliceSource | a point of a specified subset of a product of two sets |
+| vertical section point | Leanify.Types.SetSliceTarget | a point labelled by its vertical section |
+| jointly constrained entry | Leanify.Types.JointSliceSource | a family entry satisfying both an index condition and a fibre condition |
+| restricted section point | Leanify.Types.JointSliceTarget | an admissible index paired with a point of the restricted fibre |
+| unit tagged point | Leanify.Types.SingletonTagSource | a base point carrying a redundant unit label |
+| untagged base point | Leanify.Types.SingletonTagTarget | the base point without its label |
+| singleton indexed entry | Leanify.Types.SingletonBaseSource | an element of a family indexed by a singleton |
+| sole fibre point | Leanify.Types.SingletonBaseTarget | an element of the only fibre |
+| uniquely labelled point | Leanify.Types.UniqueTagSource | a point with a label from a specified singleton fibre |
+| unique label base point | Leanify.Types.UniqueTagTarget | a point admitting exactly one label |
+| pending record update | Leanify.Types.PendingRecord | a proposed key and value together with a list of records whose value type depends on the key |
+| record key sequence | Leanify.Types.RecordedKeyList | a key type and a finite sequence of keys in order |
+| matching value sequence | Leanify.Types.RecordedValues | a key and a list of values of its type |
+| typed finite list | Leanify.Types.TupleCodingSource | a finite list together with the set of allowable entries |
+| variable length tuple | Leanify.Types.TupleCodingTarget | a tuple together with its length and set of allowable entries |
+| distinct list position | Leanify.Types.DistinctListingSource | a position in a list without repetition |
+| listed element | Leanify.Types.DistinctListingTarget | an element of that list |
+| enumeration position | Leanify.Types.TotalListingSource | a position in a complete list without repetition |
+| enumerated point | Leanify.Types.TotalListingTarget | a point of the enumerated set |
+| unit multiplicity position | Leanify.Types.CountListingSource | a position in a list containing each possible element exactly once |
+| unit multiplicity point | Leanify.Types.CountListingTarget | the corresponding element of the listed set |
+| dependent multiplicity family | Leanify.Types.DependentMultiplicity α | a dependent finitely supported family with constant natural number fibres |
+| finite occurrence set | Leanify.Types.IndexedOccurrenceSet α | a finite set of pairs of an element and a natural number |
+| sparse coordinate decomposition | Leanify.Types.SparseComponents | a natural number and a finitely supported vector of natural numbers with its length |
+| nonempty sparse vector | Leanify.Types.PositiveSparseVector | a finitely supported vector of natural numbers of positive length |
+| sparse count table | Leanify.Types.SparseTableEntries | a natural count at each pair of indices with only finitely many nonzero entries |
+| sparse row family | Leanify.Types.SparseTableRows | finitely many nonzero rows each with finitely many nonzero counts |
+| labelled support | Leanify.Types.SparseTableGraph | a finite set of cells labelled with a natural number |
+| finite cell set | Leanify.Types.SparseTableCells | a finite set of pairs of indices |
+| record multiset | Leanify.Types.RecordCollection | a multiset of pairs of a key and a value of its corresponding type |
+| indexed multiset family | Leanify.Types.MultisetFamily | a multiset of indices and a multiset in the fibre over each index |
+| key multiset | Leanify.Types.KeyBag | a multiset together with its set of possible keys |
+| multiset factor pair | Leanify.Types.MultisetFactors | a multiset on each of two given sets |
+| pair multiset | Leanify.Types.ProductBag | a multiset of ordered pairs |
+| profinite locally constant table | Leanify.Types.FullFiniteSectionSource | a locally constant map on a finite set with values in the sections over a point |
+| profinite finite value table | Leanify.Types.FullFiniteSectionTarget | the underlying function on the finite set |
+| profinite finite section | Leanify.Types.FullFiniteProductSource | a section of a finite product preserving presheaf over a finite set |
+| profinite pointwise section table | Leanify.Types.FullFiniteProductTarget | a table of sections over the singleton indexed by the finite set |
+| light profinite locally constant table | Leanify.Types.LightFiniteSectionSource | a locally constant map on a finite set with values in the sections over a point |
+| light profinite finite value table | Leanify.Types.LightFiniteSectionTarget | the underlying function on the finite set |
+| light profinite finite section | Leanify.Types.LightFiniteProductSource | a section of a finite product preserving presheaf over a finite set |
+| light profinite pointwise section table | Leanify.Types.LightFiniteProductTarget | a table of sections over the singleton indexed by the finite set |
+| finite profinite section | Leanify.Types.FullFiniteEvalSource | a section of a finite product preserving presheaf on a given finite space |
+| finite profinite evaluation | Leanify.Types.FullFiniteEvalTarget | a function from the space to the sections over a singleton |
+| profinite extension source section | Leanify.Types.FullKanEvalSource | a section of a left Kan extension with a chosen comparison on finite sets |
+| profinite extension target section | Leanify.Types.FullKanEvalTarget | the corresponding section of the other extension |
+| finite light profinite section | Leanify.Types.LightFiniteEvalSource | a section of a finite product preserving presheaf on a given finite space |
+| finite light profinite evaluation | Leanify.Types.LightFiniteEvalTarget | a function from the space to the sections over a singleton |
+| light profinite extension source section | Leanify.Types.LightKanEvalSource | a section of a left Kan extension with a chosen comparison on finite sets |
+| light profinite extension target section | Leanify.Types.LightKanEvalTarget | the corresponding section of the other extension |
+| finite profinite point assignment | Leanify.Types.FullPointAssignment | a function from the points of a finite profinite space to a profinite space |
+| finite source profinite arrow | Leanify.Types.FullFiniteArrow | a morphism from a finite profinite space |
+| finite light profinite point assignment | Leanify.Types.LightPointAssignment | a function from the points of a finite light profinite space to a light profinite space |
+| finite source light profinite arrow | Leanify.Types.LightFiniteArrow | a morphism from a finite light profinite space |
 
 | Adjective or phrase | Of | Meaning |
 | --- | --- | --- |
@@ -12017,6 +14601,788 @@ maps `α → β`, between two such types (or from one into the numbers):
 | valid in the reverse direction | Leanify.Types.PartialPairTest | the partial inverse returns the proposed input |
 | valid in the forward direction | Leanify.Types.TotalPairTest | the bijection sends the input to the proposed output |
 | valid in the reverse direction | Leanify.Types.TotalPairTest | the inverse bijection sends the output to the proposed input |
+| recoverable from its concrete description | Leanify.Types.JFLoSPairOf α | The canonical comparison with the concrete set model has an inverse recovering this element. |
+| compatible with the first projection | Leanify.Types.JFLoSPairOf α | The concrete pair has first component equal to the categorical projection. |
+| recoverable from its concrete description | Leanify.Types.JFLoSSumOf α | The canonical comparison with the concrete set model has an inverse recovering this element. |
+| recoverable from its concrete description | Leanify.Types.JFLoSProductOf α | The canonical comparison with the concrete set model has an inverse recovering this element. |
+| recoverable from its concrete description | Leanify.Types.JFLoSCoproductOf α | The canonical comparison with the concrete set model has an inverse recovering this element. |
+| recoverable from its concrete description | Leanify.Types.JFLoSEqOf α | The canonical comparison with the concrete set model has an inverse recovering this element. |
+| recoverable from its concrete description | Leanify.Types.JFLoSCoeqOf α | The canonical comparison with the concrete set model has an inverse recovering this element. |
+| recoverable from its concrete description | Leanify.Types.JFLoSPullOf α | The canonical comparison with the concrete set model has an inverse recovering this element. |
+| attained by the given map | Leanify.Types.JFLoSImageOf α | Some argument maps to the image point in the codomain. |
+| determined by its image in the target | Leanify.Types.JFLoSFactorOf α | The second leg is injective at the given point. |
+| compatible along every arrow | Leanify.Types.JFLoSEndOf α | Transport in either variable gives the same element off the diagonal. |
+| represented on the diagonal | Leanify.Types.JFLoSCoendOf α | The class comes from an element of some diagonal value. |
+| reachable from the central vertex | Leanify.Types.JFCMdPushOf α | There is an arrow from the common source. |
+| associated with a connected comma category | Leanify.Types.JFCMdFinalOf α | The comma category from the image object is connected. |
+| associated with a connected comma category | Leanify.Types.JFCMdFilteredFinalOf α | The comma category from the image object is connected. |
+| associated with a connected comma category | Leanify.Types.JFCMdInitialOf α | The comma category to the image object is connected. |
+| associated with a connected comma category | Leanify.Types.JFCMdCofilteredInitialOf α | The comma category to the image object is connected. |
+| recovered up to isomorphism by the equivalence | Leanify.Types.JFCMdObjOf α | The unit of the equivalence identifies this object with the object recovered from its image. |
+| recovered up to isomorphism by the equivalence | Leanify.Types.JFCMdHomOf α | The unit of the equivalence identifies this object with the object recovered from its image. |
+| represented by an original object | Leanify.Types.JFCMdLocalOf α | The object is isomorphic to the image of some object of the original category. |
+| represented by a categorical arrow | Leanify.Types.JFCMdConcreteOf α | The bundled function comes from a morphism in the category. |
+| fixed by the induced identity map | Leanify.Types.JFCoDSheafOf α | The map on cohomology induced by the identity of the sheaf fixes this class. |
+| associated with a section in the subpresheaf | Leanify.Types.JFCoDGeneratorOf α | The chosen generating section belongs to the subpresheaf on its supporting object. |
+| equipped with an arrow to the base | Leanify.Types.JFCoDRestrictOf α | The indexed object has an arrow to the object being covered. |
+| equipped with an arrow to the base | Leanify.Types.JFCoDDenseOf α | The image of the indexed object maps to the base. |
+| trivial at zero on the right | Leanify.Types.JFCoDTwistOf α | Every twisting unit whose second argument is zero is the identity. |
+| unchanged up to isomorphism by twisting the shift functors | Leanify.Types.JFCoDTwistedOf α | Twisting preserves every shifted object up to isomorphism. |
+| monic on the left and epic on the right | Leanify.Types.JFCoDExactOf α | The first map is a monomorphism and the second an epimorphism. |
+| cancelled by its additive inverse | Leanify.Types.JFCoDFreydOf α | The sum with the additive inverse vanishes. |
+| cancelled by its additive inverse | Leanify.Types.JFCoDOppOf α | The sum with the additive inverse vanishes. |
+| commutative over its base | Leanify.Types.JFDPrPullOf α | The projections compose to the same arrow into the common base. |
+| compatible with the structure map | Leanify.Types.JFDPrLiftOf α | The map to the base factors through the lift. |
+| commutative on the upper triangle | Leanify.Types.JFDPrArrowOf α | The first arrow followed by the diagonal gives the upper horizontal arrow. |
+| orthogonal on opposite legs | Leanify.Types.JFDPrBiOf α | The two off-diagonal composites vanish. |
+| compatible in the middle degree | Leanify.Types.JFDPrHomotopyOf α | The two backward maps give the difference between the middle components. |
+| compatible with the unit | Leanify.Types.JFFCpMonadOf α | The components preserve the unit. |
+| compatible with the counit | Leanify.Types.JFFCpComonadOf α | The components preserve the counit. |
+| invertible on counit components | Leanify.Types.JFFCpEquivalenceOf α | Each component of the counit isomorphism is invertible (Mathlib `CategoryTheory.Equivalence.counitIso`) |
+| symmetric in outer invertibility | Leanify.Types.JFFCpTripleOf α | The unit of the first adjunction (Mathlib projection `CategoryTheory.Adjunction.Triple.adj₁`) is invertible exactly when the counit of the second (Mathlib projection `CategoryTheory.Adjunction.Triple.adj₂`) is. |
+| bijective on represented arrows | Leanify.Types.JFFCpRepresentableByOf α | The representing map is bijective at every object (Mathlib `CategoryTheory.Functor.RepresentableBy.homEquiv`) |
+| bijective on represented arrows | Leanify.Types.JFFCpCorepresentableByOf α | The representing map is bijective at every object (Mathlib `CategoryTheory.Functor.CorepresentableBy.homEquiv`) |
+| unique in its universal structure | Leanify.Types.JFFCpLimitOf α | Any universal structure on the underlying cone equals the specified one (Mathlib `CategoryTheory.Limits.LimitCone.isLimit`) |
+| unique in its universal structure | Leanify.Types.JFFCpColimitOf α | Any universal structure on the underlying cocone equals the specified one (Mathlib `CategoryTheory.Limits.ColimitCocone.isColimit`) |
+| compatible with the comparison arrows | Leanify.Types.JFPbSMapOf α | The square of comparison arrows and component images commutes. |
+| commutative up to natural isomorphism | Leanify.Types.JFPbSSquareOf α | The composites of the first projection (Mathlib `CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.fst`) and second projection (Mathlib `CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.snd`) to the base are naturally isomorphic. |
+| invertible on comparison components | Leanify.Types.JFPbSSquareOf α | The specified comparison is invertible at each index (Mathlib `CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.iso`) |
+| compatible after whiskering | Leanify.Types.JFPbSNatOf α | Whiskering the first transformation (Mathlib `CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.Hom.fst`) and the second (Mathlib `CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.Hom.snd`) gives a commuting square with the comparison maps. |
+| coherent on the left | Leanify.Types.JFPbSModOf α | The left transformation (Mathlib `CategoryTheory.Limits.CatCospanTransformMorphism.left`) and the base transformation (Mathlib `CategoryTheory.Limits.CatCospanTransformMorphism.base`) intertwine the left squares (Mathlib `CategoryTheory.Limits.CatCospanTransform.squareLeft`). |
+| coherent on the right | Leanify.Types.JFPbSModOf α | The right transformation (Mathlib `CategoryTheory.Limits.CatCospanTransformMorphism.right`) and the base transformation (Mathlib `CategoryTheory.Limits.CatCospanTransformMorphism.base`) intertwine the right squares (Mathlib `CategoryTheory.Limits.CatCospanTransform.squareRight`). |
+| commutative after composition with the family arrows | Leanify.Types.JFCvPRelationOf α | The two composites into the base are equal. |
+| compatible with the first overlap projection | Leanify.Types.JFCvPRefineOf α | The square of first projections commutes. |
+| commutative over the presented object | Leanify.Types.JFCvPDenseOf α | After applying the functor and composing with the presentation arrows, the composites agree (Mathlib `CategoryTheory.Functor.PreOneHypercoverDenseData.f`) |
+| witnessed in the image presieve | Leanify.Types.JFCvPThroughOf α | The factored arrow belongs to the presieve of arrows factoring through an image object. |
+| inclusive of every listed arrow | Leanify.Types.JFCvPFamilyOf α | The presieve contains every member of its indexing family. |
+| inclusive of every refined composite | Leanify.Types.JFCvPRefinementOf α | Every composite obtained by passing through an assigned presieve is in the refinement. |
+| generated by the second pullback projection | Leanify.Types.JFCvPChangeOf α | The new presieve is the singleton consisting of the second projection. |
+| compatible with the chosen elements | Leanify.Types.JFCArElementsOf α | The base arrow sends the source element to the target element (Mathlib `CategoryTheory.Functor.Elements.val`) |
+| fixed by the two idempotents | Leanify.Types.JFCArKaroubiOf α | Composing with the source and target idempotents leaves the arrow unchanged. |
+| compatible on the bottom edge | Leanify.Types.JFSLfSquareOf α | The two lower components intertwine the bottom edges. |
+| triangular at the first adjunction | Leanify.Types.JFDBdQuadOf α | The first adjunction satisfies the left triangle identity at each object (Mathlib projection `CategoryTheory.Adjunction.Quadruple.adj₁`) |
+| triangular at the middle adjunction | Leanify.Types.JFDBdQuadOf α | The middle adjunction satisfies the left triangle identity at each object (Mathlib projection `CategoryTheory.Adjunction.Quadruple.adj₂`) |
+| triangular at the last adjunction | Leanify.Types.JFDBdQuadOf α | The last adjunction satisfies the left triangle identity at each object (Mathlib projection `CategoryTheory.Adjunction.Quadruple.adj₃`) |
+| bijective on each hom set | Leanify.Types.JFDBdCoreOf α | Each hom correspondence is a bijection (Mathlib `CategoryTheory.Adjunction.CoreHomEquiv.homEquiv`) |
+| determined by the unit | Leanify.Types.JFSLfCoreHomEquivUnitCounitOf α | The hom bijection (Mathlib `CategoryTheory.Adjunction.CoreHomEquivUnitCounit.homEquiv`) is computed by composing the unit (Mathlib `CategoryTheory.Adjunction.CoreHomEquivUnitCounit.unit`) with the image of the arrow. |
+| determined by the counit | Leanify.Types.JFSLfCoreHomEquivUnitCounitOf α | The inverse hom bijection is computed by composition with the counit (Mathlib `CategoryTheory.Adjunction.CoreHomEquivUnitCounit.counit`) |
+| triangular on the left | Leanify.Types.JFSLfCoreUnitCounitOf α | The unit (Mathlib `CategoryTheory.Adjunction.CoreUnitCounit.unit`) and counit (Mathlib `CategoryTheory.Adjunction.CoreUnitCounit.counit`) satisfy the left triangle identity on objects. |
+| compatible with the first bicone projection | Leanify.Types.JFCArBiOf α | The vertex map preserves the projection to the first factor. |
+| compatible with the kernel row | Leanify.Types.JFHShSnakeOf α | The map between kernel rows commutes with the kernel inclusions (Mathlib projection `CategoryTheory.ShortComplex.SnakeInput.v₀₁`) |
+| compatible with the cokernel row | Leanify.Types.JFHShSnakeOf α | The map between cokernel rows commutes with the cokernel projections (Mathlib projection `CategoryTheory.ShortComplex.SnakeInput.v₂₃`) |
+| compatible with the two relations | Leanify.Types.JFUMdDialHomOf α | The relation pulled back by the backward map lies below the relation pulled back by the forward map. |
+| triangular at the left adjoint | Leanify.Types.JFBKAdjOf α | The left triangle identity for the adjunction (Mathlib `CategoryTheory.Bicategory.Adj.Hom.adj`) |
+| conjugate on the adjoints | Leanify.Types.JFBiZMateOf α | The component on right adjoints is conjugate to the one on left adjoints |
+| invertible on identity comparisons | Leanify.Types.JFBiPseudofunctorOf α β | Each identity comparison is invertible (Mathlib `CategoryTheory.Pseudofunctor.mapId`) |
+| invertible on composition comparisons | Leanify.Types.JFBiPseudofunctorOf α β | Each composition comparison is invertible (Mathlib `CategoryTheory.Pseudofunctor.mapComp`) |
+| natural with respect to two-cells | Leanify.Types.JFTCLaxStrongOf α β | The naturality cells intertwine the whiskered images of every two-cell (Mathlib `CategoryTheory.Lax.StrongTrans.naturality`) |
+| natural with respect to two-cells | Leanify.Types.JFTCLaxOplaxOf α β | The naturality cells intertwine the whiskered images of every two-cell (Mathlib `CategoryTheory.Lax.OplaxTrans.naturality`) |
+| natural with respect to two-cells | Leanify.Types.JFTCOplaxStrongOf α β | The naturality cells intertwine the whiskered images of every two-cell (Mathlib `CategoryTheory.Oplax.StrongTrans.naturality`) |
+| natural with respect to two-cells | Leanify.Types.JFTCOplaxLaxOf α β | The naturality cells intertwine the whiskered images of every two-cell (Mathlib `CategoryTheory.Oplax.LaxTrans.naturality`) |
+| natural with respect to two-cells | Leanify.Types.JFTCPseudofunctorStrongOf α β | The naturality cells intertwine the whiskered images of every two-cell (Mathlib `CategoryTheory.Pseudofunctor.StrongTrans.naturality`) |
+| split on the left | Leanify.Types.JFFAzMonoOf α | The specified arrow is a left inverse |
+| split on the right | Leanify.Types.JFFAzEpiOf α | The specified arrow is a right inverse |
+| compatible with every mono factorization | Leanify.Types.JFDDImageOf α | For each mono factorization the universal lift commutes with the maps to the target (Mathlib `CategoryTheory.Limits.ImageFactorisation.isImage`) (Mathlib `CategoryTheory.Limits.IsImage.lift`) |
+| compatible with the chosen image | Leanify.Types.JFFAzAbelianOf α | Composing the projection and inclusion recovers the original morphism |
+| commutative at the kernel | Leanify.Types.JFFAzAbelianOf α | Every universal comparison at the kernel commutes with the structure arrow (Mathlib `CategoryTheory.Abelian.AbelianStruct.isLimitKernelFork`) |
+| commutative at the cokernel | Leanify.Types.JFFAzAbelianOf α | Every universal comparison at the cokernel commutes with the structure arrow (Mathlib `CategoryTheory.Abelian.AbelianStruct.isColimitCokernelCofork`) |
+| commutative at the image as kernel | Leanify.Types.JFFAzAbelianOf α | Every universal comparison at the image as kernel commutes with the structure arrow (Mathlib `CategoryTheory.Abelian.AbelianStruct.imageIsKernel`) |
+| commutative at the image as cokernel | Leanify.Types.JFFAzAbelianOf α | Every universal comparison at the image as cokernel commutes with the structure arrow (Mathlib `CategoryTheory.Abelian.AbelianStruct.imageIsCokernel`) |
+| compatible with the left span leg | Leanify.Types.JFSCzMapOf α | The apex arrow commutes with the left legs |
+| compatible with the right span leg | Leanify.Types.JFSCzMapOf α | The apex arrow commutes with the right legs |
+| commutative on pullback squares | Leanify.Types.JFSCzPullOf α | The two composites out of every chosen pullback agree |
+| compatible with exchange of the legs | Leanify.Types.JFSLfSymmetryOf α | The symmetry carries each second leg to the corresponding first leg with indices exchanged (Mathlib `CategoryTheory.Limits.MultispanIndex.SymmStruct.iso`) |
+| compatible with every bicone projection | Leanify.Types.JFSCzBiconeOf α | The map on vertices commutes with every projection |
+| compatible with universal lifts | Leanify.Types.JFSCzBinaryOf α | For the binary biproduct the limit comparison commutes with all legs (Mathlib `CategoryTheory.Limits.BinaryBicone.IsBilimit.isLimit`) |
+| compatible with universal descents | Leanify.Types.JFSCzBinaryOf α | For the binary biproduct the colimit comparison commutes with all legs (Mathlib `CategoryTheory.Limits.BinaryBicone.IsBilimit.isColimit`) |
+| compatible with universal lifts | Leanify.Types.JFSCzFamilyOf α | For the indexed biproduct the limit comparison commutes with all legs (Mathlib `CategoryTheory.Limits.Bicone.IsBilimit.isLimit`) |
+| compatible with universal descents | Leanify.Types.JFSCzFamilyOf α | For the indexed biproduct the colimit comparison commutes with all legs (Mathlib `CategoryTheory.Limits.Bicone.IsBilimit.isColimit`) |
+| terminal in its fiber | Leanify.Types.JFIDGrothendieckOf α | The fiber object of the covariant construction is terminal in its fiber category (Mathlib `CategoryTheory.Pseudofunctor.Grothendieck.fiber`) |
+| without nonidentity fiber endomorphisms | Leanify.Types.JFIDGrothendieckOf α | Every endomorphism of the covariant fiber object is the identity |
+| terminal in its fiber | Leanify.Types.JFIDCoGrothendieckOf α | The fiber object of the contravariant construction is terminal in its fiber category (Mathlib `CategoryTheory.Pseudofunctor.CoGrothendieck.fiber`) |
+| without nonidentity fiber endomorphisms | Leanify.Types.JFIDCoGrothendieckOf α | Every endomorphism of the contravariant fiber object is the identity |
+| invertible on the fiber arrow | Leanify.Types.JFSLfGrothOf α | The map in the target fiber is an isomorphism (Mathlib `CategoryTheory.Grothendieck.Hom.fiber`) |
+| monic on the fiber arrow | Leanify.Types.JFSLfGrothOf α | The map in the target fiber is a monomorphism |
+| invertible on descent components | Leanify.Types.JFDCzOrdinaryOf α | Every component of the descent morphism is invertible (Mathlib `CategoryTheory.Pseudofunctor.DescentData.Hom.hom`) |
+| monic on descent components | Leanify.Types.JFDCzOrdinaryOf α | Every component of the descent morphism is a monomorphism |
+| invertible on descent components | Leanify.Types.JFDCzChosenOf α | Every component of the chosen pullback descent morphism is invertible (Mathlib `CategoryTheory.Pseudofunctor.DescentData'.Hom.hom`) |
+| monic on descent components | Leanify.Types.JFDCzChosenOf α | Every component of the chosen pullback descent morphism is a monomorphism |
+| compatible with transition arrows | Leanify.Types.JFDCzChosenOf α | The component square commutes over each chosen pullback (Mathlib `CategoryTheory.Pseudofunctor.DescentData'.hom`) |
+| initial on the source components | Leanify.Types.JFDCzChosenOf α | The source object is initial at each index (Mathlib `CategoryTheory.Pseudofunctor.DescentData'.obj`) |
+| invertible on descent components | Leanify.Types.JFDCzCoalgebraOf α | Every component of the coalgebra descent morphism is invertible (Mathlib `CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.Hom.hom`) |
+| monic on descent components | Leanify.Types.JFDCzCoalgebraOf α | Every component of the coalgebra descent morphism is a monomorphism |
+| compatible with the internal ring operations | Leanify.Types.JFMCzRingOf α | The underlying map preserves the specified additive and multiplicative structures (Mathlib `CategoryTheory.RingObjCat.ringObj`) |
+| compatible with the internal ring operations | Leanify.Types.JFMCzCommRingOf α | The underlying map preserves the specified additive and multiplicative structures (Mathlib `CategoryTheory.CommRingObjCat.commRingObj`) |
+| compatible with the half braidings | Leanify.Types.JFMCzCenterOf α | The underlying arrow intertwines both half braidings |
+| compatible with the lax monoidal structures | Leanify.Types.JFMCzLaxOf α β | The underlying natural transformation respects the two bundled lax structures (Mathlib `CategoryTheory.LaxMonoidalFunctor.laxMonoidal`) (Mathlib `CategoryTheory.LaxMonoidalFunctor.Hom.hom`) |
+| natural on the underlying functors | Leanify.Types.JFMCzDayOf α β | The underlying natural transformation commutes with the maps on each arrow (Mathlib `CategoryTheory.MonoidalCategory.DayFunctor.Hom.natTrans`) |
+| invertible on tensor products | Leanify.Types.JFTStCoreOf α β | Each tensor comparison of the monoidal structure is invertible (Mathlib projection `CategoryTheory.Functor.CoreMonoidal.μIso`) |
+| invertible at the unit | Leanify.Types.JFTStInduceOf α β | The unit comparison of the induction datum is invertible (Mathlib projection `CategoryTheory.Monoidal.InducingFunctorData.εIso`) |
+| invertible on summand maps | Leanify.Types.JFACrMapOf α | Each arrow out of a source summand is an isomorphism (Mathlib projection `CategoryTheory.Limits.FormalCoproduct.Hom.φ`) |
+| monic on summand maps | Leanify.Types.JFACrMapOf α | Each arrow out of a source summand is monic |
+| compatible with the right leibniz inclusion | Leanify.Types.JFEnPushoutOf α | The comparison after the right inclusion is the corresponding component of the action on the first arrow |
+| compatible with the second leibniz projection | Leanify.Types.JFEnPullbackOf α | The second projection after the comparison is the corresponding action on the second arrow |
+| identity preserving on objects | Leanify.Types.JFFCzCatHomOf α | The functor takes each identity arrow to the identity of the corresponding image object |
+| compatible with enriched identities | Leanify.Types.JFEnFunctorOf α | The map on each enriched endomorphism object takes the enriched identity to the identity at the image (Mathlib `CategoryTheory.EnrichedFunctor.map`) (Mathlib `CategoryTheory.EnrichedFunctor.obj`) |
+| natural on the component arrows | Leanify.Types.JFFCzTwoOf α β | The component arrows of the underlying transformation commute with the functorial images of each arrow (Mathlib projection `CategoryTheory.Cat.Hom₂.toNatTrans`) |
+| compatible with the forward maps on hom sets | Leanify.Types.JFFCzFaithfulOf α β | The image of the specified preimage is the original arrow (Mathlib `CategoryTheory.Functor.FullyFaithful.preimage`) |
+| compatible with paired identities | Leanify.Types.JFHDDataOf α β | The profunctor map on a pair of identity arrows is the identity (Mathlib `CategoryTheory.ProfunctorCore.map`) |
+| compatible with all cone lifts | Leanify.Types.JFPrLimitOf α | Each comparison commutes with the legs of the limit presentation (Mathlib `CategoryTheory.Limits.LimitPresentation.isLimit`) |
+| compatible with every cone leg | Leanify.Types.JFUCzConeOf α | The vertex map commutes with each cone leg |
+| compatible with all cocone descents | Leanify.Types.JFPrColimitOf α | Each comparison commutes with the legs of the colimit presentation (Mathlib `CategoryTheory.Limits.ColimitPresentation.isColimit`) |
+| compatible with every cocone leg | Leanify.Types.JFUCzCoconeOf α | The vertex map commutes with each cocone leg |
+| compatible with all representable legs | Leanify.Types.JFPrFilteredOf α | Every comparison out of the filtered colimit commutes with its maps from representables (Mathlib `CategoryTheory.Limits.IndObjectPresentation.isColimit`) |
+| cartesian on monomorphisms | Leanify.Types.JFUCzClassifierOf α | Each monomorphism is the pullback of truth along its characteristic map (Mathlib projection `CategoryTheory.Subobject.Classifier.χ₀`) (Mathlib projection `CategoryTheory.Subobject.Classifier.χ`) |
+| compatible with the original arrow | Leanify.Types.JFUCzFactorOf α | The two factors compose to the original arrow |
+| right inverse to both projections | Leanify.Types.JFUCzDiagonalOf α | Both projections composed with the diagonal are identities |
+| compatible with first projections | Leanify.Types.JFUCzDiagonalOf α | Each universal lift to the chosen pullback commutes with the first projection (Mathlib `CategoryTheory.Limits.ChosenPullback.isLimit`) |
+| compatible with all weak lifts | Leanify.Types.JFWeakConeOf α β | The specified lifts commute with the cone legs, without a uniqueness assumption (Mathlib `CategoryTheory.Limits.IsWeakLimit.lift`) (Mathlib `CategoryTheory.Limits.WeakLimitCone.isWeakLimit`) |
+| trivial on diagonal transitions | Leanify.Types.JDGlueDataOf α | Each transition map from an overlap to itself is the identity (Mathlib `CategoryTheory.GlueData.t`) |
+| cyclic on triple overlaps | Leanify.Types.JDGlueDataOf α | The three cyclic transitions on a triple overlap compose to the identity (Mathlib `CategoryTheory.GlueData.t'`) |
+| monic on overlap inclusions | Leanify.Types.JFHyperOffOf α | All inclusions of off-diagonal overlaps are monomorphisms (Mathlib `CategoryTheory.GlueData'.f`) |
+| inverse on reversed overlaps | Leanify.Types.JFHyperOffOf α | The transitions for each pair of distinct indices in opposite orders are mutually inverse (Mathlib `CategoryTheory.GlueData'.t`) |
+| cyclic on triple overlaps | Leanify.Types.JFHyperOffOf α | The three cyclic transitions on a triple overlap of distinct indices compose to the identity (Mathlib `CategoryTheory.GlueData'.t'`) |
+| universally effective on the quotient arrow | Leanify.Types.JFRCzUniversalOf α | Every base change of the quotient arrow is an effective epimorphism |
+| compatible with the first overlap projection | Leanify.Types.JFSLfRelationOf α | The first projection after the universal lift is the prescribed first projection (Mathlib `CategoryTheory.EquivalenceRelation.c`) (Mathlib `CategoryTheory.EquivalenceRelation.isLimit`) |
+| compatible with the first overlap projection | Leanify.Types.JFCRnTransitiveOf α | The first projection after the universal lift is the prescribed first projection (Mathlib `CategoryTheory.TransitiveRelation.isLimit`) |
+| compatible with every fork | Leanify.Types.JFRCzMonoOf α | The universal comparison commutes with the defining equalizer arrow (Mathlib `CategoryTheory.RegularMono.isLimit`) |
+| compatible with every cofork | Leanify.Types.JFRCzEpiOf α | The universal comparison commutes with the defining coequalizer arrow (Mathlib `CategoryTheory.RegularEpi.isColimit`) |
+| coherent on the retraction squares | Leanify.Types.JFBCmRetractOf α | The two pastings of the inclusion and retraction squares with the endpoint comparisons agree (Mathlib projection `CategoryTheory.Bicategory.RetractArrow₁.commi`) (Mathlib projection `CategoryTheory.Bicategory.RetractArrow₁.commr`) (Mathlib projection `CategoryTheory.Bicategory.RetractArrow₁.id₁`) (Mathlib projection `CategoryTheory.Bicategory.RetractArrow₁.id₂`) |
+| triangular at the forward cell | Leanify.Types.JFBCmEquivalenceOf α | The unit and counit isomorphisms satisfy the forward triangle identity (Mathlib `CategoryTheory.Bicategory.Equivalence.counit`) (Mathlib `CategoryTheory.Bicategory.Equivalence.unit`) |
+| triangular at the left adjoint | Leanify.Types.JFBCmLeftOf α | The chosen left adjoint gives an adjunction satisfying the left triangle identity (Mathlib `CategoryTheory.Bicategory.LeftAdjoint.adj`) |
+| triangular at the left adjoint | Leanify.Types.JFBCmRightOf α | The chosen right adjoint gives an adjunction satisfying the left triangle identity (Mathlib `CategoryTheory.Bicategory.RightAdjoint.adj`) |
+| compatible with the identity constraint | Leanify.Types.JFBCmLaxOf α β | The inverse of each comparison is the original identity constraint (Mathlib `CategoryTheory.LaxFunctor.PseudoCore.mapIdIso`) |
+| compatible with the composition constraint | Leanify.Types.JFBCmLaxOf α β | The inverse of each comparison is the original composition constraint (Mathlib `CategoryTheory.LaxFunctor.PseudoCore.mapCompIso`) |
+| compatible with the naturality cells | Leanify.Types.JFTCLaxCoreOf α β | The comparison isomorphisms recover the naturality cells of the given transformation (Mathlib `CategoryTheory.Lax.LaxTrans.StrongCore.naturality`) |
+| compatible with the identity constraint | Leanify.Types.JFBCmOplaxOf α β | The forward map of each comparison is the original identity constraint (Mathlib `CategoryTheory.OplaxFunctor.PseudoCore.mapIdIso`) |
+| compatible with the composition constraint | Leanify.Types.JFBCmOplaxOf α β | The forward map of each comparison is the original composition constraint (Mathlib `CategoryTheory.OplaxFunctor.PseudoCore.mapCompIso`) |
+| compatible with the naturality cells | Leanify.Types.JFTCOplaxCoreOf α β | The comparison isomorphisms recover the naturality cells of the given transformation (Mathlib `CategoryTheory.Oplax.OplaxTrans.StrongCore.naturality`) |
+| unital on two-cells | Leanify.Types.JFBCmStrictLaxFunctorOf α β | The action on two-cells preserves identities (Mathlib projection `CategoryTheory.StrictlyUnitaryLaxFunctorCore.map₂`) |
+| natural in the first factor | Leanify.Types.JFBCmStrictLaxFunctorOf α β | Composition comparisons commute with right whiskering (Mathlib `CategoryTheory.StrictlyUnitaryLaxFunctorCore.mapComp`) |
+| unital on two-cells | Leanify.Types.JFBCmStrictPseudofunctorOf α β | The action on two-cells preserves identities (Mathlib projection `CategoryTheory.StrictlyUnitaryPseudofunctorCore.map₂`) |
+| invertible on composition comparisons | Leanify.Types.JFBCmStrictPseudofunctorOf α β | Each composition comparison is an isomorphism (Mathlib `CategoryTheory.StrictlyUnitaryPseudofunctorCore.mapComp`) |
+| compatible with the first presented arrow | Leanify.Types.JFPrParallelOf α | The first transformation induces the corresponding morphism of ind-objects on colimits (Mathlib projection `CategoryTheory.IndParallelPairPresentation.φ`) |
+| compatible with the second presented arrow | Leanify.Types.JFPrParallelOf α | The second transformation induces the corresponding morphism of ind-objects on colimits (Mathlib projection `CategoryTheory.IndParallelPairPresentation.ψ`) |
+| compatible with terminal lifts | Leanify.Types.JFCRnTerminalDiagramOf α | The terminal lifts form a cocone over the arrows of the diagram (Mathlib `CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.Diagram.IsTerminal.lift`) |
+| equivalent on all fibers | Leanify.Types.JFFPzSystemOf α β | Each comparison with the corresponding standard fiber is an equivalence (Mathlib `HasFibers.inducedFunctor`) |
+| invertible on inclusion comparisons | Leanify.Types.JFFPzSystemOf α β | Each comparison of the inclusion with the composite through the standard fiber is invertible (Mathlib `HasFibers.inducedFunctor.natIso`) |
+| compatible with the fiber projection | Leanify.Types.JFFPzPointOf α β | The included object projects to its base point |
+| strictly invertible on the source | Leanify.Types.JFCCzIsoOf α | The forward functor followed by its inverse equals the identity functor (Mathlib `CategoryTheory.IsoCat.inverse`) (Mathlib `CategoryTheory.IsoCat.functor`) |
+| represented in the base category | Leanify.Types.JFCCzInducedOf α | There is an arrow of the base category inducing this morphism |
+| contained in its composition closure | Leanify.Types.ArrowsOf α → Leanify.Types.ArrowsOf α → Prop | Each related pair of parallel arrows belongs to the closure under common precomposition and postcomposition (Mathlib `CategoryTheory.HomRel.CompClosure`) |
+| inhabited on endomorphism codes | Leanify.Types.JFUMdCodeOf α | Every object has at least one endomorphism code (Mathlib `CategoryTheory.SmallCategoryOfSet.hom`) |
+| unital on morphism codes | Leanify.Types.JFUMdCodeOf α | Left composition with the identity code fixes a morphism code (Mathlib `CategoryTheory.SmallCategoryOfSet.comp`) (Mathlib `CategoryTheory.SmallCategoryOfSet.id`) |
+| bijective on object codes | Leanify.Types.JFUMdCodingOf α | Object codes correspond bijectively to objects (Mathlib `CategoryTheory.CoreSmallCategoryOfSet.objEquiv`) |
+| inhabited on endomorphism codes | Leanify.Types.JFUMdCodingOf α | Every coded object has an endomorphism code (Mathlib `CategoryTheory.CoreSmallCategoryOfSet.hom`) |
+| bijective on morphism codes | Leanify.Types.JFUMdCodingOf α | Each hom-set corresponds bijectively to the set of morphism codes (Mathlib `CategoryTheory.CoreSmallCategoryOfSet.homEquiv`) |
+| compatible with the arrow bound | Leanify.Types.JFCCzBoundOf | The cardinality of the set of arrows is strictly below the bound |
+| universal as a fan | Leanify.Types.JFFNzBinaryFanOf α | The binary fan exhibits a product |
+| weakly universal as a fan | Leanify.Types.JFFNzBinaryFanOf α | There are comparison arrows from every fan over the same diagram (Mathlib `CategoryTheory.Limits.IsWeakLimit`) |
+| universal as a cofan | Leanify.Types.JFFNzBinaryCofanOf α | The binary cofan exhibits a coproduct |
+| weakly universal as a cofan | Leanify.Types.JFFNzBinaryCofanOf α | Every cofan over the same diagram receives a comparison arrow |
+| universal as a fan | Leanify.Types.JFFNzFanOf α | The indexed fan exhibits a product |
+| weakly universal as a fan | Leanify.Types.JFFNzFanOf α | There are comparison arrows from every fan over the same diagram (Mathlib `CategoryTheory.Limits.IsWeakLimit`) |
+| universal as a cofan | Leanify.Types.JFFNzCofanOf α | The indexed cofan exhibits a coproduct |
+| weakly universal as a cofan | Leanify.Types.JFFNzCofanOf α | Every cofan over the same diagram receives a comparison arrow |
+| commutative on the defining span | Leanify.Types.JFFNzPushOf α | The two composites out of the common source coincide |
+| split at the equalizer object | Leanify.Types.JFSCEqualizerOf α | The splitting composite is the identity of the equalizer object |
+| split at the coequalizer object | Leanify.Types.JFSCCoequalizerOf α | The splitting composite is the identity of the coequalizer object |
+| compatible with the canonical product comparison | Leanify.Types.JFFNzBinaryMapOf α | The vertex map equals the comparison defined by the product property of the target (Mathlib `CategoryTheory.Limits.BinaryBiproductData.isBilimit`) (Mathlib `CategoryTheory.Limits.BinaryBiproductData.bicone`) |
+| compatible with the canonical product comparison | Leanify.Types.JFFNzIndexedMapOf α | The vertex map equals the comparison defined by the product property of the target (Mathlib `CategoryTheory.Limits.LimitBicone.isBilimit`) (Mathlib `CategoryTheory.Limits.LimitBicone.bicone`) |
+| trivial at coincident endpoints | Leanify.Types.JFWAzWalkingParallelFamilyOf α | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | Leanify.Types.JFWAzPairwiseOf α | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | Leanify.Types.JFWAzWidePullbackShapeOf α | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | Leanify.Types.JFWAzWidePushoutShapeOf α | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | Leanify.Types.JFWAzWalkingMulticospanOf | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | Leanify.Types.JFWAzWalkingMultispanOf | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | Leanify.Types.JFWAzWalkingCospanOf | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | Leanify.Types.JFWAzWalkingSpanOf | If the two endpoints agree, this arrow is the identity |
+| trivial at coincident endpoints | Leanify.Types.JFWAzWalkingParallelPairOf | If the two endpoints agree, this arrow is the identity |
+| idempotent at coincident endpoints | Leanify.Types.JFWAzWalkingReflexivePairOf | An arrow with equal endpoints composes with itself to give the same arrow |
+| admissible on the connecting arrow | Leanify.Types.JFRSzCommaOf α | The connecting arrow satisfies the specified morphism property |
+| admissible on the structure map | Leanify.Types.JFRSzUnderOf α | The structure map has the specified property |
+| liftable up to isomorphism | Leanify.Types.JFRSzImageOf α | The selected object is isomorphic to a functor value |
+| bijective in the partial adjunction correspondence | Leanify.Types.JFRSzLeftOf α | The partial adjunction gives a bijection of the corresponding hom sets at every object (Mathlib `CategoryTheory.Functor.partialLeftAdjointHomEquiv`) |
+| bijective in the partial adjunction correspondence | Leanify.Types.JFRSzRightOf α | The partial adjunction gives a bijection of the corresponding hom sets at every object (Mathlib `CategoryTheory.Functor.partialRightAdjointHomEquiv`) |
+| compatible with descent of arrows | Leanify.Types.JFRSzEpiOf α | Each descended map recovers the original upon precomposition (Mathlib `CategoryTheory.EffectiveEpiStruct.desc`) |
+| compatible with descent of families | Leanify.Types.JFPrEffectiveOf α | The descended map recovers every member of a compatible family (Mathlib `CategoryTheory.EffectiveEpiFamilyStruct.desc`) |
+| associative in its addition | Leanify.Types.ChosenAddMonoid α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddCommMonoid α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddLeftCancelMonoid α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddRightCancelMonoid α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddCancelMonoid α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddCancelCommMonoid α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddMonoidWithOne α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddCommMonoidWithOne α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddGroupWithOne α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddCommGroupWithOne α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenSubtractionMonoid α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenSubtractionCommMonoid α | addition in the selected structure is associative |
+| left distributive | Leanify.Types.ChosenNonUnitalRing α | left multiplication in this structure distributes over its addition |
+| left distributive | Leanify.Types.ChosenNonUnitalSemiring α | left multiplication in this structure distributes over its addition |
+| left distributive | Leanify.Types.ChosenNonUnitalCommRing α | left multiplication in this structure distributes over its addition |
+| left distributive | Leanify.Types.ChosenNonUnitalCommSemiring α | left multiplication in this structure distributes over its addition |
+| left distributive | Leanify.Types.ChosenNonUnitalNonAssocRing α | left multiplication in this structure distributes over its addition |
+| left distributive | Leanify.Types.ChosenNonUnitalNonAssocSemiring α | left multiplication in this structure distributes over its addition |
+| left distributive | Leanify.Types.ChosenNonUnitalNonAssocCommRing α | left multiplication in this structure distributes over its addition |
+| left distributive | Leanify.Types.ChosenNonUnitalNonAssocCommSemiring α | left multiplication in this structure distributes over its addition |
+| associative in its multiplication | Leanify.Types.ChosenSemigroup α | multiplication in the selected structure is associative |
+| associative in its multiplication | Leanify.Types.ChosenCommSemigroup α | multiplication in the selected structure is associative |
+| associative in its multiplication | Leanify.Types.ChosenLeftCancelSemigroup α | multiplication in the selected structure is associative |
+| cancellative on the left | Leanify.Types.ChosenLeftCancelSemigroup α | multiplication permits cancellation of a common term on the left |
+| associative in its multiplication | Leanify.Types.ChosenRightCancelSemigroup α | multiplication in the selected structure is associative |
+| cancellative on the right | Leanify.Types.ChosenRightCancelSemigroup α | multiplication permits cancellation of a common term on the right |
+| associative in its multiplication | Leanify.Types.ChosenSemigroupWithZero α | multiplication in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddSemigroup α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddCommSemigroup α | addition in the selected structure is associative |
+| associative in its addition | Leanify.Types.ChosenAddLeftCancelSemigroup α | addition in the selected structure is associative |
+| cancellative on the left | Leanify.Types.ChosenAddLeftCancelSemigroup α | addition permits cancellation of a common term on the left |
+| associative in its addition | Leanify.Types.ChosenAddRightCancelSemigroup α | addition in the selected structure is associative |
+| cancellative on the right | Leanify.Types.ChosenAddRightCancelSemigroup α | addition permits cancellation of a common term on the right |
+| transitive as a relation | Leanify.Types.ChosenPreorder α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenPartialOrder α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenConditionallyCompletePartialOrder α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenConditionallyCompletePartialOrderSup α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenConditionallyCompletePartialOrderInf α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenCompletePartialOrder α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenChainCompletePartialOrder α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenOmegaCompletePartialOrder α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenCompleteSemilatticeSup α | the chosen weak comparison relation is transitive |
+| transitive as a relation | Leanify.Types.ChosenCompleteSemilatticeInf α | the chosen weak comparison relation is transitive |
+| idempotent in its meet | Leanify.Types.ChosenLattice α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenLattice α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenDistribLattice α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenDistribLattice α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenSemilatticeInf α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenSemilatticeSup α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenCompleteLattice α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenCompleteLattice α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenCompleteLinearOrder α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenCompleteLinearOrder α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenConditionallyCompleteLattice α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenConditionallyCompleteLattice α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenConditionallyCompleteLinearOrder α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenConditionallyCompleteLinearOrder α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenConditionallyCompleteLinearOrderBot α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenConditionallyCompleteLinearOrderBot α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenCompleteDistribLattice α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenCompleteDistribLattice α | the join of an element with itself is that element |
+| idempotent in its meet | Leanify.Types.ChosenCompletelyDistribLattice α | the meet of an element with itself is that element |
+| idempotent in its join | Leanify.Types.ChosenCompletelyDistribLattice α | the join of an element with itself is that element |
+| equipped with both lattice bounds | Leanify.Types.ChosenBooleanAlgebra α | every element lies between the least and greatest elements of this lattice |
+| equipped with both lattice bounds | Leanify.Types.ChosenHeytingAlgebra α | every element lies between the least and greatest elements of this lattice |
+| equipped with both lattice bounds | Leanify.Types.ChosenCoheytingAlgebra α | every element lies between the least and greatest elements of this lattice |
+| equipped with both lattice bounds | Leanify.Types.ChosenBiheytingAlgebra α | every element lies between the least and greatest elements of this lattice |
+| equipped with both lattice bounds | Leanify.Types.ChosenOrderFrame α | every element lies between the least and greatest elements of this lattice |
+| equipped with both lattice bounds | Leanify.Types.ChosenOrderCoframe α | every element lies between the least and greatest elements of this lattice |
+| equipped with both lattice bounds | Leanify.Types.ChosenCompleteBooleanAlgebra α | every element lies between the least and greatest elements of this lattice |
+| equipped with both lattice bounds | Leanify.Types.ChosenCompleteAtomicBooleanAlgebra α | every element lies between the least and greatest elements of this lattice |
+| cyclic in its arguments | Leanify.Types.ChosenBtw α | betweenness is preserved under cyclic permutation of the arguments |
+| asymmetric in its endpoints | Leanify.Types.ChosenSBtw α | the relation cannot also hold with the endpoints exchanged |
+| self distributive on the left | Leanify.Types.ChosenRack α | left translation distributes over the operation |
+| self distributive on the left | Leanify.Types.ChosenQuandle α | left translation distributes over the operation |
+| self distributive on the left | Leanify.Types.ChosenShelf α | left translation distributes over the operation |
+| self distributive on the left | Leanify.Types.ChosenUnitalShelf α | left translation distributes over the operation |
+| ordered from bottom to top | Leanify.Types.ChosenBounds α | the chosen least element is below the chosen greatest element |
+| compatible with composition | Leanify.Types.ChosenSemigroupAction β α | acting by the combined scalar agrees with composing the actions in order |
+| compatible with composition | Leanify.Types.ChosenAddSemigroupAction β α | acting by the combined scalar agrees with composing the actions in order |
+| transitive on points | Leanify.Types.ChosenTorsor β α | there is a group element carrying the second point to the first |
+| transitive on points | Leanify.Types.ChosenAddTorsor β α | there is a group element carrying the second point to the first |
+| involutive as an operation | Leanify.Types.ChosenStar α | the star operation is its own inverse |
+| normalized in its greatest common divisors | Leanify.Types.ChosenNormalizedGCDMonoid α | all chosen greatest common divisors are fixed by normalization |
+| normalized in its greatest common divisors | Leanify.Types.ChosenStrongNormalizedGCDMonoid α | all chosen greatest common divisors are fixed by normalization |
+| fixed at zero | Leanify.Types.ChosenNegZeroClass α | the negation operation fixes the specified zero |
+| fixed at one | Leanify.Types.ChosenInvOneClass α | the inversion operation fixes the specified one |
+| symmetric in the last two associator variables | Leanify.Types.ChosenRightPreLieRing α | interchanging the last two arguments preserves the associator |
+| linear in the first factor | Leanify.Types.ChosenRightPreLieAlgebra β α | scalar multiplication in the first factor scales the product |
+| compatible with every positive multiple map | Leanify.Types.ChosenDivisionData α | the chosen division undoes each positive natural multiple |
+| compatible with every positive power map | Leanify.Types.ChosenRootData α | raising the chosen root to its positive exponent recovers the element |
+| compatible with the rising factorial formula | Leanify.Types.ChosenBinomialRing α | the chosen multichoose times n factorial is the rising product of length n |
+| symmetric in the first two associator variables | Leanify.Types.ChosenLeftPreLieRing α | interchanging the first two arguments preserves the associator |
+| linear in the first factor | Leanify.Types.ChosenLeftPreLieAlgebra β α | scalar multiplication in the first factor scales the product |
+| balanced in its cyclic associator sums | Leanify.Types.ChosenAdmissibleRing α | the two cyclic sums of associators are equal |
+| linear in the first factor | Leanify.Types.ChosenAdmissibleAlgebra β α | scalar multiplication in the first factor scales the product |
+| compatible with the lie bracket | Leanify.Types.ChosenLieAlgebra β α | scaling the second argument scales the bracket |
+| additive in the module argument | Leanify.Types.ChosenLieRingModule β α | the action of each Lie ring element is additive |
+| compatible with divisibility in both arguments | Leanify.Types.ChosenGCDMonoid α | the chosen greatest common divisor divides each input |
+| associative on homogeneous elements | Leanify.Types.GradedMultiplicationChoice α | multiplication on elements tagged with their degrees is associative |
+| unital on homogeneous elements | Leanify.Types.GradedScalarChoice α | the homogeneous unit acts as the identity on the graded family |
+| equipped with an injective component map | Leanify.Types.InternalRingGrading α | the component map is injective |
+| equipped with an injective component map | Leanify.Types.InternalLieGrading β α | the component map is injective |
+| constant on the diagonal | Leanify.Types.ChosenHImp α | applying the operation twice to the same argument gives a result independent of that argument |
+| idempotent as an operation | Leanify.Types.ChosenKStar α | applying the unary operation twice has the same effect as applying it once |
+| inflationary | Leanify.Types.ChosenSuccOrder α | the selected element is above or equal to the original element |
+| deflationary | Leanify.Types.ChosenPredOrder α | the selected element is below or equal to the original element |
+| inflationary | Leanify.Types.ChosenSuccAddOrder α | the selected element is above or equal to the original element |
+| deflationary | Leanify.Types.ChosenPredSubOrder α | the selected element is below or equal to the original element |
+| strictly increasing | Leanify.Types.ChosenGradeOrder β α | strict comparisons imply strict comparisons of grades |
+| strictly increasing | Leanify.Types.ChosenGradeMinOrder β α | strict comparisons imply strict comparisons of grades |
+| strictly increasing | Leanify.Types.ChosenGradeMaxOrder β α | strict comparisons imply strict comparisons of grades |
+| strictly increasing | Leanify.Types.ChosenGradeBoundedOrder β α | strict comparisons imply strict comparisons of grades |
+| invertible in both directions | Leanify.Types.ChoiceOfBijection β α | the inverse function is a left and right inverse to the forward function |
+| bijective as an endomorphism | Leanify.Types.ChosenLinearEnd β α | the underlying function is bijective |
+| equipped with a two sided inverse | Leanify.Types.ChosenPermutationData α | the inverse function is both a left inverse and a right inverse |
+| bijective on the underlying modules | Leanify.Types.ModulePairMap α | the map is bijective as a function between the two modules |
+| bijective on weights | Leanify.Types.RootHomData β α | the linear map on the weight spaces is bijective |
+| polynomially generating | Leanify.Types.GeneratorFamilyData β α | the polynomial evaluation map at these generators is surjective |
+| invertible for addition | α | there is a bundled additive unit with this value |
+| additive as a function | α → α | the self map preserves binary sums |
+| zero on the diagonal | α → α → α | the binary operation sends every pair of equal arguments to zero |
+| reflexive on its carrier | Leanify.Types.ChosenEquivalenceRelation α | every element is related to itself |
+| zero preserving as a function | α → α | the function sends zero to zero |
+| zero preserving as an equivariant map | Leanify.Types.ChosenAdditiveEquivariantEnd β α | the equivariant additive map sends zero to zero |
+| independent over the scalar ring | Leanify.Types.FiniteModuleBasisFamily β α | the family of basis vectors is linearly independent over the scalar ring |
+| satisfied at the generators | Leanify.Types.RelationFamilyOfPresentation β α | each polynomial evaluates to zero at the generators of its presentation |
+| proper as a segment | Leanify.Types.ChosenPrincipalSegment β α | the segment misses at least one element of the target |
+| total on exponent vectors | Leanify.Types.ExponentComparison α | any two exponent vectors are comparable |
+| pointwise involutive | Leanify.Types.RootIndexPermutationFamily β α | the square of each permutation is the identity |
+| injective on root indices | Leanify.Types.RootPairingIndexBijection β α | distinct root indices have distinct images |
+| compatible with the scalar maps | Leanify.Types.ExtensionRingMap β α | the map takes the image of every scalar to its image in the target ring |
+| correct on the generators | Leanify.Types.GeneratorAssignment β α | each assigned polynomial evaluates to its source generator |
+| injective on relation indices | Leanify.Types.RelationIndexAssignment β α | distinct relation indices select distinct variables |
+| onto the algebra | Leanify.Types.PolynomialAlgebraMorphism β α | every element of the algebra is the image of a polynomial |
+| generating as a group | α → Prop | the subgroup generated by this set is the whole group |
+| closed under binary meets | α → Prop | the subset contains the meet of any two of its elements |
+| nonempty as a lower set | Leanify.Types.ChosenLowerSet α | the lower set contains an element |
+| nonempty as a sublattice | Leanify.Types.ChosenSublattice α | the sublattice contains an element |
+| closed under products | Leanify.Types.ChosenNonUnitalSubalgebra β α | the subalgebra contains each product of two of its elements |
+| multiplicative as a function | α → α | the self map preserves products |
+| normalized at the identity | Leanify.Types.AmalgamSubsets α | each subset contains the identity of its factor group |
+| nondegenerate as an integer matrix | Leanify.Types.LieBasisMatrixData β α | the associated bilinear pairing over the integers is nondegenerate |
+| pointwise nonzero | Leanify.Types.LieBasisFamilyData β α | each indexed vector is nonzero |
+| injective on the kernel | Leanify.Types.LieExtensionKernelMap β α | distinct elements of the kernel have distinct images |
+| bijective on the dual | Leanify.Types.RootCoweightEndomorphism β α | the linear endomorphism of the dual is bijective |
+| zero in the kernel | Leanify.Types.LieActionKernelPoint β α | the given element is zero in its Lie algebra |
+| bijective onto its target | Leanify.Types.FunctionWithTarget α | the function is bijective onto the specified target |
+| lower triangular on the ordered rows | Leanify.Types.RowTransformation α | all entries strictly above the diagonal vanish |
+| nonzero on the diagonal | Leanify.Types.RowTransformation α | every diagonal entry is nonzero |
+| unital | Leanify.Types.DividedPowerMap β α | the function takes one to one |
+| closed under brackets | Leanify.Types.RinehartSubmodule α | the bracket of any two members belongs to the same submodule |
+| injective after every base change | Leanify.Types.PolynomialLawData α | the map on tensor products is injective for every commutative semiring algebra over the base ring in the same universe |
+| split by the chosen polynomial expressions | Leanify.Types.GeneratorFamilyData β α | the chosen expressions form a right inverse of the algebra map from the polynomial ring |
+| of its main color at every original letter | Leanify.Types.JBMainLineOf α | each word on the line obtained from a letter of the original alphabet has the specified color |
+| variable in some coordinate | Leanify.Types.JBMainLineOf α | some coordinate of each word on the line at an original letter equals that letter |
+| without repeated main colors | Leanify.Types.JBFocusLinesOf α | the multiset of main colors has no repetitions |
+| without outgoing arrows | Leanify.Types.JBEmptyVertexOf α | there are no arrows from this vertex to any vertex, itself included |
+| of an inhabited parameter sort | Leanify.Types.JBSortedPathOf | the type of the specified parameter sort has an element |
+| recovered from its polynomial representative | Leanify.Types.JBQuotCoLayerOf | the abstraction of the chosen representative is the original layer (`QPF.abs`, `QPF.repr`) |
+| recovered by polynomial abstraction | Leanify.Types.JBMultiValueOf | abstracting the chosen representative returns the element |
+| represented by an original element | Leanify.Types.JBRelatedValueOf | the quotient map at the given argument vector takes some element to this class |
+| supported on a diagonal hecke triple | Leanify.Types.JBHeckeSumOf α | the two subgroups of the specified triple coincide |
+| central in the abelianized absolute galois group | Leanify.Types.JBGaloisAbOf α | the class commutes with every class in the topological abelianization |
+| trivial on the base presheaf | Leanify.Types.JBPresheafDerivOf | all values coming from the first ring presheaf have zero derivative |
+| unique in its universal structure | Leanify.Types.JBUniversalDiffOf | every choice of universal structure on this fixed derivation coincides with the given one |
+| equipped with generators on the selected open | Leanify.Types.JBLocalIndexOf | the corresponding restriction admits a generating system of sections |
+| equipped with a presentation on the selected open | Leanify.Types.JBPresentIndexOf | the corresponding restriction admits a presentation |
+| elementary in the simplex presentation | Leanify.Types.JBPresentedArrowOf | the morphism is a single generating face or degeneracy (`SimplexCategoryGenRel.faces`, `SimplexCategoryGenRel.degeneracies`) |
+| vertex-injective | Leanify.Types.JBSemiArrowOf | the associated map of finite ordinals is injective |
+| monic in simplicial sets | Leanify.Types.JBInnerHornOf | the inclusion is a monomorphism in the category of simplicial sets |
+| valid in the homotopy category | Leanify.Types.JBEdgeRelOf | the two edge paths have equal images in the quotient by the triangle relations |
+| represented by an edge | Leanify.Types.JBTwoHoMapOf | the class is the image of some edge between the given vertices |
+| split at the second factor | Leanify.Types.JBCofibrantBrownOf α | the chosen section followed by the second factor is the identity |
+| split at the first factor | Leanify.Types.JBFibrantBrownOf α | the first factor followed by the chosen retraction is the identity |
+| uniquely factorizable at the marked arrow | Leanify.Types.JBReedyOf | the marked arrow has a unique factorization into the first class followed by the second |
+| globally admissible with affine source | Leanify.Types.JBAffineTestOf | the source is affine and the map on global sections has the specified property (`AlgebraicGeometry.affineAnd`) |
+| admissible on every affine source open | Leanify.Types.JBAffineTestOf | the map from global sections of the target to sections on each affine open of the source has the specified property (`AlgebraicGeometry.sourceAffineLocally`) |
+| compatible along the marked arrow | Leanify.Types.JBPartialSectionOf | the arrow takes the specified source point to the specified target point |
+| indexed by a nonempty type | Leanify.Types.JBQuasiObjectOf α | the index type defining the complex shape is inhabited |
+| compatible with passage to the next page | Leanify.Types.JBSpectralArrowOf α | the induced map in homology agrees via the specified isomorphisms with the map on the next page |
+| compatible with the connecting maps | Leanify.Types.JBSpectralNaturalOf α | the morphism commutes with the connecting maps for every composable pair and every integer degree |
+| invertible in the groupoid | Leanify.Types.JBGeneratingEdgeOf | the image of this generating edge in the groupoid is an isomorphism |
+| represented by a central simple algebra | Leanify.Types.JBBrauerClassOf α | the class is the image of some finite-dimensional central simple algebra |
+| algebraic over the original field | Leanify.Types.JBSepFieldOf α | the element is a root of a nonzero polynomial with coefficients in the original field |
+| unchanged in homology under localization | Leanify.Types.JBMarkedComplexOf α | the localized and original homology objects at the marked index are isomorphic |
+| trivial on the base after postcomposition | Leanify.Types.JBDerivMapOf | the composite derivation kills all elements from the base presheaf |
+| trivial on the base ring | Leanify.Types.JBDerivComponentOf | the evaluated derivation vanishes on the image of the ring at the chosen object in the base presheaf |
+| trivial at the root | Leanify.Types.JBSpanningOf | the canonical tree arrow from the root to itself is the identity |
+| compatible with localization up to natural isomorphism | Leanify.Types.JBLocalizedMapOf | localizing then applying the comparison functor is naturally isomorphic to applying the original functor to complexes then localizing |
+| homotopic to the zero map | Leanify.Types.JBMapComplexOf | there exists a homotopy from this map to zero |
+| equivalent to reducedness | Leanify.Types.JBRingLawOf | the ring has no nonzero nilpotent elements |
+| preserved by localization | Leanify.Types.JBRingLawOf | the property passes from a ring to its localization at every submonoid |
+| detected at maximal ideals | Leanify.Types.JBRingLawOf | if the property holds after localization at every maximal ideal of the ring, it holds for the ring itself |
+| invariant under isomorphisms of arrows | Leanify.Types.JBCatRingLawOf | the morphism property respects isomorphisms |
+| local for finite standard coverings of the source | Leanify.Types.JARingHomClassOf | membership follows if it holds after localization at each member of a finite set generating the unit ideal of the source |
+| local for finite standard coverings of the target | Leanify.Types.JARingHomClassOf | membership follows if it holds after localizing the target at each member of a finite set generating its unit ideal |
+| stable under composition on either side with localizations at elements | Leanify.Types.JARingHomClassOf | closed under precomposition and postcomposition with localization maps at a single element |
+| stable with respect to equalizers under base change | Leanify.Types.JARingHomClassOf | for two algebra maps between algebras whose structure maps belong to the class, the canonical comparison from the base change of their equalizer to the equalizer after base change is bijective for every change of scalars |
+| polynomial in the witt coordinates | Leanify.Types.JBUnaryWittOf | each output coordinate is given by an integer polynomial in the input coordinates independent of the ring |
+| polynomial in the witt coordinates | Leanify.Types.JBBinaryWittOf | each output coordinate is given by an integer polynomial in both sets of input coordinates independent of the ring |
+| defined on an empty type | Leanify.Types.JBEmptyEquivOf | the domain of the bijection is empty |
+| of bounded diameter | α → β | the distances between all pairs of values have a common real upper bound |
+| compactly supported | α → β | the closure of the nonzero locus is compact |
+| zero-preserving | α → β | the function sends zero to zero |
+| clopen | α → Prop | a subset both open and closed in its ambient space |
+| distance-scaling | α → β | all extended distances are multiplied by one nonzero nonnegative real number |
+| boundedness-preserving | α → β | bounded sets have bounded images, equivalently the pullback of the target cobounded filter is below the source cobounded filter |
+| determined by the base and fiber maps | Leanify.Types.JFFAzGrothendieckOf α | The fiber component, transported along equality of base maps, distinguishes parallel arrows (Mathlib `CategoryTheory.Pseudofunctor.Grothendieck.Hom.fiber`) |
+| determined by the base and fiber maps | Leanify.Types.JFFAzCoGrothendieckOf α | The fiber component, transported along equality of base maps, distinguishes parallel arrows (Mathlib `CategoryTheory.Pseudofunctor.CoGrothendieck.Hom.fiber`) |
+| natural on the site | Leanify.Types.JFFAzPointOf α | The transformation from the target fiber functor to the source fiber functor commutes with every site arrow (Mathlib `CategoryTheory.GrothendieckTopology.Point.Hom.hom`) |
+| determined by the underlying cell | Leanify.Types.JFFAzEnrichedOf α | The underlying cell between the corresponding enriched arrows determines the comparison (Mathlib `CategoryTheory.CatEnrichedOrdinary.Hom.base'`) |
+| composed by existential quantification | Leanify.Types.JFFAzRelationsOf | The composite relates two endpoints exactly when they have a common intermediate witness (Mathlib `CategoryTheory.RelCat.Hom.rel`) |
+| normalized at the kernel | Leanify.Types.JFDPrLeftDataOf α | The chosen kernel comparison with itself is the identity (Mathlib `CategoryTheory.ShortComplex.LeftHomologyData.hi`) |
+| normalized at the cokernel | Leanify.Types.JFDPrLeftDataOf α | The chosen cokernel comparison with itself is the identity (Mathlib projection `CategoryTheory.ShortComplex.LeftHomologyData.hπ`) |
+| normalized at the kernel | Leanify.Types.JFDPrRightDataOf α | The chosen kernel comparison with itself is the identity (Mathlib projection `CategoryTheory.ShortComplex.RightHomologyData.hι`) |
+| normalized at the cokernel | Leanify.Types.JFDPrRightDataOf α | The chosen cokernel comparison with itself is the identity (Mathlib `CategoryTheory.ShortComplex.RightHomologyData.hp`) |
+| determined by the three chain components | Leanify.Types.JFLeftSCMorphismOf α | A parallel map with the same three components agrees with the given map of short complexes (Mathlib `CategoryTheory.ShortComplex.Hom`) |
+| normalized at the kernel | Leanify.Types.JESnakeInputOf α | The chosen kernel comparison with itself is the identity (Mathlib projection `CategoryTheory.ShortComplex.SnakeInput.h₀`) |
+| normalized at the cokernel | Leanify.Types.JESnakeInputOf α | The chosen cokernel comparison with itself is the identity (Mathlib projection `CategoryTheory.ShortComplex.SnakeInput.h₃`) |
+| compatible with the source homotopy in the middle degree | Leanify.Types.JFCCxEquivOf α | The source homotopy gives the middle component of the composite as the identity plus the two homotopy terms (Mathlib `CategoryTheory.ShortComplex.HomotopyEquiv.homotopyHomInvId`) |
+| compatible with the target homotopy in the middle degree | Leanify.Types.JFCCxEquivOf α | The target homotopy gives the middle component of the composite as the identity plus the two homotopy terms (Mathlib `CategoryTheory.ShortComplex.HomotopyEquiv.homotopyInvHomId`) |
+| determined by the three triangle components | Leanify.Types.JETriangleMorphismOf α | A parallel map with the same three components agrees with the given map of triangles (Mathlib `CategoryTheory.Pretriangulated.TriangleMorphism`) |
+| represented before imposing functoriality | Leanify.Types.JFGAzFreeOf α | The arrow has a representative in the free groupoid on the underlying quiver |
+| counital on the left | Leanify.Types.JFBCmComonadOf α | Applying the counit on the left after comultiplication gives the inverse left unitor (Mathlib `CategoryTheory.Bicategory.Comonad.comul`) (Mathlib `CategoryTheory.Bicategory.Comonad.counit`) (Mathlib `CategoryTheory.Bicategory.Comonad`) |
+| triangular on the left | Leanify.Types.JFBKAdjOf α | The left zigzag of the unit and counit is the composite of the left unitor with the inverse right unitor (Mathlib `CategoryTheory.Bicategory.Adj.Hom`) |
+| groupoidal | Leanify.Types.JFGAzGrpdOf | Every arrow in the groupoid is an isomorphism |
+| invertible on the original cone | Leanify.Types.JFSLfConeOf α | Transport to the mapped lift and back fixes the original cone (Mathlib `CategoryTheory.LiftableCone.validLift`) |
+| normalized at the lifted cone | Leanify.Types.JFSLfLimitOf α | The universal comparison of the lifted limit with itself is the identity (Mathlib `CategoryTheory.LiftsToLimit.makesLimit`) |
+| invertible on the original cocone | Leanify.Types.JFSLfCoconeOf α | Transport to the mapped lift and back fixes the original cocone (Mathlib `CategoryTheory.LiftableCocone.validLift`) |
+| normalized at the lifted cocone | Leanify.Types.JFSLfColimitOf α | The universal comparison of the lifted colimit with itself is the identity (Mathlib `CategoryTheory.LiftsToColimit.makesColimit`) |
+| normalized at the final cocone | Leanify.Types.JFPDnTransfiniteOf α | The comparison from the transfinite colimit to the final cocone itself is the identity (Mathlib `CategoryTheory.TransfiniteCompositionOfShape.isColimit`) |
+| compatible with the initial comparison | Leanify.Types.JFSCzRestrictedOf α | After forgetting the restriction the initial comparison and first inclusion recover the original arrow (Mathlib `CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape.toTransfiniteCompositionOfShape`) |
+| compatible with the stage inclusion | Leanify.Types.JFSCzStageOf α | The stage lifting arrow factors the composite along the cocone leg |
+| increasing in the nonpositive part | Leanify.Types.JETStructureOf α | The subcategories of objects of degree at most n increase with n (Mathlib `CategoryTheory.Triangulated.TStructure.le`) |
+| decreasing in the nonnegative part | Leanify.Types.JETStructureOf α | The subcategories of objects of degree at least n decrease with n (Mathlib `CategoryTheory.Triangulated.TStructure.ge`) |
+| commutative on the third face | Leanify.Types.JFHShConeOf α | The second comparison of the cone octahedron respects the third face (Mathlib projection `CategoryTheory.Triangulated.Octahedron.m₃`) |
+| commutative on the third face | Leanify.Types.JFHShFibreOf α | The second comparison of the fibre octahedron respects the third face (Mathlib projection `CategoryTheory.Triangulated.Octahedron'.m₃`) |
+| compatible with spectral connecting maps | Leanify.Types.JFSPzMapOf α | The underlying natural transformation intertwines the connecting maps up to the shift (Mathlib projection `CategoryTheory.Triangulated.SpectralObject.δ'`) (Mathlib `CategoryTheory.Triangulated.SpectralObject.Hom.hom`) |
+| exact at the targets of the connecting maps | Leanify.Types.JESpectralObjectOf β α | Each connecting map and the following structure map form an exact pair in the abelian category (Mathlib projection `CategoryTheory.Abelian.SpectralObject.δ'`) |
+| monic at every stage | Leanify.Types.JFFDzFiltrationOf α | Every stage maps by a monomorphism to the filtered object (Mathlib `CategoryTheory.Filtration.toMonoOver`) |
+| unital at every object | Leanify.Types.JFFnSubmonoidOf α | The chosen submonoid at each object contains the unit of the ambient monoid (Mathlib `CategoryTheory.SubmonoidFunctor.obj`) |
+| determined by the graded components | Leanify.Types.JFFDzGradedOf α | A transformation of the same grade between the same functors agrees with this one if all their components agree (Mathlib `CategoryTheory.GradedNatTrans.app`) |
+| compatible with addition of zero on the right | Leanify.Types.JFCRnShiftOf α | The additive comparison with zero on the right is the inverse zero comparison after transport (Mathlib `CategoryTheory.ShiftMkCore.add`) |
+| bijective on hom sets at every parameter | Leanify.Types.JFEnAdjOf α | Each parameter gives an adjunction and hence a bijection on corresponding hom sets (Mathlib `CategoryTheory.ParametrizedAdjunction.adj`) |
+| compatible with the commutation factor | Leanify.Types.JFHShSetupOf α | The central commutation factor compares the two orders of the elementary twists (Mathlib projection `CategoryTheory.CommShift₂Setup.ε`) |
+| normalized at shift zero | Leanify.Types.JFShFamilyOf α β | At every degree the comparison for a shift by zero agrees with the canonical isomorphism (Mathlib `CategoryTheory.SingleFunctors.shiftIso`) |
+| compatible with shifts in the second variable | Leanify.Types.JFSTzBifunctorOf α | Fixing the first argument gives a functor commuting with all integral shifts |
+| determined by the underlying kleisli map | Leanify.Types.JFACrKleisliHomOf α | Parallel Kleisli arrows agree if their maps in the base category agree |
+| determined by the underlying cokleisli map | Leanify.Types.JFUMdHomOf α | Parallel cokleisli arrows agree if their maps in the base category agree |
+| commutative on the slice triangle | Leanify.Types.JFUAzOverOf α | The underlying map respects the two structure maps (Mathlib `CategoryTheory.Over.Hom.left`) |
+| commutative on the coslice triangle | Leanify.Types.JFUAzUnderOf α | The underlying map respects the two structure maps (Mathlib `CategoryTheory.Under.Hom.right`) |
+| commutative on the structured triangle | Leanify.Types.JFUAzStructuredArrowOf α | The image of the component map intertwines the two structured arrows (Mathlib `CategoryTheory.StructuredArrow.Hom.right`) |
+| commutative on the costructured triangle | Leanify.Types.JFUAzCostructuredArrowOf α | The image of the component map intertwines the two costructured arrows (Mathlib `CategoryTheory.CostructuredArrow.Hom.left`) |
+| compatible with the left difference | Leanify.Types.JFUAzLeftOf α | The difference of the left components factors through the diagonal |
+| compatible with the right difference | Leanify.Types.JFUAzRightOf α | The difference of the right components factors through the diagonal |
+| normalized on the summand cofans | Leanify.Types.JESplitOf α | For each simplex the coproduct comparison of the splitting cofan to itself is the identity (Mathlib `CategoryTheory.SimplicialObject.Splitting.isColimit'`) (Mathlib `CategoryTheory.SimplicialObject.Splitting`) |
+| split at the augmentation | Leanify.Types.JFSSzExtraOf α | The section followed by the augmentation is the identity |
+| split at the first face | Leanify.Types.JFSSzExtraOf α | In each dimension the extra degeneracy splits the zeroth face (Mathlib `CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.s`) |
+| compatible with the zeroth face | Leanify.Types.JFSSzHomotopyOf α | The zeroth homotopy map followed by the zeroth face recovers the second endpoint (Mathlib `CategoryTheory.SimplicialObject.Homotopy.h`) |
+| confined to the endpoint interval | Leanify.Types.JBThickPathOf α | Each vertex of this thickening path lies in the closed interval between its endpoints |
+| looped at every vertex | Leanify.Types.JFSSzQuivOf | Each vertex supports at least one loop |
+| fixed by left convolution with the unit | Leanify.Types.JFMCzConvOf α | The convolution unit acts on the left as the identity |
+| cocommutative on its carrier | Leanify.Types.JFMCzCommOf α | The underlying comonoid structure is cocommutative (Mathlib `CategoryTheory.CommComon.comon`) |
+| left invertible under convolution by its antipode | Leanify.Types.JFMCzHopfOf α | The antipode convolved on the left with the identity gives the convolution unit |
+| compatible with the braiding maps | Leanify.Types.JFFnLaxBraidedFunctorOf α β | The tensor comparison is compatible with braiding in the two categories (Mathlib `CategoryTheory.LaxBraidedFunctor.laxBraided`) |
+| normalized on the defining wedges | Leanify.Types.JFTStInternalOf α β | The comparison of the defining limit wedge with itself is the identity at every object (Mathlib `CategoryTheory.MonoidalCategory.DayConvolutionInternalHom.isLimitWedge`) |
+| compatible with the factored arrow | Leanify.Types.JFRAzSieveOf α | The two sieve factors compose to the specified arrow |
+| compatible with the covering maps | Leanify.Types.JFRAzRefineOf α | Each refinement map commutes with the maps into the covered object |
+| compatible with descent to every cocone | Leanify.Types.JFSVtUniversalOf α | Each descended map factors the legs of its target cocone (Mathlib `CategoryTheory.Functor.CoconeTypes.IsColimitCore.desc`) |
+| equalized by the selected arrow | Leanify.Types.JFRAzOrthogonalOf α | The two arrows agree on the specified source |
+| compatible on all overlap indices | Leanify.Types.JFHyperPreDenseOf α β | Every index over a pair of members gives two equal composites to the base (Mathlib projection `CategoryTheory.Functor.PreOneHypercoverDenseData.I₁'`) |
+| strictly compatible with the lifted functors | Leanify.Types.JFCHzLocalizationOf α | The chosen lift recovers the original functor on the nose after precomposition (Mathlib `CategoryTheory.Localization.StrictUniversalPropertyFixedTarget.lift`) |
+| normalized on identities in the localization presentation | Leanify.Types.ArrowsOf α → Prop | For each object the image of its identity is related to the trivial path by a defining relation (Mathlib `CategoryTheory.Localization.Construction.relations`) |
+| normalized on the chosen wedges | Leanify.Types.JFCHzEndsOf α | Every chosen wedge has the identity as its universal comparison to itself |
+| normalized on the chosen cowedges | Leanify.Types.JFCHzCoendsOf α | Every chosen cowedge has the identity as its universal comparison to itself |
+| invertible on the canonical colon map | Leanify.Types.JFCHzRadicalOf α | The canonical map from this preradical to its colon with itself is an isomorphism |
+| inverted by all functors to large categories | Leanify.Types.ArrowsOf α | Every functor to a large category sends the given arrow to an isomorphism (Mathlib `CategoryTheory.LargeCategory`) |
+| inverted by all functors to large groupoids | Leanify.Types.ArrowsOf α | Every functor to a large groupoid sends the given arrow to an isomorphism (Mathlib `CategoryTheory.LargeGroupoid`) |
+| invertible on all page comparisons | Leanify.Types.JFSIzFiniteOf α | At every bidegree the comparison from page homology to the following page is invertible |
+| invertible on the initial page comparisons | Leanify.Types.JFSIzTwoOf α | At every bidegree the comparison to the second available page is invertible |
+| compatible with restrictions at limit stages | Leanify.Types.JFDBdStepsOf α | At a limit stage the chosen lift restricts to every member of the compatible family (Mathlib `CategoryTheory.Functor.WellOrderInductionData.lift`) |
+| unital on the last index | Leanify.Types.JFCRnTriangleOf α | Combining a zero middle degree with the last index preserves that index (Mathlib projection `CategoryTheory.GradedObject.TriangleIndexData.p₂₃`) |
+| preserved by passage to subobjects | Leanify.Types.JFDMzInvariantOf α | The induced function on subobjects has the given value on each representative (Mathlib `CategoryTheory.Subobject.lift`) |
+| compatible with the shifted differentials | Leanify.Types.JFDMzDifferentialOf α | The shifted linear map after the source differential equals the target differential after the original linear map |
+| determined by the upper and lower components | Leanify.Types.JFHSzDoldOf α | Agreement on the upper component and on each lower component gives equality (Mathlib `AlgebraicTopology.DoldKan.MorphComponents.b`) |
+| normalized on the associated kernel fork | Leanify.Types.JFHSzPullbackOf α | The pullback property gives a universal kernel fork whose self-comparison is the identity (Mathlib `CategoryTheory.Square.isPullbackEquivIsLimitKernelFork`) |
+| normalized on the associated cokernel cofork | Leanify.Types.JFHSzPushoutOf α | The pushout property gives a universal cokernel cofork whose self-comparison is the identity (Mathlib `CategoryTheory.Square.isPushoutEquivIsColimitCokernelCofork`) |
+| recoverable from the two projections | Leanify.Types.JFHSzSetOf | The inverse of the canonical bijection recovers each vertex element from its two projections (Mathlib `CategoryTheory.Limits.PullbackCone.isLimitEquivBijective`) |
+| determined by its action on elements | Leanify.Types.FiniteLatticeArrow | Parallel arrows agree if the underlying bounded lattice homomorphisms agree on all elements (Mathlib `FinBddDistLat.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArPreordOf | Parallel arrows agree if the underlying monotone maps agree on all elements (Mathlib `Preord.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArPartOrdOf | Parallel arrows agree if the underlying monotone maps agree on all elements (Mathlib `PartOrd.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArPartOrdEmbOf | Parallel arrows agree if the underlying order embeddings agree on all elements (Mathlib `PartOrdEmb.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArLatOf | Parallel arrows agree if the underlying lattice homomorphisms agree on all elements (Mathlib `Lat.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArDistLatOf | Parallel arrows agree if the underlying lattice homomorphisms agree on all elements (Mathlib `DistLat.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArBddOrdOf | Parallel arrows agree if the underlying bounded order homomorphisms agree on all elements (Mathlib `BddOrd.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArBddLatOf | Parallel arrows agree if the underlying bounded lattice homomorphisms agree on all elements (Mathlib `BddLat.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArBddDistLatOf | Parallel arrows agree if the underlying bounded lattice homomorphisms agree on all elements (Mathlib `BddDistLat.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArBoolAlgOf | Parallel arrows agree if the underlying bounded lattice homomorphisms agree on all elements (Mathlib `BoolAlg.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArHeytAlgOf | Parallel arrows agree if the underlying Heyting homomorphisms agree on all elements (Mathlib `HeytAlg.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArFrmOf | Parallel arrows agree if the underlying frame homomorphisms agree on all elements (Mathlib `Frm.Hom.hom'`) |
+| determined by its action on elements | Leanify.Types.JFOArLinOrdOf | Parallel arrows agree if the underlying monotone maps agree on all elements (Mathlib `LinOrd.Hom.hom'`) |
+| recovered from its enrichment in sets | Leanify.Types.JFCCzOrdinaryOf α | Forgetting the set enrichment returns the original category structure (Mathlib `CategoryTheory.enrichedCategoryTypeEquivCategory`) |
+| represented bijectively by the small product comparison | Leanify.Types.JFCCzFamilyOf | The comparison from the categorical product to the resized type of dependent tuples is bijective (Mathlib `CategoryTheory.Limits.Types.Small.productIso`) |
+| bijective onto the standard initial set | Leanify.Types.JFCCzInitialOf | The presentation composed with the canonical isomorphism gives a bijection to the empty set (Mathlib `CategoryTheory.Limits.Types.initialIso`) |
+| bijective onto the standard terminal set | Leanify.Types.JFCCzTerminalOf | The presentation composed with the canonical isomorphism gives a bijection to the standard singleton (Mathlib `CategoryTheory.Limits.Types.terminalIso`) |
+| equipped with a natural yoneda comparison | Leanify.Types.JFDCzDiagramOf α | The comparison from the colimit of the representables to the representable associated to the limit is natural (Mathlib `CategoryTheory.Presheaf.preservesLimitHomFamily`) The target is represented by the opposite of the limit (Mathlib `CategoryTheory.Presheaf.preservesLimitHomFamilyTgt`) |
+| recovered by restricting the combined family | Leanify.Types.JFDCzFamiliesOf | Restriction along each injection of the disjoint sum recovers the corresponding input family (Mathlib `CategoryTheory.Pi.sum`) |
+| unchanged by the two monoidal transfers | Leanify.Types.JFDCzAdjunctionOf | Passing to the oplax structure on the left adjoint and back recovers the lax structure (Mathlib `CategoryTheory.Adjunction.laxMonoidalEquivOplaxMonoidal`) |
+| determined by the original two-cell | Leanify.Types.JFCTzOppositeOf α | Parallel opposite two-cells agree if they have the same two-cell in the original bicategory (Mathlib `Bicategory.Opposite.Hom2.unop2`) |
+| determined by its pointwise values | Leanify.Types.TypeCategoryArrow β α | An arrow of sets is determined by the values of its underlying function (Mathlib `TypeCat.Hom.hom'`) |
+| preserving the distinguished point | Leanify.Types.JFCTzPointedOf | The underlying map preserves a distinguished point (Mathlib `Pointed.Hom.toFun`) |
+| preserving both distinguished points | Leanify.Types.JFCTzBipointedOf | The underlying map preserves the two ordered distinguished points (Mathlib `Bipointed.Hom.toFun`) |
+| compatible with every acting element | Leanify.Types.JFCTzActionOf | The equivariance identity holds at every point |
+| of cardinality equal to its index | Leanify.Types.JFCTzFiniteOf | The cardinality of the image of a skeletal object equals the natural number indexing it (Mathlib `FintypeCat.Skeleton.incl`) |
+| recovered from its index | Leanify.Types.JFCTzFiniteOf | The object indexed by the length is the original object (Mathlib `FintypeCat.Skeleton.mk`) The length is the index of the skeletal object (Mathlib `FintypeCat.Skeleton.len`) |
+| below the bound after passage to the subtype | Leanify.Types.JFCTzBoundOf | The inclusion diagram sends each subset to the set of its elements and preserves the strict size bound (Mathlib `HasCardinalLT.Set.functor`) |
+| normalized on the inclusion cocone | Leanify.Types.JFCTzCoconeOf | The inclusion cocone is colimiting and its universal comparison to itself is the identity (Mathlib `HasCardinalLT.Set.isColimitCocone`) The inclusion cocone has the ambient set as vertex (Mathlib `HasCardinalLT.Set.cocone`) |
+| determined by the underlying bimodule arrow | Leanify.Types.BimoduleArrow α | An arrow commuting with both actions is determined by the arrow in the ambient monoidal category (Mathlib `Bimod.Hom.hom`) |
+| compatible with the additive identity | Leanify.Types.CategoricalTopModule α | The underlying continuous linear map takes zero to zero (Mathlib `TopModuleCat.Hom.hom'`) |
+| bijective on underlying bialgebras | Leanify.Types.JFULzHopfOf α | The underlying bialgebra equivalence is bijective (Mathlib `CommHopfAlgCat.ofIso`) |
+| cancellable against its reverse in one step | Leanify.Types.SymmetricArrowOf α | The identity path is related to the arrow followed by its reverse in the defining relation for the free groupoid (Mathlib `Quiver.FreeGroupoid.redStep`) |
+| equipped with commuting actions | Leanify.Types.InternalBimoduleData α | The two orders of the actions agree after inserting the associator |
+| marked by two distinct elements | Leanify.Types.TwoPObject | There are distinct elements of the underlying set (Mathlib `TwoP.X`) The elements are precisely the two marked points in order (Mathlib `TwoP.toTwoPointing`) |
+| nontrivial for distinct marked points | Leanify.Types.JCBipointedOf | The carrier has two distinct elements whenever the marked points differ (Mathlib `Bipointed.X`) The points used are the ordered pair of marks (Mathlib `Bipointed.toProd`) |
+| invertible as a pointed map | Leanify.Types.JFMOzEquivOf | The pointed morphism associated to a point-preserving bijection is invertible (Mathlib `Pointed.Iso.mk`) |
+| discrete on the underlying space | Leanify.Types.JFDAzActionOf α | All subsets of the underlying space are open |
+| compatible with zero as a categorical arrow | Leanify.Types.JFDAzEquivOf | The arrow of the associated categorical isomorphism preserves zero (Mathlib `GrpWithZero.Iso.mk`) |
+| strictly zero in sufficiently low degrees | Leanify.Types.JFLBzComplexOf α | Every term below some integer vanishes |
+| cohomologically zero in sufficiently low degrees | Leanify.Types.JFLBzDerivedOf α | The standard t-structure places the object in degrees at least n for some integer n |
+| recovered from the induced null-homotopy | Leanify.Types.JFLBzHomotopyOf α | The canonical homotopy to zero recovers each supplied component in the allowed degrees (Mathlib `Homotopy.nullHomotopy'`) |
+| factored uniquely through the universal derivation | Leanify.Types.JFUDzComparisonOf | The canonical comparison of module presheaves takes the universal derivation to the given one and is unique with this property (Mathlib `PresheafOfModulesOfCommRing.Derivation.Universal.desc`) |
+| recovered from its vertex | Leanify.Types.JFDLzPairwiseLabelOf | Decoding the label and reading off the indices returns the original label |
+| recovered from its vertex | Leanify.Types.JFDLzMulticospanLabelOf | Decoding the label and reading off the indices returns the original label |
+| recovered from its vertex | Leanify.Types.JFDLzMultispanLabelOf | Decoding the label and reading off the indices returns the original label |
+| compatible with composition of the underlying bialgebra maps | Leanify.Types.JFHCzPairOf α | The underlying bialgebra map of the categorical composite is the composite of the two underlying bialgebra maps (Mathlib `CommHopfAlgCat.Hom.hom`) |
+| identity preserving | Leanify.Types.OrderedMultiplicativeChoice β α | the underlying function preserves the identity |
+| zero preserving | Leanify.Types.OrderedAdditiveChoice β α | the underlying function preserves the zero |
+| zero preserving | Leanify.Types.OrderedZeroChoice β α | the underlying function preserves the zero |
+| identity preserving | Leanify.Types.StarMonoidChoice β α | the underlying function preserves the identity |
+| identity preserving | Leanify.Types.StarMultiplicativeChoice β α | the underlying function preserves the identity |
+| compatible with the projections | Leanify.Types.MiddleGroupIso β α | the projection to the quotient after the isomorphism equals the original projection |
+| compatible with the projections | Leanify.Types.AddMiddleGroupIso β α | the projection to the quotient after the isomorphism equals the original projection |
+| faithfully presented | Leanify.Types.MarkedCoxeterGroup β α | distinct group elements have distinct presented images |
+| nonempty | Leanify.Types.RightTransversalData α | the transversal contains at least one group element |
+| nonempty | Leanify.Types.AddRightTransversalData α | the transversal contains at least one group element |
+| represented by a left transversal | Leanify.Types.DifferenceClassData α | some left transversal has the given difference class |
+| identity preserving | Leanify.Types.AwayData β α | the underlying homomorphism sends the identity to the identity |
+| zero preserving | Leanify.Types.AddAwayData β α | the underlying homomorphism sends the zero to the zero |
+| of length one | Leanify.Types.ProductWordOf α | the word consists of its first letter alone |
+| of length one | Leanify.Types.SumWordOf α | the word consists of its first letter alone |
+| coefficientwise strictly monotone | Leanify.Types.HahnSeedData α | the coefficient map of the seed on each Archimedean stratum is strictly monotone |
+| correctly pivoted | Leanify.Types.EchelonOutput α | the matrix is in row echelon form and the listed pivots identify the leading entries, with none in zero rows |
+| linear on morphisms | Leanify.Types.MoritaData α | the forward functor of the underlying equivalence of module categories acts linearly on morphisms |
+| of order zero | Leanify.Types.RecurrenceSpecification α | the order of the recurrence is zero |
+| bijective in both directions | Leanify.Types.RepresentationIsoData β α | the forward and inverse functions are both bijective |
+| invariant under the representation | Leanify.Types.RepresentationSubmodule β α | each action map sends the submodule into itself |
+| bicontinuous | Leanify.Types.TopActionEquivData β α | the underlying linear isomorphism and its inverse are continuous |
+| acting by continuous operators | Leanify.Types.TopActionData β α | each group element acts by a continuous linear map |
+| nonempty | Leanify.Types.MarkedFaceData α | at least one vertex belongs to the face |
+| shared by the lines | Leanify.Types.FocusWord α | every line takes this value at the blank parameter |
+| realized in the adjoint module | Leanify.Types.AdjointWeightData β α | the generalized weight space of this function in the adjoint module is nonzero |
+| bounded above | Leanify.Types.OmegaObjectChain | a single element bounds every term |
+| multiplicative identity | Leanify.Types.FreeProductPowerClass β α | the unit of the power algebra quotient |
+| uniquely determined by its coordinates | Leanify.Types.AlgebraicEmbedding α | any embedding with the same coordinate system equals the given embedding |
+| zero in the lie algebra | Leanify.Types.CartanPointA α | the zero element of this presented Lie algebra |
+| zero in the lie algebra | Leanify.Types.CartanPointB α | the zero element of this presented Lie algebra |
+| zero in the lie algebra | Leanify.Types.CartanPointC α | the zero element of this presented Lie algebra |
+| zero in the lie algebra | Leanify.Types.CartanPointD α | the zero element of this presented Lie algebra |
+| zero in the lie algebra | Leanify.Types.CartanPointE6 α | the zero element of this presented Lie algebra |
+| zero in the lie algebra | Leanify.Types.CartanPointE7 α | the zero element of this presented Lie algebra |
+| zero in the lie algebra | Leanify.Types.CartanPointE8 α | the zero element of this presented Lie algebra |
+| zero in the lie algebra | Leanify.Types.CartanPointF4 α | the zero element of this presented Lie algebra |
+| zero in the lie algebra | Leanify.Types.CartanPointG2 α | the zero element of this presented Lie algebra |
+| represented by a splitting | Leanify.Types.SplittingOrbit β α | some splitting has the given class |
+| represented by a splitting | Leanify.Types.AddSplittingOrbit β α | some splitting has the given class |
+| additively zero | Leanify.Types.SemimoduleCatElement α | the zero element in this object |
+| additively zero | Leanify.Types.CommAlgCatElement α | the zero element in this object |
+| additively zero | Leanify.Types.CommBialgCatElement α | the zero element in this object |
+| additively zero | Leanify.Types.CommHopfAlgCatElement α | the zero element in this object |
+| idempotent | Leanify.Types.MagmaCatElement | combining the element with itself gives the same element |
+| idempotent | Leanify.Types.AddMagmaCatElement | combining the element with itself gives the same element |
+| componentwise zero | Leanify.Types.ChainHomotopyDatum α | every component of the homotopy vanishes |
+| componentwise zero | Leanify.Types.CochainHomotopyDatum α | every component of the homotopy vanishes |
+| bijective on carriers | Leanify.Types.NamedSemimoduleCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedModuleCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedAlgCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedCommAlgCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedCoalgCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedBialgCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedCommBialgCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedHopfAlgCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedCommHopfAlgCatArrow α | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedMagmaCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedAddMagmaCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedSemigrpArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedAddSemigrpArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedMonCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedAddMonCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedCommMonCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedAddCommMonCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedGrpCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedAddGrpCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedCommGrpCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedAddCommGrpCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedRingCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedCommRingCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedSemiRingCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedCommSemiRingCatArrow | the underlying map of sets is bijective |
+| bijective on carriers | Leanify.Types.NamedBoolRingArrow | the underlying map of sets is bijective |
+| trivial as a group | Leanify.Types.LZGrpCatOf | the underlying group has just one element |
+| trivial as a group | Leanify.Types.JFAddGrpCatOf | the underlying group has just one element |
+| trivial as a group | Leanify.Types.JFCommGrpCatOf | the underlying group has just one element |
+| trivial as a group | Leanify.Types.LZAddCommGrpCatOf | the underlying group has just one element |
+| represented by a constant | Leanify.Types.QAAdjoinOf α | the class is in the image of the base ring in the quotient by its defining polynomial |
+| closed under the involution | Leanify.Types.UnitalStarAlgebraChoice β α | taking the star of an element keeps it in the chosen subalgebra |
+| closed under left multiplication | Leanify.Types.GradingIdealData α | multiplication on the left by any element of the ambient ring preserves membership |
+| self inverse | Leanify.Types.QuotientUnitClass α | a representative of the class is congruent to a representative of its inverse |
+| self inverse | Leanify.Types.AddQuotientUnitClass α | a representative of the class is congruent to a representative of its inverse |
+| represented by a vector | Leanify.Types.RepresentationCoinvariant β α | the class comes from a vector of this representation |
+| compound | Leanify.Types.PrintedProductExpressionData | a parenthesized product of two printed expressions |
+| compound | Leanify.Types.PrintedSumExpressionData | a parenthesized sum of two printed expressions |
+| zero on repeated arguments | Leanify.Types.JBEqualFactorMultiOf | the value is zero whenever two distinct indices carry equal arguments |
+| bicontinuous | Leanify.Types.JBBareAlgebraIsoOf | both the forward and inverse functions are continuous |
+| zero off the specified compact set | Leanify.Types.JBFunctionWithCompactOf | the function is zero at each point outside that set |
+| surjective on principal upper sets | α → β | for each a, the image of the principal upper set of a is exactly the principal upper set of f(a) |
+| eventually in the specified subsets | Leanify.Types.JBFamilyUnrestrictedOf | the set of indices at which the coordinate belongs to the corresponding subset belongs to the index filter |
+| closed | Leanify.Types.JBTopSubsetOf | closed in the specified topology |
+| nonempty | Leanify.Types.JBTopSubsetOf | containing a point |
+| cauchy | Leanify.Types.JBHilbertSeqOf | a Cauchy sequence in the norm uniformity |
+| convergent | Leanify.Types.JBHilbertSeqOf | converges in the norm topology to a point of the given Hilbert space |
+| compatible with the projection over the base set | Leanify.Types.JBTrivializationChartOf | the source is the inverse image of the specified base set, the target its product with the model fiber and the first coordinate equals the projection on the source |
+| compatible with the projection over the base set | Leanify.Types.JBPretrivializationChartOf | the source is the inverse image of the specified base set, the target its product with the model fiber and the first coordinate equals the projection on the source |
+| exhaustive over the base | Leanify.Types.JBAtlasFamilyOf | each base point belongs to the base set of some member of the family |
+| mutually inverse | Leanify.Types.JBFibreTransitionsOf | both composites are the identity on the model fiber |
+| defined on the entire source type | Leanify.Types.JBModelPartialOf | the source set of the partial equivalence is the whole type |
+| exhaustive on the source type | Leanify.Types.JBChartSeedAtlasOf | every point of the source type lies in the source of at least one member |
+| valid with surjective derivative | Leanify.Types.JBStrictJetOf | the proposed map is a strict Fréchet derivative at the specified point and is onto |
+| termwise nonzero | Leanify.Types.JBVectorSeqOf | each term is nonzero |
+| given by projection followed by the essential isomorphism and inclusion | Leanify.Types.JBFredholmPiecesOf | the operator first projects onto the essential domain summand, then applies the specified equivalence and includes the result in the codomain |
+| related by the bessel potential operator | Leanify.Types.JBPotentialPairOf | the Bessel potential of the distribution equals the tempered distribution represented by the Lp class |
+| compactly supported inside the open set | Leanify.Types.JBOpenTestCandidateOf | the closure of the nonzero locus is compact and contained in the given open set |
+| in the closed hull of the ambient box | Leanify.Types.JBAmbientBoxPointOf | every coordinate lies between the ambient bounds including both endpoints |
+| additive over partitions | Leanify.Types.JBBoxValuesOf | the sum of the values on the member boxes of each partition equals the value on the partitioned box, for every box in the specified domain |
+| disjoint in the box order | Leanify.Types.JBPossiblyEmptyBoxesOf | the meet of the two boxes is the empty box |
+| disjoint as sets | Leanify.Types.JBPossiblyEmptyBoxesOf | the sets of points of the two boxes have empty intersection |
+| bicontinuous | Leanify.Types.JBTopologicalSemiOf | the forward and inverse functions are both continuous |
+| norm-preserving | Leanify.Types.JBNormedSemiOf | the norm of every vector is equal to the norm of its image |
+| distance-preserving | Leanify.Types.JBAffineNormedEquivOf | every pair of points has the same distance as its image pair |
+| separated at the specified packing radius | Leanify.Types.JBDeloneConfigurationOf α | distinct points in the configuration are strictly farther apart than its given packing radius |
+| compatible with the group operations | TopologicalSpace α | the topology makes multiplication and inversion continuous |
+| compatible with the additive group operations | TopologicalSpace α | the topology makes addition and negation continuous |
+| compatible with the ring operations | TopologicalSpace α | the topology makes addition, multiplication and negation continuous |
+| commutative under multiplication | Leanify.Types.LZCommRingCatOf | every pair of elements commutes under multiplication |
+| inclusive of all singletons | Leanify.Types.JBSetCollectionOf | each singleton in the ground set belongs to this family |
+| closed under arbitrary unions | Leanify.Types.JBSetCollectionOf | the union of every subfamily belongs to the family |
+| finite | Leanify.Types.JBSetCollectionOf | the family has finitely many members |
+| limiting | Leanify.Types.JBProfiniteConeOf | the cone satisfies the universal property of a limit |
+| realizable by a limiting cone in profinite spaces | Leanify.Types.JBFinitaryTowerOf | the diagram of associated discrete profinite spaces has a categorical limit |
+| continuous by the open set criterion | Leanify.Types.JBContinuousPairOf | the preimage of every open set is open |
+| admissible | Leanify.Types.JBPrelocalSectionOf | the given prelocal predicate holds of this section |
+| admissible at every selected index | Leanify.Types.JBRefinementMembersOf | the prescribed condition holds at every selected index |
+| marked inside its finite set | Leanify.Types.JBReductionBallOf α | the distinguished point belongs to the specified finite set |
+| strictly increasing | Leanify.Types.JBFiniteChainMapOf | strict inequalities are preserved |
+| the union of the base and the selected open cells | Leanify.Types.JBCWSubcomplexDataOf | the underlying subset equals the union of the relative base and the open cells indexed in the subcomplex in each dimension |
+| invertible | Leanify.Types.JBComparisonTheoryOf | an isomorphism in the category of functors |
+| compatible with both endpoints | Leanify.Types.JBLeftHomotopyMapOf | the composites with the two inclusions are the given arrows in order |
+| split at both endpoints | Leanify.Types.JBPrecylinderDataOf | both inclusions have the designated common retraction |
+| compatible with both endpoints | Leanify.Types.JBRightHomotopyMapOf | the composites with the two projections are the given arrows in order |
+| split at both endpoints | Leanify.Types.JBPrepathDataOf | both projections have the designated common section |
+| defined by a pushout square | Leanify.Types.JFCellAttachmentOf α | the square with the map to the old object and the coproduct of attaching maps as its span is a pushout |
+| monic as a simplicial map | Leanify.Types.JBSimplicialArrowOf | a monomorphism in the category of simplicial sets |
+| closed at its source | Leanify.Types.JBOneArrowOf | an edge with equal source and target vertices |
+| tail-preserving | Leanify.Types.JBSegalJoinOf | the zeroth face of the concatenation is the specified tail simplex |
+| given by an inner horn inclusion | Leanify.Types.JBSimplicialArrowOf | the inclusion of a standard horn whose missing face is neither first nor last |
+| isometrically self-dual | Leanify.Types.JBRealHilbertCertOf α | there exists a linear isometric equivalence of the real space with its strong dual |
+| universal over its tower | Leanify.Types.JBLightConeOf | a limit cone over the given inverse sequence |
+| factored by its canonical lift | Leanify.Types.JBLightCandidateOf | composing its lift into the limit with each projection gives the corresponding leg |
+| nonempty as a box | Leanify.Types.JBExtendedBoxOf α | the represented region has a point |
+| universal for descent from the domains | Leanify.Types.JFCellAttachmentOf α | the canonical map from the domain coproduct to each other cofan factors every leg |
+| universal for descent from the codomains | Leanify.Types.JFCellAttachmentOf α | the canonical map from the codomain coproduct to each other cofan factors every leg |
+| constant over a fixed family | Leanify.Types.JBDependsSectionOf α | the family is constant and the section everywhere takes the same value |
+| solvable at the target | Leanify.Types.JBRankStepOf | the specified type at the target submodule is inhabited |
+| in the root-generated subalgebra | Leanify.Types.JBCycloImageEltOf | in the subalgebra generated over the chosen ring by all solutions of the specified power equation with right side one |
+| representable by a reduced polynomial | Leanify.Types.JBFiniteFunctionOf | the evaluation function of a polynomial in the same variables of individual degrees below the field size |
+| faithful on generator indices | Leanify.Types.JBFreeLiftOf α | the specified generating map is injective |
+| formed by simplices generating the same simplicial subset | Leanify.Types.JBSimplexPairOf | the two simplices generate the same simplicial subset |
+| formed by simplices having the same nondegenerate representative | Leanify.Types.JBSimplexPairOf | the canonical nondegenerate representatives of the two simplices coincide |
+| covered at its selected index | Leanify.Types.PointedAtlas | the marked point is in the image of the specified chart |
+| weakly increasing | Leanify.Types.WeakComparisonRule α | the first operand is at most the second |
+| strictly increasing | Leanify.Types.WeakComparisonRule α | the first operand is less than the second |
+| decided nondecreasing | Leanify.Types.TotalComparisonRule α | the weak order decision returns true |
+| decided equal | Leanify.Types.TotalComparisonRule α | the equality decision returns true |
+| decided increasing | Leanify.Types.TotalComparisonRule α | the strict order decision returns true |
+| tied | Leanify.Types.TotalComparisonRule α | the three-way comparison returns equality |
+| of size zero | Leanify.Types.FiniteEnumerationData | the enumeration has no elements |
+| on the finite side | Leanify.Types.CardinalityDichotomy | the carrier satisfies Finite |
+| on the singleton side | Leanify.Types.SingletonDichotomy | the carrier satisfies Subsingleton |
+| above every original element | Leanify.Types.AdjoinedOrderPoint | a common upper bound for all points of the original set |
+| below every original element | Leanify.Types.AdjoinedOrderPoint | a common lower bound for all points of the original set |
+| of finite cardinality | Leanify.Types.EnumerationExistenceData | the underlying type is finite |
+| valid on its domain | Leanify.Types.OpenPlotTest | the map is a plot on the specified open set |
+| open in the plot topology | Leanify.Types.DiffeologicalSubset | the subset is open in the D-topology |
+| open along all global plots | Leanify.Types.DiffeologicalSubset | the preimage by every global plot is open |
+| charted at its marked point | Leanify.Types.SingularChartPoint | the marked point is in the source of the preferred chart |
+| allowed by its groupoid | Leanify.Types.GroupoidCoordinateChange | the partial homeomorphism belongs to the given groupoid |
+| of limit type | Leanify.Types.SuccStageSample | a prelimit distinct from every minimal element |
+| of limit type | Leanify.Types.PredStageSample | a prelimit distinct from every maximal element |
+| exhausted | Leanify.Types.PureLazyList α | the next observation returns no entry |
+| without a first entry | Leanify.Types.LazySequenceOf α | the sequence has no first entry |
+| witnessed on the right | Leanify.Types.PredicateTransport α | the chosen point satisfies the second predicate |
+| recovered by the canonical double reversal | Leanify.Types.JEShortComplexOf α | The canonical comparison after reversal and return is the identity (Mathlib `CategoryTheory.ShortComplex.opUnop`) |
+| recovered by the canonical double reversal | Leanify.Types.JFScCDualOf α | The canonical comparison after return and reversal is the identity (Mathlib `CategoryTheory.ShortComplex.unopOp`) |
+| compatible with both differential squares | Leanify.Types.ArrowsOf Leanify.Types.JEShortComplexOf α | The first differential square (Mathlib `CategoryTheory.ShortComplex.fFunctor`) and the second differential square (Mathlib `CategoryTheory.ShortComplex.gFunctor`) are the two adjacent squares of the induced chain map (Mathlib `CategoryTheory.ShortComplex.mapToComposableArrows`) |
+| recovered up to the canonical diagram isomorphism | Leanify.Types.JFScDDiagramOf α | The counit component of the diagram equivalence followed by its inverse is the identity |
+| given by the three components | Leanify.Types.JFScDCompareOf α | Apply the natural comparison to the three objects of the complex (Mathlib `CategoryTheory.ShortComplex.mapNatTrans`) |
+| invertible on the mapped complexes | Leanify.Types.JFScDIsoOf α | Apply the natural isomorphism to the three objects of the complex (Mathlib `CategoryTheory.ShortComplex.mapNatIso`) |
+| preserving limits of shape $x$ | Leanify.Types.UFunctorOf α β | The functor preserves limits of diagrams indexed by the specified small category (Mathlib `CategoryTheory.Limits.PreservesLimitsOfShape`) |
+| preserving colimits of shape $x$ | Leanify.Types.UFunctorOf α β | The functor preserves colimits of diagrams indexed by the specified small category (Mathlib `CategoryTheory.Limits.PreservesColimitsOfShape`) |
+| reflecting limits of shape $x$ | Leanify.Types.UFunctorOf α β | The functor reflects limits of diagrams indexed by the specified small category (Mathlib `CategoryTheory.Limits.ReflectsLimitsOfShape`) |
+| reflecting colimits of shape $x$ | Leanify.Types.UFunctorOf α β | The functor reflects colimits of diagrams indexed by the specified small category (Mathlib `CategoryTheory.Limits.ReflectsColimitsOfShape`) |
+| creating limits of shape $x$ | Leanify.Types.UFunctorOf α β | The functor creates limits of diagrams indexed by the specified small category (Mathlib `CategoryTheory.CreatesLimitsOfShape`) |
+| creating colimits of shape $x$ | Leanify.Types.UFunctorOf α β | The functor creates colimits of diagrams indexed by the specified small category (Mathlib `CategoryTheory.CreatesColimitsOfShape`) |
+| in galois correspondence with $x$ | Leanify.Types.ChoiceOfIntermediateField β α | the intermediate field corresponds to this subgroup under the order reversing Galois correspondence |
+| linearly disjoint from $x$ | Leanify.Types.ChoiceOfIntermediateField β α | the two intermediate fields are linearly disjoint over their base field |
+| trivial as a translation | Leanify.Types.LeftRegularActionEnd α | the identity equivariant map |
+| trivial as a translation | Leanify.Types.RightRegularActionEnd α | the identity equivariant map |
+| trivial as a translation | Leanify.Types.LeftAddRegularActionEnd α | the identity equivariant map |
+| trivial as a translation | Leanify.Types.RightAddRegularActionEnd α | the identity equivariant map |
+| pointwise the identity | Leanify.Types.MulDistribMulActionEndData β α | the identity endomorphism |
+| pointwise the identity | Leanify.Types.MulSemiringActionEndData β α | the identity endomorphism |
+| pointwise the identity | Leanify.Types.ChosenAdditiveEquivariantEnd β α | the identity endomorphism |
+| diagonal preserving | Leanify.Types.MulEquivariantSquareEnd β α | the image of every diagonal pair is on the diagonal |
+| diagonal preserving | Leanify.Types.AddEquivariantSquareEnd β α | the image of every diagonal pair is on the diagonal |
+| equipped with the standard power basis | Leanify.Types.MonicPolynomialResidue α | the ordered basis attached to the canonical power basis is the sequence of powers of the distinguished root |
+| equipped with the standard power basis | Leanify.Types.NonzeroPolynomialResidue α | the ordered basis attached to the canonical power basis is the sequence of powers of the distinguished root |
+| additively zero | Leanify.Types.LieRepresentationVector β α | the zero vector in its own module |
+| pointwise annihilated | Leanify.Types.LieRepresentationPart β α | every vector of the submodule is annihilated by the Lie algebra |
+| above all nilpotent submodules | Leanify.Types.LieRepresentationPart β α | the submodule contains every nilpotent Lie submodule |
+| above the image of the action | Leanify.Types.LieRepresentationPart β α | the submodule contains every action value |
+| in standard hyperbolic form | Leanify.Types.EvenBlockMatrix α | the type D Gram matrix exchanging the last two blocks |
+| in doubled diagonal form | Leanify.Types.EvenBlockMatrix α | twice the diagonal matrix with positive first part and negative last block |
+| in the orthogonal lie algebra of type d | Leanify.Types.EvenBlockMatrix α | membership in the orthogonal Lie algebra of type D for this matrix size |
+| skew adjoint for the standard hyperbolic form | Leanify.Types.EvenBlockMatrix α | skew adjointness with respect to the standard hyperbolic form |
+| in the symplectic lie algebra | Leanify.Types.EvenBlockMatrix α | membership in the symplectic Lie algebra for this matrix size |
+| skew adjoint for the standard symplectic form | Leanify.Types.EvenBlockMatrix α | skew adjointness with respect to the standard symplectic form |
+| in the split diagonal orthogonal lie algebra | Leanify.Types.EvenBlockMatrix α | membership in the split diagonal orthogonal Lie algebra for this matrix size |
+| skew adjoint for the split diagonal form | Leanify.Types.EvenBlockMatrix α | skew adjointness with respect to the split diagonal form |
+| in standard hyperbolic form | Leanify.Types.OddBlockMatrix α | the type B Gram matrix exchanging the last two blocks and doubling the first coordinate |
+| in doubled diagonal form | Leanify.Types.OddBlockMatrix α | twice the diagonal matrix with positive first part and negative last block |
+| in the orthogonal lie algebra of type b | Leanify.Types.OddBlockMatrix α | membership in the orthogonal Lie algebra of type B for this matrix size |
+| skew adjoint for the standard hyperbolic form | Leanify.Types.OddBlockMatrix α | skew adjointness with respect to the standard hyperbolic form |
+| normalized to unit mass | Leanify.Types.JBNatLawMeasureOf | the total mass on the natural numbers is one |
+| normalized to unit mass | Leanify.Types.JBRealLawMeasureOf | the total mass on the real line is one |
+| markov | Leanify.Types.JBKernelArrowOf | a probability measure at every input |
+| s-finite | Leanify.Types.JBKernelArrowOf | a countable sum of uniformly finite kernels |
+| markov unless zero | Leanify.Types.JBKernelArrowOf | either the zero kernel or a Markov kernel |
+| markov before extension | Leanify.Types.JBAugmentedKernelOf | the original kernel is probability-valued |
+| of unit mass | Leanify.Types.JBSpaceMeasureOf | the measure has total mass one |
+| disintegrated by its kernel | Leanify.Types.JBMeasureAndKernelOf | the kernel is a conditional kernel for the joint measure |
+| bernoulli on the specified subset | Leanify.Types.JBSubsetExperimentOf | the map is almost everywhere measurable and has the specified Bernoulli subset distribution |
+| almost surely contained in the specified subset | Leanify.Types.JBSubsetExperimentOf | the sampled subset lies inside the specified subset almost everywhere |
+| lebesgue integrable on the line | Leanify.Types.JBRealSchwartzOf | absolutely integrable for Lebesgue measure |
+| fourier commuting | Leanify.Types.JBSchwartzEndOf | commutes with Fourier transform on all complex Schwartz functions |
+| fourier commuting | Leanify.Types.JBSchwartzContinuousEndOf | commutes with Fourier transform on all complex Schwartz functions |
+| compactly supported on the line | Leanify.Types.JBComplexSchwartzOf | the closure of the nonzero set is compact |
+| inclusive of the zero subspace | Leanify.Types.JBBasisFlagOf α | contains the zero subspace |
+| inclusive of the whole space | Leanify.Types.JBBasisFlagOf α | contains the entire ambient space |
+| initially spanning the zero subspace | Leanify.Types.JBOrderedBasisSpaceOf α | the initial span of length zero is the zero subspace |
+| independent as a family | Leanify.Types.JBBasisSpaceOf α | the basis vectors form a linearly independent family |
+| spanning its ambient space | Leanify.Types.JBBasisSpaceOf α | the span of the basis vectors is the whole space |
+| indexed without repetition | Leanify.Types.JBBasisSpaceOf α | distinct indices give distinct basis vectors |
+| linearly independent as a system | Leanify.Types.JBOrderedOrthoOf α | its vectors are linearly independent over the reals |
+| linearly independent as a system | Leanify.Types.JBGeneralHilbertOf α | its vectors are linearly independent over the reals |
+| free of duplicate keys | Leanify.Types.PendingRecord | no two records in the current list have the same key |
+| keyed without repetition | Leanify.Types.RecordCollection | no two records have the same key |
+| without repeated keys | Leanify.Types.KeyBag | all keys are distinct |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |
@@ -16082,7 +19448,7 @@ maps `α → β`, between two such types (or from one into the numbers):
 | resolving functor of $a$ | Leanify.Types.JFFuncLResOf α β → Leanify.Types.UFunctorOf β α | the functor F of a functorial left resolution |
 | augmentation of $a$ at $b$ | Leanify.Types.JFFuncLResOf α β → β → Leanify.Types.ArrowsOf β | the component at X of the natural epimorphism of a functorial left resolution |
 | quadratic conjugate of $a$ | Leanify.Types.QuadraticElementData α → Leanify.Types.QuadraticElementData α | canonical conjugation in the same quadratic algebra |
-| underlying ring element of $a$ | Leanify.Types.ValuedCopyData β α → α | the original ring element under the canonical identification (Mathlib `WithVal.equiv`) |
+| underlying ring element of $a$ | Leanify.Types.ValuedCopyData β α → α | the original ring element under the canonical identification (Mathlib `WithVal.equiv`), whose forward map is the projection (Mathlib `WithVal.ofVal`) |
 | ambient value of $a$ | Leanify.Types.ValueGroupData β α → β | the image under the embedding in the target group with zero (Mathlib `ValueGroup₀.embedding`) |
 | level zero sieve of $a$ | Leanify.Types.JBOneHyperOf α → Leanify.Types.JFSieveOf α | the sieve generated by the family of arrows in degree zero of a one-hypercover |
 | identity refinement of $a$ | Leanify.Types.JBPreOneOf α → Leanify.Types.JBOneRefinementOf α | the identity refinement of a pre-one-hypercover (Mathlib `CategoryTheory.PreOneHypercover.Hom.id`) |
@@ -17234,6 +20600,1736 @@ maps `α → β`, between two such types (or from one into the numbers):
 | snapshot tape of $a$ | Leanify.Types.TranslatedTapeSnapshot → Leanify.Types.MachineTapeRecord | the tape in the indicated configuration |
 | joined component of $a$ | Leanify.Types.SeparatedComponentPoint → Leanify.Types.FinalComponentPoint | append the final type to the parameter vector |
 | separated component of $a$ | Leanify.Types.FinalComponentPoint → Leanify.Types.SeparatedComponentPoint | separate the last type from the preceding parameters |
+| first coordinate of $a$ | Leanify.Types.JFLoSPairOf α → α | The projection to the given first factor. |
+| image object of $a$ | Leanify.Types.JFCMdFinalOf α → α | The object in the original category given by the final functor. |
+| image object of $a$ | Leanify.Types.JFCMdFilteredFinalOf α → α | The object in the original category given by the final functor. |
+| image object of $a$ | Leanify.Types.JFCMdInitialOf α → α | The object in the original category given by the initial functor. |
+| image object of $a$ | Leanify.Types.JFCMdCofilteredInitialOf α → α | The object in the original category given by the initial functor. |
+| supporting object of $a$ | Leanify.Types.JFCoDGeneratorOf α → α | The object on which the indexed generating section is defined. |
+| chosen pullback object of $a$ | Leanify.Types.JFDPrPullOf α → α | The pullback vertex (Mathlib `CategoryTheory.Limits.ChosenPullback.pullback`) |
+| first pullback projection of $a$ | Leanify.Types.JFDPrPullOf α → Leanify.Types.ArrowsOf α | The first pullback projection (Mathlib projection `CategoryTheory.Limits.ChosenPullback.p₁`) |
+| second pullback projection of $a$ | Leanify.Types.JFDPrPullOf α → Leanify.Types.ArrowsOf α | The second pullback projection (Mathlib projection `CategoryTheory.Limits.ChosenPullback.p₂`) |
+| pullback structure map of $a$ | Leanify.Types.JFDPrPullOf α → Leanify.Types.ArrowsOf α | The pullback structure map (Mathlib `CategoryTheory.Limits.ChosenPullback.p`) |
+| induced pullback arrow of $a$ | Leanify.Types.JFDPrLiftOf α → Leanify.Types.ArrowsOf α | The lifting morphism to the pullback vertex (Mathlib `CategoryTheory.Limits.ChosenPullback.LiftStruct.f`) |
+| diagonal filler of $a$ | Leanify.Types.JFDPrArrowOf α → Leanify.Types.ArrowsOf α | The arrow filling the square (Mathlib `CategoryTheory.CommSq.LiftStruct.l`) |
+| bicone point of $a$ | Leanify.Types.JFDPrBiOf α → α | The common vertex of the binary bicone (Mathlib `CategoryTheory.Limits.BinaryBicone.pt`) |
+| first bicone projection of $a$ | Leanify.Types.JFDPrBiOf α → Leanify.Types.ArrowsOf α | The first bicone projection (Mathlib `CategoryTheory.Limits.BinaryBicone.fst`) |
+| second bicone projection of $a$ | Leanify.Types.JFDPrBiOf α → Leanify.Types.ArrowsOf α | The second bicone projection (Mathlib `CategoryTheory.Limits.BinaryBicone.snd`) |
+| left bicone inclusion of $a$ | Leanify.Types.JFDPrBiOf α → Leanify.Types.ArrowsOf α | The left bicone inclusion (Mathlib `CategoryTheory.Limits.BinaryBicone.inl`) |
+| right bicone inclusion of $a$ | Leanify.Types.JFDPrBiOf α → Leanify.Types.ArrowsOf α | The right bicone inclusion (Mathlib `CategoryTheory.Limits.BinaryBicone.inr`) |
+| left presentation of $a$ | Leanify.Types.JFDPrHomologyOf α → Leanify.Types.JFDPrLeftDataOf α | The underlying left homology presentation (Mathlib `CategoryTheory.ShortComplex.HomologyData.left`) |
+| cycle inclusion of $a$ | Leanify.Types.JFDPrLeftDataOf α → Leanify.Types.ArrowsOf α | The cycle inclusion (Mathlib `CategoryTheory.ShortComplex.LeftHomologyData.i`) |
+| cycle quotient of $a$ | Leanify.Types.JFDPrLeftDataOf α → Leanify.Types.ArrowsOf α | The cycle quotient (Mathlib projection `CategoryTheory.ShortComplex.LeftHomologyData.π`) |
+| right presentation of $a$ | Leanify.Types.JFDPrHomologyOf α → Leanify.Types.JFDPrRightDataOf α | The underlying right homology presentation (Mathlib `CategoryTheory.ShortComplex.HomologyData.right`) |
+| opcycle quotient of $a$ | Leanify.Types.JFDPrRightDataOf α → Leanify.Types.ArrowsOf α | The opcycle quotient (Mathlib `CategoryTheory.ShortComplex.RightHomologyData.p`) |
+| opcycle inclusion of $a$ | Leanify.Types.JFDPrRightDataOf α → Leanify.Types.ArrowsOf α | The opcycle inclusion (Mathlib projection `CategoryTheory.ShortComplex.RightHomologyData.ι`) |
+| homology comparison of $a$ | Leanify.Types.JFDPrHomologyOf α → Leanify.Types.ArrowsOf α | The forward morphism of the comparison isomorphism (Mathlib `CategoryTheory.ShortComplex.HomologyData.iso`) |
+| left map presentation of $a$ | Leanify.Types.JFDPrMapsOf α → Leanify.Types.JFLeftSCMapsOf α | The system of induced maps on left homology (Mathlib `CategoryTheory.ShortComplex.HomologyMapData.left`) |
+| right map presentation of $a$ | Leanify.Types.JFDPrMapsOf α → Leanify.Types.JFRightSCMapsOf α | The system of induced maps on right homology (Mathlib `CategoryTheory.ShortComplex.HomologyMapData.right`) |
+| initial correction of $a$ | Leanify.Types.JFDPrHomotopyOf α → Leanify.Types.ArrowsOf α | The initial correction of the homotopy (Mathlib projection `CategoryTheory.ShortComplex.Homotopy.h₀`) |
+| first backward map of $a$ | Leanify.Types.JFDPrHomotopyOf α → Leanify.Types.ArrowsOf α | The first backward map of the homotopy (Mathlib projection `CategoryTheory.ShortComplex.Homotopy.h₁`) |
+| second backward map of $a$ | Leanify.Types.JFDPrHomotopyOf α → Leanify.Types.ArrowsOf α | The second backward map of the homotopy (Mathlib projection `CategoryTheory.ShortComplex.Homotopy.h₂`) |
+| final correction of $a$ | Leanify.Types.JFDPrHomotopyOf α → Leanify.Types.ArrowsOf α | The final correction of the homotopy (Mathlib projection `CategoryTheory.ShortComplex.Homotopy.h₃`) |
+| underlying monoid carrier of $a$ | α → β | The object of the ambient category carrying the monoid structure (Mathlib `CategoryTheory.Mon.X`). |
+| internal unit of $a$ | α → Leanify.Types.ArrowsOf β | The unit arrow of the monoid structure (Mathlib `CategoryTheory.Mon.mon`). |
+| internal multiplication of $a$ | α → Leanify.Types.ArrowsOf β | The binary operation of the monoid structure (Mathlib `CategoryTheory.Mon.mon`). |
+| underlying additive monoid carrier of $a$ | α → β | The object of the ambient category carrying the additive monoid structure (Mathlib `CategoryTheory.AddMon.X`). |
+| internal zero of $a$ | α → Leanify.Types.ArrowsOf β | The unit arrow of the additive monoid structure (Mathlib `CategoryTheory.AddMon.addMon`). |
+| internal addition of $a$ | α → Leanify.Types.ArrowsOf β | The binary operation of the additive monoid structure (Mathlib `CategoryTheory.AddMon.addMon`). |
+| underlying comonoid carrier of $a$ | α → β | The object of the ambient category carrying the comonoid structure (Mathlib `CategoryTheory.Comon.X`). |
+| internal counit of $a$ | α → Leanify.Types.ArrowsOf β | The counit of the comonoid structure (Mathlib `CategoryTheory.Comon.comon`). |
+| internal comultiplication of $a$ | α → Leanify.Types.ArrowsOf β | The comultiplication of the comonoid structure (Mathlib `CategoryTheory.Comon.comon`). |
+| underlying commutative monoid carrier of $a$ | α → β | The object of the ambient category carrying the commutative monoid structure (Mathlib `CategoryTheory.CommMon.X`). |
+| internal unit of $a$ | α → Leanify.Types.ArrowsOf β | The unit arrow of the commutative monoid structure (Mathlib `CategoryTheory.CommMon.mon`). |
+| internal multiplication of $a$ | α → Leanify.Types.ArrowsOf β | The binary operation of the commutative monoid structure (Mathlib `CategoryTheory.CommMon.mon`). |
+| underlying group carrier of $a$ | α → β | The object of the ambient category carrying the group structure (Mathlib `CategoryTheory.Grp.X`). |
+| internal inversion of $a$ | α → Leanify.Types.ArrowsOf β | The inverse morphism supplied by the group structure (Mathlib `CategoryTheory.Grp.grp`). |
+| underlying additive group carrier of $a$ | α → β | The object of the ambient category carrying the additive group structure (Mathlib `CategoryTheory.AddGrp.X`). |
+| internal negation of $a$ | α → Leanify.Types.ArrowsOf β | The inverse morphism supplied by the additive group structure (Mathlib `CategoryTheory.AddGrp.addGrp`). |
+| underlying commutative group carrier of $a$ | α → β | The object of the ambient category carrying the commutative group structure (Mathlib `CategoryTheory.CommGrp.X`). |
+| internal inversion of $a$ | α → Leanify.Types.ArrowsOf β | The inverse morphism supplied by the commutative group structure (Mathlib `CategoryTheory.CommGrp.grp`). |
+| underlying core source of $a$ | Leanify.Types.JFFCpCoreOf α → α | The object of the original category underlying the source (Mathlib `CategoryTheory.Core.of`) |
+| underlying core arrow of $a$ | Leanify.Types.JFFCpCoreOf α → Leanify.Types.ArrowsOf α | The forward map of the isomorphism underlying a core arrow (Mathlib `CategoryTheory.CoreHom.iso`) |
+| monad component of $a$ at $b$ | Leanify.Types.JFFCpMonadOf α → α → Leanify.Types.ArrowsOf α | The component of the underlying natural transformation (Mathlib `CategoryTheory.MonadHom.toNatTrans`) |
+| comonad component of $a$ at $b$ | Leanify.Types.JFFCpComonadOf α → α → Leanify.Types.ArrowsOf α | The component of the underlying natural transformation (Mathlib `CategoryTheory.ComonadHom.toNatTrans`) |
+| equivalence unit of $a$ at $b$ | Leanify.Types.JFFCpEquivalenceOf α → α → Leanify.Types.ArrowsOf α | The unit isomorphism evaluated at a source object, in the forward direction (Mathlib `CategoryTheory.Equivalence.unitIso`) |
+| specified limit vertex of $a$ | Leanify.Types.JFFCpLimitOf α → α | The vertex of the underlying cone (Mathlib `CategoryTheory.Limits.LimitCone.cone`) |
+| specified colimit vertex of $a$ | Leanify.Types.JFFCpColimitOf α → α | The vertex of the underlying cocone (Mathlib `CategoryTheory.Limits.ColimitCocone.cocone`) |
+| first image object of $a$ | Leanify.Types.JFPbSPairOf α → α | The image in the base of the first object (Mathlib `CategoryTheory.Limits.CategoricalPullback.fst`) |
+| second image object of $a$ | Leanify.Types.JFPbSPairOf α → α | The image in the base of the second object (Mathlib `CategoryTheory.Limits.CategoricalPullback.snd`) |
+| pullback comparison arrow of $a$ | Leanify.Types.JFPbSPairOf α → Leanify.Types.ArrowsOf α | The forward map of the comparison isomorphism (Mathlib `CategoryTheory.Limits.CategoricalPullback.iso`) |
+| first image arrow of $a$ | Leanify.Types.JFPbSMapOf α → Leanify.Types.ArrowsOf α | The base image of the first component of a pullback arrow (Mathlib `CategoryTheory.Limits.CategoricalPullback.Hom.fst`) |
+| second image arrow of $a$ | Leanify.Types.JFPbSMapOf α → Leanify.Types.ArrowsOf α | The base image of the second component of a pullback arrow (Mathlib `CategoryTheory.Limits.CategoricalPullback.Hom.snd`) |
+| common relation source of $a$ | Leanify.Types.JFCvPRelationOf α → α | The common source of the relation arrows (Mathlib `CategoryTheory.PreZeroHypercover.Relation.obj`) |
+| first relation arrow of $a$ | Leanify.Types.JFCvPRelationOf α → Leanify.Types.ArrowsOf α | The first arrow in the relation (Mathlib `CategoryTheory.PreZeroHypercover.Relation.fst`) |
+| second relation arrow of $a$ | Leanify.Types.JFCvPRelationOf α → Leanify.Types.ArrowsOf α | The second arrow in the relation (Mathlib `CategoryTheory.PreZeroHypercover.Relation.snd`) |
+| overlap target of $a$ | Leanify.Types.JFCvPRefineOf α → α | The object selected by the target index of the refinement (Mathlib projection `CategoryTheory.PreOneHypercover.Hom.s₁`) |
+| overlap refinement map of $a$ | Leanify.Types.JFCvPRefineOf α → Leanify.Types.ArrowsOf α | The refinement arrow on the selected overlap (Mathlib projection `CategoryTheory.PreOneHypercover.Hom.h₁`) |
+| presentation overlap object of $a$ | Leanify.Types.JFCvPDenseOf α → α | The object indexed by the selected overlap (Mathlib `CategoryTheory.Functor.PreOneHypercoverDenseData.Y`) |
+| first presentation object of $a$ | Leanify.Types.JFCvPDenseOf α → α | The first object of the presentation lying under the overlap (Mathlib `CategoryTheory.Functor.PreOneHypercoverDenseData.X`) |
+| first presentation projection of $a$ | Leanify.Types.JFCvPDenseOf α → Leanify.Types.ArrowsOf α | The projection to the first object in the presentation (Mathlib projection `CategoryTheory.Functor.PreOneHypercoverDenseData.p₁`) |
+| second presentation object of $a$ | Leanify.Types.JFCvPDenseOf α → α | The second object of the presentation lying under the overlap (Mathlib `CategoryTheory.Functor.PreOneHypercoverDenseData.X`) |
+| second presentation projection of $a$ | Leanify.Types.JFCvPDenseOf α → Leanify.Types.ArrowsOf α | The projection to the second object in the presentation (Mathlib projection `CategoryTheory.Functor.PreOneHypercoverDenseData.p₂`) |
+| intermediate image object of $a$ | Leanify.Types.JFCvPThroughOf α → α | The image of the specified intermediate source object (Mathlib `CategoryTheory.Presieve.CoverByImageStructure.obj`) |
+| image factorization lift of $a$ | Leanify.Types.JFCvPThroughOf α → Leanify.Types.ArrowsOf α | The map into the image object (Mathlib `CategoryTheory.Presieve.CoverByImageStructure.lift`) |
+| outgoing image factorization map of $a$ | Leanify.Types.JFCvPThroughOf α → Leanify.Types.ArrowsOf α | The map out of the image object (Mathlib `CategoryTheory.Presieve.CoverByImageStructure.map`) |
+| presented presieve of $a$ | Leanify.Types.JFCvPFamilyOf α → Leanify.Types.JFPresieveOf α | The presieve consisting of the indicated arrows (Mathlib `CategoryTheory.Presieve.ofArrows`) |
+| refined presieve of $a$ | Leanify.Types.JFCvPRefinementOf α → Leanify.Types.JFPresieveOf α | The presieve of composites with the assigned presieves (Mathlib `CategoryTheory.Presieve.bindOfArrows`) |
+| original singleton presieve of $a$ | Leanify.Types.JFCvPChangeOf α → Leanify.Types.JFPresieveOf α | The presieve with the specified first arrow as sole member (Mathlib `CategoryTheory.Presieve.singleton`) |
+| base changed presieve of $a$ | Leanify.Types.JFCvPChangeOf α → Leanify.Types.JFPresieveOf α | The presieve of pullback arrows along the second map (Mathlib `CategoryTheory.Presieve.pullbackArrows`) |
+| element category base arrow of $a$ | Leanify.Types.JFCArElementsOf α → Leanify.Types.ArrowsOf α | The arrow in the base connecting the underlying objects (Mathlib `CategoryTheory.Functor.Elements.Hom.hom`) |
+| underlying karoubi arrow of $a$ | Leanify.Types.JFCArKaroubiOf α → Leanify.Types.ArrowsOf α | The underlying map in the original category (Mathlib `CategoryTheory.Idempotents.Karoubi.Hom.f`) |
+| lower left component of $a$ | Leanify.Types.JFSLfSquareOf α → Leanify.Types.ArrowsOf α | The map between the lower left vertices (Mathlib projection `CategoryTheory.Square.Hom.τ₃`) |
+| lower right component of $a$ | Leanify.Types.JFSLfSquareOf α → Leanify.Types.ArrowsOf α | The map between the lower right vertices (Mathlib projection `CategoryTheory.Square.Hom.τ₄`) |
+| bicone vertex map of $a$ | Leanify.Types.JFCArBiOf α → Leanify.Types.ArrowsOf α | The induced arrow of bicone points (Mathlib `CategoryTheory.Limits.BinaryBiconeMorphism.hom`) |
+| kernel row middle component of $a$ | Leanify.Types.JFHShSnakeOf α → Leanify.Types.ArrowsOf α | The middle component of the kernel row map (Mathlib projection `CategoryTheory.ShortComplex.SnakeInput.Hom.f₀`) |
+| cokernel row middle component of $a$ | Leanify.Types.JFHShSnakeOf α → Leanify.Types.ArrowsOf α | The middle component of the cokernel row map (Mathlib projection `CategoryTheory.ShortComplex.SnakeInput.Hom.f₃`) |
+| dialectica forward map of $a$ | Leanify.Types.JFUMdDialHomOf α → Leanify.Types.ArrowsOf α | The arrow of source objects (Mathlib `CategoryTheory.Dial.Hom.f`) |
+| dialectica backward map of $a$ | Leanify.Types.JFUMdDialHomOf α → Leanify.Types.ArrowsOf α | The target map with the first source as parameter (Mathlib `CategoryTheory.Dial.Hom.F`) |
+| bicategorical unit of $a$ | Leanify.Types.JFBKAdjOf α → Leanify.Types.JFBiZCellOf α | The unit as a two-cell (Mathlib `CategoryTheory.Bicategory.Adjunction.unit`) |
+| bicategorical counit of $a$ | Leanify.Types.JFBKAdjOf α → Leanify.Types.JFBiZCellOf α | The counit as a two-cell (Mathlib `CategoryTheory.Bicategory.Adjunction.counit`) |
+| left adjoint component of $a$ | Leanify.Types.JFBiZMateOf α → Leanify.Types.JFBiZCellOf α | The component on the left adjoints (Mathlib projection `CategoryTheory.Bicategory.Adj.Hom₂.τl`) |
+| right adjoint component of $a$ | Leanify.Types.JFBiZMateOf α → Leanify.Types.JFBiZCellOf α | The component on the right adjoints (Mathlib projection `CategoryTheory.Bicategory.Adj.Hom₂.τr`) |
+| ambient one-cell of $a$ | Leanify.Types.JFBCmArrowOf α → Leanify.Types.JFBKCellOf α | The arrow in the ambient bicategory (Mathlib `CategoryTheory.Bicategory.InducedBicategory.Hom.hom`) |
+| ambient two-cell of $a$ | Leanify.Types.JFBCmHigherOf α → Leanify.Types.JFBiZCellOf α | The two-cell in the ambient bicategory (Mathlib projection `CategoryTheory.Bicategory.InducedBicategory.Hom₂.hom`) |
+| domain one-cell of $a$ | Leanify.Types.JFBiZCellOf α → Leanify.Types.JFBKCellOf α | The source of the two-cell |
+| component at $a$ of $b$ | α → Leanify.Types.JFTCLaxStrongOf α β → Leanify.Types.JFBKCellOf β | The component at an object of the source bicategory (Mathlib `CategoryTheory.Lax.StrongTrans.app`) |
+| numerator of $a$ | Leanify.Types.JFLocLeftFractionOf α → Leanify.Types.ArrowsOf α | The numerator of the left fraction (Mathlib `CategoryTheory.MorphismProperty.LeftFraction.f`) |
+| common auxiliary object of $a$ | Leanify.Types.JFLocLeftPairOf α → α | The target shared by the numerators and denominator of the left fraction pair (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₂.Y'`) |
+| common denominator of $a$ | Leanify.Types.JFLocLeftPairOf α → Leanify.Types.ArrowsOf α | The common denominator of the left fraction pair (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₂.s`) |
+| first numerator of $a$ | Leanify.Types.JFLocLeftPairOf α → Leanify.Types.ArrowsOf α | The first numerator of the left fraction pair (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₂.f`) |
+| second numerator of $a$ | Leanify.Types.JFLocLeftPairOf α → Leanify.Types.ArrowsOf α | The second numerator of the left fraction pair (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₂.f'`) |
+| common auxiliary object of $a$ | Leanify.Types.JFLocLeftTripleOf α → α | The target shared by the numerators and denominator of the left fraction triple (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₃.Y'`) |
+| common denominator of $a$ | Leanify.Types.JFLocLeftTripleOf α → Leanify.Types.ArrowsOf α | The common denominator of the left fraction triple (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₃.s`) |
+| first numerator of $a$ | Leanify.Types.JFLocLeftTripleOf α → Leanify.Types.ArrowsOf α | The first numerator of the left fraction triple (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₃.f`) |
+| second numerator of $a$ | Leanify.Types.JFLocLeftTripleOf α → Leanify.Types.ArrowsOf α | The second numerator of the left fraction triple (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₃.f'`) |
+| third numerator of $a$ | Leanify.Types.JFLocLeftTripleOf α → Leanify.Types.ArrowsOf α | The third numerator of the left fraction triple (Mathlib projection `CategoryTheory.MorphismProperty.LeftFraction₃.f''`) |
+| numerator of $a$ | Leanify.Types.JFLocRightFractionOf α → Leanify.Types.ArrowsOf α | The numerator of the right fraction (Mathlib `CategoryTheory.MorphismProperty.RightFraction.f`) |
+| common auxiliary object of $a$ | Leanify.Types.JFLocRightPairOf α → α | The source shared by the numerators and denominator of the right fraction pair (Mathlib projection `CategoryTheory.MorphismProperty.RightFraction₂.X'`) |
+| common denominator of $a$ | Leanify.Types.JFLocRightPairOf α → Leanify.Types.ArrowsOf α | The common denominator of the right fraction pair (Mathlib projection `CategoryTheory.MorphismProperty.RightFraction₂.s`) |
+| first numerator of $a$ | Leanify.Types.JFLocRightPairOf α → Leanify.Types.ArrowsOf α | The first numerator of the right fraction pair (Mathlib projection `CategoryTheory.MorphismProperty.RightFraction₂.f`) |
+| second numerator of $a$ | Leanify.Types.JFLocRightPairOf α → Leanify.Types.ArrowsOf α | The second numerator of the right fraction pair (Mathlib projection `CategoryTheory.MorphismProperty.RightFraction₂.f'`) |
+| multiplicative closure of $a$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.ArrowsOf α → Prop | The smallest class containing the given arrows and closed under identities and composition (Mathlib `CategoryTheory.MorphismProperty.multiplicativeClosure`) |
+| source-local closure of $a$ for $b$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.JFPrecoverageOf α → Leanify.Types.ArrowsOf α → Prop | The closure under locality at the source for the specified precoverage (Mathlib `CategoryTheory.MorphismProperty.sourceLocalClosure`) |
+| closure of $a$ under limits of shape $b$ | (α → Prop) → Leanify.Types.JFCatSmallOf → α → Prop | The smallest class containing the given objects and closed under isomorphisms and limits of this shape (Mathlib `CategoryTheory.ObjectProperty.limitsClosure`) |
+| strict limits of $a$ of shape $b$ | (α → Prop) → Leanify.Types.JFCatSmallOf → α → Prop | The chosen limits of diagrams of this shape with all objects in the given class (Mathlib `CategoryTheory.ObjectProperty.strictLimitsOfShape`) |
+| induced limit maps of $a$ of shape $b$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.JFCatSmallOf → Leanify.Types.ArrowsOf α → Prop | Maps on limits of this shape induced by transformations whose components lie in the given class (Mathlib `CategoryTheory.MorphismProperty.limitsOfShape`) |
+| closure of $a$ under colimits of shape $b$ | (α → Prop) → Leanify.Types.JFCatSmallOf → α → Prop | The smallest class containing the given objects and closed under isomorphisms and colimits of this shape (Mathlib `CategoryTheory.ObjectProperty.colimitsClosure`) |
+| strict colimits of $a$ of shape $b$ | (α → Prop) → Leanify.Types.JFCatSmallOf → α → Prop | The chosen colimits of diagrams of this shape with all objects in the given class (Mathlib `CategoryTheory.ObjectProperty.strictColimitsOfShape`) |
+| induced colimit maps of $a$ of shape $b$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.JFCatSmallOf → Leanify.Types.ArrowsOf α → Prop | Maps on colimits of this shape induced by transformations whose components lie in the given class (Mathlib `CategoryTheory.MorphismProperty.colimitsOfShape`) |
+| kernel objects of $a$ | (Leanify.Types.ArrowsOf α → Prop) → α → Prop | Objects occurring as kernels of arrows in the given class (Mathlib `CategoryTheory.MorphismProperty.kernels`) |
+| cokernel objects of $a$ | (Leanify.Types.ArrowsOf α → Prop) → α → Prop | Objects occurring as cokernels of arrows in the given class (Mathlib `CategoryTheory.MorphismProperty.cokernels`) |
+| object image of $a$ | Leanify.Types.UFunctorOf α β → β → Prop | Objects in the literal image of the functor on objects (Mathlib `CategoryTheory.ObjectProperty.ofObj`) |
+| strict image of $a$ under $b$ | (α → Prop) → Leanify.Types.UFunctorOf α β → β → Prop | The literal image of a class of objects under a functor (Mathlib `CategoryTheory.ObjectProperty.strictMap`) |
+| strict image of $a$ under $b$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.UFunctorOf α β → Leanify.Types.ArrowsOf β → Prop | The literal image of a class of morphisms under a functor (Mathlib `CategoryTheory.MorphismProperty.strictMap`) |
+| component class of $a$ | Leanify.Types.ArrowsOf Leanify.Types.UFunctorOf α β → Leanify.Types.ArrowsOf β → Prop | The class consisting of the component arrows of the given natural transformation (Mathlib `CategoryTheory.MorphismProperty.ofHoms`) |
+| specified retraction of $a$ | Leanify.Types.JFFAzMonoOf α → Leanify.Types.ArrowsOf α | The chosen left inverse (Mathlib `CategoryTheory.SplitMono.retraction`) |
+| specified section of $a$ | Leanify.Types.JFFAzEpiOf α → Leanify.Types.ArrowsOf α | The chosen right inverse (Mathlib `CategoryTheory.SplitEpi.section_`) |
+| chosen image object of $a$ | Leanify.Types.JFFAzAbelianOf α → α | The middle object of the factorization (Mathlib `CategoryTheory.Abelian.AbelianStruct.image`) |
+| chosen kernel arrow of $a$ | Leanify.Types.JFFAzAbelianOf α → Leanify.Types.ArrowsOf α | The chosen kernel arrow in the factorization (Mathlib `CategoryTheory.Abelian.AbelianStruct.kernelFork`) |
+| chosen cokernel arrow of $a$ | Leanify.Types.JFFAzAbelianOf α → Leanify.Types.ArrowsOf α | The chosen cokernel arrow in the factorization (Mathlib `CategoryTheory.Abelian.AbelianStruct.cokernelCofork`) |
+| chosen image inclusion of $a$ | Leanify.Types.JFFAzAbelianOf α → Leanify.Types.ArrowsOf α | The chosen image inclusion in the factorization (Mathlib projection `CategoryTheory.Abelian.AbelianStruct.imageι`) |
+| chosen image projection of $a$ | Leanify.Types.JFFAzAbelianOf α → Leanify.Types.ArrowsOf α | The chosen image projection in the factorization (Mathlib projection `CategoryTheory.Abelian.AbelianStruct.imageπ`) |
+| underlying span object of $a$ | Leanify.Types.JFHDSpanObjOf α → α | The corresponding object in the original category (Mathlib `CategoryTheory.Span.SpanBicat.of`) |
+| span apex map of $a$ | Leanify.Types.JFSCzMapOf α → Leanify.Types.ArrowsOf α | The arrow between the apices of the two spans (Mathlib `CategoryTheory.Span.Hom.hom`) |
+| first multispan endpoint of $a$ | Leanify.Types.JFSLfMultispanLOf → Leanify.Types.JFSLfMultispanROf | The first right index attached to the given left index (Mathlib `CategoryTheory.Limits.MultispanShape.fst`) |
+| second multispan endpoint of $a$ | Leanify.Types.JFSLfMultispanLOf → Leanify.Types.JFSLfMultispanROf | The second right index attached to the given left index (Mathlib `CategoryTheory.Limits.MultispanShape.snd`) |
+| indexed bicone vertex map of $a$ | Leanify.Types.JFSCzBiconeOf α → Leanify.Types.ArrowsOf α | The arrow on the vertices of the two bicones (Mathlib `CategoryTheory.Limits.BiconeMorphism.hom`) |
+| underlying ring arrow of $a$ | Leanify.Types.JFMCzRingOf α → Leanify.Types.ArrowsOf α | The arrow in the ambient category (Mathlib `CategoryTheory.RingObjCat.Hom.hom`) |
+| source ring carrier of $a$ | Leanify.Types.JFMCzRingOf α → α | The underlying object of the source internal ring (Mathlib `CategoryTheory.RingObjCat.X`) |
+| underlying ring arrow of $a$ | Leanify.Types.JFMCzCommRingOf α → Leanify.Types.ArrowsOf α | The arrow in the ambient category (Mathlib `CategoryTheory.CommRingObjCat.Hom.hom`) |
+| source ring carrier of $a$ | Leanify.Types.JFMCzCommRingOf α → α | The underlying object of the source internal commutative ring (Mathlib `CategoryTheory.CommRingObjCat.X`) |
+| underlying central arrow of $a$ | Leanify.Types.JFMCzCenterOf α → Leanify.Types.ArrowsOf α | The arrow obtained by forgetting both half braidings (Mathlib `CategoryTheory.Center.Hom.f`) |
+| right leibniz inclusion of $a$ | Leanify.Types.JFEnPushoutOf α → Leanify.Types.ArrowsOf α | The second map into the specified pushout (Mathlib `CategoryTheory.Functor.PushoutObjObj.inr`) |
+| second leibniz projection of $a$ | Leanify.Types.JFEnPullbackOf α → Leanify.Types.ArrowsOf α | The second map out of the specified pullback (Mathlib `CategoryTheory.Functor.PullbackObjObj.snd`) |
+| underlying limit presentation of $a$ | Leanify.Types.JFUCzLimitShapeOf α → Leanify.Types.JFPrLimitOf α | The presentation obtained by forgetting the class restriction (Mathlib `CategoryTheory.ObjectProperty.LimitOfShape.toLimitPresentation`) |
+| underlying colimit presentation of $a$ | Leanify.Types.JFUCzColimitShapeOf α → Leanify.Types.JFPrColimitOf α | The presentation obtained by forgetting the class restriction (Mathlib `CategoryTheory.ObjectProperty.ColimitOfShape.toColimitPresentation`) |
+| second factorization arrow of $a$ | Leanify.Types.JFUCzFactorOf α → Leanify.Types.ArrowsOf α | The second morphism of the factorization (Mathlib `CategoryTheory.MorphismProperty.MapFactorizationData.p`) |
+| underlying effective internal equivalence relation of $a$ | Leanify.Types.JFRCzUniversalOf α → Leanify.Types.JFSLfEffectiveRelationOf α | The effective internal equivalence relation obtained by forgetting extra structure (Mathlib `CategoryTheory.UniversallyEffectiveEquivalenceRelation.toEffectiveEquivalenceRelation`) |
+| underlying internal equivalence relation of $a$ | Leanify.Types.JFSLfEffectiveRelationOf α → Leanify.Types.JFSLfRelationOf α | The internal equivalence relation obtained by forgetting extra structure (Mathlib `CategoryTheory.EffectiveEquivalenceRelation.toEquivalenceRelation`) |
+| underlying reflexive internal relation of $a$ | Leanify.Types.JFSLfRelationOf α → Leanify.Types.JFCRnReflexiveOf α | The reflexive internal relation obtained by forgetting extra structure (Mathlib `CategoryTheory.EquivalenceRelation.toReflexiveRelation`) |
+| relation symmetry of $a$ | Leanify.Types.JFSLfRelationOf α → Leanify.Types.ArrowsOf α | The involution interchanging the two projections (Mathlib `CategoryTheory.EquivalenceRelation.s`) |
+| relation composition of $a$ | Leanify.Types.JFSLfRelationOf α → Leanify.Types.ArrowsOf α | The arrow composing two composable relation witnesses (Mathlib `CategoryTheory.EquivalenceRelation.t`) |
+| relation composition of $a$ | Leanify.Types.JFCRnTransitiveOf α → Leanify.Types.ArrowsOf α | The arrow composing two composable relation witnesses (Mathlib `CategoryTheory.TransitiveRelation.t`) |
+| auxiliary equalizer object of $a$ | Leanify.Types.JFRCzMonoOf α → α | The common codomain of the parallel pair (Mathlib `CategoryTheory.RegularMono.Z`) |
+| left equalizer arrow of $a$ | Leanify.Types.JFRCzMonoOf α → Leanify.Types.ArrowsOf α | The left arrow of the specified parallel pair (Mathlib `CategoryTheory.RegularMono.left`) |
+| right equalizer arrow of $a$ | Leanify.Types.JFRCzMonoOf α → Leanify.Types.ArrowsOf α | The right arrow of the specified parallel pair (Mathlib `CategoryTheory.RegularMono.right`) |
+| auxiliary coequalizer object of $a$ | Leanify.Types.JFRCzEpiOf α → α | The common domain of the parallel pair (Mathlib `CategoryTheory.RegularEpi.W`) |
+| left coequalizer arrow of $a$ | Leanify.Types.JFRCzEpiOf α → Leanify.Types.ArrowsOf α | The left arrow of the specified parallel pair (Mathlib `CategoryTheory.RegularEpi.left`) |
+| right coequalizer arrow of $a$ | Leanify.Types.JFRCzEpiOf α → Leanify.Types.ArrowsOf α | The right arrow of the specified parallel pair (Mathlib `CategoryTheory.RegularEpi.right`) |
+| target inclusion cell of $a$ | Leanify.Types.JFBCmRetractOf α → Leanify.Types.JFBKCellOf α | The inclusion on the two target objects (Mathlib projection `CategoryTheory.Bicategory.RetractArrow₁.i₂`) |
+| target retraction cell of $a$ | Leanify.Types.JFBCmRetractOf α → Leanify.Types.JFBKCellOf α | The retraction on the two target objects (Mathlib projection `CategoryTheory.Bicategory.RetractArrow₁.r₂`) |
+| source filtered presentation of $a$ | Leanify.Types.JFPrParallelOf α → Leanify.Types.JFPrFilteredOf α | The source diagram with its cocone and colimit witness on the common filtered index category (Mathlib projection `CategoryTheory.IndParallelPairPresentation.ℐ`) (Mathlib projection `CategoryTheory.IndParallelPairPresentation.F₁`) (Mathlib projection `CategoryTheory.IndParallelPairPresentation.ι₁`) (Mathlib projection `CategoryTheory.IndParallelPairPresentation.isColimit₁`) |
+| target filtered presentation of $a$ | Leanify.Types.JFPrParallelOf α → Leanify.Types.JFPrFilteredOf α | The target diagram with its cocone and colimit witness on the common filtered index category (Mathlib projection `CategoryTheory.IndParallelPairPresentation.ℐ`) (Mathlib projection `CategoryTheory.IndParallelPairPresentation.F₂`) (Mathlib projection `CategoryTheory.IndParallelPairPresentation.ι₂`) (Mathlib projection `CategoryTheory.IndParallelPairPresentation.isColimit₂`) |
+| terminal structure of $a$ | Leanify.Types.JFDBdTerminalOf α → Leanify.Types.JFCRnTerminalDiagramOf α | The distinguished terminal object together with its terminal structure (Mathlib `CategoryTheory.IsCardinalFiltered.exists_cardinal_directed.DiagramWithUniqueTerminal.isTerminal`) |
+| chosen fiber at $a$ of $b$ | β → Leanify.Types.JFFPzSystemOf α β → Leanify.Types.JFCatSmallOf | The small category chosen over a base object (Mathlib `HasFibers.Fib`) |
+| included fiber object of $a$ | Leanify.Types.JFFPzPointOf α β → α | The image of the object under the specified inclusion (Mathlib projection `HasFibers.ι`) |
+| fiber base point of $a$ | Leanify.Types.JFFPzPointOf α β → β | The base object over which this fiber is chosen |
+| underlying induced arrow of $a$ | Leanify.Types.JFCCzInducedOf α → Leanify.Types.ArrowsOf α | The corresponding morphism in the base category (Mathlib `CategoryTheory.InducedCategory.Hom.hom`) |
+| original quotient object of $a$ | Leanify.Types.JFCCzQuotOf α → α | The corresponding object in the original category (Mathlib `CategoryTheory.Quotient.as`) |
+| original tensor object of $a$ | Leanify.Types.JFCCzReversedOf α → α | The corresponding object before reversing the order of tensor factors (Mathlib `CategoryTheory.MonoidalOpposite.unmop`) |
+| reversed tensor object of $a$ | α → Leanify.Types.JFCCzReversedOf α | The object in the reversed tensor category |
+| underlying discrete element of $a$ | Leanify.Types.JFCCzDiscreteOf α → α | The corresponding element of the indexing set (Mathlib `CategoryTheory.Discrete.as`) |
+| discrete category point of $a$ | α → Leanify.Types.JFCCzDiscreteOf α | The object corresponding to an element of the indexing set |
+| decoded category of $a$ | Leanify.Types.JFUMdCodeOf α → Leanify.Types.JFCatSmallOf | The small category on the object codes (Mathlib `CategoryTheory.SmallCategoryOfSet.categoryFamily`) |
+| decoded category of $a$ | Leanify.Types.JFCCzBoundOf → Leanify.Types.JFCatSmallOf | The small category represented by this bounded code (Mathlib `CategoryTheory.SmallCategoryCardinalLT.categoryFamily`) |
+| left equalizer retraction of $a$ | Leanify.Types.JFSCEqualizerOf α → Leanify.Types.ArrowsOf α | The left splitting arrow of the split equalizer (Mathlib `CategoryTheory.IsSplitEqualizer.leftRetraction`) |
+| right equalizer retraction of $a$ | Leanify.Types.JFSCEqualizerOf α → Leanify.Types.ArrowsOf α | The right splitting arrow of the split equalizer (Mathlib `CategoryTheory.IsSplitEqualizer.rightRetraction`) |
+| left coequalizer section of $a$ | Leanify.Types.JFSCCoequalizerOf α → Leanify.Types.ArrowsOf α | The left splitting arrow of the split coequalizer (Mathlib `CategoryTheory.IsSplitCoequalizer.leftSection`) |
+| right coequalizer section of $a$ | Leanify.Types.JFSCCoequalizerOf α → Leanify.Types.ArrowsOf α | The right splitting arrow of the split coequalizer (Mathlib `CategoryTheory.IsSplitCoequalizer.rightSection`) |
+| filtered closure of $a$ | (α → Prop) → α → Prop | The closure of a set of objects under the chosen upper bounds and coequalizing objects (Mathlib `CategoryTheory.IsFiltered.filteredClosure`) |
+| cofiltered closure of $a$ | (α → Prop) → α → Prop | The closure of a set of objects under the chosen lower bounds and equalizing objects (Mathlib `CategoryTheory.IsCofiltered.cofilteredClosure`) |
+| restricted comma arrow of $a$ | Leanify.Types.JFRSzCommaOf α → Leanify.Types.ArrowsOf α | The connecting morphism of the comma object (Mathlib `CategoryTheory.Comma.hom`) |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddMonoid α → α → α → α | addition in the specified additive monoid |
+| additive identity of $a$ | Leanify.Types.ChosenAddMonoid α → α | the identity element for this addition |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddCommMonoid α → α → α → α | addition in the specified additive commutative monoid |
+| additive identity of $a$ | Leanify.Types.ChosenAddCommMonoid α → α | the identity element for this addition |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddLeftCancelMonoid α → α → α → α | addition in the specified left cancellative additive monoid |
+| additive identity of $a$ | Leanify.Types.ChosenAddLeftCancelMonoid α → α | the identity element for this addition |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddRightCancelMonoid α → α → α → α | addition in the specified right cancellative additive monoid |
+| additive identity of $a$ | Leanify.Types.ChosenAddRightCancelMonoid α → α | the identity element for this addition |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddCancelMonoid α → α → α → α | addition in the specified cancellative additive monoid |
+| additive identity of $a$ | Leanify.Types.ChosenAddCancelMonoid α → α | the identity element for this addition |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddCancelCommMonoid α → α → α → α | addition in the specified cancellative additive commutative monoid |
+| additive identity of $a$ | Leanify.Types.ChosenAddCancelCommMonoid α → α | the identity element for this addition |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddMonoidWithOne α → α → α → α | addition in the specified additive monoid with one |
+| additive identity of $a$ | Leanify.Types.ChosenAddMonoidWithOne α → α | the identity element for this addition |
+| distinguished one of $a$ | Leanify.Types.ChosenAddMonoidWithOne α → α | the specified element named one in this additive structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddCommMonoidWithOne α → α → α → α | addition in the specified additive commutative monoid with one |
+| additive identity of $a$ | Leanify.Types.ChosenAddCommMonoidWithOne α → α | the identity element for this addition |
+| distinguished one of $a$ | Leanify.Types.ChosenAddCommMonoidWithOne α → α | the specified element named one in this additive structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddGroupWithOne α → α → α → α | addition in the specified additive group with one |
+| additive identity of $a$ | Leanify.Types.ChosenAddGroupWithOne α → α | the identity element for this addition |
+| distinguished one of $a$ | Leanify.Types.ChosenAddGroupWithOne α → α | the specified element named one in this additive structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddCommGroupWithOne α → α → α → α | addition in the specified additive commutative group with one |
+| additive identity of $a$ | Leanify.Types.ChosenAddCommGroupWithOne α → α | the identity element for this addition |
+| distinguished one of $a$ | Leanify.Types.ChosenAddCommGroupWithOne α → α | the specified element named one in this additive structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenSubtractionMonoid α → α → α → α | addition in the specified subtraction monoid |
+| additive identity of $a$ | Leanify.Types.ChosenSubtractionMonoid α → α | the identity element for this addition |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenSubtractionCommMonoid α → α → α → α | addition in the specified commutative subtraction monoid |
+| additive identity of $a$ | Leanify.Types.ChosenSubtractionCommMonoid α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalRing α → α → α → α | multiplication in the specified nonunital ring |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalRing α → α → α → α | addition in the specified nonunital ring |
+| additive identity of $a$ | Leanify.Types.ChosenNonUnitalRing α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalSemiring α → α → α → α | multiplication in the specified nonunital semiring |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalSemiring α → α → α → α | addition in the specified nonunital semiring |
+| additive identity of $a$ | Leanify.Types.ChosenNonUnitalSemiring α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalCommRing α → α → α → α | multiplication in the specified nonunital commutative ring |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalCommRing α → α → α → α | addition in the specified nonunital commutative ring |
+| additive identity of $a$ | Leanify.Types.ChosenNonUnitalCommRing α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalCommSemiring α → α → α → α | multiplication in the specified nonunital commutative semiring |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalCommSemiring α → α → α → α | addition in the specified nonunital commutative semiring |
+| additive identity of $a$ | Leanify.Types.ChosenNonUnitalCommSemiring α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalNonAssocRing α → α → α → α | multiplication in the specified nonunital nonassociative ring |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalNonAssocRing α → α → α → α | addition in the specified nonunital nonassociative ring |
+| additive identity of $a$ | Leanify.Types.ChosenNonUnitalNonAssocRing α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalNonAssocSemiring α → α → α → α | multiplication in the specified nonunital nonassociative semiring |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalNonAssocSemiring α → α → α → α | addition in the specified nonunital nonassociative semiring |
+| additive identity of $a$ | Leanify.Types.ChosenNonUnitalNonAssocSemiring α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalNonAssocCommRing α → α → α → α | multiplication in the specified nonunital nonassociative commutative ring |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalNonAssocCommRing α → α → α → α | addition in the specified nonunital nonassociative commutative ring |
+| additive identity of $a$ | Leanify.Types.ChosenNonUnitalNonAssocCommRing α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalNonAssocCommSemiring α → α → α → α | multiplication in the specified nonunital nonassociative commutative semiring |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenNonUnitalNonAssocCommSemiring α → α → α → α | addition in the specified nonunital nonassociative commutative semiring |
+| additive identity of $a$ | Leanify.Types.ChosenNonUnitalNonAssocCommSemiring α → α | the identity element for this addition |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenSemigroup α → α → α → α | multiplication in the specified semigroup |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenCommSemigroup α → α → α → α | multiplication in the specified commutative semigroup |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenLeftCancelSemigroup α → α → α → α | multiplication in the specified left cancellative semigroup |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenRightCancelSemigroup α → α → α → α | multiplication in the specified right cancellative semigroup |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenSemigroupWithZero α → α → α → α | multiplication in the specified semigroup with zero |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddSemigroup α → α → α → α | addition in the specified additive semigroup |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddCommSemigroup α → α → α → α | addition in the specified additive commutative semigroup |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddLeftCancelSemigroup α → α → α → α | addition in the specified left cancellative additive semigroup |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddRightCancelSemigroup α → α → α → α | addition in the specified right cancellative additive semigroup |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenCommMagma α → α → α → α | multiplication in the specified commutative magma |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddCommMagma α → α → α → α | addition in the specified additive commutative magma |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenPreorder α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenPreorder α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenPartialOrder α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenPartialOrder α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenConditionallyCompletePartialOrder α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenConditionallyCompletePartialOrder α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenConditionallyCompletePartialOrderSup α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenConditionallyCompletePartialOrderSup α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenConditionallyCompletePartialOrderInf α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenConditionallyCompletePartialOrderInf α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenCompletePartialOrder α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenCompletePartialOrder α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenChainCompletePartialOrder α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenChainCompletePartialOrder α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenOmegaCompletePartialOrder α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenOmegaCompletePartialOrder α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenCompleteSemilatticeSup α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenCompleteSemilatticeSup α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| principal lower set of $a$ at $b$ | Leanify.Types.ChosenCompleteSemilatticeInf α → α → α → Prop | the elements below the given element in this order, including the element itself |
+| principal upper set of $a$ at $b$ | Leanify.Types.ChosenCompleteSemilatticeInf α → α → α → Prop | the elements above the given element in this order, including the element itself |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenLattice α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenLattice α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenDistribLattice α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenDistribLattice α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenSemilatticeInf α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenSemilatticeSup α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteLattice α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteLattice α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteLinearOrder α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteLinearOrder α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenConditionallyCompleteLattice α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenConditionallyCompleteLattice α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenConditionallyCompleteLinearOrder α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenConditionallyCompleteLinearOrder α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenConditionallyCompleteLinearOrderBot α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenConditionallyCompleteLinearOrderBot α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteDistribLattice α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteDistribLattice α → α → α → α | the least upper bound of these elements in the specified order |
+| meet of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompletelyDistribLattice α → α → α → α | the greatest lower bound of these elements in the specified order |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompletelyDistribLattice α → α → α → α | the least upper bound of these elements in the specified order |
+| implication of $a$ at $b$ and $c$ | Leanify.Types.ChosenBooleanAlgebra α → α → α → α | the greatest element whose meet with the first argument is below the second |
+| greatest element of $a$ | Leanify.Types.ChosenBooleanAlgebra α → α | the greatest element for this order |
+| difference of $a$ at $b$ and $c$ | Leanify.Types.ChosenBooleanAlgebra α → α → α → α | the least element whose join with the second argument is above the first |
+| least element of $a$ | Leanify.Types.ChosenBooleanAlgebra α → α | the least element for this order |
+| implication of $a$ at $b$ and $c$ | Leanify.Types.ChosenHeytingAlgebra α → α → α → α | the greatest element whose meet with the first argument is below the second |
+| greatest element of $a$ | Leanify.Types.ChosenHeytingAlgebra α → α | the greatest element for this order |
+| difference of $a$ at $b$ and $c$ | Leanify.Types.ChosenCoheytingAlgebra α → α → α → α | the least element whose join with the second argument is above the first |
+| least element of $a$ | Leanify.Types.ChosenCoheytingAlgebra α → α | the least element for this order |
+| implication of $a$ at $b$ and $c$ | Leanify.Types.ChosenBiheytingAlgebra α → α → α → α | the greatest element whose meet with the first argument is below the second |
+| greatest element of $a$ | Leanify.Types.ChosenBiheytingAlgebra α → α | the greatest element for this order |
+| difference of $a$ at $b$ and $c$ | Leanify.Types.ChosenBiheytingAlgebra α → α → α → α | the least element whose join with the second argument is above the first |
+| least element of $a$ | Leanify.Types.ChosenBiheytingAlgebra α → α | the least element for this order |
+| implication of $a$ at $b$ and $c$ | Leanify.Types.ChosenOrderFrame α → α → α → α | the greatest element whose meet with the first argument is below the second |
+| greatest element of $a$ | Leanify.Types.ChosenOrderFrame α → α | the greatest element for this order |
+| difference of $a$ at $b$ and $c$ | Leanify.Types.ChosenOrderCoframe α → α → α → α | the least element whose join with the second argument is above the first |
+| least element of $a$ | Leanify.Types.ChosenOrderCoframe α → α | the least element for this order |
+| implication of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteBooleanAlgebra α → α → α → α | the greatest element whose meet with the first argument is below the second |
+| greatest element of $a$ | Leanify.Types.ChosenCompleteBooleanAlgebra α → α | the greatest element for this order |
+| difference of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteBooleanAlgebra α → α → α → α | the least element whose join with the second argument is above the first |
+| least element of $a$ | Leanify.Types.ChosenCompleteBooleanAlgebra α → α | the least element for this order |
+| implication of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteAtomicBooleanAlgebra α → α → α → α | the greatest element whose meet with the first argument is below the second |
+| greatest element of $a$ | Leanify.Types.ChosenCompleteAtomicBooleanAlgebra α → α | the greatest element for this order |
+| difference of $a$ at $b$ and $c$ | Leanify.Types.ChosenCompleteAtomicBooleanAlgebra α → α → α → α | the least element whose join with the second argument is above the first |
+| least element of $a$ | Leanify.Types.ChosenCompleteAtomicBooleanAlgebra α → α | the least element for this order |
+| weak betweenness relation of $a$ | Leanify.Types.ChosenCircularOrder α → Leanify.Types.ChosenBtw α | the weak ternary comparison from this circular order |
+| strict betweenness relation of $a$ | Leanify.Types.ChosenCircularOrder α → Leanify.Types.ChosenSBtw α | the strict ternary comparison from this circular order |
+| weak betweenness relation of $a$ | Leanify.Types.ChosenCircularPartialOrder α → Leanify.Types.ChosenBtw α | the weak ternary comparison from this circular partial order |
+| strict betweenness relation of $a$ | Leanify.Types.ChosenCircularPartialOrder α → Leanify.Types.ChosenSBtw α | the strict ternary comparison from this circular partial order |
+| weak betweenness relation of $a$ | Leanify.Types.ChosenCircularPreorder α → Leanify.Types.ChosenBtw α | the weak ternary comparison from this circular preorder |
+| strict betweenness relation of $a$ | Leanify.Types.ChosenCircularPreorder α → Leanify.Types.ChosenSBtw α | the strict ternary comparison from this circular preorder |
+| action of $a$ at $b$ and $c$ | Leanify.Types.ChosenRack α → α → α → α | the action of the first element on the second in this structure |
+| action of $a$ at $b$ and $c$ | Leanify.Types.ChosenQuandle α → α → α → α | the action of the first element on the second in this structure |
+| action of $a$ at $b$ and $c$ | Leanify.Types.ChosenShelf α → α → α → α | the action of the first element on the second in this structure |
+| action of $a$ at $b$ and $c$ | Leanify.Types.ChosenUnitalShelf α → α → α → α | the action of the first element on the second in this structure |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenSemigroupAction β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddSemigroupAction β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddDistribAddAction β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenMulActionWithZero β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenMulDistribMulAction β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenMulSemiringAction β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenSMulWithZero β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenSMulZeroClass β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenDistribSMul β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenTorsor β α → β → α → α | the action of the given scalar on the specified point |
+| action value of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddTorsor β α → β → α → α | the action of the given scalar on the specified point |
+| star value of $a$ at $b$ | Leanify.Types.ChosenStar α → α → α | the value of this star operation |
+| star operation of $a$ | Leanify.Types.ChosenStarMul α → Leanify.Types.ChosenStar α | the underlying unary operation of this involution |
+| star operation of $a$ | Leanify.Types.ChosenStarAddMonoid α → Leanify.Types.ChosenStar α | the underlying unary operation of this involution |
+| star operation of $a$ | Leanify.Types.ChosenStarRing α → Leanify.Types.ChosenStar α | the underlying unary operation of this involution |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenBooleanRing α → α → α → α | multiplication in the specified Boolean ring |
+| derivation of $a$ at $b$ | Leanify.Types.ChosenDifferential α → α → α | application of the chosen derivation |
+| normalizing factor of $a$ at $b$ | Leanify.Types.ChosenNormalizationMonoid α → α → α | the chosen normalizing unit viewed in the monoid |
+| normalizing factor of $a$ at $b$ | Leanify.Types.ChosenStrongNormalizationMonoid α → α → α | the chosen normalizing unit viewed in the monoid |
+| normalizing factor of $a$ at $b$ | Leanify.Types.ChosenNormalizedGCDMonoid α → α → α | the chosen normalizing unit viewed in the monoid |
+| greatest common divisor of $a$ at $b$ and $c$ | Leanify.Types.ChosenNormalizedGCDMonoid α → α → α → α | the normalized greatest common divisor for this choice |
+| normalizing factor of $a$ at $b$ | Leanify.Types.ChosenStrongNormalizedGCDMonoid α → α → α | the chosen normalizing unit viewed in the monoid |
+| greatest common divisor of $a$ at $b$ and $c$ | Leanify.Types.ChosenStrongNormalizedGCDMonoid α → α → α → α | the normalized greatest common divisor for this choice |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenMulOneClass α → α → α → α | multiplication in the specified structure |
+| multiplicative identity of $a$ | Leanify.Types.ChosenMulOneClass α → α | the multiplicative identity of the specified structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenAddZeroClass α → α → α → α | addition in the specified structure |
+| additive identity of $a$ | Leanify.Types.ChosenAddZeroClass α → α | the additive identity of the specified structure |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenMulZeroClass α → α → α → α | multiplication in the specified structure |
+| absorbing zero of $a$ | Leanify.Types.ChosenMulZeroClass α → α | the absorbing zero of the specified structure |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenMulZeroOneClass α → α → α → α | multiplication in the specified structure |
+| absorbing zero of $a$ | Leanify.Types.ChosenMulZeroOneClass α → α | the absorbing zero of the specified structure |
+| distinguished zero of $a$ | Leanify.Types.ChosenNegZeroClass α → α | the specified fixed point of the unary operation |
+| distinguished one of $a$ | Leanify.Types.ChosenInvOneClass α → α | the specified fixed point of the unary operation |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenDivInvMonoid α → α → α → α | multiplication in the specified structure |
+| multiplicative identity of $a$ | Leanify.Types.ChosenDivInvMonoid α → α | the multiplicative identity of the specified structure |
+| multiplication of $a$ at $b$ and $c$ | Leanify.Types.ChosenDivInvOneMonoid α → α → α → α | multiplication in the specified structure |
+| multiplicative identity of $a$ | Leanify.Types.ChosenDivInvOneMonoid α → α | the multiplicative identity of the specified structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenSubNegMonoid α → α → α → α | addition in the specified structure |
+| additive identity of $a$ | Leanify.Types.ChosenSubNegMonoid α → α | the additive identity of the specified structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenSubNegZeroMonoid α → α → α → α | addition in the specified structure |
+| additive identity of $a$ | Leanify.Types.ChosenSubNegZeroMonoid α → α | the additive identity of the specified structure |
+| range of $a$ at $b$ | Leanify.Types.ChosenVAdd β α → β → α → Prop | the image of this operation with the first argument held fixed |
+| range of $a$ at $b$ | Leanify.Types.ChosenVSub β α → α → β → Prop | the image of this operation with the first argument held fixed |
+| range of $a$ at $b$ | Leanify.Types.ChosenSDiv β α → α → β → Prop | the image of this operation with the first argument held fixed |
+| range of $a$ at $b$ | Leanify.Types.ChosenBracket β α → β → α → Prop | the image of this operation with the first argument held fixed |
+| lie bracket of $a$ at $b$ and $c$ | Leanify.Types.ChosenLieRing α → α → α → α | the specified Lie ring bracket |
+| additive identity of $a$ | Leanify.Types.ChosenLieRing α → α | the zero element of the chosen Lie ring |
+| candidate counit of $a$ at $b$ | Leanify.Types.ChosenCoalgebraStruct β α → α → β | application of the distinguished linear map to the base ring |
+| counit map of $a$ at $b$ | Leanify.Types.ChosenCoalgebra β α → α → β | application of the distinguished linear map to the base ring |
+| counit map of $a$ at $b$ | Leanify.Types.ChosenBialgebra β α → α → β | application of the distinguished linear map to the base ring |
+| counit map of $a$ at $b$ | Leanify.Types.ChosenHopfAlgebraStruct β α → α → β | application of the distinguished linear map to the base ring |
+| candidate antipode of $a$ at $b$ | Leanify.Types.ChosenHopfAlgebraStruct β α → α → α | application of the candidate antipode |
+| counit map of $a$ at $b$ | Leanify.Types.ChosenHopfAlgebra β α → α → β | application of the distinguished linear map to the base ring |
+| antipode of $a$ at $b$ | Leanify.Types.ChosenHopfAlgebra β α → α → α | application of the antipode |
+| greatest common divisor of $a$ at $b$ and $c$ | Leanify.Types.ChosenGCDMonoid α → α → α → α | the chosen greatest common divisor |
+| grading degree of $a$ | Leanify.Types.GradedFamilyPoint α → α | the component index of the given homogeneous element |
+| marked element of $a$ | Leanify.Types.GradedUnitChoice α → Leanify.Types.GradedFamilyPoint α | the chosen element viewed as a homogeneous element of the graded family |
+| graded multiplication of $a$ | Leanify.Types.GradedMonoidChoice α → Leanify.Types.GradedMultiplicationChoice α | the underlying multiplication adding degrees |
+| graded multiplication of $a$ | Leanify.Types.CommutativeGradedMonoidChoice α → Leanify.Types.GradedMultiplicationChoice α | the underlying multiplication adding degrees |
+| graded scalar multiplication of $a$ | Leanify.Types.GradedMonoidActionChoice α → Leanify.Types.GradedScalarChoice α | the underlying homogeneous scalar operation |
+| implication of $a$ at $b$ and $c$ | Leanify.Types.ChosenGeneralizedHeytingAlgebra α → α → α → α | the implication in the given structure |
+| greatest element of $a$ | Leanify.Types.ChosenGeneralizedHeytingAlgebra α → α | the greatest element of this structure |
+| difference of $a$ at $b$ and $c$ | Leanify.Types.ChosenGeneralizedCoheytingAlgebra α → α → α → α | the difference in the given structure |
+| least element of $a$ | Leanify.Types.ChosenGeneralizedCoheytingAlgebra α → α | the least element of this structure |
+| difference of $a$ at $b$ and $c$ | Leanify.Types.ChosenGeneralizedBooleanAlgebra α → α → α → α | the difference in the given structure |
+| least element of $a$ | Leanify.Types.ChosenGeneralizedBooleanAlgebra α → α | the least element of this structure |
+| implication operation of $a$ | Leanify.Types.ChosenGeneralizedHeytingAlgebra α → Leanify.Types.ChosenHImp α | the underlying binary implication operation |
+| operation value of $a$ at $b$ | Leanify.Types.ChosenHNot α → α → α | the value of this unary operation |
+| operation range of $a$ | Leanify.Types.ChosenHNot α → α → Prop | the set of all values of the operation |
+| operation value of $a$ at $b$ | Leanify.Types.ChosenCompl α → α → α | the value of this unary operation |
+| operation range of $a$ | Leanify.Types.ChosenCompl α → α → Prop | the set of all values of the operation |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenIdemSemiring α → α → α → α | the addition of two elements in this structure |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenIdemSemiring α → α → α → α | the join of two elements in this structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenIdemCommSemiring α → α → α → α | the addition of two elements in this structure |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenIdemCommSemiring α → α → α → α | the join of two elements in this structure |
+| addition of $a$ at $b$ and $c$ | Leanify.Types.ChosenKleeneAlgebra α → α → α → α | the addition of two elements in this structure |
+| join of $a$ at $b$ and $c$ | Leanify.Types.ChosenKleeneAlgebra α → α → α → α | the join of two elements in this structure |
+| kleene star operation of $a$ | Leanify.Types.ChosenKleeneAlgebra α → Leanify.Types.ChosenKStar α | the underlying unary star operation |
+| successor of $a$ at $b$ | Leanify.Types.ChosenSuccOrder α → α → α | the element selected by the specified successor structure |
+| predecessor of $a$ at $b$ | Leanify.Types.ChosenPredOrder α → α → α | the element selected by the specified predecessor structure |
+| successor of $a$ at $b$ | Leanify.Types.ChosenSuccAddOrder α → α → α | the element selected by the specified unit step successor structure |
+| predecessor of $a$ at $b$ | Leanify.Types.ChosenPredSubOrder α → α → α | the element selected by the specified unit step predecessor structure |
+| grade of $a$ at $b$ | Leanify.Types.ChosenGradeOrder β α → α → β | the grading value of this element |
+| grade of $a$ at $b$ | Leanify.Types.ChosenGradeMinOrder β α → α → β | the grading value of this element |
+| grade of $a$ at $b$ | Leanify.Types.ChosenGradeMaxOrder β α → α → β | the grading value of this element |
+| grade of $a$ at $b$ | Leanify.Types.ChosenGradeBoundedOrder β α → α → β | the grading value of this element |
+| closed interval of $a$ at $b$ and $c$ | Leanify.Types.ChosenLocallyFiniteOrder α → α → α → α → Prop | the closed interval returned by this finite enumeration |
+| closed upper ray of $a$ at $b$ | Leanify.Types.ChosenLocallyFiniteOrderTop α → α → α → Prop | the closed upper ray returned by this finite enumeration |
+| closed lower ray of $a$ at $b$ | Leanify.Types.ChosenLocallyFiniteOrderBot α → α → α → Prop | the closed lower ray returned by this finite enumeration |
+| inverse function of $a$ | Leanify.Types.ChoiceOfBijection β α → α → β | the inverse function of this chosen bijection |
+| forward function of $a$ | Leanify.Types.ChoiceOfBijection β α → β → α | the forward function of this chosen bijection |
+| underlying bijection of $a$ | Leanify.Types.ChosenAddEquiv β α → Leanify.Types.ChoiceOfBijection β α | the bijection obtained by forgetting the algebraic structure |
+| underlying bijection of $a$ | Leanify.Types.ChosenMulEquiv β α → Leanify.Types.ChoiceOfBijection β α | the bijection obtained by forgetting the algebraic structure |
+| underlying bijection of $a$ | Leanify.Types.ChosenRingEquiv β α → Leanify.Types.ChoiceOfBijection β α | the bijection obtained by forgetting the algebraic structure |
+| underlying linear endomorphism of $a$ | Leanify.Types.ChosenLinearAuto β α → Leanify.Types.ChosenLinearEnd β α | the linear endomorphism obtained by forgetting the inverse |
+| inverse function of $a$ | Leanify.Types.ChosenLinearAuto β α → α → α | the inverse function of the linear automorphism |
+| underlying lie endomorphism of $a$ | Leanify.Types.ChosenLieAuto β α → Leanify.Types.ChosenLieEnd β α | the bracket preserving linear map obtained by forgetting the inverse |
+| underlying linear endomorphism of $a$ | Leanify.Types.ChosenLieEnd β α → Leanify.Types.ChosenLinearEnd β α | the linear endomorphism obtained by forgetting the Lie bracket |
+| underlying permutation of $a$ | Leanify.Types.ChosenAlgebraAuto β α → Leanify.Types.ChosenPermutationData α | the underlying bijection of the algebra automorphism |
+| underlying module map of $a$ | Leanify.Types.ChosenIntertwiner β α → Leanify.Types.ModulePairMap β | the linear map obtained by forgetting equivariance |
+| underlying intertwiner of $a$ | Leanify.Types.ChosenRepIso β α → Leanify.Types.ChosenIntertwiner β α | the intertwining map obtained by forgetting the inverse |
+| underlying module map of $a$ | Leanify.Types.ChosenCoalgebraMap α → Leanify.Types.ModulePairMap α | the linear map obtained by forgetting the coalgebra operations |
+| underlying coalgebra morphism of $a$ | Leanify.Types.ChosenCoalgebraIso α → Leanify.Types.ChosenCoalgebraMap α | the coalgebra morphism obtained by forgetting the inverse |
+| underlying root morphism of $a$ | Leanify.Types.RootEquivalenceData β α → Leanify.Types.RootHomData β α | the root pairing homomorphism obtained by forgetting the inverse |
+| underlying additive submonoid of $a$ | Leanify.Types.ChoiceOfSubmodule β α → α → Prop | the additive submonoid as a subset of the ambient module |
+| underlying submodule of $a$ | Leanify.Types.ChoiceOfLieSubalgebra β α → Leanify.Types.ChoiceOfSubmodule β α | the submodule obtained by forgetting the bracket |
+| underlying subalgebra of $a$ | Leanify.Types.ChoiceOfIntermediateField β α → α → Prop | the subalgebra as a subset of the ambient field extension |
+| underlying subsemiring of $a$ | Leanify.Types.ChoiceOfSubring α → α → Prop | the subsemiring as a subset of the given structure |
+| underlying subring of $a$ | Leanify.Types.ChoiceOfValuationSubring α → Leanify.Types.ChoiceOfSubring α | the subring obtained by forgetting the valuation property |
+| underlying subgroup of $a$ | Leanify.Types.ChoiceOfFiniteIndexNormalSubgroup α → α → Prop | the subgroup as a subset of the given structure |
+| underlying additive subgroup of $a$ | Leanify.Types.ChoiceOfFiniteIndexNormalAddSubgroup α → α → Prop | the additive subgroup as a subset of the given structure |
+| underlying additive submonoid of $a$ | Leanify.Types.ChoiceOfNonUnitalSubsemiring α → α → Prop | the additive submonoid as a subset of the given structure |
+| system of generators of $a$ | Leanify.Types.AlgebraPresentationData β α → Leanify.Types.GeneratorFamilyData β α | the indexed system of algebra generators obtained by forgetting the relations |
+| underlying function of $a$ | Leanify.Types.ChoiceOfOrderMap β α → β → α | the function of this monotone map |
+| underlying function of $a$ | Leanify.Types.ChoiceOfLowerAdjoint β α → β → α | the function of this lower adjoint |
+| underlying function of $a$ | Leanify.Types.ChoiceOfJoinMap β α → β → α | the function of this join homomorphism |
+| underlying function of $a$ | Leanify.Types.ChoiceOfMeetMap β α → β → α | the function of this meet homomorphism |
+| join preserving function of $a$ | Leanify.Types.ChoiceOfLatticeMap β α → β → α | the function of the homomorphism retaining the preservation of binary joins |
+| meet preserving function of $a$ | Leanify.Types.ChoiceOfLatticeMap β α → β → α | the function of the homomorphism retaining the preservation of binary meets |
+| underlying monoid element of $a$ | Leanify.Types.AddUnitsCarrier α → α | the element of the additive monoid obtained by forgetting its specified inverse |
+| underlying function of $a$ | Leanify.Types.ChosenAffineAutomorphism β α → α → α | the affine automorphism as a function on the module |
+| linear part of $a$ | Leanify.Types.ChosenAffineAutomorphism β α → α → α | the linear part of this affine automorphism as a function on the module |
+| underlying affine endomorphism of $a$ | Leanify.Types.ChosenAffineAutomorphism β α → Leanify.Types.ChosenAffineEndomorphism β α | the affine endomorphism obtained by forgetting the inverse |
+| linear part of $a$ | Leanify.Types.ChosenAffineEndomorphism β α → α → α | the linear part of the affine endomorphism as a function on the module |
+| underlying function of $a$ | Leanify.Types.ChosenAffineEndomorphism β α → α → α | the affine endomorphism as a function on the module |
+| underlying linear self map of $a$ | Leanify.Types.ChosenLieDerivation β α → α → α | the linear map of the Lie derivation as a function on the module |
+| underlying linear self map of $a$ | Leanify.Types.ChosenAdjointModuleMap β α → α → α | the linear map of the endomorphism of the adjoint module as a function on the module |
+| underlying linear self map of $a$ | Leanify.Types.ChosenDerivation β α → α → α | the linear map of the algebra derivation as a function on the module |
+| underlying bilinear operation of $a$ | Leanify.Types.ChosenAlternatingOperation β α → Leanify.Types.ChosenBinaryMap β α | the bilinear operation obtained by forgetting alternation |
+| underlying binary function of $a$ | Leanify.Types.ChosenBinaryMap β α → α → α → α | the function on ordered pairs of module elements |
+| underlying equivalence relation of $a$ | Leanify.Types.ChosenMultiplicativeCongruence α → Leanify.Types.ChosenEquivalenceRelation α | the equivalence relation obtained by forgetting compatibility with multiplication |
+| underlying equivalence relation of $a$ | Leanify.Types.ChosenAdditiveCongruence α → Leanify.Types.ChosenEquivalenceRelation α | the equivalence relation obtained by forgetting compatibility with addition |
+| underlying multiplicative congruence of $a$ | Leanify.Types.ChosenRingCongruence α → Leanify.Types.ChosenMultiplicativeCongruence α | the congruence obtained by retaining compatibility with multiplication |
+| underlying additive congruence of $a$ | Leanify.Types.ChosenRingCongruence α → Leanify.Types.ChosenAdditiveCongruence α | the congruence obtained by retaining compatibility with addition |
+| carrier of the underlying subring of $a$ | Leanify.Types.ChosenSubfield α → α → Prop | the subset of the ambient field given by the underlying subring |
+| carrier of the underlying subsemiring of $a$ | Leanify.Types.ChosenRingPreordering α → α → Prop | the subset of the ambient commutative ring given by the underlying subsemiring |
+| carrier of the underlying nonunital subsemiring of $a$ | Leanify.Types.ChosenNonUnitalSubring α → α → Prop | the subset of the ambient ring given by the underlying nonunital subsemiring |
+| underlying function of $a$ | Leanify.Types.ChosenEquivariantEnd β α → α → α | the underlying function on the module |
+| underlying equivariant map of $a$ | Leanify.Types.ChosenAdditiveEquivariantEnd β α → Leanify.Types.ChosenEquivariantEnd β α | the equivariant self map obtained by forgetting additivity |
+| underlying additive equivariant map of $a$ | Leanify.Types.ChosenNonUnitalAlgebraEnd β α → Leanify.Types.ChosenAdditiveEquivariantEnd β α | the additive equivariant map obtained by forgetting compatibility with multiplication |
+| underlying function of $a$ | Leanify.Types.ChosenAdditiveMonoidEnd α → α → α | the underlying function of the map retaining preservation of zero |
+| underlying function of $a$ | Leanify.Types.ChosenZeroMonoidEnd α → α → α | the underlying function of the map retaining preservation of zero |
+| underlying ring map of $a$ | Leanify.Types.ChosenStarRingAuto α → α → α | the underlying ring map viewed as a function |
+| coefficient sequence of $a$ | Polynomial α → Leanify.Types.FiniteCoefficientSequence α | the polynomial coefficients as a finitely supported sequence |
+| polynomial associated to $a$ | Leanify.Types.FiniteCoefficientSequence α → Polynomial α | the unique polynomial having these coefficients |
+| ordered module basis of $a$ | Leanify.Types.PowerBasisData β α → Leanify.Types.FiniteModuleBasisFamily β α | the ordered basis of powers, retaining the dimension and all basis vectors |
+| system of defining relations of $a$ | Leanify.Types.AlgebraPresentationData β α → Leanify.Types.RelationFamilyOfPresentation β α | the family of defining polynomials indexed by the relation indices |
+| first imaginary quaternion coordinate of $a$ | Leanify.Types.GeneralQuaternionData α → α | the first imaginary quaternion coordinate in the scalar ring |
+| second imaginary quaternion coordinate of $a$ | Leanify.Types.GeneralQuaternionData α → α | the second imaginary quaternion coordinate in the scalar ring |
+| third imaginary quaternion coordinate of $a$ | Leanify.Types.GeneralQuaternionData α → α | the third imaginary quaternion coordinate in the scalar ring |
+| imaginary quadratic coordinate of $a$ | Leanify.Types.QuadraticElementData α → α | the imaginary quadratic coordinate in the scalar ring |
+| scalar quadratic coordinate of $a$ | Leanify.Types.QuadraticElementData α → α | the scalar quadratic coordinate in the scalar ring |
+| segment endpoint of $a$ | Leanify.Types.ChosenPrincipalSegment β α → α | the specified endpoint in the target partial order |
+| segment image of $a$ | Leanify.Types.ChosenPrincipalSegment β α → α → Prop | the subset of the target attained by the embedding |
+| list of block sizes of $a$ | Leanify.Types.JCCompositionOf → Leanify.Types.BlockSizeList | the ordered list of block sizes |
+| list of block sizes of $a$ | Leanify.Types.ChainPartitionData → Leanify.Types.BlockSizeList | the ordered list of block sizes |
+| number of entries in $a$ | Leanify.Types.BlockSizeList → ℝ | the number of sizes in the list, counting repetitions |
+| exponent comparison of $a$ | Leanify.Types.JCMonomialOrderOf α → Leanify.Types.ExponentComparison α | the nonstrict order on exponent vectors induced by the monomial order |
+| term set of $a$ | Leanify.Types.JCRelChainOf α → α → Prop | the set of terms of this finite chain, forgetting repetitions |
+| head term of $a$ | GenContFract α → α | the initial term before the first fraction |
+| sequence of partial pairs of $a$ | GenContFract α → Leanify.Types.PartialFractionPairs α | the sequence of partial numerator and denominator pairs of this generalized continued fraction |
+| continued fraction with head $a$ and pairs $b$ | α → Leanify.Types.PartialFractionPairs α → GenContFract α | the generalized continued fraction specified by the head and the sequence of pairs |
+| system of root reflections of $a$ | Leanify.Types.RootDualData β α → Leanify.Types.RootIndexPermutationFamily β α | the family of permutations induced on root indices by reflection in each root |
+| index bijection of $a$ | Leanify.Types.RootEquivalenceData β α → Leanify.Types.RootPairingIndexBijection β α | the bijection of root indices induced by the equivalence |
+| underlying extension ring map of $a$ | Leanify.Types.ExtensionMorphData β α → Leanify.Types.ExtensionRingMap β α | the ring homomorphism between the two extension rings |
+| polynomial assignment of $a$ | Leanify.Types.GeneratorMorphData β α → Leanify.Types.GeneratorAssignment β α | the polynomials assigned by the homomorphism to the generators of its source |
+| variable assignment of $a$ | Leanify.Types.PreSubmersiveData β α → Leanify.Types.RelationIndexAssignment β α | the map of relation indices to variable indices in a presubmersive presentation |
+| polynomial quotient map of $a$ | Leanify.Types.AdjoinRootPresentation β α → Leanify.Types.PolynomialAlgebraMorphism β α | the algebra homomorphism presenting the algebra as a quotient of the polynomial ring |
+| kernel inclusion of $a$ into $b$ | β → Leanify.Types.GroupSequenceData β α → Leanify.Types.GroupMiddleData β α | the image of the element of the kernel group under the injection into the middle group |
+| kernel inclusion of $a$ into $b$ | β → Leanify.Types.AddGroupSequenceData β α → Leanify.Types.AddGroupMiddleData β α | the image of the element of the kernel group under the injection into the middle group |
+| generator set of $a$ | Leanify.Types.GroupGeneratorSystem α → α → Prop | the set of values of the indexed generating system |
+| carrier of the sublattice $a$ | Leanify.Types.ChosenSublattice α → α → Prop | the underlying subset of the sublattice |
+| underlying sublattice of $a$ | Leanify.Types.ChosenCompleteSublattice α → Leanify.Types.ChosenSublattice α | the sublattice obtained by retaining only its defining closure properties |
+| carrier of the lower set $a$ | Leanify.Types.ChosenLowerSet α → α → Prop | the underlying subset of the lower set |
+| underlying lower set of $a$ | Leanify.Types.ChosenOrderIdeal α → Leanify.Types.ChosenLowerSet α | the lower set obtained by retaining only its defining closure properties |
+| underlying order map of $a$ | Leanify.Types.ChosenBoundedOrderMorphism β α → β → α | the function of this bounded order homomorphism |
+| underlying lattice function of $a$ | Leanify.Types.ChosenBoundedLatticeMorphism β α → β → α | the function of this bounded lattice homomorphism |
+| underlying meet preserving function of $a$ | Leanify.Types.ChosenInfTopMorphism β α → β → α | the function of this finite meet homomorphism |
+| underlying join preserving function of $a$ | Leanify.Types.ChosenSupBotMorphism β α → β → α | the function of this finite join homomorphism |
+| underlying function of $a$ | Leanify.Types.ChosenArbitraryInfMorphism β α → β → α | the function of this arbitrary meet homomorphism |
+| underlying function of $a$ | Leanify.Types.ChosenArbitrarySupMorphism β α → β → α | the function of this arbitrary join homomorphism |
+| underlying infimum preserving function of $a$ | Leanify.Types.ChosenCompleteLatticeMorphism β α → β → α | the function of this complete lattice homomorphism |
+| underlying nonunital subsemiring of $a$ | Leanify.Types.ChosenNonUnitalSubalgebra β α → α → Prop | the subset obtained by forgetting the scalar action |
+| underlying nonunital subalgebra of $a$ | Leanify.Types.ChosenNonUnitalStarSubalgebra β α → Leanify.Types.ChosenNonUnitalSubalgebra β α | the nonunital subalgebra obtained by forgetting closure under the star operation |
+| underlying subsemiring of $a$ | Leanify.Types.ChosenStarSubsemiring α → α → Prop | the subset given by the subsemiring after forgetting closure under star |
+| congruence relation of $a$ | Leanify.Types.ChosenTwoSidedIdeal α → α → α → Prop | the equivalence relation modulo this two-sided ideal |
+| underlying star ring map of $a$ | Leanify.Types.ChosenStarAlgEquiv β α → α → α | the underlying star ring map as a function on the algebra |
+| underlying algebra self map of $a$ | Leanify.Types.ChosenStarAlgHom β α → α → α | the underlying algebra self map as a function on the algebra |
+| underlying nonunital algebra self map of $a$ | Leanify.Types.ChosenNonUnitalStarAlgHom β α → α → α | the underlying nonunital algebra self map as a function on the algebra |
+| signed letter list of $a$ | Leanify.Types.HnnReduced α → Leanify.Types.SignedLetterList α | the list of signed letters after the initial group element |
+| initial coefficient of $a$ | Leanify.Types.HnnReduced α → α | the initial group element before the signed letters |
+| positive transversal of $a$ | Leanify.Types.HnnTransversal α → α → Prop | the transversal selected by sign 1 in the given pair |
+| negative transversal of $a$ | Leanify.Types.HnnTransversal α → α → Prop | the transversal selected by sign (-1) in the given pair |
+| factor word of $a$ | Leanify.Types.AmalgamWord α → Leanify.Types.AmalgamLetterWord α | the free product word after the initial element of the common group |
+| initial coefficient of $a$ | Leanify.Types.AmalgamWord α → α | the initial element of the common group |
+| system of transversal sets of $a$ | Leanify.Types.AmalgamData α → Leanify.Types.AmalgamSubsets α | the chosen coset representatives in each factor |
+| normal component of $a$ | Leanify.Types.SemidirectElementData β α → α | the coordinate in the normal group of the semidirect product |
+| starting word of $a$ | Leanify.Types.RackWordDerivation α → Leanify.Types.RackFormalWord α | the source formal word of the derivation |
+| ending word of $a$ | Leanify.Types.RackWordDerivation α → Leanify.Types.RackFormalWord α | the target formal word of the derivation |
+| reverse derivation of $a$ | Leanify.Types.RackWordDerivation α → Leanify.Types.RackWordDerivation α | the reverse formal derivation given by symmetry |
+| cartan matrix of $a$ | Leanify.Types.LieBasisData β α → Leanify.Types.LieBasisMatrixData β α | the integer Cartan matrix of the chosen generators |
+| system of upper root generators of $a$ | Leanify.Types.LieBasisData β α → Leanify.Types.LieBasisFamilyData β α | the indexed generators of the upper Borel subalgebra |
+| system of lower root generators of $a$ | Leanify.Types.LieBasisData β α → Leanify.Types.LieBasisFamilyData β α | the indexed generators of the lower Borel subalgebra |
+| kernel inclusion of $a$ | Leanify.Types.LieExtensionData β α → Leanify.Types.LieExtensionKernelMap β α | the inclusion map in the Lie algebra extension |
+| quadratic value of $a$ at $b$ | Leanify.Types.ChosenQuadraticForm β α → α → β | the value of the quadratic form on this vector |
+| linear image of $a$ under $b$ | α → Leanify.Types.ChosenFormIsometry β α → α | the result of applying the linear map of the isometry of forms |
+| underlying linear function of $a$ | Leanify.Types.ChosenFormIsometryEquiv β α → α → α | the underlying bijection of the two quadratic spaces |
+| coweight map of $a$ | Leanify.Types.RootEquivalenceData β α → Leanify.Types.RootCoweightEndomorphism β α | the contravariant map on coweights of this root pairing equivalence |
+| kernel component of $a$ | Leanify.Types.LieActionPoint β α → Leanify.Types.LieActionKernelPoint β α | the component in the Lie algebra acted upon by derivations |
+| underlying module function of $a$ | Leanify.Types.AdjointModuleAutomorphism β α → α → α | the function on the Lie algebra of the adjoint module automorphism |
+| distinguished generator of $a$ | Leanify.Types.StandardPresentationData β α → α | the image of the variable in the standard etale algebra presentation |
+| underlying monoid element of $a$ | Leanify.Types.MultiplicativeUnitChoice α → α | the element of the multiplicative monoid |
+| specified inverse of $a$ | Leanify.Types.MultiplicativeUnitChoice α → α | the inverse supplied by the bundled unit as an element of the monoid |
+| specified negative of $a$ | Leanify.Types.AddUnitsCarrier α → α | the specified additive inverse as an element of the monoid |
+| base function of $a$ | Leanify.Types.WreathData β α → β → α | the function on the acting group with values in the base group |
+| polynomial fraction of $a$ | RatFunc α → Leanify.Types.PolynomialFractionPoint α | the underlying element of the fraction field of the polynomial ring |
+| rational fraction represented by $a$ | Leanify.Types.PolynomialFractionPoint α → RatFunc α | the rational function corresponding to the specified polynomial fraction |
+| inverse function of $a$ | Leanify.Types.LieEquivalenceOnto β α → Leanify.Types.FunctionWithTarget α | the function from the given Lie algebra back to the source of the isomorphism |
+| transformation matrix of $a$ | Leanify.Types.RowEchelonData α → Leanify.Types.RowTransformation α | the row transformation matrix applied after permuting the rows |
+| additive inverse of $a$ | Leanify.Types.InfinityCompletionPoint α → Leanify.Types.InfinityCompletionPoint α | the additive inverse in the completion at infinity |
+| underlying absolute completion point of $a$ | Leanify.Types.JBPlaceCompletionOf α → Leanify.Types.PlaceAbsoluteCompletion α | the same element in the completion for the absolute value of this infinite place |
+| place completion point of $a$ | Leanify.Types.PlaceAbsoluteCompletion α → Leanify.Types.JBPlaceCompletionOf α | the corresponding element of the completion at the infinite place |
+| underlying valuation completion point of $a$ | Leanify.Types.PrimeCompletionData β α → Leanify.Types.PrimeValuationCompletion β α | the same element in the completion for the valuation of this prime |
+| prime completion point of $a$ | Leanify.Types.PrimeValuationCompletion β α → Leanify.Types.PrimeCompletionData β α | the corresponding element of the prime-adic completion |
+| underlying ideal of $a$ | Leanify.Types.ChosenDividedIdeal α → α → Prop | the ideal as a subset of the ring |
+| underlying ideal of $a$ | Leanify.Types.ChosenSubDividedIdeal α → α → Prop | the subideal as a subset of the ring |
+| underlying function of $a$ | Leanify.Types.DividedPowerMap β α → β → α | the ring homomorphism as a function |
+| underlying function of $a$ | Leanify.Types.ChosenOrderMonoidIso β α → β → α | the underlying bijection after forgetting order preservation |
+| underlying function of $a$ | Leanify.Types.ChosenOrderAddMonoidIso β α → β → α | the underlying bijection after forgetting order preservation |
+| underlying function of $a$ | Leanify.Types.ChosenOrderRingIso β α → β → α | the underlying bijection after forgetting order preservation |
+| underlying coalgebra function of $a$ | Leanify.Types.ChosenBialgebraAuto β α → α → α | the function of the underlying coalgebra equivalence |
+| underlying function of $a$ | Leanify.Types.TranslationConjugacy β α → β → α | the underlying function of the conjugacy |
+| underlying coefficient submodule of $a$ | Leanify.Types.RinehartSubobject α → Leanify.Types.RinehartSubmodule α | the submodule obtained by forgetting bracket closure |
+| equation count of $a$ | Leanify.Types.BasicConstructibleDescription α → ℝ | the number of entries in the list of equations, counted with multiplicity |
+| nonvanishing element of $a$ | Leanify.Types.BasicConstructibleDescription α → α | the ring element required to be outside the prime ideal |
+| set of defining equations of $a$ | Leanify.Types.BasicConstructibleDescription α → α → Prop | the set of ring elements required to lie in the prime ideal |
+| initial factor letter of $a$ | Leanify.Types.AmalgamPair α → Leanify.Types.AmalgamFactorLetter α | the chosen index together with the head element of its group |
+| initial factor letter of $a$ | Leanify.Types.AmalgamNormalPair α → Leanify.Types.AmalgamFactorLetter α | the chosen index together with the head element of its group |
+| source region of $a$ | Leanify.Types.PiecewiseMotion → Leanify.Types.ActionRegion | the source set of the partial equivalence in the given action |
+| target region of $a$ | Leanify.Types.PiecewiseMotion → Leanify.Types.ActionRegion | the target set of the partial equivalence in the given action |
+| number of focused lines of $a$ | Leanify.Types.JBFocusLinesOf α → ℝ | the cardinality of the multiset of lines |
+| underlying matroid of $a$ | Leanify.Types.JBRestrictedOrderOf α → Leanify.Types.JCMatroidOf α | the same matroid with the restriction order forgotten |
+| restriction order copy of $a$ | Leanify.Types.JCMatroidOf α → Leanify.Types.JBRestrictedOrderOf α | the same matroid viewed in the restriction order |
+| system of basic sets of $a$ | Leanify.Types.JBCountBasisOf α → (α → Prop) → Prop | the family of basic sets |
+| generated filter of $a$ | Leanify.Types.JBCountBasisOf α → (α → Prop) → Prop | all subsets that contain some member of the countable basis |
+| underlying vertex of $a$ | Leanify.Types.JBEmptyVertexOf α → α | the element of the underlying set |
+| original topological point of $a$ | Leanify.Types.JBDeltaCopyOf α → α | the point viewed in the original topology |
+| delta-generated copy of $a$ | α → Leanify.Types.JBDeltaCopyOf α | the corresponding point of the coreflection |
+| approximation depth of $a$ | Leanify.Types.JBApproxLevelOf → ℝ | the level of truncation |
+| polynomial functor of $a$ | Leanify.Types.JBApproxLevelOf → Leanify.Types.PolynomialShape | the functor determining node labels and branching sets |
+| unmarked coinductive tree of $a$ | Leanify.Types.JBCoindDepthOf → Leanify.Types.MTreePackage | the tree with the depth marker forgotten |
+| marked approximation of $a$ | Leanify.Types.JBCoindDepthOf → Leanify.Types.JBApproxLevelOf | the approximation at the marked depth |
+| truncated next approximation of $a$ | Leanify.Types.JBCoindDepthOf → Leanify.Types.JBApproxLevelOf | the next approximation truncated by one level |
+| branching functor of $a$ | Leanify.Types.JBBranchIndexOf → Leanify.Types.PolynomialShape | the polynomial functor supplying the shape and branch |
+| single step address of $a$ | Leanify.Types.JBBranchIndexOf → Leanify.Types.JBFormalAddressOf | the address consisting of just that branch index |
+| address length of $a$ | Leanify.Types.JBFormalAddressOf → ℝ | the number of formal steps |
+| reversed address of $a$ | Leanify.Types.JBFormalAddressOf → Leanify.Types.JBFormalAddressOf | the list of branch indices in reverse order |
+| coinductive shape of $a$ | Leanify.Types.JBSortedCoindOf → Leanify.Types.MTreePackage | the tree of node shapes and recursive branches without parameter labels |
+| number of parameter sorts of $a$ | Leanify.Types.JBSortedCoindOf → ℝ | the number of nonrecursive sorts |
+| labelled coinductive tree of $a$ | Leanify.Types.JBSortedPathOf → Leanify.Types.JBSortedCoindOf | the labelled tree in which this position occurs |
+| outer layer of $a$ | Leanify.Types.JBQuotFixOf → Leanify.Types.JBQuotLayerOf | the element exposed by the structure map from the fixed point to one layer (QPF.Fix.dest) |
+| assembly of $a$ | Leanify.Types.JBQuotLayerOf → Leanify.Types.JBQuotFixOf | the element built from one layer (QPF.Fix.mk) |
+| outer layer of $a$ | Leanify.Types.JBQuotCofixOf → Leanify.Types.JBQuotCoLayerOf | the element exposed by the structure map from the fixed point to one layer (QPF.Cofix.dest) |
+| outer layer of $a$ | Leanify.Types.JBManyFixOf → Leanify.Types.JBManyFixLayerOf | the element exposed by the structure map from the fixed point to one layer (MvQPF.Fix.dest) |
+| assembly of $a$ | Leanify.Types.JBManyFixLayerOf → Leanify.Types.JBManyFixOf | the element built from one layer (MvQPF.Fix.mk) |
+| outer layer of $a$ | Leanify.Types.JBManyCofixOf → Leanify.Types.JBManyCofixLayerOf | the element exposed by the structure map from the fixed point to one layer (MvQPF.Cofix.dest) |
+| assembly of $a$ | Leanify.Types.JBManyCofixLayerOf → Leanify.Types.JBManyCofixOf | the element built from one layer (MvQPF.Cofix.mk) |
+| functor arity of $a$ | Leanify.Types.JBMultiValueOf → ℝ | the number of argument types |
+| summand index of $a$ | Leanify.Types.JBSumValueOf α → α | the index of the chosen summand |
+| summand element of $a$ | Leanify.Types.JBSumValueOf α → Leanify.Types.JBMultiValueOf | the element of the chosen summand at the given argument types |
+| marked factor index of $a$ | Leanify.Types.JBProdValueOf α → α | the specified index |
+| marked component of $a$ | Leanify.Types.JBProdValueOf α → Leanify.Types.JBMultiValueOf | the product element evaluated at the marked index |
+| tagged component of $a$ | Leanify.Types.JBProdValueOf α → Leanify.Types.JBSumValueOf α | the marked component in the dependent sum tagged by its index |
+| outer functor element of $a$ | Leanify.Types.JBComposedValueOf → Leanify.Types.JBMultiValueOf | the same element of the outer functor applied to the vector of inner values |
+| constant output of $a$ | Leanify.Types.JBConstValueOf α → α | the underlying element of the constant type |
+| constant functor element of $a$ | Leanify.Types.JBConstValueOf α → Leanify.Types.JBMultiValueOf | the corresponding element of the constant quotient polynomial functor |
+| hecke support size of $a$ | Leanify.Types.JBHeckeSumOf α → ℝ | the number of double cosets of nonzero coefficient |
+| underlying hecke combination of $a$ | Leanify.Types.JBHeckeRingOf α → Leanify.Types.JBHeckeSumOf α | the associated finite sum of integral multiples of double cosets |
+| underlying bounding sieve of $a$ | Leanify.Types.JBSelbergOf → Leanify.Types.PBoundingSieveAt ℝ | the sieve with the level forgotten |
+| sieve level of $a$ | Leanify.Types.JBSelbergOf → ℝ | the real level of this Selberg sieve |
+| base embedding of $a$ | Leanify.Types.JBExtensionOf → Leanify.Types.JBFieldEmbeddingOf | the specified complex embedding of the base field |
+| restricted embedding of $a$ | Leanify.Types.JBExtensionOf → Leanify.Types.JBFieldEmbeddingOf | the extension composed with the inclusion of the base field |
+| additive opposite of $a$ | Leanify.Types.JBInftyPointOf α → Leanify.Types.JBInftyPointOf α | the additive inverse in the completion at infinity |
+| image in the completion at infinity of $a$ | RatFunc α → Leanify.Types.JBInftyPointOf α | the image of a rational function under the completion map |
+| defining ideal of $a$ | Leanify.Types.JBSeparatedOf α → α → Prop | the ideal specifying the adic filtration, as a subset |
+| opposite adic class of $a$ | Leanify.Types.JBSeparatedOf α → Leanify.Types.JBSeparatedOf α | the additive inverse in the separated quotient |
+| formal group law of $a$ | Leanify.Types.JBLawPointOf α → Leanify.Types.JAFormalGroupOf α | the chosen formal group law |
+| constant coefficient of $a$ | Leanify.Types.JBLawPointOf α → α | the constant coefficient of the series representing this point |
+| period prime of $a$ | Leanify.Types.JBPeriodPlusOf α → ℝ | the specified prime |
+| period prime of $a$ | Leanify.Types.JBPeriodOf α → ℝ | the specified prime |
+| localized period of $a$ | Leanify.Types.JBPeriodPlusOf α → Leanify.Types.JBPeriodOf α | the image under the localization map to the de Rham period ring |
+| tilting prime of $a$ | Leanify.Types.JBTiltedOf α → ℝ | the prime in the tilting data |
+| opposite tilted element of $a$ | Leanify.Types.JBTiltedOf α → Leanify.Types.JBTiltedOf α | the additive inverse in the tilted field |
+| inverse galois class of $a$ | Leanify.Types.JBGaloisAbOf α → Leanify.Types.JBGaloisAbOf α | the inverse in the topological abelianization |
+| identity base derivation of $a$ | Leanify.Types.JBPresheafSimpleOf → Leanify.Types.JBPresheafDerivOf | the same derivation viewed as relative to the identity functor |
+| associated relative derivation of $a$ | Leanify.Types.JBUniversalDiffOf → Leanify.Types.JBPresheafDerivOf | the derivation with the universal structure forgotten |
+| indexed generating section of $a$ | Leanify.Types.JBGlobalIndexOf → Leanify.Types.JBModuleGlobalOf | the indicated global section |
+| indexed generating system of $a$ | Leanify.Types.JBGlobalIndexOf → Leanify.Types.JBModuleGeneratorsOf | the full system containing that section |
+| locally generated sheaf of $a$ | Leanify.Types.JBLocalIndexOf → Leanify.Types.JFSchemeModulesOf | the original sheaf of modules on the scheme |
+| system of presentations of $a$ | Leanify.Types.JBPresentIndexOf → Leanify.Types.JBModuleLocalOf | the family of local presentations |
+| presented image of $a$ | Leanify.Types.JBSimplexSymbolOf → Leanify.Types.JBPresentedArrowOf | the morphism of the presented category induced by this generating arrow |
+| presented source of $a$ | Leanify.Types.JBPresentedArrowOf → Leanify.Types.JEGenRelOf | the source object |
+| presented target of $a$ | Leanify.Types.JBPresentedArrowOf → Leanify.Types.JEGenRelOf | the target object |
+| left morphism of $a$ | Leanify.Types.JBSimplexIdentityOf → Leanify.Types.JBPresentedArrowOf | the image of the first path in the presented category |
+| right morphism of $a$ | Leanify.Types.JBSimplexIdentityOf → Leanify.Types.JBPresentedArrowOf | the image of the second path in the presented category |
+| source ordinal of $a$ | Leanify.Types.JBSemiArrowOf → Leanify.Types.JESimplexCategoryOf | the underlying source in the simplex category |
+| target ordinal of $a$ | Leanify.Types.JBSemiArrowOf → Leanify.Types.JESimplexCategoryOf | the underlying target in the simplex category |
+| horn domain of $a$ | Leanify.Types.JBInnerHornOf → Leanify.Types.LZSSetOf | the inner horn as a simplicial set |
+| horn codomain of $a$ | Leanify.Types.JBInnerHornOf → Leanify.Types.LZSSetOf | the ambient standard simplex as a simplicial set |
+| source homotopy object of $a$ | Leanify.Types.JBTwoHoMapOf → Leanify.Types.JBTwoHoObjOf | the source of this edge class |
+| target homotopy object of $a$ | Leanify.Types.JBTwoHoMapOf → Leanify.Types.JBTwoHoObjOf | the target of this edge class |
+| intermediate object of $a$ | Leanify.Types.JBCofibrantBrownOf α → α | the object through which the map factors |
+| induced brown factorization of $a$ | Leanify.Types.JBCofibrantInputOf α → Leanify.Types.JBCofibrantBrownOf α | the Brown factorization obtained from the coproduct factorization |
+| intermediate object of $a$ | Leanify.Types.JBCofibrantInputOf α → α | the intervening object in the coproduct factorization |
+| intermediate object of $a$ | Leanify.Types.JBFibrantBrownOf α → α | the object through which the map factors |
+| induced brown factorization of $a$ | Leanify.Types.JBFibrantInputOf α → Leanify.Types.JBFibrantBrownOf α | the Brown factorization obtained from the product factorization |
+| intermediate object of $a$ | Leanify.Types.JBFibrantInputOf α → α | the intervening object in the product factorization |
+| opposite reedy structure of $a$ | Leanify.Types.JBReedyOf → Leanify.Types.JBReedyOf | the marked arrow reversed in the opposite category with the two classes interchanged |
+| source scheme of $a$ | Leanify.Types.JBAffineTestOf → Leanify.Types.LZSchemeOf | the domain of the given morphism |
+| target scheme of $a$ | Leanify.Types.JBAffineTestOf → Leanify.Types.LZSchemeOf | the affine codomain of the given morphism |
+| marked source space of $a$ | Leanify.Types.JBPartialSectionOf → Leanify.Types.LZTopCatOf | the space at the source of the marked arrow |
+| marked target space of $a$ | Leanify.Types.JBPartialSectionOf → Leanify.Types.LZTopCatOf | the space at the target of the marked arrow |
+| coordinate chain of $a$ | Leanify.Types.JBGridSimplexOf → Leanify.Types.JBGridChainOf | the coordinatewise monotone map associated to a product simplex (`SSet.prodStdSimplex.objEquiv`) |
+| product simplex of $a$ | Leanify.Types.JBGridChainOf → Leanify.Types.JBGridSimplexOf | the pair of coordinate projections interpreted as simplices of the two factors |
+| derived category choice of $a$ | Leanify.Types.JBDerivedMarkedOf α → Leanify.Types.JBDerivedChoiceOf α | the chosen localization containing the object |
+| localized complex of $a$ | Leanify.Types.JBDerivedMarkedOf α → Leanify.Types.JBQuasiObjectOf α | the same localized object, indexed by the integers with the cochain shape |
+| bounded above image of $a$ | Leanify.Types.JBDerivedBoundedOf α → Leanify.Types.JBDerivedAboveOf α | the inclusion into the bounded above subcategory |
+| ambient derived object of $a$ | Leanify.Types.JBDerivedAboveOf α → Leanify.Types.JEDerivedOf α | the underlying object of the standard derived category |
+| ambient derived object of $a$ | Leanify.Types.JBDerivedBoundedOf α → Leanify.Types.JEDerivedOf α | the underlying object of the standard derived category |
+| underlying short complex of $a$ | Leanify.Types.JFCoDExactOf α → Leanify.Types.JEShortComplexOf α | the three objects and two arrows of the exact sequence |
+| degree shift of $a$ | Leanify.Types.JBShiftTripletOf → ℝ | the cochain degree |
+| source degree of $a$ | Leanify.Types.JBShiftTripletOf → ℝ | the degree before the shift |
+| target degree of $a$ | Leanify.Types.JBShiftTripletOf → ℝ | the degree after the shift |
+| source spectral sequence of $a$ | Leanify.Types.JBSpectralArrowOf α → Leanify.Types.JFHShSpectralOf α | the source sequence |
+| target spectral sequence of $a$ | Leanify.Types.JBSpectralArrowOf α → Leanify.Types.JFHShSpectralOf α | the target sequence |
+| underlying cohomological sequence of $a$ | Leanify.Types.JBSecondOf α → Leanify.Types.JBCohomOf α | the same sequence with starting page recorded as an integer |
+| first page number of $a$ | Leanify.Types.JBCohomOf α → ℝ | the number of the initial page |
+| underlying cohomological sequence of $a$ | Leanify.Types.JBSecondNatOf α → Leanify.Types.JBCohomNatOf α | the same sequence with starting page recorded as an integer |
+| first page number of $a$ | Leanify.Types.JBCohomNatOf α → ℝ | the number of the initial page |
+| underlying cohomological sequence of $a$ | Leanify.Types.JBSecondFinOf α → Leanify.Types.JBCohomFinOf α | the same sequence with starting page recorded as an integer |
+| first page number of $a$ | Leanify.Types.JBCohomFinOf α → ℝ | the number of the initial page |
+| enriched vertex of $a$ | Leanify.Types.JBSimplicialHomOf → Leanify.Types.JBSimplicialVertexOf | the corresponding zero-simplex of the mapping space |
+| ordinary arrow of $a$ | Leanify.Types.JBSimplicialVertexOf → Leanify.Types.JBSimplicialHomOf | the ordinary arrow corresponding to this vertex |
+| enriched hom object of $a$ | Leanify.Types.JBSimplicialHomOf → Leanify.Types.LZSSetOf | the enriched hom from source to target |
+| value in the codomain of $a$ | Leanify.Types.JBValuePointOf α → α | the underlying unit value, sending the formal zero to zero |
+| associated monoid range of $a$ | Leanify.Types.JBValuePointOf α → α → Prop | the range of the given monoid homomorphism |
+| original ring element of $a$ | Leanify.Types.JBValuedCopyOf α → α | the same element of the original ring |
+| valuative copy of $a$ | α → Leanify.Types.JBValuedCopyOf α | the same element in the copy with the valuative preorder |
+| brauer class of $a$ | Leanify.Types.JBCentralSimpleOf α → Leanify.Types.JBBrauerClassOf α | the quotient class of this representative |
+| representative dimension of $a$ | Leanify.Types.JBCentralSimpleOf α → ℝ | the dimension of this algebra as a vector space over the base field |
+| separable closure image of $a$ | α → Leanify.Types.JBSepFieldOf α | the image of a base field element in its canonical separable closure |
+| opposite cotangent vector of $a$ | Leanify.Types.JBLocalCotangentOf α → Leanify.Types.JBLocalCotangentOf α | the additive inverse of this class |
+| inverted scalar of $a$ | Leanify.Types.JBAwayPointOf α → α | the scalar whose powers are inverted |
+| denominator set of $a$ | Leanify.Types.JBAwayPointOf α → α → Prop | the submonoid of powers of the specified scalar, as a set |
+| localization prime of $a$ | Leanify.Types.JBAtPrimePointOf α → α → Prop | the chosen prime ideal as a subset |
+| denominator set of $a$ | Leanify.Types.JBAtPrimePointOf α → α → Prop | the complement of the chosen prime ideal |
+| opposite normal closure element of $a$ | Leanify.Types.JBClosurePointOf α → Leanify.Types.JBClosurePointOf α | the additive inverse in the normal closure |
+| cyclotomic index of $a$ | Leanify.Types.JBCycloPointOf α → ℝ | the specified positive integer |
+| original homology object of $a$ | Leanify.Types.JBMarkedComplexOf α → α | homology of the complex at its marked index |
+| localized homology object of $a$ | Leanify.Types.JBMarkedComplexOf α → α | the homology functor on the localization applied to the localized complex (`HomologicalComplexUpToQuasiIso.Q`, `HomologicalComplexUpToQuasiIso.homologyFunctor`) |
+| direct image of the marked element of $a$ | Leanify.Types.JBAdicDescentOf α → Leanify.Types.JBPointedModuleOf α | the target with the image of the marked source element |
+| descended image of the marked element of $a$ | Leanify.Types.JBAdicDescentOf α → Leanify.Types.JBPointedModuleOf α | the target with the value of the induced map from the separated quotient at the class of the marked source element (`Hausdorffification.of`, `Hausdorffification.lift`) |
+| postcomposed derivation of $a$ | Leanify.Types.JBDerivMapOf → Leanify.Types.JBPresheafDerivOf | postcomposition with the specified map of modules (`PresheafOfModulesOfCommRing.Derivation.postcomp`) |
+| canonical tree arrow of $a$ | Leanify.Types.JBTreePathOf → Leanify.Types.JBTreeArrowOf | the arrow along the unique path from the root to the indicated endpoint (`IsFreeGroupoid.SpanningTree.treeHom`) |
+| path composite of $a$ | Leanify.Types.JBTreePathOf → Leanify.Types.JBTreeArrowOf | compose generating arrows along the path and use inverses for backwards steps (`IsFreeGroupoid.SpanningTree.homOfPath`) |
+| spanning tree of $a$ | Leanify.Types.JBTreeArrowOf → Leanify.Types.JBSpanningOf | the specified tree of the groupoid |
+| contracted loop of $a$ | Leanify.Types.JBTreeArrowOf → Leanify.Types.JBRootLoopOf | the tree arrow to the source followed by the given arrow and the inverse tree arrow from the target (`IsFreeGroupoid.SpanningTree.loopOfHom`) |
+| spanning tree of $a$ | Leanify.Types.JBRootLoopOf → Leanify.Types.JBSpanningOf | the tree whose root carries this loop |
+| contracted loop value of $a$ | Leanify.Types.JBLoopRepOf α → α | the image of the contracted loop under the homomorphism |
+| extended functor value of $a$ | Leanify.Types.JBLoopRepOf α → α | the value on the marked arrow of the extension to the groupoid as a functor to the one-object category (`IsFreeGroupoid.SpanningTree.functorOfMonoidHom`) |
+| induced functor on localized complexes of $a$ | Leanify.Types.JBHomologyMapDataOf → Leanify.Types.JBLocalizedMapOf | the functor induced by applying the given functor to complexes (`CategoryTheory.Functor.mapHomologicalComplexUpToQuasiIso`) |
+| original additive functor of $a$ | Leanify.Types.JBLocalizedMapOf → Leanify.Types.JBHomologyMapDataOf | the given functor with its shape and localization data |
+| homotopy boundary of $a$ | Leanify.Types.JBNullFamilyOf → Leanify.Types.JBMapComplexOf | the chain map formed by adding the two composites with the differentials (`Homotopy.nullHomotopicMap'`) |
+| induced morphism property of $a$ | Leanify.Types.JARingHomClassOf → Leanify.Types.JBCatRingLawOf | an arrow of the category of commutative rings has the property if its underlying homomorphism belongs to the class |
+| finite type part of $a$ | Leanify.Types.JARingHomClassOf → Leanify.Types.JARingHomClassOf | the subclass of ring homomorphisms of finite type |
+| diagonal operation of $a$ | Leanify.Types.JBBinaryWittOf → Leanify.Types.JBUnaryWittOf | the unary operation obtained by using the same vector in both arguments |
+| second iterate of $a$ | Leanify.Types.JBUnaryWittOf → Leanify.Types.JBUnaryWittOf | the given operation composed with itself |
+| canonical empty bijection of $a$ | Leanify.Types.JBZeroCardTypeOf → Leanify.Types.JBEmptyEquivOf | the equivalence to the empty type obtained from the proof of zero cardinality |
+| finite domain of $a$ | Leanify.Types.JBEmptyEquivOf → Leanify.Types.JBZeroCardTypeOf | the domain with its empty enumeration, obtained from the bijection to the empty type |
+| pointed codomain of $a$ | Leanify.Types.JBFromTrueOf → Leanify.Types.JCPointedOf | the codomain pointed at the value of the map on the unique proof of True |
+| base point map of $a$ | Leanify.Types.JCPointedOf → Leanify.Types.JBFromTrueOf | the map from True taking its sole argument to the distinguished point |
+| canonical map from the false proposition to the codomain of $a$ | Leanify.Types.JBFromFalseOf → Leanify.Types.JBFromFalseOf | the unique function from False to that codomain, obtained from the equivalence with the unit type |
+| transported base point of $a$ | Leanify.Types.JCPointedOf → Leanify.Types.JBCardinalPointOf | transport the base point to the chosen representative of the cardinality by the inverse of Cardinal.outMkEquiv |
+| represented pointed set of $a$ | Leanify.Types.JBCardinalPointOf → Leanify.Types.JCPointedOf | the original type pointed by transporting the given point through Cardinal.outMkEquiv |
+| underlying function of $a$ | Leanify.Types.JBBoundedContOf β α → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBLocConstOf β α → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBCompactSupportContOf β α → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBZeroContOf β α → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying set of $a$ | Leanify.Types.JBClosedLatticeOf α → α → Prop | the subset of the ambient topological space |
+| underlying set of $a$ | Leanify.Types.JBClopenAlgebraOf α → α → Prop | the subset of the ambient topological space |
+| underlying set of $a$ | Leanify.Types.JBCompactHyperOf α → α → Prop | the subset of the ambient topological space |
+| underlying set of $a$ | Leanify.Types.JBNonemptyHyperOf α → α → Prop | the subset of the ambient topological space |
+| image in the full hyperspace of $a$ | Leanify.Types.JBNonemptyHyperOf α → Leanify.Types.JBCompactHyperOf α | the same compact set in the hyperspace also admitting the empty set |
+| underlying function of $a$ | Leanify.Types.JBDilationMapOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBSpectralMapArrowOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBBornologicalMapOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBEsakiaArrowOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| base threshold of $a$ | Leanify.Types.AkraBazziSystem → ℝ | first input governed by the recurrence |
+| left ray of $a$ | Leanify.Types.WorkTape α → Leanify.Types.TapeRay α | cells strictly to the left of the head, nearest first |
+| right ray of $a$ | Leanify.Types.WorkTape α → Leanify.Types.TapeRay α | cells strictly to the right of the head, nearest first |
+| reflection of $a$ | Leanify.Types.WorkTape α → Leanify.Types.WorkTape α | reverse orientation at the marked cell |
+| pair of rays of $a$ | Leanify.Types.WorkTape α → Leanify.Types.TapeHalves α | the left and right rays in order |
+| blank-centered tape of $a$ | Leanify.Types.TapeHalves α → Leanify.Types.WorkTape α | attach both rays at a marked blank cell |
+| machine record of $a$ | Leanify.Types.StackConfigurationData → Leanify.Types.StackControlMemory | the current control, state and memory |
+| configuration of $a$ | Leanify.Types.StackControlMemory → Leanify.Types.StackConfigurationData | assemble the configuration with those three fields |
+| halted version of $a$ | Leanify.Types.StackConfigurationData → Leanify.Types.StackConfigurationData | clear only the next label |
+| machine record of $a$ | Leanify.Types.TapeConfigurationData → Leanify.Types.TapeControlMemory | the current control, state and memory |
+| configuration of $a$ | Leanify.Types.TapeControlMemory → Leanify.Types.TapeConfigurationData | assemble the configuration with those three fields |
+| halted version of $a$ | Leanify.Types.TapeConfigurationData → Leanify.Types.TapeConfigurationData | clear only the next label |
+| symbol arity of $a$ | Leanify.Types.OrderSymbolArity → ℝ | the number of relation arguments |
+| symbol arity of $a$ | Leanify.Types.GraphSymbolArity → ℝ | the number of relation arguments |
+| symbol arity of $a$ | Leanify.Types.NamedConstantArity → ℝ | the number of function arguments |
+| initial internal state of $a$ | Leanify.Types.StackMachine → Leanify.Types.StackControlValue | initial value of the machine state |
+| machine of $a$ | Leanify.Types.StackControlValue → Leanify.Types.StackMachine | the machine to which the state belongs |
+| input alphabet size of $a$ | Leanify.Types.StackMachine → ℝ | number of letters in the alphabet of the input stack |
+| erasure of $a$ | α → Leanify.Types.ErasedDatum α | erase the runtime representation |
+| recovered value of $a$ | Leanify.Types.ErasedDatum α → α | the underlying element in the logic |
+| defined lift of $a$ | α → Leanify.Types.WitnessedResult α | a partial value defined with the stated value |
+| underlying value of $a$ | Leanify.Types.WitnessedResult α → α | read a partial value with its proof of definedness |
+| transported point of $a$ | Leanify.Types.TotalSourceElement → Leanify.Types.TotalTargetElement | apply the specified equivalence at its marked source point |
+| inverse transport of $a$ | Leanify.Types.TotalTargetElement → Leanify.Types.TotalSourceElement | apply the inverse on its target |
+| transported point of $a$ | Leanify.Types.PartialSourceElement → Leanify.Types.PartialTargetElement | apply the specified equivalence at its marked source point |
+| inverse transport of $a$ | Leanify.Types.PartialTargetElement → Leanify.Types.PartialSourceElement | apply the inverse on its target |
+| underlying multiset of $a$ | Leanify.Types.DistinctMultiset α → Multiset α | forget the proof that elements occur only once |
+| multiplicity-free part of $a$ | Multiset α → Leanify.Types.DistinctMultiset α | retain one occurrence of each element |
+| unit-preserving reduct of $a$ | Leanify.Types.MultiplicativeEndValue α → Leanify.Types.MultiplicativeIdentitySelfMap α | retain only preservation of the unit |
+| underlying self-map of $a$ | Leanify.Types.MultiplicativeIdentitySelfMap α → α → α | the map on the underlying set |
+| multiplication-preserving reduct of $a$ | Leanify.Types.MultiplicativeEndValue α → Leanify.Types.MultiplicativeLawSelfMap α | retain only preservation of the multiplication |
+| underlying self-map of $a$ | Leanify.Types.MultiplicativeLawSelfMap α → α → α | the map on the underlying set |
+| zero-preserving reduct of $a$ | Leanify.Types.AdditiveEndValue α → Leanify.Types.AdditiveIdentitySelfMap α | retain only preservation of the zero |
+| underlying self-map of $a$ | Leanify.Types.AdditiveIdentitySelfMap α → α → α | the map on the underlying set |
+| addition-preserving reduct of $a$ | Leanify.Types.AdditiveEndValue α → Leanify.Types.AdditiveLawSelfMap α | retain only preservation of the addition |
+| underlying self-map of $a$ | Leanify.Types.AdditiveLawSelfMap α → α → α | the map on the underlying set |
+| algebra reduct of $a$ | Leanify.Types.CoordContAlg → Leanify.Types.CoordAlg | retain the algebra structure of the same coordinate map |
+| ring reduct of $a$ | Leanify.Types.CoordAlg → Leanify.Types.CoordRing | retain the ring structure of the same coordinate map |
+| nonunital reduct of $a$ | Leanify.Types.CoordRing → Leanify.Types.CoordNonunit | retain the nonunital structure of the same coordinate map |
+| monoid reduct of $a$ | Leanify.Types.CoordRing → Leanify.Types.CoordMon | retain the monoid structure of the same coordinate map |
+| multiplicative reduct of $a$ | Leanify.Types.CoordMon → Leanify.Types.CoordMul | retain the multiplicative structure of the same coordinate map |
+| multiplicative reduct of $a$ | Leanify.Types.CoordNonunit → Leanify.Types.CoordMul | retain the multiplicative structure of the same coordinate map |
+| linear reduct of $a$ | Leanify.Types.CoordContLin → Leanify.Types.CoordLin | retain the linear structure of the same coordinate map |
+| additive reduct of $a$ | Leanify.Types.CoordLin → Leanify.Types.CoordAdd | retain the additive structure of the same coordinate map |
+| continuous linear reduct of $a$ | Leanify.Types.CoordContAlg → Leanify.Types.CoordContLin | retain the continuous linear structure of the same coordinate map |
+| linear reduct of $a$ | Leanify.Types.CoordAlg → Leanify.Types.CoordLin | retain the linear structure of the same coordinate map |
+| output stream of $a$ | Leanify.Types.StreamGeneratorState α → Leanify.Types.InfiniteStreamOf α | the stream obtained by iterating the transition |
+| immediate output of $a$ | Leanify.Types.StreamGeneratorState α → α | the output from the current state |
+| successor generator of $a$ | Leanify.Types.StreamGeneratorState α → Leanify.Types.StreamGeneratorState α | the same transition from the next state |
+| first term of $a$ | Leanify.Types.InfiniteStreamOf α → α | the term at index zero |
+| second term of $a$ | Leanify.Types.InfiniteStreamOf α → α | the term at index one |
+| printed sign of $a$ | Leanify.Types.ChainSign → Leanify.Types.ComparisonGlyph | the symbol representing the comparison |
+| range of $a$ | Leanify.Types.PartialAutomorphism α → α → Prop | the underlying set of the codomain substructure |
+| marked image of $a$ | Leanify.Types.PartialModelPoint α → α | the image of the specified domain element |
+| target set of $a$ | Leanify.Types.PartialModelPoint α → α → Prop | the underlying set of the target substructure |
+| underlying structure of $a$ | Leanify.Types.BundledModel → Leanify.Types.LanguageStructureBundle | forget the theory and retain the language and interpretation of its model |
+| language of $a$ | Leanify.Types.LanguageStructureBundle → Leanify.Types.QCLanguageOf | the language interpreted by the structure |
+| initial map of $a$ | Leanify.Types.EndMapHomotopy α → α → α | the specified starting map |
+| time-zero slice of $a$ | Leanify.Types.EndMapHomotopy α → α → α | the restriction of the homotopy to time zero |
+| reverse equivalence of $a$ | Leanify.Types.SelfHomotopyEquivalence α → Leanify.Types.SelfHomotopyEquivalence α | exchange the map and its chosen homotopy inverse |
+| forward map of $a$ | Leanify.Types.SelfHomotopyEquivalence α → α → α | underlying forward function |
+| chosen homotopy inverse of $a$ | Leanify.Types.SelfHomotopyEquivalence α → α → α | the specified inverse up to homotopy |
+| bit reversal of $a$ | Leanify.Types.StandardTapeSymbol → Leanify.Types.StandardTapeSymbol | interchange the two digits and leave every other symbol unchanged |
+| bracket reversal of $a$ | Leanify.Types.StandardTapeSymbol → Leanify.Types.StandardTapeSymbol | exchange the two brackets and leave every other symbol unchanged |
+| initial state set of $a$ | Leanify.Types.QCDFAOf α β → β → Prop | the set of initial states before any moves |
+| accepting state set of $a$ | Leanify.Types.QCDFAOf α β → β → Prop | the set of accepting states |
+| successor set of $a$ from $b$ by $c$ | Leanify.Types.QCDFAOf α β → β → α → β → Prop | states reachable in a single transition reading that letter |
+| initial state set of $a$ | Leanify.Types.QCNFAOf α β → β → Prop | the set of initial states before any moves |
+| accepting state set of $a$ | Leanify.Types.QCNFAOf α β → β → Prop | the set of accepting states |
+| successor set of $a$ from $b$ by $c$ | Leanify.Types.QCNFAOf α β → β → α → β → Prop | states reachable in a single transition reading that letter |
+| initial state set of $a$ | Leanify.Types.QCEpsNFAOf α β → β → Prop | the set of initial states before any moves |
+| accepting state set of $a$ | Leanify.Types.QCEpsNFAOf α β → β → Prop | the set of accepting states |
+| successor set of $a$ from $b$ by $c$ | Leanify.Types.QCEpsNFAOf α β → β → α → β → Prop | states reachable in a single transition reading that letter |
+| base point of $a$ | Leanify.Types.BasisLocalMark α → α | the given point |
+| chosen neighborhood of $a$ | Leanify.Types.BasisLocalMark α → α → Prop | the designated basic neighborhood at the point |
+| intersection point of $a$ | Leanify.Types.BasisIntersectionMark α → α | the common point |
+| local refinement of $a$ | Leanify.Types.BasisIntersectionMark α → α → Prop | a basic neighborhood of the marked point inside the intersection |
+| marked member of $a$ | Leanify.Types.FilterMemberMark α → α → Prop | the member selected by the mark |
+| distinguished member of $a$ | Leanify.Types.FilterMemberMark α → α → Prop | the member selected by the distinguished index |
+| common refinement of $a$ | Leanify.Types.FilterMemberMark α → α → Prop | the chosen refinement of the marked and distinguished members |
+| representative point of $a$ | Leanify.Types.PartitionBlockIndex → Leanify.Types.PartitionElementData | the representative supplied by the indexed partition |
+| block index of $a$ | Leanify.Types.PartitionElementData → Leanify.Types.PartitionBlockIndex | the index of the unique block containing the point |
+| underlying output witness of $a$ | Leanify.Types.TimedStackOutputWitness → Leanify.Types.StackOutputWitness | forget the bound while retaining the actual step count |
+| step count of $a$ | Leanify.Types.StackOutputWitness → ℝ | number of steps witnessed |
+| step bound of $a$ | Leanify.Types.TimedStackOutputWitness → ℝ | the specified upper bound on the number of steps |
+| input symbol of $a$ | Leanify.Types.JCRuleOf α β → β | the single nonterminal to be replaced |
+| replacement string of $a$ | Leanify.Types.JCRuleOf α β → Leanify.Types.JCFormOf α β | the complete string on the right, possibly empty |
+| mirror rule of $a$ | Leanify.Types.JCRuleOf α β → Leanify.Types.JCRuleOf α β | keep the input nonterminal and reverse the replacement string |
+| expanded control of $a$ | Leanify.Types.PostProgramState → Leanify.Types.CompiledPostState | replace the label by its instruction and carry the store in the control |
+| stored value of $a$ | Leanify.Types.PostProgramState → Leanify.Types.ProgramStoreValue | the internal state of the program |
+| stored value of $a$ | Leanify.Types.CompiledPostState → Leanify.Types.ProgramStoreValue | the internal state in the expanded control |
+| combined section of $a$ | Leanify.Types.PairedSection → Leanify.Types.CoproductSection | combine the sections on the two summands |
+| section pair of $a$ | Leanify.Types.CoproductSection → Leanify.Types.PairedSection | restrict the section to each summand |
+| range image of $a$ | Leanify.Types.RangeSourcePoint → Leanify.Types.RangeImagePoint | map the source point into the actual range |
+| source preimage of $a$ | Leanify.Types.RangeImagePoint → Leanify.Types.RangeSourcePoint | invert the injection on its range |
+| expanded image of $a$ | Leanify.Types.MarkedLanguageMap α → Leanify.Types.NamedCodomainPoint α | apply the embedding lifted to the expanded language |
+| expanded image of $a$ | Leanify.Types.MarkedElementaryMap α → Leanify.Types.NamedCodomainPoint α | apply the lifted elementary embedding |
+| ordinary embedding of $a$ | Leanify.Types.MarkedElementaryMap α → Leanify.Types.MarkedLanguageMap α | forget elementarity and keep the parameters and argument |
+| original image of $a$ | Leanify.Types.MarkedLanguageMap α → α | apply the embedding to the marked point |
+| original point of $a$ | Leanify.Types.NamedCodomainPoint α → α | forget the expanded language |
+| erased carrier of $a$ | Leanify.Types.ErasedCarrierPoint → Leanify.Types.ErasedSmallCarrier | the specified erased carrier |
+| reconstructed carrier of $a$ | Leanify.Types.ErasedCarrierPoint → Leanify.Types.ErasedSmallCarrier | erase the recovered type again |
+| local witness of $a$ | Leanify.Types.LocalMeetingIndex α → Leanify.Types.LocalFiniteWitness α | the witness containing the specified index |
+| incidence count of $a$ | Leanify.Types.LocalFiniteWitness α → ℝ | number of indices whose sets meet the witness neighborhood |
+| initial stack length of $a$ | Leanify.Types.StackLoadingPoint → ℝ | length of the chosen stack in the initial configuration |
+| assigned input length of $a$ | Leanify.Types.StackLoadingPoint → ℝ | length of the input word for the input stack and zero for any other stack |
+| canonical presentation of $a$ | Leanify.Types.DependentFiniteFamily α → Leanify.Types.FiniteSupportEvidence α | retain the values and the truncated support witness, without selecting a multiset |
+| realization of $a$ | Leanify.Types.FiniteSupportEvidence α → Leanify.Types.DependentFiniteFamily α | assemble the finitely supported family with those values |
+| cauchy class of $a$ | ℝ → Leanify.Types.RationalCauchyClass | the canonical class of rational Cauchy sequences representing the real number |
+| represented number of $a$ | Leanify.Types.RationalCauchyClass → ℝ | the real number determined by the whole class |
+| selected measure of $a$ | Leanify.Types.MarkedEndKernel α → MeasureTheory.Measure α | the output measure at the chosen point |
+| outer mass function of $a$ | MeasureTheory.Measure α → (α → Prop) → $[0,\infty]$ | the underlying outer measure on all sets with values in the extended nonnegative reals |
+| transition masses of $a$ | Leanify.Types.MarkedEndKernel α → (α → Prop) → $[0,\infty]$ | outer mass of each set at the marked point |
+| inverse transformation of $a$ | Leanify.Types.HomeomorphSelfData α → Leanify.Types.HomeomorphSelfData α | reverse the specified transformation |
+| direct function of $a$ | Leanify.Types.HomeomorphSelfData α → α → α | the underlying forward function |
+| backward function of $a$ | Leanify.Types.HomeomorphSelfData α → α → α | the underlying inverse function |
+| inverse transformation of $a$ | Leanify.Types.MeasurableEquivSelfData α → Leanify.Types.MeasurableEquivSelfData α | reverse the specified transformation |
+| direct function of $a$ | Leanify.Types.MeasurableEquivSelfData α → α → α | the underlying forward function |
+| backward function of $a$ | Leanify.Types.MeasurableEquivSelfData α → α → α | the underlying inverse function |
+| untagged prepartition of $a$ | Leanify.Types.QTTaggedOf α → Leanify.Types.PlainBoxPrepartition α | keep exactly the same subboxes and forget their tags |
+| subbox count of $a$ | Leanify.Types.QTTaggedOf α → ℝ | number of subboxes in the prepartition |
+| lower corner of $a$ | Leanify.Types.QTTaggedOf α → α → ℝ | the lower endpoint in every coordinate of the ambient box |
+| upper corner of $a$ | Leanify.Types.QTTaggedOf α → α → ℝ | the upper endpoint in every coordinate of the ambient box |
+| subbox count of $a$ | Leanify.Types.PlainBoxPrepartition α → ℝ | number of subboxes in the prepartition |
+| lower corner of $a$ | Leanify.Types.PlainBoxPrepartition α → α → ℝ | the lower endpoint in every coordinate of the ambient box |
+| upper corner of $a$ | Leanify.Types.PlainBoxPrepartition α → α → ℝ | the upper endpoint in every coordinate of the ambient box |
+| up step count of $a$ | Leanify.Types.QCDyckWordOf → ℝ | number of up steps in the word |
+| down step count of $a$ | Leanify.Types.QCDyckWordOf → ℝ | number of down steps in the word |
+| cell count of $a$ | Leanify.Types.JCYoungOf → ℝ | cardinality of the finite set of cells |
+| boundary count of $a$ | Leanify.Types.CutComposition → ℝ | number of distinct cuts, including both endpoints |
+| first function of $a$ | Leanify.Types.JBWeakPairOf → ℝ → $\mathbb{C}$ | first function of the weak FE-pair |
+| first constant term of $a$ | Leanify.Types.JBWeakPairOf → $\mathbb{C}$ | first constant term at infinity of the weak FE-pair |
+| second function of $a$ | Leanify.Types.JBWeakPairOf → ℝ → $\mathbb{C}$ | second function of the weak FE-pair |
+| second constant term of $a$ | Leanify.Types.JBWeakPairOf → $\mathbb{C}$ | second constant term at infinity of the weak FE-pair |
+| root number of $a$ | Leanify.Types.JBWeakPairOf → $\mathbb{C}$ | nonzero complex factor in the functional equation |
+| sifting product of $a$ | Leanify.Types.PBoundingSieveAt ℝ → ℝ | squarefree product of the primes used for sifting |
+| sieve support size of $a$ | Leanify.Types.PBoundingSieveAt ℝ → ℝ | number of elements in the support before sifting |
+| unit weight of $a$ | Leanify.Types.PBoundingSieveAt ℝ → ℝ | weight assigned to the natural number one, whether or not it belongs to the support |
+| unit density of $a$ | Leanify.Types.PBoundingSieveAt ℝ → ℝ | value at one of the multiplicative density |
+| footprint of $a$ | Leanify.Types.TilePrototype → Leanify.Types.TileFootprint | the underlying set of a prototile in its original position |
+| fully symmetric version of $a$ | Leanify.Types.TilePrototype → Leanify.Types.TilePrototype | the same set with its full stabilizer as specified symmetry group |
+| initial placement of $a$ | Leanify.Types.TilePlacement → Leanify.Types.TilePlacement | same tile index placed by the identity of the acting group |
+| placement coset of $a$ | Leanify.Types.TilePlacement → Leanify.Types.PlacementSet | all motions representing this placement modulo the declared symmetries |
+| specified symmetries of $a$ | Leanify.Types.TilePrototype → Leanify.Types.PlacementSet | the specified symmetries as a subset of the acting group |
+| first point of $a$ | Leanify.Types.RelatedPairOf α → α | first coordinate of the chosen pair |
+| second point of $a$ | Leanify.Types.RelatedPairOf α → α | second coordinate of the chosen pair |
+| converse pair of $a$ | Leanify.Types.RelatedPairOf α → Leanify.Types.RelatedPairOf α | reverse both the relation and the chosen pair |
+| nonisolated vertex set of $a$ | Leanify.Types.QCSubgraphOf α → α → Prop | the set of vertices incident with at least one edge, including any loop |
+| nonisolated vertex set of $a$ | Leanify.Types.JCGraphOf α β → α → Prop | the set of vertices incident with at least one edge, including any loop |
+| variable position count of $a$ | Leanify.Types.WordLine α → ℝ | number of coordinates occupied by variables, counting repeated occurrences separately |
+| variable position count of $a$ | Leanify.Types.WordFlat α → ℝ | number of coordinates occupied by variables, counting repeated occurrences separately |
+| constraint arity of $a$ | Leanify.Types.JBCostTermOf α → ℝ | number of argument places, including repetitions |
+| distinct variable count of $a$ | Leanify.Types.JBCostTermOf α → ℝ | number of distinct variables used by the term |
+| diagonal cost of $a$ | Leanify.Types.JBCostTermOf α → α → ℝ | cost as a function of the common value in every argument place |
+| diagonal cost of $a$ | Leanify.Types.JBCostInstanceOf α → α → ℝ | cost as a function of the common value assigned to all variables |
+| final center of $a$ | Leanify.Types.JBSatelliteOf α → α | center of the last ball in the satellite configuration |
+| final ball system of $a$ | Leanify.Types.JBSatelliteOf α → Leanify.Types.JBBallFamilyOf α | the one-member family containing the final ball, with its radius as bound |
+| center set of $a$ | Leanify.Types.JBBallFamilyOf α → α → Prop | set of centers of the balls |
+| radius set of $a$ | Leanify.Types.JBBallFamilyOf α → ℝ → Prop | set of radii of the balls |
+| underlying finite measure of $a$ | Leanify.Types.JBLPProbabilityOf → Leanify.Types.FiniteBorelReal | the underlying Borel probability measure viewed as a finite measure |
+| total mass of $a$ | Leanify.Types.FiniteBorelReal → ℝ | mass of the real line, finite by hypothesis |
+| ambient space of $a$ | Leanify.Types.BundledEvent → Leanify.Types.JBMeasCatOf | the measurable space in which the event is defined |
+| complementary event of $a$ | Leanify.Types.BundledEvent → Leanify.Types.BundledEvent | the complement in the same measurable space |
+| impossible event of $a$ | Leanify.Types.JBMeasCatOf → Leanify.Types.BundledEvent | the empty event in the given measurable space |
+| initial spanning set of $a$ | Leanify.Types.JBSpanningSequenceOf α → α → Prop | first member of the sequence, indexed from zero |
+| spanning union of $a$ | Leanify.Types.JBSpanningSequenceOf α → α → Prop | union of all members of the sequence |
+| entry sum of $a$ | Leanify.Types.YoungFilling → ℝ | sum of all entries in the shape of the tableau |
+| row index sum of $a$ | Leanify.Types.JCYoungOf → ℝ | sum of the zero-based row indices over all cells |
+| color reversal of $a$ | Leanify.Types.BinaryEdgeColoring α → Leanify.Types.BinaryEdgeColoring α | interchange the two edge colors |
+| underlying simple graph of $a$ | Leanify.Types.BinaryEdgeColoring α → SimpleGraph α | forget the colors and keep the original graph |
+| ambient component of $a$ | Leanify.Types.DeletedComponent α → α → Prop | vertices in the component of the original graph containing this component after deletion |
+| bottom subgraph of $a$ | Leanify.Types.SimpleGraphBundle → Leanify.Types.SimpleGraphBundle | the bottom subgraph with its own empty vertex type |
+| empty graph identification of $a$ | Leanify.Types.SimpleGraphBundle → Leanify.Types.GraphRelabeling | canonical isomorphism from the bottom subgraph to the graph on the empty type |
+| forward partial map of $a$ | Leanify.Types.DenseOpenEquivalence → Leanify.Types.DenseOpenMap | include the target open subscheme into the target |
+| source open subscheme of $a$ | Leanify.Types.DenseOpenEquivalence → Leanify.Types.LZSchemeOf | the specified dense open in the source |
+| domain scheme of $a$ | Leanify.Types.DenseOpenMap → Leanify.Types.LZSchemeOf | the specified open subscheme on which the morphism is defined |
+| defining morphism of $a$ | Leanify.Types.DenseOpenMap → Leanify.Types.DenseOpenArrow | the morphism on the specified dense open |
+| source scheme of $a$ | Leanify.Types.DenseOpenArrow → Leanify.Types.LZSchemeOf | the source scheme of a bundled morphism |
+| target open subscheme of $a$ | Leanify.Types.DenseOpenEquivalence → Leanify.Types.LZSchemeOf | the specified dense open in the target |
+| open part of $a$ | Leanify.Types.DenseOpenEquivalence → Leanify.Types.DenseOpenArrow | the morphism of the two specified open subschemes |
+| target scheme of $a$ | Leanify.Types.DenseOpenArrow → Leanify.Types.LZSchemeOf | the target scheme of a bundled morphism |
+| scale factor of $a$ | Leanify.Types.JFVariableChangeOf α → α | scale factor in the admissible change of variables, the parameter u |
+| horizontal translation of $a$ | Leanify.Types.JFVariableChangeOf α → α | horizontal translation in the admissible change of variables, the parameter r |
+| shear coefficient of $a$ | Leanify.Types.JFVariableChangeOf α → α | shear coefficient in the admissible change of variables, the parameter s |
+| vertical translation of $a$ | Leanify.Types.JFVariableChangeOf α → α | vertical translation in the admissible change of variables, the parameter t |
+| coordinate class of $a$ | Leanify.Types.JacobianPointData α → Leanify.Types.JBJacTripOf α | the Jacobian coordinate class of a point on a Weierstrass curve, without selecting a representative |
+| coordinate class of $a$ | Leanify.Types.ProjectivePointData α → Leanify.Types.JBProjTripOf α | the Projective coordinate class of a point on a Weierstrass curve, without selecting a representative |
+| covariant base arrow of $a$ | Leanify.Types.JFFAzGrothendieckOf α → Leanify.Types.ArrowsOf α | The base component of the covariant Grothendieck arrow (Mathlib `CategoryTheory.Pseudofunctor.Grothendieck.Hom.base`) |
+| contravariant base arrow of $a$ | Leanify.Types.JFFAzCoGrothendieckOf α → Leanify.Types.ArrowsOf α | The base component of the contravariant Grothendieck arrow (Mathlib `CategoryTheory.Pseudofunctor.CoGrothendieck.Hom.base`) |
+| middle inverse component of $a$ | Leanify.Types.JFCCxEquivOf α → Leanify.Types.ArrowsOf α | The middle component of the chosen inverse chain map (Mathlib `CategoryTheory.ShortComplex.HomotopyEquiv.inv`) |
+| underlying category of the groupoid $a$ | Leanify.Types.JFGAzGrpdOf → Leanify.Types.JFCatSmallOf | The small category obtained from the groupoid structure of this bundled object (Mathlib `CategoryTheory.Bundled.str`) (Mathlib `CategoryTheory.SmallGroupoid`) |
+| stage lifting arrow of $a$ | Leanify.Types.JFSCzStageOf α → Leanify.Types.ArrowsOf α | The diagonal arrow from the specified stage to the source of the right-hand map (Mathlib `CategoryTheory.HasLiftingProperty.transfiniteComposition.SqStruct.f'`) |
+| second octahedral comparison of $a$ | Leanify.Types.JFHShConeOf α → Leanify.Types.ArrowsOf α | The arrow from the cone of the composite to that of the second morphism (Mathlib projection `CategoryTheory.Triangulated.Octahedron.m₃`) |
+| second octahedral comparison of $a$ | Leanify.Types.JFHShFibreOf α → Leanify.Types.ArrowsOf α | The arrow from the fibre of the composite to that of the second morphism (Mathlib projection `CategoryTheory.Triangulated.Octahedron'.m₃`) |
+| number of rows of $a$ | Leanify.Types.JFCRnMatrixOf α → ℝ | The cardinality of the source index type of a matrix of morphisms (Mathlib `CategoryTheory.Mat_.fintype`) |
+| number of columns of $a$ | Leanify.Types.JFCRnMatrixOf α → ℝ | The cardinality of the target index type of a matrix of morphisms (Mathlib `CategoryTheory.Mat_.fintype`) |
+| zero shift comparison at $a$ for $b$ | α → Leanify.Types.JFCRnShiftOf α → Leanify.Types.ArrowsOf α | The map from the zero shift of the specified object to the object itself (Mathlib `CategoryTheory.ShiftMkCore.zero`) |
+| underlying kleisli map of $a$ | Leanify.Types.JFACrKleisliHomOf α → Leanify.Types.ArrowsOf α | The map of the base category defining the Kleisli arrow (Mathlib `CategoryTheory.Kleisli.Hom.of`) |
+| underlying cokleisli map of $a$ | Leanify.Types.JFUMdHomOf α → Leanify.Types.ArrowsOf α | The map of the base category defining the cokleisli arrow (Mathlib `CategoryTheory.Cokleisli.Hom.of`) |
+| left homotopy diagonal of $a$ | Leanify.Types.JFUAzLeftOf α → Leanify.Types.ArrowsOf α | The diagonal through which the left difference factors (Mathlib `CategoryTheory.Arrow.LeftHomotopy.hom`) |
+| right homotopy diagonal of $a$ | Leanify.Types.JFUAzRightOf α → Leanify.Types.ArrowsOf α | The diagonal through which the right difference factors (Mathlib `CategoryTheory.Arrow.RightHomotopy.hom`) |
+| augmentation section of $a$ | Leanify.Types.JFSSzExtraOf α → Leanify.Types.ArrowsOf α | The section of the augmentation in dimension zero (Mathlib `CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.s'`) |
+| vertex set of the thickening path $a$ | Leanify.Types.JBThickPathOf α → α → Prop | All vertices of the specified path, including both endpoints (Mathlib `CategoryTheory.SimplicialThickening.Path.I`) |
+| underlying quiver of $a$ | Leanify.Types.JFSSzReflQuivOf → Leanify.Types.JFSSzQuivOf | The underlying quiver after forgetting the choice of loops (Mathlib `CategoryTheory.ReflQuiv.toQuiv`) |
+| carrier of the commutative comonoid $a$ | Leanify.Types.JFMCzCommOf α → α | The object of the braided category underlying the commutative comonoid (Mathlib `CategoryTheory.CommComon.X`) |
+| hopf antipode of $a$ | Leanify.Types.JFMCzHopfOf α → Leanify.Types.ArrowsOf α | The antipode of the given Hopf structure (Mathlib `CategoryTheory.Hopf.hopf`) |
+| first sieve factor of $a$ | Leanify.Types.JFRAzSieveOf α → Leanify.Types.ArrowsOf α | The factor into the intermediate object (Mathlib `CategoryTheory.Presieve.BindStruct.g`) |
+| second sieve factor of $a$ | Leanify.Types.JFRAzSieveOf α → Leanify.Types.ArrowsOf α | The factor in the presieve (Mathlib `CategoryTheory.Presieve.BindStruct.f`) |
+| class of finite composites of $a$ | (Leanify.Types.ArrowsOf α → Prop) → Leanify.Types.ArrowsOf α → Prop | The class generated inductively from identities and the given arrows by adjoining further factors on the left (Mathlib `CategoryTheory.MorphismProperty.multiplicativeClosure'`) |
+| row count of $a$ | Leanify.Types.JFSIzFiniteOf α → ℝ | The number of rows in the indexing strip of this spectral sequence |
+| initial page index of $a$ | Leanify.Types.JFSIzTwoOf α → ℝ | The nonnegative integer where the two row spectral sequence begins |
+| base object of the subobject invariant $a$ | Leanify.Types.JFDMzInvariantOf α → α | The common target of the monomorphisms on which the invariant is defined |
+| source module of the differential map $a$ | Leanify.Types.JFDMzDifferentialOf α → Leanify.Types.JFModuleCatOf α | The source module of the underlying linear map |
+| target module of the differential map $a$ | Leanify.Types.JFDMzDifferentialOf α → Leanify.Types.JFModuleCatOf α | The target module of the underlying linear map |
+| source of the invertible zero morphism $a$ | Leanify.Types.JFZCzInvertibleOf α → Leanify.Types.JFZCzVanishOf α | The source of an invertible zero morphism has zero identity (Mathlib `CategoryTheory.Limits.isIsoZeroEquiv`) |
+| target of the invertible zero morphism $a$ | Leanify.Types.JFZCzInvertibleOf α → Leanify.Types.JFZCzVanishOf α | The target of an invertible zero morphism has zero identity (Mathlib `CategoryTheory.Limits.isIsoZeroEquiv`) |
+| object of the invertible zero endomorphism $a$ | Leanify.Types.JFZCzEndoOf α → Leanify.Types.JFZCzVanishOf α | Invertibility of the zero endomorphism forces the identity to vanish (Mathlib `CategoryTheory.Limits.isIsoZeroSelfEquiv`) |
+| canonical zero comparison of $a$ | Leanify.Types.JFZCzVanishOf α → Leanify.Types.ArrowsOf α | The comparison from an object with vanishing identity to the chosen zero object (Mathlib `CategoryTheory.Limits.idZeroEquivIsoZero`) |
+| source comparison with zero of $a$ | Leanify.Types.JFZCzInvertibleOf α → Leanify.Types.ArrowsOf α | The comparison from the source of an invertible zero morphism to the chosen zero object (Mathlib `CategoryTheory.Limits.isIsoZeroEquivIsoZero`) |
+| target comparison with zero of $a$ | Leanify.Types.JFZCzInvertibleOf α → Leanify.Types.ArrowsOf α | The comparison from the target of an invertible zero morphism to the chosen zero object (Mathlib `CategoryTheory.Limits.isIsoZeroEquivIsoZero`) |
+| endomorphism comparison with zero of $a$ | Leanify.Types.JFZCzEndoOf α → Leanify.Types.ArrowsOf α | The comparison from the object of an invertible zero endomorphism to the chosen zero object (Mathlib `CategoryTheory.Limits.isIsoZeroSelfEquivIsoZero`) |
+| upper component of $a$ | Leanify.Types.JFHSzDoldOf α → Leanify.Types.ArrowsOf α | The component on the higher degree (Mathlib `AlgebraicTopology.DoldKan.MorphComponents.a`) |
+| source of the finite bounded distributive lattice morphism $a$ | Leanify.Types.FiniteLatticeArrow → Leanify.Types.JCFinBddDistLatOf | Source object in the category of finite bounded distributive lattices |
+| target of the finite bounded distributive lattice morphism $a$ | Leanify.Types.FiniteLatticeArrow → Leanify.Types.JCFinBddDistLatOf | Target object in the category of finite bounded distributive lattices |
+| source of the morphism of preordered sets $a$ | Leanify.Types.JFOArPreordOf → Leanify.Types.JCPreordOf | Source object in the category of preordered sets |
+| target of the morphism of preordered sets $a$ | Leanify.Types.JFOArPreordOf → Leanify.Types.JCPreordOf | Target object in the category of preordered sets |
+| source of the morphism of partially ordered sets $a$ | Leanify.Types.JFOArPartOrdOf → Leanify.Types.JCPartOrdOf | Source object in the category of partially ordered sets |
+| target of the morphism of partially ordered sets $a$ | Leanify.Types.JFOArPartOrdOf → Leanify.Types.JCPartOrdOf | Target object in the category of partially ordered sets |
+| source of the morphism of partially ordered sets in the embedding category $a$ | Leanify.Types.JFOArPartOrdEmbOf → Leanify.Types.JCPartOrdEmbOf | Source object in the category of partially ordered sets in the embedding category |
+| target of the morphism of partially ordered sets in the embedding category $a$ | Leanify.Types.JFOArPartOrdEmbOf → Leanify.Types.JCPartOrdEmbOf | Target object in the category of partially ordered sets in the embedding category |
+| source of the morphism of lattices $a$ | Leanify.Types.JFOArLatOf → Leanify.Types.JCLatOf | Source object in the category of lattices |
+| target of the morphism of lattices $a$ | Leanify.Types.JFOArLatOf → Leanify.Types.JCLatOf | Target object in the category of lattices |
+| source of the morphism of distributive lattices $a$ | Leanify.Types.JFOArDistLatOf → Leanify.Types.JCDistLatOf | Source object in the category of distributive lattices |
+| target of the morphism of distributive lattices $a$ | Leanify.Types.JFOArDistLatOf → Leanify.Types.JCDistLatOf | Target object in the category of distributive lattices |
+| source of the morphism of bounded partially ordered sets $a$ | Leanify.Types.JFOArBddOrdOf → Leanify.Types.JCBddOrdOf | Source object in the category of bounded partially ordered sets |
+| target of the morphism of bounded partially ordered sets $a$ | Leanify.Types.JFOArBddOrdOf → Leanify.Types.JCBddOrdOf | Target object in the category of bounded partially ordered sets |
+| source of the morphism of bounded lattices $a$ | Leanify.Types.JFOArBddLatOf → Leanify.Types.JCBddLatOf | Source object in the category of bounded lattices |
+| target of the morphism of bounded lattices $a$ | Leanify.Types.JFOArBddLatOf → Leanify.Types.JCBddLatOf | Target object in the category of bounded lattices |
+| source of the morphism of bounded distributive lattices $a$ | Leanify.Types.JFOArBddDistLatOf → Leanify.Types.JCBddDistLatOf | Source object in the category of bounded distributive lattices |
+| target of the morphism of bounded distributive lattices $a$ | Leanify.Types.JFOArBddDistLatOf → Leanify.Types.JCBddDistLatOf | Target object in the category of bounded distributive lattices |
+| source of the morphism of boolean algebras $a$ | Leanify.Types.JFOArBoolAlgOf → Leanify.Types.JCBoolAlgOf | Source object in the category of Boolean algebras |
+| target of the morphism of boolean algebras $a$ | Leanify.Types.JFOArBoolAlgOf → Leanify.Types.JCBoolAlgOf | Target object in the category of Boolean algebras |
+| source of the morphism of heyting algebras $a$ | Leanify.Types.JFOArHeytAlgOf → Leanify.Types.JCHeytAlgOf | Source object in the category of Heyting algebras |
+| target of the morphism of heyting algebras $a$ | Leanify.Types.JFOArHeytAlgOf → Leanify.Types.JCHeytAlgOf | Target object in the category of Heyting algebras |
+| source of the morphism of frames $a$ | Leanify.Types.JFOArFrmOf → Leanify.Types.JCFrmOf | Source object in the category of frames |
+| target of the morphism of frames $a$ | Leanify.Types.JFOArFrmOf → Leanify.Types.JCFrmOf | Target object in the category of frames |
+| source of the morphism of linearly ordered sets $a$ | Leanify.Types.JFOArLinOrdOf → Leanify.Types.JCLinOrdOf | Source object in the category of linearly ordered sets |
+| target of the morphism of linearly ordered sets $a$ | Leanify.Types.JFOArLinOrdOf → Leanify.Types.JCLinOrdOf | Target object in the category of linearly ordered sets |
+| ordinary category structure underlying $a$ | Leanify.Types.JFCCzEnrichedOf α → Leanify.Types.JFCCzOrdinaryOf α | The correspondence between ordinary categories and categories enriched in sets on fixed objects (Mathlib `CategoryTheory.enrichedCategoryTypeEquivCategory`) |
+| enrichment in sets of $a$ | Leanify.Types.JFCCzOrdinaryOf α → Leanify.Types.JFCCzEnrichedOf α | The correspondence between ordinary categories and categories enriched in sets on fixed objects (Mathlib `CategoryTheory.enrichedCategoryTypeEquivCategory`) |
+| canonical karoubi projector of $a$ | α → Leanify.Types.ArrowsOf α | The projector on the canonical image of an object in its Karoubi envelope (Mathlib `CategoryTheory.Idempotents.Karoubi.coe`) |
+| induced truth arrow of $a$ | Leanify.Types.JFDCzTruthOf α → Leanify.Types.ArrowsOf α | The truth arrow of the resulting subobject classifier (Mathlib projection `CategoryTheory.Subobject.Classifier.mkOfTerminalΩ₀`) |
+| bipointed function underlying $a$ | Leanify.Types.JFCTzBipointedOf → Leanify.Types.JFCTzSubtypeOf | The map and both point-preservation laws |
+| underlying bimodule arrow of $a$ | Leanify.Types.BimoduleArrow α → Leanify.Types.ArrowsOf α | The arrow in the ambient monoidal category (Mathlib `Bimod.Hom.hom`) |
+| left action arrow of $a$ | Leanify.Types.InternalBimoduleData α → Leanify.Types.ArrowsOf α | The left action on the underlying bimodule object (Mathlib `Bimod.actLeft`) |
+| right action arrow of $a$ | Leanify.Types.InternalBimoduleData α → Leanify.Types.ArrowsOf α | The right action on the underlying bimodule object (Mathlib `Bimod.actRight`) |
+| underlying space of the discrete action $a$ | Leanify.Types.JFDAzActionOf α → Leanify.Types.LZTopCatOf | The space obtained by forgetting both the action and the other structure of the object |
+| underlying cochain complex of $a$ | Leanify.Types.JFLBzComplexOf α → Leanify.Types.UCochainComplexOf α | Forget the lower bound and retain the cochain complex |
+| ambient derived object of $a$ | Leanify.Types.JFLBzDerivedOf α → Leanify.Types.JEDerivedOf α | Forget the cohomological lower bound |
+| pairwise diagram vertex labelled by $a$ | Leanify.Types.JFDLzPairwiseLabelOf → Leanify.Types.JFDLzPairwiseVertexOf | Decode a vertex label without changing its shape (Mathlib `CategoryTheory.Pairwise.proxyTypeEquiv`) |
+| label of the pairwise diagram vertex $a$ | Leanify.Types.JFDLzPairwiseVertexOf → Leanify.Types.JFDLzPairwiseLabelOf | Recover the original index or indices from the vertex |
+| multicospan vertex labelled by $a$ | Leanify.Types.JFDLzMulticospanLabelOf → Leanify.Types.JFDLzMulticospanVertexOf | Decode a vertex label without changing its shape (Mathlib `CategoryTheory.Limits.WalkingMulticospan.proxyTypeEquiv`) |
+| label of the multicospan vertex $a$ | Leanify.Types.JFDLzMulticospanVertexOf → Leanify.Types.JFDLzMulticospanLabelOf | Recover the original index or indices from the vertex |
+| multispan vertex labelled by $a$ | Leanify.Types.JFDLzMultispanLabelOf → Leanify.Types.JFDLzMultispanVertexOf | Decode a vertex label without changing its shape (Mathlib `CategoryTheory.Limits.WalkingMultispan.proxyTypeEquiv`) |
+| label of the multispan vertex $a$ | Leanify.Types.JFDLzMultispanVertexOf → Leanify.Types.JFDLzMultispanLabelOf | Recover the original index or indices from the vertex |
+| source algebra of the hopf composite $a$ | Leanify.Types.JFHCzPairOf α → Leanify.Types.JFCommHopfAlgCatOf α | Source algebra of a composable pair of commutative Hopf algebra maps |
+| intermediate algebra of the hopf composite $a$ | Leanify.Types.JFHCzPairOf α → Leanify.Types.JFCommHopfAlgCatOf α | Intermediate algebra of a composable pair of commutative Hopf algebra maps |
+| target algebra of the hopf composite $a$ | Leanify.Types.JFHCzPairOf α → Leanify.Types.JFCommHopfAlgCatOf α | Target algebra of a composable pair of commutative Hopf algebra maps |
+| tagged encoding of $a$ | Leanify.Types.JCFormOf α β → Leanify.Types.JFSEzStringOf α β | Tag each symbol according to its alphabet without changing the order (Mathlib `Symbol.proxyTypeEquiv`) |
+| sentential form decoded from $a$ | Leanify.Types.JFSEzStringOf α β → Leanify.Types.JCFormOf α β | Recover each terminal or nonterminal from its tagged symbol (Mathlib `Symbol.proxyTypeEquiv`) |
+| underlying function of $a$ | Leanify.Types.OrderedMultiplicativeChoice β α → β → α | the map after forgetting the additional structure |
+| underlying function of $a$ | Leanify.Types.OrderedAdditiveChoice β α → β → α | the map after forgetting the additional structure |
+| underlying function of $a$ | Leanify.Types.OrderedZeroChoice β α → β → α | the map after forgetting the additional structure |
+| underlying function of $a$ | Leanify.Types.StarMonoidChoice β α → β → α | the map after forgetting the additional structure |
+| underlying function of $a$ | Leanify.Types.StarMultiplicativeChoice β α → β → α | the map after forgetting the additional structure |
+| underlying submonoid of $a$ | Leanify.Types.GroupOrderCone α → α → Prop | the cone viewed as the set of members of its submonoid |
+| underlying additive submonoid of $a$ | Leanify.Types.AddGroupOrderCone α → α → Prop | the cone viewed as the set of members of its additive submonoid |
+| underlying isomorphism of middle groups of $a$ | Leanify.Types.GroupSequenceIsoData β α → Leanify.Types.MiddleGroupIso β α | the isomorphism obtained by forgetting compatibility with the extension maps |
+| underlying isomorphism of middle additive groups of $a$ | Leanify.Types.AddGroupSequenceIsoData β α → Leanify.Types.AddMiddleGroupIso β α | the isomorphism obtained by forgetting compatibility with the extension maps |
+| row index of $a$ | Leanify.Types.TransvectionData β α → α | the row index of the elementary matrix added to the identity |
+| column index of $a$ | Leanify.Types.TransvectionData β α → α | the column index of the elementary matrix added to the identity |
+| transvection coefficient of $a$ | Leanify.Types.TransvectionData β α → β | the transvection coefficient of the elementary matrix added to the identity |
+| underlying subsemiring of $a$ | Leanify.Types.RingOrderCone α → α → Prop | the set underlying the subsemiring of the cone |
+| underlying function of $a$ | Leanify.Types.RingInvoData α → α → α | the bijection of the underlying set reversing multiplication |
+| chosen image of $a$ | Leanify.Types.ClosedInput β α → α | the value of the specified choice function on this fixed point |
+| adjoint image of $a$ | Leanify.Types.ClosedInput β α → α | the value of the lower adjoint on this input |
+| chosen image of $a$ | Leanify.Types.OpenInput β α → β | the value of the specified choice function on this fixed point |
+| adjoint image of $a$ | Leanify.Types.OpenInput β α → β | the value of the upper adjoint on this input |
+| inverse function of $a$ | Leanify.Types.CoalgebraAutomorphismChoice β α → α → α | the inverse map as a function |
+| presented image of $a$ under $b$ | β → Leanify.Types.MarkedCoxeterGroup β α → Leanify.Types.CoxeterWordPoint α | the element of the presented Coxeter group corresponding to the given group element |
+| iteration count of $a$ | Leanify.Types.IterateMulActData α → ℝ | the number of times the endomorphism is applied |
+| iteration count of $a$ | Leanify.Types.IterateAddActData α → ℝ | the number of times the endomorphism is applied |
+| underlying set of $a$ | Leanify.Types.MulPointedBlock β α → α → Prop | the set of points in the block |
+| underlying set of $a$ | Leanify.Types.AddPointedBlock β α → α → Prop | the set of points in the block |
+| additive inverse of $a$ | Leanify.Types.SerrePoint β α → Leanify.Types.SerrePoint β α | the negative in the presented Lie algebra |
+| inverse of $a$ | Leanify.Types.DihedralTuple → Leanify.Types.DihedralTuple | the componentwise inverse in the given product |
+| factor count of $a$ | Leanify.Types.DihedralTuple → ℝ | the number of factors in this product |
+| self action of $a$ | Leanify.Types.DihedralQuandlePoint → Leanify.Types.DihedralQuandlePoint | the action of the element on itself in the same quandle |
+| congruence class of $a$ under $b$ | α → Leanify.Types.ModuleCongruenceData β α → α → Prop | all elements equivalent to the given one for this congruence |
+| congruence class of $a$ under $b$ | α → Leanify.Types.ActionCongruence β α → α → Prop | all elements equivalent to the given one for this congruence |
+| congruence class of $a$ under $b$ | α → Leanify.Types.TranslationCongruence β α → α → Prop | all elements equivalent to the given one for this congruence |
+| tail of $a$ | Leanify.Types.ProductWordOf α → List α | the list of letters after the first |
+| tail of $a$ | Leanify.Types.SumWordOf α → List α | the list of letters after the first |
+| partition bound of $a$ at $b$ | Leanify.Types.AdmissibleAbsData α → Leanify.Types.AdmissibleTolerance → ℝ | the specified number of parts for approximating remainders at this tolerance |
+| character kernel of $a$ | Leanify.Types.JBPrimitiveCharOf α → α → Prop | the set of inputs sent to one by the cyclotomic character |
+| slash-invariant form associated to $a$ | Leanify.Types.JBCuspOf → Leanify.Types.JBSlashOf | the slash-invariant form obtained by forgetting holomorphy and the cusp condition |
+| elimination result of $a$ | Leanify.Types.RowEchelonData α → Leanify.Types.EchelonOutput α | the row permuted matrix multiplied on the left by the transformation matrix, together with the recorded pivots |
+| induced self map of $a$ | Leanify.Types.UniversalSolutionData β α → α → α | the map induced by the universal property with the defining solution itself as target |
+| scalar image of $a$ in $b$ | β → Leanify.Types.ExtensionData β α → Leanify.Types.ExtensionRingData β α | the scalar in the extension ring under its given algebra structure |
+| inverse function of $a$ | Leanify.Types.AdjointModuleAutomorphism β α → α → α | the inverse function on the elements of the Lie algebra |
+| underlying linear function of $a$ | Leanify.Types.BilinearFormIsometry β α → α → α | the underlying bijection of the module |
+| underlying quotient class of $a$ | Leanify.Types.RingQuotClassData α → Leanify.Types.QuotClassData α | the class for the relation generated by the defining pairs under the ring operations |
+| additive inverse of $a$ | Leanify.Types.IntegerCircleChar → Leanify.Types.IntegerCircleChar | the pointwise negative of the character |
+| coefficient list of $a$ | Leanify.Types.RecurrenceSpecification α → List α | the coefficients in increasing order of their indices |
+| underlying submodule of $a$ | Leanify.Types.LinearActionSubData β α → Leanify.Types.RepresentationSubmodule β α | the submodule obtained by forgetting invariance under the action |
+| vertex set of $a$ | Leanify.Types.MarkedFaceData α → α → Prop | the set of vertices spanning this face |
+| geometric face system of $a$ | Leanify.Types.JBSimplicialComplexOf α → Leanify.Types.FaceFamily α | the finite faces of the geometric complex with their vertices in the ambient space |
+| entry in $a$ | Leanify.Types.FilledTableauCell → ℝ | the nonnegative integer in this cell of the semistandard tableau |
+| focus of $a$ | Leanify.Types.JBFocusLinesOf α → Leanify.Types.FocusWord α | the designated common word at the blank parameter |
+| image of the greatest element under $a$ | Leanify.Types.TopMapChoice β α → α | the image of the greatest element of the source |
+| image of the least element under $a$ | Leanify.Types.BottomMapChoice β α → α | the image of the least element of the source |
+| generator count of $a$ | Leanify.Types.FiniteModulePresentation α → ℝ | the number of generators in this particular presentation |
+| generator count of $a$ | Leanify.Types.AlgebraQuotientDatum α → ℝ | the number of generators in this particular presentation |
+| square of $a$ | Leanify.Types.GroupZeroPoint → Leanify.Types.GroupZeroPoint | the product of the element with itself |
+| multiplicative unit of $a$ | Leanify.Types.GrpWithZeroObject → Leanify.Types.GroupZeroPoint | the identity of the underlying group with zero |
+| carrier size of $a$ | Leanify.Types.JFFiniteGrpOf → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | Leanify.Types.JFFiniteAddGrpOf → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | Leanify.Types.JCFinPartOrdOf → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | Leanify.Types.JCFinBddDistLatOf → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | Leanify.Types.JCFinBoolAlgOf → ℝ | the cardinality of the underlying finite set |
+| carrier size of $a$ | Leanify.Types.JCFinLinOrdOf → ℝ | the cardinality of the underlying finite set |
+| opposite sum of $a$ and $b$ | Leanify.Types.OppositeSummand α → Leanify.Types.OppositeSummand α → Leanify.Types.OppositeSummand α | addition in the opposite additive monoid |
+| original summand of $a$ | Leanify.Types.OppositeSummand α → α | the corresponding element before reversing addition |
+| additive inverse of $a$ | Leanify.Types.AbelianCarrierElement → Leanify.Types.AbelianCarrierElement | the additive inverse in the given abelian group |
+| free product image of $a$ | Leanify.Types.FreeProductPowerClass β α → Leanify.Types.FamilyFreePoint β α | the corresponding element under the canonical algebra isomorphism |
+| coordinate system of $a$ | Leanify.Types.AlgebraicEmbedding α → Leanify.Types.EmbeddingCoordinates α | the chosen Mathlib equivalence between embeddings and the product of successive embedding factors |
+| embedding reconstructed from $a$ | Leanify.Types.EmbeddingCoordinates α → Leanify.Types.AlgebraicEmbedding α | the inverse of the coordinate equivalence |
+| self bracket of $a$ | Leanify.Types.CartanPointA α → Leanify.Types.CartanPointA α | the Lie bracket of the element with itself |
+| self bracket of $a$ | Leanify.Types.CartanPointB α → Leanify.Types.CartanPointB α | the Lie bracket of the element with itself |
+| self bracket of $a$ | Leanify.Types.CartanPointC α → Leanify.Types.CartanPointC α | the Lie bracket of the element with itself |
+| self bracket of $a$ | Leanify.Types.CartanPointD α → Leanify.Types.CartanPointD α | the Lie bracket of the element with itself |
+| self bracket of $a$ | Leanify.Types.CartanPointE6 α → Leanify.Types.CartanPointE6 α | the Lie bracket of the element with itself |
+| self bracket of $a$ | Leanify.Types.CartanPointE7 α → Leanify.Types.CartanPointE7 α | the Lie bracket of the element with itself |
+| self bracket of $a$ | Leanify.Types.CartanPointE8 α → Leanify.Types.CartanPointE8 α | the Lie bracket of the element with itself |
+| self bracket of $a$ | Leanify.Types.CartanPointF4 α → Leanify.Types.CartanPointF4 α | the Lie bracket of the element with itself |
+| self bracket of $a$ | Leanify.Types.CartanPointG2 α → Leanify.Types.CartanPointG2 α | the Lie bracket of the element with itself |
+| dual root datum of $a$ | Leanify.Types.IntegralRootDatum α → Leanify.Types.IntegralRootDatum α | the root datum interchanging roots and coroots |
+| splitting class of $a$ | Leanify.Types.GroupSplittingData β α → Leanify.Types.SplittingOrbit β α | the orbit of the splitting under the kernel action |
+| splitting class of $a$ | Leanify.Types.AddGroupSplittingData β α → Leanify.Types.AddSplittingOrbit β α | the orbit of the splitting under the kernel action |
+| additive inverse of $a$ | Leanify.Types.FiniteModulePresentationRelation α → Leanify.Types.FiniteModulePresentationRelation α | the negative in the defining relations of the presentation |
+| additive inverse of $a$ | Leanify.Types.AlgebraQuotientDatumRelation α → Leanify.Types.AlgebraQuotientDatumRelation α | the negative in the defining relations of the presentation |
+| scalar multiple of $a$ by $b$ | Leanify.Types.SemimoduleCatElement α → α → Leanify.Types.SemimoduleCatElement α | the action of the scalar on the element of the semimodule |
+| scalar image of $a$ in $b$ | α → Leanify.Types.JFCommAlgCatOf α → Leanify.Types.CommAlgCatElement α | the value of the structure map at the given scalar |
+| counit of $a$ | Leanify.Types.CommBialgCatElement α → α | the scalar given by applying the counit |
+| antipode of $a$ | Leanify.Types.CommHopfAlgCatElement α → Leanify.Types.CommHopfAlgCatElement α | the image of the element under the antipode |
+| square of $a$ | Leanify.Types.MagmaCatElement → Leanify.Types.MagmaCatElement | the product of the element with itself |
+| double of $a$ | Leanify.Types.AddMagmaCatElement → Leanify.Types.AddMagmaCatElement | the sum of the element with itself |
+| square of $a$ | Leanify.Types.SemiRingCatElement → Leanify.Types.SemiRingCatElement | the product of the element with itself |
+| multiplicative unit of $a$ | Leanify.Types.JFSemiRingCatOf → Leanify.Types.SemiRingCatElement | the identity for multiplication in the semiring |
+| square of $a$ | Leanify.Types.CommSemiRingCatElement → Leanify.Types.CommSemiRingCatElement | the product of the element with itself |
+| multiplicative unit of $a$ | Leanify.Types.JFCommSemiRingCatOf → Leanify.Types.CommSemiRingCatElement | the identity for multiplication in the semiring |
+| order predecessor of $a$ | Leanify.Types.OrderNode → Leanify.Types.OrderNode | the parent in the tree order with the root fixed |
+| domain complex of $a$ | Leanify.Types.ChainEquivDatum α → Leanify.Types.HCChainComplexOf α | the domain complex of the given maps |
+| codomain complex of $a$ | Leanify.Types.ChainEquivDatum α → Leanify.Types.HCChainComplexOf α | the codomain complex of the given maps |
+| domain complex of $a$ | Leanify.Types.ChainHomotopyDatum α → Leanify.Types.HCChainComplexOf α | the domain complex of the given maps |
+| codomain complex of $a$ | Leanify.Types.ChainHomotopyDatum α → Leanify.Types.HCChainComplexOf α | the codomain complex of the given maps |
+| reverse equivalence of $a$ | Leanify.Types.ChainEquivDatum α → Leanify.Types.ChainEquivDatum α | the equivalence exchanging the maps and their homotopies |
+| source homotopy of $a$ | Leanify.Types.ChainEquivDatum α → Leanify.Types.ChainHomotopyDatum α | the supplied homotopy from the composite on the source to the identity |
+| target homotopy of $a$ | Leanify.Types.ChainEquivDatum α → Leanify.Types.ChainHomotopyDatum α | the supplied homotopy from the composite on the target to the identity |
+| identity equivalence of $a$ | Leanify.Types.HCChainComplexOf α → Leanify.Types.ChainEquivDatum α | the identity maps with the two zero homotopies |
+| domain complex of $a$ | Leanify.Types.CochainEquivDatum α → Leanify.Types.UCochainComplexOf α | the domain complex of the given maps |
+| codomain complex of $a$ | Leanify.Types.CochainEquivDatum α → Leanify.Types.UCochainComplexOf α | the codomain complex of the given maps |
+| domain complex of $a$ | Leanify.Types.CochainHomotopyDatum α → Leanify.Types.UCochainComplexOf α | the domain complex of the given maps |
+| codomain complex of $a$ | Leanify.Types.CochainHomotopyDatum α → Leanify.Types.UCochainComplexOf α | the codomain complex of the given maps |
+| reverse equivalence of $a$ | Leanify.Types.CochainEquivDatum α → Leanify.Types.CochainEquivDatum α | the equivalence exchanging the maps and their homotopies |
+| source homotopy of $a$ | Leanify.Types.CochainEquivDatum α → Leanify.Types.CochainHomotopyDatum α | the supplied homotopy from the composite on the source to the identity |
+| target homotopy of $a$ | Leanify.Types.CochainEquivDatum α → Leanify.Types.CochainHomotopyDatum α | the supplied homotopy from the composite on the target to the identity |
+| identity equivalence of $a$ | Leanify.Types.UCochainComplexOf α → Leanify.Types.CochainEquivDatum α | the identity maps with the two zero homotopies |
+| identity on the source of $a$ | Leanify.Types.NamedSemimoduleCatArrow α → Leanify.Types.NamedSemimoduleCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedModuleCatArrow α → Leanify.Types.NamedModuleCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedAlgCatArrow α → Leanify.Types.NamedAlgCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedCommAlgCatArrow α → Leanify.Types.NamedCommAlgCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedCoalgCatArrow α → Leanify.Types.NamedCoalgCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedBialgCatArrow α → Leanify.Types.NamedBialgCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedCommBialgCatArrow α → Leanify.Types.NamedCommBialgCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedHopfAlgCatArrow α → Leanify.Types.NamedHopfAlgCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedCommHopfAlgCatArrow α → Leanify.Types.NamedCommHopfAlgCatArrow α | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedMagmaCatArrow → Leanify.Types.NamedMagmaCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedAddMagmaCatArrow → Leanify.Types.NamedAddMagmaCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedSemigrpArrow → Leanify.Types.NamedSemigrpArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedAddSemigrpArrow → Leanify.Types.NamedAddSemigrpArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedMonCatArrow → Leanify.Types.NamedMonCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedAddMonCatArrow → Leanify.Types.NamedAddMonCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedCommMonCatArrow → Leanify.Types.NamedCommMonCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedAddCommMonCatArrow → Leanify.Types.NamedAddCommMonCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedGrpCatArrow → Leanify.Types.NamedGrpCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedAddGrpCatArrow → Leanify.Types.NamedAddGrpCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedCommGrpCatArrow → Leanify.Types.NamedCommGrpCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedAddCommGrpCatArrow → Leanify.Types.NamedAddCommGrpCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedRingCatArrow → Leanify.Types.NamedRingCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedCommRingCatArrow → Leanify.Types.NamedCommRingCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedSemiRingCatArrow → Leanify.Types.NamedSemiRingCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedCommSemiRingCatArrow → Leanify.Types.NamedCommSemiRingCatArrow | the identity arrow on the domain of the given morphism |
+| identity on the source of $a$ | Leanify.Types.NamedBoolRingArrow → Leanify.Types.NamedBoolRingArrow | the identity arrow on the domain of the given morphism |
+| additive form of $a$ | Leanify.Types.LZGrpCatOf → Leanify.Types.JFAddGrpCatOf | the same object with the group operation written additively |
+| multiplicative form of $a$ | Leanify.Types.JFAddGrpCatOf → Leanify.Types.LZGrpCatOf | the same object with the group operation written multiplicatively |
+| additive form of $a$ | Leanify.Types.JFCommGrpCatOf → Leanify.Types.LZAddCommGrpCatOf | the same object with the group operation written additively |
+| multiplicative form of $a$ | Leanify.Types.LZAddCommGrpCatOf → Leanify.Types.JFCommGrpCatOf | the same object with the group operation written multiplicatively |
+| underlying group of $a$ | Leanify.Types.JFCommGrpCatOf → Leanify.Types.LZGrpCatOf | the same operations without requiring commutativity |
+| underlying additive group of $a$ | Leanify.Types.LZAddCommGrpCatOf → Leanify.Types.JFAddGrpCatOf | the same operations without requiring commutativity |
+| underlying lattice element of $a$ | Leanify.Types.JBComplementedOf α → α | an element of the lattice obtained by forgetting that it is complemented |
+| carrier of $a$ | Leanify.Types.SaturatedMonoidChoice α → α → Prop | the elements of the given saturated submonoid |
+| carrier of $a$ | Leanify.Types.SaturatedAddMonoidChoice α → α → Prop | the elements of the given saturated submonoid |
+| inverse automorphism of $a$ | Leanify.Types.AdditiveAutomorphismChoice α → Leanify.Types.AdditiveAutomorphismChoice α | the inverse additive equivalence |
+| underlying ring map of $a$ | Leanify.Types.GradingEndoData α → α → α | the map of rings obtained by forgetting the grading |
+| underlying permutation of $a$ | Leanify.Types.AdjointModuleAutomorphism β α → Leanify.Types.ChosenPermutationData α | the permutation induced on the Lie algebra |
+| fixed subspace of $a$ | Leanify.Types.AdjointModuleAutomorphism β α → α → Prop | the elements fixed by the underlying linear equivalence |
+| identity class modulo $a$ | Leanify.Types.ChosenMultiplicativeCongruence α → Leanify.Types.QuotientUnitClass α | the neutral element of the quotient regarded as a unit |
+| zero class modulo $a$ | Leanify.Types.ChosenAdditiveCongruence α → Leanify.Types.AddQuotientUnitClass α | the neutral element of the quotient regarded as a unit |
+| additive inverse of $a$ | Leanify.Types.RepresentationCoinvariant β α → Leanify.Types.RepresentationCoinvariant β α | the class of the negative of a representative |
+| printed form of $a$ | Leanify.Types.NaturalProductExpression → Leanify.Types.PrintedProductExpressionData | the fully parenthesized display of the formal product |
+| formal product of $a$ and $b$ | Leanify.Types.NaturalProductExpression → Leanify.Types.NaturalProductExpression → Leanify.Types.NaturalProductExpression | the formal expression with the given operands and outermost operation of multiplication |
+| printed form of $a$ | Leanify.Types.NaturalSumExpression → Leanify.Types.PrintedSumExpressionData | the fully parenthesized display of the formal sum |
+| formal sum of $a$ and $b$ | Leanify.Types.NaturalSumExpression → Leanify.Types.NaturalSumExpression → Leanify.Types.NaturalSumExpression | the formal expression with the given operands and outermost operation of addition |
+| underlying continuous semilinear operator of $a$ | Leanify.Types.JBWeakOperatorOf → Leanify.Types.JBSemiOperatorOf | forgetting the weak operator topology retains the original continuous semilinear map |
+| weak operator realization of $a$ | Leanify.Types.JBSemiOperatorOf → Leanify.Types.JBWeakOperatorOf | the same operator as a point of the operator space equipped with the weak operator topology |
+| underlying continuous multilinear map of $a$ | Leanify.Types.JBContinuousAltOf → Leanify.Types.JBContMultiOf | the continuous multilinear map obtained by forgetting alternation |
+| underlying multilinear map of $a$ | Leanify.Types.JBContMultiOf → Leanify.Types.JBEqualFactorMultiOf | the multilinear map obtained by forgetting continuity, retaining the topologies |
+| underlying algebra isomorphism of $a$ | Leanify.Types.JBContAlgebraIsoOf → Leanify.Types.JBBareAlgebraIsoOf | the underlying algebra equivalence with both topologies retained |
+| underlying indexed function of $a$ | Leanify.Types.JBSupportedDerivativeOf → Leanify.Types.JBFunctionWithCompactOf | the function with the prescribed differentiability order and compact set retained as data |
+| underlying function of $a$ | Leanify.Types.JBIsometricArrowOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBSimilarityArrowOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBUniformArrowOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBLiftingArrowOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBHomeoMulOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying function of $a$ | Leanify.Types.JBHomeoAddOf α β → α → β | the function on the given domain and codomain obtained by forgetting the extra structure |
+| underlying tuple of $a$ | Leanify.Types.JBFamilyRestrictedOf → Leanify.Types.JBFamilyUnrestrictedOf | the tuple of coordinates with the filter and subsets retained as data |
+| underlying subset of $a$ | Leanify.Types.JBClosedOrderedConeOf → Leanify.Types.JBTopSubsetOf | the subset of the ambient space with its topology |
+| underlying open partial homeomorphism of $a$ | Leanify.Types.JBTrivializationDatumOf → Leanify.Types.JBTrivializationChartOf | the partial homeomorphism with the projection and base set retained |
+| underlying partial equivalence of $a$ | Leanify.Types.JBPretrivializationDatumOf → Leanify.Types.JBPretrivializationChartOf | the partial equivalence with the projection and base set retained |
+| pretrivialization atlas of $a$ | Leanify.Types.JBFiberPreDataOf → Leanify.Types.JBAtlasFamilyOf | the specified set of pretrivializations of the fiber prebundle |
+| pretrivialization atlas of $a$ | Leanify.Types.JBVectorPreDataOf → Leanify.Types.JBAtlasFamilyOf | the specified set of pretrivializations of the vector prebundle |
+| pair of transition maps of $a$ | Leanify.Types.JBFibreOverlapOf → Leanify.Types.JBFibreTransitionsOf | the two changes of coordinates in opposite directions at the given point of overlap |
+| tangent bundle projection of $a$ | Leanify.Types.JBTangentBundlePointOf → Leanify.Types.JBChartedBasePointOf | the base point of this tangent vector, retaining the charted space and its model |
+| zero tangent vector of $a$ | Leanify.Types.JBChartedBasePointOf → Leanify.Types.JBTangentBundlePointOf | the zero section evaluated at the indicated point |
+| underlying partial equivalence of $a$ | Leanify.Types.JBCornerPresentationOf → Leanify.Types.JBModelPartialOf | the partial equivalence associated to the model with corners |
+| atlas of $a$ | Leanify.Types.JBChartedSeedOf → Leanify.Types.JBChartSeedAtlasOf | the set of charts before topologizing the underlying type |
+| reversed pair of $a$ | Leanify.Types.JBRiemannianVectorsOf → Leanify.Types.JBRiemannianVectorsOf | the two vectors in the opposite order, in the same fiber with the same metric |
+| fiberwise inner product of $a$ | Leanify.Types.JBRiemannianVectorsOf → ℝ | the real inner product of the two vectors under the specified Riemannian metric |
+| left component of $a$ | Leanify.Types.JBImplicitGeneralOf → Leanify.Types.JBStrictJetOf | the left function with its point and strict derivative |
+| right component of $a$ | Leanify.Types.JBImplicitGeneralOf → Leanify.Types.JBStrictJetOf | the right function with its point and strict derivative |
+| specified norm bound of $a$ | Leanify.Types.JBRightSectionOf → ℝ | the specified nonnegative coefficient, not necessarily optimal |
+| sequence of candidate basis vectors of $a$ | Leanify.Types.JBSchauderPiecesOf → Leanify.Types.JBVectorSeqOf | the specified vectors in the ranges of the successive projection differences |
+| operator range of $a$ | Leanify.Types.JBFredholmPiecesOf → Leanify.Types.JBFredholmPartOf | the range of the operator as a subset of its codomain |
+| essential codomain summand of $a$ | Leanify.Types.JBFredholmPiecesOf → Leanify.Types.JBFredholmPartOf | the essential summand as a subset of the codomain |
+| distribution and function pair of $a$ | Leanify.Types.JBGeneralPotentialOf → Leanify.Types.JBPotentialPairOf | the underlying tempered distribution and the specified Lp class at the given order and exponent |
+| underlying candidate test function of $a$ | Leanify.Types.JBOpenTestFunctionOf → Leanify.Types.JBOpenTestCandidateOf | the function with its specified order and open subset |
+| tag of $a$ | Leanify.Types.JBTaggedMemberOf → Leanify.Types.JBAmbientBoxPointOf | the tag of the selected member, retaining the ambient box |
+| underlying function of boxes of $a$ | Leanify.Types.JBBoxAdditiveDataOf → Leanify.Types.JBBoxValuesOf | the underlying map with its specified domain for additivity |
+| underlying semilinear equivalence of $a$ | Leanify.Types.JBBicontSemiOf → Leanify.Types.JBTopologicalSemiOf | the semilinear equivalence with the two topologies retained as data |
+| underlying semilinear equivalence of $a$ | Leanify.Types.JBIsometricSemiOf → Leanify.Types.JBNormedSemiOf | the semilinear equivalence with both seminorms retained as data |
+| underlying affine equivalence of $a$ | Leanify.Types.JBAffineIsometryDataOf → Leanify.Types.JBAffineNormedEquivOf | the affine equivalence with both pseudometrics retained as data |
+| point set of $a$ | Leanify.Types.JBDeloneConfigurationOf α → α → Prop | the underlying subset of the Delone configuration |
+| specified packing radius of $a$ | Leanify.Types.JBDeloneConfigurationOf α → ℝ | the given positive strict separation bound, not necessarily optimal |
+| specified covering radius of $a$ | Leanify.Types.JBDeloneConfigurationOf α → ℝ | the given positive radius of a cover by closed balls, not necessarily optimal |
+| original distance of $a$ | Leanify.Types.JBMarkedRealizationOf α → ℝ | the distance between the two marked points in the original metric space |
+| ambient distance of $a$ | Leanify.Types.JBMarkedRealizationOf α → ℝ | the distance between their images in the target metric space |
+| underlying point of $a$ | Leanify.Types.JBSnowflakeOf α → α | the original point before changing the metric |
+| snowflake point of exponent one associated to $a$ | α → Leanify.Types.JBSnowflakeOf α | the point of the snowflake with exponent one corresponding to the given point |
+| underlying topology of $a$ | Leanify.Types.CompatibleGroupTopology α → TopologicalSpace α | the topology of the group topology |
+| underlying topology of $a$ | Leanify.Types.CompatibleAddGroupTopology α → TopologicalSpace α | the topology of the additive group topology |
+| underlying topology of $a$ | Leanify.Types.CompatibleRingTopology α → TopologicalSpace α | the topology of the ring topology |
+| topology of $a$ | Leanify.Types.JBSequentialOf → Leanify.Types.JBSetCollectionOf | the collection of open subsets of the underlying space |
+| topology of $a$ | Leanify.Types.JBCompactlyGeneratedOf → Leanify.Types.JBSetCollectionOf | the collection of open subsets of the underlying space |
+| topology of $a$ | Leanify.Types.FinTopCatObject → Leanify.Types.JBSetCollectionOf | the collection of open subsets of the underlying space |
+| topology of $a$ | Leanify.Types.TopCommRingCatObject → Leanify.Types.JBSetCollectionOf | the collection of open subsets of the underlying space |
+| underlying commutative ring of $a$ | Leanify.Types.TopCommRingCatObject → Leanify.Types.LZCommRingCatOf | the object of the category of commutative rings obtained by forgetting the topology |
+| bornology of $a$ | Leanify.Types.BornObject → Leanify.Types.JBSetCollectionOf | the collection of subsets bounded in the given bornology |
+| number of points of $a$ | Leanify.Types.FinTopCatObject → ℝ | the cardinality of the underlying finite type |
+| underlying inverse sequence of $a$ | Leanify.Types.JBLightDiagramOf → Leanify.Types.JBFinitaryTowerOf | the diagram of finite sets in the light profinite presentation |
+| underlying inverse sequence of $a$ | Leanify.Types.JBSmallLightOf → Leanify.Types.JBFinitaryTowerOf | the inverse sequence viewed in the category of finite sets via the equivalence from its skeleton |
+| specified profinite cone of $a$ | Leanify.Types.JBLightDiagramOf → Leanify.Types.JBProfiniteConeOf | the chosen cone over the finite discrete spaces |
+| subspace homotopy of $a$ | Leanify.Types.JBTopPairHomotopyOf → Leanify.Types.JBTopMapHomotopyOf | the second component of the homotopy of maps of pairs, on the embedded subspaces |
+| interval arrow of $a$ | Leanify.Types.JBTopPathOf α → Leanify.Types.JBTopArrowOf | the morphism from the unit interval defining the given categorical path |
+| underlying continuous map of $a$ | Leanify.Types.JBTopArrowOf → Leanify.Types.JBContinuousPairOf | the continuous map underlying the arrow of topological spaces |
+| original section of $a$ | Leanify.Types.JBPrelocalTestOf → Leanify.Types.JBPrelocalSectionOf | the function on the larger open set with the specified predicate |
+| restricted section of $a$ | Leanify.Types.JBPrelocalTestOf → Leanify.Types.JBPrelocalSectionOf | the function restricted to the indicated open subset with the same predicate |
+| apex with the final topology of $a$ | Leanify.Types.JBTopSetCoconeOf → Leanify.Types.LZTopCatOf | the set of the apex equipped with the final topology induced by the cocone legs |
+| apex of the lifted cocone of $a$ | Leanify.Types.JBTopSetCoconeOf → Leanify.Types.LZTopCatOf | the apex of the canonical lift of this cocone to topological spaces |
+| subfamily of refined members of $a$ | Leanify.Types.JBRefinementDatumOf → Leanify.Types.JBRefinementMembersOf | the new family restricted to the carrier of the partial refinement, with its predicate retained |
+| associated germ of $a$ | Leanify.Types.JBEtalePointOf → Leanify.Types.JBPresheafGermOf | the point of the base and corresponding element of the stalk |
+| corresponding étale point of $a$ | Leanify.Types.JBPresheafGermOf → Leanify.Types.JBEtalePointOf | the point of the étale space determined by this germ |
+| marked point of $a$ | Leanify.Types.JBReductionBallOf α → α | the specified point of the ball datum, not necessarily a member of its finite set |
+| finite set of $a$ | Leanify.Types.JBReductionBallOf α → α → Prop | the finite subset stored in the pair reduction datum |
+| increasing enumeration of $a$ | Leanify.Types.JBMarkedChainBlockOf → Leanify.Types.JBFiniteChainMapOf | the canonical map from positions of the chosen block to the ambient chain |
+| comparison transformation of $a$ | Leanify.Types.JBPretheoryDegreeOf → Leanify.Types.JBComparisonTheoryOf | the natural comparison from ordinary homology to relative homology restricted along the inclusion of spaces into pairs in this degree |
+| underlying homotopy arrow of $a$ | Leanify.Types.JBLeftHomotopyDataOf → Leanify.Types.JBLeftHomotopyMapOf | a map from the precylinder object to the common target with both specified endpoints retained |
+| underlying precylinder of $a$ | Leanify.Types.JBLeftHomotopyDataOf → Leanify.Types.JBPrecylinderDataOf | the specified precylinder |
+| underlying homotopy arrow of $a$ | Leanify.Types.JBRightHomotopyDataOf → Leanify.Types.JBRightHomotopyMapOf | a map from the common source to the prepath object with both specified endpoints retained |
+| underlying prepath object of $a$ | Leanify.Types.JBRightHomotopyDataOf → Leanify.Types.JBPrepathDataOf | the specified prepath object |
+| source degree of $a$ | Leanify.Types.JBReedyOf → Leanify.Types.JBReedyDegreeOf | the degree of the domain of the marked arrow |
+| target degree of $a$ | Leanify.Types.JBReedyOf → Leanify.Types.JBReedyDegreeOf | the degree of the codomain of the marked arrow |
+| domain cofan of $a$ | Leanify.Types.JFCellAttachmentOf α → Leanify.Types.JFFNzCofanOf α | the specified coproduct cofan of the domains of the attaching maps |
+| codomain cofan of $a$ | Leanify.Types.JFCellAttachmentOf α → Leanify.Types.JFFNzCofanOf α | the specified coproduct cofan of the codomains of the attaching maps |
+| attaching cocone of $a$ | Leanify.Types.JFCellAttachmentOf α → Leanify.Types.JFFNzPushOf α | the cocone over the span formed by the map to the old object and the coproduct of the attaching maps |
+| successor attachment of $a$ | Leanify.Types.JBAttachmentStageOf α → Leanify.Types.JFCellAttachmentOf α | the cell attachment from this stage to its successor |
+| attachment stage of $a$ | Leanify.Types.JFCellComplexIndexOf α → Leanify.Types.JBAttachmentStageOf α | the stage at which the cell is attached |
+| stage index of $a$ | Leanify.Types.JFCellComplexIndexOf α → Leanify.Types.JFCellAttachmentIndexOf α | the index of the cell within the specified successor attachment |
+| attachment corresponding to $a$ | Leanify.Types.JFCellAttachmentIndexOf α → Leanify.Types.JFCellAttachmentOf α | the cell attachment to which this index belongs |
+| structure arrow of $a$ | Leanify.Types.JBSimplicialPairOf → Leanify.Types.JBSimplicialArrowOf | the monomorphism specifying this simplicial set pair |
+| nondegenerate representative of $a$ | Leanify.Types.JESimplexOf → Leanify.Types.JBNDSimplexOf | the unique nondegenerate simplex of which this simplex is a degeneracy, allowing the identity |
+| underlying simplex of $a$ | Leanify.Types.JBNDSimplexOf → Leanify.Types.JESimplexOf | the represented simplex in its ambient simplicial set |
+| first partner of $a$ | Leanify.Types.JBSecondKindOf → Leanify.Types.JBFirstKindOf | the image under the pairing bijection from the second class to the first |
+| second partner of $a$ | Leanify.Types.JBFirstKindOf → Leanify.Types.JBSecondKindOf | the inverse image under the pairing bijection |
+| designated face of $a$ | Leanify.Types.JBCoreIndexOf → Leanify.Types.JESimplexOf | the face specified by the pairing core at this index |
+| pairing rank of $a$ | Leanify.Types.JBRankedSimplexOf → ℝ | the natural number rank of the chosen simplex |
+| weak core rank of $a$ | Leanify.Types.JBWeakRankedIndexOf → ℝ | the natural number weak rank at the chosen index |
+| edge simplex of $a$ | Leanify.Types.JBTruncEdgeOf → Leanify.Types.JBTruncOneOf | the underlying one-simplex of this truncated edge |
+| triangle simplex of $a$ | Leanify.Types.JBTruncTriangleOf → Leanify.Types.JBTruncTwoOf | the two-simplex witnessing composition in the truncated triangle |
+| middle face of $a$ | Leanify.Types.JBTruncTwoOf → Leanify.Types.JBTruncOneOf | the face opposite vertex one |
+| initial vertex object of $a$ | Leanify.Types.JBTruncOneOf → Leanify.Types.JBHoVertexOf | the source vertex viewed as an object of the homotopy category |
+| step arrow of $a$ | Leanify.Types.JBOneStepOf → Leanify.Types.JBOneArrowOf | the arrow at the specified index of the path |
+| starting vertex of $a$ | Leanify.Types.JBOneStepOf → Leanify.Types.JBOneTruncVertexOf | the vertex at the specified index |
+| ending vertex of $a$ | Leanify.Types.JBOneStepOf → Leanify.Types.JBOneTruncVertexOf | the vertex following the specified index |
+| source vertex of $a$ | Leanify.Types.JBOneArrowOf → Leanify.Types.JBOneTruncVertexOf | the face opposite vertex one |
+| target vertex of $a$ | Leanify.Types.JBOneArrowOf → Leanify.Types.JBOneTruncVertexOf | the face opposite vertex zero |
+| segal filling of $a$ | Leanify.Types.JBSegalPathOf → Leanify.Types.JBSegalSimplexOf | the unique simplex having this path as spine |
+| segal spine of $a$ | Leanify.Types.JBSegalSimplexOf → Leanify.Types.JBSegalPathOf | the path of consecutive edges of this simplex |
+| truncated segal filling of $a$ | Leanify.Types.JBShortSegalPathOf → Leanify.Types.JBShortSegalSimplexOf | the unique simplex in the truncated simplicial set having the given spine |
+| truncated segal spine of $a$ | Leanify.Types.JBShortSegalSimplexOf → Leanify.Types.JBShortSegalPathOf | the path of consecutive edges in the truncation |
+| concatenated simplex of $a$ | Leanify.Types.JBSegalJoinOf → Leanify.Types.JESimplexOf | the simplex obtained by prepending the chosen edge |
+| cylinder map of $a$ | Leanify.Types.JBSimpHomotopyOf → Leanify.Types.JBSimpCylinderMapOf | the underlying map on the simplicial cylinder |
+| initial restriction of $a$ | Leanify.Types.JBSimpCylinderMapOf → Leanify.Types.JBSimplicialArrowOf | the restriction at vertex zero |
+| final restriction of $a$ | Leanify.Types.JBSimpCylinderMapOf → Leanify.Types.JBSimplicialArrowOf | the restriction at vertex one |
+| extension arrow of $a$ | Leanify.Types.JBRelativeMapOf → Leanify.Types.JBSimplicialArrowOf | the simplicial arrow extending the prescribed map |
+| second inverse triangle of $a$ | Leanify.Types.JBSimpInverseOf → Leanify.Types.JBSimpTriangleOf | the triangle composing the inverse edge with the original edge |
+| middle face arrow of $a$ | Leanify.Types.JBSimplexProductOf → Leanify.Types.JBSimplicialArrowOf | the face of the witnessing simplex at the successor of the multiplication index |
+| pointed simplex arrow of $a$ | Leanify.Types.JBPointedSimplexOf → Leanify.Types.JBSimplicialArrowOf | the arrow from the standard simplex representing the pointed simplex |
+| union pairing index of $a$ | Leanify.Types.JBUnionFirstOf → ℝ | the index attached to the paired simplex of the second kind |
+| union simplex dimension of $a$ | Leanify.Types.JBUnionFirstOf → ℝ | the dimension of this first kind simplex |
+| tower cone of $a$ | Leanify.Types.JBLightDiagramOf → Leanify.Types.JBLightConeOf | the specified limit cone of this light diagram |
+| profinite vertex of $a$ | Leanify.Types.JBLightConeOf → Leanify.Types.JBProfiniteOf | the profinite space at the vertex of this cone |
+| box region of $a$ | Leanify.Types.JBExtendedBoxOf α → (α → ℝ) → Prop | the set represented by this box, empty for the bottom element |
+| ambient box of $a$ | Leanify.Types.QTTaggedOf α → Leanify.Types.JBExtendedBoxOf α | the original box as an element of the space of possibly empty boxes |
+| face region of $a$ | Leanify.Types.JBConeFaceOf α → α → Prop | the underlying set of the submodule over the nonnegative reals defining the face |
+| index code of $a$ | Leanify.Types.JBAugmentedIndexOf → Leanify.Types.JBAugCodeOf | the finite sum code for this augmented index |
+| decoded index of $a$ | Leanify.Types.JBAugCodeOf → Leanify.Types.JBAugmentedIndexOf | the vertex or circumcenter index represented by this code |
+| open carrier of $a$ | Leanify.Types.JBOOpenOf α → α → Prop | the set represented by this element of the lattice of opens |
+| subgroup carrier of $a$ | Leanify.Types.JBOGroupOf α → α → Prop | the set represented by this element of the subgroup lattice |
+| additive subgroup carrier of $a$ | Leanify.Types.JBOAddGroupOf α → α → Prop | the set represented by this element of the additive subgroup lattice |
+| open lattice image of $a$ | Leanify.Types.JBOpenSubgroupOf α → Leanify.Types.JBOOpenOf α | the open set underlying this open subgroup |
+| subgroup lattice image of $a$ | Leanify.Types.JBOpenSubgroupOf α → Leanify.Types.JBOGroupOf α | the subgroup obtained by forgetting openness |
+| open lattice image of $a$ | Leanify.Types.JBOpenGroupOf α → Leanify.Types.JBOOpenOf α | the open set underlying this open additive subgroup |
+| additive subgroup lattice image of $a$ | Leanify.Types.JBOpenGroupOf α → Leanify.Types.JBOAddGroupOf α | the additive subgroup obtained by forgetting openness |
+| representing vector of $a$ | Leanify.Types.JBRealRayVectorOf α → α | the nonzero vector representing this ray |
+| first directed side of $a$ | Leanify.Types.JBAffineTriangleOf α → Leanify.Types.JBRealRayVectorOf α | the ray vector from vertex zero to vertex one |
+| triangle vertex set of $a$ | Leanify.Types.JBAffineTriangleOf α → α → Prop | the range of the ordered triple of vertices |
+| initial triangle vertex of $a$ | Leanify.Types.JBAffineTriangleOf α → α | vertex zero of the ordered triangle |
+| section germ of $a$ | Leanify.Types.JBDependsSectionOf α → Leanify.Types.JBDependentGermOf α | the class of this section under eventual equality along the specified filter |
+| constant section of $a$ | Leanify.Types.JBDependsValueOf α → Leanify.Types.JBDependsSectionOf α | the section of the constant family with this value at every point |
+| constant section germ of $a$ | Leanify.Types.JBDependsValueOf α → Leanify.Types.JBDependentGermOf α | the constant germ viewed in the filter product of the constant family |
+| finite basis datum of $a$ | Leanify.Types.JBRankFiniteOf → Leanify.Types.JBRankStepOf | the recursion datum without the finite basis and strong rank conditions |
+| bounded recursion datum of $a$ | Leanify.Types.JBRankBoundOf → Leanify.Types.JBRankStepOf | the recursion datum without the rank bound |
+| finite basis result of $a$ | Leanify.Types.JBRankFiniteOf → Leanify.Types.JBRankResultOf | the value constructed by induction using the finite basis |
+| bounded recursion result of $a$ | Leanify.Types.JBRankBoundOf → Leanify.Types.JBRankResultOf | the value constructed by induction on the supplied rank bound |
+| recursion datum of $a$ | Leanify.Types.JBRankResultOf → Leanify.Types.JBRankStepOf | the original recursion datum of this value |
+| hahn expansion of $a$ | Leanify.Types.JBHahnElementOf → Leanify.Types.JBHahnSeriesOf | the underlying Hahn series obtained by reduction to the series type |
+| hahn module representative of $a$ | Leanify.Types.JBHahnSeriesOf → Leanify.Types.JBHahnElementOf | the series viewed in its corresponding Hahn module |
+| intermediate field carrier of $a$ | Leanify.Types.JBGaloisPartOf α → α → Prop | the elements of the finite Galois intermediate field |
+| conjugate root set of $a$ | Leanify.Types.JBConjugateClassOf α → α → Prop | the elements belonging to this conjugate root class |
+| orbit set of $a$ | Leanify.Types.JBOrbitClassOf α → α → Prop | the orbit corresponding to this class |
+| cyclotomic field image of $a$ | Leanify.Types.JBCycloRingEltOf → Leanify.Types.JBCycloImageEltOf | the image of the ring element in the corresponding cyclotomic field |
+| evaluation function of $a$ | Leanify.Types.JBReducedPolyOf → Leanify.Types.JBFiniteFunctionOf | evaluation of the reduced polynomial at all tuples over its field |
+| induced basis generator of $a$ | Leanify.Types.JBFreeLiftOf α → α | the marked member of the free group basis obtained by the universal property |
+| designated generator of $a$ | Leanify.Types.JBFreeLiftOf α → α | the value of the specified family at the marked index |
+| induced additive basis generator of $a$ | Leanify.Types.JBFreeAddLiftOf α → α | the marked member of the free additive group basis obtained by the universal property |
+| designated additive generator of $a$ | Leanify.Types.JBFreeAddLiftOf α → α | the additive generator at the marked index |
+| stable letter count of $a$ | Leanify.Types.HnnNormal α → ℝ | the number of occurrences of the stable letter or its inverse in the HNN normal form |
+| factor letter count of $a$ | Leanify.Types.AmalgamWord α → ℝ | the number of factor letters of the normal word, ignoring the initial base coefficient |
+| reversal of $a$ | Leanify.Types.JBSimplexPairOf → Leanify.Types.JBSimplexPairOf | the two simplices in reverse order |
+| gluing datum of $a$ | Leanify.Types.SchemePatchIndex → Leanify.Types.JFSchemeGlueDataOf | the whole datum containing the chosen piece |
+| gluing piece of $a$ | Leanify.Types.SchemePatchIndex → Leanify.Types.LZSchemeOf | the piece selected by the index |
+| cover member of $a$ | Leanify.Types.SchemePatchIndex → Leanify.Types.LZSchemeOf | the indexed member of the open cover of the glued scheme |
+| chart embedding of $a$ | Leanify.Types.JBAtlasIndexOf → Leanify.Types.AffineChartEmbedding | the morphism of the affine chart into its scheme |
+| chart index of $a$ | Leanify.Types.AffineChartEmbedding → Leanify.Types.JBAtlasIndexOf | the index specifying the chart embedding |
+| support locus of $a$ | Leanify.Types.JFIdealSheafOf → Leanify.Types.SchemeSubsetData | support of the closed subscheme defined by the ideal sheaf |
+| common zero locus of $a$ | Leanify.Types.JFIdealSheafOf → Leanify.Types.SchemeSubsetData | intersection over all affine opens of the zero loci of the component ideals |
+| base point of $a$ | Leanify.Types.JBPullbackTripletOf → Leanify.Types.VASchemePointsOf | base point in the base scheme of this pullback triple |
+| left image of $a$ | Leanify.Types.JBPullbackTripletOf → Leanify.Types.VASchemePointsOf | left image in the base scheme of this pullback triple |
+| right image of $a$ | Leanify.Types.JBPullbackTripletOf → Leanify.Types.VASchemePointsOf | right image in the base scheme of this pullback triple |
+| upper composite of $a$ | Leanify.Types.JBValSquareOf → Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | upper route from the spectrum of the fraction field to the target of the given morphism |
+| lower composite of $a$ | Leanify.Types.JBValSquareOf → Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | lower route from the spectrum of the fraction field to the target of the given morphism |
+| opposite condition of $a$ | Leanify.Types.AffineTargetCondition → Leanify.Types.AffineTargetCondition | the negation on each morphism with affine target |
+| restriction to affine targets of $a$ | (Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf → Prop) → Leanify.Types.AffineTargetCondition | restrict a class of scheme morphisms to affine targets |
+| extension by false of $a$ | Leanify.Types.AffineTargetCondition → Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf → Prop | the class where the target is affine and the condition holds |
+| base cover of $a$ | Leanify.Types.JBLimitComparisonOf → Leanify.Types.JFOpenCoverOf | the chosen affine open cover of the base |
+| local refinement of $a$ | Leanify.Types.LiftComparisonPatch → Leanify.Types.JFOpenCoverOf | the specified open cover of this patch |
+| patch scheme of $a$ | Leanify.Types.LiftComparisonPatch → Leanify.Types.LZSchemeOf | the indexed member of the pulled back cover |
+| covered scheme of $a$ | Leanify.Types.JFOpenCoverOf → Leanify.Types.LZSchemeOf | the scheme on which this open cover is given |
+| canonical self-lift of $a$ | Leanify.Types.JBLimitComparisonOf → Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | the lift of the limit cone through itself |
+| identity on the limit of $a$ | Leanify.Types.JBLimitComparisonOf → Leanify.Types.ArrowsOf Leanify.Types.LZSchemeOf | identity morphism of the chosen limit scheme |
+| local identity system of $a$ | Leanify.Types.JBColimitGlueOf → Leanify.Types.LocalColimitMaps | the family of identity endomorphisms on the local colimits |
+| local comparison system of $a$ | Leanify.Types.JBColimitGlueOf → Leanify.Types.LocalColimitMaps | the canonical comparison of each local colimit with itself |
+| opposite class of $a$ | Leanify.Types.JBEtaleCohOf → Leanify.Types.JBEtaleCohOf | the opposite class at the same prime, scheme and cohomological degree |
+| zero class in the group of $a$ | Leanify.Types.JBEtaleCohOf → Leanify.Types.JBEtaleCohOf | the zero class in the group at the same prime, scheme and cohomological degree |
+| selected chart index of $a$ | Leanify.Types.PointedAtlas → Leanify.Types.JBAtlasIndexOf | the chart index supplied by the atlas at the marked point |
+| unmarked atlas of $a$ | Leanify.Types.PointedAtlas → Leanify.Types.JBAffineAtlasOf | the original atlas without the marked point |
+| parent atlas of $a$ | Leanify.Types.JBAtlasIndexOf → Leanify.Types.JBAffineAtlasOf | the atlas in which the chart was indexed |
+| unmarked space of $a$ | Leanify.Types.MarkedRingedSpace → Leanify.Types.JBRingedOf | forget the point on the ringed space |
+| unmarked space of $a$ | Leanify.Types.MarkedPresheafSpace → Leanify.Types.JBPresheafedSpaceOf | forget the point on the presheafed space |
+| presheafed space of $a$ | Leanify.Types.JBRingedOf → Leanify.Types.JBPresheafedSpaceOf | regard the structure sheaf as a presheaf |
+| marked presheafed space of $a$ | Leanify.Types.MarkedRingedSpace → Leanify.Types.MarkedPresheafSpace | keep the marked point and regard the structure sheaf as a presheaf |
+| ambient space of $a$ | Leanify.Types.MarkedRingedSpace → Leanify.Types.LZTopCatOf | the topological space carrying the marked point |
+| ambient space of $a$ | Leanify.Types.MarkedPresheafSpace → Leanify.Types.LZTopCatOf | the topological space carrying the marked point |
+| indexed piece of $a$ | Leanify.Types.PresheafPatchIndex → Leanify.Types.JBPresheafedSpaceOf | the space specified by the index |
+| indexed piece of $a$ | Leanify.Types.RingedPatchIndex → Leanify.Types.JBRingedOf | the space specified by the index |
+| reduced piece of $a$ | Leanify.Types.RingedPatchIndex → Leanify.Types.JBPresheafedSpaceOf | forget the extra structure on the specified piece |
+| induced index of $a$ | Leanify.Types.RingedPatchIndex → Leanify.Types.PresheafPatchIndex | keep the piece and forget one layer of structure |
+| indexed piece of $a$ | Leanify.Types.LocalPatchIndex → Leanify.Types.JBLocallyRingedSpaceOf | the space specified by the index |
+| reduced piece of $a$ | Leanify.Types.LocalPatchIndex → Leanify.Types.JBRingedOf | forget the extra structure on the specified piece |
+| induced index of $a$ | Leanify.Types.LocalPatchIndex → Leanify.Types.RingedPatchIndex | keep the piece and forget one layer of structure |
+| global section arrow of $a$ | Leanify.Types.JBPresheafArrowOf → Leanify.Types.SectionRingArrow | the morphism of presheaves evaluated on the whole target space |
+| source ring of $a$ | Leanify.Types.SectionRingArrow → Leanify.Types.LZCommRingCatOf | the source of the ring morphism |
+| global sections on the target of $a$ | Leanify.Types.JBPresheafArrowOf → Leanify.Types.LZCommRingCatOf | the ring of sections on the entire target space |
+| target ring of $a$ | Leanify.Types.SectionRingArrow → Leanify.Types.LZCommRingCatOf | the target of the ring morphism |
+| global sections on the source of $a$ | Leanify.Types.JBPresheafArrowOf → Leanify.Types.LZCommRingCatOf | the ring of sections on the entire source space |
+| denominator of the center of $a$ | Leanify.Types.RationalBallSpec → ℝ | the positive denominator of the center in lowest terms |
+| center of the rational ball $a$ | Leanify.Types.RationalBallSpec → ℝ | the center as a real number |
+| denominator of the radius of $a$ | Leanify.Types.RationalBallSpec → ℝ | the positive denominator of the radius in lowest terms |
+| radius of the rational ball $a$ | Leanify.Types.RationalBallSpec → ℝ | the radius as a real number |
+| erasure of $a$ | Leanify.Types.TapeRay α → Leanify.Types.TapeRay α | replace every symbol on a tape ray by a blank |
+| blank extension of $a$ | Leanify.Types.TapeRay α → Leanify.Types.TapeRay α | prepend a single blank symbol |
+| starting state of $a$ | Leanify.Types.MarkedTransitionSystem α → α | the specified starting state |
+| initial frontier of $a$ | Leanify.Types.MarkedTransitionSystem α → α → Prop | the singleton of the starting state |
+| first frontier of $a$ | Leanify.Types.MarkedTransitionSystem α → α → Prop | the states reachable in one transition |
+| second frontier of $a$ | Leanify.Types.MarkedTransitionSystem α → α → Prop | states reached in exactly two transitions |
+| two-step system of $a$ | Leanify.Types.MarkedTransitionSystem α → Leanify.Types.MarkedTransitionSystem α | keep the starting state and take pairs of consecutive transitions as steps |
+| significant length of $a$ | Leanify.Types.JBBitWordOf → ℝ | the number of bits after deleting leading zeros, zero for the zero word |
+| hamming weight of $a$ | Leanify.Types.JBBitWordOf → ℝ | the number of one bits |
+| completely multiplicative extension of $a$ | Leanify.Types.RealPrimeWeight → Leanify.Types.JBArithmeticFunction | multiply prime weights with multiplicity, with value zero at zero |
+| strongly additive extension of $a$ | Leanify.Types.RealPrimeWeight → Leanify.Types.JBArithmeticFunction | sum the weights of the distinct primes dividing each positive integer, with value zero at zero |
+| multiplicative extension of $a$ | Leanify.Types.RealPowerWeight → Leanify.Types.JBArithmeticFunction | multiply the weights of the maximal prime powers dividing each positive integer, with value zero at zero |
+| additive extension of $a$ | Leanify.Types.RealPowerWeight → Leanify.Types.JBArithmeticFunction | sum the weights of the maximal prime powers dividing each positive integer, with value zero at zero |
+| first operand of $a$ | Leanify.Types.WeakComparisonRule α → α | the first element being compared |
+| second operand of $a$ | Leanify.Types.WeakComparisonRule α → α | the second element being compared |
+| first operand of $a$ | Leanify.Types.PartialComparisonRule α → α | the first element being compared |
+| second operand of $a$ | Leanify.Types.PartialComparisonRule α → α | the second element being compared |
+| weakened comparison of $a$ | Leanify.Types.PartialComparisonRule α → Leanify.Types.WeakComparisonRule α | forget the extra comparison structure and retain the same operands |
+| first operand of $a$ | Leanify.Types.TotalComparisonRule α → α | the first element being compared |
+| second operand of $a$ | Leanify.Types.TotalComparisonRule α → α | the second element being compared |
+| weakened comparison of $a$ | Leanify.Types.TotalComparisonRule α → Leanify.Types.PartialComparisonRule α | forget the extra comparison structure and retain the same operands |
+| lesser operand of $a$ | Leanify.Types.TotalComparisonRule α → α | the lesser of the two operands, allowing equality |
+| greater operand of $a$ | Leanify.Types.TotalComparisonRule α → α | the greater of the two operands, allowing equality |
+| binary labeling count of $a$ | Leanify.Types.FiniteEnumerationData → ℝ | the number of labelings with two possible labels for each element |
+| ternary labeling count of $a$ | Leanify.Types.FiniteEnumerationData → ℝ | the number of labelings with three possible labels for each element |
+| tree size of $a$ | Leanify.Types.NormalOrdinalNotation → ℝ | the total number of nonzero nodes, including those inside exponents |
+| summand count of $a$ | Leanify.Types.NormalOrdinalNotation → ℝ | the number of top-level summands in Cantor normal form |
+| chosen image of $a$ | Leanify.Types.InsertionChoiceInput → Leanify.Types.PointedCarrierData | the specified choice of image, paired with its target set |
+| adjoint image of $a$ | Leanify.Types.InsertionChoiceInput → Leanify.Types.PointedCarrierData | the image under the lower adjoint, paired with its target set |
+| chosen image of $a$ | Leanify.Types.CoinsertionChoiceInput → Leanify.Types.PointedCarrierData | the specified choice of image, paired with its target set |
+| adjoint image of $a$ | Leanify.Types.CoinsertionChoiceInput → Leanify.Types.PointedCarrierData | the image under the upper adjoint, paired with its target set |
+| finiteness alternative of $a$ | Leanify.Types.InhabitedCarrierData → Leanify.Types.CardinalityDichotomy | classify by finiteness, choosing an enumeration in the finite case |
+| singleton alternative of $a$ | Leanify.Types.InhabitedCarrierData → Leanify.Types.SingletonDichotomy | classify by whether there is exactly one element |
+| classified carrier of $a$ | Leanify.Types.SingletonDichotomy → Leanify.Types.InhabitedCarrierData | the classified carrier |
+| upper endpoint of $a$ | Leanify.Types.OrderedCarrierForBounds → Leanify.Types.AdjoinedOrderPoint | use the original upper endpoint if it exists and the newly adjoined one otherwise |
+| lower endpoint of $a$ | Leanify.Types.OrderedCarrierForBounds → Leanify.Types.AdjoinedOrderPoint | use the original lower endpoint if it exists and the newly adjoined one otherwise |
+| enumeration class of $a$ | Leanify.Types.FintypeCarrierData → Leanify.Types.EnumerationExistenceData | retain the existence of an enumeration without choosing one |
+| global test of $a$ | Leanify.Types.OpenPlotTest → Leanify.Types.OpenPlotTest | test the same map on its entire Euclidean source |
+| selected weight of $a$ | Leanify.Types.SmoothWeightSample → ℝ | the selected partition function at the marked point |
+| weight sum of $a$ | Leanify.Types.SmoothWeightSample → ℝ | the sum of the locally finite family at the marked point |
+| inverse test of $a$ | Leanify.Types.GroupoidCoordinateChange → Leanify.Types.GroupoidCoordinateChange | test the inverse coordinate change in the same groupoid |
+| underlying bijection test of $a$ | Leanify.Types.SmoothPairSample → Leanify.Types.TotalPairTest | keep the marked points and forget smoothness |
+| reversed diffeomorphism test of $a$ | Leanify.Types.SmoothPairSample → Leanify.Types.SmoothPairSample | exchange the source and target points and invert the diffeomorphism |
+| sampled value of $a$ | Leanify.Types.IntegerHistorySample → ℝ | the unique recursively specified value at the sampling index |
+| last initial sample of $a$ | Leanify.Types.IntegerHistorySample → Leanify.Types.IntegerHistorySample | move the sampling index to the integer immediately below the threshold |
+| last prescribed value of $a$ | Leanify.Types.IntegerHistorySample → ℝ | the initial value supplied just before the threshold |
+| prelimit indicator of $a$ | Leanify.Types.SuccStageSample → ℝ | one at a prelimit and zero at a proper step |
+| limit indicator of $a$ | Leanify.Types.SuccStageSample → ℝ | one at a limit and zero otherwise |
+| step count of $a$ | Leanify.Types.SuccStageSample → ℝ | the number of consecutive proper steps since a prelimit |
+| block length of $a$ | Leanify.Types.SuccStageSample → ℝ | the length of the current block, counting its initial or limit stage |
+| prelimit indicator of $a$ | Leanify.Types.PredStageSample → ℝ | one at a prelimit and zero at a proper step |
+| limit indicator of $a$ | Leanify.Types.PredStageSample → ℝ | one at a limit and zero otherwise |
+| step count of $a$ | Leanify.Types.PredStageSample → ℝ | the number of consecutive proper steps since a prelimit |
+| block length of $a$ | Leanify.Types.PredStageSample → ℝ | the length of the current block, counting its initial or limit stage |
+| empty carrier of $a$ | Leanify.Types.JBEmptyEquivOf → Leanify.Types.EmptyCarrierWitness | the domain with the evidence of emptiness supplied by the bijection |
+| empty correspondence of $a$ | Leanify.Types.EmptyCarrierWitness → Leanify.Types.JBEmptyEquivOf | the unique equivalence from this carrier to the empty type |
+| presentation patch of $a$ | Leanify.Types.LocalPresentationGenerator → Leanify.Types.JBPresentIndexOf | the selected member of the presentation cover |
+| presentation patch of $a$ | Leanify.Types.LocalPresentationRelation → Leanify.Types.JBPresentIndexOf | the selected member of the presentation cover |
+| generator patch of $a$ | Leanify.Types.MarkedSheafGenerator → Leanify.Types.JBLocalIndexOf | the selected member of the generating cover |
+| induced generator patch of $a$ | Leanify.Types.JBPresentIndexOf → Leanify.Types.JBLocalIndexOf | the same index after forgetting relations |
+| induced sheaf generator of $a$ | Leanify.Types.LocalPresentationGenerator → Leanify.Types.MarkedSheafGenerator | the selected generator after forgetting the relations |
+| left multiset of $a$ | Leanify.Types.BalancedMultisets α → Multiset α | the left multiset of the pair |
+| right multiset of $a$ | Leanify.Types.BalancedMultisets α → Multiset α | the right multiset of the pair |
+| transposed pair of $a$ | Leanify.Types.BalancedMultisets α → Leanify.Types.BalancedMultisets α | exchange the multisets, retaining their common cardinality |
+| initial fiber point of $a$ | Leanify.Types.LogicalTransport → Leanify.Types.PropositionFiberPoint | the element in the starting fiber |
+| transported fiber point of $a$ | Leanify.Types.LogicalTransport → Leanify.Types.PropositionFiberPoint | transport along equality of the logically equivalent indices |
+| reversed transport of $a$ | Leanify.Types.LogicalTransport → Leanify.Types.LogicalTransport | interchange the indices and start with the transported element |
+| selected pointed set of $a$ | Leanify.Types.DoubleNegationRule → Leanify.Types.JCPointedOf | mark the witness obtained by applying the rule to nonemptiness |
+| constant witness rule of $a$ | Leanify.Types.JCPointedOf → Leanify.Types.DoubleNegationRule | always return the chosen base point |
+| sequence length of $a$ | Leanify.Types.WeakRegularTower → ℝ | the number of elements in the sequence |
+| module step count of $a$ | Leanify.Types.WeakRegularTower → ℝ | the number of stages before the terminal module when quotienting the module over its original ring |
+| terminal group after module reduction of $a$ | Leanify.Types.WeakRegularTower → Leanify.Types.LZAddCommGrpCatOf | the additive group of the final quotient obtained by quotienting the module over its original ring |
+| simultaneous step count of $a$ | Leanify.Types.WeakRegularTower → ℝ | the number of stages before the terminal module when quotienting both the ring and module |
+| terminal group after simultaneous reduction of $a$ | Leanify.Types.WeakRegularTower → Leanify.Types.LZAddCommGrpCatOf | the additive group of the final quotient obtained by quotienting both the ring and module |
+| sequence length of $a$ | Leanify.Types.RegularTower → ℝ | the number of elements in the sequence |
+| module step count of $a$ | Leanify.Types.RegularTower → ℝ | the number of stages before the terminal module when quotienting the module over its original ring |
+| terminal group after module reduction of $a$ | Leanify.Types.RegularTower → Leanify.Types.LZAddCommGrpCatOf | the additive group of the final quotient obtained by quotienting the module over its original ring |
+| simultaneous step count of $a$ | Leanify.Types.RegularTower → ℝ | the number of stages before the terminal module when quotienting both the ring and module |
+| terminal group after simultaneous reduction of $a$ | Leanify.Types.RegularTower → Leanify.Types.LZAddCommGrpCatOf | the additive group of the final quotient obtained by quotienting both the ring and module |
+| decimal value of $a$ | Leanify.Types.ExactDecimalSample → ℝ | the real value of the given unsigned decimal |
+| rational magnitude of $a$ | Leanify.Types.ExactDecimalSample → Leanify.Types.NonnegativeRationalSample | its exact value as a nonnegative rational |
+| real magnitude of $a$ | Leanify.Types.NonnegativeRationalSample → ℝ | the real image of the nonnegative rational |
+| signed rational image of $a$ | Leanify.Types.NonnegativeRationalSample → ℝ | the same value mapped first to the rationals and then to the reals |
+| observed sequence of $a$ | Leanify.Types.PureLazyList α → Leanify.Types.LazySequenceOf α | the possibly infinite sequence obtained by repeatedly observing the next entry |
+| induced self action of $a$ | Leanify.Types.ChosenSelfHom α → Leanify.Types.TowerSelfAction α | restriction of scalars along the endomorphism |
+| associated endomorphism of $a$ | Leanify.Types.TowerSelfAction α → Leanify.Types.ChosenSelfHom α | evaluate the action on the multiplicative identity |
+| code of $a$ | Leanify.Types.StandardTapeSymbol → Leanify.Types.TapeSymbolCode | the label for the chosen tape symbol |
+| decoded symbol of $a$ | Leanify.Types.TapeSymbolCode → Leanify.Types.StandardTapeSymbol | the symbol with this label |
+| original witness of $a$ | Leanify.Types.PredicateTransport α → α | the chosen element satisfying the first predicate |
+| transported witness of $a$ | Leanify.Types.PredicateTransport α → α | the element obtained by transporting the membership proof to the second predicate along the equality of propositions given by the pointwise equivalence (Mathlib `Iff.eq`) |
+| induced map on cycles of $a$ | Leanify.Types.ArrowsOf Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Map on cycles induced by the morphism of short complexes (Mathlib `CategoryTheory.ShortComplex.cyclesMap`) |
+| induced map on opcycles of $a$ | Leanify.Types.ArrowsOf Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Map on opcycles induced by the morphism of short complexes (Mathlib `CategoryTheory.ShortComplex.opcyclesMap`) |
+| induced map on left homology of $a$ | Leanify.Types.ArrowsOf Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Map on left homology induced by the morphism of short complexes (Mathlib `CategoryTheory.ShortComplex.leftHomologyMap`) |
+| induced map on right homology of $a$ | Leanify.Types.ArrowsOf Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Map on right homology induced by the morphism of short complexes (Mathlib `CategoryTheory.ShortComplex.rightHomologyMap`) |
+| cycles object of $a$ | Leanify.Types.JEShortComplexOf α → α | The chosen cycles object of the short complex (Mathlib `CategoryTheory.ShortComplex.cycles`) |
+| opcycles object of $a$ | Leanify.Types.JEShortComplexOf α → α | The chosen opcycles object of the short complex (Mathlib `CategoryTheory.ShortComplex.opcycles`) |
+| left homology object of $a$ | Leanify.Types.JEShortComplexOf α → α | The chosen left homology object of the short complex (Mathlib `CategoryTheory.ShortComplex.leftHomology`) |
+| right homology object of $a$ | Leanify.Types.JEShortComplexOf α → α | The chosen right homology object of the short complex (Mathlib `CategoryTheory.ShortComplex.rightHomology`) |
+| induced cycles isomorphism of $a$ | Leanify.Types.JFScAIsoOf α → Leanify.Types.ArrowsOf α | The forward map of the induced isomorphism on cycles (Mathlib `CategoryTheory.ShortComplex.cyclesMapIso`) |
+| induced opcycles isomorphism of $a$ | Leanify.Types.JFScAIsoOf α → Leanify.Types.ArrowsOf α | The forward map of the induced isomorphism on opcycles (Mathlib `CategoryTheory.ShortComplex.opcyclesMapIso`) |
+| induced left homology isomorphism of $a$ | Leanify.Types.JFScAIsoOf α → Leanify.Types.ArrowsOf α | The forward map of the induced isomorphism on left homology (Mathlib `CategoryTheory.ShortComplex.leftHomologyMapIso`) |
+| induced right homology isomorphism of $a$ | Leanify.Types.JFScAIsoOf α → Leanify.Types.ArrowsOf α | The forward map of the induced isomorphism on right homology (Mathlib `CategoryTheory.ShortComplex.rightHomologyMapIso`) |
+| induced homology isomorphism of $a$ | Leanify.Types.JFScAIsoOf α → Leanify.Types.ArrowsOf α | The forward map of the induced isomorphism on homology (Mathlib `CategoryTheory.ShortComplex.homologyMapIso`) |
+| natural projection onto left homology of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Component of the natural projection onto left homology at this short complex (Mathlib projection `CategoryTheory.ShortComplex.leftHomologyπNatTrans`) |
+| natural inclusion from right homology of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Component of the natural inclusion from right homology at this short complex (Mathlib projection `CategoryTheory.ShortComplex.rightHomologyιNatTrans`) |
+| natural cycle inclusion of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Component of the natural cycle inclusion at this short complex (Mathlib `CategoryTheory.ShortComplex.iCyclesNatTrans`) |
+| natural opcycle projection of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Component of the natural opcycle projection at this short complex (Mathlib `CategoryTheory.ShortComplex.pOpcyclesNatTrans`) |
+| natural map to cycles of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Component of the natural map to cycles at this short complex (Mathlib `CategoryTheory.ShortComplex.toCyclesNatTrans`) |
+| natural map from opcycles of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | Component of the natural map from opcycles at this short complex (Mathlib `CategoryTheory.ShortComplex.fromOpcyclesNatTrans`) |
+| kernel comparison for cycles of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The forward arrow of the kernel comparison for cycles using the kernel or cokernel provided by existence of homology (Mathlib `CategoryTheory.ShortComplex.cyclesIsoKernel`) |
+| cokernel comparison for opcycles of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The forward arrow of the cokernel comparison for opcycles using the kernel or cokernel provided by existence of homology (Mathlib `CategoryTheory.ShortComplex.opcyclesIsoCokernel`) |
+| left homology cokernel comparison of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The forward arrow of the left homology cokernel comparison using the kernel or cokernel provided by existence of homology (Mathlib `CategoryTheory.ShortComplex.leftHomologyIsoCokernelLift`) |
+| right homology kernel comparison of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The forward arrow of the right homology kernel comparison using the kernel or cokernel provided by existence of homology (Mathlib `CategoryTheory.ShortComplex.rightHomologyIsoKernelDesc`) |
+| homology cokernel comparison of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The forward arrow of the homology cokernel comparison using the kernel or cokernel provided by existence of homology (Mathlib `CategoryTheory.ShortComplex.homologyIsoCokernelLift`) |
+| homology kernel comparison of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The forward arrow of the homology kernel comparison using the kernel or cokernel provided by existence of homology (Mathlib `CategoryTheory.ShortComplex.homologyIsoKernelDesc`) |
+| opposite short complex of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.JFScCDualOf α | Take the opposite of the short complex (Mathlib `CategoryTheory.ShortComplex.opEquiv`) |
+| original short complex of $a$ | Leanify.Types.JFScCDualOf α → Leanify.Types.JEShortComplexOf α | Return from the opposite category (Mathlib `CategoryTheory.ShortComplex.unopFunctor`) |
+| left homology duality map of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The comparison from left homology to the opposite construction, in the original category (Mathlib `CategoryTheory.ShortComplex.rightHomologyOpIso`) |
+| return map for left homology of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The component of the natural inverse comparison for left homology, in the original category (Mathlib `CategoryTheory.ShortComplex.leftHomologyFunctorOpNatIso`) |
+| right homology duality map of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The comparison from right homology to the opposite construction, in the original category (Mathlib `CategoryTheory.ShortComplex.leftHomologyOpIso`) |
+| return map for right homology of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The component of the natural inverse comparison for right homology, in the original category (Mathlib `CategoryTheory.ShortComplex.rightHomologyFunctorOpNatIso`) |
+| homology duality map of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The comparison from homology to the opposite construction, in the original category (Mathlib `CategoryTheory.ShortComplex.homologyOpIso`) |
+| return map for homology of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.ArrowsOf α | The component of the natural inverse comparison for homology, in the original category (Mathlib `CategoryTheory.ShortComplex.homologyFunctorOpNatIso`) |
+| underlying chain of $a$ | Leanify.Types.JEShortComplexOf α → Leanify.Types.JDChainOf α | The two composable differentials, in order (Mathlib `CategoryTheory.ShortComplex.toComposableArrows`) |
+| pointwise diagram of $a$ | Leanify.Types.JFScDRowOf α → Leanify.Types.JFScDDiagramOf α | Evaluate a short complex of diagrams pointwise (Mathlib `CategoryTheory.ShortComplex.functorEquivalence`) |
+| transposed complex of $a$ | Leanify.Types.JFScDDiagramOf α → Leanify.Types.JFScDRowOf α | Collect the three diagrams and the two natural transformations |
+| right opposite of $a$ | Leanify.Types.JFFVaContraOf α → Leanify.Types.JFFVaDualOf α | Transfer opposition from the source to the target (Mathlib `CategoryTheory.Functor.rightOp`) |
+| left opposite of $a$ | Leanify.Types.JFFVaDualOf α → Leanify.Types.JFFVaContraOf α | Transfer opposition from the target to the source (Mathlib `CategoryTheory.Functor.leftOp`) |
+| opposite diagram of $a$ | Leanify.Types.JFFVaCovOf α → Leanify.Types.JFFVaTwiceOf α | Reverse both source and target (Mathlib `CategoryTheory.Functor.op`) |
+| unopposite diagram of $a$ | Leanify.Types.JFFVaTwiceOf α → Leanify.Types.JFFVaCovOf α | Remove opposition from both source and target (Mathlib `CategoryTheory.Functor.unop`) |
+| transpose of $a$ | Leanify.Types.JFFBCBiOf α → Leanify.Types.JFFBCBiOf α | Interchange the two arguments (Mathlib `CategoryTheory.Functor.flip`) |
+| currying of $a$ | Leanify.Types.JFFBCProdOf α → Leanify.Types.JFFBCBiOf α | Take the two arguments successively (Mathlib `CategoryTheory.Functor.curry`) |
+| uncurrying of $a$ | Leanify.Types.JFFBCBiOf α → Leanify.Types.JFFBCProdOf α | Take the two arguments as a pair (Mathlib `CategoryTheory.Functor.uncurry`) |
+| outer transposition of $a$ | Leanify.Types.JFFBCTriOf α → Leanify.Types.JFFBCTriOf α | Interchange the first and third arguments (Mathlib projection `CategoryTheory.Functor.flip₁₃`) |
+| last transposition of $a$ | Leanify.Types.JFFBCTriOf α → Leanify.Types.JFFBCTriOf α | Interchange the second and third arguments (Mathlib projection `CategoryTheory.Functor.flip₂₃`) |
+| associator component of $a$ | Leanify.Types.JFFWHChainOf α → Leanify.Types.ArrowsOf α | The component from the left bracketing to the right (Mathlib `CategoryTheory.Functor.associator`) |
+| left whiskering value of $a$ | Leanify.Types.JFFWHChainOf α → α | Evaluate the precomposition by the first two functors (Mathlib `CategoryTheory.Functor.whiskeringLeft`) |
+| right whiskering value of $a$ | Leanify.Types.JFFWHChainOf α → α | Evaluate the postcomposition by the last two functors (Mathlib `CategoryTheory.Functor.whiskeringRight`) |
+| evaluation of $a$ | Leanify.Types.JFFWHChainOf α → α | Apply evaluation at the chosen object to the composite (Mathlib `CategoryTheory.evaluation`) |
+| uncurried evaluation of $a$ | Leanify.Types.JFFWHChainOf α → α | Evaluate the pair of the object and composite (Mathlib `CategoryTheory.evaluationUncurried`) |
+| diagonal restriction value of $a$ | Leanify.Types.JFFWHRestrictionOf α → α | Evaluate the precomposed bifunctor on the diagonal (Mathlib projection `CategoryTheory.Functor.whiskeringLeft₂`) |
+| pointwise restriction value of $a$ | Leanify.Types.JFFWHRestrictionOf α → α | Evaluate the pointwise composite (Mathlib projection `CategoryTheory.Functor.whiskeringRight₂`) |
+| lax unit comparison of $a$ | Leanify.Types.JFTStCoreOf α β → Leanify.Types.ArrowsOf β | The forward arrow of the unit isomorphism (Mathlib projection `CategoryTheory.Functor.LaxMonoidal.ε`) |
+| oplax unit comparison of $a$ | Leanify.Types.JFTStCoreOf α β → Leanify.Types.ArrowsOf β | The inverse arrow of the unit isomorphism (Mathlib projection `CategoryTheory.Functor.OplaxMonoidal.η`) |
+| lax tensor comparison of $a$ at $b$ and $c$ | Leanify.Types.JFTStCoreOf α β → α → α → Leanify.Types.ArrowsOf β | The forward arrow of the tensor isomorphism (Mathlib projection `CategoryTheory.Functor.LaxMonoidal.μ`) |
+| oplax tensor comparison of $a$ at $b$ and $c$ | Leanify.Types.JFTStCoreOf α β → α → α → Leanify.Types.ArrowsOf β | The inverse arrow of the tensor isomorphism (Mathlib projection `CategoryTheory.Functor.OplaxMonoidal.δ`) |
+| base change object of $a$ | Leanify.Types.JFSLPCospanOf α → α | The source of the base change arrow (Mathlib `CategoryTheory.ChosenPullbacksAlong.pullback`) |
+| chosen cone vertex of $a$ | Leanify.Types.JFSLPCospanOf α → α | The vertex of the cone constructed from the adjunction (Mathlib `CategoryTheory.ChosenPullbacksAlong.pullbackCone`) |
+| first slice projection of $a$ | Leanify.Types.JFSLPCospanOf α → Leanify.Types.ArrowsOf α | The underlying arrow of the first slice projection (Mathlib `CategoryTheory.ChosenPullbacksAlong.fst'`) |
+| slice counit component of $a$ | Leanify.Types.JFSLPCospanOf α → Leanify.Types.ArrowsOf α | The underlying arrow of the slice counit component (Mathlib `CategoryTheory.ChosenPullbacksAlong.mapPullbackAdj`) |
+| second slice projection of $a$ | Leanify.Types.JFSLPCospanOf α → Leanify.Types.ArrowsOf α | The underlying arrow of the second slice projection (Mathlib `CategoryTheory.ChosenPullbacksAlong.snd'`) |
+| base change arrow of $a$ | Leanify.Types.JFSLPCospanOf α → Leanify.Types.ArrowsOf α | The underlying arrow of the base change arrow (Mathlib `CategoryTheory.ChosenPullbacksAlong.pullback`) |
+| slice pullback comparison of $a$ | Leanify.Types.JFSLPCospanOf α → Leanify.Types.ArrowsOf α | The underlying arrow of the slice pullback comparison (Mathlib `CategoryTheory.ChosenPullbacksAlong.pullbackIsoOverPullback`) |
+| fixing subgroup of $a$ | Leanify.Types.ChoiceOfIntermediateField β α → Leanify.Types.ExtensionAutomorphismSubgroup β α | the automorphisms fixing every element of this intermediate field |
+| fixed field of $a$ | Leanify.Types.ExtensionAutomorphismSubgroup β α → Leanify.Types.ChoiceOfIntermediateField β α | the elements fixed by all automorphisms in this subgroup |
+| normal closure of $a$ | Leanify.Types.ChoiceOfIntermediateField β α → Leanify.Types.ChoiceOfIntermediateField β α | in a finite Galois extension the intermediate field generated by the images of all base field embeddings |
+| right multiplier of $a$ | Leanify.Types.LeftRegularActionEnd α → α | the unique element giving the endomorphism by right translation |
+| right multiplicative translation by $a$ | α → Leanify.Types.LeftRegularActionEnd α | the map multiplying by this element on the right |
+| left multiplier of $a$ | Leanify.Types.RightRegularActionEnd α → α | the unique element giving the endomorphism by left translation |
+| left multiplicative translation by $a$ | α → Leanify.Types.RightRegularActionEnd α | the map multiplying by this element on the left |
+| right summand of $a$ | Leanify.Types.LeftAddRegularActionEnd α → α | the unique element giving the endomorphism by right translation |
+| right additive translation by $a$ | α → Leanify.Types.LeftAddRegularActionEnd α | the map adding this element on the right |
+| left summand of $a$ | Leanify.Types.RightAddRegularActionEnd α → α | the unique element giving the endomorphism by left translation |
+| left additive translation by $a$ | α → Leanify.Types.RightAddRegularActionEnd α | the map adding this element on the left |
+| underlying equivariant endomorphism of $a$ | Leanify.Types.EquivariantMonoidAutomorphism β α → Leanify.Types.MulDistribMulActionEndData β α | the endomorphism obtained by forgetting bijectivity |
+| inverse endomorphism of $a$ | Leanify.Types.EquivariantMonoidAutomorphism β α → Leanify.Types.MulDistribMulActionEndData β α | the inverse equivariant endomorphism |
+| equivariant composite of $a$ and $b$ | Leanify.Types.MulDistribMulActionEndData β α → Leanify.Types.MulDistribMulActionEndData β α → Leanify.Types.MulDistribMulActionEndData β α | the equivariant endomorphism applying the second map first |
+| underlying monoid function of $a$ | Leanify.Types.MulDistribMulActionEndData β α → α → α | the function on the ambient carrier |
+| underlying equivariant endomorphism of $a$ | Leanify.Types.EquivariantRingAutomorphism β α → Leanify.Types.MulSemiringActionEndData β α | the endomorphism obtained by forgetting bijectivity |
+| inverse endomorphism of $a$ | Leanify.Types.EquivariantRingAutomorphism β α → Leanify.Types.MulSemiringActionEndData β α | the inverse equivariant endomorphism |
+| equivariant composite of $a$ and $b$ | Leanify.Types.MulSemiringActionEndData β α → Leanify.Types.MulSemiringActionEndData β α → Leanify.Types.MulSemiringActionEndData β α | the equivariant endomorphism applying the second map first |
+| underlying ring function of $a$ | Leanify.Types.MulSemiringActionEndData β α → α → α | the function on the ambient carrier |
+| underlying equivariant endomorphism of $a$ | Leanify.Types.EquivariantModuleAutomorphism β α → Leanify.Types.ChosenAdditiveEquivariantEnd β α | the endomorphism obtained by forgetting bijectivity |
+| inverse endomorphism of $a$ | Leanify.Types.EquivariantModuleAutomorphism β α → Leanify.Types.ChosenAdditiveEquivariantEnd β α | the inverse equivariant endomorphism |
+| equivariant composite of $a$ and $b$ | Leanify.Types.ChosenAdditiveEquivariantEnd β α → Leanify.Types.ChosenAdditiveEquivariantEnd β α → Leanify.Types.ChosenAdditiveEquivariantEnd β α | the equivariant endomorphism applying the second map first |
+| underlying additive function of $a$ | Leanify.Types.ChosenAdditiveEquivariantEnd β α → α → α | the function on the ambient carrier |
+| equivariant pairing of $a$ and $b$ | Leanify.Types.MulEquivariantSelf β α → Leanify.Types.MulEquivariantSelf β α → Leanify.Types.MulEquivariantIntoSquare β α | the ordered pair of the values of the two maps at one input |
+| equivariant product of $a$ and $b$ | Leanify.Types.MulEquivariantSelf β α → Leanify.Types.MulEquivariantSelf β α → Leanify.Types.MulEquivariantSquareEnd β α | the map on pairs applying one map to each coordinate |
+| first component of $a$ | Leanify.Types.MulEquivariantIntoSquare β α → Leanify.Types.MulEquivariantSelf β α | composition with the first projection |
+| second component of $a$ | Leanify.Types.MulEquivariantIntoSquare β α → Leanify.Types.MulEquivariantSelf β α | composition with the second projection |
+| equivariant pairing of $a$ and $b$ | Leanify.Types.AddEquivariantSelf β α → Leanify.Types.AddEquivariantSelf β α → Leanify.Types.AddEquivariantIntoSquare β α | the ordered pair of the values of the two maps at one input |
+| equivariant product of $a$ and $b$ | Leanify.Types.AddEquivariantSelf β α → Leanify.Types.AddEquivariantSelf β α → Leanify.Types.AddEquivariantSquareEnd β α | the map on pairs applying one map to each coordinate |
+| first component of $a$ | Leanify.Types.AddEquivariantIntoSquare β α → Leanify.Types.AddEquivariantSelf β α | composition with the first projection |
+| second component of $a$ | Leanify.Types.AddEquivariantIntoSquare β α → Leanify.Types.AddEquivariantSelf β α | composition with the second projection |
+| power basis generator of $a$ | Leanify.Types.MonicPolynomialResidue α → Leanify.Types.QAAdjoinOf α | the distinguished generator of the power basis in this quotient |
+| distinguished root of $a$ | Leanify.Types.MonicPolynomialResidue α → Leanify.Types.QAAdjoinOf α | the residue of the indeterminate in the canonical presentation by adjoining a root |
+| reduced representative of $a$ | Leanify.Types.MonicResidueClass α → Polynomial α | the unique polynomial representative of degree below the degree of the monic modulus |
+| class of $a$ in $b$ | Polynomial α → Leanify.Types.MonicPolynomialResidue α → Leanify.Types.MonicResidueClass α | the image of a polynomial under the quotient map |
+| power basis generator of $a$ | Leanify.Types.NonzeroPolynomialResidue α → Leanify.Types.QAAdjoinOf α | the distinguished generator of the power basis in this quotient |
+| distinguished root of $a$ | Leanify.Types.NonzeroPolynomialResidue α → Leanify.Types.QAAdjoinOf α | the residue of the indeterminate in the canonical presentation by adjoining a root |
+| action kernel of $a$ | Leanify.Types.LieRepresentationObject β α → α → Prop | the elements of the Lie algebra acting as zero on the whole module |
+| action of $a$ on $b$ | α → Leanify.Types.LieRepresentationVector β α → Leanify.Types.LieRepresentationVector β α | the action of the given element of the Lie algebra on the vector |
+| pure tensor of $a$ and $b$ | α → Leanify.Types.LieRepresentationVector β α → Leanify.Types.LieRepresentationTensor β α | the elementary tensor formed from this Lie algebra element and module vector |
+| contraction of $a$ | Leanify.Types.LieRepresentationTensor β α → Leanify.Types.LieRepresentationVector β α | the linear extension of the action to the tensor product |
+| largest trivial submodule of $a$ | Leanify.Types.LieRepresentationObject β α → Leanify.Types.LieRepresentationPart β α | the submodule of vectors annihilated by all elements of the Lie algebra |
+| sum of nilpotent submodules of $a$ | Leanify.Types.LieRepresentationObject β α → Leanify.Types.LieRepresentationPart β α | the supremum of all submodules on which the Lie algebra acts nilpotently |
+| commutator submodule of $a$ | Leanify.Types.LieRepresentationObject β α → Leanify.Types.LieRepresentationPart β α | the submodule generated by the action of all Lie algebra elements on all vectors |
+| type d pullback of $a$ | Leanify.Types.EvenBlockMatrix α → Leanify.Types.EvenBlockMatrix α | the congruence by the standard type D matrix with block rows I, minus I and I, I |
+| type b pullback of $a$ | Leanify.Types.OddBlockMatrix α → Leanify.Types.OddBlockMatrix α | the congruence by the standard type B matrix with block rows I, minus I and I, I extended by the identity on the first coordinate |
+| binomial law of $a$ | Leanify.Types.JBBinomialParametersOf → Leanify.Types.JBNatLawMeasureOf | the law of the number of successes in the specified number of independent trials |
+| geometric law of $a$ | Leanify.Types.JBSuccessProbabilityOf → Leanify.Types.JBNatLawMeasureOf | the law of the number of failures before the first success in independent trials |
+| poisson law of $a$ | Leanify.Types.JBPoissonRateOf → Leanify.Types.JBNatLawMeasureOf | the Poisson distribution at this rate |
+| beta law of $a$ | Leanify.Types.JBPositiveParametersOf → Leanify.Types.JBRealLawMeasureOf | the beta distribution with the two indicated shape parameters |
+| gamma law of $a$ | Leanify.Types.JBPositiveParametersOf → Leanify.Types.JBRealLawMeasureOf | the gamma distribution in shape and rate order |
+| pareto law of $a$ | Leanify.Types.JBPositiveParametersOf → Leanify.Types.JBRealLawMeasureOf | the Pareto distribution in scale and shape order |
+| cauchy law of $a$ | Leanify.Types.JBCauchyParametersOf → Leanify.Types.JBRealLawMeasureOf | the Cauchy distribution in location and scale order |
+| bernoulli law of $a$ | Leanify.Types.JBBernoulliParametersOf α → MeasureTheory.Measure α | the weighted sum of the two Dirac measures, using the given probability for the first |
+| kernel composite of $a$ | Leanify.Types.JBMarkovChainPairOf → Leanify.Types.JBKernelArrowOf | first apply the first kernel and then the second |
+| conditional product of $a$ | Leanify.Types.JBMarkovConditionalOf → Leanify.Types.JBJointKernelOf | sample the first output and then the second conditioned on that output and the original input |
+| independent kernel product of $a$ | Leanify.Types.JBMarkovCommonOf → Leanify.Types.JBJointKernelOf | the pointwise product of the two output measures at the common input |
+| parallel kernel product of $a$ | Leanify.Types.JBMarkovParallelOf → Leanify.Types.JBJointKernelOf | apply the two kernels independently to the respective components of a pair of inputs |
+| first marginal kernel of $a$ | Leanify.Types.JBJointKernelOf → Leanify.Types.JBKernelArrowOf | the image kernel under the first projection |
+| second marginal kernel of $a$ | Leanify.Types.JBJointKernelOf → Leanify.Types.JBKernelArrowOf | the image kernel under the second projection |
+| initial kernel of $a$ | Leanify.Types.JBMarkovConditionalOf → Leanify.Types.JBKernelArrowOf | the kernel of the first output |
+| second factor kernel of $a$ | Leanify.Types.JBMarkovCommonOf → Leanify.Types.JBKernelArrowOf | the second kernel on the common source |
+| discard kernel of $a$ | Leanify.Types.JBKernelArrowOf → Leanify.Types.JBKernelArrowOf | the deterministic kernel from the same source to the one-point space |
+| input reversal of $a$ | Leanify.Types.JBKernelSectionOf → Leanify.Types.JBKernelSectionOf | swap the input factors and the two selected points |
+| left kernel section of $a$ | Leanify.Types.JBKernelSectionOf → Leanify.Types.JBKernelArrowOf | fix the right input at its selected point |
+| right kernel section of $a$ | Leanify.Types.JBKernelSectionOf → Leanify.Types.JBKernelArrowOf | fix the left input at its selected point |
+| output reversal of $a$ | Leanify.Types.JBJointKernelOf → Leanify.Types.JBJointKernelOf | interchange the two output factors |
+| left input extension of $a$ | Leanify.Types.JBAugmentedKernelOf → Leanify.Types.JBKernelArrowOf | add the auxiliary space on the left and ignore that input |
+| right input extension of $a$ | Leanify.Types.JBAugmentedKernelOf → Leanify.Types.JBKernelArrowOf | add the auxiliary space on the right and ignore that input |
+| forward image of $a$ | Leanify.Types.JBKernelRelabelOf → Leanify.Types.JBKernelArrowOf | the image of the kernel under the measurable equivalence |
+| inverse pullback of $a$ | Leanify.Types.JBKernelRelabelOf → Leanify.Types.JBKernelArrowOf | pull each output measure back along the inverse measurable embedding |
+| dirac lift of $a$ | Leanify.Types.JBSpaceMeasureOf → Leanify.Types.JBNestedMeasureOf | the point mass on the space of measures at this measure |
+| mixture measure of $a$ | Leanify.Types.JBNestedMeasureOf → Leanify.Types.JBSpaceMeasureOf | integrate the value of each measurable set against the outer measure |
+| first marginal measure of $a$ | Leanify.Types.JBBivariateLawOf → Leanify.Types.JBSpaceMeasureOf | the image measure under the first projection |
+| second marginal measure of $a$ | Leanify.Types.JBBivariateLawOf → Leanify.Types.JBSpaceMeasureOf | the image measure under the second projection |
+| input distribution of $a$ | Leanify.Types.JBMeasureAndKernelOf → Leanify.Types.JBSpaceMeasureOf | the probability measure in the pair |
+| joint distribution of $a$ | Leanify.Types.JBMeasureAndKernelOf → Leanify.Types.JBBivariateLawOf | the measure obtained by sampling an input and then the output of the kernel |
+| product distribution of $a$ | Leanify.Types.JBProbabilityFamilyOf → Leanify.Types.JBSpaceMeasureOf | the finite product measure with these marginals |
+| enumerated product distribution of $a$ | Leanify.Types.JBProbabilityFamilyOf → Leanify.Types.JBSpaceMeasureOf | the measure transferred from the iterated product in the order of the enumeration |
+| bernoulli subset law of $a$ | Leanify.Types.JBSubsetParametersOf → Leanify.Types.JBSpaceMeasureOf | the law of the subset obtained by independent inclusion with the specified probability on the given subset and exclusion elsewhere |
+| multivariate gaussian law of $a$ | Leanify.Types.JBGaussianParametersOf → Leanify.Types.JBSpaceMeasureOf | the Gaussian probability with the specified mean and positive semidefinite covariance |
+| ordinary schwartz derivative of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBRealSchwartzOf | the derivative in the real coordinate as a Schwartz function |
+| schwartz differential of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBDualSchwartzOf | the Fréchet derivative as a dual-valued Schwartz function |
+| unit evaluation of $a$ | Leanify.Types.JBDualSchwartzOf → Leanify.Types.JBRealSchwartzOf | evaluate each continuous linear functional at one |
+| schwartz integral of $a$ | Leanify.Types.JBRealSchwartzOf → ℝ | the Lebesgue integral, finite by rapid decay |
+| pointwise negative of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBRealSchwartzOf | postcomposition by negation on the values |
+| reflection of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBRealSchwartzOf | precomposition by negation on the real line |
+| unit right translate of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBRealSchwartzOf | precomposition by subtraction of one |
+| unit left translate of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBRealSchwartzOf | precomposition by addition of one |
+| bounded continuous representative of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBBoundedRealLineOf | the same function viewed as a bounded continuous function |
+| bounded inclusion image of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBBoundedRealLineOf | the image under the continuous linear inclusion into the bounded continuous functions |
+| representative vanishing at infinity of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBVanishingRealLineOf | the same function viewed in the space of continuous functions vanishing at infinity |
+| vanishing inclusion image of $a$ | Leanify.Types.JBRealSchwartzOf → Leanify.Types.JBVanishingRealLineOf | the image under the continuous linear inclusion into the functions vanishing at infinity |
+| schwartz fourier transform of $a$ | Leanify.Types.JBComplexSchwartzOf → Leanify.Types.JBComplexSchwartzOf | Fourier transform on the line with exponent minus two pi times the imaginary unit times the product of the arguments |
+| inverse schwartz fourier transform of $a$ | Leanify.Types.JBComplexSchwartzOf → Leanify.Types.JBComplexSchwartzOf | the inverse transform with the opposite sign in the exponent |
+| fourier multiplier output of $a$ | Leanify.Types.JBSchwartzFactorsOf → Leanify.Types.JBComplexSchwartzOf | multiply the Fourier transform of the second function by the first function and transform back |
+| weighted fourier transform of $a$ | Leanify.Types.JBSchwartzFactorsOf → Leanify.Types.JBComplexSchwartzOf | the first function times the Fourier transform of the second |
+| pointwise product of $a$ | Leanify.Types.JBSchwartzFactorsOf → Leanify.Types.JBComplexSchwartzOf | the pairing given by pointwise complex multiplication |
+| multiplication operator output of $a$ | Leanify.Types.JBSchwartzFactorsOf → Leanify.Types.JBComplexSchwartzOf | apply multiplication by the first function to the second function |
+| fourier conjugate of $a$ | Leanify.Types.JBSchwartzEndOf → Leanify.Types.JBSchwartzEndOf | compose on the left with Fourier transform and on the right with its inverse |
+| continuous fourier conjugate of $a$ | Leanify.Types.JBSchwartzContinuousEndOf → Leanify.Types.JBSchwartzContinuousEndOf | conjugation by the continuous Fourier transform on Schwartz space |
+| underlying linear operator of $a$ | Leanify.Types.JBSchwartzContinuousEndOf → Leanify.Types.JBSchwartzEndOf | forget the continuity of this endomorphism |
+| schwartz extension of $a$ | Leanify.Types.JBRealLineTestOf → Leanify.Types.JBComplexSchwartzOf | the test function viewed as a Schwartz function |
+| regular tempered distribution of $a$ | Leanify.Types.JBComplexSchwartzOf → Leanify.Types.JBRealLineDistributionOf | the functional integrating the product against Lebesgue measure without complex conjugation |
+| classical schwartz derivative of $a$ | Leanify.Types.JBComplexSchwartzOf → Leanify.Types.JBComplexSchwartzOf | the ordinary derivative of a complex Schwartz function of one real variable |
+| tempered derivative of $a$ | Leanify.Types.JBRealLineDistributionOf → Leanify.Types.JBRealLineDistributionOf | the distribution acting by the negative of differentiation on test functions |
+| delta distribution of $a$ | ℝ → Leanify.Types.JBRealLineDistributionOf | evaluation of a Schwartz function at the given point |
+| distribution of the point mass of $a$ | ℝ → Leanify.Types.JBRealLineDistributionOf | the functional integrating a Schwartz function against the indicated Dirac measure |
+| schwartz convolution of $a$ | Leanify.Types.JBSchwartzFactorsOf → Leanify.Types.JBComplexSchwartzOf | convolution with respect to Lebesgue measure using complex multiplication |
+| pair of fourier transforms of $a$ | Leanify.Types.JBSchwartzFactorsOf → Leanify.Types.JBSchwartzFactorsOf | the two Fourier transforms taken in the given order |
+| plancherel transform of $a$ | Leanify.Types.JBRealLineLTwoOf → Leanify.Types.JBRealLineLTwoOf | the isometric extension of Fourier transform to square integrable equivalence classes |
+| inverse plancherel transform of $a$ | Leanify.Types.JBRealLineLTwoOf → Leanify.Types.JBRealLineLTwoOf | the inverse of the Fourier isometry on square integrable equivalence classes |
+| extracted basis of $a$ | Leanify.Types.JBSpanningSetOf α → Leanify.Types.JBBasisSpaceOf α | a basis chosen from the spanning set |
+| extended basis of $a$ | Leanify.Types.JBIndependentSetOf α → Leanify.Types.JBBasisSpaceOf α | a basis chosen to contain the independent set |
+| intermediate basis of $a$ | Leanify.Types.JBBasisSandwichOf α → Leanify.Types.JBBasisSpaceOf α | a basis extending the independent set inside the spanning set |
+| chosen ambient basis of $a$ | Leanify.Types.JBBasisSpaceOf α → Leanify.Types.JBBasisSpaceOf α | the basis chosen using the ambient space alone |
+| finite basis of $a$ | Leanify.Types.JBFiniteSpaceOf α → Leanify.Types.JBOrderedBasisSpaceOf α | the chosen basis indexed by the first natural numbers up to the dimension |
+| dimension-indexed basis of $a$ | Leanify.Types.JBRankedSpaceOf α → Leanify.Types.JBOrderedBasisSpaceOf α | the chosen basis reindexed by the specified dimension |
+| singleton basis of $a$ | Leanify.Types.JBLineSpaceOf α → Leanify.Types.JBBasisSpaceOf α | the basis chosen on a one-dimensional space with a singleton index type |
+| complete flag of $a$ | Leanify.Types.JBOrderedBasisSpaceOf α → Leanify.Types.JBBasisFlagOf α | the chain of spans of all initial segments of the ordered basis |
+| product basis of $a$ | Leanify.Types.JBBasisPairOf α → Leanify.Types.JBBasisSpaceOf α | the direct product basis indexed by the disjoint sum of the two index sets |
+| tensor product basis of $a$ | Leanify.Types.JBBasisPairOf α → Leanify.Types.JBBasisSpaceOf α | the simple tensors of the basis elements indexed by pairs |
+| symmetric algebra basis of $a$ | Leanify.Types.JBBasisSpaceOf α → Leanify.Types.JBBasisSpaceOf α | monomials indexed by finitely supported natural exponents on the index set |
+| tensor algebra basis of $a$ | Leanify.Types.JBBasisSpaceOf α → Leanify.Types.JBBasisSpaceOf α | ordered tensor monomials indexed by words in the indices |
+| free word basis of $a$ | Leanify.Types.JBBasisSpaceOf α → Leanify.Types.JBBasisSpaceOf α | the word basis of the free algebra on the basis index set |
+| finite support coordinate basis of $a$ | Leanify.Types.JBBasisSpaceOf α → Leanify.Types.JBBasisSpaceOf α | the unit coordinate functions in the space of finitely supported scalar functions on the basis index set |
+| matrix entry basis of $a$ | Leanify.Types.JBMatrixShapeOf α → Leanify.Types.JBBasisSpaceOf α | place one basis vector at a specified entry, leaving all other entries zero |
+| exterior algebra basis of $a$ | Leanify.Types.JBOrderedBasisSpaceOf α → Leanify.Types.JBBasisSpaceOf α | the exterior monomials in increasing order indexed by finite subsets |
+| exterior power basis of $a$ | Leanify.Types.JBExteriorDegreeOf α → Leanify.Types.JBBasisSpaceOf α | the increasing exterior monomials of the specified degree |
+| scalar coordinate basis of $a$ | Leanify.Types.JBOrderedBasisSpaceOf α → Leanify.Types.JBBasisSpaceOf α | the unit coordinate functions on the finite index set |
+| orthonormal basis induced by $a$ | Leanify.Types.JBOrthoSpanOf α → Leanify.Types.JBOrderedOrthoOf α | the ordered basis given by the spanning list |
+| orthonormal basis induced by $a$ | Leanify.Types.JBOrthoTotalOf α → Leanify.Types.JBOrderedOrthoOf α | the ordered basis given by the total list |
+| hilbert basis induced by $a$ | Leanify.Types.JBOrthoDenseOf α → Leanify.Types.JBGeneralHilbertOf α | the Hilbert basis supplied by the dense span criterion |
+| hilbert basis induced by $a$ | Leanify.Types.JBOrthoCompleteOf α → Leanify.Types.JBGeneralHilbertOf α | the Hilbert basis supplied by the orthogonal complement criterion |
+| hilbert basis version of $a$ | Leanify.Types.JBOrderedOrthoOf α → Leanify.Types.JBOrderedHilbertOf α | the same ordered basis in the Hilbert basis representation |
+| orthonormal basis version of $a$ | Leanify.Types.JBOrderedHilbertOf α → Leanify.Types.JBOrderedOrthoOf α | the same finite Hilbert basis as an ordered orthonormal basis |
+| ordinary pair of $a$ | Leanify.Types.ConstantIndexSource → Leanify.Types.ConstantIndexTarget | a point of the product of the index and value sets (Mathlib `Equiv.sigmaEquivProd`) |
+| constant family pair of $a$ | Leanify.Types.ConstantIndexTarget → Leanify.Types.ConstantIndexSource | a tagged element of a constant family of sets (Mathlib `Equiv.sigmaEquivProd`) |
+| successive indexing of $a$ | Leanify.Types.NestedIndexSource → Leanify.Types.NestedIndexTarget | a pair of an index and an indexed entry in the corresponding fibre (Mathlib `Equiv.sigmaAssoc`) |
+| joint indexing of $a$ | Leanify.Types.NestedIndexTarget → Leanify.Types.NestedIndexSource | a value indexed by a dependent pair (Mathlib `Equiv.sigmaAssoc`) |
+| separate indexing of $a$ | Leanify.Types.IndependentIndexSource → Leanify.Types.IndependentIndexTarget | a tagged row with a tagged column entry (Mathlib `Equiv.sigmaAssocProd`) |
+| product indexing of $a$ | Leanify.Types.IndependentIndexTarget → Leanify.Types.IndependentIndexSource | a value indexed by an ordered pair (Mathlib `Equiv.sigmaAssocProd`) |
+| distributed pair of $a$ | Leanify.Types.DistributeIndexSource → Leanify.Types.DistributeIndexTarget | a tagged pair with the parameter inside the fibre (Mathlib `Equiv.sigmaProdDistrib`) |
+| extracted pair of $a$ | Leanify.Types.DistributeIndexTarget → Leanify.Types.DistributeIndexSource | a tagged entry together with an extra parameter (Mathlib `Equiv.sigmaProdDistrib`) |
+| fibre element of $a$ | Leanify.Types.FixedIndexSource → Leanify.Types.FixedIndexTarget | an element of the fibre over that point (Mathlib `Equiv.sigmaSubtype`) |
+| indexed representative of $a$ | Leanify.Types.FixedIndexTarget → Leanify.Types.FixedIndexSource | an entry whose index is the specified point (Mathlib `Equiv.sigmaSubtype`) |
+| cell value of $a$ | Leanify.Types.FixedIndicesSource → Leanify.Types.FixedIndicesTarget | an element of the corresponding cell (Mathlib `Equiv.sigmaSigmaSubtypeEq`) |
+| coordinate representative of $a$ | Leanify.Types.FixedIndicesTarget → Leanify.Types.FixedIndicesSource | a doubly indexed entry at the specified coordinates (Mathlib `Equiv.sigmaSigmaSubtypeEq`) |
+| restricted family element of $a$ | Leanify.Types.RestrictedIndexSource → Leanify.Types.RestrictedIndexTarget | an entry of the family restricted to the admissible indices (Mathlib `Equiv.subtypeSigmaEquiv`) |
+| ambient family element of $a$ | Leanify.Types.RestrictedIndexTarget → Leanify.Types.RestrictedIndexSource | a family entry whose index satisfies a predicate (Mathlib `Equiv.subtypeSigmaEquiv`) |
+| original indexed value of $a$ | Leanify.Types.PullIndexSource → Leanify.Types.PullIndexTarget | a point of the family over the original index set (Mathlib `Equiv.sigmaCongrLeft`) |
+| pulled back value of $a$ | Leanify.Types.PullIndexTarget → Leanify.Types.PullIndexSource | a point of a family pulled back along a bijection (Mathlib `Equiv.sigmaCongrLeft`) |
+| relabelled value of $a$ | Leanify.Types.PushIndexSource → Leanify.Types.PushIndexTarget | an element labelled by the corresponding target index (Mathlib `Equiv.sigmaCongrLeft'`) |
+| source indexed value of $a$ | Leanify.Types.PushIndexTarget → Leanify.Types.PushIndexSource | a tagged element of a family equipped with a change of indices (Mathlib `Equiv.sigmaCongrLeft'`) |
+| product coordinate of $a$ | Leanify.Types.TrivializeIndexSource → Leanify.Types.TrivializeIndexTarget | an index paired with the image of the entry in the model fibre (Mathlib `Equiv.sigmaEquivProdOfEquiv`) |
+| trivialized entry of $a$ | Leanify.Types.TrivializeIndexTarget → Leanify.Types.TrivializeIndexSource | an entry of a family with a chosen bijection from each fibre to a fixed set (Mathlib `Equiv.sigmaEquivProdOfEquiv`) |
+| untagged preimage of $a$ | Leanify.Types.TaggedInverseSource → Leanify.Types.TaggedInverseTarget | a point in the domain of the same map (Mathlib `Equiv.sigmaPreimageEquiv`) |
+| preimage representative of $a$ | Leanify.Types.TaggedInverseTarget → Leanify.Types.TaggedInverseSource | a point tagged by the singleton whose inverse image contains it (Mathlib `Equiv.sigmaPreimageEquiv`) |
+| domain representative of $a$ | Leanify.Types.TaggedRangeSource → Leanify.Types.TaggedRangeTarget | a point of a map whose image satisfies the given condition (Mathlib `Equiv.sigmaSubtypeFiberEquiv`) |
+| range fibre entry of $a$ | Leanify.Types.TaggedRangeTarget → Leanify.Types.TaggedRangeSource | a point in a fibre indexed by an admissible value (Mathlib `Equiv.sigmaSubtypeFiberEquiv`) |
+| admissible preimage of $a$ | Leanify.Types.TaggedConditionSource → Leanify.Types.TaggedConditionTarget | a domain point satisfying the corresponding pullback condition (Mathlib `Equiv.sigmaSubtypeFiberEquivSubtype`) |
+| labelled preimage of $a$ | Leanify.Types.TaggedConditionTarget → Leanify.Types.TaggedConditionSource | a point of a fibre with a label satisfying the target predicate (Mathlib `Equiv.sigmaSubtypeFiberEquivSubtype`) |
+| section representative of $a$ | Leanify.Types.RelationSliceSource → Leanify.Types.RelationSliceTarget | a first coordinate and a point of its section (Mathlib `Equiv.subtypeProdEquivSigmaSubtype`) |
+| related pair of $a$ | Leanify.Types.RelationSliceTarget → Leanify.Types.RelationSliceSource | a pair satisfying a given binary relation (Mathlib `Equiv.subtypeProdEquivSigmaSubtype`) |
+| vertical section representative of $a$ | Leanify.Types.SetSliceSource → Leanify.Types.SetSliceTarget | a point labelled by its vertical section (Mathlib `Equiv.setProdEquivSigma`) |
+| product subset representative of $a$ | Leanify.Types.SetSliceTarget → Leanify.Types.SetSliceSource | a point of a specified subset of a product of two sets (Mathlib `Equiv.setProdEquivSigma`) |
+| separately constrained point of $a$ | Leanify.Types.JointSliceSource → Leanify.Types.JointSliceTarget | an admissible index paired with a point of the restricted fibre (Mathlib `Equiv.subtypeSigmaEquivSigma`) |
+| jointly constrained point of $a$ | Leanify.Types.JointSliceTarget → Leanify.Types.JointSliceSource | a family entry satisfying both an index condition and a fibre condition (Mathlib `Equiv.subtypeSigmaEquivSigma`) |
+| base representative of $a$ | Leanify.Types.SingletonTagSource → Leanify.Types.SingletonTagTarget | the base point without its label (Mathlib `Equiv.sigmaPUnit`) |
+| unit extension of $a$ | Leanify.Types.SingletonTagTarget → Leanify.Types.SingletonTagSource | a base point carrying a redundant unit label (Mathlib `Equiv.sigmaPUnit`) |
+| sole value of $a$ | Leanify.Types.SingletonBaseSource → Leanify.Types.SingletonBaseTarget | an element of the only fibre (Mathlib `Equiv.uniqueSigma`) |
+| singleton indexed value of $a$ | Leanify.Types.SingletonBaseTarget → Leanify.Types.SingletonBaseSource | an element of a family indexed by a singleton (Mathlib `Equiv.uniqueSigma`) |
+| unlabelled point of $a$ | Leanify.Types.UniqueTagSource → Leanify.Types.UniqueTagTarget | a point admitting exactly one label (Mathlib `Equiv.sigmaUnique`) |
+| unique extension of $a$ | Leanify.Types.UniqueTagTarget → Leanify.Types.UniqueTagSource | a point with a label from a specified singleton fibre (Mathlib `Equiv.sigmaUnique`) |
+| replacement update of $a$ | Leanify.Types.PendingRecord → Leanify.Types.PendingRecord | replace the first value with the given key if present and retain the proposed record |
+| deletion update of $a$ | Leanify.Types.PendingRecord → Leanify.Types.PendingRecord | remove the first occurrence of the proposed key and retain the proposed record |
+| insertion update of $a$ | Leanify.Types.PendingRecord → Leanify.Types.PendingRecord | prepend the pair after deleting the first earlier occurrence of its key and retain the proposed record |
+| prefixed update of $a$ | Leanify.Types.PendingRecord → Leanify.Types.PendingRecord | prepend the pair without deleting any entries and retain the proposed record |
+| deduplicated update of $a$ | Leanify.Types.PendingRecord → Leanify.Types.PendingRecord | keep only the first entry for each key and retain the proposed record |
+| priority update of $a$ | Leanify.Types.PendingRecord → Leanify.Types.PendingRecord | merge the singleton update into the list with priority on the left and retain the proposed record |
+| key sequence of $a$ | Leanify.Types.PendingRecord → Leanify.Types.RecordedKeyList | the sequence of keys in the current record list |
+| matching value sequence of $a$ | Leanify.Types.PendingRecord → Leanify.Types.RecordedValues | all values with the proposed key in list order |
+| associated tuple of $a$ | Leanify.Types.TupleCodingSource → Leanify.Types.TupleCodingTarget | a tuple together with its length and set of allowable entries (Mathlib `List.equivSigmaTuple`) |
+| associated list of $a$ | Leanify.Types.TupleCodingTarget → Leanify.Types.TupleCodingSource | a finite list together with the set of allowable entries (Mathlib `List.equivSigmaTuple`) |
+| listed value of $a$ | Leanify.Types.DistinctListingSource → Leanify.Types.DistinctListingTarget | an element of that list (Mathlib `List.Nodup.getEquiv`) |
+| list position of $a$ | Leanify.Types.DistinctListingTarget → Leanify.Types.DistinctListingSource | a position in a list without repetition (Mathlib `List.Nodup.getEquiv`) |
+| enumerated value of $a$ | Leanify.Types.TotalListingSource → Leanify.Types.TotalListingTarget | a point of the enumerated set (Mathlib `List.Nodup.getEquivOfForallMemList`) |
+| enumeration index of $a$ | Leanify.Types.TotalListingTarget → Leanify.Types.TotalListingSource | a position in a complete list without repetition (Mathlib `List.Nodup.getEquivOfForallMemList`) |
+| corresponding point of $a$ | Leanify.Types.CountListingSource → Leanify.Types.CountListingTarget | the corresponding element of the listed set (Mathlib `List.getEquivOfForallCountEqOne`) |
+| corresponding position of $a$ | Leanify.Types.CountListingTarget → Leanify.Types.CountListingSource | a position in a list containing each possible element exactly once (Mathlib `List.getEquivOfForallCountEqOne`) |
+| multiplicity index of $a$ | Multiset α → Leanify.Types.KNMultiIndex α | the multi-index of multiplicities |
+| expanded multiset of $a$ | Leanify.Types.KNMultiIndex α → Multiset α | repeat each entry as many times as its multiplicity |
+| dependent count vector of $a$ | Multiset α → Leanify.Types.DependentMultiplicity α | the multiplicities as a dependent family |
+| reconstructed multiset of $a$ | Leanify.Types.DependentMultiplicity α → Multiset α | recover the multiset from a dependent family |
+| numbered occurrences of $a$ | Multiset α → Leanify.Types.IndexedOccurrenceSet α | label the copies of each element from zero to one less than its multiplicity |
+| occurrence count of $a$ | Leanify.Types.IndexedOccurrenceSet α → ℝ | the number of labelled occurrences |
+| total multiplicity of $a$ | Multiset α → ℝ | the size counting repetitions |
+| assembled vector of $a$ | Leanify.Types.SparseComponents → Leanify.Types.PositiveSparseVector | prepend the distinguished coordinate to the vector |
+| coordinate decomposition of $a$ | Leanify.Types.PositiveSparseVector → Leanify.Types.SparseComponents | split off the first coordinate and retain the remaining vector |
+| row decomposition of $a$ | Leanify.Types.SparseTableEntries → Leanify.Types.SparseTableRows | group the entries by the first coordinate |
+| flattened table of $a$ | Leanify.Types.SparseTableRows → Leanify.Types.SparseTableEntries | put each row back into the corresponding cells |
+| labelled support of $a$ | Leanify.Types.SparseTableEntries → Leanify.Types.SparseTableGraph | the nonzero cells labelled by their counts |
+| occupied cells of $a$ | Leanify.Types.SparseTableEntries → Leanify.Types.SparseTableCells | the set of cells carrying a positive count |
+| cell projection of $a$ | Leanify.Types.SparseTableGraph → Leanify.Types.SparseTableCells | forget the labels and keep the cells |
+| collected records of $a$ | Leanify.Types.MultisetFamily → Leanify.Types.RecordCollection | tag each fibre entry by its index with repetition according to the index multiplicity |
+| record count of $a$ | Leanify.Types.RecordCollection → ℝ | the number of records counting repetitions |
+| sum of fibre sizes of $a$ | Leanify.Types.MultisetFamily → ℝ | sum the fibre sizes over the multiset of indices |
+| key multiset of $a$ | Leanify.Types.RecordCollection → Leanify.Types.KeyBag | retain the key of each record |
+| key count of $a$ | Leanify.Types.KeyBag → ℝ | the number of keys counted with multiplicity |
+| multiset product of $a$ | Leanify.Types.MultisetFactors → Leanify.Types.ProductBag | form all pairs of occurrences of the two factors |
+| concatenated rows of $a$ | Leanify.Types.MultisetFactors → Leanify.Types.ProductBag | take the multiset sum over first coordinates of the corresponding rows |
+| pair count of $a$ | Leanify.Types.ProductBag → ℝ | count all ordered pairs with repetition |
+| product of factor sizes of $a$ | Leanify.Types.MultisetFactors → ℝ | multiply the two multiset cardinalities |
+| value table of $a$ | Leanify.Types.FullFiniteSectionSource → Leanify.Types.FullFiniteSectionTarget | the underlying function on the finite set (Mathlib `Condensed.locallyConstantIsoFinYoneda`) |
+| locally constant table of $a$ | Leanify.Types.FullFiniteSectionTarget → Leanify.Types.FullFiniteSectionSource | a locally constant map on a finite set with values in the sections over a point (Mathlib `Condensed.locallyConstantIsoFinYoneda`) |
+| pointwise table of $a$ | Leanify.Types.FullFiniteProductSource → Leanify.Types.FullFiniteProductTarget | a table of sections over the singleton indexed by the finite set (Mathlib `Condensed.isoFinYoneda`) |
+| assembled section of $a$ | Leanify.Types.FullFiniteProductTarget → Leanify.Types.FullFiniteProductSource | a section of a finite product preserving presheaf over a finite set (Mathlib `Condensed.isoFinYoneda`) |
+| value table of $a$ | Leanify.Types.LightFiniteSectionSource → Leanify.Types.LightFiniteSectionTarget | the underlying function on the finite set (Mathlib `LightCondensed.locallyConstantIsoFinYoneda`) |
+| locally constant table of $a$ | Leanify.Types.LightFiniteSectionTarget → Leanify.Types.LightFiniteSectionSource | a locally constant map on a finite set with values in the sections over a point (Mathlib `LightCondensed.locallyConstantIsoFinYoneda`) |
+| pointwise table of $a$ | Leanify.Types.LightFiniteProductSource → Leanify.Types.LightFiniteProductTarget | a table of sections over the singleton indexed by the finite set (Mathlib `LightCondensed.isoFinYoneda`) |
+| assembled section of $a$ | Leanify.Types.LightFiniteProductTarget → Leanify.Types.LightFiniteProductSource | a section of a finite product preserving presheaf over a finite set (Mathlib `LightCondensed.isoFinYoneda`) |
+| evaluation table of $a$ | Leanify.Types.FullFiniteEvalSource → Leanify.Types.FullFiniteEvalTarget | a function from the space to the sections over a singleton (Mathlib `Condensed.isoFinYonedaComponents`) |
+| recovered section of $a$ | Leanify.Types.FullFiniteEvalTarget → Leanify.Types.FullFiniteEvalSource | a section of a finite product preserving presheaf on a given finite space (Mathlib `Condensed.isoFinYonedaComponents`) |
+| transported extension section of $a$ | Leanify.Types.FullKanEvalSource → Leanify.Types.FullKanEvalTarget | the corresponding section of the other extension (Mathlib `Condensed.lanPresheafExt`) |
+| original extension section of $a$ | Leanify.Types.FullKanEvalTarget → Leanify.Types.FullKanEvalSource | a section of a left Kan extension with a chosen comparison on finite sets (Mathlib `Condensed.lanPresheafExt`) |
+| evaluation table of $a$ | Leanify.Types.LightFiniteEvalSource → Leanify.Types.LightFiniteEvalTarget | a function from the space to the sections over a singleton (Mathlib `LightCondensed.isoFinYonedaComponents`) |
+| recovered section of $a$ | Leanify.Types.LightFiniteEvalTarget → Leanify.Types.LightFiniteEvalSource | a section of a finite product preserving presheaf on a given finite space (Mathlib `LightCondensed.isoFinYonedaComponents`) |
+| transported extension section of $a$ | Leanify.Types.LightKanEvalSource → Leanify.Types.LightKanEvalTarget | the corresponding section of the other extension (Mathlib `LightCondensed.lanPresheafExt`) |
+| original extension section of $a$ | Leanify.Types.LightKanEvalTarget → Leanify.Types.LightKanEvalSource | a section of a left Kan extension with a chosen comparison on finite sets (Mathlib `LightCondensed.lanPresheafExt`) |
+| continuous extension of $a$ | Leanify.Types.FullPointAssignment → Leanify.Types.FullFiniteArrow | the morphism induced by the coproduct of the singleton spaces |
+| point assignment of $a$ | Leanify.Types.FullFiniteArrow → Leanify.Types.FullPointAssignment | evaluate the morphism on points |
+| continuous extension of $a$ | Leanify.Types.LightPointAssignment → Leanify.Types.LightFiniteArrow | the morphism induced by the coproduct of the singleton spaces |
+| point assignment of $a$ | Leanify.Types.LightFiniteArrow → Leanify.Types.LightPointAssignment | evaluate the morphism on points |
 
 | Notation | On | Meaning |
 | --- | --- | --- |
@@ -20225,6 +25321,1154 @@ maps `α → β`, between two such types (or from one into the numbers):
 | machine tape record | `Leanify.Types.MachineTapeRecord` |  |  |
 | last component element | `Leanify.Types.FinalComponentPoint` |  |  |
 | separated component element | `Leanify.Types.SeparatedComponentPoint` |  |  |
+| bundled binary product point | `Leanify.Types.JFLoSPairOf` |  |  |
+| bundled binary coproduct point | `Leanify.Types.JFLoSSumOf` |  |  |
+| bundled indexed product point | `Leanify.Types.JFLoSProductOf` |  |  |
+| bundled indexed coproduct point | `Leanify.Types.JFLoSCoproductOf` |  |  |
+| bundled set equalizer point | `Leanify.Types.JFLoSEqOf` |  |  |
+| bundled set coequalizer point | `Leanify.Types.JFLoSCoeqOf` |  |  |
+| bundled set pullback point | `Leanify.Types.JFLoSPullOf` |  |  |
+| bundled set image point | `Leanify.Types.JFLoSImageOf` |  |  |
+| bundled image factorization point | `Leanify.Types.JFLoSFactorOf` |  |  |
+| bundled bifunctor end element | `Leanify.Types.JFLoSEndOf` |  |  |
+| bundled bifunctor coend element | `Leanify.Types.JFLoSCoendOf` |  |  |
+| bundled wide pushout vertex | `Leanify.Types.JFCMdPushOf` |  |  |
+| bundled final model object | `Leanify.Types.JFCMdFinalOf` |  |  |
+| bundled filtered final model object | `Leanify.Types.JFCMdFilteredFinalOf` |  |  |
+| bundled initial model object | `Leanify.Types.JFCMdInitialOf` |  |  |
+| bundled cofiltered initial model object | `Leanify.Types.JFCMdCofilteredInitialOf` |  |  |
+| bundled object reduction point | `Leanify.Types.JFCMdObjOf` |  |  |
+| bundled morphism reduction point | `Leanify.Types.JFCMdHomOf` |  |  |
+| bundled chosen localization object | `Leanify.Types.JFCMdLocalOf` |  |  |
+| bundled concrete bundled function | `Leanify.Types.JFCMdConcreteOf` |  |  |
+| bundled sheaf cohomology class | `Leanify.Types.JFCoDSheafOf` |  |  |
+| bundled subpresheaf generator index | `Leanify.Types.JFCoDGeneratorOf` |  |  |
+| bundled restricted cover index | `Leanify.Types.JFCoDRestrictOf` |  |  |
+| bundled dense presentation index | `Leanify.Types.JFCoDDenseOf` |  |  |
+| bundled shift twist | `Leanify.Types.JFCoDTwistOf` |  |  |
+| twisted shift object | `Leanify.Types.JFCoDTwistedOf` |  |  |
+| bundled short exact sequence | `Leanify.Types.JFCoDExactOf` |  |  |
+| bundled embedding ring element | `Leanify.Types.JFCoDFreydOf` |  |  |
+| bundled opposite embedding ring element | `Leanify.Types.JFCoDOppOf` |  |  |
+| bundled chosen pullback | `Leanify.Types.JFDPrPullOf` |  |  |
+| pullback lift presentation | `Leanify.Types.JFDPrLiftOf` |  |  |
+| bundled arrow category lift | `Leanify.Types.JFDPrArrowOf` |  |  |
+| bundled binary bicone | `Leanify.Types.JFDPrBiOf` |  |  |
+| bundled homology presentation | `Leanify.Types.JFDPrHomologyOf` |  |  |
+| bundled left homology presentation | `Leanify.Types.JFDPrLeftDataOf` |  |  |
+| bundled right homology presentation | `Leanify.Types.JFDPrRightDataOf` |  |  |
+| bundled homology map presentation | `Leanify.Types.JFDPrMapsOf` |  |  |
+| bundled short complex homotopy | `Leanify.Types.JFDPrHomotopyOf` |  |  |
+| bundled core arrow | `Leanify.Types.JFFCpCoreOf` |  |  |
+| bundled monad morphism | `Leanify.Types.JFFCpMonadOf` |  |  |
+| bundled comonad morphism | `Leanify.Types.JFFCpComonadOf` |  |  |
+| bundled outgoing equivalence | `Leanify.Types.JFFCpEquivalenceOf` |  |  |
+| bundled adjoint triple | `Leanify.Types.JFFCpTripleOf` |  |  |
+| bundled presheaf representation | `Leanify.Types.JFFCpRepresentableByOf` |  |  |
+| bundled functor corepresentation | `Leanify.Types.JFFCpCorepresentableByOf` |  |  |
+| bundled specified limit cone | `Leanify.Types.JFFCpLimitOf` |  |  |
+| bundled specified colimit cocone | `Leanify.Types.JFFCpColimitOf` |  |  |
+| bundled categorical pullback object | `Leanify.Types.JFPbSPairOf` |  |  |
+| bundled categorical pullback arrow | `Leanify.Types.JFPbSMapOf` |  |  |
+| bundled categorical cospan square | `Leanify.Types.JFPbSSquareOf` |  |  |
+| bundled categorical cospan square map | `Leanify.Types.JFPbSNatOf` |  |  |
+| bundled cospan modification | `Leanify.Types.JFPbSModOf` |  |  |
+| bundled covering family relation | `Leanify.Types.JFCvPRelationOf` |  |  |
+| bundled refined overlap | `Leanify.Types.JFCvPRefineOf` |  |  |
+| bundled dense presentation overlap | `Leanify.Types.JFCvPDenseOf` |  |  |
+| bundled image object factorization | `Leanify.Types.JFCvPThroughOf` |  |  |
+| bundled presieve presentation | `Leanify.Types.JFCvPFamilyOf` |  |  |
+| presieve refinement | `Leanify.Types.JFCvPRefinementOf` |  |  |
+| bundled singleton base change | `Leanify.Types.JFCvPChangeOf` |  |  |
+| bundled element category arrow | `Leanify.Types.JFCArElementsOf` |  |  |
+| bundled Karoubi arrow | `Leanify.Types.JFCArKaroubiOf` |  |  |
+| bundled binary bicone map | `Leanify.Types.JFCArBiOf` |  |  |
+| bundled bicategorical two-cell | `Leanify.Types.JFBiZCellOf` |  |  |
+| bundled adjunction two-cell | `Leanify.Types.JFBiZMateOf` |  |  |
+| monic splitting | `Leanify.Types.JFFAzMonoOf` |  |  |
+| epic splitting | `Leanify.Types.JFFAzEpiOf` |  |  |
+| abelian factorization | `Leanify.Types.JFFAzAbelianOf` |  |  |
+| bundled restricted span map | `Leanify.Types.JFSCzMapOf` |  |  |
+| bundled choice of pullbacks | `Leanify.Types.JFSCzPullOf` |  |  |
+| bundled indexed bicone map | `Leanify.Types.JFSCzBiconeOf` |  |  |
+| bundled binary biproduct presentation | `Leanify.Types.JFSCzBinaryOf` |  |  |
+| bundled indexed biproduct presentation | `Leanify.Types.JFSCzFamilyOf` |  |  |
+| bundled descent morphism | `Leanify.Types.JFDCzOrdinaryOf` |  |  |
+| bundled chosen pullback descent morphism | `Leanify.Types.JFDCzChosenOf` |  |  |
+| bundled coalgebra descent morphism | `Leanify.Types.JFDCzCoalgebraOf` |  |  |
+| bundled internal ring map | `Leanify.Types.JFMCzRingOf` |  |  |
+| bundled internal commutative ring map | `Leanify.Types.JFMCzCommRingOf` |  |  |
+| bundled central object map | `Leanify.Types.JFMCzCenterOf` |  |  |
+| transformation of bundled lax monoidal functors | `Leanify.Types.JFMCzLaxOf` |  |  |
+| transformation of Day functors | `Leanify.Types.JFMCzDayOf` |  |  |
+| bundled bundled functor | `Leanify.Types.JFFCzCatHomOf` |  |  |
+| two-cell of small categories | `Leanify.Types.JFFCzTwoOf` |  |  |
+| full faithfulness datum | `Leanify.Types.JFFCzFaithfulOf` |  |  |
+| bundled restricted limit presentation | `Leanify.Types.JFUCzLimitShapeOf` |  |  |
+| bundled cone morphism | `Leanify.Types.JFUCzConeOf` |  |  |
+| bundled restricted colimit presentation | `Leanify.Types.JFUCzColimitShapeOf` |  |  |
+| bundled cocone morphism | `Leanify.Types.JFUCzCoconeOf` |  |  |
+| bundled subobject classifier datum | `Leanify.Types.JFUCzClassifierOf` |  |  |
+| bundled two-class factorization | `Leanify.Types.JFUCzFactorOf` |  |  |
+| bundled chosen pullback diagonal | `Leanify.Types.JFUCzDiagonalOf` |  |  |
+| bundled universally effective internal equivalence relation | `Leanify.Types.JFRCzUniversalOf` |  |  |
+| bundled regular monomorphism presentation | `Leanify.Types.JFRCzMonoOf` |  |  |
+| bundled regular epimorphism presentation | `Leanify.Types.JFRCzEpiOf` |  |  |
+| system of chosen fibers | `Leanify.Types.JFFPzSystemOf` |  |  |
+| object in a chosen fiber | `Leanify.Types.JFFPzPointOf` |  |  |
+| bundled outgoing category isomorphism | `Leanify.Types.JFCCzIsoOf` |  |  |
+| bundled induced category arrow | `Leanify.Types.JFCCzInducedOf` |  |  |
+| object of a quotient category | `Leanify.Types.JFCCzQuotOf` |  |  |
+| bundled reversed tensor object | `Leanify.Types.JFCCzReversedOf` |  |  |
+| bundled discrete category object | `Leanify.Types.JFCCzDiscreteOf` |  |  |
+| bounded category code | `Leanify.Types.JFCCzBoundOf` |  |  |
+| bundled binary fan | `Leanify.Types.JFFNzBinaryFanOf` |  |  |
+| bundled binary cofan | `Leanify.Types.JFFNzBinaryCofanOf` |  |  |
+| bundled indexed fan | `Leanify.Types.JFFNzFanOf` |  |  |
+| bundled indexed cofan | `Leanify.Types.JFFNzCofanOf` |  |  |
+| bundled pushout cocone | `Leanify.Types.JFFNzPushOf` |  |  |
+| bundled binary biproduct map | `Leanify.Types.JFFNzBinaryMapOf` |  |  |
+| bundled indexed biproduct map | `Leanify.Types.JFFNzIndexedMapOf` |  |  |
+| bundled parallel family arrow | `Leanify.Types.JFWAzWalkingParallelFamilyOf` |  |  |
+| bundled pairwise diagram arrow | `Leanify.Types.JFWAzPairwiseOf` |  |  |
+| bundled wide pullback shape arrow | `Leanify.Types.JFWAzWidePullbackShapeOf` |  |  |
+| bundled wide pushout shape arrow | `Leanify.Types.JFWAzWidePushoutShapeOf` |  |  |
+| walking multicospan arrow | `Leanify.Types.JFWAzWalkingMulticospanOf` |  |  |
+| walking multispan arrow | `Leanify.Types.JFWAzWalkingMultispanOf` |  |  |
+| walking cospan arrow | `Leanify.Types.JFWAzWalkingCospanOf` |  |  |
+| walking span arrow | `Leanify.Types.JFWAzWalkingSpanOf` |  |  |
+| walking parallel pair arrow | `Leanify.Types.JFWAzWalkingParallelPairOf` |  |  |
+| walking reflexive pair arrow | `Leanify.Types.JFWAzWalkingReflexivePairOf` |  |  |
+| bundled restricted comma object | `Leanify.Types.JFRSzCommaOf` |  |  |
+| bundled restricted under object | `Leanify.Types.JFRSzUnderOf` |  |  |
+| bundled essential image object | `Leanify.Types.JFRSzImageOf` |  |  |
+| bundled partial left adjoint domain object | `Leanify.Types.JFRSzLeftOf` |  |  |
+| bundled partial right adjoint domain object | `Leanify.Types.JFRSzRightOf` |  |  |
+| bundled effective epimorphism datum | `Leanify.Types.JFRSzEpiOf` |  |  |
+| choice of additive monoid structure | `Leanify.Types.ChosenAddMonoid` |  |  |
+| choice of additive commutative monoid structure | `Leanify.Types.ChosenAddCommMonoid` |  |  |
+| choice of left cancellative additive monoid structure | `Leanify.Types.ChosenAddLeftCancelMonoid` |  |  |
+| choice of right cancellative additive monoid structure | `Leanify.Types.ChosenAddRightCancelMonoid` |  |  |
+| choice of cancellative additive monoid structure | `Leanify.Types.ChosenAddCancelMonoid` |  |  |
+| choice of cancellative additive commutative monoid structure | `Leanify.Types.ChosenAddCancelCommMonoid` |  |  |
+| choice of pointed additive monoid structure | `Leanify.Types.ChosenAddMonoidWithOne` |  |  |
+| choice of pointed additive commutative monoid structure | `Leanify.Types.ChosenAddCommMonoidWithOne` |  |  |
+| choice of pointed additive group structure | `Leanify.Types.ChosenAddGroupWithOne` |  |  |
+| choice of pointed additive commutative group structure | `Leanify.Types.ChosenAddCommGroupWithOne` |  |  |
+| choice of subtraction monoid structure | `Leanify.Types.ChosenSubtractionMonoid` |  |  |
+| choice of commutative subtraction monoid structure | `Leanify.Types.ChosenSubtractionCommMonoid` |  |  |
+| choice of nonunital ring structure | `Leanify.Types.ChosenNonUnitalRing` |  |  |
+| choice of nonunital semiring structure | `Leanify.Types.ChosenNonUnitalSemiring` |  |  |
+| choice of nonunital commutative ring structure | `Leanify.Types.ChosenNonUnitalCommRing` |  |  |
+| choice of nonunital commutative semiring structure | `Leanify.Types.ChosenNonUnitalCommSemiring` |  |  |
+| choice of nonunital nonassociative ring structure | `Leanify.Types.ChosenNonUnitalNonAssocRing` |  |  |
+| choice of nonunital nonassociative semiring structure | `Leanify.Types.ChosenNonUnitalNonAssocSemiring` |  |  |
+| choice of nonunital nonassociative commutative ring structure | `Leanify.Types.ChosenNonUnitalNonAssocCommRing` |  |  |
+| choice of nonunital nonassociative commutative semiring structure | `Leanify.Types.ChosenNonUnitalNonAssocCommSemiring` |  |  |
+| choice of semigroup structure | `Leanify.Types.ChosenSemigroup` |  |  |
+| choice of commutative semigroup structure | `Leanify.Types.ChosenCommSemigroup` |  |  |
+| choice of left cancellative semigroup structure | `Leanify.Types.ChosenLeftCancelSemigroup` |  |  |
+| choice of right cancellative semigroup structure | `Leanify.Types.ChosenRightCancelSemigroup` |  |  |
+| choice of semigroup law admitting an absorbing zero | `Leanify.Types.ChosenSemigroupWithZero` |  |  |
+| choice of additive semigroup structure | `Leanify.Types.ChosenAddSemigroup` |  |  |
+| choice of additive commutative semigroup structure | `Leanify.Types.ChosenAddCommSemigroup` |  |  |
+| choice of left cancellative additive semigroup structure | `Leanify.Types.ChosenAddLeftCancelSemigroup` |  |  |
+| choice of right cancellative additive semigroup structure | `Leanify.Types.ChosenAddRightCancelSemigroup` |  |  |
+| choice of commutative magma structure | `Leanify.Types.ChosenCommMagma` |  |  |
+| choice of additive commutative magma structure | `Leanify.Types.ChosenAddCommMagma` |  |  |
+| choice of preorder | `Leanify.Types.ChosenPreorder` |  |  |
+| choice of partial order | `Leanify.Types.ChosenPartialOrder` |  |  |
+| choice of conditionally complete partial order | `Leanify.Types.ChosenConditionallyCompletePartialOrder` |  |  |
+| choice of conditionally directed complete partial order | `Leanify.Types.ChosenConditionallyCompletePartialOrderSup` |  |  |
+| choice of conditionally filtered complete partial order | `Leanify.Types.ChosenConditionallyCompletePartialOrderInf` |  |  |
+| choice of complete partial order | `Leanify.Types.ChosenCompletePartialOrder` |  |  |
+| choice of chain complete partial order | `Leanify.Types.ChosenChainCompletePartialOrder` |  |  |
+| choice of omega complete partial order | `Leanify.Types.ChosenOmegaCompletePartialOrder` |  |  |
+| choice of complete join semilattice | `Leanify.Types.ChosenCompleteSemilatticeSup` |  |  |
+| choice of complete meet semilattice | `Leanify.Types.ChosenCompleteSemilatticeInf` |  |  |
+| choice of lattice structure | `Leanify.Types.ChosenLattice` |  |  |
+| choice of distributive lattice structure | `Leanify.Types.ChosenDistribLattice` |  |  |
+| choice of meet semilattice structure | `Leanify.Types.ChosenSemilatticeInf` |  |  |
+| choice of join semilattice structure | `Leanify.Types.ChosenSemilatticeSup` |  |  |
+| choice of complete lattice structure | `Leanify.Types.ChosenCompleteLattice` |  |  |
+| choice of complete linear order structure | `Leanify.Types.ChosenCompleteLinearOrder` |  |  |
+| choice of conditionally complete lattice structure | `Leanify.Types.ChosenConditionallyCompleteLattice` |  |  |
+| choice of conditionally complete linear order structure | `Leanify.Types.ChosenConditionallyCompleteLinearOrder` |  |  |
+| choice of a bounded below conditionally complete linear order | `Leanify.Types.ChosenConditionallyCompleteLinearOrderBot` |  |  |
+| choice of complete distributive lattice structure | `Leanify.Types.ChosenCompleteDistribLattice` |  |  |
+| choice of completely distributive lattice structure | `Leanify.Types.ChosenCompletelyDistribLattice` |  |  |
+| choice of Boolean algebra structure | `Leanify.Types.ChosenBooleanAlgebra` |  |  |
+| choice of Heyting algebra structure | `Leanify.Types.ChosenHeytingAlgebra` |  |  |
+| choice of co-Heyting algebra structure | `Leanify.Types.ChosenCoheytingAlgebra` |  |  |
+| choice of bi-Heyting algebra structure | `Leanify.Types.ChosenBiheytingAlgebra` |  |  |
+| choice of frame structure | `Leanify.Types.ChosenOrderFrame` |  |  |
+| choice of coframe structure | `Leanify.Types.ChosenOrderCoframe` |  |  |
+| choice of complete Boolean algebra structure | `Leanify.Types.ChosenCompleteBooleanAlgebra` |  |  |
+| choice of complete atomic Boolean algebra structure | `Leanify.Types.ChosenCompleteAtomicBooleanAlgebra` |  |  |
+| weak betweenness relation | `Leanify.Types.ChosenBtw` |  |  |
+| strict betweenness relation | `Leanify.Types.ChosenSBtw` |  |  |
+| choice of circular order | `Leanify.Types.ChosenCircularOrder` |  |  |
+| choice of circular partial order | `Leanify.Types.ChosenCircularPartialOrder` |  |  |
+| choice of circular preorder | `Leanify.Types.ChosenCircularPreorder` |  |  |
+| choice of rack structure | `Leanify.Types.ChosenRack` |  |  |
+| choice of quandle structure | `Leanify.Types.ChosenQuandle` |  |  |
+| choice of shelf structure | `Leanify.Types.ChosenShelf` |  |  |
+| choice of unital shelf structure | `Leanify.Types.ChosenUnitalShelf` |  |  |
+| choice of extreme elements | `Leanify.Types.ChosenBounds` |  |  |
+| semigroup action | `Leanify.Types.ChosenSemigroupAction` |  |  |
+| additive semigroup action | `Leanify.Types.ChosenAddSemigroupAction` |  |  |
+| distributive additive action | `Leanify.Types.ChosenAddDistribAddAction` |  |  |
+| monoid action preserving both zeros | `Leanify.Types.ChosenMulActionWithZero` |  |  |
+| multiplicatively distributive action | `Leanify.Types.ChosenMulDistribMulAction` |  |  |
+| semiring endomorphism action | `Leanify.Types.ChosenMulSemiringAction` |  |  |
+| scalar operation preserving both zeros | `Leanify.Types.ChosenSMulWithZero` |  |  |
+| zero preserving scalar operation | `Leanify.Types.ChosenSMulZeroClass` |  |  |
+| distributive scalar operation | `Leanify.Types.ChosenDistribSMul` |  |  |
+| multiplicative torsor structure | `Leanify.Types.ChosenTorsor` |  |  |
+| additive torsor structure | `Leanify.Types.ChosenAddTorsor` |  |  |
+| choice of star operation | `Leanify.Types.ChosenStar` |  |  |
+| multiplication reversing involution | `Leanify.Types.ChosenStarMul` |  |  |
+| additive involution | `Leanify.Types.ChosenStarAddMonoid` |  |  |
+| semiring involution | `Leanify.Types.ChosenStarRing` |  |  |
+| choice of Boolean ring structure | `Leanify.Types.ChosenBooleanRing` |  |  |
+| choice of differential ring structure | `Leanify.Types.ChosenDifferential` |  |  |
+| normalization structure | `Leanify.Types.ChosenNormalizationMonoid` |  |  |
+| strong normalization structure | `Leanify.Types.ChosenStrongNormalizationMonoid` |  |  |
+| normalized gcd structure | `Leanify.Types.ChosenNormalizedGCDMonoid` |  |  |
+| strong normalized gcd structure | `Leanify.Types.ChosenStrongNormalizedGCDMonoid` |  |  |
+| choice of unital magma structure | `Leanify.Types.ChosenMulOneClass` |  |  |
+| choice of additive unital magma structure | `Leanify.Types.ChosenAddZeroClass` |  |  |
+| choice of magma law admitting an absorbing zero | `Leanify.Types.ChosenMulZeroClass` |  |  |
+| choice of unital magma law admitting an absorbing zero | `Leanify.Types.ChosenMulZeroOneClass` |  |  |
+| choice of negation fixing zero | `Leanify.Types.ChosenNegZeroClass` |  |  |
+| choice of inversion fixing one | `Leanify.Types.ChosenInvOneClass` |  |  |
+| choice of monoid law equipped for formal division | `Leanify.Types.ChosenDivInvMonoid` |  |  |
+| choice of monoid law equipped for formal division fixing one under inversion | `Leanify.Types.ChosenDivInvOneMonoid` |  |  |
+| choice of additive monoid law equipped for subtraction | `Leanify.Types.ChosenSubNegMonoid` |  |  |
+| choice of additive monoid law equipped for subtraction fixing zero under negation | `Leanify.Types.ChosenSubNegZeroMonoid` |  |  |
+| choice of right pre-Lie ring structure | `Leanify.Types.ChosenRightPreLieRing` |  |  |
+| choice of right pre-Lie algebra structure | `Leanify.Types.ChosenRightPreLieAlgebra` |  |  |
+| system of natural number divisions | `Leanify.Types.ChosenDivisionData` |  |  |
+| system of natural number roots | `Leanify.Types.ChosenRootData` |  |  |
+| choice of binomial ring structure | `Leanify.Types.ChosenBinomialRing` |  |  |
+| translation law | `Leanify.Types.ChosenVAdd` |  |  |
+| displacement law | `Leanify.Types.ChosenVSub` |  |  |
+| torsor quotient law | `Leanify.Types.ChosenSDiv` |  |  |
+| bracket operation | `Leanify.Types.ChosenBracket` |  |  |
+| choice of left pre-Lie ring structure | `Leanify.Types.ChosenLeftPreLieRing` |  |  |
+| choice of left pre-Lie algebra structure | `Leanify.Types.ChosenLeftPreLieAlgebra` |  |  |
+| choice of Lie-admissible ring structure | `Leanify.Types.ChosenAdmissibleRing` |  |  |
+| choice of Lie-admissible algebra structure | `Leanify.Types.ChosenAdmissibleAlgebra` |  |  |
+| choice of Lie ring structure | `Leanify.Types.ChosenLieRing` |  |  |
+| choice of Lie algebra structure | `Leanify.Types.ChosenLieAlgebra` |  |  |
+| choice of Lie ring module structure | `Leanify.Types.ChosenLieRingModule` |  |  |
+| choice of coalgebra data | `Leanify.Types.ChosenCoalgebraStruct` |  |  |
+| choice of coalgebra structure | `Leanify.Types.ChosenCoalgebra` |  |  |
+| choice of bialgebra structure | `Leanify.Types.ChosenBialgebra` |  |  |
+| choice of bialgebra and antipode data | `Leanify.Types.ChosenHopfAlgebraStruct` |  |  |
+| choice of Hopf algebra structure | `Leanify.Types.ChosenHopfAlgebra` |  |  |
+| choice of gcd structure | `Leanify.Types.ChosenGCDMonoid` |  |  |
+| element of a graded family | `Leanify.Types.GradedFamilyPoint` |  |  |
+| choice of graded unit indexed | `Leanify.Types.GradedUnitChoice` |  |  |
+| graded multiplication indexed | `Leanify.Types.GradedMultiplicationChoice` |  |  |
+| graded monoid structure | `Leanify.Types.GradedMonoidChoice` |  |  |
+| graded commutative monoid structure | `Leanify.Types.CommutativeGradedMonoidChoice` |  |  |
+| graded scalar multiplication | `Leanify.Types.GradedScalarChoice` |  |  |
+| graded monoid action | `Leanify.Types.GradedMonoidActionChoice` |  |  |
+| internal ring grading | `Leanify.Types.InternalRingGrading` |  |  |
+| internal Lie algebra grading | `Leanify.Types.InternalLieGrading` |  |  |
+| choice of generalized Heyting algebra structure | `Leanify.Types.ChosenGeneralizedHeytingAlgebra` |  |  |
+| choice of generalized co-Heyting algebra structure | `Leanify.Types.ChosenGeneralizedCoheytingAlgebra` |  |  |
+| choice of generalized Boolean algebra structure | `Leanify.Types.ChosenGeneralizedBooleanAlgebra` |  |  |
+| choice of implication operation | `Leanify.Types.ChosenHImp` |  |  |
+| choice of co-Heyting negation | `Leanify.Types.ChosenHNot` |  |  |
+| choice of complement operation | `Leanify.Types.ChosenCompl` |  |  |
+| choice of idempotent semiring structure | `Leanify.Types.ChosenIdemSemiring` |  |  |
+| choice of idempotent commutative semiring structure | `Leanify.Types.ChosenIdemCommSemiring` |  |  |
+| choice of Kleene algebra structure | `Leanify.Types.ChosenKleeneAlgebra` |  |  |
+| choice of Kleene star operation | `Leanify.Types.ChosenKStar` |  |  |
+| successor structure | `Leanify.Types.ChosenSuccOrder` |  |  |
+| predecessor structure | `Leanify.Types.ChosenPredOrder` |  |  |
+| unit step successor structure | `Leanify.Types.ChosenSuccAddOrder` |  |  |
+| unit step predecessor structure | `Leanify.Types.ChosenPredSubOrder` |  |  |
+| order grading | `Leanify.Types.ChosenGradeOrder` |  |  |
+| grading preserving minimal elements | `Leanify.Types.ChosenGradeMinOrder` |  |  |
+| grading preserving maximal elements | `Leanify.Types.ChosenGradeMaxOrder` |  |  |
+| grading preserving both kinds of extrema | `Leanify.Types.ChosenGradeBoundedOrder` |  |  |
+| finite interval system | `Leanify.Types.ChosenLocallyFiniteOrder` |  |  |
+| finite upper ray system | `Leanify.Types.ChosenLocallyFiniteOrderTop` |  |  |
+| finite lower ray system | `Leanify.Types.ChosenLocallyFiniteOrderBot` |  |  |
+| choice of bijection | `Leanify.Types.ChoiceOfBijection` |  |  |
+| choice of additive isomorphism | `Leanify.Types.ChosenAddEquiv` |  |  |
+| choice of multiplicative isomorphism | `Leanify.Types.ChosenMulEquiv` |  |  |
+| choice of ring isomorphism | `Leanify.Types.ChosenRingEquiv` |  |  |
+| choice of linear automorphism | `Leanify.Types.ChosenLinearAuto` |  |  |
+| choice of linear endomorphism | `Leanify.Types.ChosenLinearEnd` |  |  |
+| choice of Lie algebra automorphism | `Leanify.Types.ChosenLieAuto` |  |  |
+| choice of Lie algebra endomorphism | `Leanify.Types.ChosenLieEnd` |  |  |
+| choice of permutation | `Leanify.Types.ChosenPermutationData` |  |  |
+| choice of algebra automorphism | `Leanify.Types.ChosenAlgebraAuto` |  |  |
+| linear map between modules | `Leanify.Types.ModulePairMap` |  |  |
+| intertwiner of representations | `Leanify.Types.ChosenIntertwiner` |  |  |
+| equivalence of representations | `Leanify.Types.ChosenRepIso` |  |  |
+| morphism of coalgebras | `Leanify.Types.ChosenCoalgebraMap` |  |  |
+| isomorphism of coalgebras | `Leanify.Types.ChosenCoalgebraIso` |  |  |
+| choice of submodule | `Leanify.Types.ChoiceOfSubmodule` |  |  |
+| choice of Lie subalgebra | `Leanify.Types.ChoiceOfLieSubalgebra` |  |  |
+| choice of intermediate field | `Leanify.Types.ChoiceOfIntermediateField` |  |  |
+| choice of subring | `Leanify.Types.ChoiceOfSubring` |  |  |
+| choice of valuation subring | `Leanify.Types.ChoiceOfValuationSubring` |  |  |
+| choice of normal subgroup of finite index | `Leanify.Types.ChoiceOfFiniteIndexNormalSubgroup` |  |  |
+| choice of normal additive subgroup of finite index | `Leanify.Types.ChoiceOfFiniteIndexNormalAddSubgroup` |  |  |
+| choice of nonunital subsemiring | `Leanify.Types.ChoiceOfNonUnitalSubsemiring` |  |  |
+| choice of monotone map | `Leanify.Types.ChoiceOfOrderMap` |  |  |
+| choice of lower adjoint | `Leanify.Types.ChoiceOfLowerAdjoint` |  |  |
+| choice of join homomorphism | `Leanify.Types.ChoiceOfJoinMap` |  |  |
+| choice of meet homomorphism | `Leanify.Types.ChoiceOfMeetMap` |  |  |
+| choice of lattice map | `Leanify.Types.ChoiceOfLatticeMap` |  |  |
+| choice of affine automorphism | `Leanify.Types.ChosenAffineAutomorphism` |  |  |
+| choice of affine endomorphism | `Leanify.Types.ChosenAffineEndomorphism` |  |  |
+| choice of Lie derivation | `Leanify.Types.ChosenLieDerivation` |  |  |
+| choice of endomorphism of the adjoint module | `Leanify.Types.ChosenAdjointModuleMap` |  |  |
+| choice of algebra derivation | `Leanify.Types.ChosenDerivation` |  |  |
+| choice of bilinear operation | `Leanify.Types.ChosenBinaryMap` |  |  |
+| choice of alternating bilinear operation | `Leanify.Types.ChosenAlternatingOperation` |  |  |
+| choice of equivalence relation | `Leanify.Types.ChosenEquivalenceRelation` |  |  |
+| choice of multiplicative congruence | `Leanify.Types.ChosenMultiplicativeCongruence` |  |  |
+| choice of additive congruence | `Leanify.Types.ChosenAdditiveCongruence` |  |  |
+| choice of ring congruence | `Leanify.Types.ChosenRingCongruence` |  |  |
+| choice of subfield | `Leanify.Types.ChosenSubfield` |  |  |
+| choice of ring preordering | `Leanify.Types.ChosenRingPreordering` |  |  |
+| choice of nonunital subring | `Leanify.Types.ChosenNonUnitalSubring` |  |  |
+| choice of equivariant self map | `Leanify.Types.ChosenEquivariantEnd` |  |  |
+| choice of additive equivariant self map | `Leanify.Types.ChosenAdditiveEquivariantEnd` |  |  |
+| choice of nonunital algebra endomorphism | `Leanify.Types.ChosenNonUnitalAlgebraEnd` |  |  |
+| choice of additive monoid endomorphism | `Leanify.Types.ChosenAdditiveMonoidEnd` |  |  |
+| choice of zero preserving monoid endomorphism | `Leanify.Types.ChosenZeroMonoidEnd` |  |  |
+| choice of star ring automorphism | `Leanify.Types.ChosenStarRingAuto` |  |  |
+| finitely supported coefficient sequence | `Leanify.Types.FiniteCoefficientSequence` |  |  |
+| ordered finite module basis | `Leanify.Types.FiniteModuleBasisFamily` |  |  |
+| family of polynomials in the presentation variables | `Leanify.Types.RelationFamilyOfPresentation` |  |  |
+| choice of principal segment embedding | `Leanify.Types.ChosenPrincipalSegment` |  |  |
+| list of positive block sizes | `Leanify.Types.BlockSizeList` |  |  |
+| relation on exponent vectors | `Leanify.Types.ExponentComparison` |  |  |
+| sequence of partial numerator and denominator pairs | `Leanify.Types.PartialFractionPairs` |  |  |
+| family of permutations of root indices | `Leanify.Types.RootIndexPermutationFamily` |  |  |
+| bijection of root indices | `Leanify.Types.RootPairingIndexBijection` |  |  |
+| ring map of extension rings | `Leanify.Types.ExtensionRingMap` |  |  |
+| polynomial assignment | `Leanify.Types.GeneratorAssignment` |  |  |
+| assignment of variables to relations | `Leanify.Types.RelationIndexAssignment` |  |  |
+| single polynomial presentation | `Leanify.Types.AdjoinRootPresentation` |  |  |
+| polynomial evaluation homomorphism | `Leanify.Types.PolynomialAlgebraMorphism` |  |  |
+| indexed generating system | `Leanify.Types.GroupGeneratorSystem` |  |  |
+| choice of sublattice | `Leanify.Types.ChosenSublattice` |  |  |
+| choice of complete sublattice | `Leanify.Types.ChosenCompleteSublattice` |  |  |
+| choice of lower set | `Leanify.Types.ChosenLowerSet` |  |  |
+| choice of order ideal | `Leanify.Types.ChosenOrderIdeal` |  |  |
+| choice of bounded order homomorphism | `Leanify.Types.ChosenBoundedOrderMorphism` |  |  |
+| choice of bounded lattice homomorphism | `Leanify.Types.ChosenBoundedLatticeMorphism` |  |  |
+| choice of finite meet homomorphism | `Leanify.Types.ChosenInfTopMorphism` |  |  |
+| choice of finite join homomorphism | `Leanify.Types.ChosenSupBotMorphism` |  |  |
+| choice of arbitrary meet homomorphism | `Leanify.Types.ChosenArbitraryInfMorphism` |  |  |
+| choice of arbitrary join homomorphism | `Leanify.Types.ChosenArbitrarySupMorphism` |  |  |
+| choice of complete lattice homomorphism | `Leanify.Types.ChosenCompleteLatticeMorphism` |  |  |
+| choice of nonunital subalgebra | `Leanify.Types.ChosenNonUnitalSubalgebra` |  |  |
+| choice of nonunital star subalgebra | `Leanify.Types.ChosenNonUnitalStarSubalgebra` |  |  |
+| choice of star subsemiring | `Leanify.Types.ChosenStarSubsemiring` |  |  |
+| choice of two sided ideal | `Leanify.Types.ChosenTwoSidedIdeal` |  |  |
+| choice of star algebra automorphism | `Leanify.Types.ChosenStarAlgEquiv` |  |  |
+| choice of star algebra endomorphism | `Leanify.Types.ChosenStarAlgHom` |  |  |
+| choice of nonunital star algebra endomorphism | `Leanify.Types.ChosenNonUnitalStarAlgHom` |  |  |
+| list of signed group letters | `Leanify.Types.SignedLetterList` |  |  |
+| word in the free product of the factors | `Leanify.Types.AmalgamLetterWord` |  |  |
+| system of factor subsets | `Leanify.Types.AmalgamSubsets` |  |  |
+| derivation in the rack presentation | `Leanify.Types.RackWordDerivation` |  |  |
+| integer matrix indexed by the roots | `Leanify.Types.LieBasisMatrixData` |  |  |
+| system indexed by the roots | `Leanify.Types.LieBasisFamilyData` |  |  |
+| map from the kernel to the middle algebra | `Leanify.Types.LieExtensionKernelMap` |  |  |
+| choice of quadratic form | `Leanify.Types.ChosenQuadraticForm` |  |  |
+| isometry of forms | `Leanify.Types.ChosenFormIsometry` |  |  |
+| isometric equivalence of forms | `Leanify.Types.ChosenFormIsometryEquiv` |  |  |
+| linear endomorphism of the dual | `Leanify.Types.RootCoweightEndomorphism` |  |  |
+| element of the acted upon Lie algebra | `Leanify.Types.LieActionKernelPoint` |  |  |
+| automorphism of the adjoint module | `Leanify.Types.AdjointModuleAutomorphism` |  |  |
+| bundled multiplicative unit | `Leanify.Types.MultiplicativeUnitChoice` |  |  |
+| element of the fraction field of the polynomial ring | `Leanify.Types.PolynomialFractionPoint` |  |  |
+| function with specified target | `Leanify.Types.FunctionWithTarget` |  |  |
+| choice of Lie algebra isomorphism | `Leanify.Types.LieEquivalenceOnto` |  |  |
+| ordered finite row matrix | `Leanify.Types.RowFiniteMatrix` |  |  |
+| echelon decomposition | `Leanify.Types.RowEchelonData` |  |  |
+| square matrix on the ordered rows | `Leanify.Types.RowTransformation` |  |  |
+| element of the completion at infinity of the rational function field | `Leanify.Types.InfinityCompletionPoint` |  |  |
+| element of the absolute completion at an infinite place | `Leanify.Types.PlaceAbsoluteCompletion` |  |  |
+| element of the completion for a prime valuation | `Leanify.Types.PrimeValuationCompletion` |  |  |
+| choice of divided power ideal | `Leanify.Types.ChosenDividedIdeal` |  |  |
+| divided power subideal | `Leanify.Types.ChosenSubDividedIdeal` |  |  |
+| morphism of divided power ideals | `Leanify.Types.DividedPowerMap` |  |  |
+| choice of multiplicative order equivalence | `Leanify.Types.ChosenOrderMonoidIso` |  |  |
+| choice of additive order equivalence | `Leanify.Types.ChosenOrderAddMonoidIso` |  |  |
+| choice of ring order equivalence | `Leanify.Types.ChosenOrderRingIso` |  |  |
+| choice of bialgebra automorphism | `Leanify.Types.ChosenBialgebraAuto` |  |  |
+| conjugacy of translations | `Leanify.Types.TranslationConjugacy` |  |  |
+| coefficient submodule | `Leanify.Types.RinehartSubmodule` |  |  |
+| factor letter | `Leanify.Types.AmalgamFactorLetter` |  |  |
+| region in a group action | `Leanify.Types.ActionRegion` |  |  |
+| almost monochromatic combinatorial line | `Leanify.Types.JBMainLineOf` |  |  |
+| color-focused multiset of lines | `Leanify.Types.JBFocusLinesOf` |  |  |
+| matroid in the restriction order | `Leanify.Types.JBRestrictedOrderOf` |  |  |
+| countable filter basis | `Leanify.Types.JBCountBasisOf` |  |  |
+| vertex of the edgeless quiver | `Leanify.Types.JBEmptyVertexOf` |  |  |
+| point of the delta-generated coreflection | `Leanify.Types.JBDeltaCopyOf` |  |  |
+| finite depth approximation of a coinductive tree | `Leanify.Types.JBApproxLevelOf` |  |  |
+| depth-marked coinductive tree | `Leanify.Types.JBCoindDepthOf` |  |  |
+| polynomial branch index | `Leanify.Types.JBBranchIndexOf` |  |  |
+| formal tree address | `Leanify.Types.JBFormalAddressOf` |  |  |
+| multivariate coinductive tree | `Leanify.Types.JBSortedCoindOf` |  |  |
+| parameter occurrence in a multivariate coinductive tree | `Leanify.Types.JBSortedPathOf` |  |  |
+| element of the initial algebra of a unary quotient polynomial functor | `Leanify.Types.JBQuotFixOf` |  |  |
+| layer of the initial algebra of a unary quotient polynomial functor | `Leanify.Types.JBQuotLayerOf` |  |  |
+| element of the final coalgebra of a unary quotient polynomial functor | `Leanify.Types.JBQuotCofixOf` |  |  |
+| layer of the final coalgebra of a unary quotient polynomial functor | `Leanify.Types.JBQuotCoLayerOf` |  |  |
+| element of the initial algebra of a multivariate quotient polynomial functor | `Leanify.Types.JBManyFixOf` |  |  |
+| layer of the initial algebra of a multivariate quotient polynomial functor | `Leanify.Types.JBManyFixLayerOf` |  |  |
+| element of the final coalgebra of a multivariate quotient polynomial functor | `Leanify.Types.JBManyCofixOf` |  |  |
+| layer of the final coalgebra of a multivariate quotient polynomial functor | `Leanify.Types.JBManyCofixLayerOf` |  |  |
+| element of a multivariate quotient polynomial functor | `Leanify.Types.JBMultiValueOf` |  |  |
+| element of a dependent sum of quotient polynomial functors | `Leanify.Types.JBSumValueOf` |  |  |
+| marked element of a dependent product of quotient polynomial functors | `Leanify.Types.JBProdValueOf` |  |  |
+| element of a composite of quotient polynomial functors | `Leanify.Types.JBComposedValueOf` |  |  |
+| element of a multivariate functor constant | `Leanify.Types.JBConstValueOf` |  |  |
+| relation class of a quotient polynomial functor | `Leanify.Types.JBRelatedValueOf` |  |  |
+| integral Hecke combination | `Leanify.Types.JBHeckeSumOf` |  |  |
+| element of an integral Hecke ring | `Leanify.Types.JBHeckeRingOf` |  |  |
+| Selberg sieve | `Leanify.Types.JBSelbergOf` |  |  |
+| complex embedding of a field | `Leanify.Types.JBFieldEmbeddingOf` |  |  |
+| extension of a complex embedding | `Leanify.Types.JBExtensionOf` |  |  |
+| element of the rational function completion at infinity | `Leanify.Types.JBInftyPointOf` |  |  |
+| class in an adic Hausdorffification | `Leanify.Types.JBSeparatedOf` |  |  |
+| formal group point | `Leanify.Types.JBLawPointOf` |  |  |
+| element of the positive de Rham period ring | `Leanify.Types.JBPeriodPlusOf` |  |  |
+| element of the de Rham period ring | `Leanify.Types.JBPeriodOf` |  |  |
+| element of a tilt | `Leanify.Types.JBTiltedOf` |  |  |
+| element of the abelianized absolute Galois group | `Leanify.Types.JBGaloisAbOf` |  |  |
+| relative derivation of a module presheaf | `Leanify.Types.JBPresheafDerivOf` |  |  |
+| relative derivation over a single category | `Leanify.Types.JBPresheafSimpleOf` |  |  |
+| universal derivation of a module presheaf | `Leanify.Types.JBUniversalDiffOf` |  |  |
+| generator index of a module sheaf on a scheme | `Leanify.Types.JBGlobalIndexOf` |  |  |
+| cover index for local generators of a module sheaf | `Leanify.Types.JBLocalIndexOf` |  |  |
+| cover index for local presentations of a module sheaf | `Leanify.Types.JBPresentIndexOf` |  |  |
+| arrow of the free simplex quiver | `Leanify.Types.JBSimplexSymbolOf` |  |  |
+| morphism in the presented simplex category | `Leanify.Types.JBPresentedArrowOf` |  |  |
+| generating simplicial identity | `Leanify.Types.JBSimplexIdentityOf` |  |  |
+| morphism of the semi-simplex category | `Leanify.Types.JBSemiArrowOf` |  |  |
+| inner horn inclusion | `Leanify.Types.JBInnerHornOf` |  |  |
+| triangle relation in a two-truncated simplicial set | `Leanify.Types.JBEdgeRelOf` |  |  |
+| morphism of the homotopy category of a two-truncated quasicategory | `Leanify.Types.JBTwoHoMapOf` |  |  |
+| cofibrant Brown factorization | `Leanify.Types.JBCofibrantBrownOf` |  |  |
+| coproduct factorization for the Brown lemma | `Leanify.Types.JBCofibrantInputOf` |  |  |
+| fibrant Brown factorization | `Leanify.Types.JBFibrantBrownOf` |  |  |
+| product factorization for the Brown lemma | `Leanify.Types.JBFibrantInputOf` |  |  |
+| marked Reedy structure | `Leanify.Types.JBReedyOf` |  |  |
+| ring map test for an affine target | `Leanify.Types.JBAffineTestOf` |  |  |
+| marked partial section of a diagram of spaces | `Leanify.Types.JBPartialSectionOf` |  |  |
+| simplex of a product of two standard simplices | `Leanify.Types.JBGridSimplexOf` |  |  |
+| weak chain in a product of two finite ordinals | `Leanify.Types.JBGridChainOf` |  |  |
+| choice of derived category | `Leanify.Types.JBDerivedChoiceOf` |  |  |
+| object in a chosen derived category | `Leanify.Types.JBDerivedMarkedOf` |  |  |
+| object of a localization of complexes | `Leanify.Types.JBQuasiObjectOf` |  |  |
+| object of the bounded derived category | `Leanify.Types.JBDerivedBoundedOf` |  |  |
+| object of the bounded-above derived category | `Leanify.Types.JBDerivedAboveOf` |  |  |
+| cochain degree triple | `Leanify.Types.JBShiftTripletOf` |  |  |
+| morphism of spectral sequences | `Leanify.Types.JBSpectralArrowOf` |  |  |
+| morphism of spectral objects | `Leanify.Types.JBSpectralNaturalOf` |  |  |
+| cohomological spectral sequence | `Leanify.Types.JBCohomOf` |  |  |
+| cohomological spectral sequence starting on page two | `Leanify.Types.JBSecondOf` |  |  |
+| first-quadrant cohomological spectral sequence | `Leanify.Types.JBCohomNatOf` |  |  |
+| first-quadrant cohomological spectral sequence starting on page two | `Leanify.Types.JBSecondNatOf` |  |  |
+| finite-row cohomological spectral sequence | `Leanify.Types.JBCohomFinOf` |  |  |
+| finite-row cohomological spectral sequence starting on page two | `Leanify.Types.JBSecondFinOf` |  |  |
+| arrow of a simplicial category | `Leanify.Types.JBSimplicialHomOf` |  |  |
+| vertex of a enriched hom of a simplicial category | `Leanify.Types.JBSimplicialVertexOf` |  |  |
+| generating edge of a free groupoid | `Leanify.Types.JBGeneratingEdgeOf` |  |  |
+| value monoid element | `Leanify.Types.JBValuePointOf` |  |  |
+| element of the valuative preorder copy | `Leanify.Types.JBValuedCopyOf` |  |  |
+| Brauer representative | `Leanify.Types.JBCentralSimpleOf` |  |  |
+| Brauer class | `Leanify.Types.JBBrauerClassOf` |  |  |
+| element of the canonical separable closure | `Leanify.Types.JBSepFieldOf` |  |  |
+| element of the local cotangent space | `Leanify.Types.JBLocalCotangentOf` |  |  |
+| element of a module localized away from a scalar | `Leanify.Types.JBAwayPointOf` |  |  |
+| element of a module localized at a prime ideal | `Leanify.Types.JBAtPrimePointOf` |  |  |
+| element of a normal closure of domains | `Leanify.Types.JBClosurePointOf` |  |  |
+| element of a cyclotomic ring | `Leanify.Types.JBCycloPointOf` |  |  |
+| degree-marked complex | `Leanify.Types.JBMarkedComplexOf` |  |  |
+| marked module | `Leanify.Types.JBPointedModuleOf` |  |  |
+| marked linear map to an adically separated module | `Leanify.Types.JBAdicDescentOf` |  |  |
+| module map out of the target of a relative presheaf derivation | `Leanify.Types.JBDerivMapOf` |  |  |
+| component of a relative presheaf derivation | `Leanify.Types.JBDerivComponentOf` |  |  |
+| rooted spanning tree for a free groupoid | `Leanify.Types.JBSpanningOf` |  |  |
+| root path in a free groupoid spanning tree | `Leanify.Types.JBTreePathOf` |  |  |
+| arrow of a free groupoid relative to a rooted spanning tree | `Leanify.Types.JBTreeArrowOf` |  |  |
+| loop at the root of a free groupoid spanning tree | `Leanify.Types.JBRootLoopOf` |  |  |
+| marked representation of a root group | `Leanify.Types.JBLoopRepOf` |  |  |
+| homology-preserving additive functor for a chosen complex shape | `Leanify.Types.JBHomologyMapDataOf` |  |  |
+| comparison functor between localized complex categories | `Leanify.Types.JBLocalizedMapOf` |  |  |
+| system of homotopy components | `Leanify.Types.JBNullFamilyOf` |  |  |
+| map of complexes in a preadditive category | `Leanify.Types.JBMapComplexOf` |  |  |
+| property of commutative rings | `Leanify.Types.JBRingLawOf` |  |  |
+| morphism property in the category of commutative rings | `Leanify.Types.JBCatRingLawOf` |  |  |
+| unary Witt vector operation | `Leanify.Types.JBUnaryWittOf` |  |  |
+| binary Witt vector operation | `Leanify.Types.JBBinaryWittOf` |  |  |
+| finite type of cardinality zero | `Leanify.Types.JBZeroCardTypeOf` |  |  |
+| bijection onto the empty type | `Leanify.Types.JBEmptyEquivOf` |  |  |
+| map from the true proposition | `Leanify.Types.JBFromTrueOf` |  |  |
+| map from the false proposition | `Leanify.Types.JBFromFalseOf` |  |  |
+| point in the chosen cardinal representative of a type | `Leanify.Types.JBCardinalPointOf` |  |  |
+| bounded continuous function | `Leanify.Types.JBBoundedContOf` |  |  |
+| locally constant function | `Leanify.Types.JBLocConstOf` |  |  |
+| compactly supported continuous function | `Leanify.Types.JBCompactSupportContOf` |  |  |
+| zero-preserving continuous function | `Leanify.Types.JBZeroContOf` |  |  |
+| member of the lattice of closed sets | `Leanify.Types.JBClosedLatticeOf` |  |  |
+| member of the Boolean algebra of clopen sets | `Leanify.Types.JBClopenAlgebraOf` |  |  |
+| point of the hyperspace of compact sets | `Leanify.Types.JBCompactHyperOf` |  |  |
+| point of the hyperspace of nonempty compact sets | `Leanify.Types.JBNonemptyHyperOf` |  |  |
+| space of dilations | `Leanify.Types.JBDilationMapOf` |  |  |
+| space of spectral maps | `Leanify.Types.JBSpectralMapArrowOf` |  |  |
+| space of bornological maps | `Leanify.Types.JBBornologicalMapOf` |  |  |
+| space of Esakia morphisms | `Leanify.Types.JBEsakiaArrowOf` |  |  |
+| Akra-Bazzi recurrence | `Leanify.Types.AkraBazziSystem` |  |  |
+| pair of tape rays | `Leanify.Types.TapeHalves` |  |  |
+| stack machine record | `Leanify.Types.StackControlMemory` |  |  |
+| tape machine record | `Leanify.Types.TapeControlMemory` |  |  |
+| order relation symbol | `Leanify.Types.OrderSymbolArity` |  |  |
+| graph relation symbol | `Leanify.Types.GraphSymbolArity` |  |  |
+| constant language symbol | `Leanify.Types.NamedConstantArity` |  |  |
+| multistack internal state | `Leanify.Types.StackControlValue` |  |  |
+| erased value | `Leanify.Types.ErasedDatum` |  |  |
+| defined partial value | `Leanify.Types.WitnessedResult` |  |  |
+| equivalence source point | `Leanify.Types.TotalSourceElement` |  |  |
+| equivalence target point | `Leanify.Types.TotalTargetElement` |  |  |
+| partial equivalence source point | `Leanify.Types.PartialSourceElement` |  |  |
+| partial equivalence target point | `Leanify.Types.PartialTargetElement` |  |  |
+| multiplicity-free multiset | `Leanify.Types.DistinctMultiset` |  |  |
+| monoid endomorphism | `Leanify.Types.MultiplicativeEndValue` |  |  |
+| unit-preserving self-map | `Leanify.Types.MultiplicativeIdentitySelfMap` |  |  |
+| multiplication-preserving self-map | `Leanify.Types.MultiplicativeLawSelfMap` |  |  |
+| additive monoid endomorphism | `Leanify.Types.AdditiveEndValue` |  |  |
+| zero-preserving self-map | `Leanify.Types.AdditiveIdentitySelfMap` |  |  |
+| addition-preserving self-map | `Leanify.Types.AdditiveLawSelfMap` |  |  |
+| continuous algebra map between coordinate algebras | `Leanify.Types.CoordContAlg` |  |  |
+| algebra map between coordinate algebras | `Leanify.Types.CoordAlg` |  |  |
+| ring map between coordinate algebras | `Leanify.Types.CoordRing` |  |  |
+| nonunital ring map between coordinate algebras | `Leanify.Types.CoordNonunit` |  |  |
+| monoid map between coordinate algebras | `Leanify.Types.CoordMon` |  |  |
+| multiplicative map between coordinate algebras | `Leanify.Types.CoordMul` |  |  |
+| continuous linear map between coordinate algebras | `Leanify.Types.CoordContLin` |  |  |
+| linear map between coordinate algebras | `Leanify.Types.CoordLin` |  |  |
+| additive map between coordinate algebras | `Leanify.Types.CoordAdd` |  |  |
+| stream generator | `Leanify.Types.StreamGeneratorState` |  |  |
+| comparison glyph | `Leanify.Types.ComparisonGlyph` |  |  |
+| marked partial automorphism | `Leanify.Types.PartialModelPoint` |  |  |
+| bundled first-order structure | `Leanify.Types.LanguageStructureBundle` |  |  |
+| homotopy between self-maps | `Leanify.Types.EndMapHomotopy` |  |  |
+| homotopy self-equivalence | `Leanify.Types.SelfHomotopyEquivalence` |  |  |
+| standard tape symbol | `Leanify.Types.StandardTapeSymbol` |  |  |
+| marked basis intersection | `Leanify.Types.BasisIntersectionMark` |  |  |
+| marked basis presentation | `Leanify.Types.BasisLocalMark` |  |  |
+| marked filter base | `Leanify.Types.FilterMemberMark` |  |  |
+| partition block index | `Leanify.Types.PartitionBlockIndex` |  |  |
+| stack output witness | `Leanify.Types.StackOutputWitness` |  |  |
+| bounded stack output witness | `Leanify.Types.TimedStackOutputWitness` |  |  |
+| tape program state | `Leanify.Types.PostProgramState` |  |  |
+| expanded control state | `Leanify.Types.CompiledPostState` |  |  |
+| program store value | `Leanify.Types.ProgramStoreValue` |  |  |
+| pair of dependent sections | `Leanify.Types.PairedSection` |  |  |
+| section over a disjoint union | `Leanify.Types.CoproductSection` |  |  |
+| marked injection source | `Leanify.Types.RangeSourcePoint` |  |  |
+| marked injection range | `Leanify.Types.RangeImagePoint` |  |  |
+| parameterized self-embedding | `Leanify.Types.MarkedLanguageMap` |  |  |
+| parameterized elementary self-embedding | `Leanify.Types.MarkedElementaryMap` |  |  |
+| expanded target point | `Leanify.Types.NamedCodomainPoint` |  |  |
+| erased carrier | `Leanify.Types.ErasedSmallCarrier` |  |  |
+| erased carrier point | `Leanify.Types.ErasedCarrierPoint` |  |  |
+| local incidence | `Leanify.Types.LocalMeetingIndex` |  |  |
+| marked machine input | `Leanify.Types.StackLoadingPoint` |  |  |
+| support certificate | `Leanify.Types.FiniteSupportEvidence` |  |  |
+| rational Cauchy class | `Leanify.Types.RationalCauchyClass` |  |  |
+| marked transition kernel | `Leanify.Types.MarkedEndKernel` |  |  |
+| self-homeomorphism | `Leanify.Types.HomeomorphSelfData` |  |  |
+| bimeasurable automorphism | `Leanify.Types.MeasurableEquivSelfData` |  |  |
+| untagged box prepartition | `Leanify.Types.PlainBoxPrepartition` |  |  |
+| tile footprint | `Leanify.Types.TileFootprint` |  |  |
+| set of motions | `Leanify.Types.PlacementSet` |  |  |
+| related pair | `Leanify.Types.RelatedPairOf` |  |  |
+| finite Borel measure on the real line | `Leanify.Types.FiniteBorelReal` |  |  |
+| measurable event | `Leanify.Types.BundledEvent` |  |  |
+| binary edge coloring | `Leanify.Types.BinaryEdgeColoring` |  |  |
+| partial scheme map | `Leanify.Types.DenseOpenMap` |  |  |
+| partial scheme isomorphism | `Leanify.Types.DenseOpenEquivalence` |  |  |
+| bundled scheme morphism | `Leanify.Types.DenseOpenArrow` |  |  |
+| bundled covariant Grothendieck arrow | `Leanify.Types.JFFAzGrothendieckOf` |  |  |
+| bundled contravariant Grothendieck arrow | `Leanify.Types.JFFAzCoGrothendieckOf` |  |  |
+| bundled site point morphism | `Leanify.Types.JFFAzPointOf` |  |  |
+| bundled enriched comparison cell | `Leanify.Types.JFFAzEnrichedOf` |  |  |
+| composable relation pair | `Leanify.Types.JFFAzRelationsOf` |  |  |
+| bundled short complex homotopy equivalence | `Leanify.Types.JFCCxEquivOf` |  |  |
+| bundled free groupoid arrow | `Leanify.Types.JFGAzFreeOf` |  |  |
+| bundled groupoid | `Leanify.Types.JFGAzGrpdOf` |  |  |
+| bundled restricted transfinite decomposition | `Leanify.Types.JFSCzRestrictedOf` |  |  |
+| bundled partial transfinite lift | `Leanify.Types.JFSCzStageOf` |  |  |
+| bundled triangulated spectral map | `Leanify.Types.JFSPzMapOf` |  |  |
+| bundled categorical filtration | `Leanify.Types.JFFDzFiltrationOf` |  |  |
+| bundled graded enriched transformation | `Leanify.Types.JFFDzGradedOf` |  |  |
+| bundled integrally shifted bifunctor | `Leanify.Types.JFSTzBifunctorOf` |  |  |
+| bundled slice arrow | `Leanify.Types.JFUAzOverOf` |  |  |
+| bundled coslice arrow | `Leanify.Types.JFUAzUnderOf` |  |  |
+| bundled morphism of structured arrows | `Leanify.Types.JFUAzStructuredArrowOf` |  |  |
+| bundled morphism of costructured arrows | `Leanify.Types.JFUAzCostructuredArrowOf` |  |  |
+| bundled left arrow homotopy | `Leanify.Types.JFUAzLeftOf` |  |  |
+| bundled right arrow homotopy | `Leanify.Types.JFUAzRightOf` |  |  |
+| bundled extra degeneracy datum | `Leanify.Types.JFSSzExtraOf` |  |  |
+| bundled simplicial homotopy datum | `Leanify.Types.JFSSzHomotopyOf` |  |  |
+| bundled quiver | `Leanify.Types.JFSSzQuivOf` |  |  |
+| bundled reflexive quiver | `Leanify.Types.JFSSzReflQuivOf` |  |  |
+| bundled convolution morphism | `Leanify.Types.JFMCzConvOf` |  |  |
+| bundled bundled commutative comonoid | `Leanify.Types.JFMCzCommOf` |  |  |
+| bundled bundled Hopf monoid | `Leanify.Types.JFMCzHopfOf` |  |  |
+| bundled sieve factorization | `Leanify.Types.JFRAzSieveOf` |  |  |
+| bundled zero hypercover refinement | `Leanify.Types.JFRAzRefineOf` |  |  |
+| bundled orthogonal reflection pair | `Leanify.Types.JFRAzOrthogonalOf` |  |  |
+| bundled strict localization datum | `Leanify.Types.JFCHzLocalizationOf` |  |  |
+| bundled choice of ends | `Leanify.Types.JFCHzEndsOf` |  |  |
+| bundled choice of coends | `Leanify.Types.JFCHzCoendsOf` |  |  |
+| bundled categorical radical | `Leanify.Types.JFCHzRadicalOf` |  |  |
+| bundled finite row cohomological spectral sequence starting on page two | `Leanify.Types.JFSIzFiniteOf` |  |  |
+| bundled two row cohomological spectral sequence | `Leanify.Types.JFSIzTwoOf` |  |  |
+| bundled subobject invariant | `Leanify.Types.JFDMzInvariantOf` |  |  |
+| bundled shifted differential module map | `Leanify.Types.JFDMzDifferentialOf` |  |  |
+| bundled categorical zero object | `Leanify.Types.JFZCzVanishOf` |  |  |
+| bundled invertible zero morphism | `Leanify.Types.JFZCzInvertibleOf` |  |  |
+| bundled invertible zero endomorphism | `Leanify.Types.JFZCzEndoOf` |  |  |
+| bundled Dold-Kan component family | `Leanify.Types.JFHSzDoldOf` |  |  |
+| bundled biproduct-equipped pullback square | `Leanify.Types.JFHSzPullbackOf` |  |  |
+| bundled biproduct-equipped pushout square | `Leanify.Types.JFHSzPushoutOf` |  |  |
+| limiting pullback cone of sets | `Leanify.Types.JFHSzSetOf` |  |  |
+| morphism of preordered sets | `Leanify.Types.JFOArPreordOf` |  |  |
+| morphism of partially ordered sets | `Leanify.Types.JFOArPartOrdOf` |  |  |
+| morphism of partially ordered sets in the embedding category | `Leanify.Types.JFOArPartOrdEmbOf` |  |  |
+| morphism of lattices | `Leanify.Types.JFOArLatOf` |  |  |
+| morphism of distributive lattices | `Leanify.Types.JFOArDistLatOf` |  |  |
+| morphism of bounded partially ordered sets | `Leanify.Types.JFOArBddOrdOf` |  |  |
+| morphism of bounded lattices | `Leanify.Types.JFOArBddLatOf` |  |  |
+| morphism of bounded distributive lattices | `Leanify.Types.JFOArBddDistLatOf` |  |  |
+| morphism of Boolean algebras | `Leanify.Types.JFOArBoolAlgOf` |  |  |
+| morphism of Heyting algebras | `Leanify.Types.JFOArHeytAlgOf` |  |  |
+| morphism of frames | `Leanify.Types.JFOArFrmOf` |  |  |
+| morphism of linearly ordered sets | `Leanify.Types.JFOArLinOrdOf` |  |  |
+| bundled category structure enriched in sets | `Leanify.Types.JFCCzEnrichedOf` |  |  |
+| bundled ordinary category structure | `Leanify.Types.JFCCzOrdinaryOf` |  |  |
+| discrete diagram of sets | `Leanify.Types.JFCCzFamilyOf` |  |  |
+| initial set presentation | `Leanify.Types.JFCCzInitialOf` |  |  |
+| terminal set presentation | `Leanify.Types.JFCCzTerminalOf` |  |  |
+| bundled terminal classifier presentation | `Leanify.Types.JFDCzTruthOf` |  |  |
+| bundled opposite diagram admitting a limit | `Leanify.Types.JFDCzDiagramOf` |  |  |
+| pair of indexed object tuples | `Leanify.Types.JFDCzFamiliesOf` |  |  |
+| lax monoidal right adjoint datum | `Leanify.Types.JFDCzAdjunctionOf` |  |  |
+| bundled opposite two-cell | `Leanify.Types.JFCTzOppositeOf` |  |  |
+| pointed set morphism | `Leanify.Types.JFCTzPointedOf` |  |  |
+| bipointed set morphism | `Leanify.Types.JFCTzBipointedOf` |  |  |
+| bipointed function | `Leanify.Types.JFCTzSubtypeOf` |  |  |
+| equivariant function of monoid actions | `Leanify.Types.JFCTzActionOf` |  |  |
+| finite set skeleton object | `Leanify.Types.JFCTzFiniteOf` |  |  |
+| cardinal-bounded subset | `Leanify.Types.JFCTzBoundOf` |  |  |
+| infinite-cardinal subset diagram | `Leanify.Types.JFCTzCoconeOf` |  |  |
+| bundled commutative Hopf algebra isomorphism | `Leanify.Types.JFULzHopfOf` |  |  |
+| pointed set equivalence | `Leanify.Types.JFMOzEquivOf` |  |  |
+| bundled discrete continuous action object | `Leanify.Types.JFDAzActionOf` |  |  |
+| multiplicative equivalence of groups extended by zero | `Leanify.Types.JFDAzEquivOf` |  |  |
+| bundled bounded below cochain complex | `Leanify.Types.JFLBzComplexOf` |  |  |
+| bundled object of the bounded below derived category | `Leanify.Types.JFLBzDerivedOf` |  |  |
+| bundled null-homotopy component system | `Leanify.Types.JFLBzHomotopyOf` |  |  |
+| relative derivation comparison | `Leanify.Types.JFUDzComparisonOf` |  |  |
+| pairwise diagram vertex label | `Leanify.Types.JFDLzPairwiseLabelOf` |  |  |
+| pairwise diagram vertex | `Leanify.Types.JFDLzPairwiseVertexOf` |  |  |
+| multicospan vertex label | `Leanify.Types.JFDLzMulticospanLabelOf` |  |  |
+| multicospan vertex | `Leanify.Types.JFDLzMulticospanVertexOf` |  |  |
+| multispan vertex label | `Leanify.Types.JFDLzMultispanLabelOf` |  |  |
+| multispan vertex | `Leanify.Types.JFDLzMultispanVertexOf` |  |  |
+| bundled composable pair of commutative Hopf algebra maps | `Leanify.Types.JFHCzPairOf` |  |  |
+| tagged symbol string | `Leanify.Types.JFSEzStringOf` |  |  |
+| choice of monotone monoid homomorphism | `Leanify.Types.OrderedMultiplicativeChoice` |  |  |
+| choice of monotone additive monoid homomorphism | `Leanify.Types.OrderedAdditiveChoice` |  |  |
+| choice of monotone zero preserving monoid homomorphism | `Leanify.Types.OrderedZeroChoice` |  |  |
+| choice of star monoid homomorphism | `Leanify.Types.StarMonoidChoice` |  |  |
+| choice of star monoid isomorphism | `Leanify.Types.StarMultiplicativeChoice` |  |  |
+| isomorphism of middle groups | `Leanify.Types.MiddleGroupIso` |  |  |
+| isomorphism of middle additive groups | `Leanify.Types.AddMiddleGroupIso` |  |  |
+| choice of Galois insertion | `Leanify.Types.GaloisInsertionData` |  |  |
+| closed input | `Leanify.Types.ClosedInput` |  |  |
+| choice of Galois coinsertion | `Leanify.Types.GaloisCoinsertionData` |  |  |
+| open input | `Leanify.Types.OpenInput` |  |  |
+| choice of coalgebra automorphism | `Leanify.Types.CoalgebraAutomorphismChoice` |  |  |
+| Coxeter system | `Leanify.Types.MarkedCoxeterGroup` |  |  |
+| action block | `Leanify.Types.MulPointedBlock` |  |  |
+| right transversal | `Leanify.Types.RightTransversalData` |  |  |
+| additive action block | `Leanify.Types.AddPointedBlock` |  |  |
+| additive right transversal | `Leanify.Types.AddRightTransversalData` |  |  |
+| transversal difference class | `Leanify.Types.DifferenceClassData` |  |  |
+| square integer matrix | `Leanify.Types.IntegerSquareMatrix` |  |  |
+| element of the Serre Lie algebra | `Leanify.Types.SerrePoint` |  |  |
+| element of a product of dihedral groups | `Leanify.Types.DihedralTuple` |  |  |
+| element of a dihedral quandle | `Leanify.Types.DihedralQuandlePoint` |  |  |
+| positive tolerance | `Leanify.Types.AdmissibleTolerance` |  |  |
+| pivot-marked matrix | `Leanify.Types.EchelonOutput` |  |  |
+| isometry between bilinear forms | `Leanify.Types.BilinearFormIsometry` |  |  |
+| rational circle character of the integers | `Leanify.Types.IntegerCircleChar` |  |  |
+| linear recurrence | `Leanify.Types.RecurrenceSpecification` |  |  |
+| equivalence of linear representations | `Leanify.Types.RepresentationIsoData` |  |  |
+| submodule of the representation space | `Leanify.Types.RepresentationSubmodule` |  |  |
+| simplicial face | `Leanify.Types.MarkedFaceData` |  |  |
+| filled cell | `Leanify.Types.FilledTableauCell` |  |  |
+| word on the coordinates | `Leanify.Types.FocusWord` |  |  |
+| choice of top-preserving map | `Leanify.Types.TopMapChoice` |  |  |
+| choice of bottom-preserving map | `Leanify.Types.BottomMapChoice` |  |  |
+| weight of the adjoint module | `Leanify.Types.AdjointWeightData` |  |  |
+| element of the carrier | `Leanify.Types.GroupZeroPoint` |  |  |
+| ascending sequence in the order | `Leanify.Types.OmegaObjectChain` |  |  |
+| element of the opposite additive monoid | `Leanify.Types.OppositeSummand` |  |  |
+| abelian group element | `Leanify.Types.AbelianCarrierElement` |  |  |
+| element of the power algebra quotient | `Leanify.Types.FreeProductPowerClass` |  |  |
+| infinite-degree separable algebraic extension | `Leanify.Types.InfiniteSeparableExtension` |  |  |
+| algebraic closure embedding | `Leanify.Types.AlgebraicEmbedding` |  |  |
+| system of embedding coordinates | `Leanify.Types.EmbeddingCoordinates` |  |  |
+| element of the serre lie algebra of type a | `Leanify.Types.CartanPointA` |  |  |
+| element of the serre lie algebra of type b | `Leanify.Types.CartanPointB` |  |  |
+| element of the serre lie algebra of type c | `Leanify.Types.CartanPointC` |  |  |
+| element of the serre lie algebra of type d | `Leanify.Types.CartanPointD` |  |  |
+| element of the serre lie algebra of type e-six | `Leanify.Types.CartanPointE6` |  |  |
+| element of the serre lie algebra of type e-seven | `Leanify.Types.CartanPointE7` |  |  |
+| element of the serre lie algebra of type e-eight | `Leanify.Types.CartanPointE8` |  |  |
+| element of the serre lie algebra of type f-four | `Leanify.Types.CartanPointF4` |  |  |
+| element of the serre lie algebra of type g-two | `Leanify.Types.CartanPointG2` |  |  |
+| root datum | `Leanify.Types.IntegralRootDatum` |  |  |
+| conjugacy class of splittings | `Leanify.Types.SplittingOrbit` |  |  |
+| additive conjugacy class of splittings | `Leanify.Types.AddSplittingOrbit` |  |  |
+| relation vector | `Leanify.Types.FiniteModulePresentationRelation` |  |  |
+| defining relation polynomial | `Leanify.Types.AlgebraQuotientDatumRelation` |  |  |
+| element of the carrier | `Leanify.Types.SemimoduleCatElement` |  |  |
+| element of the carrier | `Leanify.Types.CommAlgCatElement` |  |  |
+| element of the carrier | `Leanify.Types.CommBialgCatElement` |  |  |
+| element of the carrier | `Leanify.Types.CommHopfAlgCatElement` |  |  |
+| element of the carrier | `Leanify.Types.MagmaCatElement` |  |  |
+| element of the carrier | `Leanify.Types.AddMagmaCatElement` |  |  |
+| element of the carrier | `Leanify.Types.SemiRingCatElement` |  |  |
+| element of the carrier | `Leanify.Types.CommSemiRingCatElement` |  |  |
+| chain homotopy equivalence | `Leanify.Types.ChainEquivDatum` |  |  |
+| chain homotopy | `Leanify.Types.ChainHomotopyDatum` |  |  |
+| cochain homotopy equivalence | `Leanify.Types.CochainEquivDatum` |  |  |
+| cochain homotopy | `Leanify.Types.CochainHomotopyDatum` |  |  |
+| arrow in the category of semimodules | `Leanify.Types.NamedSemimoduleCatArrow` |  |  |
+| arrow in the category of modules | `Leanify.Types.NamedModuleCatArrow` |  |  |
+| arrow in the category of algebras | `Leanify.Types.NamedAlgCatArrow` |  |  |
+| arrow in the category of commutative algebras | `Leanify.Types.NamedCommAlgCatArrow` |  |  |
+| arrow in the category of coalgebras | `Leanify.Types.NamedCoalgCatArrow` |  |  |
+| arrow in the category of bialgebras | `Leanify.Types.NamedBialgCatArrow` |  |  |
+| arrow in the category of commutative bialgebras | `Leanify.Types.NamedCommBialgCatArrow` |  |  |
+| arrow in the category of hopf algebras | `Leanify.Types.NamedHopfAlgCatArrow` |  |  |
+| arrow in the category of commutative hopf algebras | `Leanify.Types.NamedCommHopfAlgCatArrow` |  |  |
+| arrow in the category of magmas | `Leanify.Types.NamedMagmaCatArrow` |  |  |
+| arrow in the category of additive magmas | `Leanify.Types.NamedAddMagmaCatArrow` |  |  |
+| arrow in the category of semigroups | `Leanify.Types.NamedSemigrpArrow` |  |  |
+| arrow in the category of additive semigroups | `Leanify.Types.NamedAddSemigrpArrow` |  |  |
+| arrow in the category of monoids | `Leanify.Types.NamedMonCatArrow` |  |  |
+| arrow in the category of additive monoids | `Leanify.Types.NamedAddMonCatArrow` |  |  |
+| arrow in the category of commutative monoids | `Leanify.Types.NamedCommMonCatArrow` |  |  |
+| arrow in the category of additive commutative monoids | `Leanify.Types.NamedAddCommMonCatArrow` |  |  |
+| arrow in the category of groups | `Leanify.Types.NamedGrpCatArrow` |  |  |
+| arrow in the category of additive groups | `Leanify.Types.NamedAddGrpCatArrow` |  |  |
+| arrow in the category of commutative groups | `Leanify.Types.NamedCommGrpCatArrow` |  |  |
+| arrow in the category of abelian groups | `Leanify.Types.NamedAddCommGrpCatArrow` |  |  |
+| arrow in the category of rings | `Leanify.Types.NamedRingCatArrow` |  |  |
+| arrow in the category of commutative rings | `Leanify.Types.NamedCommRingCatArrow` |  |  |
+| arrow in the category of semirings | `Leanify.Types.NamedSemiRingCatArrow` |  |  |
+| arrow in the category of commutative semirings | `Leanify.Types.NamedCommSemiRingCatArrow` |  |  |
+| arrow in the category of boolean rings | `Leanify.Types.NamedBoolRingArrow` |  |  |
+| saturated submonoid | `Leanify.Types.SaturatedMonoidChoice` |  |  |
+| saturated additive submonoid | `Leanify.Types.SaturatedAddMonoidChoice` |  |  |
+| additive automorphism | `Leanify.Types.AdditiveAutomorphismChoice` |  |  |
+| choice of star subalgebra | `Leanify.Types.UnitalStarAlgebraChoice` |  |  |
+| homogeneous ideal | `Leanify.Types.GradingIdealData` |  |  |
+| graded ring endomorphism | `Leanify.Types.GradingEndoData` |  |  |
+| unit in the quotient | `Leanify.Types.QuotientUnitClass` |  |  |
+| additive unit in the quotient | `Leanify.Types.AddQuotientUnitClass` |  |  |
+| coinvariant class of a representation | `Leanify.Types.RepresentationCoinvariant` |  |  |
+| formal product of natural numbers | `Leanify.Types.NaturalProductExpression` |  |  |
+| printed product expression | `Leanify.Types.PrintedProductExpressionData` |  |  |
+| formal sum of natural numbers | `Leanify.Types.NaturalSumExpression` |  |  |
+| printed sum expression | `Leanify.Types.PrintedSumExpressionData` |  |  |
+| operator in the weak operator topology | `Leanify.Types.JBWeakOperatorOf` |  |  |
+| continuous semilinear operator | `Leanify.Types.JBSemiOperatorOf` |  |  |
+| continuous alternating map | `Leanify.Types.JBContinuousAltOf` |  |  |
+| continuous multilinear map on equal factors | `Leanify.Types.JBContMultiOf` |  |  |
+| multilinear map on equal factors with specified topologies | `Leanify.Types.JBEqualFactorMultiOf` |  |  |
+| bicontinuous algebra isomorphism | `Leanify.Types.JBContAlgebraIsoOf` |  |  |
+| algebra isomorphism between spaces with specified topologies | `Leanify.Types.JBBareAlgebraIsoOf` |  |  |
+| function of prescribed differentiability supported in a specified compact set | `Leanify.Types.JBSupportedDerivativeOf` |  |  |
+| function with a specified compact set and regularity index | `Leanify.Types.JBFunctionWithCompactOf` |  |  |
+| space of isometric equivalences | `Leanify.Types.JBIsometricArrowOf` |  |  |
+| space of dilation equivalences | `Leanify.Types.JBSimilarityArrowOf` |  |  |
+| space of uniform equivalences | `Leanify.Types.JBUniformArrowOf` |  |  |
+| space of pseudo-epimorphisms | `Leanify.Types.JBLiftingArrowOf` |  |  |
+| space of multiplicative homeomorphisms | `Leanify.Types.JBHomeoMulOf` |  |  |
+| space of additive homeomorphisms | `Leanify.Types.JBHomeoAddOf` |  |  |
+| point of a restricted product relative to a filter | `Leanify.Types.JBFamilyRestrictedOf` |  |  |
+| tuple in a product with specified subsets and a filter | `Leanify.Types.JBFamilyUnrestrictedOf` |  |  |
+| closed cone over an ordered semiring | `Leanify.Types.JBClosedOrderedConeOf` |  |  |
+| subset with a specified ambient topology | `Leanify.Types.JBTopSubsetOf` |  |  |
+| sequence in a Hilbert space | `Leanify.Types.JBHilbertSeqOf` |  |  |
+| local trivialization of a bundle projection | `Leanify.Types.JBTrivializationDatumOf` |  |  |
+| local pretrivialization of a bundle projection | `Leanify.Types.JBPretrivializationDatumOf` |  |  |
+| open partial homeomorphism over a specified base set | `Leanify.Types.JBTrivializationChartOf` |  |  |
+| partial equivalence over a specified base set | `Leanify.Types.JBPretrivializationChartOf` |  |  |
+| family of pretrivializations | `Leanify.Types.JBAtlasFamilyOf` |  |  |
+| fiber prebundle | `Leanify.Types.JBFiberPreDataOf` |  |  |
+| vector prebundle | `Leanify.Types.JBVectorPreDataOf` |  |  |
+| point in an overlap of two bundle charts | `Leanify.Types.JBFibreOverlapOf` |  |  |
+| pair of fiber coordinate maps | `Leanify.Types.JBFibreTransitionsOf` |  |  |
+| point of the tangent bundle of a charted space | `Leanify.Types.JBTangentBundlePointOf` |  |  |
+| base point for a tangent bundle | `Leanify.Types.JBChartedBasePointOf` |  |  |
+| corner model | `Leanify.Types.JBCornerPresentationOf` |  |  |
+| partial equivalence between two types | `Leanify.Types.JBModelPartialOf` |  |  |
+| charted space core | `Leanify.Types.JBChartedSeedOf` |  |  |
+| family of partial equivalences between two types | `Leanify.Types.JBChartSeedAtlasOf` |  |  |
+| pair of vectors in one fiber of a Riemannian vector bundle | `Leanify.Types.JBRiemannianVectorsOf` |  |  |
+| implicit function system on Banach spaces | `Leanify.Types.JBImplicitGeneralOf` |  |  |
+| function with a proposed strict derivative at a point | `Leanify.Types.JBStrictJetOf` |  |  |
+| bounded right inverse of a continuous semilinear map | `Leanify.Types.JBRightSectionOf` |  |  |
+| rank-one decomposition for a Schauder basis | `Leanify.Types.JBSchauderPiecesOf` |  |  |
+| sequence of vectors in a normed space | `Leanify.Types.JBVectorSeqOf` |  |  |
+| Fredholm decomposition of an operator | `Leanify.Types.JBFredholmPiecesOf` |  |  |
+| subset with an ambient type | `Leanify.Types.JBFredholmPartOf` |  |  |
+| member of a vector-valued Bessel potential space | `Leanify.Types.JBGeneralPotentialOf` |  |  |
+| pair of a tempered distribution and an Lebesgue space element | `Leanify.Types.JBPotentialPairOf` |  |  |
+| test function of prescribed differentiability on an open set | `Leanify.Types.JBOpenTestFunctionOf` |  |  |
+| candidate test function of specified order | `Leanify.Types.JBOpenTestCandidateOf` |  |  |
+| member of a tagged box prepartition | `Leanify.Types.JBTaggedMemberOf` |  |  |
+| point with a specified ambient box | `Leanify.Types.JBAmbientBoxPointOf` |  |  |
+| box-additive map on a specified domain | `Leanify.Types.JBBoxAdditiveDataOf` |  |  |
+| function of boxes on a specified domain | `Leanify.Types.JBBoxValuesOf` |  |  |
+| pair of possibly empty boxes | `Leanify.Types.JBPossiblyEmptyBoxesOf` |  |  |
+| bicontinuous semilinear equivalence | `Leanify.Types.JBBicontSemiOf` |  |  |
+| semilinear equivalence of spaces with topologies | `Leanify.Types.JBTopologicalSemiOf` |  |  |
+| isometric semilinear equivalence | `Leanify.Types.JBIsometricSemiOf` |  |  |
+| semilinear equivalence of seminormed modules | `Leanify.Types.JBNormedSemiOf` |  |  |
+| affine isometric equivalence | `Leanify.Types.JBAffineIsometryDataOf` |  |  |
+| affine equivalence of normed torsors | `Leanify.Types.JBAffineNormedEquivOf` |  |  |
+| Delone configuration | `Leanify.Types.JBDeloneConfigurationOf` |  |  |
+| doubly marked isometric realization | `Leanify.Types.JBMarkedRealizationOf` |  |  |
+| family of subsets with a specified ground set | `Leanify.Types.JBSetCollectionOf` |  |  |
+| inverse sequence of finite sets | `Leanify.Types.JBFinitaryTowerOf` |  |  |
+| profinite cone over an inverse sequence of finite sets | `Leanify.Types.JBProfiniteConeOf` |  |  |
+| continuous map between specified topological spaces | `Leanify.Types.JBContinuousPairOf` |  |  |
+| section subject to a prelocal predicate | `Leanify.Types.JBPrelocalSectionOf` |  |  |
+| restriction problem for a prelocal predicate | `Leanify.Types.JBPrelocalTestOf` |  |  |
+| cocone of sets under a diagram of topological spaces | `Leanify.Types.JBTopSetCoconeOf` |  |  |
+| partial shrinking of a cover subject to a condition | `Leanify.Types.JBRefinementDatumOf` |  |  |
+| subfamily with a prescribed condition | `Leanify.Types.JBRefinementMembersOf` |  |  |
+| point in the étale space of a presheaf | `Leanify.Types.JBEtalePointOf` |  |  |
+| germ of a presheaf at a specified point | `Leanify.Types.JBPresheafGermOf` |  |  |
+| distinguished block of an ordered chain partition | `Leanify.Types.JBMarkedChainBlockOf` |  |  |
+| map between standard finite chains | `Leanify.Types.JBFiniteChainMapOf` |  |  |
+| subcomplex of a relative CW complex | `Leanify.Types.JBCWSubcomplexDataOf` |  |  |
+| homology pretheory in a specified degree | `Leanify.Types.JBPretheoryDegreeOf` |  |  |
+| natural transformation of functors on topological spaces | `Leanify.Types.JBComparisonTheoryOf` |  |  |
+| categorical left homotopy | `Leanify.Types.JBLeftHomotopyDataOf` |  |  |
+| candidate left homotopy arrow | `Leanify.Types.JBLeftHomotopyMapOf` |  |  |
+| precylinder in a small category | `Leanify.Types.JBPrecylinderDataOf` |  |  |
+| categorical right homotopy | `Leanify.Types.JBRightHomotopyDataOf` |  |  |
+| candidate right homotopy arrow | `Leanify.Types.JBRightHomotopyMapOf` |  |  |
+| prepath object in a small category | `Leanify.Types.JBPrepathDataOf` |  |  |
+| degree in a specified indexing type | `Leanify.Types.JBReedyDegreeOf` |  |  |
+| nonterminal stage of a relative cell complex | `Leanify.Types.JBAttachmentStageOf` |  |  |
+| simplicial set pair | `Leanify.Types.JBSimplicialPairOf` |  |  |
+| simplicial arrow | `Leanify.Types.JBSimplicialArrowOf` |  |  |
+| nondegenerate simplex representative | `Leanify.Types.JBNDSimplexOf` |  |  |
+| paired simplex of the first kind | `Leanify.Types.JBFirstKindOf` |  |  |
+| paired simplex of the second kind | `Leanify.Types.JBSecondKindOf` |  |  |
+| ranked simplex of the second kind | `Leanify.Types.JBRankedSimplexOf` |  |  |
+| weakly ranked core index | `Leanify.Types.JBWeakRankedIndexOf` |  |  |
+| one-simplex in a two-truncation | `Leanify.Types.JBTruncOneOf` |  |  |
+| two-simplex in a two-truncation | `Leanify.Types.JBTruncTwoOf` |  |  |
+| path step in a one-truncation | `Leanify.Types.JBOneStepOf` |  |  |
+| edge in a one-truncation | `Leanify.Types.JBOneArrowOf` |  |  |
+| vertex in a one-truncation | `Leanify.Types.JBOneTruncVertexOf` |  |  |
+| strict Segal path | `Leanify.Types.JBSegalPathOf` |  |  |
+| strict Segal simplex | `Leanify.Types.JBSegalSimplexOf` |  |  |
+| admissible truncated Segal path | `Leanify.Types.JBShortSegalPathOf` |  |  |
+| truncated Segal simplex | `Leanify.Types.JBShortSegalSimplexOf` |  |  |
+| Segal concatenation datum | `Leanify.Types.JBSegalJoinOf` |  |  |
+| simplicial cylinder map | `Leanify.Types.JBSimpCylinderMapOf` |  |  |
+| union product simplex of the first kind | `Leanify.Types.JBUnionFirstOf` |  |  |
+| Hilbert structure | `Leanify.Types.JBRealHilbertCertOf` |  |  |
+| profinite tower cone | `Leanify.Types.JBLightConeOf` |  |  |
+| comparison cone for a light diagram | `Leanify.Types.JBLightCandidateOf` |  |  |
+| possibly empty box | `Leanify.Types.JBExtendedBoxOf` |  |  |
+| augmented simplex index code | `Leanify.Types.JBAugCodeOf` |  |  |
+| element of the lattice of open subsets | `Leanify.Types.JBOOpenOf` |  |  |
+| element of the subgroup lattice | `Leanify.Types.JBOGroupOf` |  |  |
+| element of the additive subgroup lattice | `Leanify.Types.JBOAddGroupOf` |  |  |
+| ordered affine triangle | `Leanify.Types.JBAffineTriangleOf` |  |  |
+| real ray vector | `Leanify.Types.JBRealRayVectorOf` |  |  |
+| constant value along a filter | `Leanify.Types.JBDependsValueOf` |  |  |
+| section along a filter | `Leanify.Types.JBDependsSectionOf` |  |  |
+| submodule rank recursion datum | `Leanify.Types.JBRankStepOf` |  |  |
+| finite basis rank recursion | `Leanify.Types.JBRankFiniteOf` |  |  |
+| bounded rank recursion | `Leanify.Types.JBRankBoundOf` |  |  |
+| submodule recursion value | `Leanify.Types.JBRankResultOf` |  |  |
+| Hahn module element | `Leanify.Types.JBHahnElementOf` |  |  |
+| Hahn series for a scalar action | `Leanify.Types.JBHahnSeriesOf` |  |  |
+| finite Galois intermediate field | `Leanify.Types.JBGaloisPartOf` |  |  |
+| conjugate root class | `Leanify.Types.JBConjugateClassOf` |  |  |
+| orbit class | `Leanify.Types.JBOrbitClassOf` |  |  |
+| cyclotomic ring element | `Leanify.Types.JBCycloRingEltOf` |  |  |
+| ambient cyclotomic field element | `Leanify.Types.JBCycloImageEltOf` |  |  |
+| reduced polynomial over a finite field | `Leanify.Types.JBReducedPolyOf` |  |  |
+| function on a finite field power | `Leanify.Types.JBFiniteFunctionOf` |  |  |
+| marked universal lifting datum | `Leanify.Types.JBFreeLiftOf` |  |  |
+| marked additive lifting datum | `Leanify.Types.JBFreeAddLiftOf` |  |  |
+| ordered pair of simplices | `Leanify.Types.JBSimplexPairOf` |  |  |
+| scheme gluing index | `Leanify.Types.SchemePatchIndex` |  |  |
+| affine chart embedding | `Leanify.Types.AffineChartEmbedding` |  |  |
+| scheme subset | `Leanify.Types.SchemeSubsetData` |  |  |
+| affine target condition | `Leanify.Types.AffineTargetCondition` |  |  |
+| comparison patch | `Leanify.Types.LiftComparisonPatch` |  |  |
+| patch endomorphism system | `Leanify.Types.LocalColimitMaps` |  |  |
+| pointed affine atlas | `Leanify.Types.PointedAtlas` |  |  |
+| marked ringed space | `Leanify.Types.MarkedRingedSpace` |  |  |
+| marked presheafed space | `Leanify.Types.MarkedPresheafSpace` |  |  |
+| presheafed space gluing index | `Leanify.Types.PresheafPatchIndex` |  |  |
+| ringed space gluing index | `Leanify.Types.RingedPatchIndex` |  |  |
+| locally ringed space gluing index | `Leanify.Types.LocalPatchIndex` |  |  |
+| arrow of commutative rings | `Leanify.Types.SectionRingArrow` |  |  |
+| rational closed ball | `Leanify.Types.RationalBallSpec` |  |  |
+| pointed transition system | `Leanify.Types.MarkedTransitionSystem` |  |  |
+| prime weighting | `Leanify.Types.RealPrimeWeight` |  |  |
+| prime power weighting | `Leanify.Types.RealPowerWeight` |  |  |
+| preorder comparison | `Leanify.Types.WeakComparisonRule` |  |  |
+| partial order comparison | `Leanify.Types.PartialComparisonRule` |  |  |
+| linear order comparison | `Leanify.Types.TotalComparisonRule` |  |  |
+| enumerated finite set | `Leanify.Types.FiniteEnumerationData` |  |  |
+| set with a distinguished element | `Leanify.Types.PointedCarrierData` |  |  |
+| admissible Galois insertion input | `Leanify.Types.InsertionChoiceInput` |  |  |
+| admissible Galois coinsertion input | `Leanify.Types.CoinsertionChoiceInput` |  |  |
+| inhabited carrier | `Leanify.Types.InhabitedCarrierData` |  |  |
+| finiteness alternative | `Leanify.Types.CardinalityDichotomy` |  |  |
+| singleton alternative | `Leanify.Types.SingletonDichotomy` |  |  |
+| partially ordered carrier | `Leanify.Types.OrderedCarrierForBounds` |  |  |
+| extended order point | `Leanify.Types.AdjoinedOrderPoint` |  |  |
+| listed finite set | `Leanify.Types.FintypeCarrierData` |  |  |
+| carrier admitting an enumeration | `Leanify.Types.EnumerationExistenceData` |  |  |
+| local plot test | `Leanify.Types.OpenPlotTest` |  |  |
+| diffeological subset | `Leanify.Types.DiffeologicalSubset` |  |  |
+| marked smooth partition of unity | `Leanify.Types.SmoothWeightSample` |  |  |
+| marked singular manifold | `Leanify.Types.SingularChartPoint` |  |  |
+| coordinate change test | `Leanify.Types.GroupoidCoordinateChange` |  |  |
+| diffeomorphism test | `Leanify.Types.SmoothPairSample` |  |  |
+| sampled integer recurrence | `Leanify.Types.IntegerHistorySample` |  |  |
+| ascending stage | `Leanify.Types.SuccStageSample` |  |  |
+| descending stage | `Leanify.Types.PredStageSample` |  |  |
+| empty carrier | `Leanify.Types.EmptyCarrierWitness` |  |  |
+| local presentation generator | `Leanify.Types.LocalPresentationGenerator` |  |  |
+| indexed local sheaf generator | `Leanify.Types.MarkedSheafGenerator` |  |  |
+| local presentation relation | `Leanify.Types.LocalPresentationRelation` |  |  |
+| balanced multiset pair | `Leanify.Types.BalancedMultisets` |  |  |
+| logical transport problem | `Leanify.Types.LogicalTransport` |  |  |
+| marked proposition fiber | `Leanify.Types.PropositionFiberPoint` |  |  |
+| double negation rule | `Leanify.Types.DoubleNegationRule` |  |  |
+| weakly regular quotient tower | `Leanify.Types.WeakRegularTower` |  |  |
+| regular quotient tower | `Leanify.Types.RegularTower` |  |  |
+| unsigned decimal measurement | `Leanify.Types.ExactDecimalSample` |  |  |
+| exact nonnegative magnitude | `Leanify.Types.NonnegativeRationalSample` |  |  |
+| lazy list | `Leanify.Types.PureLazyList` |  |  |
+| semiring endomorphism | `Leanify.Types.ChosenSelfHom` |  |  |
+| compatible self action | `Leanify.Types.TowerSelfAction` |  |  |
+| tape symbol code | `Leanify.Types.TapeSymbolCode` |  |  |
+| pointed predicate equivalence | `Leanify.Types.PredicateTransport` |  |  |
+| bundled short complex isomorphism | `Leanify.Types.JFScAIsoOf` |  |  |
+| bundled dual short complex | `Leanify.Types.JFScCDualOf` |  |  |
+| bundled diagram of short complexes | `Leanify.Types.JFScDDiagramOf` |  |  |
+| bundled short complex of diagrams | `Leanify.Types.JFScDRowOf` |  |  |
+| bundled natural comparison of short complex images | `Leanify.Types.JFScDCompareOf` |  |  |
+| bundled natural isomorphism of short complex images | `Leanify.Types.JFScDIsoOf` |  |  |
+| bundled contravariant diagram | `Leanify.Types.JFFVaContraOf` |  |  |
+| bundled diagram in the opposite | `Leanify.Types.JFFVaDualOf` |  |  |
+| bundled diagram | `Leanify.Types.JFFVaCovOf` |  |  |
+| bundled contravariant diagram in the opposite | `Leanify.Types.JFFVaTwiceOf` |  |  |
+| bundled curried bifunctor | `Leanify.Types.JFFBCBiOf` |  |  |
+| bundled product diagram | `Leanify.Types.JFFBCProdOf` |  |  |
+| bundled curried trifunctor | `Leanify.Types.JFFBCTriOf` |  |  |
+| bundled pointed functor chain | `Leanify.Types.JFFWHChainOf` |  |  |
+| bundled pointed bifunctor restriction | `Leanify.Types.JFFWHRestrictionOf` |  |  |
+| bundled base change cospan | `Leanify.Types.JFSLPCospanOf` |  |  |
+| subgroup of the Galois group | `Leanify.Types.ExtensionAutomorphismSubgroup` |  |  |
+| endomorphism of the left regular action | `Leanify.Types.LeftRegularActionEnd` |  |  |
+| endomorphism of the right regular action | `Leanify.Types.RightRegularActionEnd` |  |  |
+| endomorphism of the left regular additive action | `Leanify.Types.LeftAddRegularActionEnd` |  |  |
+| endomorphism of the right regular additive action | `Leanify.Types.RightAddRegularActionEnd` |  |  |
+| equivariant monoid automorphism | `Leanify.Types.EquivariantMonoidAutomorphism` |  |  |
+| equivariant ring automorphism | `Leanify.Types.EquivariantRingAutomorphism` |  |  |
+| equivariant module automorphism | `Leanify.Types.EquivariantModuleAutomorphism` |  |  |
+| equivariant self map | `Leanify.Types.MulEquivariantSelf` |  |  |
+| equivariant map into the square | `Leanify.Types.MulEquivariantIntoSquare` |  |  |
+| equivariant self map of the square | `Leanify.Types.MulEquivariantSquareEnd` |  |  |
+| translation equivariant self map | `Leanify.Types.AddEquivariantSelf` |  |  |
+| translation equivariant map into the square | `Leanify.Types.AddEquivariantIntoSquare` |  |  |
+| translation equivariant self map of the square | `Leanify.Types.AddEquivariantSquareEnd` |  |  |
+| quotient by a monic polynomial | `Leanify.Types.MonicPolynomialResidue` |  |  |
+| residue class | `Leanify.Types.MonicResidueClass` |  |  |
+| quotient by a nonzero polynomial | `Leanify.Types.NonzeroPolynomialResidue` |  |  |
+| choice of Lie module | `Leanify.Types.LieRepresentationObject` |  |  |
+| vector of a Lie module | `Leanify.Types.LieRepresentationVector` |  |  |
+| tensor of the Lie algebra and module | `Leanify.Types.LieRepresentationTensor` |  |  |
+| Lie submodule | `Leanify.Types.LieRepresentationPart` |  |  |
+| even block matrix | `Leanify.Types.EvenBlockMatrix` |  |  |
+| odd block matrix | `Leanify.Types.OddBlockMatrix` |  |  |
+| measure on the natural numbers | `Leanify.Types.JBNatLawMeasureOf` |  |  |
+| Borel measure on the real line | `Leanify.Types.JBRealLawMeasureOf` |  |  |
+| binomial parameter pair | `Leanify.Types.JBBinomialParametersOf` |  |  |
+| positive success probability | `Leanify.Types.JBSuccessProbabilityOf` |  |  |
+| Poisson rate | `Leanify.Types.JBPoissonRateOf` |  |  |
+| positive parameter pair | `Leanify.Types.JBPositiveParametersOf` |  |  |
+| Cauchy parameter pair | `Leanify.Types.JBCauchyParametersOf` |  |  |
+| Bernoulli parameter triple | `Leanify.Types.JBBernoulliParametersOf` |  |  |
+| transition kernel | `Leanify.Types.JBKernelArrowOf` |  |  |
+| joint transition kernel | `Leanify.Types.JBJointKernelOf` |  |  |
+| composable pair of Markov kernels | `Leanify.Types.JBMarkovChainPairOf` |  |  |
+| conditional pair of Markov kernels | `Leanify.Types.JBMarkovConditionalOf` |  |  |
+| common-source pair of Markov kernels | `Leanify.Types.JBMarkovCommonOf` |  |  |
+| ordered pair of Markov kernels | `Leanify.Types.JBMarkovParallelOf` |  |  |
+| kernel on a pointed product | `Leanify.Types.JBKernelSectionOf` |  |  |
+| kernel extension datum | `Leanify.Types.JBAugmentedKernelOf` |  |  |
+| kernel relabelling | `Leanify.Types.JBKernelRelabelOf` |  |  |
+| measure on a specified space | `Leanify.Types.JBSpaceMeasureOf` |  |  |
+| joint measure | `Leanify.Types.JBBivariateLawOf` |  |  |
+| measure on a space of measures | `Leanify.Types.JBNestedMeasureOf` |  |  |
+| probability and kernel pair | `Leanify.Types.JBMeasureAndKernelOf` |  |  |
+| enumerated system of probability measures | `Leanify.Types.JBProbabilityFamilyOf` |  |  |
+| Bernoulli subset parameter pair | `Leanify.Types.JBSubsetParametersOf` |  |  |
+| random subset experiment | `Leanify.Types.JBSubsetExperimentOf` |  |  |
+| multivariate Gaussian parameter pair | `Leanify.Types.JBGaussianParametersOf` |  |  |
+| real Schwartz function on the line | `Leanify.Types.JBRealSchwartzOf` |  |  |
+| dual-valued Schwartz function on the line | `Leanify.Types.JBDualSchwartzOf` |  |  |
+| bounded continuous real function on the line | `Leanify.Types.JBBoundedRealLineOf` |  |  |
+| continuous real function vanishing at infinity on the line | `Leanify.Types.JBVanishingRealLineOf` |  |  |
+| complex Schwartz function on the line | `Leanify.Types.JBComplexSchwartzOf` |  |  |
+| ordered pair of complex Schwartz functions on the line | `Leanify.Types.JBSchwartzFactorsOf` |  |  |
+| Schwartz space endomorphism | `Leanify.Types.JBSchwartzEndOf` |  |  |
+| Schwartz space endomorphism continuous in the Schwartz topology | `Leanify.Types.JBSchwartzContinuousEndOf` |  |  |
+| complex tempered distribution on the line | `Leanify.Types.JBRealLineDistributionOf` |  |  |
+| square integrable complex function class on the line | `Leanify.Types.JBRealLineLTwoOf` |  |  |
+| complex test function on the line | `Leanify.Types.JBRealLineTestOf` |  |  |
+| indexed vector space basis | `Leanify.Types.JBBasisSpaceOf` |  |  |
+| finite ordered basis | `Leanify.Types.JBOrderedBasisSpaceOf` |  |  |
+| spanning configuration | `Leanify.Types.JBSpanningSetOf` |  |  |
+| independent configuration | `Leanify.Types.JBIndependentSetOf` |  |  |
+| basis extension problem | `Leanify.Types.JBBasisSandwichOf` |  |  |
+| finite-dimensional space | `Leanify.Types.JBFiniteSpaceOf` |  |  |
+| space of specified finite dimension | `Leanify.Types.JBRankedSpaceOf` |  |  |
+| vector line | `Leanify.Types.JBLineSpaceOf` |  |  |
+| complete subspace flag | `Leanify.Types.JBBasisFlagOf` |  |  |
+| pair of indexed bases | `Leanify.Types.JBBasisPairOf` |  |  |
+| matrix basis datum | `Leanify.Types.JBMatrixShapeOf` |  |  |
+| exterior power datum | `Leanify.Types.JBExteriorDegreeOf` |  |  |
+| ordered orthonormal basis | `Leanify.Types.JBOrderedOrthoOf` |  |  |
+| finite ordered Hilbert basis | `Leanify.Types.JBOrderedHilbertOf` |  |  |
+| indexed Hilbert basis | `Leanify.Types.JBGeneralHilbertOf` |  |  |
+| spanning orthonormal list | `Leanify.Types.JBOrthoSpanOf` |  |  |
+| total orthonormal list | `Leanify.Types.JBOrthoTotalOf` |  |  |
+| orthonormal system of dense span | `Leanify.Types.JBOrthoDenseOf` |  |  |
+| total orthonormal system | `Leanify.Types.JBOrthoCompleteOf` |  |  |
+| constant family entry | `Leanify.Types.ConstantIndexSource` |  |  |
+| ordinary product entry | `Leanify.Types.ConstantIndexTarget` |  |  |
+| jointly indexed triple | `Leanify.Types.NestedIndexSource` |  |  |
+| successively indexed triple | `Leanify.Types.NestedIndexTarget` |  |  |
+| product indexed entry | `Leanify.Types.IndependentIndexSource` |  |  |
+| doubly indexed entry | `Leanify.Types.IndependentIndexTarget` |  |  |
+| parametrized tagged entry | `Leanify.Types.DistributeIndexSource` |  |  |
+| tagged product entry | `Leanify.Types.DistributeIndexTarget` |  |  |
+| entry at a fixed index | `Leanify.Types.FixedIndexSource` |  |  |
+| selected fibre element | `Leanify.Types.FixedIndexTarget` |  |  |
+| entry at fixed coordinates | `Leanify.Types.FixedIndicesSource` |  |  |
+| selected cell element | `Leanify.Types.FixedIndicesTarget` |  |  |
+| admissibly indexed entry | `Leanify.Types.RestrictedIndexSource` |  |  |
+| restricted family entry | `Leanify.Types.RestrictedIndexTarget` |  |  |
+| pullback family entry | `Leanify.Types.PullIndexSource` |  |  |
+| original family entry | `Leanify.Types.PullIndexTarget` |  |  |
+| source family entry | `Leanify.Types.PushIndexSource` |  |  |
+| relabelled family entry | `Leanify.Types.PushIndexTarget` |  |  |
+| trivialized family entry | `Leanify.Types.TrivializeIndexSource` |  |  |
+| trivialization coordinate | `Leanify.Types.TrivializeIndexTarget` |  |  |
+| tagged preimage point | `Leanify.Types.TaggedInverseSource` |  |  |
+| map domain point | `Leanify.Types.TaggedInverseTarget` |  |  |
+| restricted range entry | `Leanify.Types.TaggedRangeSource` |  |  |
+| constrained map point | `Leanify.Types.TaggedRangeTarget` |  |  |
+| admissible fibre point | `Leanify.Types.TaggedConditionSource` |  |  |
+| admissible domain point | `Leanify.Types.TaggedConditionTarget` |  |  |
+| related ordered pair | `Leanify.Types.RelationSliceSource` |  |  |
+| relation section point | `Leanify.Types.RelationSliceTarget` |  |  |
+| product subset point | `Leanify.Types.SetSliceSource` |  |  |
+| vertical section point | `Leanify.Types.SetSliceTarget` |  |  |
+| jointly constrained entry | `Leanify.Types.JointSliceSource` |  |  |
+| restricted section point | `Leanify.Types.JointSliceTarget` |  |  |
+| unit tagged point | `Leanify.Types.SingletonTagSource` |  |  |
+| untagged base point | `Leanify.Types.SingletonTagTarget` |  |  |
+| singleton indexed entry | `Leanify.Types.SingletonBaseSource` |  |  |
+| sole fibre point | `Leanify.Types.SingletonBaseTarget` |  |  |
+| uniquely labelled point | `Leanify.Types.UniqueTagSource` |  |  |
+| unique label base point | `Leanify.Types.UniqueTagTarget` |  |  |
+| pending record update | `Leanify.Types.PendingRecord` |  |  |
+| record key sequence | `Leanify.Types.RecordedKeyList` |  |  |
+| matching value sequence | `Leanify.Types.RecordedValues` |  |  |
+| typed finite list | `Leanify.Types.TupleCodingSource` |  |  |
+| variable length tuple | `Leanify.Types.TupleCodingTarget` |  |  |
+| distinct list position | `Leanify.Types.DistinctListingSource` |  |  |
+| listed element | `Leanify.Types.DistinctListingTarget` |  |  |
+| enumeration position | `Leanify.Types.TotalListingSource` |  |  |
+| enumerated point | `Leanify.Types.TotalListingTarget` |  |  |
+| unit multiplicity position | `Leanify.Types.CountListingSource` |  |  |
+| unit multiplicity point | `Leanify.Types.CountListingTarget` |  |  |
+| dependent multiplicity family | `Leanify.Types.DependentMultiplicity` |  |  |
+| finite occurrence set | `Leanify.Types.IndexedOccurrenceSet` |  |  |
+| sparse coordinate decomposition | `Leanify.Types.SparseComponents` |  |  |
+| nonempty sparse vector | `Leanify.Types.PositiveSparseVector` |  |  |
+| sparse count table | `Leanify.Types.SparseTableEntries` |  |  |
+| sparse row family | `Leanify.Types.SparseTableRows` |  |  |
+| labelled support | `Leanify.Types.SparseTableGraph` |  |  |
+| finite cell set | `Leanify.Types.SparseTableCells` |  |  |
+| record multiset | `Leanify.Types.RecordCollection` |  |  |
+| indexed multiset family | `Leanify.Types.MultisetFamily` |  |  |
+| key multiset | `Leanify.Types.KeyBag` |  |  |
+| multiset factor pair | `Leanify.Types.MultisetFactors` |  |  |
+| pair multiset | `Leanify.Types.ProductBag` |  |  |
+| profinite locally constant table | `Leanify.Types.FullFiniteSectionSource` |  |  |
+| profinite finite value table | `Leanify.Types.FullFiniteSectionTarget` |  |  |
+| profinite finite section | `Leanify.Types.FullFiniteProductSource` |  |  |
+| profinite pointwise section table | `Leanify.Types.FullFiniteProductTarget` |  |  |
+| light profinite locally constant table | `Leanify.Types.LightFiniteSectionSource` |  |  |
+| light profinite finite value table | `Leanify.Types.LightFiniteSectionTarget` |  |  |
+| light profinite finite section | `Leanify.Types.LightFiniteProductSource` |  |  |
+| light profinite pointwise section table | `Leanify.Types.LightFiniteProductTarget` |  |  |
+| finite profinite section | `Leanify.Types.FullFiniteEvalSource` |  |  |
+| finite profinite evaluation | `Leanify.Types.FullFiniteEvalTarget` |  |  |
+| profinite extension source section | `Leanify.Types.FullKanEvalSource` |  |  |
+| profinite extension target section | `Leanify.Types.FullKanEvalTarget` |  |  |
+| finite light profinite section | `Leanify.Types.LightFiniteEvalSource` |  |  |
+| finite light profinite evaluation | `Leanify.Types.LightFiniteEvalTarget` |  |  |
+| light profinite extension source section | `Leanify.Types.LightKanEvalSource` |  |  |
+| light profinite extension target section | `Leanify.Types.LightKanEvalTarget` |  |  |
+| finite profinite point assignment | `Leanify.Types.FullPointAssignment` |  |  |
+| finite source profinite arrow | `Leanify.Types.FullFiniteArrow` |  |  |
+| finite light profinite point assignment | `Leanify.Types.LightPointAssignment` |  |  |
+| finite source light profinite arrow | `Leanify.Types.LightFiniteArrow` |  |  |
 
 The other types with such classes, as the codomain of a map of a type that a sentence binds:
 

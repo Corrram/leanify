@@ -1,0 +1,6 @@
+tests/GapRingedPointsData/article.tex:8:35: info: claim 0: \forall x\in \operatorname{MarkedRingedSpace},\ \operatorname{PresheafPointCarrier}(\operatorname{MarkedPresheafForget}(x))=\operatorname{RingedPointCarrier}(x)
+tests/GapRingedPointsData/article.tex:12:35: info: claim 1: \forall x\in \operatorname{MarkedRingedSpace},\ \operatorname{ForgetPresheafPoint}(\operatorname{MarkedPresheafForget}(x))=\operatorname{ForgetSheafCondition}(\operatorname{ForgetRingedPoint}(x))
+tests/GapRingedPointsData/article.tex:16:28: info: claim 2: \forall x\in \operatorname{JBRingedOf},\ \operatorname{JBPShToTopOf}(\operatorname{ForgetSheafCondition}(x))=\operatorname{ringedCarrier}(x)
+tests/GapRingedPointsData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

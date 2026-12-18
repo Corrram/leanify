@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 40, batch JB40)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Generators and local presentations}
+
+\begin{lemma}\label{global}
+Let $i$ be a generator index of a module sheaf on a scheme. Then the coefficient sheaf of the indexed generating section of $i$ equals the generated sheaf of the indexed generating system of $i$.
+\end{lemma}
+
+\begin{lemma}\label{local}
+Let $i$ be a cover index for local generators of a module sheaf. Then $i$ is equipped with generators on the selected open.
+\end{lemma}
+
+\begin{lemma}\label{presentation}
+Let $i$ be a cover index for local presentations of a module sheaf. Then $i$ is equipped with a presentation on the selected open.
+\end{lemma}
+
+\end{document}

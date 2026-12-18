@@ -1,0 +1,5 @@
+tests/GapUnblockJB305/article.tex:15:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBAttachmentStageOf}(X),\ \operatorname{cellAttachmentSquare}(\operatorname{successorAttachment}(y))
+tests/GapUnblockJB305/article.tex:19:96: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCellComplexOf}(X),\ \forall z\in \operatorname{JFCellComplexIndexOf}(X)\text{ with }\operatorname{CellComplexIndexFor}(y)(z),\ \operatorname{indexAttachment}(\operatorname{cellSuccessorIndex}(z))=\operatorname{successorAttachment}(\operatorname{cellNonterminal}(z))
+tests/GapUnblockJB305/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

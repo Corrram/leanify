@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 53, batch JB53)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bounded continuous functions and local constancy}
+
+\begin{lemma}\label{bounded}
+Let $X$ be a topological space and let $Y$ be a pseudometric space. Let $f$ be a member of the space of bounded continuous functions on $X$ with values in $Y$. Then the underlying function of $f$ is of bounded diameter.
+\end{lemma}
+
+\begin{lemma}\label{local}
+Let $X$ be a topological space and let $Y$ be a set. Let $f$ be a member of the space of locally constant functions on $X$ with values in $Y$. Then the underlying function of $f$ is locally constant.
+\end{lemma}
+
+\end{document}

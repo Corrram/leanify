@@ -1,0 +1,9 @@
+tests/GapGradedChoices/article.tex:8:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{GradedUnitChoice}(X),\ \operatorname{GradedFamilyDegree}(\operatorname{GradedUnitMarked}(y))=0
+tests/GapGradedChoices/article.tex:12:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{GradedMonoidChoice}(X),\ \operatorname{GradedMulAssociative}(\operatorname{GradedMonoidChoiceProduct}(y))
+tests/GapGradedChoices/article.tex:16:112: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall y\in \operatorname{CommutativeGradedMonoidChoice}(X),\ \operatorname{GradedMulAssociative}(\operatorname{CommutativeGradedMonoidChoiceProduct}(y))
+tests/GapGradedChoices/article.tex:20:85: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{GradedMonoidActionChoice}(X),\ \operatorname{GradedScalarUnital}(\operatorname{GradedMonoidActionChoiceForget}(y))
+tests/GapGradedChoices/article.tex:24:67: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{InternalRingGrading}(X),\ \operatorname{InternalRingComponents}(y)
+tests/GapGradedChoices/article.tex:28:130: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{InternalLieGrading}(X)(Y),\ \operatorname{InternalLieComponents}(z)
+tests/GapGradedChoices/article.tex: 0 definitions, 6 claims
+  results: 13 compiled, 0 failed, 0 prose (of 13)
+  all: 13 compiled, 0 failed, 0 prose (of 13)

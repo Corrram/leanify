@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Convolution and tensor comparisons}
+
+\begin{lemma}\label{convolution}
+Let $C$ be a monoidal category and let $A$ be a convolution morphism in $C$.
+Then $A$ is fixed by left convolution with the unit.
+\end{lemma}
+
+\begin{lemma}\label{comonoid}
+Let $C$ be a braided monoidal category and let $A$ be a bundled commutative comonoid in $C$.
+Then $A$ is cocommutative on its carrier.
+\end{lemma}
+
+\begin{lemma}\label{hopf}
+Let $C$ be a braided monoidal category and let $A$ be a bundled Hopf monoid in $C$.
+Then $A$ is left invertible under convolution by its antipode.
+\end{lemma}
+
+\begin{lemma}\label{braided}
+Let $C$ and $D$ be braided monoidal categories.
+Let $F\colon C\to D$ be a bundled lax braided functor. Then $F$ is compatible with the braiding maps.
+\end{lemma}
+
+\begin{lemma}\label{wedge}
+Let $C$ be a monoidal category and let $D$ be a monoidal closed category.
+Let $F$ be a functor from $C$ to $D$ and let $P$ be a Day internal hom of $F$.
+Then $P$ is normalized on the defining wedges.
+\end{lemma}
+
+\end{document}

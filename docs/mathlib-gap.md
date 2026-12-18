@@ -6,106 +6,67 @@ that the vocabulary does not mean yet. How a row is worked on is in
 [mathlib-gap/README.md](../mathlib-gap/README.md).
 
 Mathlib's mathematical folders have 58592 definitions, structures, classes and
-inductive types; the vocabulary means 13467 declarations of Mathlib (with the
+inductive types; the vocabulary means 15844 declarations of Mathlib (with the
 ones that its own definitions are made of).
 
 ## By shape
 
 | Shape | covered | open | blocked | done | stuck | skip | recipe |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | --- |
-| `class-prop` | 1075 | 50 | 2 | 22 | 109 | 219 | kindAdj in Leanify/Library/Types.lean (+ a row of its class table) |
-| `class-data` | 373 | 1 | 0 | 3 | 23 | 64 | kindOf / kindOver in Leanify/Library/Types.lean (+ a row of its class table) |
-| `pred` | 1601 | 179 | 6 | 60 | 195 | 293 | an adjective or relation: a constant whose meaning is the Mathlib declaration |
-| `func` | 4619 | 12499 | 653 | 731 | 3454 | 9774 | a constant (function or number) whose meaning is the Mathlib declaration |
-| `method` | 125 | 18 | 3 | 28 | 63 | 59 | a constant of the field types, written for every type with the class |
-| `type` | 2887 | 0 | 3188 | 0 | 0 | 53 | add a typed noun and operations in the relevant vocabulary field |
+| `class-prop` | 1096 | 47 | 0 | 20 | 96 | 218 | kindAdj in Leanify/Library/Types.lean (+ a row of its class table) |
+| `class-data` | 400 | 1 | 0 | 3 | 18 | 42 | kindOf / kindOver in Leanify/Library/Types.lean (+ a row of its class table) |
+| `pred` | 1620 | 177 | 0 | 57 | 189 | 291 | an adjective or relation: a constant whose meaning is the Mathlib declaration |
+| `func` | 5199 | 11653 | 0 | 722 | 3230 | 9692 | a constant (function or number) whose meaning is the Mathlib declaration |
+| `method` | 159 | 17 | 0 | 20 | 50 | 50 | a constant of the field types, written for every type with the class |
+| `type` | 4247 | 0 | 0 | 0 | 0 | 53 | add a typed noun and operations in the relevant vocabulary field |
 
 Left out as not objects: 16163 instances, parents
 of classes and constructions of instances.
 
-Of 3852 blocked rows, 664 need a type before a function,
-predicate, method or class can be added. The other 3188 are types.
-These include 1822 helper types that Lean generates for inductive declarations
-(`noConfusionType` and `ctorElimType`). They remain in the blocked total.
+No mathematical rows remain blocked. Open rows still need vocabulary entries.
+
+## Technical declarations outside the mathematical queue
+
+| Reason | Otherwise blocked | Otherwise open |
+| --- | ---: | ---: |
+| generated | 2059 | 978 |
+| metaprogram | 11 | 0 |
+| unsafe | 1 | 13 |
+
+Including these would give 2071 blocked rows and
+991 additional open rows. See `.mathlib-gap/technical.tsv`.
+Previously marked rows keep their decisions. None of these exclusions count as coverage.
 
 ## By folder of Mathlib
 
 | Folder | covered | open | blocked |
 | --- | ---: | ---: | ---: |
-| `Mathlib.CategoryTheory` | 2223 | 4152 | 1157 |
-| `Mathlib.Algebra` | 1545 | 1954 | 846 |
-| `Mathlib.Topology` | 938 | 995 | 249 |
-| `Mathlib.RingTheory` | 680 | 887 | 142 |
-| `Mathlib.Order` | 614 | 440 | 312 |
-| `Mathlib.AlgebraicTopology` | 324 | 540 | 129 |
-| `Mathlib.Analysis` | 600 | 396 | 196 |
-| `Mathlib.GroupTheory` | 357 | 466 | 116 |
-| `Mathlib.AlgebraicGeometry` | 304 | 496 | 53 |
-| `Mathlib.LinearAlgebra` | 372 | 411 | 69 |
-| `Mathlib.Data` | 534 | 330 | 131 |
-| `Mathlib.Combinatorics` | 499 | 289 | 82 |
-| `Mathlib.Geometry` | 239 | 226 | 80 |
-| `Mathlib.NumberTheory` | 290 | 260 | 40 |
-| `Mathlib.RepresentationTheory` | 73 | 271 | 19 |
-| `Mathlib.ModelTheory` | 123 | 206 | 45 |
-| `Mathlib.Condensed` | 15 | 128 | 0 |
-| `Mathlib.Computability` | 171 | 31 | 90 |
-| `Mathlib.FieldTheory` | 82 | 90 | 16 |
-| `Mathlib.MeasureTheory` | 285 | 69 | 36 |
-| `Mathlib.Logic` | 81 | 37 | 11 |
-| `Mathlib.SetTheory` | 100 | 24 | 9 |
-| `Mathlib.Basic` | 62 | 13 | 13 |
-| `Mathlib.Dynamics` | 54 | 20 | 6 |
-| `Mathlib.Probability` | 108 | 14 | 5 |
+| `Mathlib.CategoryTheory` | 2840 | 3925 | 0 |
+| `Mathlib.Algebra` | 1947 | 1843 | 0 |
+| `Mathlib.Topology` | 1049 | 918 | 0 |
+| `Mathlib.RingTheory` | 765 | 843 | 0 |
+| `Mathlib.AlgebraicTopology` | 402 | 493 | 0 |
+| `Mathlib.AlgebraicGeometry` | 340 | 483 | 0 |
+| `Mathlib.GroupTheory` | 449 | 402 | 0 |
+| `Mathlib.LinearAlgebra` | 432 | 391 | 0 |
+| `Mathlib.Order` | 734 | 377 | 0 |
+| `Mathlib.Analysis` | 689 | 347 | 0 |
+| `Mathlib.Data` | 619 | 303 | 0 |
+| `Mathlib.RepresentationTheory` | 84 | 264 | 0 |
+| `Mathlib.Combinatorics` | 530 | 259 | 0 |
+| `Mathlib.NumberTheory` | 315 | 252 | 0 |
+| `Mathlib.Geometry` | 269 | 199 | 0 |
+| `Mathlib.ModelTheory` | 133 | 190 | 0 |
+| `Mathlib.Condensed` | 33 | 128 | 0 |
+| `Mathlib.FieldTheory` | 98 | 89 | 0 |
+| `Mathlib.MeasureTheory` | 307 | 61 | 0 |
+| `Mathlib.Logic` | 110 | 35 | 0 |
+| `Mathlib.Computability` | 204 | 31 | 0 |
+| `Mathlib.SetTheory` | 103 | 21 | 0 |
+| `Mathlib.Dynamics` | 55 | 17 | 0 |
+| `Mathlib.Basic` | 67 | 11 | 0 |
+| `Mathlib.Probability` | 140 | 11 | 0 |
 | `Mathlib.InformationTheory` | 7 | 2 | 0 |
-
-## What blocks most
-
-A type of an argument or result that the core does not read. *Alone*: the rows that
-this type is the only thing missing for (they open once the core reads it).
-
-| Type | rows that need it | alone |
-| --- | ---: | ---: |
-| `PNat.XgcdType` | 30 | 22 |
-| `ONote` | 27 | 22 |
-| `PSet` | 23 | 19 |
-| `CategoryTheory.Abelian.SpectralObject.SpectralSequenceDataCore` | 33 | 18 |
-| `Semiquot` | 18 | 17 |
-| `Trans` | 17 | 17 |
-| `Finmap` | 22 | 16 |
-| `Vector3` | 15 | 15 |
-| `AList` | 21 | 15 |
-| `CategoryTheory.Limits.ChosenPullback₃` | 16 | 11 |
-| `CategoryTheory.SmallObject.SuccStruct` | 20 | 11 |
-| `CategoryTheory.Abelian.AbelianStruct` | 12 | 11 |
-| `PFunctor.Approx.CofixA` | 12 | 10 |
-| `CategoryTheory.IndParallelPairPresentation` | 9 | 9 |
-| `LinearOrder.OfStdArgs` | 10 | 9 |
-| `MvPFunctor.M` | 8 | 8 |
-| `Erased` | 9 | 7 |
-| `TypeCat.ROfRel` | 7 | 7 |
-| `CategoryTheory.Limits.BinaryBicone` | 8 | 6 |
-| `HasFibers.Fib` | 9 | 6 |
-| `CoeTC` | 13 | 6 |
-| `CategoryTheory.Limits.ChosenPullback` | 13 | 6 |
-| `CategoryTheory.Bicategory.RetractArrow₁` | 6 | 6 |
-| `CategoryTheory.GradedObject.BifunctorComp₂₃IndexData` | 15 | 6 |
-| `Profinite.NobelingProof.Products` | 14 | 6 |
-| `CategoryTheory.Limits.WidePushoutShape` | 15 | 6 |
-| `CategoryTheory.GradedObject.BifunctorComp₁₂IndexData` | 15 | 6 |
-| `HomotopyEquiv` | 6 | 5 |
-| `Computability.Γ'` | 7 | 5 |
-| `AlgebraicGeometry.ValuativeCommSq` | 5 | 5 |
-| `HomotopicalAlgebra.AttachCells` | 5 | 5 |
-| `WeakFEPair` | 5 | 5 |
-| `Manifold.Elab.FindModelResult` | 6 | 5 |
-| `CategoryTheory.Limits.CatCospanTransformMorphism` | 6 | 5 |
-| `CategoryTheory.MorphismProperty.LeftFraction₃` | 5 | 5 |
-| `Manifold.Elab.NormedSpaceInfo` | 6 | 5 |
-| `CategoryTheory.RegularMono` | 6 | 5 |
-| `Echelon.Decomposition` | 6 | 5 |
-| `UInt8` | 6 | 5 |
-| `CategoryTheory.EquivalenceRelation` | 5 | 5 |
 
 ## Mathlib's curated lists
 
@@ -114,62 +75,62 @@ The entries of `docs/undergrad.yaml` (the undergraduate curriculum) and
 
 | List | covered | open | blocked | done | stuck | skip | not an object (instance) | theorem, or not found |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| undergrad | 201 | 0 | 0 | 2 | 20 | 12 | 11 | 127 |
-| overview | 190 | 0 | 3 | 1 | 6 | 8 | 3 | 115 |
+| undergrad | 213 | 0 | 0 | 2 | 8 | 12 | 11 | 127 |
+| overview | 195 | 0 | 0 | 1 | 4 | 8 | 3 | 115 |
 
-Of the open rows, 11910 ask for no class that the vocabulary does not give.
+Of the open rows, 11159 ask for no class that the vocabulary does not give.
 
 ## The first open rows
 
 | Rank | Name | Shape | Phrase | Uses | Classes it needs first |
 | ---: | --- | --- | --- | ---: | --- |
-| 1 | `DirectedSystem` | class-prop |  | 294 |  |
-| 2 | `CategoryTheory.GrothendieckTopology.Cover.shape` | func |  | 259 |  |
-| 3 | `TopCat.Presheaf.pushforward` | func |  | 185 |  |
-| 4 | `CategoryTheory.sheafToPresheaf` | func |  | 170 |  |
-| 5 | `CategoryTheory.Functor.sheafPushforwardContinuous` | func |  | 164 |  |
-| 6 | `CategoryTheory.ObjectProperty.ι` | func |  | 159 |  |
-| 7 | `CategoryTheory.ComposableArrows.map'` | func |  | 158 |  |
-| 8 | `Rep.Hom.hom` | func |  | 150 |  |
-| 9 | `MemTrivializationAtlas` | class-prop |  | 123 |  |
-| 10 | `AlgebraicGeometry.Scheme.forget` | func |  | 122 |  |
-| 11 | `CategoryTheory.ComposableArrows.obj'` | func |  | 110 |  |
-| 12 | `CategoryTheory.over` | func |  | 98 |  |
-| 13 | `TopCat.Sheaf.presheaf` | func |  | 98 |  |
-| 14 | `CategoryTheory.nerve` | func |  | 91 |  |
-| 15 | `AlgebraicGeometry.Scheme.Hom.appTop` | func |  | 88 |  |
-| 16 | `Bundle.Trivialization.IsLinear` | class-prop |  | 87 |  |
-| 17 | `CategoryTheory.Sum.inl_` | func |  | 80 |  |
-| 18 | `CategoryTheory.Sum.inr_` | func |  | 80 |  |
-| 19 | `TopCat.I` | func |  | 80 |  |
-| 20 | `Valuation.restrict` | func |  | 80 |  |
-| 21 | `CategoryTheory.Pseudofunctor.mapComp'` | func |  | 78 |  |
-| 22 | `AlgebraicGeometry.AffineSpace` | func |  | 77 |  |
-| 23 | `CategoryTheory.Triangulated.TStructure.eTruncLT` | func |  | 76 |  |
-| 24 | `CategoryTheory.Limits.CatCospanTransform.comp` | func |  | 71 |  |
-| 25 | `AlgebraicGeometry.Scheme.ΓSpecIso` | func |  | 70 |  |
-| 26 | `CategoryTheory.presheafToSheaf` | func |  | 70 |  |
-| 27 | `SheafOfModules.pushforward` | func |  | 70 |  |
-| 28 | `CategoryTheory.Join.mapPair` | func |  | 69 |  |
-| 29 | `CategoryTheory.Triangulated.TStructure.eTruncGE` | func |  | 69 |  |
-| 30 | `FirstOrder.Language.Structure.RelMap` | method |  | 69 |  |
-| 31 | `FirstOrder.Language.Structure.funMap` | method |  | 69 |  |
-| 32 | `AlgebraicGeometry.Scheme.homOfLE` | func |  | 68 |  |
-| 33 | `AlgebraicGeometry.IsZariskiLocalAtTarget` | pred |  | 67 |  |
-| 34 | `CategoryTheory.StructuredArrow.Hom.right` | func |  | 66 |  |
-| 35 | `CategoryTheory.FreeBicategory.Rel` | pred |  | 64 |  |
-| 36 | `CompHausLike.HasExplicitFiniteCoproducts` | class-prop |  | 64 |  |
-| 37 | `FirstOrder.Language.BoundedFormula.Realize` | pred |  | 64 |  |
-| 38 | `Algebra.Extension.ker` | func |  | 63 |  |
-| 39 | `List.Vector.cons` | func |  | 63 |  |
-| 40 | `SimpleGraph.Walk.darts` | func |  | 63 |  |
-| 41 | `AlgebraicGeometry.IsZariskiLocalAtSource` | pred |  | 62 |  |
-| 42 | `Associates.factors` | func |  | 62 |  |
-| 43 | `AlgebraicGeometry.Scheme.Hom.normalization` | func |  | 61 |  |
-| 44 | `AlgebraicGeometry.structureSheafInType` | func |  | 61 |  |
-| 45 | `FiberBundle.trivializationAt` | func |  | 61 |  |
-| 46 | `CategoryTheory.Sheaf.over` | func |  | 60 |  |
-| 47 | `CommRingCat.Colimits.Relation` | pred |  | 58 |  |
-| 48 | `CategoryTheory.PreOneHypercover.multicospanShape` | func |  | 57 |  |
-| 49 | `AlgebraicGeometry.Spec.structureSheaf` | func |  | 56 |  |
-| 50 | `CategoryTheory.FreeMonoidalCategory.HomEquiv` | pred |  | 56 |  |
+| 1 | `CategoryTheory.GrothendieckTopology.Cover.shape` | func |  | 259 |  |
+| 2 | `CategoryTheory.sheafToPresheaf` | func |  | 170 |  |
+| 3 | `CategoryTheory.Functor.sheafPushforwardContinuous` | func |  | 164 |  |
+| 4 | `CategoryTheory.ObjectProperty.ι` | func |  | 159 |  |
+| 5 | `CategoryTheory.ComposableArrows.map'` | func |  | 158 |  |
+| 6 | `Rep.Hom.hom` | func |  | 150 |  |
+| 7 | `MemTrivializationAtlas` | class-prop |  | 123 |  |
+| 8 | `AlgebraicGeometry.Scheme.forget` | func |  | 122 |  |
+| 9 | `CategoryTheory.ComposableArrows.obj'` | func |  | 110 |  |
+| 10 | `CategoryTheory.over` | func |  | 98 |  |
+| 11 | `TopCat.Sheaf.presheaf` | func |  | 98 |  |
+| 12 | `CategoryTheory.nerve` | func |  | 91 |  |
+| 13 | `AlgebraicGeometry.Scheme.Hom.appTop` | func |  | 88 |  |
+| 14 | `Bundle.Trivialization.IsLinear` | class-prop |  | 87 |  |
+| 15 | `CategoryTheory.Sum.inl_` | func |  | 80 |  |
+| 16 | `CategoryTheory.Sum.inr_` | func |  | 80 |  |
+| 17 | `Valuation.restrict` | func |  | 80 |  |
+| 18 | `CategoryTheory.Pseudofunctor.mapComp'` | func |  | 78 |  |
+| 19 | `AlgebraicGeometry.AffineSpace` | func |  | 77 |  |
+| 20 | `CategoryTheory.Triangulated.TStructure.eTruncLT` | func |  | 76 |  |
+| 21 | `CategoryTheory.Limits.CatCospanTransform.comp` | func |  | 71 |  |
+| 22 | `AlgebraicGeometry.Scheme.ΓSpecIso` | func |  | 70 |  |
+| 23 | `CategoryTheory.presheafToSheaf` | func |  | 70 |  |
+| 24 | `SheafOfModules.pushforward` | func |  | 70 |  |
+| 25 | `CategoryTheory.Join.mapPair` | func |  | 69 |  |
+| 26 | `CategoryTheory.Triangulated.TStructure.eTruncGE` | func |  | 69 |  |
+| 27 | `FirstOrder.Language.Structure.RelMap` | method |  | 69 |  |
+| 28 | `FirstOrder.Language.Structure.funMap` | method |  | 69 |  |
+| 29 | `AlgebraicGeometry.Scheme.homOfLE` | func |  | 68 |  |
+| 30 | `AlgebraicGeometry.IsZariskiLocalAtTarget` | pred |  | 67 |  |
+| 31 | `CategoryTheory.FreeBicategory.Rel` | pred |  | 64 |  |
+| 32 | `CompHausLike.HasExplicitFiniteCoproducts` | class-prop |  | 64 |  |
+| 33 | `FirstOrder.Language.BoundedFormula.Realize` | pred |  | 64 |  |
+| 34 | `Algebra.Extension.ker` | func |  | 63 |  |
+| 35 | `List.Vector.cons` | func |  | 63 |  |
+| 36 | `SimpleGraph.Walk.darts` | func |  | 63 |  |
+| 37 | `AlgebraicGeometry.IsZariskiLocalAtSource` | pred |  | 62 |  |
+| 38 | `Associates.factors` | func |  | 62 |  |
+| 39 | `AlgebraicGeometry.Scheme.Hom.normalization` | func |  | 61 |  |
+| 40 | `AlgebraicGeometry.structureSheafInType` | func |  | 61 |  |
+| 41 | `FiberBundle.trivializationAt` | func |  | 61 |  |
+| 42 | `CommRingCat.Colimits.Relation` | pred |  | 58 |  |
+| 43 | `CategoryTheory.PreOneHypercover.multicospanShape` | func |  | 57 |  |
+| 44 | `AlgebraicGeometry.Spec.structureSheaf` | func |  | 56 |  |
+| 45 | `CategoryTheory.FreeMonoidalCategory.HomEquiv` | pred |  | 56 |  |
+| 46 | `RingCat.Colimits.Relation` | pred |  | 56 |  |
+| 47 | `Algebra.Generators.comp` | func |  | 55 |  |
+| 48 | `AlgebraicGeometry.SheafedSpace.IsOpenImmersion` | pred |  | 55 |  |
+| 49 | `CategoryTheory.Grothendieck.ι` | func |  | 55 |  |
+| 50 | `AlgebraicGeometry.Scheme.Cover.trans` | func |  | 54 |  |

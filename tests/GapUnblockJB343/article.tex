@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 86, batch JB86)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Translations, reflections and continuous inclusions}
+
+\begin{lemma}\label{reflect}
+Let $f$ be a real Schwartz function on the line. Then the reflection of the reflection of $f$ equals $f$.
+\end{lemma}
+
+\begin{lemma}\label{shift}
+Let $f$ be a real Schwartz function on the line. Then the unit left translate of the unit right translate of $f$ equals $f$.
+\end{lemma}
+
+\begin{lemma}\label{bounded}
+Let $f$ be a real Schwartz function on the line. Then the bounded inclusion image of $f$ equals the bounded continuous representative of $f$.
+\end{lemma}
+
+\begin{lemma}\label{vanishing}
+Let $f$ be a real Schwartz function on the line. Then the vanishing inclusion image of $f$ equals the representative vanishing at infinity of $f$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB260/article.tex:15:182: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\land \operatorname{Zero}(Y)\Rightarrow \forall z\in \operatorname{JBCompactSupportContOf}(Y)(X),\ \operatorname{compactlySupported}(\operatorname{compactSupportContFun}(z))
+tests/GapUnblockJB260/article.tex:19:150: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Zero}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{TopologicalSpace}(Y)\land \operatorname{Zero}(Y)\Rightarrow \forall z\in \operatorname{JBZeroContOf}(Y)(X),\ \operatorname{zeroPreserving}(\operatorname{zeroContFun}(z))
+tests/GapUnblockJB260/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

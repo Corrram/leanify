@@ -1,0 +1,6 @@
+tests/GapUnblockJB232/article.tex:15:37: info: claim 0: \forall x\in \operatorname{JBInnerHornOf},\ \operatorname{innerMono}(x)
+tests/GapUnblockJB232/article.tex:19:67: info: claim 1: \forall x\in \operatorname{JBEdgeRelOf},\ \operatorname{edgeEq}(x)
+tests/GapUnblockJB232/article.tex:23:82: info: claim 2: \forall x\in \operatorname{JBTwoHoMapOf},\ \operatorname{twoHoRep}(x)
+tests/GapUnblockJB232/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

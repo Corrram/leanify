@@ -1,0 +1,5 @@
+tests/GapUnblockJB278/article.tex:15:47: info: claim 0: \forall x\in \operatorname{JBChartedBasePointOf},\ \operatorname{tangentProjection}(\operatorname{tangentZero}(x))=x
+tests/GapUnblockJB278/article.tex:19:28: info: claim 1: \forall x\in \operatorname{JBCornerPresentationOf},\ \operatorname{fullSource}(\operatorname{cornerPartial}(x))
+tests/GapUnblockJB278/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

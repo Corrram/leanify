@@ -1,0 +1,5 @@
+tests/GapBasisRefinementData/article.tex:8:146: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{BasisLocalMark}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ z(s)\Leftrightarrow \operatorname{BasisLocalOpen}(y)(s)),\ \forall s\in X\text{ with }s=\operatorname{BasisLocalPoint}(y),\ z(s)
+tests/GapBasisRefinementData/article.tex:12:151: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{BasisIntersectionMark}(X),\ \forall z\in X\to \mathrm{Prop}\text{ with }(\forall s\in X,\ z(s)\Leftrightarrow \operatorname{BasisIntersectionOpen}(y)(s)),\ \forall s\in X\text{ with }s=\operatorname{BasisIntersectionPoint}(y),\ z(s)
+tests/GapBasisRefinementData/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

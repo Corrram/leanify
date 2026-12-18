@@ -1,0 +1,7 @@
+tests/GapUnblockJB333/article.tex:15:39: info: claim 0: \forall x\in \operatorname{JBBinomialParametersOf},\ \operatorname{natLawUnit}(\operatorname{binomialLaw}(x))
+tests/GapUnblockJB333/article.tex:19:44: info: claim 1: \forall x\in \operatorname{JBSuccessProbabilityOf},\ \operatorname{natLawUnit}(\operatorname{geometricLaw}(x))
+tests/GapUnblockJB333/article.tex:23:28: info: claim 2: \forall x\in \operatorname{JBPoissonRateOf},\ \operatorname{natLawUnit}(\operatorname{poissonLaw}(x))
+tests/GapUnblockJB333/article.tex:27:83: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBBernoulliParametersOf}(X),\ \operatorname{JBProbabilityMeasureOf}(\operatorname{bernoulliLaw}(y))
+tests/GapUnblockJB333/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

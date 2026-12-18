@@ -1,0 +1,7 @@
+tests/GapUnblockJB289/article.tex:15:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBDeloneConfigurationOf}(X),\ 0<\operatorname{delonePacking}(y)
+tests/GapUnblockJB289/article.tex:19:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBDeloneConfigurationOf}(X),\ 0<\operatorname{deloneCovering}(y)
+tests/GapUnblockJB289/article.tex:23:70: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBDeloneConfigurationOf}(X),\ \operatorname{deloneSeparated}(y)
+tests/GapUnblockJB289/article.tex:27:70: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBDeloneConfigurationOf}(X),\ \operatorname{JBDeloneOf}(\operatorname{delonePoints}(y))
+tests/GapUnblockJB289/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 57, batch JB57)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Uniform equivalences and order}
+
+\begin{lemma}\label{uniformarrow}
+Let $X$ and $Y$ be uniform spaces. Let $f$ be a member of the space of uniform equivalences from $X$ to $Y$. Then the underlying function of $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{liftingarrow}
+Let $X$ and $Y$ be preordered sets. Let $f$ be a member of the space of pseudo-epimorphisms from $X$ to $Y$. Then the underlying function of $f$ is surjective on principal upper sets.
+\end{lemma}
+
+\end{document}

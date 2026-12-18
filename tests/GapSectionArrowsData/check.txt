@@ -1,0 +1,5 @@
+tests/GapSectionArrowsData/article.tex:8:84: info: claim 0: \forall x\in \operatorname{JBPresheafArrowOf},\ \operatorname{SectionStart}(\operatorname{SectionRingMap}(x))=\operatorname{SectionStartSpace}(x)
+tests/GapSectionArrowsData/article.tex:12:84: info: claim 1: \forall x\in \operatorname{JBPresheafArrowOf},\ \operatorname{SectionEnd}(\operatorname{SectionRingMap}(x))=\operatorname{SectionEndSpace}(x)
+tests/GapSectionArrowsData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

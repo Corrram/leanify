@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 38, batch JB38)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Hecke combinations and sieves}
+
+\begin{lemma}\label{support}
+Let $G$ be a group and let $p$ be an integral Hecke combination in $G$. Then the Hecke support size of $p$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{diagonal}
+Let $G$ be a group and let $p$ be an element of an integral Hecke ring in $G$. Then the underlying Hecke combination of $p$ is supported on a diagonal Hecke triple.
+\end{lemma}
+
+\begin{lemma}\label{level}
+Let $s$ be a Selberg sieve. Then $1$ is at most the sieve level of $s$.
+\end{lemma}
+
+\end{document}

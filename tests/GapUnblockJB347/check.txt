@@ -1,0 +1,5 @@
+tests/GapUnblockJB347/article.tex:15:71: info: claim 0: \forall x\in \operatorname{JBSchwartzFactorsOf},\ \operatorname{schwartzFT}(\operatorname{convolutionProduct}(x))=\operatorname{schwartzProduct}(\operatorname{transformFactors}(x))
+tests/GapUnblockJB347/article.tex:19:68: info: claim 1: \forall x\in \operatorname{JBRealLineLTwoOf},\ \operatorname{plancherelInverse}(\operatorname{plancherelImage}(x))=x
+tests/GapUnblockJB347/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

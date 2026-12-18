@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 91, batch JB91)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite Hilbert bases and orthonormal bases}
+
+\begin{lemma}\label{ordered}
+Let $E$ be a Hilbert space and let $b$ be an ordered orthonormal basis in $E$. Then the orthonormal basis version of the Hilbert basis version of $b$ equals $b$.
+\end{lemma}
+
+\begin{lemma}\label{hilbert}
+Let $E$ be a Hilbert space and let $b$ be a finite ordered Hilbert basis in $E$. Then the Hilbert basis version of the orthonormal basis version of $b$ equals $b$.
+\end{lemma}
+
+\end{document}

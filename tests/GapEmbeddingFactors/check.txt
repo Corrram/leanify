@@ -1,0 +1,5 @@
+tests/GapEmbeddingFactors/article.tex:8:195: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{InfiniteSeparableExtension}(X),\ \forall z\in \operatorname{AlgebraicEmbedding}(X)\text{ with }\operatorname{AlgebraicEmbeddingOf}(y)(z),\ \forall s\in \operatorname{EmbeddingCoordinates}(X)\text{ with }\operatorname{EmbeddingCoordinatesOf}(y)(s),\ s=\operatorname{EmbeddingToCoordinates}(z)\Rightarrow \operatorname{CoordinatesToEmbedding}(s)=z
+tests/GapEmbeddingFactors/article.tex:12:142: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{InfiniteSeparableExtension}(X),\ \forall z\in \operatorname{AlgebraicEmbedding}(X)\text{ with }\operatorname{AlgebraicEmbeddingOf}(y)(z),\ \operatorname{EmbeddingDetermined}(z)
+tests/GapEmbeddingFactors/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

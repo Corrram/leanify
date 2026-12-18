@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 85, batch JB85)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Joint distributions and disintegration}
+
+\begin{lemma}\label{input}
+Let $p$ be a probability and kernel pair. Then the first marginal measure of the joint distribution of $p$ equals the input distribution of $p$.
+\end{lemma}
+
+\begin{lemma}\label{output}
+Let $p$ be a probability and kernel pair. Then the second marginal measure of the joint distribution of $p$ is of unit mass.
+\end{lemma}
+
+\begin{lemma}\label{conditional}
+Let $p$ be a probability and kernel pair. Then $p$ is disintegrated by its kernel.
+\end{lemma}
+
+\end{document}

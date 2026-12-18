@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 46, batch JB46)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Mapping spaces and generators}
+
+\begin{lemma}\label{arrow}
+Let $f$ be an arrow of a simplicial category. Then the ordinary arrow of the enriched vertex of $f$ equals $f$.
+\end{lemma}
+
+\begin{lemma}\label{vertex}
+Let $x$ be a vertex of a enriched hom of a simplicial category. Then the enriched vertex of the ordinary arrow of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{edge}
+Let $e$ be a generating edge of a free groupoid. Then $e$ is invertible in the groupoid.
+\end{lemma}
+
+\end{document}

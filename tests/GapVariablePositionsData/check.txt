@@ -1,0 +1,5 @@
+tests/GapVariablePositionsData/article.tex:8:63: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{WordLine}(X),\ 0<\operatorname{WordLineVariablePositions}(y)
+tests/GapVariablePositionsData/article.tex:12:150: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{WordFlat}(X),\ \forall z\in \mathbb{R}\text{ with }z=\operatorname{WordFlatVariablePositions}(y),\ \forall s\in \mathbb{R}\text{ with }s=\operatorname{FlatWordLength}(y),\ z\le s
+tests/GapVariablePositionsData/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

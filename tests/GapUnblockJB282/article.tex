@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 61, batch JB61)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bounds and basis vectors}
+
+\begin{lemma}\label{bound}
+Let $s$ be a bounded right inverse of a continuous semilinear map. Then the specified norm bound of $s$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{vectors}
+Let $D$ be a rank-one decomposition for a Schauder basis. Then the sequence of candidate basis vectors of $D$ is termwise nonzero.
+\end{lemma}
+
+\end{document}

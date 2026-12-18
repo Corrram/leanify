@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 67, batch JB67)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Final topologies and shrinking covers}
+
+\begin{lemma}\label{apex}
+Let $D$ be a cocone of sets under a diagram of topological spaces. Then the apex of the lifted cocone of $D$ equals the apex with the final topology of $D$.
+\end{lemma}
+
+\begin{lemma}\label{refinement}
+Let $D$ be a partial shrinking of a cover subject to a condition. Then the subfamily of refined members of $D$ is admissible at every selected index.
+\end{lemma}
+
+\end{document}

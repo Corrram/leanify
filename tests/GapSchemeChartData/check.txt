@@ -1,0 +1,5 @@
+tests/GapSchemeChartData/article.tex:8:35: info: claim 0: \operatorname{PatchCoverMember}=\operatorname{PatchScheme}
+tests/GapSchemeChartData/article.tex:12:93: info: claim 1: \forall x\in \operatorname{LZSchemeOf},\ \forall y\in \operatorname{JBAffineAtlasOf}\text{ with }\operatorname{affineAtlasIn}(x)(y),\ \forall z\in \operatorname{JBAtlasIndexOf}\text{ with }\operatorname{atlasIndexIn}(y)(z),\ \operatorname{AtlasEmbeddingIndex}(\operatorname{AtlasEmbedding}(z))=z
+tests/GapSchemeChartData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

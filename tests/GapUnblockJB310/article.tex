@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 72, batch JB72)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Arrows of paths in one-truncations}
+
+\begin{lemma}\label{start}
+Let $p$ be a path step in a one-truncation. Then the source vertex of the step arrow of $p$ equals the starting vertex of $p$.
+\end{lemma}
+
+\begin{lemma}\label{endstep}
+Let $p$ be a path step in a one-truncation. Then the target vertex of the step arrow of $p$ equals the ending vertex of $p$.
+\end{lemma}
+
+\begin{lemma}\label{loop}
+Let $e$ be an edge in a one-truncation. If $e$ is closed at its source, then the source vertex of $e$ equals the target vertex of $e$.
+\end{lemma}
+
+\end{document}

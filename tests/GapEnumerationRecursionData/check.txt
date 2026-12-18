@@ -1,0 +1,5 @@
+tests/GapEnumerationRecursionData/article.tex:8:72: info: claim 0: \forall x\in \operatorname{FiniteEnumerationData}\text{ with }\operatorname{EnumerationEmpty}(x),\ \operatorname{BinaryChoiceCount}(x)=1
+tests/GapEnumerationRecursionData/article.tex:12:72: info: claim 1: \forall x\in \operatorname{FiniteEnumerationData}\text{ with }\operatorname{EnumerationEmpty}(x),\ \operatorname{TernaryChoiceCount}(x)=1
+tests/GapEnumerationRecursionData/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

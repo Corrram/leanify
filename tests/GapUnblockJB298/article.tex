@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 67, batch JB67)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Points and germs}
+
+\begin{lemma}\label{germ}
+Let $p$ be a point in the étale space of a presheaf. Then the corresponding étale point of the associated germ of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{point}
+Let $g$ be a germ of a presheaf at a specified point. Then the associated germ of the corresponding étale point of $g$ equals $g$.
+\end{lemma}
+
+\end{document}

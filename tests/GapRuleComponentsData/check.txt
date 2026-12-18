@@ -1,0 +1,4 @@
+tests/GapRuleComponentsData/article.tex:8:95: info: claim 0: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{JCRuleOf}(X)(Y),\ \operatorname{MirrorGrammarRule}(\operatorname{MirrorGrammarRule}(z))=z
+tests/GapRuleComponentsData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

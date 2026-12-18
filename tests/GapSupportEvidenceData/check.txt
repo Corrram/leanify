@@ -1,0 +1,4 @@
+tests/GapSupportEvidenceData/article.tex:8:63: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{FiniteSupportEvidence}(X),\ \operatorname{PresentDependentSupport}(\operatorname{RestoreDependentSupport}(y))=y
+tests/GapSupportEvidenceData/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

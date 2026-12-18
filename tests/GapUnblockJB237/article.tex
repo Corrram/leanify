@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 44, batch JB44)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Localizations of complexes}
+
+\begin{lemma}\label{shape}
+Let $C$ be an abelian category and let $x$ be an object in a chosen derived category of $C$. Then the localized complex of $x$ is indexed by a nonempty type.
+\end{lemma}
+
+\begin{lemma}\label{bounded}
+Let $C$ be an abelian category and let $x$ be an object of the bounded derived category of $C$. Then the ambient derived object of the bounded above image of $x$ equals the ambient derived object of $x$.
+\end{lemma}
+
+\end{document}

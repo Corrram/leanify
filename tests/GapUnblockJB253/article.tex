@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 51, batch JB51)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite standard coverings}
+
+\begin{lemma}\label{source}
+Let $K$ be a class of ring homomorphisms. If $K$ is local for finite standard coverings of the source, then $K$ is local for standard coverings of the source.
+\end{lemma}
+
+\begin{lemma}\label{target}
+Let $K$ be a class of ring homomorphisms. If $K$ is local for finite standard coverings of the target, then $K$ is local for standard coverings of the target.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $K$ be a class of ring homomorphisms. If $K$ is stable under composition on either side with localizations at elements, then $K$ is stable under composition with localization maps of the source.
+\end{lemma}
+
+\end{document}

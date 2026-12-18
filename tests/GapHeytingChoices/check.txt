@@ -1,0 +1,11 @@
+tests/GapHeytingChoices/article.tex:8:109: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenBooleanAlgebra}(X),\ \forall z\in X,\ \operatorname{ChosenBooleanAlgebraImp}(y)(z)(z)=\operatorname{ChosenBooleanAlgebraGreatest}(y)
+tests/GapHeytingChoices/article.tex:12:109: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenHeytingAlgebra}(X),\ \forall z\in X,\ \operatorname{ChosenHeytingAlgebraImp}(y)(z)(z)=\operatorname{ChosenHeytingAlgebraGreatest}(y)
+tests/GapHeytingChoices/article.tex:16:112: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenCoheytingAlgebra}(X),\ \forall z\in X,\ \operatorname{ChosenCoheytingAlgebraDiff}(y)(z)(z)=\operatorname{ChosenCoheytingAlgebraLeast}(y)
+tests/GapHeytingChoices/article.tex:20:112: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenBiheytingAlgebra}(X),\ \forall z\in X,\ \operatorname{ChosenBiheytingAlgebraImp}(y)(z)(z)=\operatorname{ChosenBiheytingAlgebraGreatest}(y)
+tests/GapHeytingChoices/article.tex:24:99: info: claim 4: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenOrderFrame}(X),\ \forall z\in X,\ \operatorname{ChosenOrderFrameImp}(y)(z)(z)=\operatorname{ChosenOrderFrameGreatest}(y)
+tests/GapHeytingChoices/article.tex:28:101: info: claim 5: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenOrderCoframe}(X),\ \forall z\in X,\ \operatorname{ChosenOrderCoframeDiff}(y)(z)(z)=\operatorname{ChosenOrderCoframeLeast}(y)
+tests/GapHeytingChoices/article.tex:32:118: info: claim 6: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenCompleteBooleanAlgebra}(X),\ \forall z\in X,\ \operatorname{ChosenCompleteBooleanAlgebraDiff}(y)(z)(z)=\operatorname{ChosenCompleteBooleanAlgebraLeast}(y)
+tests/GapHeytingChoices/article.tex:36:95: info: claim 7: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenCompleteAtomicBooleanAlgebra}(X),\ \operatorname{ChosenCompleteAtomicBooleanAlgebraBounded}(y)
+tests/GapHeytingChoices/article.tex: 0 definitions, 8 claims
+  results: 23 compiled, 0 failed, 0 prose (of 23)
+  all: 23 compiled, 0 failed, 0 prose (of 23)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Endomorphisms in a fiber}
+
+\begin{lemma}\label{covariant}
+Let $C$ be a category and let $F$ be a covariant category-valued pseudofunctor on $C$.
+Let $A$ be an object of the covariant Grothendieck construction of $F$.
+If $A$ is terminal in its fiber, then $A$ is without nonidentity fiber endomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{contravariant}
+Let $C$ be a category and let $F$ be an indexed category over $C$.
+Let $A$ be an object of the contravariant Grothendieck construction of $F$.
+If $A$ is terminal in its fiber, then $A$ is without nonidentity fiber endomorphisms.
+\end{lemma}
+
+\begin{lemma}\label{invertible}
+Let $C$ be a category and let $A$ be a Grothendieck construction map over $C$.
+If $A$ is invertible on the fiber arrow, then $A$ is monic on the fiber arrow.
+\end{lemma}
+
+\end{document}

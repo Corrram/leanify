@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Structural maps of a strong monoidal functor}
+
+\begin{lemma}\label{unit}
+Let $C$ and $D$ be monoidal categories and let $F$ be a functor from $C$ to $D$.
+Let $A$ be a monoidal structure on $F$. Then the lax unit comparison of $A$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{counit}
+Let $C$ and $D$ be monoidal categories and let $F$ be a functor from $C$ to $D$.
+Let $A$ be a monoidal structure on $F$. Then the oplax unit comparison of $A$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{tensor}
+Let $C$ and $D$ be monoidal categories and let $F$ be a functor from $C$ to $D$.
+Let $A$ be a monoidal structure on $F$. Let $X,Y\in C$. Then the lax tensor comparison of $A$ at $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{cotensor}
+Let $C$ and $D$ be monoidal categories and let $F$ be a functor from $C$ to $D$.
+Let $A$ be a monoidal structure on $F$. Let $X,Y\in C$. Then the oplax tensor comparison of $A$ at $X$ and $Y$ is an isomorphism.
+\end{lemma}
+
+\end{document}

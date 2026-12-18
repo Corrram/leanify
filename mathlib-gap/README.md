@@ -15,6 +15,33 @@ Leanify alone compiles about half), loads Mathlib once (about 6 minutes and 3 GB
 and keeps its raw data in `.mathlib-gap/` (not committed), with the blocked rows in
 `.mathlib-gap/blocked.tsv`.
 
+The extractor keeps the original signature and status of each unmarked
+technical declaration in the raw inventory and `.mathlib-gap/technical.tsv`.
+The table records its name, unfiltered status, reason and module. The summary
+gives both counts so the size of the queue can be compared across inventories.
+
+- `generated` covers the inductive helpers `ctorIdx`, `noConfusionType`,
+  `ctorElimType` and `brecOn.go`. The extractor checks the parent inductive
+  type, module and Lean's metadata for the corresponding generated declaration.
+- `metaprogram` covers signatures using Lean expressions, Lean's metaprogramming
+  monad or Mathlib tactic types, including records that store such values and
+  operations whose signatures mention those records.
+- `unsafe` means Lean marks the declaration unsafe. It cannot be used in a
+  kernel-checked definition. For example, a lazy list can be observed as a
+  sequence, but the reverse conversion `Stream'.Seq.toMLList` is unsafe.
+
+These declarations earn no coverage. Previously marked rows and notes stay in
+the ledger. Reusing an older inventory without this metadata leaves the rows
+in their original queues. Run a fresh extraction to classify them.
+
+When following a vocabulary structure, the extractor also reads its constructor
+signature. This is where Lean stores the types of its fields. For example,
+the carrier of a point in a localized module appears there. The traversal
+stops at Mathlib declarations as before.
+
+Run `lake build mathlibgap` followed by `lake env lean mathlib-gap/Inventory.lean`
+to check the metadata filters and the coercion examples.
+
 The inventory records where a function takes a proof as an argument. For example,
 `Finset.pi` takes a family indexed by a point and a proof of membership. The two
 arguments can be bundled as a point of the corresponding subtype. A transition
@@ -27,6 +54,15 @@ inequality, strict and weak order, and membership. An equality returned by
 `Iff.eq` remains a result to account for. Older raw inventories lack this field,
 so run the command without `--reuse` once to collect it. A row can become
 `open` through this rule. Only the vocabulary's Lean meanings count as coverage.
+
+A conversion can hide a projection. For instance, applying a circle lift as
+a function in `Leanify.Types.QTIsLiftOf` uses `CircleDeg1Lift.toOrderHom`.
+The inventory follows a `DFunLike.coe` or `SetLike.coe` applied to a value
+in a vocabulary definition. It reads the non-class projections in the
+conversion function of that particular Mathlib instance and records the
+instance in `via`. Naming the instance alone does not count. The proof of
+injectivity contributes no projections. This measures the implementation
+of a reading. A projection reached this way need not have its own phrase.
 
 ## Columns
 

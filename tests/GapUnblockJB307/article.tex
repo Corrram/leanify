@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 71, batch JB71)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Pairing bijections and faces}
+
+\begin{lemma}\label{first}
+Let $x$ be a paired simplex of the first kind. Then the first partner of the second partner of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{second}
+Let $x$ be a paired simplex of the second kind. Then the second partner of the first partner of $x$ equals $x$.
+\end{lemma}
+
+\begin{lemma}\label{face}
+Let $i$ be a pairing core index. Then the designated face of $i$ is nondegenerate.
+\end{lemma}
+
+\end{document}

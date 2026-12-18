@@ -1,0 +1,7 @@
+tests/GapSaturationAndStars/article.tex:8:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{SaturatedMonoidChoice}(X),\ \forall z\in X,\ \forall s\in X\text{ with }\operatorname{SaturatedMonoidChoiceCarrier}(y)(z\,s),\ \operatorname{SaturatedMonoidChoiceCarrier}(y)(z)
+tests/GapSaturationAndStars/article.tex:12:101: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{SaturatedAddMonoidChoice}(X),\ \forall z\in X,\ \forall s\in X\text{ with }\operatorname{SaturatedAddMonoidChoiceCarrier}(y)(z+s),\ \operatorname{SaturatedAddMonoidChoiceCarrier}(y)(z)
+tests/GapSaturationAndStars/article.tex:16:79: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{AdditiveAutomorphismChoice}(X),\ \operatorname{AdditiveAutomorphismInverse}(\operatorname{AdditiveAutomorphismInverse}(y))=y
+tests/GapSaturationAndStars/article.tex:20:132: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{StarRing}(Y)\land \operatorname{Algebra}(X)(Y)\land \operatorname{JAStarAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{UnitalStarAlgebraChoice}(X)(Y),\ \operatorname{StarAlgebraChoiceClosed}(z)
+tests/GapSaturationAndStars/article.tex: 0 definitions, 4 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

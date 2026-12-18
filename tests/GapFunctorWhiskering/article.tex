@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Evaluation and whiskering}
+
+\begin{lemma}\label{assoc}
+Let $C$ be a category and let $S$ be a pointed functor chain in $C$.
+Then the associator component of $S$ is an isomorphism.
+\end{lemma}
+
+\begin{lemma}\label{whiskers}
+Let $C$ be a category and let $S$ be a pointed functor chain in $C$.
+Then the left whiskering value of $S$ equals the right whiskering value of $S$.
+\end{lemma}
+
+\begin{lemma}\label{evaluate}
+Let $C$ be a category and let $S$ be a pointed functor chain in $C$.
+Then the evaluation of $S$ equals the uncurried evaluation of $S$.
+\end{lemma}
+
+\begin{lemma}\label{restrict}
+Let $C$ be a category and let $S$ be a pointed bifunctor restriction in $C$.
+Then the diagonal restriction value of $S$ equals the pointwise restriction value of $S$.
+\end{lemma}
+
+\end{document}

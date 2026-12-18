@@ -1,0 +1,7 @@
+tests/GapRegularTowerData/article.tex:8:45: info: claim 0: \operatorname{WeakRegularTowerModuleStepCount}=\operatorname{WeakRegularTowerLength}
+tests/GapRegularTowerData/article.tex:12:45: info: claim 1: \operatorname{WeakRegularTowerSimultaneousStepCount}=\operatorname{WeakRegularTowerLength}
+tests/GapRegularTowerData/article.tex:16:38: info: claim 2: \operatorname{RegularTowerModuleStepCount}=\operatorname{RegularTowerLength}
+tests/GapRegularTowerData/article.tex:20:38: info: claim 3: \operatorname{RegularTowerSimultaneousStepCount}=\operatorname{RegularTowerLength}
+tests/GapRegularTowerData/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 74, batch JB74)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Restrictions of simplicial cylinders}
+
+\begin{lemma}\label{initial}
+Let $p$ be a prescribed simplicial map and let $H$ be a relative simplicial homotopy over $p$. Then the initial restriction of the cylinder map of $H$ equals the extension arrow of the initial extension of $H$.
+\end{lemma}
+
+\begin{lemma}\label{final}
+Let $p$ be a prescribed simplicial map and let $H$ be a relative simplicial homotopy over $p$. Then the final restriction of the cylinder map of $H$ equals the extension arrow of the final extension of $H$.
+\end{lemma}
+
+\end{document}

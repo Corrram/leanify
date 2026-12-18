@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 65, batch JB65)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite topological spaces and bornologies}
+
+\begin{lemma}\label{finite}
+Let $X$ be an object of the category of finite topological spaces. Then the topology of $X$ is finite.
+\end{lemma}
+
+\begin{lemma}\label{count}
+Let $X$ be an object of the category of finite topological spaces. Then the number of points of $X$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{born}
+Let $X$ be an object of the category of bornological spaces. Then the bornology of $X$ is inclusive of all singletons.
+\end{lemma}
+
+\begin{lemma}\label{multiplication}
+Let $X$ be an object of the category of commutative topological rings. Then the underlying commutative ring of $X$ is commutative under multiplication.
+\end{lemma}
+
+\end{document}

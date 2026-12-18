@@ -1,0 +1,7 @@
+tests/GapUnderlyingActions/article.tex:10:75: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \forall y\in \operatorname{BimoduleArrow}(X),\ \operatorname{ULzParallel}(y)
+tests/GapUnderlyingActions/article.tex:14:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Ring}(X)\land \operatorname{IsTopologicalRing}(X)\Rightarrow \forall y\in \operatorname{CategoricalTopModule}(X),\ \operatorname{ULzZero}(y)
+tests/GapUnderlyingActions/article.tex:18:95: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JFULzHopfOf}(X),\ \operatorname{ULzEquivalence}(y)
+tests/GapUnderlyingActions/article.tex:22:75: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallQuiver}(X)\Rightarrow \forall y\in \operatorname{SymmetricArrowOf}(X),\ \operatorname{ULzCancel}(y)
+tests/GapUnderlyingActions/article.tex: 0 definitions, 4 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

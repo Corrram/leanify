@@ -1,0 +1,6 @@
+tests/GapUnblockJB244/article.tex:15:100: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsLocalRing}(X)\Rightarrow \forall y\in \operatorname{JBLocalCotangentOf}(X),\ \operatorname{cotangentNeg}(\operatorname{cotangentNeg}(y))=y
+tests/GapUnblockJB244/article.tex:19:108: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBAwayPointOf}(X),\ \operatorname{awaySet}(y)(\operatorname{awayScalar}(y))
+tests/GapUnblockJB244/article.tex:23:106: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBAtPrimePointOf}(X),\ \operatorname{atPrimeSet}(y)(1)
+tests/GapUnblockJB244/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

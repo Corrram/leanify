@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 37, batch JB37)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Dependent sums and products}
+
+\begin{lemma}\label{index}
+Let $A$ be a set and let $p$ be a marked element of a dependent product of quotient polynomial functors over $A$. Then the summand index of the tagged component of $p$ equals the marked factor index of $p$.
+\end{lemma}
+
+\begin{lemma}\label{component}
+Let $A$ be a set and let $p$ be a marked element of a dependent product of quotient polynomial functors over $A$. Then the summand element of the tagged component of $p$ equals the marked component of $p$.
+\end{lemma}
+
+\begin{lemma}\label{summand}
+Let $A$ be a set and let $s$ be an element of a dependent sum of quotient polynomial functors over $A$. Then the summand element of $s$ is recovered by polynomial abstraction.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB331/article.tex:15:140: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{HnnDatum}(X),\ \forall z\in \operatorname{HnnTransversal}(X)\text{ with }\operatorname{HnnTransversalOf}(y)(z),\ \forall s\in \operatorname{HnnNormal}(X)\text{ with }\operatorname{HnnNormalOf}(z)(s),\ 0\le \operatorname{stableCount}(s)
+tests/GapUnblockJB331/article.tex:19:150: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in \operatorname{AmalgamData}(X),\ \forall z\in \operatorname{AmalgamWord}(X)\text{ with }\operatorname{AmalgamWordOf}(y)(z),\ 0\le \operatorname{factorCount}(z)
+tests/GapUnblockJB331/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

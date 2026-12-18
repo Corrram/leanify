@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 38, batch JB38)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Extensions and completions}
+
+\begin{lemma}\label{restrict}
+Let $e$ be an extension of a complex embedding. Then the restricted embedding of $e$ equals the base embedding of $e$.
+\end{lemma}
+
+\begin{lemma}\label{opposite}
+Let $K$ be a field and let $x$ be an element of the rational function completion at infinity over $K$. Then the additive opposite of the additive opposite of $x$ equals $x$.
+\end{lemma}
+
+\end{document}

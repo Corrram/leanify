@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{start}
+Let $X$ and $S$ be sets and let $M$ be a deterministic automaton over $X$ with states in $S$. Then the initial state set of the nondeterministic automaton of $M$ equals the initial state set of $M$.
+\end{lemma}
+
+\begin{lemma}\label{accept}
+Let $X$ and $S$ be sets and let $M$ be a nondeterministic automaton over $X$ with states in $S$. Then the accepting state set of the empty-move automaton of $M$ equals the accepting state set of $M$.
+\end{lemma}
+
+\begin{lemma}\label{letter}
+Let $X$ and $S$ be sets and let $M$ be a nondeterministic automaton over $X$ with states in $S$. Let $s\in S$ and let $x\in X$. Let $N$ be an empty-move automaton over $X$ with states in $S$. If $N$ is the empty-move automaton of $M$, then the successor set of $N$ from $s$ by $x$ equals the successor set of $M$ from $s$ by $x$.
+\end{lemma}
+
+\end{document}

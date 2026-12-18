@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 77, batch JB77)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Ordered triangles and real rays}
+
+\begin{lemma}\label{side}
+Let $E$ be a normed space and let $T$ be an ordered affine triangle in $E$. Then the representing vector of the first directed side of $T$ is nonzero.
+\end{lemma}
+
+\begin{lemma}\label{vertex}
+Let $E$ be a normed space and let $T$ be an ordered affine triangle in $E$. Then the initial triangle vertex of $T$ belongs to the triangle vertex set of $T$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapLimitRefinementsData/article.tex:8:32: info: claim 0: \forall x\in \operatorname{LiftComparisonPatch},\ \operatorname{UnderlyingCoveredScheme}(\operatorname{ComparisonPatchCover}(x))=\operatorname{ComparisonPatchScheme}(x)
+tests/GapLimitRefinementsData/article.tex:12:81: info: claim 1: \operatorname{ComparisonSelfLift}=\operatorname{ComparisonIdentity}
+tests/GapLimitRefinementsData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -664,6 +664,124 @@ DEVICES["map"] += " Topology.ContinuousMapGeneratedBy"
 # complex values, box-additive real functions and maps with extra properties.
 READABLE |= {"ModularForm", "CuspForm", "SlashInvariantForm", "WeakFEPair", "BoxIntegral.BoxAdditiveMap"}
 DEVICES["map"] += " PositiveLinearMap OmegaCompletePartialOrder.ContinuousHom"
+# JB91: Spanning and total orthonormal systems, Finite Hilbert bases and orthonormal bases.
+READABLE |= {"OrthonormalBasis.mk", "OrthonormalBasis.mkOfOrthogonalEqBot", "HilbertBasis.mk", "HilbertBasis.mkOfOrthogonalEqBot", "HilbertBasis.toOrthonormalBasis", "OrthonormalBasis.toHilbertBasis"}
+# JB90: Product and algebra bases, Coordinate, matrix and exterior bases.
+READABLE |= {"Module.Basis.prod", "Module.Basis.tensorProduct", "Module.Basis.symmetricAlgebra", "Module.Basis.tensorAlgebra", "FreeAlgebra.basisFreeMonoid", "Finsupp.basisSingleOne", "Module.Basis.matrix", "Module.Basis.ExteriorAlgebra", "Module.Basis.exteriorPower", "Pi.basisFun"}
+# JB89: Choosing and extending bases, Finite bases and flags.
+READABLE |= {"Module.Basis.ofSpan", "Module.Basis.extend", "Module.Basis.extendLe", "Module.Basis.ofVectorSpace", "Module.finBasis", "Module.finBasisOfFinrankEq", "Module.basisUnique", "Module.Basis.toFlag", "Module.Basis.flag"}
+# JB88: Tempered distributions from functions and measures, Convolution and the Plancherel transform.
+READABLE |= {"SchwartzMap.toTemperedDistributionCLM", "SchwartzMap.convolution", "HasCompactSupport.toSchwartzMap", "TemperedDistribution.derivCLM", "TemperedDistribution.delta", "MeasureTheory.Measure.toTemperedDistribution", "MeasureTheory.Lp.fourierTransformₗᵢ"}
+# JB87: Fourier inversion and multipliers on the line, Fourier conjugation of operators.
+READABLE |= {"SchwartzMap.fourierTransformCLM", "SchwartzMap.fourierMultiplierCLM", "SchwartzMap.smulLeftCLM", "SchwartzMap.bilinLeftCLM", "SchwartzMap.pairing", "FourierTransform.fourierCLM", "FourierTransform.fourierInvCLM", "FourierTransform.fourierEquiv", "FourierTransform.fourierCLE", "FourierTransform.fourierₗ", "FourierTransform.fourierInvₗ"}
+# JB86: Differentiation and integration on Schwartz space, Translations, reflections and continuous inclusions.
+READABLE |= {"SchwartzMap.derivCLM", "SchwartzMap.fderivCLM", "SchwartzMap.evalCLM", "SchwartzMap.integralCLM", "SchwartzMap.postcompCLM", "SchwartzMap.compCLMOfContinuousLinearEquiv", "SchwartzMap.compSubConstCLM", "SchwartzMap.toBoundedContinuousFunction", "SchwartzMap.toBoundedContinuousFunctionCLM", "SchwartzMap.toZeroAtInfty", "SchwartzMap.toZeroAtInftyCLM"}
+# JB85: Joint distributions and disintegration, Mixtures and finite product measures, Random subsets and Gaussian vectors.
+READABLE |= {"MeasureTheory.Measure.compProd", "MeasureTheory.Measure.fst", "MeasureTheory.Measure.snd", "MeasureTheory.Measure.IsCondKernel", "MeasureTheory.Measure.join", "MeasureTheory.Measure.pi", "MeasureTheory.Measure.pi'", "ProbabilityTheory.setBernoulli", "ProbabilityTheory.IsSetBernoulli", "ProbabilityTheory.multivariateGaussian"}
+# JB84: Sections and marginals of kernels, Extension and relabelling of kernels.
+READABLE |= {"ProbabilityTheory.Kernel.map", "ProbabilityTheory.Kernel.comapRight", "ProbabilityTheory.Kernel.prodMkLeft", "ProbabilityTheory.Kernel.prodMkRight", "ProbabilityTheory.Kernel.swapLeft", "ProbabilityTheory.Kernel.swapRight", "ProbabilityTheory.Kernel.sectL", "ProbabilityTheory.Kernel.sectR"}
+# JB83: Markov and s-finite kernels, Products and marginal kernels.
+READABLE |= {"ProbabilityTheory.IsMarkovKernel", "ProbabilityTheory.IsSFiniteKernel", "ProbabilityTheory.IsZeroOrMarkovKernel", "ProbabilityTheory.Kernel.discard", "ProbabilityTheory.Kernel.comp", "ProbabilityTheory.Kernel.compProd", "ProbabilityTheory.Kernel.prod", "ProbabilityTheory.Kernel.parallelComp", "ProbabilityTheory.Kernel.fst", "ProbabilityTheory.Kernel.snd"}
+# JB82: Discrete probability laws, Continuous probability laws.
+READABLE |= {"ProbabilityTheory.binomial", "ProbabilityTheory.geometricMeasure", "ProbabilityTheory.poissonMeasure", "ProbabilityTheory.bernoulliMeasure", "ProbabilityTheory.betaMeasure", "ProbabilityTheory.gammaMeasure", "ProbabilityTheory.paretoMeasure", "ProbabilityTheory.cauchyMeasure"}
+# JB81: Simplicial spans and nondegenerate representatives.
+READABLE |= {"SSet.S"}
+# JB80: Generators from the universal lifting property, Letter counts in normal forms.
+READABLE |= {"HNNExtension.NormalWord.consRecOn", "Monoid.PushoutI.NormalWord.consRecOn", "FreeGroupBasis.ofLift", "FreeAddGroupBasis.ofLift"}
+# JB79: Intermediate fields, conjugate roots and orbits, Cyclotomic ring elements, Reduced polynomials and evaluation.
+READABLE |= {"FiniteGaloisIntermediateField", "ConjRootClass", "MulAction.orbitRel.Quotient", "CyclotomicRing", "MvPolynomial.R", "MvPolynomial.evalᵢ"}
+# JB78: Recursion on the rank of submodules, Hahn modules and series.
+READABLE |= {"Submodule.inductionOnRank", "Submodule.inductionOnRankAux", "HahnModule.rec"}
+# JB77: Ordered triangles and real rays, Sections along filters.
+READABLE |= {"Affine.Triangle", "RayVector.coe", "Filter.Product.coeTC", "Filter.Germ.coeTail"}
+# JB76: Lattice images of open subgroups, Descent through the coproducts in a cell attachment.
+READABLE |= {"OpenSubgroup.hasCoeSubgroup", "OpenSubgroup.hasCoeOpens", "OpenAddSubgroup.hasCoeAddSubgroup", "OpenAddSubgroup.hasCoeOpens", "HomotopicalAlgebra.AttachCells.isColimit₁", "HomotopicalAlgebra.AttachCells.isColimit₂"}
+# JB75: Real Hilbert structures and faces of cones, Cones on light profinite diagrams, Boxes including the empty box, Finite codes for augmented simplex indices.
+READABLE |= {"HilbertSpace", "LightDiagram.isLimit", "BoxIntegral.Box.withBotCoe", "PointedCone.Face.toSubmodule", "Affine.Simplex.PointsWithCircumcenterIndex.proxyType"}
+# JB74: Restrictions of simplicial cylinders, Inner horns and multiplication witnesses, Indices of the union product pairing.
+READABLE |= {"SSet.innerHornInclusions", "SSet.PtSimplex.MulStruct.map", "SSet.RelativeMorphism.Homotopy.h", "SSet.Edge.InvStruct.invHomId", "SSet.prodStdSimplex.pairingCore.Type₁.index"}
+# JB73: Strict Segal spines and fillings, Segal fillings in positive truncations, Concatenation in a strict Segal core.
+READABLE |= {"SSet.StrictSegal.spineToSimplex", "SSet.Truncated.StrictSegal.spineToSimplex", "SSet.StrictSegalCore.concat"}
+# JB72: Simplices of truncated edges and triangles, Arrows of paths in one-truncations.
+READABLE |= {"SSet.Truncated.Edge.edge", "SSet.Truncated.Edge.CompStruct.simplex", "SSet.Truncated.Path₁.arrow", "SSet.Truncated.Path₁.vertex"}
+# JB71: Simplicial pairs and representatives, Pairing bijections and faces, Ranks in simplicial pairings.
+READABLE |= {"SSetPair", "SSet.N", "SSet.S", "SSet.Subcomplex.Pairing.I", "SSet.Subcomplex.Pairing.p", "SSet.Subcomplex.PairingCore.index", "SSet.Subcomplex.Pairing.RankFunction.rank", "SSet.Subcomplex.PairingCore.WeakRankFunction.rank"}
+# JB70: Coproducts and pushouts in cell attachments, Stages of a relative cell complex.
+READABLE |= {"HomotopicalAlgebra.AttachCells.cofan₁", "HomotopicalAlgebra.AttachCells.m", "HomotopicalAlgebra.AttachCells.g₁", "HomotopicalAlgebra.AttachCells.isColimit₁", "HomotopicalAlgebra.AttachCells.isColimit₂", "HomotopicalAlgebra.RelativeCellComplex.attachCells", "HomotopicalAlgebra.RelativeCellComplex.Cells.k"}
+# JB69: Left homotopies, Right homotopies, Degrees in opposite categories.
+READABLE |= {"HomotopicalAlgebra.Precylinder", "HomotopicalAlgebra.PrepathObject", "HomotopicalAlgebra.Precylinder.LeftHomotopy", "HomotopicalAlgebra.PrepathObject.RightHomotopy", "HomotopicalAlgebra.Precylinder.LeftHomotopy.h", "HomotopicalAlgebra.PrepathObject.RightHomotopy.h", "HomotopicalAlgebra.ReedyStructure.deg"}
+# JB68: Marked points and blocks, Cells and comparison transformations.
+READABLE |= {"PairReduction.logSizeBallStruct.finset", "PairReduction.logSizeBallStruct.point", "OrderedFinpartition.emb", "Topology.RelCWComplex.Subcomplex.I", "TopPair.HomologyPretheory.iso"}
+# JB67: Restriction of sections, Final topologies and shrinking covers, Points and germs.
+READABLE |= {"TopCat.PrelocalPredicate.pred", "TopCat.coconePtOfCoconeForget", "ShrinkingLemma.PartialRefinement.carrier", "TopCat.Presheaf.EtaleSpace.germ"}
+# JB66: Inverse sequences of finite sets, Paths and restrictions to subspaces.
+READABLE |= {"LightDiagram.cone", "LightDiagram.diagram", "LightDiagram.isLimit", "LightDiagram'.diagram", "TopPair.Homotopy.snd", "TopCat.Path.hom", "TopCat.Hom.hom'"}
+# JB65: Compatibility of algebraic operations, Families of open sets, Finite topological spaces and bornologies.
+READABLE |= {"GroupTopology.toTopologicalSpace", "AddGroupTopology.toTopologicalSpace", "RingTopology.toTopologicalSpace", "Sequential.toTop", "CompactlyGenerated.toTop", "TopCommRingCat.α", "TopCommRingCat.isCommRing", "TopCommRingCat.isTopologicalSpace", "FinTopCat.toTop", "FinTopCat.fintype", "Born.carrier", "Born.str"}
+# JB64: Delone configurations, Distances in metric constructions.
+READABLE |= {"Delone.DeloneSet.packingRadius", "Delone.DeloneSet.coveringRadius", "Delone.DeloneSet.carrier", "Metric.Snowflaking.val", "GromovHausdorff.AuxGluingStruct.metric"}
+# JB63: Semilinear equivalences, Affine isometries.
+READABLE |= {"ContinuousLinearEquiv.toLinearEquiv", "LinearIsometryEquiv.toLinearEquiv", "AffineIsometryEquiv.toAffineEquiv"}
+# JB62: Vector-valued Bessel potentials, Support of test functions, Tags and partitions of boxes.
+READABLE |= {"BesselPotentialSpace.toDistr", "TestFunction.toFun", "BoxIntegral.TaggedPrepartition.tag", "BoxIntegral.BoxAdditiveMap.toFun", "BoxIntegral.Box.withBotCoe"}
+# JB61: Strict derivatives in implicit function systems, Bounds and basis vectors, Fredholm decompositions of operators.
+READABLE |= {"ImplicitFunctionData.leftFun", "ImplicitFunctionData.rightFun", "ImplicitFunctionData.pt", "ContinuousLinearMap.NonlinearRightInverse.nnnorm", "SchauderBasis.RankOneDecomposition.e", "ContinuousLinearMap.FredholmPackage.decCodom", "ContinuousLinearMap.FredholmPackage.equiv", "FredholmDecomposition.X₁"}
+# JB60: Tangent vectors and models with corners, Atlases before topologizing the source, Riemannian inner products.
+READABLE |= {"TangentBundle", "ModelWithCorners.toPartialEquiv", "ChartedSpaceCore.atlas", "Bundle.ContMDiffRiemannianMetric", "Bundle.ContMDiffRiemannianMetric.inner"}
+# JB59: Trivializations of projections, Pretrivialization atlases, Changes of fiber coordinates.
+READABLE |= {"Bundle.Trivialization.toOpenPartialHomeomorph", "Bundle.Pretrivialization.toPartialEquiv", "VectorPrebundle.pretrivializationAtlas", "FiberPrebundle.pretrivializationAtlas", "FiberBundleCore.coordChange"}
+# JB58: Restricted products, Cones over ordered semirings, Sequences in Hilbert spaces.
+# JB53-57: the spaces themselves in addition to the projections.
+READABLE |= {"Dilation", "EsakiaHom", "SpectralMap", "LocallyBoundedMap", "BoundedContinuousFunction", "LocallyConstant", "ContinuousMapZero", "CompactlySupportedContinuousMap", "TopologicalSpace.Closeds", "TopologicalSpace.Clopens", "TopologicalSpace.Compacts", "TopologicalSpace.NonemptyCompacts", "ContinuousLinearMapWOT", "ContinuousAlternatingMap", "ContinuousMultilinearMap", "ContinuousAlgEquiv", "ContDiffMapSupportedIn", "UniformEquiv", "DilationEquiv", "IsometryEquiv", "PseudoEpimorphism", "ContinuousMulEquiv", "ContinuousAddEquiv"}
+READABLE |= {"RestrictedProduct", "ProperCone"}
+# JB57: Isometric and dilation equivalences, Uniform equivalences and order, Homeomorphisms preserving an operation.
+READABLE |= {"IsometryEquiv.toEquiv", "DilationEquiv.toEquiv", "UniformEquiv.toEquiv", "PseudoEpimorphism.toOrderHom", "ContinuousMulEquiv.toMulEquiv", "ContinuousAddEquiv.toAddEquiv"}
+# JB56: Weak operator topology, Alternation and repeated arguments, Algebras with topologies, Differentiability and support.
+READABLE |= {"ContinuousLinearMapWOT.toCLM", "ContinuousAlternatingMap.toContinuousMultilinearMap", "ContinuousMultilinearMap.toMultilinearMap", "ContinuousAlgEquiv.toAlgEquiv", "ContDiffMapSupportedIn.toFun"}
+# JB55: Dilations and bornological maps, Spectral maps and Esakia morphisms.
+READABLE |= {"Dilation.toFun", "SpectralMap.toFun", "LocallyBoundedMap.toFun", "EsakiaHom.toContinuousOrderHom"}
+# JB54: Lattices of subsets, Hyperspaces of compact sets.
+READABLE |= {"TopologicalSpace.Closeds.carrier", "TopologicalSpace.NonemptyCompacts.toCompacts"}
+# JB53: Bounded continuous functions and local constancy, Support and preservation of zero.
+READABLE |= {"BoundedContinuousFunction.toContinuousMap", "LocallyConstant.toFun", "CompactlySupportedContinuousMap.toContinuousMap", "ContinuousMapZero.toContinuousMap"}
+# JB52: Bijections onto the empty type, Maps from propositions, Representatives of cardinalities.
+READABLE |= {"Equiv.equivEmptyEquiv", "Fintype.cardEqZeroEquivEquivEmpty", "Equiv.falseArrowEquivPUnit", "Equiv.trueArrowEquiv", "Cardinal.outMkEquiv"}
+# JB51: Reducedness and localization, Finite standard coverings, Properties of ring homomorphisms, Polynomial operations on Witt vectors.
+READABLE |= {"LocalizationPreserves", "OfLocalizationMaximal", "RingHom.toMorphismProperty", "RingHom.OfLocalizationFiniteSpan", "RingHom.OfLocalizationFiniteSpanTarget", "RingHom.StableUnderCompositionWithLocalizationAway", "RingHom.HasStableEqualizers", "WittVector.IsPoly", "WittVector.IsPoly₂"}
+# JB50: Functoriality after localization, Homotopy boundaries.
+READABLE |= {"CategoryTheory.Functor.mapHomologicalComplexUpToQuasiIso", "CategoryTheory.Functor.mapHomologicalComplexUpToQuasiIsoFactors", "Homotopy.nullHomotopicMap'"}
+# JB49: Tree arrows in free groupoids, Contraction to the root.
+READABLE |= {"IsFreeGroupoid.SpanningTree.treeHom", "IsFreeGroupoid.SpanningTree.homOfPath", "IsFreeGroupoid.SpanningTree.loopOfHom", "IsFreeGroupoid.SpanningTree.functorOfMonoidHom"}
+# JB48: Localization and separation, Components and postcomposition.
+READABLE |= {"HomologicalComplexUpToQuasiIso.Q", "HomologicalComplexUpToQuasiIso.homologyFunctor", "Hausdorffification.of", "Hausdorffification.lift", "PresheafOfModulesOfCommRing.Derivation.postcomp", "PresheafOfModulesOfCommRing.Derivation'.app"}
+# JB47: Brauer classes and separable closures, Cotangent spaces and localization, Extensions of domains.
+READABLE |= {"CSA", "BrauerGroup", "SeparableClosure", "IsLocalRing.CotangentSpace", "LocalizedModule.Away", "LocalizedModule.AtPrime", "Ring.NormalClosure", "CyclotomicRing"}
+# JB46: Mapping spaces and generators, Values and preorders.
+READABLE |= {"CategoryTheory.SimplicialCategory", "IsFreeGroupoid.Generators", "MonoidWithZeroHom.ValueMonoid₀", "ValuativeRel.WithPreorder"}
+# JB45: Morphisms in spectral sequences and spectral objects, Cohomological spectral sequences.
+READABLE |= {"CategoryTheory.SpectralSequence.Hom", "CategoryTheory.Abelian.SpectralObject.Hom", "CategoryTheory.CohomologicalSpectralSequence", "CategoryTheory.CohomologicalSpectralSequenceNat", "CategoryTheory.CohomologicalSpectralSequenceFin", "CategoryTheory.E₂CohomologicalSpectralSequence", "CategoryTheory.E₂CohomologicalSpectralSequenceNat"}
+# JB44: Localizations of complexes, Short exact sequences and degrees.
+READABLE |= {"HasDerivedCategory", "HomologicalComplexUpToQuasiIso", "DerivedCategory.Bounded", "DerivedCategory.Minus", "CochainComplex.HomComplex.Triplet"}
+# JB43: Affine tests for morphisms, Partial sections and simplices.
+READABLE |= {"AlgebraicGeometry.affineAnd", "AlgebraicGeometry.sourceAffineLocally", "TopCat.partialSections", "SSet.prodStdSimplex.objEquiv"}
+# JB42: Brown factorizations, Reedy structures.
+READABLE |= {"HomotopicalAlgebra.CofibrantBrownFactorization", "HomotopicalAlgebra.FibrantBrownFactorization", "HomotopicalAlgebra.CofibrantBrownFactorization.mk'", "HomotopicalAlgebra.FibrantBrownFactorization.mk'", "HomotopicalAlgebra.ReedyStructure", "HomotopicalAlgebra.ReedyStructure.op"}
+# JB41: Generators and relations, Horns and homotopy classes.
+READABLE |= {"FreeSimplexQuiver.Hom", "FreeSimplexQuiver.homRel", "SimplexCategoryGenRel.faces", "SimplexCategoryGenRel.degeneracies", "SemiSimplexCategory.Hom", "SSet.innerHornInclusions", "SSet.OneTruncation₂.HoRel₂", "SSet.Truncated.HomotopyCategory₂.Hom"}
+# JB40: Derivations of presheaves, Generators and local presentations.
+READABLE |= {"PresheafOfModulesOfCommRing.Derivation", "PresheafOfModulesOfCommRing.Derivation'", "PresheafOfModulesOfCommRing.Derivation.Universal", "SheafOfModules.GeneratingSections.I", "SheafOfModules.LocalGeneratorsData.I", "SheafOfModules.QuasicoherentData.I"}
+# JB39: Separated quotients and formal groups, Period rings and tilts.
+READABLE |= {"Hausdorffification", "FormalGroup.Point", "BDeRhamPlus", "BDeRham", "Tilt", "Field.absoluteGaloisGroupAbelianization"}
+# JB38: Hecke combinations and sieves, Extensions and completions.
+READABLE |= {"HeckeCosetModule", "HeckeRing", "SelbergSieve", "NumberField.ComplexEmbedding.Extension", "RatFunc.CompletionAtInfty"}
+# JB37: Dependent sums and products, Composition and pointwise quotients.
+READABLE |= {"MvQPF.Comp", "MvQPF.Const", "MvQPF.Sigma", "MvQPF.Pi", "MvQPF.Quot1"}
+# JB36: Quotient polynomial functors, Parameterized fixed points.
+READABLE |= {"QPF.Fix", "QPF.Cofix", "MvQPF.Fix", "MvQPF.Cofix"}
+# JB35: Finite approximations, Formal tree addresses, Multivariate coinductive trees.
+READABLE |= {"PFunctor.Approx.CofixA", "PFunctor.Idx", "PFunctor.Approx.Path", "MvPFunctor.M", "MvPFunctor.M.Path"}
+# JB34: Combinatorial lines, Restriction and empty quivers, Bases and coreflections.
+READABLE |= {"Combinatorics.Line.AlmostMono", "Combinatorics.Line.ColorFocused", "Matroid.Matroidᵣ", "Filter.CountableFilterBasis", "Quiver.Empty", "DeltaGeneratedSpace.of"}
 # JB33: measures, families, homology and directed paths.
 READABLE |= {"AbstractMeasure", "SimpleGraph.LocallyFinite", "Bundle.Pullback", "TopPair.HomologyPretheory.Hom", "Configuration.Dual", "Quiver.Labelling", "Quiver.Path.BoundedPaths", "WideSubquiver.toType"}
 # JB32: geometric and analytic carriers and their projections.
@@ -808,6 +926,280 @@ for _d, _hs in {
 }.items():
     DEVICES[_d] = (DEVICES.get(_d, "") + " " + _hs).strip()
 # JC: end (checkpoint 3)
+# Extending maps out of finite profinite spaces
+# Project directly from the model.
+# Comparing extensions on light profinite spaces
+# Project directly from the model.
+# Comparing extensions on profinite spaces
+# Project directly from the model.
+# Finite sections on light profinite spaces
+# Project directly from the model.
+# Finite sections on profinite spaces
+# Project directly from the model.
+# Products counted with repetition
+# Project directly from the model.
+# Dependent records and fibre counts
+# Project directly from the model.
+# Row decomposition of a finite count table
+# Project directly from the model.
+# Initial coordinates of sparse vectors
+# Project directly from the model.
+# Multiplicity functions and multiset enumerations
+# Project directly from the model.
+# Positions in finite enumerations
+# Project directly from the model.
+# Updates to lists of dependent pairs
+# Project directly from the model.
+# Singleton fibres and redundant indices
+# Project directly from the model.
+# Relations as families of sections
+# Project directly from the model.
+# Fibres partition their domain
+# Project directly from the model.
+# Changing indices in dependent sums
+# Project directly from the model.
+# Restricting the index of a family
+# Project directly from the model.
+# Rearranging indexed pairs
+# Project directly from the model.
+# Transport across equivalent predicates
+# Project directly from the model.
+# Coding tape symbols
+# Project directly from the model.
+# Endomorphisms and scalar actions
+# Project directly from the model.
+# Observations of lazy lists
+# Project directly from the model.
+# Exact values of decimal measurements
+# Project directly from the model.
+# Successive quotients by a regular sequence
+# Project directly from the model.
+# Extracting a witness from double negation
+# Project directly from the model.
+# Transport across equivalent propositions
+# Project directly from the model.
+# Pairs of multisets of equal size
+# Project directly from the model.
+# Local generators and relations
+# Project directly from the model.
+# Empty carriers and bijections
+# Project directly from the model.
+# Distances from limit stages
+# Project directly from the model.
+# Recurrences with a prescribed past
+# Project directly from the model.
+# Point pairs under a diffeomorphism
+# Project directly from the model.
+# Chart domains and changes of coordinates
+# Project directly from the model.
+# Local weights in a smooth partition
+# Project directly from the model.
+# Open domains and the D-topology
+# Project directly from the model.
+# Finite enumerations up to existence
+# Project directly from the model.
+# Endpoints of a partially ordered set
+# Project directly from the model.
+# Cardinality alternatives for inhabited sets
+# Project directly from the model.
+# Choosing images in a Galois connection
+# Project directly from the model.
+# Sizes of ordinal notations
+# Project directly from the model.
+# Counting by adjoining one element
+# Project directly from the model.
+# Comparison rules and their reducts
+# Project directly from the model.
+# Extending weights on primes
+# Project directly from the model.
+# Hamming weight and significant bits
+# Project directly from the model.
+# Reachability in two steps
+# Project directly from the model.
+# Erasing a tape ray
+# Project directly from the model.
+# Denominators of rational balls
+# Project directly from the model.
+# Contravariance of global sections
+# Project directly from the model.
+# Pieces of a gluing datum
+# Project directly from the model.
+# Points of spaces with a structure sheaf
+# Project directly from the model.
+# Choosing a chart through a point
+# Project directly from the model.
+# Negation in adic cohomology
+# Project directly from the model.
+# The universal maps on a cover
+# Project directly from the model.
+# Refinements over a scheme limit
+# Project directly from the model.
+# Properties over affine targets
+# Project directly from the model.
+# Two composites of a valuative square
+# Project directly from the model.
+# Images of points in a pullback
+# Project directly from the model.
+# Zero loci on affine opens
+# Project directly from the model.
+# Gluing indices and affine charts
+# Project directly from the model.
+# Root data, splitting classes and defining relations.
+READABLE |= {"RootDatum", "GroupExtension.ConjClasses", "AddGroupExtension.AddConjClasses"}
+# Lie algebras from Cartan matrices.
+READABLE |= {"CartanMatrix.aₙ", "CartanMatrix.bₙ", "CartanMatrix.cₙ", "CartanMatrix.dₙ", "LieAlgebra.e₆", "LieAlgebra.e₇", "LieAlgebra.e₈", "LieAlgebra.f₄", "LieAlgebra.g₂"}
+# Coordinates of field embeddings.
+READABLE |= {"Field.Emb.Cardinal.factor"}
+# Opposite addition and product presentations.
+READABLE |= {"PreOpposite", "AddCommGrpMax", "LinearAlgebra.FreeProduct.asPowers"}
+# Isometries, quotients and recurrence coefficients.
+READABLE |= {"CharacterModule.int"}
+# Congruence classes, words and quandles.
+READABLE |= {"Quandle.Dihedral"}
+# Presentations, products and localization.
+READABLE |= {"Matrix.ToLieAlgebra", "DihedralGroup.Product"}
+# Blocks and transversals.
+READABLE |= {"MulAction.BlockMem", "AddAction.BlockMem", "Subgroup.RightTransversal", "AddSubgroup.RightTransversal", "Subgroup.QuotientDiff"}
+# Coordinate classes of points
+# Project directly from the model.
+# Parameters of a Weierstrass change of variables
+# Project directly from the model.
+# Dense open domains of partial maps
+# Project directly from the model.
+# The graph with no vertices
+# Project directly from the model.
+# Components before deletion
+# Project directly from the model.
+# Two-colorings of edges
+# Project directly from the model.
+# Sums over cells of a Young diagram
+# Project directly from the model.
+# Finite-measure covers
+# Project directly from the model.
+# Events and their complements
+# Project directly from the model.
+# Mass of a finite measure
+# Project directly from the model.
+# The final ball of a satellite configuration
+# Project directly from the model.
+# Variables and diagonal costs
+# Project directly from the model.
+# Variable positions in words
+# Project directly from the model.
+# Incident vertices
+# Project directly from the model.
+# Related pairs and converse relations
+READABLE |= {"TypeCat.ROfRel"}
+# Symmetries and positions of tiles
+# Project directly from the model.
+# Parameters of a bounding sieve
+# Project directly from the model.
+# Components of a functional equation
+# Project directly from the model.
+# Counting steps, cells and cuts
+# Project directly from the model.
+# Forgetting tags on a box prepartition
+READABLE |= {"BoxIntegral.Prepartition"}
+# Forgetting structure from invertible self-maps
+# Project the underlying equivalences of the two kinds of self-map.
+# Evaluating a kernel at a marked point
+# Project the measure and its underlying outer mass function.
+# Real numbers and the Cauchy completion of the rationals
+# Project the underlying class of a real number.
+# Finite support evidence for dependent families
+# Project the support evidence into the explicit presentation.
+# Lengths of stacks at initialization
+# Test the stack index with the machine's supplied decision procedure.
+# Counting sets meeting a basic neighborhood
+# Project the finite enumeration supplied by a local finiteness witness.
+# Elements of erased types
+# Project the recovered type of an erased carrier.
+# Embeddings in a language with new constants
+# Project the expanded target for a self-embedding with parameters.
+# Sections over disjoint unions and maps onto their ranges
+# The two equivalences are used directly on the displayed families.
+# Internal state in a machine translation
+READABLE |= {"Turing.TM1to0.Λ'"}
+# Components of context-free rules
+# Project the complete right-hand side from an existing rule.
+# Time bounds for multistack output witnesses
+READABLE |= {"Turing.TM2Outputs", "Turing.TM2OutputsInTime"}
+# Representatives of indexed partition blocks
+# Project the block index and representative of the given partition.
+# Refining members of an indexed filter base
+# Project the distinguished index and refinement of an indexed filter base.
+# Refinement at an intersection of basis elements
+READABLE |= {"Ctop"}
+# Initial and accepting state set of automata
+# Project the transition, initial states and accepting state set of each existing automaton.
+# Operations on the standard machine alphabet
+READABLE |= {"Computability.Γ'"}
+# Homotopies between self-maps
+# Homotopies between self-maps, with endpoint projections.
+# The underlying structure of a model
+# Project the carrier and interpretation from the underlying model.
+# Marked points of partial automorphisms
+# Project the codomain, its carrier and the equivalence itself.
+# Printing comparison signs
+# Project the printed glyph of an existing comparison sign.
+# Streams generated by state transitions
+READABLE |= {"StateM"}
+# Maps between real coordinate algebras
+# Specialized coordinate maps only. The projection declarations are reached directly.
+# Forgetting part of a monoid endomorphism
+READABLE |= {"AddMonoid.End"}
+# Multiplicity-free multisets
+READABLE |= {"Finset"}
+# Transport of marked elements along equivalences
+# Each inverse function is used only at an element of its target.
+# Erased values and defined partial values
+READABLE |= {"Erased"}
+# Letter counts and internal machine states
+# The initial state and input alphabet are projected by the model.
+# Arities of elementary language symbols
+READABLE |= {"FirstOrder.Language.orderRel", "FirstOrder.Language.graphRel", "FirstOrder.Language.constantsOnFunc"}
+# Control and memory in machine configurations
+# Configuration projections are reached by both record operations.
+# Rays of a Turing tape
+# Projections of the two rays are exposed directly.
+# Thresholds of divide and conquer recurrences
+READABLE |= {"AkraBazziRecurrence"}
+# Echelon decompositions and field completions.
+READABLE |= {"Echelon.Decomposition", "RatFunc.CompletionAtInfty"}
+# Formal derivations and Lie generators.
+READABLE |= {"Rack.PreEnvelGroupRel'"}
+# Order gradings and finite intervals.
+READABLE |= {"SuccOrder", "PredOrder", "SuccAddOrder", "PredSubOrder", "GradeOrder", "GradeMaxOrder", "GradeMinOrder", "GradeBoundedOrder", "LocallyFiniteOrder", "LocallyFiniteOrderBot", "LocallyFiniteOrderTop"}
+# Residuation and Kleene operations.
+READABLE |= {"GeneralizedHeytingAlgebra", "GeneralizedCoheytingAlgebra", "GeneralizedBooleanAlgebra", "IdemCommSemiring", "IdemSemiring", "KStar", "KleeneAlgebra", "HImp", "HNot", "Compl"}
+# Graded elements and actions.
+READABLE |= {"GradedMonoid", "GradedMonoid.GOne", "GradedMonoid.GMul", "GradedMonoid.GCommMonoid", "GradedMonoid.GMonoid", "GradedMonoid.GMulAction", "GradedMonoid.GSMul", "GradedRing", "GradedLieAlgebra"}
+# Comultiplications and antipodes.
+READABLE |= {"CoalgebraStruct", "Coalgebra", "Bialgebra", "HopfAlgebraStruct", "HopfAlgebra", "GCDMonoid"}
+# Lie structures and compatible scalar actions.
+READABLE |= {"LeftPreLieRing", "LeftPreLieAlgebra", "LieRing", "LieAlgebra", "LieRingModule", "LieAdmissibleRing", "LieAdmissibleAlgebra"}
+# Pre-Lie structures and chosen operations.
+READABLE |= {"RightPreLieAlgebra", "RightPreLieRing", "DivisibleBy", "RootableBy", "BinomialRing", "VAdd", "VSub", "SDiv", "Bracket"}
+# Units and distinguished points.
+READABLE |= {"MulOneClass", "AddZeroClass", "MulZeroClass", "MulZeroOneClass", "NegZeroClass", "InvOneClass", "DivInvMonoid", "DivInvOneMonoid", "SubNegMonoid", "SubNegZeroMonoid"}
+# Involutions and normalization.
+READABLE |= {"Star", "StarMul", "StarAddMonoid", "StarRing", "BooleanRing", "Differential", "NormalizationMonoid", "NormalizedGCDMonoid", "StrongNormalizationMonoid", "StrongNormalizedGCDMonoid"}
+# Actions on a fixed set.
+READABLE |= {"SemigroupAction", "AddSemigroupAction", "AddDistribAddAction", "MulActionWithZero", "MulDistribMulAction", "MulSemiringAction", "SMulWithZero", "SMulZeroClass", "DistribSMul", "Torsor", "AddTorsor"}
+# Circular comparisons and self-distributive laws.
+READABLE |= {"CircularOrder", "CircularPartialOrder", "CircularPreorder", "Rack", "Quandle", "UnitalShelf", "Shelf", "Btw", "SBtw", "BoundedOrder"}
+# Implications and differences in chosen lattices.
+READABLE |= {"BooleanAlgebra", "HeytingAlgebra", "CoheytingAlgebra", "BiheytingAlgebra", "Order.Frame", "Order.Coframe", "CompleteBooleanAlgebra", "CompleteAtomicBooleanAlgebra"}
+# Meets and joins for a chosen lattice.
+READABLE |= {"Lattice", "DistribLattice", "SemilatticeInf", "SemilatticeSup", "CompleteLattice", "CompleteLinearOrder", "ConditionallyCompleteLattice", "ConditionallyCompleteLinearOrder", "ConditionallyCompleteLinearOrderBot", "CompleteDistribLattice", "CompletelyDistribLattice"}
+# Order structures on a set.
+READABLE |= {"Preorder", "PartialOrder", "ConditionallyCompletePartialOrder", "ConditionallyCompletePartialOrderSup", "ConditionallyCompletePartialOrderInf", "CompletePartialOrder", "ChainCompletePartialOrder", "OmegaCompletePartialOrder", "CompleteSemilatticeSup", "CompleteSemilatticeInf"}
+# Semigroup and magma structures.
+READABLE |= {"Semigroup", "CommSemigroup", "LeftCancelSemigroup", "RightCancelSemigroup", "SemigroupWithZero", "AddSemigroup", "AddCommSemigroup", "AddLeftCancelSemigroup", "AddRightCancelSemigroup", "CommMagma", "AddCommMagma"}
+# Nonunital structures on a set.
+READABLE |= {"NonUnitalRing", "NonUnitalSemiring", "NonUnitalCommRing", "NonUnitalCommSemiring", "NonUnitalNonAssocRing", "NonUnitalNonAssocSemiring", "NonUnitalNonAssocCommRing", "NonUnitalNonAssocCommSemiring"}
+# Additive structures on a set.
+READABLE |= {"AddMonoid", "AddCommMonoid", "AddLeftCancelMonoid", "AddRightCancelMonoid", "AddCancelMonoid", "AddCancelCommMonoid", "AddMonoidWithOne", "AddCommMonoidWithOne", "AddGroupWithOne", "AddCommGroupWithOne", "SubtractionMonoid", "SubtractionCommMonoid"}
 # Separating the last component of a type vector
 READABLE |= {"TypeVec.last", "TypeVec.Curry"}
 # The tape of a simulated configuration
@@ -1376,6 +1768,143 @@ READABLE |= {"CategoryTheory.Presieve.BindStruct", "CategoryTheory.Presieve.Func
              "CategoryTheory.GrothendieckTopology.OneHypercover.Hom",
              "CategoryTheory.GrothendieckTopology.HOneHypercover",
              "CategoryTheory.GrothendieckTopology.OneHypercoverFamily"}
+# Points of categorical limits and colimits of sets.
+READABLE |= {"CategoryTheory.Limits.Types.Image", "CategoryTheory.Limits.Types.end_",
+             "CategoryTheory.Limits.Types.coend"}
+DEVICES["binary product point"] = "CategoryTheory.Limits.prod"
+DEVICES["binary coproduct point"] = "CategoryTheory.Limits.coprod"
+DEVICES["indexed product point"] = "CategoryTheory.Limits.piObj"
+DEVICES["indexed coproduct point"] = "CategoryTheory.Limits.sigmaObj"
+DEVICES["set equalizer point"] = "CategoryTheory.Limits.equalizer"
+DEVICES["set coequalizer point"] = "CategoryTheory.Limits.coequalizer"
+DEVICES["set pullback point"] = "CategoryTheory.Limits.pullback"
+DEVICES["image factorization point"] = "CategoryTheory.Limits.MonoFactorisation.I"
+# Small models, localization targets and concrete arrows.
+READABLE |= {"CategoryTheory.Limits.WidePushoutShape", "CategoryTheory.FinalModel",
+             "CategoryTheory.InitialModel", "CategoryTheory.FinallySmall.FilteredFinalModel",
+             "CategoryTheory.InitiallySmall.CofilteredInitialModel", "CategoryTheory.CountableCategory.ObjAsType",
+             "CategoryTheory.CountableCategory.HomAsType", "CategoryTheory.MorphismProperty.Localization'",
+             "CategoryTheory.ToHom"}
+# The existing induced wide arrow in GapWideArrows carries both objects of the induced category.
+READABLE.add("CategoryTheory.InducedWideCategory")
+DEVICES["chosen localization object"] = "CategoryTheory.MorphismProperty.HasLocalization.D"
+# Cohomology, exact sequences and choices of presentations.
+READABLE |= {"CategoryTheory.Sheaf.H", "CategoryTheory.ShortExactSequence",
+             "CategoryTheory.TwistShiftData", "CategoryTheory.TwistShiftData.Category",
+             "CategoryTheory.Abelian.FreydMitchell.EmbeddingRing",
+             "CategoryTheory.Abelian.IsGrothendieckAbelian.OppositeModuleEmbedding.EmbeddingRing"}
+DEVICES["subpresheaf generator index"] = "CategoryTheory.Subfunctor.IsFinite.Index"
+DEVICES["restricted cover index"] = "CategoryTheory.Precoverage.ZeroHypercover.Small.Index"
+DEVICES["dense presentation index"] = "CategoryTheory.Functor.PreOneHypercoverDenseData.I₀"
+# Chosen lifting data with explicit projection maps.
+READABLE |= {"CategoryTheory.Limits.ChosenPullback", "CategoryTheory.Limits.ChosenPullback.LiftStruct",
+             "CategoryTheory.Arrow.LiftStruct", "CategoryTheory.ShortComplex.HomologyMapData"}
+# Arrows of the core and natural transformations respecting monad structure.
+READABLE |= {"CategoryTheory.CoreHom", "CategoryTheory.MonadHom", "CategoryTheory.ComonadHom"}
+# Maps in categorical pullbacks and between cospan diagrams.
+READABLE |= {"CategoryTheory.Limits.CategoricalPullback.Hom",
+             "CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.Hom",
+             "CategoryTheory.Limits.CatCospanTransformMorphism"}
+# Relations in covering families and factorizations through image objects.
+READABLE |= {"CategoryTheory.PreZeroHypercover.Relation", "CategoryTheory.Presieve.CoverByImageStructure"}
+# Arrows of element categories, Karoubi envelopes and binary bicones.
+READABLE |= {"CategoryTheory.Functor.Elements.Hom", "CategoryTheory.Idempotents.Karoubi.Hom",
+             "CategoryTheory.Limits.BinaryBiconeMorphism"}
+# Two-cells of the bicategory of adjunctions.
+READABLE |= {"CategoryTheory.Bicategory.Adj.Hom₂"}
+# Chosen kernel and cokernel data with a compatible image factorization.
+READABLE |= {"CategoryTheory.Abelian.AbelianStruct"}
+# Restricted span maps, chosen pullbacks and indexed bicone maps.
+READABLE |= {"CategoryTheory.Span.Hom","CategoryTheory.ChosenPullbacks","CategoryTheory.Limits.BiconeMorphism"}
+# Morphisms between three kinds of descent data over a family of arrows.
+READABLE |= {"CategoryTheory.Pseudofunctor.DescentData.Hom","CategoryTheory.Pseudofunctor.DescentData'.Hom",
+             "CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.Hom"}
+# Maps in the categories of ring objects, central objects and monoidal functors.
+READABLE |= {"CategoryTheory.RingObjCat.Hom","CategoryTheory.CommRingObjCat.Hom","CategoryTheory.Center.Hom",
+             "CategoryTheory.LaxMonoidalFunctor.Hom","CategoryTheory.MonoidalCategory.DayFunctor.Hom"}
+# Arrows and two-cells in the category of small categories.
+READABLE |= {"CategoryTheory.Cat.Hom","CategoryTheory.Cat.Hom₂"}
+# Morphisms between cones and between cocones, and pullback diagonals.
+READABLE |= {"CategoryTheory.Limits.ConeMorphism", "CategoryTheory.Limits.CoconeMorphism",
+             "CategoryTheory.Limits.ChosenPullback.Diagonal"}
+# An internal equivalence relation with a universally effective quotient.
+READABLE |= {"CategoryTheory.UniversallyEffectiveEquivalenceRelation"}
+# Chosen small fibers of a functor, with specified inclusions.
+READABLE |= {"HasFibers","HasFibers.Fib"}
+# Arrows of induced categories and category codes with a cardinal bound.
+READABLE |= {"CategoryTheory.InducedCategory.Hom","CategoryTheory.SmallCategoryCardinalLT"}
+# Products, coproducts and maps between biproducts.
+READABLE |= {"CategoryTheory.Limits.Fan","CategoryTheory.Limits.Cofan","CategoryTheory.Limits.BinaryFan","CategoryTheory.Limits.BinaryCofan","CategoryTheory.Limits.PushoutCocone","CategoryTheory.Limits.LimitBicone","CategoryTheory.Limits.BinaryBiproductData","CategoryTheory.Limits.IsWeakLimit"}
+# Arrows of indexing categories and closures under chosen comparison objects.
+READABLE |= {"CategoryTheory.Limits.WalkingParallelFamily.Hom","CategoryTheory.Pairwise.Hom",
+             "CategoryTheory.Limits.WalkingMulticospan.Hom","CategoryTheory.Limits.WalkingMultispan.Hom",
+             "CategoryTheory.Limits.WidePullbackShape.Hom","CategoryTheory.Limits.WidePushoutShape.Hom",
+             "CategoryTheory.Limits.WalkingCospan.Hom","CategoryTheory.Limits.WalkingSpan.Hom",
+             "CategoryTheory.Limits.WalkingParallelPairHom","CategoryTheory.Limits.WalkingReflexivePair.Hom",
+             "CategoryTheory.IsFiltered.filteredClosure","CategoryTheory.IsCofiltered.cofilteredClosure"}
+# Comma objects with morphism properties, full subcategories and descent.
+READABLE |= {"CategoryTheory.MorphismProperty.Comma","CategoryTheory.MorphismProperty.Under",
+             "CategoryTheory.Functor.EssImageSubcategory","CategoryTheory.Functor.PartialLeftAdjointSource",
+             "CategoryTheory.Functor.PartialRightAdjointSource","CategoryTheory.EffectiveEpiStruct"}
+# Arrows over an object category, transformations between points and relations.
+READABLE |= {"CategoryTheory.Pseudofunctor.Grothendieck.Hom","CategoryTheory.Pseudofunctor.CoGrothendieck.Hom",
+             "CategoryTheory.GrothendieckTopology.Point.Hom","CategoryTheory.CatEnrichedOrdinary.Hom",
+             "CategoryTheory.RelCat.Hom"}
+# Chosen homology presentations and comparison maps of short complexes.
+READABLE |= {"CategoryTheory.ShortComplex.Hom","CategoryTheory.ShortComplex.HomotopyEquiv",
+             "CategoryTheory.ShortComplex.LeftHomologyData","CategoryTheory.ShortComplex.RightHomologyData"}
+# Bundled groupoids and arrows in the free groupoid of a category.
+READABLE |= {"CategoryTheory.Grpd","CategoryTheory.SmallGroupoid","CategoryTheory.FreeGroupoid.homRel",
+             "CategoryTheory.Quotient.Hom","CategoryTheory.Bicategory.Comonad","CategoryTheory.Bicategory.Adj.Hom"}
+# Chosen lifting arrows and transfinite compositions with a morphism property.
+READABLE |= {"CategoryTheory.HasLiftingProperty.transfiniteComposition.SqStruct",
+             "CategoryTheory.MorphismProperty.TransfiniteCompositionOfShape"}
+# Morphisms between spectral objects of a pretriangulated category.
+READABLE |= {"CategoryTheory.Triangulated.SpectralObject.Hom"}
+# Filtrations indexed by a small category and graded enriched transformations.
+READABLE |= {"CategoryTheory.Filtration","CategoryTheory.GradedNatTrans"}
+# Bifunctors with signed integral shift comparisons.
+READABLE |= {"CategoryTheory.Functor.CommShift₂Int"}
+# Arrows of comma categories and homotopies of squares.
+READABLE |= {"CategoryTheory.Arrow.Hom","CategoryTheory.Over.Hom","CategoryTheory.Under.Hom",
+             "CategoryTheory.StructuredArrow.Hom","CategoryTheory.CostructuredArrow.Hom"}
+# Quivers with chosen loops, simplicial splittings and homotopies.
+READABLE |= {"CategoryTheory.Quiv","CategoryTheory.ReflQuiv","CategoryTheory.SimplicialObject.Splitting",
+             "CategoryTheory.SimplicialObject.Homotopy","CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy"}
+# Convolution of arrows from a comonoid to a monoid.
+READABLE |= {"CategoryTheory.Conv"}
+# Refinements and parallel pairs in the reflection construction.
+READABLE |= {"CategoryTheory.Sieve.BindStruct","CategoryTheory.Precoverage.ZeroHypercover.Hom",
+             "CategoryTheory.OrthogonalReflection.D₂"}
+# Chosen ends and coends, localization data and radicals.
+READABLE |= {"CategoryTheory.Limits.ChosenEnds","CategoryTheory.Limits.ChosenCoends",
+             "CategoryTheory.Abelian.Radical","CategoryTheory.Localization.StrictUniversalPropertyFixedTarget",
+             "CategoryTheory.Localization.Construction.relations","CategoryTheory.MorphismProperty.multiplicativeClosure'"}
+# Large targets in universal properties and finite-row spectral sequences.
+READABLE |= {"CategoryTheory.LargeCategory","CategoryTheory.LargeGroupoid",
+             "CategoryTheory.E₂CohomologicalSpectralSequenceFin"}
+# Differential maps in module categories with a chosen shift.
+READABLE |= {"CategoryTheory.DifferentialObject.HomSubtype"}
+# Dold-Kan components in an arbitrary small preadditive category.
+READABLE |= {"AlgebraicTopology.DoldKan.MorphComponents"}
+# Order categories, with the underlying structure-preserving maps used for pointwise equality.
+READABLE |= {"FinBddDistLat.Hom.hom'", "Preord.Hom", "Preord.Hom.hom'", "PartOrd.Hom", "PartOrd.Hom.hom'", "PartOrdEmb.Hom", "PartOrdEmb.Hom.hom'", "Lat.Hom", "Lat.Hom.hom'", "DistLat.Hom", "DistLat.Hom.hom'", "BddOrd.Hom", "BddOrd.Hom.hom'", "BddLat.Hom", "BddLat.Hom.hom'", "BddDistLat.Hom", "BddDistLat.Hom.hom'", "BoolAlg.Hom", "BoolAlg.Hom.hom'", "HeytAlg.Hom", "HeytAlg.Hom.hom'", "Frm.Hom", "Frm.Hom.hom'", "LinOrd.Hom", "LinOrd.Hom.hom'"}
+# Categorical arrows and the actual pointwise maps used in the comparisons.
+READABLE |= {"HasCardinalLT.Set", "Pointed.Hom","Pointed.Hom.toFun","Bipointed.Hom","Bipointed.Hom.toFun","Bipointed.HomSubtype","TypeCat.Hom.hom'","Action.HomSubtype","Bicategory.Opposite.Hom2","Bicategory.Opposite.Hom2.unop2"}
+# Underlying arrows and the actual generating relation for the free groupoid.
+READABLE |= {"TopModuleCat.Hom.hom'", "Bimod.Hom.hom", "Quiver.FreeGroupoid.redStep"}
+# Ambient actions and distinguished points of actual bundled objects.
+READABLE |= {"Bimod.actLeft","Bimod.actRight","Bipointed.X","Bipointed.toProd","TwoP.X","TwoP.toTwoPointing"}
+# Arbitrary concrete categories with a forgetful functor to spaces.
+READABLE |= {"DiscreteContAction"}
+# The two genuine bounded-below full subcategories.
+READABLE |= {"CochainComplex.Plus","DerivedCategory.Plus"}
+# The factor map out of a universal derivation.
+READABLE |= {"PresheafOfModulesOfCommRing.Derivation.Universal.desc"}
+# Explicit disjoint-sum encodings for indexing category vertices.
+READABLE |= {"CategoryTheory.Pairwise.proxyType","CategoryTheory.Limits.WalkingMultispan.proxyType","CategoryTheory.Limits.WalkingMulticospan.proxyType"}
+# Tagging the two alphabets by the injections into their disjoint sum.
+READABLE |= {"Symbol.proxyType"}
 DEVICE_OF = {h: d for d, hs in DEVICES.items() for h in hs.split()}
 
 STATUS_KEPT = {"done", "stuck", "skip"}  # recorded by work on the ledger; survive a new run
@@ -1542,6 +2071,7 @@ def main():
     needs_all = collections.Counter()       # rows that need the type
     needs_only = collections.Counter()      # rows that need the type and nothing else
     ledger = []
+    technical = []
     for r in rows:
         shape = classify(r, classes)
         name = r["name"]
@@ -1573,17 +2103,26 @@ def main():
             if not real and needs:
                 needs = [f"via:section on a restricted domain({h})" if h in guards
                          else f"via:{DEVICE_OF[h]}({h})" for h in needs]
-        for n in needs:
-            if not n.startswith("via:"):
-                needs_all[n] += 1
-        if len(needs) == 1 and not needs[0].startswith("via:"):
-            needs_only[needs[0]] += 1
+        # Keep handwritten decisions in the ledger. Only an environment check
+        # can move an unmarked row out of the mathematical work queue.
         prev = old.get(name)
+        reason = "generated" if r.get("inductiveHelper") else r.get("implementationKind")
+        if reason in ("generated", "unsafe", "metaprogram") and not (prev and
+                (prev.get("status") in STATUS_KEPT or prev.get("note"))):
+            technical.append((name, status, reason, r["module"]))
+            counts[(reason, status)] += 1
+            continue
         note = ""
         if prev:
             note = prev.get("note", "")
             if prev.get("status") in STATUS_KEPT:
                 status = prev["status"]
+        if status == "blocked":
+            for n in needs:
+                if not n.startswith("via:"):
+                    needs_all[n] += 1
+            if len(needs) == 1 and not needs[0].startswith("via:"):
+                needs_only[needs[0]] += 1
         counts[(shape, status)] += 1
         folders[folder][status] += 1
         cur = curated.get(name)
@@ -1620,6 +2159,13 @@ def main():
             w.writeheader()
             for x in part:
                 w.writerow({k: str(x[k]).replace("\t", " ").replace("\n", " ") for k in COLUMNS})
+
+    # Preserve the unfiltered result for a like-for-like comparison.
+    with open(os.path.join(os.path.dirname(BLOCKED), "technical.tsv"), "w",
+              encoding="utf-8", newline="") as f:
+        writer = csv.writer(f, delimiter="\t", lineterminator="\n")
+        writer.writerow(["name", "unfiltered_status", "reason", "module"])
+        writer.writerows(sorted(technical))
 
     # the curated lists
     cur_rows = collections.defaultdict(collections.Counter)
@@ -1668,14 +2214,27 @@ def write_summary(counts, folders, needs_all, needs_only, cur_rows, ledger, n_ro
     L.append("of classes and constructions of instances.")
     L.append("")
     blocked_types = counts[("type", "blocked")]
-    helpers = sum(row["status"] == "blocked" and row["shape"] == "type"
-                  and row["name"].endswith((".noConfusionType", ".ctorElimType"))
-                  for row in ledger)
+    reasons = ("generated", "metaprogram", "unsafe")
+    extra_blocks = sum(counts[(r, "blocked")] for r in reasons)
+    extra_open = sum(counts[(r, "open")] for r in reasons)
     blocked = sum(counts[(shape, "blocked")] for shape in shapes)
-    L.append(f"Of {blocked} blocked rows, {blocked - blocked_types} need a type before a function,")
-    L.append(f"predicate, method or class can be added. The other {blocked_types} are types.")
-    L.append(f"These include {helpers} helper types that Lean generates for inductive declarations")
-    L.append("(`noConfusionType` and `ctorElimType`). They remain in the blocked total.")
+    if blocked:
+        L.append(f"Of {blocked} blocked rows, {blocked - blocked_types} need a type before a function,")
+        L.append(f"predicate, method or class can be added. The other {blocked_types} are types.")
+    else:
+        L.append("No mathematical rows remain blocked. Open rows still need vocabulary entries.")
+    if extra_blocks or extra_open:
+        L.append("")
+        L.append("## Technical declarations outside the mathematical queue")
+        L.append("")
+        L.append("| Reason | Otherwise blocked | Otherwise open |")
+        L.append("| --- | ---: | ---: |")
+        for reason in reasons:
+            L.append(f"| {reason} | {counts[(reason, 'blocked')]} | {counts[(reason, 'open')]} |")
+        L.append("")
+        L.append(f"Including these would give {blocked + extra_blocks} blocked rows and")
+        L.append(f"{extra_open} additional open rows. See `.mathlib-gap/technical.tsv`.")
+        L.append("Previously marked rows keep their decisions. None of these exclusions count as coverage.")
     L.append("")
     L.append("## By folder of Mathlib")
     L.append("")
@@ -1684,16 +2243,17 @@ def write_summary(counts, folders, needs_all, needs_only, cur_rows, ledger, n_ro
     for fold, c in sorted(folders.items(), key=lambda kv: -(kv[1]["open"] + kv[1]["blocked"])):
         L.append(f"| `{fold}` | {c['covered']} | {c['open']} | {c['blocked']} |")
     L.append("")
-    L.append("## What blocks most")
-    L.append("")
-    L.append("A type of an argument or result that the core does not read. *Alone*: the rows that")
-    L.append("this type is the only thing missing for (they open once the core reads it).")
-    L.append("")
-    L.append("| Type | rows that need it | alone |")
-    L.append("| --- | ---: | ---: |")
-    for t, k in needs_only.most_common(40):
-        L.append(f"| `{t}` | {needs_all[t]} | {k} |")
-    L.append("")
+    if needs_only:
+        L.append("## What blocks most")
+        L.append("")
+        L.append("A type of an argument or result that the core does not read. *Alone*: the rows that")
+        L.append("this type is the only thing missing for (they open once the core reads it).")
+        L.append("")
+        L.append("| Type | rows that need it | alone |")
+        L.append("| --- | ---: | ---: |")
+        for t, k in needs_only.most_common(40):
+            L.append(f"| `{t}` | {needs_all[t]} | {k} |")
+        L.append("")
     L.append("## Mathlib's curated lists")
     L.append("")
     L.append("The entries of `docs/undergrad.yaml` (the undergraduate curriculum) and")

@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Permuting variables and currying}
+
+\begin{lemma}\label{swap}
+Let $C$ be a category and let $F$ be a curried bifunctor in $C$.
+Then the transpose of the transpose of $F$ equals $F$.
+\end{lemma}
+
+\begin{lemma}\label{uncurry}
+Let $C$ be a category and let $F$ be a curried bifunctor in $C$.
+Then the currying of the uncurrying of $F$ equals $F$.
+\end{lemma}
+
+\begin{lemma}\label{curry}
+Let $C$ be a category and let $F$ be a product diagram in $C$.
+Then the uncurrying of the currying of $F$ equals $F$.
+\end{lemma}
+
+\begin{lemma}\label{outer}
+Let $C$ be a category and let $F$ be a curried trifunctor in $C$.
+Then the outer transposition of the outer transposition of $F$ equals $F$.
+\end{lemma}
+
+\begin{lemma}\label{last}
+Let $C$ be a category and let $F$ be a curried trifunctor in $C$.
+Then the last transposition of the last transposition of $F$ equals $F$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapDiscreteActions/article.tex:10:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\land \operatorname{Monoid}(X)\land \operatorname{ContinuousMul}(X)\Rightarrow \forall y\in \operatorname{JFDAzActionOf}(X),\ \operatorname{DAzOpen}(y)
+tests/GapDiscreteActions/article.tex:14:69: info: claim 1: \forall x\in \operatorname{JFDAzEquivOf},\ \operatorname{DAzZero}(x)
+tests/GapDiscreteActions/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

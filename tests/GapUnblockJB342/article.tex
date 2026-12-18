@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 86, batch JB86)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Differentiation and integration on Schwartz space}
+
+\begin{lemma}\label{derivative}
+Let $f$ be a real Schwartz function on the line. Then the unit evaluation of the Schwartz differential of $f$ equals the ordinary Schwartz derivative of $f$.
+\end{lemma}
+
+\begin{lemma}\label{integrable}
+Let $f$ be a real Schwartz function on the line. Then $f$ is Lebesgue integrable on the line.
+\end{lemma}
+
+\begin{lemma}\label{integral}
+Let $f$ be a real Schwartz function on the line. Let $a$ be a real number. If the Schwartz integral of $f$ equals $a$, then the Schwartz integral of the pointwise negative of $f$ equals $-a$.
+\end{lemma}
+
+\end{document}

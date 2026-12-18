@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 91, batch JB91)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Spanning and total orthonormal systems}
+
+\begin{lemma}\label{span}
+Let $E$ be a Hilbert space and let $b$ be a spanning orthonormal list in $E$. Then the orthonormal basis induced by $b$ is linearly independent as a system.
+\end{lemma}
+
+\begin{lemma}\label{total}
+Let $E$ be a Hilbert space and let $b$ be a total orthonormal list in $E$. Then the orthonormal basis induced by $b$ is linearly independent as a system.
+\end{lemma}
+
+\begin{lemma}\label{dense}
+Let $E$ be a Hilbert space and let $b$ be an orthonormal system of dense span in $E$. Then the Hilbert basis induced by $b$ is linearly independent as a system.
+\end{lemma}
+
+\begin{lemma}\label{complete}
+Let $E$ be a Hilbert space and let $b$ be a total orthonormal system in $E$. Then the Hilbert basis induced by $b$ is linearly independent as a system.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB265/article.tex:15:55: info: claim 0: \forall x\in \operatorname{JBWeakOperatorOf},\ \operatorname{weakRealization}(\operatorname{underlyingSemi}(x))=x
+tests/GapUnblockJB265/article.tex:19:46: info: claim 1: \forall x\in \operatorname{JBSemiOperatorOf},\ \operatorname{underlyingSemi}(\operatorname{weakRealization}(x))=x
+tests/GapUnblockJB265/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

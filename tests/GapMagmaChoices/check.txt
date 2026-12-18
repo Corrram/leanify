@@ -1,0 +1,13 @@
+tests/GapMagmaChoices/article.tex:8:112: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenMulOneClass}(X),\ \forall z\in X,\ \forall s\in X\text{ with }s=\operatorname{ChosenMulOneClassPoint}(y),\ \operatorname{ChosenMulOneClassProduct}(y)(z)(s)=z
+tests/GapMagmaChoices/article.tex:12:121: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenAddZeroClass}(X),\ \forall z\in X,\ \forall s\in X\text{ with }s=\operatorname{ChosenAddZeroClassPoint}(y),\ \operatorname{ChosenAddZeroClassSum}(y)(z)(s)=z
+tests/GapMagmaChoices/article.tex:16:127: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenMulZeroClass}(X),\ \forall z\in X,\ \forall s\in X\text{ with }s=\operatorname{ChosenMulZeroClassPoint}(y),\ \operatorname{ChosenMulZeroClassProduct}(y)(z)(s)=s
+tests/GapMagmaChoices/article.tex:20:134: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenMulZeroOneClass}(X),\ \forall z\in X,\ \forall s\in X\text{ with }s=\operatorname{ChosenMulZeroOneClassPoint}(y),\ \operatorname{ChosenMulZeroOneClassProduct}(y)(z)(s)=s
+tests/GapMagmaChoices/article.tex:24:74: info: claim 4: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenNegZeroClass}(X),\ \operatorname{ChosenNegZeroClassFixed}(y)
+tests/GapMagmaChoices/article.tex:28:74: info: claim 5: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenInvOneClass}(X),\ \operatorname{ChosenInvOneClassFixed}(y)
+tests/GapMagmaChoices/article.tex:32:129: info: claim 6: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenDivInvMonoid}(X),\ \forall z\in X,\ \forall s\in X\text{ with }s=\operatorname{ChosenDivInvMonoidPoint}(y),\ \operatorname{ChosenDivInvMonoidProduct}(y)(z)(s)=z
+tests/GapMagmaChoices/article.tex:36:156: info: claim 7: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenDivInvOneMonoid}(X),\ \forall z\in X,\ \forall s\in X\text{ with }s=\operatorname{ChosenDivInvOneMonoidPoint}(y),\ \operatorname{ChosenDivInvOneMonoidProduct}(y)(z)(s)=z
+tests/GapMagmaChoices/article.tex:40:134: info: claim 8: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenSubNegMonoid}(X),\ \forall z\in X,\ \forall s\in X\text{ with }s=\operatorname{ChosenSubNegMonoidPoint}(y),\ \operatorname{ChosenSubNegMonoidSum}(y)(z)(s)=z
+tests/GapMagmaChoices/article.tex:44:161: info: claim 9: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ChosenSubNegZeroMonoid}(X),\ \forall z\in X,\ \forall s\in X\text{ with }s=\operatorname{ChosenSubNegZeroMonoidPoint}(y),\ \operatorname{ChosenSubNegZeroMonoidSum}(y)(z)(s)=z
+tests/GapMagmaChoices/article.tex: 0 definitions, 10 claims
+  results: 28 compiled, 0 failed, 0 prose (of 28)
+  all: 28 compiled, 0 failed, 0 prose (of 28)

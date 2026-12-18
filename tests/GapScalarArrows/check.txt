@@ -1,0 +1,12 @@
+tests/GapScalarArrows/article.tex:8:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{NamedSemimoduleCatArrow}(X),\ \operatorname{NamedSemimoduleCatArrowBij}(\operatorname{NamedSemimoduleCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex:12:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{NamedModuleCatArrow}(X),\ \operatorname{NamedModuleCatArrowBij}(\operatorname{NamedModuleCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex:16:90: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NamedAlgCatArrow}(X),\ \operatorname{NamedAlgCatArrowBij}(\operatorname{NamedAlgCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex:20:102: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NamedCommAlgCatArrow}(X),\ \operatorname{NamedCommAlgCatArrowBij}(\operatorname{NamedCommAlgCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex:24:92: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NamedCoalgCatArrow}(X),\ \operatorname{NamedCoalgCatArrowBij}(\operatorname{NamedCoalgCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex:28:92: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NamedBialgCatArrow}(X),\ \operatorname{NamedBialgCatArrowBij}(\operatorname{NamedBialgCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex:32:104: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NamedCommBialgCatArrow}(X),\ \operatorname{NamedCommBialgCatArrowBij}(\operatorname{NamedCommBialgCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex:36:95: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NamedHopfAlgCatArrow}(X),\ \operatorname{NamedHopfAlgCatArrowBij}(\operatorname{NamedHopfAlgCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex:40:107: info: claim 8: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{NamedCommHopfAlgCatArrow}(X),\ \operatorname{NamedCommHopfAlgCatArrowBij}(\operatorname{NamedCommHopfAlgCatArrowSourceId}(y))
+tests/GapScalarArrows/article.tex: 0 definitions, 9 claims
+  results: 27 compiled, 0 failed, 0 prose (of 27)
+  all: 27 compiled, 0 failed, 0 prose (of 27)

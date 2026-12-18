@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 70, batch JB70)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coproducts and pushouts in cell attachments}
+
+\begin{lemma}\label{domain}
+Let $C$ be a category and let $A$ be a cell attachment in $C$. Then the domain cofan of $A$ is universal as a cofan.
+\end{lemma}
+
+\begin{lemma}\label{codomain}
+Let $C$ be a category and let $A$ be a cell attachment in $C$. Then the codomain cofan of $A$ is universal as a cofan.
+\end{lemma}
+
+\begin{lemma}\label{commute}
+Let $C$ be a category and let $A$ be a cell attachment in $C$. Then the attaching cocone of $A$ is commutative on the defining span.
+\end{lemma}
+
+\end{document}

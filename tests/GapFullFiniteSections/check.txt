@@ -1,0 +1,5 @@
+tests/GapFullFiniteSections/article.tex:8:48: info: claim 0: \forall x\in \operatorname{FullFiniteSectionSource},\ \operatorname{FullFiniteSectionBackward}(\operatorname{FullFiniteSectionForward}(x))=x
+tests/GapFullFiniteSections/article.tex:12:40: info: claim 1: \forall x\in \operatorname{FullFiniteProductSource},\ \operatorname{FullFiniteProductBackward}(\operatorname{FullFiniteProductForward}(x))=x
+tests/GapFullFiniteSections/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

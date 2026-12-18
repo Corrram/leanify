@@ -152,3 +152,15 @@ example (I : Type) (P : I → Prop) (F : ∀ i, P i → Type) :
     (∀ i, (h : P i) → F i h) ≃ (∀ p : Subtype P, F p.1 p.2) :=
   RestrictedFamilyData.sectionEquiv ⟨I, P, F⟩
 end
+
+-- The two variable aliases expand to the classes bound by the nouns in GapMonoids3.
+example (Q : Type) [Semigroup Q] [CompleteLattice Q] [IsQuantale Q] : Quantale Q := ⟨⟩
+example (Q : Type) [AddSemigroup Q] [CompleteLattice Q] [IsAddQuantale Q] : AddQuantale Q := ⟨⟩
+
+-- The forward map is the projection in the definition of the equivalence.
+example {R G : Type} [Ring R] [LinearOrderedCommGroupWithZero G]
+    (v : Valuation R G) (x : WithVal v) : WithVal.equiv v x = WithVal.ofVal x := rfl
+
+-- The two equivalent predicates in a pointed pair agree at the chosen point.
+example {α : Type} (e : Leanify.Types.PredicateTransport α) :
+    e.1 e.2.2.1.val = e.2.1 e.2.2.1.val := Iff.eq (e.2.2.2 _)

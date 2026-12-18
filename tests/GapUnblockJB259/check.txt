@@ -1,0 +1,5 @@
+tests/GapUnblockJB259/article.tex:15:161: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{PseudoMetricSpace}(Y)\Rightarrow \forall z\in \operatorname{JBBoundedContOf}(Y)(X),\ \operatorname{boundedDiameter}(\operatorname{boundedContFun}(z))
+tests/GapUnblockJB259/article.tex:19:144: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{JBLocConstOf}(Y)(X),\ \operatorname{LocallyConstant}(\operatorname{locConstFun}(z))
+tests/GapUnblockJB259/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Encoding terminals and nonterminals}
+
+\begin{lemma}\label{decode}
+Let $T$ and $N$ be sets. Let $u$ be a sentential form over $T$ with nonterminals in $N$. Then the sentential form decoded from the tagged encoding of $u$ equals $u$.
+\end{lemma}
+
+\begin{lemma}\label{encode}
+Let $T$ and $N$ be sets. Let $w$ be a tagged symbol string over $T$ with nonterminals in $N$. Then the tagged encoding of the sentential form decoded from $w$ equals $w$.
+\end{lemma}
+
+\end{document}

@@ -38,6 +38,50 @@ def isMathlibModule (m : Name) : Bool :=
   | top :: sub :: _ => top == `Mathlib && !excludedTop.contains sub.toString
   | _ => false
 
+/-- Extra helpers made when Lean elaborates an inductive declaration. Keep the
+raw entries for comparison. Check the parent and sibling in the environment so
+that a similar name in an ordinary namespace is insufficient. -/
+def inductiveHelper (env : Environment) (n : Name) : Bool := Id.run do
+  let .str p suffix := n | return false
+  let parent := if suffix == "go" then p.getPrefix else p
+  unless suffix == "ctorIdx" || suffix == "noConfusionType" ||
+      suffix == "ctorElimType" || (suffix == "go" && p == mkBRecOnName parent) do
+    return false
+  unless (isInductiveCore? env parent).isSome &&
+      moduleOf env n == moduleOf env parent do return false
+  match suffix with
+  | "ctorIdx" => return (isCtorIdxCore? env n).isSome
+  | "noConfusionType" => return isNoConfusion env (.str parent "noConfusion")
+  | "ctorElimType" => return isAuxRecursor env (mkCtorElimName parent)
+  | _ => return isBRecOnRecursor env p
+
+/-- Code that manipulates Lean expressions or runs a tactic, even when it
+lives beside mathematical definitions. Use the actual signature of each
+declaration, including constructor signatures for structures. -/
+def directImplementationKind (env : Environment) (ci : ConstantInfo) : String := Id.run do
+  if ci.isUnsafe then return "unsafe"
+  let technical (ty : Expr) := ty.getUsedConstants.any fun n =>
+    n == `Lean.Expr || n == `Lean.Meta.MetaM || (`Mathlib.Tactic).isPrefixOf n
+  if technical ci.type then return "metaprogram"
+  if let .inductInfo info := ci then
+    if isStructure env ci.name then
+      for ctor in info.ctors do
+        if let some c := env.find? ctor then
+          if technical c.type then return "metaprogram"
+  return ""
+
+/-- Include operations on records carrying Lean expressions, such as a
+projection from an elaborator result. Only inspect the immediate argument
+and result types. -/
+def implementationKind (env : Environment) (ci : ConstantInfo) : String := Id.run do
+  let direct := directImplementationKind env ci
+  unless direct.isEmpty do return direct
+  for head in ci.type.getUsedConstants do
+    if let some c := env.find? head then
+      if isStructure env head && directImplementationKind env c == "metaprogram" then
+        return "metaprogram"
+  return ""
+
 def isGenerated (env : Environment) (n : Name) : Bool :=
   n.isInternalDetail || isPrivateName n || isAuxRecursor env n || isNoConfusion env n ||
     Meta.isMatcherCore env n || n.isImplementationDetail
@@ -225,6 +269,8 @@ unsafe def mathlibMode (out : System.FilePath) : IO UInt32 := do
     let shape ← try runMeta env (analyze ci)
       catch e => pure (Json.mkObj [("error", toJson (toString e))])
     let row := Json.mkObj [("name", toJson n.toString), ("module", toJson m.toString),
+      ("implementationKind", toJson (implementationKind env ci)),
+      ("inductiveHelper", toJson (inductiveHelper env n)),
       ("kind", toJson (kindOf env classes ci)), ("uses", toJson (uses.getD n 0)),
       ("projOf", toJson (proj.map fun p => if p.fromClass then "class" else "structure")),
       ("doc", toJson ((doc.map firstParagraph).getD "")), ("shape", shape)]
@@ -254,6 +300,29 @@ def notationClasses : List Name :=
    ``SMul, ``HSMul, ``Mod, ``HMod, ``Max, ``Min, ``LE, ``LT, `Norm, `Dist, `Inner, `NNNorm,
    `Abs, `Star, `Bracket, ``HAnd, ``HOr, ``Dvd, `HasSubset, `Membership, `Union, `Inter,
    `SDiff, `HasCompl, `Sup, `Inf, `Top, `Bot, `Lattice]
+
+/-- A coercion used in a Leanify definition may project one or more fields of a
+Mathlib structure. For example, applying a circle lift uses its underlying order
+homomorphism. Follow only the coercion function in the instance constructor.
+The next argument proves injectivity and plays no part in the conversion. -/
+def coeFields (env : Environment) (body : Expr) (inst : Name) : Array Name := Id.run do
+  if (moduleOf env inst).map (·.getRoot) != some `Mathlib then return #[]
+  let some ci := env.find? inst | return #[]
+  let head := ci.type.getForallBody.getAppFn
+  unless head.isConstOf `FunLike || head.isConstOf `DFunLike || head.isConstOf `SetLike do return #[]
+  let some v := ci.value? | return #[]
+  let mk := v.getLambdaBody
+  -- The coercion occupies the first field after the class parameters.
+  let (coe, i) ← if mk.isAppOf `DFunLike.mk then pure (`DFunLike.coe, 3)
+    else if mk.isAppOf `SetLike.mk then pure (`SetLike.coe, 2)
+    else return #[]
+  let some fn := mk.getAppArgs[i]? | return #[]
+  -- Check that this exact instance is used with a value to convert.
+  if (body.find? fun e => e.isAppOf coe && e.getAppNumArgs > i + 1 &&
+      e.getAppArgs[i]?.any (·.getAppFn.isConstOf inst)).isNone then return #[]
+  return fn.getUsedConstants.filter fun u =>
+    (moduleOf env u).map (·.getRoot) == some `Mathlib &&
+      (env.getProjectionFnInfo? u).any fun p => !p.fromClass
 
 unsafe def leanifyMode (check out : System.FilePath) : IO UInt32 := do
   -- every module of Leanify that is built
@@ -289,8 +358,20 @@ unsafe def leanifyMode (check out : System.FilePath) : IO UInt32 := do
         seen := seen.insert c
         let some ci := env.find? c | continue
         if ci matches .thmInfo _ then continue
+        -- A structure carries its fields in the constructor signature, not in
+        -- the type of the inductive declaration itself. Only follow constructors
+        -- of structures in the vocabulary, never those of Mathlib dependencies.
+        if let .inductInfo info := ci then
+          if isStructure env c then
+            for ctor in info.ctors do
+              todo := todo.push (ctor, c)
         let used := ci.type.getUsedConstants ++ ((ci.value? (allowOpaque := true)).map (·.getUsedConstants) |>.getD #[])
-        for u in used do todo := todo.push (u, c)
+        for u in used do
+          todo := todo.push (u, c)
+          if let some v := ci.value? then
+            for proj in coeFields env v u do
+              if !covered.contains proj then
+                covered := covered.insert proj (field, u.toString)
       else if m.getRoot == `Mathlib && !covered.contains c then
         covered := covered.insert c (field, if from_ == c then "" else from_.toString)
         -- an instance of a class of notation (`Real.instPow : Pow ℝ ℝ`) is followed one level to

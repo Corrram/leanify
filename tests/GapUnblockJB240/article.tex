@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 45, batch JB45)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cohomological spectral sequences}
+
+\begin{lemma}\label{plane}
+Let $C$ be an abelian category and let $E$ be a cohomological spectral sequence starting on page two in $C$. Then the first page number of the underlying cohomological sequence of $E$ equals $2$.
+\end{lemma}
+
+\begin{lemma}\label{quadrant}
+Let $C$ be an abelian category and let $E$ be a first-quadrant cohomological spectral sequence starting on page two in $C$. Then the first page number of the underlying cohomological sequence of $E$ equals $2$.
+\end{lemma}
+
+\begin{lemma}\label{rows}
+Let $C$ be an abelian category and let $E$ be a finite-row cohomological spectral sequence starting on page two in $C$. Then the first page number of the underlying cohomological sequence of $E$ equals $2$.
+\end{lemma}
+
+\end{document}

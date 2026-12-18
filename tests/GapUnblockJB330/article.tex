@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 80, batch JB80)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Generators from the universal lifting property}
+
+\begin{lemma}\label{free}
+Let $G$ be a group and let $p$ be a marked universal lifting datum on $G$. Then the induced basis generator of $p$ equals the designated generator of $p$.
+\end{lemma}
+
+\begin{lemma}\label{injective}
+Let $G$ be a group and let $p$ be a marked universal lifting datum on $G$. Then $p$ is faithful on generator indices.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $G$ be an additive group and let $p$ be a marked additive lifting datum on $G$. Then the induced additive basis generator of $p$ equals the designated additive generator of $p$.
+\end{lemma}
+
+\end{document}

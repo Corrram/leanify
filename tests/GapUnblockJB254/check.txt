@@ -1,0 +1,5 @@
+tests/GapUnblockJB254/article.tex:15:67: info: claim 0: \forall x\in \operatorname{JARingHomClassOf}\text{ with }\operatorname{JARHRespectsIso}(x),\ \operatorname{catRingRespect}(\operatorname{onRingCategory}(x))
+tests/GapUnblockJB254/article.tex:19:43: info: claim 1: \forall x\in \operatorname{JARingHomClassOf}\text{ with }\operatorname{stableEqRing}(x),\ \operatorname{stableEqRing}(\operatorname{finitePartRing}(x))
+tests/GapUnblockJB254/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

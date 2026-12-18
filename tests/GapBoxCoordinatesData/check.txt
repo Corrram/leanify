@@ -1,0 +1,6 @@
+tests/GapBoxCoordinatesData/article.tex:8:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Fintype}(X)\land \operatorname{DecidableEq}(X)\Rightarrow \forall y\in \operatorname{QTTaggedOf}(X),\ \operatorname{PlainSubboxCount}(\operatorname{RemoveBoxTags}(y))=\operatorname{TaggedSubboxCount}(y)
+tests/GapBoxCoordinatesData/article.tex:12:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Fintype}(X)\land \operatorname{DecidableEq}(X)\Rightarrow \forall y\in \operatorname{QTTaggedOf}(X),\ \operatorname{PlainLowerCorner}(\operatorname{RemoveBoxTags}(y))=\operatorname{TaggedLowerCorner}(y)
+tests/GapBoxCoordinatesData/article.tex:16:79: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Fintype}(X)\land \operatorname{DecidableEq}(X)\Rightarrow \forall y\in \operatorname{QTTaggedOf}(X),\ \operatorname{PlainUpperCorner}(\operatorname{RemoveBoxTags}(y))=\operatorname{TaggedUpperCorner}(y)
+tests/GapBoxCoordinatesData/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

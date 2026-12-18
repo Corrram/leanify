@@ -1,0 +1,7 @@
+tests/GapSieveParametersData/article.tex:8:30: info: claim 0: \forall x\in \operatorname{PBoundingSieveAt}(\mathbb{R}),\ 0<\operatorname{SiftingProduct}(x)
+tests/GapSieveParametersData/article.tex:12:30: info: claim 1: \forall x\in \operatorname{PBoundingSieveAt}(\mathbb{R}),\ 0\le \operatorname{SieveSupportSize}(x)
+tests/GapSieveParametersData/article.tex:16:30: info: claim 2: \forall x\in \operatorname{PBoundingSieveAt}(\mathbb{R}),\ \operatorname{SieveUnitDensity}(x)=1
+tests/GapSieveParametersData/article.tex:20:30: info: claim 3: \forall x\in \operatorname{PBoundingSieveAt}(\mathbb{R}),\ 0\le \operatorname{SieveUnitWeight}(x)
+tests/GapSieveParametersData/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

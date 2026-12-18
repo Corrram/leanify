@@ -1,0 +1,35 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{subideal}
+Let $X$ be a commutative ring and let $I$ be a choice of divided power ideal of $X$. Let $J$ be a divided power subideal of $I$. Let $x\in X$. If $x$ lies in the underlying ideal of $J$, then $x$ lies in the underlying ideal of $I$.
+\end{lemma}
+
+\begin{lemma}\label{ring}
+Let $X$ be a commutative ring and let $Y$ be a commutative ring. Let $I$ be a choice of divided power ideal of $X$ and let $J$ be a choice of divided power ideal of $Y$. Let $f$ be a morphism of divided power ideals from $I$ to $J$. Then $f$ is unital.
+\end{lemma}
+
+\begin{lemma}\label{ordermonoidiso}
+Let $X$ be an ordered commutative monoid and let $Y$ be an ordered commutative monoid. Let $f$ be a choice of multiplicative order equivalence from $X$ to $Y$. Then the underlying function of $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{orderaddmonoidiso}
+Let $X$ be an ordered additive monoid and let $Y$ be an ordered additive monoid. Let $f$ be a choice of additive order equivalence from $X$ to $Y$. Then the underlying function of $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{orderringiso}
+Let $X$ be an ordered field and let $Y$ be an ordered field. Let $f$ be a choice of ring order equivalence from $X$ to $Y$. Then the underlying function of $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{bialgebra}
+Let $R$ be a commutative ring and let $X$ be a bialgebra over $R$. Let $f$ be a choice of bialgebra automorphism of $X$ over $R$. Then the underlying coalgebra function of $f$ is bijective.
+\end{lemma}
+
+\begin{lemma}\label{translation}
+Let $X$ and $Y$ be additive groups. Let $a\in X$ and let $b\in Y$. Let $f$ be a conjugacy of translations from $a$ to $b$. Then the underlying function of $f$ is bijective.
+\end{lemma}
+
+\end{document}

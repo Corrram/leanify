@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 85, batch JB85)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Random subsets and Gaussian vectors}
+
+\begin{lemma}\label{subset}
+Let $p$ be a Bernoulli subset parameter pair. Then the Bernoulli subset law of $p$ is of unit mass.
+\end{lemma}
+
+\begin{lemma}\label{support}
+Let $p$ be a random subset experiment. If $p$ is Bernoulli on the specified subset, then $p$ is almost surely contained in the specified subset.
+\end{lemma}
+
+\begin{lemma}\label{gaussian}
+Let $p$ be a multivariate Gaussian parameter pair. Then the multivariate Gaussian law of $p$ is of unit mass.
+\end{lemma}
+
+\end{document}

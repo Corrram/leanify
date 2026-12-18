@@ -1,0 +1,6 @@
+tests/GapPairComponentsData/article.tex:8:28: info: claim 0: \forall x\in \operatorname{JBWeakPairOf},\ \operatorname{FEFirstFunction}(\operatorname{symmetricPair}(x))=\operatorname{FESecondFunction}(x)
+tests/GapPairComponentsData/article.tex:12:28: info: claim 1: \forall x\in \operatorname{JBWeakPairOf},\ \operatorname{FESecondTerm}(\operatorname{symmetricPair}(x))=\operatorname{FEFirstTerm}(x)
+tests/GapPairComponentsData/article.tex:16:28: info: claim 2: \forall x\in \operatorname{JBWeakPairOf},\ \operatorname{FERootNumber}(\operatorname{symmetricPair}(\operatorname{symmetricPair}(x)))=\operatorname{FERootNumber}(x)
+tests/GapPairComponentsData/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

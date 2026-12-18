@@ -1,0 +1,5 @@
+tests/GapRelatedPairsData/article.tex:8:56: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{RelatedPairOf}(X),\ \operatorname{FirstRelatedPoint}(\operatorname{ConverseRelatedPair}(y))=\operatorname{SecondRelatedPoint}(y)
+tests/GapRelatedPairsData/article.tex:12:56: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{RelatedPairOf}(X),\ \operatorname{ConverseRelatedPair}(\operatorname{ConverseRelatedPair}(y))=y
+tests/GapRelatedPairsData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

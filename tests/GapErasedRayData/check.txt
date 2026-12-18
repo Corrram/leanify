@@ -1,0 +1,5 @@
+tests/GapErasedRayData/article.tex:8:54: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TapeRay}(X),\ \operatorname{RayTail}(\operatorname{ErasedRay}(y))=\operatorname{ErasedRay}(y)
+tests/GapErasedRayData/article.tex:12:54: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TapeRay}(X),\ \operatorname{RayTail}(\operatorname{BlankPrefixRay}(y))=y
+tests/GapErasedRayData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

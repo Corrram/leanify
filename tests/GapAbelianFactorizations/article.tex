@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Kernel and cokernel comparisons}
+
+\begin{lemma}\label{fact}
+Let $C$ be a preadditive category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+Let $A$ be an abelian factorization of $f$. Then $A$ is compatible with the chosen image.
+\end{lemma}
+
+\begin{lemma}\label{isLimitKernelFork}
+Let $C$ be a preadditive category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+Let $A$ be an abelian factorization of $f$. Then $A$ is commutative at the kernel.
+\end{lemma}
+
+\begin{lemma}\label{isColimitCokernelCofork}
+Let $C$ be a preadditive category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+Let $A$ be an abelian factorization of $f$. Then $A$ is commutative at the cokernel.
+\end{lemma}
+
+\begin{lemma}\label{imageIsKernel}
+Let $C$ be a preadditive category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+Let $A$ be an abelian factorization of $f$. Then $A$ is commutative at the image as kernel.
+\end{lemma}
+
+\begin{lemma}\label{imageIsCokernel}
+Let $C$ be a preadditive category and let $X,Y\in C$. Let $f\colon X\to Y$ be a morphism.
+Let $A$ be an abelian factorization of $f$. Then $A$ is commutative at the image as cokernel.
+\end{lemma}
+
+\end{document}

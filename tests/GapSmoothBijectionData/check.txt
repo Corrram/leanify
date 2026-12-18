@@ -1,0 +1,5 @@
+tests/GapSmoothBijectionData/article.tex:8:120: info: claim 0: \forall x\in \operatorname{SmoothPairSample}\text{ with }\operatorname{TotalForwardTest}(\operatorname{SmoothTestForget}(x)),\ \operatorname{TotalBackwardTest}(\operatorname{SmoothTestForget}(\operatorname{SmoothTestReverse}(x)))
+tests/GapSmoothBijectionData/article.tex:12:35: info: claim 1: \forall x\in \operatorname{SmoothPairSample},\ \operatorname{SmoothTestReverse}(\operatorname{SmoothTestReverse}(x))=x
+tests/GapSmoothBijectionData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

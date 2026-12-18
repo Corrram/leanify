@@ -1,0 +1,5 @@
+tests/GapShiftTwists/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCoDTwistOf}(X),\ \operatorname{CoDZero}(y)
+tests/GapShiftTwists/article.tex:17:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFCoDTwistOf}(X),\ \forall z\in \operatorname{JFCoDTwistedOf}(X)\text{ with }\operatorname{CoDTwistedFor}(y)(z),\ \operatorname{CoDTwistIso}(z)
+tests/GapShiftTwists/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

@@ -1,0 +1,7 @@
+tests/GapUnblockJB222/article.tex:15:93: info: claim 0: \forall x\in \operatorname{JBManyFixOf},\ \operatorname{manyFixIn}(\operatorname{manyFixOut}(x))=x
+tests/GapUnblockJB222/article.tex:19:90: info: claim 1: \forall x\in \operatorname{JBManyFixLayerOf},\ \operatorname{manyFixOut}(\operatorname{manyFixIn}(x))=x
+tests/GapUnblockJB222/article.tex:23:93: info: claim 2: \forall x\in \operatorname{JBManyCofixOf},\ \operatorname{manyCofixIn}(\operatorname{manyCofixOut}(x))=x
+tests/GapUnblockJB222/article.tex:27:90: info: claim 3: \forall x\in \operatorname{JBManyCofixLayerOf},\ \operatorname{manyCofixOut}(\operatorname{manyCofixIn}(x))=x
+tests/GapUnblockJB222/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

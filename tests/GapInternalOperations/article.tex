@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Multiplication and comultiplication}
+
+\begin{lemma}\label{mul}
+Let $C$ be a monoidal category and let $A\in\mathrm{Mon}(C)$.
+Then the internal multiplication of $A$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{add}
+Let $C$ be a monoidal category and let $A\in\mathrm{AddMon}(C)$.
+Then the internal addition of $A$ is an epimorphism.
+\end{lemma}
+
+\begin{lemma}\label{comul}
+Let $C$ be a monoidal category and let $A\in\mathrm{Comon}(C)$.
+Then the internal comultiplication of $A$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{comm}
+Let $C$ be a braided monoidal category and let $A\in\mathrm{CommMon}(C)$.
+Then the internal multiplication of $A$ is an epimorphism.
+\end{lemma}
+
+\end{document}

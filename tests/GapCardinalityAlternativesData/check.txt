@@ -1,0 +1,5 @@
+tests/GapCardinalityAlternativesData/article.tex:8:106: info: claim 0: \forall x\in \operatorname{InhabitedCarrierData}\text{ with }\operatorname{SingletonSide}(\operatorname{SplitSingleton}(x)),\ \operatorname{FiniteSide}(\operatorname{SplitFiniteness}(x))
+tests/GapCardinalityAlternativesData/article.tex:12:34: info: claim 1: \forall x\in \operatorname{InhabitedCarrierData},\ \operatorname{SingletonBaseSet}(\operatorname{SplitSingleton}(x))=x
+tests/GapCardinalityAlternativesData/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

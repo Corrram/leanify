@@ -1,0 +1,5 @@
+tests/GapUnblockJB238/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \forall y\in \operatorname{JFCoDExactOf}(X),\ \operatorname{ShortShortExact}(\operatorname{shortOfSeq}(y))
+tests/GapUnblockJB238/article.tex:19:37: info: claim 1: \forall x\in \operatorname{JBShiftTripletOf},\ \operatorname{tripSource}(x)+\operatorname{tripDegree}(x)=\operatorname{tripTarget}(x)
+tests/GapUnblockJB238/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

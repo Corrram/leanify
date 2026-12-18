@@ -1,0 +1,5 @@
+tests/GapAdicClassData/article.tex:8:71: info: claim 0: \forall x\in \operatorname{JBEtaleCohOf},\ \operatorname{AdicNegative}(\operatorname{AdicNegative}(x))=x
+tests/GapAdicClassData/article.tex:12:71: info: claim 1: \forall x\in \operatorname{JBEtaleCohOf},\ \operatorname{AdicNegative}(\operatorname{AdicZero}(x))=\operatorname{AdicZero}(x)
+tests/GapAdicClassData/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

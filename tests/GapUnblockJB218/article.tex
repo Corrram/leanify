@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 35, batch JB35)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite approximations}
+
+\begin{lemma}\label{level}
+Let $t$ be a finite depth approximation of a coinductive tree. Then the approximation depth of $t$ is nonnegative.
+\end{lemma}
+
+\begin{lemma}\label{next}
+Let $t$ be a depth-marked coinductive tree. Then the truncated next approximation of $t$ equals the marked approximation of $t$.
+\end{lemma}
+
+\end{document}

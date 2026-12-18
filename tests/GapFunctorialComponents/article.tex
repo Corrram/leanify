@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Actions on arrows and identities}
+
+\begin{lemma}\label{bundled}
+Let $C$ be a category and let $A$ be a bundled functor on $C$.
+Then $A$ is identity preserving on objects.
+\end{lemma}
+
+\begin{lemma}\label{naturality}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $G\colon C\to D$ be a functor and let $A$ be a two-cell of small categories from $F$ to $G$.
+Then $A$ is natural on the component arrows.
+\end{lemma}
+
+\begin{lemma}\label{forward}
+Let $C$ and $D$ be categories and let $F\colon C\to D$ be a functor.
+Let $A$ be a full faithfulness datum on $F$.
+Then $A$ is compatible with the forward maps on hom sets.
+\end{lemma}
+
+\begin{lemma}\label{enrichment}
+Let $V$ be a monoidal category and let $A$ and $B$ be bundled enriched categories over $V$.
+Let $F$ be a functor of enriched categories from $A$ to $B$.
+Then $F$ is compatible with enriched identities.
+\end{lemma}
+
+\begin{lemma}\label{profunctor}
+Let $C$ and $D$ be categories and let $A\colon C\to D$ be a profunctor datum.
+Then $A$ is compatible with paired identities.
+\end{lemma}
+
+\begin{lemma}\label{components}
+Let $C$ be a category and let $U$ be a formal coproduct in $C$.
+Let $A$ be an outgoing formal coproduct map of $U$. If $A$ is invertible on summand maps, then $A$ is monic on summand maps.
+\end{lemma}
+
+\end{document}

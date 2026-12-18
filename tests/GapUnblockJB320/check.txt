@@ -1,0 +1,5 @@
+tests/GapUnblockJB320/article.tex:15:40: info: claim 0: \forall x\in \operatorname{JBAugmentedIndexOf},\ \operatorname{augDecode}(\operatorname{augEncode}(x))=x
+tests/GapUnblockJB320/article.tex:19:45: info: claim 1: \forall x\in \operatorname{JBAugCodeOf},\ \operatorname{augEncode}(\operatorname{augDecode}(x))=x
+tests/GapUnblockJB320/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)
