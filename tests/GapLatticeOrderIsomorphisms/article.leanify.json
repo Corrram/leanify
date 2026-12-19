@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapLatticeOrderIsomorphisms",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLatticeOrderIsomorphisms.Proofs",
  "definitions": [],
  "claims":

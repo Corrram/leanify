@@ -37,6 +37,8 @@ nav:
       - Status and roadmap: roadmap.md
       - Closing the gap to Mathlib: mathlib-coverage.md
       - The Mathlib ledger: mathlib-gap.md
+      - Mathlib constructions to review: mathlib-queue.md
+      - arXiv field trial: arxiv-field-trial.md
       - Types with structure in the core: structures-design.md
       - "Types built from types: a proposal": types-from-types.md
       - "Plan: fewer sentences read as prose": prose-plan.md

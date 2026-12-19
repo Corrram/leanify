@@ -974,7 +974,7 @@
    "claims": [34]}],
  "notDefined": [],
  "namespace": "GapOrders",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapOrders.Proofs",
  "definitions": [],
  "claims":

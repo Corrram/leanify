@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapGrothendieckBaseUnitComparisonInverses",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapGrothendieckBaseUnitComparisonInverses.Proofs",
  "definitions": [],
  "claims":

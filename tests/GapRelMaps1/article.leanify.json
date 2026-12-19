@@ -497,7 +497,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapRelMaps1",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRelMaps1.Proofs",
  "definitions": [],
  "claims":

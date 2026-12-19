@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRelativeBimoduleTensors",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRelativeBimoduleTensors.Proofs",
  "definitions": [],
  "claims":

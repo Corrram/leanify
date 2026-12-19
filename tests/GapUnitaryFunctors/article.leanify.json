@@ -68,7 +68,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnitaryFunctors",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapUnitaryFunctors.Proofs",
  "definitions": [],
  "claims":

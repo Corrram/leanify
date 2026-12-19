@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCyclicCoordinates",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCyclicCoordinates.Proofs",
  "definitions": [],
  "claims":

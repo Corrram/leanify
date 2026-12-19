@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCompleteMapIdentities",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCompleteMapIdentities.Proofs",
  "definitions": [],
  "claims":

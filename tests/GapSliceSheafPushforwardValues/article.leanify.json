@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSliceSheafPushforwardValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSliceSheafPushforwardValues.Proofs",
  "definitions": [],
  "claims":

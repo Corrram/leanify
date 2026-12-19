@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUnitLatticeCoordinates",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapUnitLatticeCoordinates.Proofs",
  "definitions": [],
  "claims":

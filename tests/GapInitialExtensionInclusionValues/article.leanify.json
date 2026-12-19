@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInitialExtensionInclusionValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapInitialExtensionInclusionValues.Proofs",
  "definitions": [],
  "claims":

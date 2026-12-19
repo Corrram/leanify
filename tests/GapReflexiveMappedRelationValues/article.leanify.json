@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapReflexiveMappedRelationValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapReflexiveMappedRelationValues.Proofs",
  "definitions": [],
  "claims":

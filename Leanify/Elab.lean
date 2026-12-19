@@ -93,6 +93,8 @@ structure Claim where
   the sentence `n`). `none`: not known. For the findings only (`Doc.unusedHyps`); it says nothing
   about the claim. -/
   without : Option (List (Nat × List Codes)) := none
+  /-- Sentence indices of explicit hypotheses wrapped around this clause. -/
+  hypothesisSources : List Nat := []
   deriving DecidableEq, Repr, Lean.ToExpr, Inhabited
 
 structure Err where

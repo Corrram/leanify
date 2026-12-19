@@ -8733,7 +8733,7 @@ that says only that an object of a noun exists which the article does not define
 such a kind is assumed to have an element, so the sentence would be verified by the
 assumption. -/
 def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Codes) := none)
-    (used? : Option (List Codes) := vars?) : M Nat := do
+    (used? : Option (List Codes) := vars?) (sources : List Nat := []) : M Nat := do
   let st ← get
   let vars := vars?.getD []
   if existsOnly (fun k => st.vocab.typeLean[k]?.any fun (n, _) => Vocab.isDeclaredName n) body then
@@ -8744,7 +8744,7 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Co
     let allCites := (st.proofCites ++ cited.flatten).eraseDups
     let premises := (allCites ++ st.proofSteps).eraseDups
     let refuted := st.envHyps.any (·.contra)
-    let id ← addClaim { sent := c.idx, body := body, role := .step c.ctx.env, cites := cites, premises := premises, refuted := refuted, vars := vars }
+    let id ← addClaim { sent := c.idx, body := body, role := .step c.ctx.env, cites := cites, premises := premises, refuted := refuted, vars := vars, hypothesisSources := sources }
     modify fun st => { st with proofCites := allCites, proofSteps := st.proofSteps ++ [id], hypUsed := true }
     pure id
   | _ => do
@@ -8752,7 +8752,7 @@ def emit (c : SentCtx) (body : Tm) (cites : List Codes) (vars? : Option (List Co
     modify fun st => { st with hypUsed := true }
     let refuted := st.envHyps.any (·.contra)
     addClaim { sent := c.idx, body := body, role := claimRole c, cites := cites, premises := [], refuted := refuted, vars := vars
-               without := match c.ctx.kind with | .result _ => used?.map (saidWithout st) | _ => none }
+               hypothesisSources := sources, without := match c.ctx.kind with | .result _ => used?.map (saidWithout st) | _ => none }
 
 /-! ## Definition sentences -/
 
@@ -12616,8 +12616,8 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     | _ => acc) cls
   -- the hypotheses of the result or proof (`Assume that …`, the heading of a case): every
   -- claim is made under them, the first hypothesis outermost
-  let cls := match c.ctx.kind with
-    | .text => cls
+  let withOrigins : List CClause × List (List Nat) := match c.ctx.kind with
+    | .text => (cls, [])
     | .result _ =>
       -- (in a result, a hypothesis about variables that the claim does not use, nor the
       -- hypotheses about them, is not one of its hypotheses, as the condition of a binder that
@@ -12636,13 +12636,17 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
       -- (the conditions of the sentence's binders are part of the claim: `Suppose that
       -- $h(0)=0$. Then for all $S\ge0$ and $I>0$ with $h(I)=0$, we have $S\ge0$.`)
       let bindFree := ((bindMaths binds).flatMap fun m => freeIds 64 [] m ++ subKeys 64 m).filter envNames.contains
-      cls.map fun cl =>
+      (cls.map fun cl =>
         let used := close (st0.envHyps.length + st0.envBinders.length + 1)
           ((clauseFree st0 [] cl ++ bindFree).filter envNames.contains).eraseDups
-        (st0.envHyps.filter (touches used)).foldr (fun h cl =>
-          { cl with clause := Clause.ifClause h.clause cl.clause }) cl
-    | _ => st0.envHyps.foldr (fun h acc => acc.map fun cl =>
-        { cl with clause := Clause.ifClause h.clause cl.clause }) cls
+        let hs := st0.envHyps.filter (touches used)
+        (hs.foldr (fun h cl =>
+          { cl with clause := Clause.ifClause h.clause cl.clause }) cl, (hs.map (·.sent)).eraseDups)).unzip
+    | _ => (st0.envHyps.foldr (fun h acc => acc.map fun cl =>
+        { cl with clause := Clause.ifClause h.clause cl.clause }) cls,
+        cls.map fun _ => (st0.envHyps.map (·.sent)).eraseDups)
+  let cls := withOrigins.1
+  let origins := withOrigins.2
   -- variables bound by the opening binders of the current result carry over to
   -- its later sentences (`For $w\in[0,1]$, … . In particular, … w …`), and a
   -- variable introduced in a proof (`Let $x\in A$.`) to the proof's later steps; the
@@ -12719,6 +12723,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     | 0, _, _ => pure []
     | _ + 1, [], _ => pure []
     | g + 1, cl :: rest, last =>
+      let sources := origins[cls.length - (rest.length + 1)]?.getD []
       match cl.clause with
       | .exactlyOne noun v cond sat => do
         let some ni := lookupWords (← get).nouns noun | fail E.noun ((noun.intersperse [32]).flatten)
@@ -12737,7 +12742,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         -- the remaining clauses are in the scope of the unique element
         let inner ← rest.mapM fun cl' => clauseTm c sx none none cl'.clause
         let body := Tm.ex ty (conjAll ([Tm.app (.glob ni) (.loc 0), cx, sx', uniq] ++ inner))
-        let id ← emit c (wrap allBs body) (cl.cites ++ rest.flatMap (·.cites)) (some (allBs.map (·.name)))
+        let id ← emit c (wrap allBs body) (cl.cites ++ rest.flatMap (·.cites)) (some (allBs.map (·.name))) (sources := sources)
         pure [id]
       | .ranges k target => do
         -- the binder of the map's variable (of the clause, or of the sentence) restricts
@@ -12747,7 +12752,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let some b := (cbs ++ allBs).find? (·.name == v) | fail E.referent v
         let outer := (if cbs.isEmpty then allBs else inherited).filter (·.name != v)
         let p ← rangesTm (scopeOf outer) k b target
-        let id ← emit c (wrap outer p) cl.cites (some (outer.map (·.name)))
+        let id ← emit c (wrap outer p) cl.cites (some (outer.map (·.name))) (sources := sources)
         let ids ← go g rest last
         pure (id :: ids)
       | k => do
@@ -12830,7 +12835,7 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
             modify fun st => { st with lastIneq := some (outer ++ cbs, f) }
         | _ => pure ()
         let id ← emit c (if gens.isEmpty then wrap (outer ++ cbs) p else wrapMixed order p) cl.cites
-          (if gens.isEmpty then some ((outer ++ cbs).map (·.name)) else none) (some ((outer ++ cbs).map (·.name)))
+          (if gens.isEmpty then some ((outer ++ cbs).map (·.name)) else none) (some ((outer ++ cbs).map (·.name))) (sources := sources)
         let ids ← go g rest (match rhsOf k with | some r => some r | none => last)
         pure (id :: ids)
   go 16 cls none
@@ -13900,6 +13905,8 @@ structure CState where
   /-- Outcomes of the sentences read so far, latest first. -/
   outcomesRev : List Outcome := []
   proofs : List ProofInfo := []
+  /-- An article-wide log convention incompatible with the natural logarithm. -/
+  logConflict : Bool := false
   deriving Inhabited, Lean.ToExpr
 
 /-- The sentence with `, that is,` turned into `; that is,`: no longer read through its
@@ -15017,23 +15024,120 @@ def namedAfterSemicolon (toks : List PTok) : Option (List PTok) :=
   | some c, some _ => some (toks.take i ++ [period c.pos])
   | _, _ => none
 
+/-- A single object and one named attribute. The expanded sentences must
+all elaborate together. Only the coordinated form with one explicit owner
+licenses "its". The ordinary notion lookup checks the type of the owner. -/
+def namedAttribute (ts : List PTok) : Option (List (List PTok)) := do
+  let first ← ts.head?
+  let dot ← ts.getLast?
+  guard (isW first w!"let" && isP dot 46)
+  let pos := first.pos
+  let ([owner], after) ← mathAt (ts.drop 1) | none
+  guard (!(symKey owner).isEmpty)
+  let r ← afterWords [w!"be"] after
+  let art ← r.head?
+  guard (isWs art [w!"a", w!"an"])
+  let plain (p : PTok) : Bool := match p.tok with
+    | .word _ => !isWs p [w!"of", w!"with", w!"and", w!"or", w!"if", w!"unless", w!"where"]
+    | _ => false
+  let noun := r.takeWhile plain
+  guard (noun.length > 1)
+  let sep :: rest ← pure (r.drop noun.length) | none
+  let obj := (ts.take (ts.length - r.length)) ++ noun ++ [dot]
+  let formula (xs : List PTok) : List PTok := [⟨.mopen, pos, true⟩] ++ xs ++ [⟨.mclose, pos, true⟩]
+  let intro (x : PTok) (attr : List PTok) : List PTok :=
+    [first] ++ formula [x] ++ [W pos w!"be", W pos w!"the"] ++ attr ++
+      [W pos w!"of"] ++ formula [owner] ++ [dot]
+  if isP sep 44 then
+    let r ← afterWords [w!"and", w!"let"] rest
+    let ([x], r) ← mathAt r | none
+    let attr ← afterWords [w!"be", w!"its"] r
+    let attr := dropLast attr
+    guard (!(symKey x).isEmpty && owner.tok != x.tok && !attr.isEmpty && attr.all plain)
+    return [obj, intro x attr]
+  guard (isWs sep [w!"of", w!"with"])
+  let attr := rest.takeWhile plain
+  guard (!attr.isEmpty)
+  let (x :: more, [_]) ← mathAt (rest.drop attr.length) | none
+  guard (!(symKey x).isEmpty && owner.tok != x.tok)
+  if more.isEmpty then return [obj, intro x attr]
+  let rel ← more.head?
+  guard (more.length > 1 && (match rel.tok with
+    | .msym 60 | .msym 62 => true
+    | .cmd n => [w!"ge", w!"geq", w!"le", w!"leq"].contains n
+    | _ => false))
+  return [obj, intro x attr, [W pos w!"Suppose", W pos w!"that"] ++ formula (x :: more) ++ [dot]]
+
 /-- The readings of a sentence of a statement with a definition or a name inside it. -/
 def statementDefs (toks : List PTok) : List (List (List PTok)) :=
   let n := toks.length + 1
   let toks0 := (namedAfterSemicolon toks).getD toks
   let named := (dropNamed n toks0).getD toks0
   let denoted := letDenote n named
-  (if denoted != toks then [[denoted]] else []) ++ ([settingSplit denoted, namingSentence toks].filterMap id)
+  (if denoted != toks then [[denoted]] else []) ++ ([namedAttribute toks, settingSplit denoted, namingSentence toks].filterMap id)
+
+/-- A fallback may split a definition, but cannot lose a restriction. Check
+positions too: a repeated symbol elsewhere cannot stand in for the missing one.
+A formula embedded in narrative can have an explanatory continuation (as
+in "the maps ... describe ..."). This never licenses a free-standing
+assignment to discard its complement. -/
+def coversDefinition (known : List Codes) (s : Sentence) (parts : List Sentence) : Bool :=
+  let src := s.toks
+  let groups := segs src
+  let isDef (g : Bool × List PTok) := g.1 && (hasDef g.2 || freshEq known g.2)
+  if !src.any isDefSign && !(src.any (fun p =>
+      isWs p [w!"if", w!"when", w!"whenever", w!"unless", w!"where", w!"except", w!"provided", w!"for", w!"on"]) && groups.any isDef) then true else
+  if inStatement s && (statementDefs src).contains (parts.map (·.toks)) then true else
+  let kept := parts.flatMap (·.toks)
+  let retained (p : PTok) := kept.any fun q => p.pos == q.pos && (p.tok == q.tok ||
+    match p.tok, q.tok with
+    | .word u, .word v => Grammar.lower u == Grammar.lower v
+    | _, _ => false)
+  let covered (p : PTok) := match p.tok with
+    | .mopen | .mclose | .begin _ | .finish _ | .ref .label _ => true
+    | .msym 44 | .msym 46 => true
+    | .punct c => [44, 46, 58, 59].contains c || retained p
+    | .word _ => isWs p [w!"we", w!"also", w!"now", w!"then", w!"set", w!"put",
+        w!"define", w!"write", w!"let", w!"and", w!"the", w!"a", w!"an",
+        w!"setting", w!"putting", w!"defining"] || retained p
+    | _ => retained p
+  if src.all covered then true else
+  if s.ctx.kind != .text || !groups.any isDef then false else
+  let before := (groups.takeWhile (!isDef ·)).flatMap (·.2)
+  let after := ((groups.reverse.takeWhile (!isDef ·)).reverse.flatMap (·.2)).dropWhile (isP · 44)
+  let naming := after.head?.any fun p => isWs p [w!"denotes", w!"denote"]
+  let cited := after.head?.any (isW · w!"see") && after.any (fun p => match p.tok with | .ref .cite _ => true | _ => false)
+  let narrative := cited || before.any (fun p => isWs p [w!"a", w!"an", w!"the"]) || naming
+  let explanation := cited || after.all covered || after.head?.any fun p =>
+    isWs p [w!"as", w!"which", w!"is", w!"are", w!"describe", w!"describes", w!"denotes", w!"denote"]
+  let restriction (p : PTok) := isWs p [w!"unless", w!"when", w!"whenever", w!"except",
+    w!"provided", w!"assuming", w!"suppose", w!"otherwise", w!"only", w!"subject",
+    w!"restricted", w!"outside", w!"under", w!"whilst", w!"while", w!"given"] ||
+    (isW p w!"if" && !(naming && (before.reverse.take 1).contains p && before.all (fun q => !q.math)))
+  let droppedBound := before.any fun p => !retained p && (match p.tok with
+    | .msym 60 | .msym 62 | .msym 61 => true
+    | .cmd n => [w!"le", w!"ge", w!"leq", w!"geq", w!"neq"].contains n
+    | _ => false)
+  narrative && explanation && !droppedBound &&
+    !(src.any fun p => restriction p && !retained p && !(isW p w!"given" && (afterWords [w!"as", w!"given"] after).isSome)) &&
+    !(after.any fun p => !cited && isWs p [w!"for", w!"on", w!"where", w!"with", w!"at"] && !retained p) &&
+    (groups.filter isDef).all (fun g => g.2.all covered)
 
 /-- The readings of an unread sentence to try, in order, each with the object it says a
 value is attained by (for `its` in the next sentence). -/
 def variants (known : List Codes) (ops : List (List Codes × Codes)) (pres : List (List PTok))
     (it : List PTok) (s : Sentence) : List (List Sentence × List PTok) :=
   let mk (v : List (List PTok)) : List Sentence := v.map fun ts => { s with toks := ts }
+  -- Preserve the entire complement of the verb, even when it fails to parse.
+  let also := match s.toks with
+    | w :: a :: v :: more =>
+      if isW w w!"we" && isW a w!"also" && isWs v [w!"set", w!"put", w!"define", w!"write"]
+      then [(mk [w :: v :: more], [])] else []
+    | _ => []
   let vs := [(false, true), (true, true), (false, false), (true, false)].filterMap fun (st, nm) =>
     expand known pres st nm s.toks (s.ctx.kind != .text)
   -- (a definition or a name inside the statement of a result)
-  (if inStatement s then (statementDefs s.toks).map fun v => (mk v, []) else []) ++
+  also ++ (if inStatement s then (statementDefs s.toks).map fun v => (mk v, []) else []) ++
   (match attained known ops it s.toks with
    | some (v, x) => [(mk v, x)]
    | none => []) ++
@@ -15268,7 +15372,10 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let undefinedAlt : Option Grammar.Sent := match s.ctx.kind with
     | .text => Grammar.undefinedOf s
     | _ => none
-  if conflict then
+  if c.logConflict && s.toks.any (fun p => p.tok == .cmd w!"log") then
+    let msg := w!"the article specifies a logarithm base. Write the base explicitly using $\\ln(x)/\\ln(b)$"
+    { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }
+  else if conflict then
     let msg := w!"two conventions give this notation different meanings. Use different symbols or remove one convention"
     { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }
   else if let some v := capturedVar then
@@ -15307,7 +15414,9 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let flex : Unit → List (List (Sentence × Grammar.Sent) × List PTok) := fun _ =>
     let ops : List (List Codes × Codes) := st0.ops.filterMap fun (nm, i) => (st0.globs[i]?).map fun g => (nm, g.key)
     (Flex.variants (st0.globs.map (·.key)) ops st0.forPrefixes st0.lastAttained s).filterMap fun (v, x) =>
-      (v.mapM fun p => (Grammar.parseSentence p).map (p, ·)).map (·, x)
+      if Flex.coversDefinition (st0.globs.map (·.key)) s v then
+        (v.mapM fun p => (Grammar.parseSentence p).map (p, ·)).map (·, x)
+      else none
   -- (and the sentence with its verbs as words of modifiers of the vocabulary, `$f$ vanishes at
   -- $x$` as `$f$ is vanishing at $x$`: the last reading that is tried, `VerbForms`)
   -- (before it, and with it, the sentence with the categories of the vocabulary as names,
@@ -16301,7 +16410,16 @@ def compileOne (envs : List (Codes × Nat)) (c : CState) (s : Sentence) : CState
   let c := { c with st := { c.st with sentWords := s.toks.filterMap fun (p : PTok) => match p.tok with
     | .word w => some (Grammar.lower w)
     | _ => none } }
+  -- A prose convention is not permission to fall back to Real.log.
+  let words := c.st.sentWords
+  let base := (words.dropWhile (· != w!"logarithms")).drop 1
+  let explicitBase := s.ctx.kind == .text && (match base with
+    | verb :: rest =>
+      [w!"are", w!"have", w!"use"].contains verb &&
+        rest.any (fun w => [w!"binary", w!"decimal", w!"common", w!"base"].contains w)
+    | [] => false)
   let r := compileOneScoped envs c s
+  let r := { r with logConflict := c.logConflict || explicitBase }
   let ofResult : Bool := match s.ctx.kind with
     | .proof => true
     | .result n => ![w!"definition", w!"remark", w!"example"].contains n

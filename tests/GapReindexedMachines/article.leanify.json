@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapReindexedMachines",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapReindexedMachines.Proofs",
  "definitions": [],
  "claims":

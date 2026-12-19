@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFiniteProfiniteMaps",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFiniteProfiniteMaps.Proofs",
  "definitions": [],
  "claims":

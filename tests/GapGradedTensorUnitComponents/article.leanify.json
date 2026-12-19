@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapGradedTensorUnitComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapGradedTensorUnitComponents.Proofs",
  "definitions": [],
  "claims":

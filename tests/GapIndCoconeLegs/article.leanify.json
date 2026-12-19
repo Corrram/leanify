@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIndCoconeLegs",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapIndCoconeLegs.Proofs",
  "definitions": [],
  "claims":

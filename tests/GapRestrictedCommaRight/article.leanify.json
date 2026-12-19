@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRestrictedCommaRight",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRestrictedCommaRight.Proofs",
  "definitions": [],
  "claims":

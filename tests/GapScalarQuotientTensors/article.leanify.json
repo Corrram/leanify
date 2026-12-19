@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapScalarQuotientTensors",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapScalarQuotientTensors.Proofs",
  "definitions": [],
  "claims":

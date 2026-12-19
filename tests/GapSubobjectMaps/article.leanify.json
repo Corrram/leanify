@@ -354,7 +354,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapSubobjectMaps",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSubobjectMaps.Proofs",
  "definitions": [],
  "claims":

@@ -497,7 +497,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDirectSystems",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapDirectSystems.Proofs",
  "definitions": [],
  "claims":

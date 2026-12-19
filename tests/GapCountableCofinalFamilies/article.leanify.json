@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCountableCofinalFamilies",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCountableCofinalFamilies.Proofs",
  "definitions": [],
  "claims":

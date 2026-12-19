@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFractionalBasisCoordinates",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFractionalBasisCoordinates.Proofs",
  "definitions": [],
  "claims":

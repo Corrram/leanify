@@ -13,7 +13,7 @@ namespace Leanify
 
 /-- The version of Leanify (of the Lean package and of `leanify.sty`). A reading is
 the reading of a version: reports and the PDF name it. -/
-def version : String := "0.15.1"
+def version : String := "0.15.2"
 
 /-- The text of a file. An article that is not UTF-8 (an older source in Latin-1) is read
 byte by byte, so that its formulas, which are ASCII, are read all the same. -/
@@ -1170,6 +1170,7 @@ def checkJson (V : Vocab) (path : String) (src : SourceFiles) (d : Doc) (out : L
     let c := d.claims[k]!
     Json.mkObj [("index", toJson k), ("sentence", toJson c.sent), ("role", toJson (roleOf c.role)),
       ("reading", toJson (V.texTypes (c.body.tex cs gs []))), ("premises", toJson c.premises),
+      ("hypothesisSources", toJson c.hypothesisSources),
       ("cites", toJson (c.cites.map Codes.toString)), ("after", toJson (d.unreadBefore c.sent))]
   let defs : List Json := (List.range d.values.length).map fun i =>
     Json.mkObj [("index", toJson i), ("name", toJson (defName d i)), ("symbol", toJson (gs.getD i ""))]

@@ -211,7 +211,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapLiftedSliceCones",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLiftedSliceCones.Proofs",
  "definitions": [],
  "claims":

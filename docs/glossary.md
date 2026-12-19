@@ -937,6 +937,8 @@ except a notion whose meanings take arguments of different types, which the type
 | minimum degree of $a$ | $\mathrm{Graph}$ → ℝ | of a graph with a vertex (Mathlib `SimpleGraph.minDegree`) |
 | maximum degree of $a$ | $\mathrm{Graph}$ → ℝ | of a graph with a vertex (Mathlib `SimpleGraph.maxDegree`) |
 | chromatic number of $a$ | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.chromaticNumber`) |
+| linear chromatic number of $a$ | $\mathrm{Graph}$ → ℝ | fewest colours giving a unique colour on each simple path |
+| centered chromatic number of $a$ | $\mathrm{Graph}$ → ℝ | fewest colours giving a unique colour on each connected subgraph |
 | clique number of $a$ | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.cliqueNum`) |
 | independence number of $a$ | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.indepNum`) |
 | number of connected components of $a$ | $\mathrm{Graph}$ → ℝ | (Mathlib `SimpleGraph.ConnectedComponent`) |

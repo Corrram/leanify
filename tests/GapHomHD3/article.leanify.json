@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapHomHD3",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapHomHD3.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapWeightedDiagrams",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapWeightedDiagrams.Proofs",
  "definitions": [],
  "claims":

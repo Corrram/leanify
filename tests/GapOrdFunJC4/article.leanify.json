@@ -211,7 +211,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapOrdFunJC4",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapOrdFunJC4.Proofs",
  "definitions": [],
  "claims":

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapHahnFamilyCoordinates",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapHahnFamilyCoordinates.Proofs",
  "definitions": [],
  "claims":

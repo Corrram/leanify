@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAlgebraLiftedColimitValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAlgebraLiftedColimitValues.Proofs",
  "definitions": [],
  "claims":

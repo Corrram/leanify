@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCanonicalCyclePresentations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCanonicalCyclePresentations.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCanonicalStructureArrow",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCanonicalStructureArrow.Proofs",
  "definitions": [],
  "claims":

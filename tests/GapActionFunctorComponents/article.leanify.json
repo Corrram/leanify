@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapActionFunctorComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapActionFunctorComponents.Proofs",
  "definitions": [],
  "claims":

@@ -1,5 +1,5 @@
 name = "leanify"
-version = "0.15.1"
+version = "0.15.2"
 description = "Mathematical articles in LaTeX, compiled and checked by Lean"
 license = "Apache-2.0"
 defaultTargets = ["Leanify"]
@@ -614,6 +614,11 @@ globs = ["Polynomials.+"]
 name = "ProseForms"
 srcDir = "tests"
 globs = ["ProseForms.+"]
+
+[[lean_lib]]
+name = "Colorings"
+srcDir = "tests"
+globs = ["Colorings.+"]
 
 [[lean_lib]]
 # The field graphs: a type of its own, graphs on n vertices, k-regular graphs, the complement.

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapGraphAdjacencies",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapGraphAdjacencies.Proofs",
  "definitions": [],
  "claims":

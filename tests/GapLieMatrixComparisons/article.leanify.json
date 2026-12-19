@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLieMatrixComparisons",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLieMatrixComparisons.Proofs",
  "definitions": [],
  "claims":

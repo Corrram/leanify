@@ -250,7 +250,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapSplitLieIdeals",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSplitLieIdeals.Proofs",
  "definitions": [],
  "claims":

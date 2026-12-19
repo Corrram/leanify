@@ -393,7 +393,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapLatticeChoices",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLatticeChoices.Proofs",
  "definitions": [],
  "claims":

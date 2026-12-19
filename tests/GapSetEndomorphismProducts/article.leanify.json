@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSetEndomorphismProducts",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSetEndomorphismProducts.Proofs",
  "definitions": [],
  "claims":

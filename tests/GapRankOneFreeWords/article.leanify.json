@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapRankOneFreeWords",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRankOneFreeWords.Proofs",
  "definitions": [],
  "claims":

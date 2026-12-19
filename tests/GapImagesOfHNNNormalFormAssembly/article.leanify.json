@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfHNNNormalFormAssembly",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapImagesOfHNNNormalFormAssembly.Proofs",
  "definitions": [],
  "claims":

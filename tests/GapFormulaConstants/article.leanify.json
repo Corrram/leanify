@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFormulaConstants",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFormulaConstants.Proofs",
  "definitions": [],
  "claims":

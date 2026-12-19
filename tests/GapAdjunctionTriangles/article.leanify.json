@@ -185,7 +185,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapAdjunctionTriangles",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAdjunctionTriangles.Proofs",
  "definitions": [],
  "claims":

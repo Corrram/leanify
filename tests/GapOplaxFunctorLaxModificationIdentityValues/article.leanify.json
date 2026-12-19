@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOplaxFunctorLaxModificationIdentityValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapOplaxFunctorLaxModificationIdentityValues.Proofs",
  "definitions": [],
  "claims":

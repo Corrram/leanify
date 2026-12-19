@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAddModActionSquare",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAddModActionSquare.Proofs",
  "definitions": [],
  "claims":

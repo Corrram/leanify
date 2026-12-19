@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSpanArrowApexValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSpanArrowApexValues.Proofs",
  "definitions": [],
  "claims":

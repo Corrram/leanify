@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLocalValueGroupCoordinates",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLocalValueGroupCoordinates.Proofs",
  "definitions": [],
  "claims":

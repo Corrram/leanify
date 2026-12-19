@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapRingKernelEquivalences",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRingKernelEquivalences.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightCoreFactorizationComponentValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRightCoreFactorizationComponentValues.Proofs",
  "definitions": [],
  "claims":

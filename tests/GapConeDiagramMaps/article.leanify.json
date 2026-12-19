@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapConeDiagramMaps",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapConeDiagramMaps.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMonoidAlgebraModules",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapMonoidAlgebraModules.Proofs",
  "definitions": [],
  "claims":

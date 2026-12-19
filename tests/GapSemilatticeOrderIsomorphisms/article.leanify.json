@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSemilatticeOrderIsomorphisms",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSemilatticeOrderIsomorphisms.Proofs",
  "definitions": [],
  "claims":

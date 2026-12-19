@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapShiftedQuotientLiftComparisons",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapShiftedQuotientLiftComparisons.Proofs",
  "definitions": [],
  "claims":

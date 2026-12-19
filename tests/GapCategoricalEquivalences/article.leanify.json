@@ -289,7 +289,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapCategoricalEquivalences",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCategoricalEquivalences.Proofs",
  "definitions": [],
  "claims":

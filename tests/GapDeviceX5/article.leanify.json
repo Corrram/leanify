@@ -432,7 +432,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "GapDeviceX5",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapDeviceX5.Proofs",
  "definitions": [],
  "claims":

@@ -257,6 +257,16 @@ def kindOf (printed : Codes) : Option Codes :=
 /-- The environment an article's environment name stands for: its declared alias,
 an abbreviation, or the name itself (a starred result environment is the result). -/
 def envAlias (macros : Macros) (env : Codes) : Codes :=
+  -- Only a single, nullary control word with a literal display name as body.
+  -- Keep the original token positions and the lengths of both delimiters.
+  let env := match env with
+    | 92 :: m =>
+      if !m.isEmpty && m.all isLetter && (macros.lookup (0 :: m)).isNone then
+        match macros.lookup m with
+        | some b => if wDisplayEnvs.contains b then b else env
+        | none => env
+      else env
+    | _ => env
   let base := if env.getLast? == some 42 then env.dropLast else env
   match macros.lookup (123 :: env) with
   | some k => k
@@ -553,7 +563,9 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
       | d :: ds =>
         if !isLetter d then
           -- control symbols
-          if d == 40 then lexAux macros f ds (pos + 2) (false :: st) (⟨.mopen, pos, true⟩ :: out)
+          if [40, 41, 91, 93].contains d && (macros.lookup [d]).isSome then
+            emit (.csym d) ds 2 st
+          else if d == 40 then lexAux macros f ds (pos + 2) (false :: st) (⟨.mopen, pos, true⟩ :: out)
           else if d == 91 then
             lexAux macros f ds (pos + 2) (false :: st) (⟨.begin w!"displaymath", pos, math⟩ :: out)
           else if d == 41 then
@@ -621,6 +633,8 @@ def lexAux (macros : Macros) : Nat → Codes → Nat → List Bool → List PTok
               let (env0, r') := takeWhile (· != 125) r
               let len := n + env0.length + 2
               let env := envAlias macros env0
+              -- An unresolved command could change the math/text boundary.
+              if env0.head? == some 92 && env == env0 then none else
               let isDisplay := wDisplayEnvs.contains env
               -- drawings and verbatim text are not prose: skipped to their end
               if name == w!"begin" && wSkipEnvs.contains env0 then
@@ -889,7 +903,12 @@ def defParams : Codes → Nat → Option (Nat × Codes)
   | _, _ => none
 
 /-- Add a definition; a later definition of the same name replaces the earlier one. -/
-def define (m b : Codes) (acc : Macros) : Macros := (m, b) :: acc.filter (·.1 != m)
+def define (m b : Codes) (acc : Macros) : Macros :=
+  -- A conflicting preamble definition disqualifies a display alias. The
+  -- sentinel cannot be a control word. Ordinary macro lookup is unchanged.
+  let marked := if (acc.lookup m).any (· != b) && (acc.lookup (0 :: m)).isNone
+    then (0 :: m, []) :: acc else acc
+  (m, b) :: marked.filter (·.1 != m)
 
 /-- The macros and theorem environments of a preamble. -/
 def macrosAux : Nat → Codes → Macros → Option Macros

@@ -1,6 +1,7 @@
 import Leanify.Denote
 import Mathlib.Combinatorics.SimpleGraph.Finite
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+import Mathlib.Combinatorics.SimpleGraph.Connectivity.Subgraph
 import Mathlib.Combinatorics.SimpleGraph.Acyclic
 import Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex
 import Mathlib.Combinatorics.SimpleGraph.Clique
@@ -101,6 +102,42 @@ def sumDegrees (G : Graph) : ℝ := ∑ i : Fin G.1, degree ((i : ℝ) + 1) G
 `G` (Mathlib `SimpleGraph` `≤`). -/
 def SpanningSub (G H : Graph) : Prop :=
   ∃ h : H.1 = G.1, ∀ i j : Fin H.1, H.2.Adj i j → G.2.Adj (Fin.cast h i) (Fin.cast h j)
+
+/-- A vertex whose colour occurs once on the selected subgraph. -/
+def HasCenter (G : Graph) {k : ℕ} (c : Fin G.1 → Fin k) (H : G.2.Subgraph) : Prop :=
+  ∃ x ∈ H.verts, ∀ y ∈ H.verts, c y = c x → y = x
+
+/-- Subgraphs traced by simple paths, including paths of length zero. -/
+def PathSubgraph (G : Graph) (H : G.2.Subgraph) : Prop :=
+  ∃ u v : Fin G.1, ∃ p : G.2.Walk u v, p.IsPath ∧ H = p.toSubgraph
+
+theorem pathConnected (G : Graph) (H : G.2.Subgraph) (h : PathSubgraph G H) : H.Connected := by
+  obtain ⟨_, _, p, _, rfl⟩ := h
+  exact p.toSubgraph_connected
+
+def CenteredOn (G : Graph) (family : G.2.Subgraph → Prop) (k : ℕ) : Prop :=
+  ∃ c : Fin G.1 → Fin k, ∀ H, family H → HasCenter G c H
+
+/-- Distinct colours witness existence even for the graph with no vertices. -/
+theorem colorsExist (G : Graph) (family : G.2.Subgraph → Prop)
+    (connected : ∀ H, family H → H.Connected) : ∃ k, CenteredOn G family k := by
+  refine ⟨G.1, id, fun H h => ?_⟩
+  obtain ⟨x, hx⟩ := (connected H h).nonempty
+  exact ⟨x, hx, fun _ _ he => he⟩
+
+def linearChromaticNumber (G : Graph) : ℝ :=
+  Nat.find (colorsExist G (PathSubgraph G) (pathConnected G))
+
+def centeredChromaticNumber (G : Graph) : ℝ :=
+  Nat.find (colorsExist G (fun H => H.Connected) (fun _ h => h))
+
+theorem linear_le_centered (G : Graph) :
+    linearChromaticNumber G ≤ centeredChromaticNumber G := by
+  unfold linearChromaticNumber centeredChromaticNumber
+  apply Nat.cast_le.mpr
+  apply Nat.find_min'
+  obtain ⟨c, hc⟩ := Nat.find_spec (colorsExist G (fun H => H.Connected) (fun _ h => h))
+  exact ⟨c, fun H h => hc H (pathConnected G H h)⟩
 
 end
 

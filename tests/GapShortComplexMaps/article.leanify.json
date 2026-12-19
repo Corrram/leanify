@@ -380,7 +380,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapShortComplexMaps",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapShortComplexMaps.Proofs",
  "definitions": [],
  "claims":

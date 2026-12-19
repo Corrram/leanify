@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapVerdierFactorizations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapVerdierFactorizations.Proofs",
  "definitions": [],
  "claims":

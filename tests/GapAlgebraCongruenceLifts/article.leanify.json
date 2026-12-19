@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAlgebraCongruenceLifts",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAlgebraCongruenceLifts.Proofs",
  "definitions": [],
  "claims":

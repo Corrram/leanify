@@ -866,7 +866,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapStructures",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapStructures.Proofs",
  "definitions": [],
  "claims":

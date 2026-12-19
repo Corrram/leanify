@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapStreamData",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapStreamData.Proofs",
  "definitions": [],
  "claims":

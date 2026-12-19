@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapModuleBaseChange",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapModuleBaseChange.Proofs",
  "definitions": [],
  "claims":

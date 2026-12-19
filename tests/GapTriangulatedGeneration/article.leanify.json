@@ -107,7 +107,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTriangulatedGeneration",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapTriangulatedGeneration.Proofs",
  "definitions": [],
  "claims":

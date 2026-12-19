@@ -185,7 +185,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapStrictImages",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapStrictImages.Proofs",
  "definitions": [],
  "claims":

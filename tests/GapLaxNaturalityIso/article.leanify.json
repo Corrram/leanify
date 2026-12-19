@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLaxNaturalityIso",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLaxNaturalityIso.Proofs",
  "definitions": [],
  "claims":

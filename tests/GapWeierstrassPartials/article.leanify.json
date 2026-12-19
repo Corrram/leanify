@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapWeierstrassPartials",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapWeierstrassPartials.Proofs",
  "definitions": [],
  "claims":

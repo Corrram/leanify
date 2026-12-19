@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnopTransformationRemoval",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapUnopTransformationRemoval.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapContinuousRepresentationActions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapContinuousRepresentationActions.Proofs",
  "definitions": [],
  "claims":

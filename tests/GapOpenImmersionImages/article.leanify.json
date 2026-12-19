@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapOpenImmersionImages",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapOpenImmersionImages.Proofs",
  "definitions": [],
  "claims":

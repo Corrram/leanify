@@ -146,7 +146,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFiniteFieldActions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFiniteFieldActions.Proofs",
  "definitions": [],
  "claims":

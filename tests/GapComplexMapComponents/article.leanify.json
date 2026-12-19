@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapComplexMapComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapComplexMapComponents.Proofs",
  "definitions": [],
  "claims":

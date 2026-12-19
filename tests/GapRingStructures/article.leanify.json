@@ -575,7 +575,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapRingStructures",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRingStructures.Proofs",
  "definitions": [],
  "claims":

@@ -6,6 +6,7 @@ The script checks file hashes before invoking Leanify. It never runs TeX.
 import argparse
 import hashlib
 import json
+import json
 import os
 from pathlib import Path
 import subprocess
@@ -37,6 +38,16 @@ PAPERS = {
 }
 
 
+HOLDOUT = {
+    "2505.01550": ("main.tex", "2acc591616fe6feab4b35b21506c961af4e56bc4a6276f8f369e0fa943e8b3eb"),
+    "2505.02822": ("Arborarxiv.tex", "f43a65ebf17ceeffb98c3372a1f41a22a070d121f6f160e97088bcc3d6c1bad5"),
+    "2505.02973": ("note.tex", "39a009713a1e32909b92a67160e82084102f1dc049d4e8591dd295659bf3cce0"),
+    "2505.03006": ("paper.tex", "a1cdd7e4da722d3360a94cdc692ff6e3839999184dc2073cf953cebdcc6f3d31"),
+    "2505.04149": ("paper.tex", "33c513f531aca1c41e4448e365346ea80592fd45e34e86c305e2921dfdbc8765"),
+    "2505.04395": ("q-E2F2.tex", "a6ca603903d54b8cb3c7a283514052ea4035df720c49bc142d3d464c0681b665"),
+}
+
+
 def check(exe, path):
     run = subprocess.run([exe, "check", str(path), "--json", "--claims", "--prose"],
                          stdout=subprocess.PIPE, timeout=300)
@@ -51,15 +62,55 @@ def check(exe, path):
             coverage["proofsComplete"], coverage["proofsTotal"])
 
 
+def scratch_plan(root):
+    """The two independent arithmetic experiments and the proposed correction."""
+    def source(ident):
+        name, digest, _ = PAPERS[ident]
+        path = (root / ident / name).resolve()
+        if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+            raise ValueError(f"{ident} differs from the original sample")
+        return str(path)
+
+    graph = source("2505.02768")
+    network = source("2505.02150")
+    step = dict(source=graph, lines=[808, 808], assumptions=[
+        dict(text="Let $m,n,k$ be integers.", lines=[[690, 690], [805, 805]])],
+        conditions=[dict(text=r"$m\le n$", lines=[[690, 690]]),
+                    dict(text=r"$n\ge 3$", lines=[[808, 808]]),
+                    dict(text=r"$n\le k\le 3$", lines=[[805, 808]])],
+        claim=r"$m\le n=k=3$.")
+    faults = dict(source=network, lines=[400, 400], assumptions=[
+        dict(text=r"Let $k$ be an integer with $k\ge2$.", lines=[[400, 400]]),
+        dict(text=r"Let $f$ be a nonnegative integer with $f\le 4^k-5$.",
+             lines=[[258, 273], [396, 396], [400, 400]])])
+    lhs = "Then $(4^k-3)(4-2)-f"
+    rhs = r"(4^k-3)(4-2)-(4^k-5)=4^k-1\ge1$."
+    return [step, dict(faults, claim=lhs + "=" + rhs), dict(faults, claim=lhs + r"\ge" + rhs)]
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("sources", type=Path)
     parser.add_argument("--checker", default=".lake/build/bin/leanify" + (".exe" if os.name == "nt" else ""))
+    parser.add_argument("--holdout", action="store_true", help="check the six frozen comparison sources unchanged")
+    parser.add_argument("--scratch-plan", action="store_true", help="print the local step plan as JSON")
+    parser.add_argument("--colorings", action="store_true", help="also try the four graph notation edits")
     args = parser.parse_args()
+    if args.scratch_plan:
+        print(json.dumps(scratch_plan(args.sources), indent=2))
+        return
     subprocess.run([args.checker, "--version"], check=True)
     print("article pass warnings compiled failed prose definitions claims complete_proofs proofs")
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "article.tex"
+        if args.holdout:
+            for ident, (name, digest) in HOLDOUT.items():
+                raw = (args.sources / ident / name).read_bytes()
+                if hashlib.sha256(raw).hexdigest() != digest:
+                    raise ValueError(f"{ident} differs from the frozen holdout")
+                path.write_bytes(raw)
+                print(ident, "raw", *check(args.checker, path), flush=True)
+            return
         for ident, (name, digest, edits) in PAPERS.items():
             raw = (args.sources / ident / name).read_bytes()
             if hashlib.sha256(raw).hexdigest() != digest:
@@ -71,7 +122,17 @@ def main():
                 if edited.count(before) < count:
                     raise ValueError(f"{ident} missing edit site")
                 edited = edited.replace(before, after, count)
-            for label, text in [("raw", original), ("package", package), ("edited", edited)]:
+            passes = [("raw", original), ("package", package), ("edited", edited)]
+            if args.colorings and ident == "2505.02768":
+                clarified = package
+                for symbol in (r"\clin", r"\ccen"):
+                    clarified = clarified.replace(r"\DeclareMathOperator{" + symbol,
+                                                  r"\newcommand{" + symbol, 1)
+                marker = "From the definition we have the following inequality."
+                conventions = (r"We write $\clin(G)$ for the linear chromatic number of a graph $G$." "\n"
+                               r"We write $\ccen(G)$ for the centered chromatic number of a graph $G$." "\n")
+                passes.append(("clarified", clarified.replace(marker, conventions + marker, 1)))
+            for label, text in passes:
                 path.write_bytes(raw if label == "raw" else text.encode("utf-8"))
                 print(ident, label, *check(args.checker, path), flush=True)
 

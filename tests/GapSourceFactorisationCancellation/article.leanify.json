@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSourceFactorisationCancellation",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSourceFactorisationCancellation.Proofs",
  "definitions": [],
  "claims":

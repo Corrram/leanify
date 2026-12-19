@@ -654,7 +654,7 @@
    "claims": [24]}],
  "notDefined": [],
  "namespace": "GapMeasurable",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapMeasurable.Proofs",
  "definitions": [],
  "claims":

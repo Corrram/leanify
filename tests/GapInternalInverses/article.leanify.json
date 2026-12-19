@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapInternalInverses",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapInternalInverses.Proofs",
  "definitions": [],
  "claims":

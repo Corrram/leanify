@@ -198,7 +198,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapPrincipalLocalizationMaps",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapPrincipalLocalizationMaps.Proofs",
  "definitions": [],
  "claims":

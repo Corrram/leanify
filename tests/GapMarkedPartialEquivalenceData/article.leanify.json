@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMarkedPartialEquivalenceData",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapMarkedPartialEquivalenceData.Proofs",
  "definitions": [],
  "claims":

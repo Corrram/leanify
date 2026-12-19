@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMonoFact",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapMonoFact.Proofs",
  "definitions": [],
  "claims":

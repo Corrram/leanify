@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapComplexMultiplicationPlaces",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapComplexMultiplicationPlaces.Proofs",
  "definitions": [],
  "claims":

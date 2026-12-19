@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBimoduleLeftUnitorRecovery",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapBimoduleLeftUnitorRecovery.Proofs",
  "definitions": [],
  "claims":

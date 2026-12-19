@@ -902,7 +902,7 @@
    "claims": [27]}],
  "notDefined": [],
  "namespace": "GapCategoryObjects",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCategoryObjects.Proofs",
  "definitions": [],
  "claims":

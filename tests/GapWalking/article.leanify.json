@@ -315,7 +315,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapWalking",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapWalking.Proofs",
  "definitions": [],
  "claims":

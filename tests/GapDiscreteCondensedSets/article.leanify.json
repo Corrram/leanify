@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDiscreteCondensedSets",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapDiscreteCondensedSets.Proofs",
  "definitions": [],
  "claims":

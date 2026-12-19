@@ -380,7 +380,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapRingConstructions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRingConstructions.Proofs",
  "definitions": [],
  "claims":

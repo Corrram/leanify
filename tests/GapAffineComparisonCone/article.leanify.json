@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAffineComparisonCone",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAffineComparisonCone.Proofs",
  "definitions": [],
  "claims":

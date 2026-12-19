@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDependentEvaluations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapDependentEvaluations.Proofs",
  "definitions": [],
  "claims":

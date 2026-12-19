@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStackActionData",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapStackActionData.Proofs",
  "definitions": [],
  "claims":

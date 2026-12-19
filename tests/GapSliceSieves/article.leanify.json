@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSliceSieves",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSliceSieves.Proofs",
  "definitions": [],
  "claims":

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapBooleanOrderIsomorphisms",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapBooleanOrderIsomorphisms.Proofs",
  "definitions": [],
  "claims":

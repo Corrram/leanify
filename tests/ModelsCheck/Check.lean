@@ -355,6 +355,8 @@ example : ((Leanify.Graphs.Graph) → ℝ) := Leanify.Graphs.numOddDegree
 example : (ℝ → ((Leanify.Graphs.Graph) → ℝ)) := Leanify.Graphs.numOfDegree
 example : ((Leanify.Graphs.Graph) → ((Leanify.Graphs.Graph) → Prop)) := Leanify.Graphs.SpanningSub
 example : ((Leanify.Graphs.Graph) → ℝ) := Leanify.Graphs.sumDegrees
+example : ((Leanify.Graphs.Graph) → ℝ) := Leanify.Graphs.linearChromaticNumber
+example : ((Leanify.Graphs.Graph) → ℝ) := Leanify.Graphs.centeredChromaticNumber
 
 /-! ## `permutations` -/
 

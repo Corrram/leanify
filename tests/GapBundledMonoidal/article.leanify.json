@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBundledMonoidal",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapBundledMonoidal.Proofs",
  "definitions": [],
  "claims":

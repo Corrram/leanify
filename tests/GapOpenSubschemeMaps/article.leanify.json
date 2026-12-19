@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapOpenSubschemeMaps",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapOpenSubschemeMaps.Proofs",
  "definitions": [],
  "claims":

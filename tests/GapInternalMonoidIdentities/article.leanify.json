@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapInternalMonoidIdentities",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapInternalMonoidIdentities.Proofs",
  "definitions": [],
  "claims":

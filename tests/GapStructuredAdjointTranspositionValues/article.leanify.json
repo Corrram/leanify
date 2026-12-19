@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStructuredAdjointTranspositionValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapStructuredAdjointTranspositionValues.Proofs",
  "definitions": [],
  "claims":

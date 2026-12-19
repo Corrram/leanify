@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStalkExtensionComparison",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapStalkExtensionComparison.Proofs",
  "definitions": [],
  "claims":

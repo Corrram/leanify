@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapQuiverIsoFromEquivalenceValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapQuiverIsoFromEquivalenceValues.Proofs",
  "definitions": [],
  "claims":

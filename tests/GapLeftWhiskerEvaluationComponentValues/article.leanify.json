@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLeftWhiskerEvaluationComponentValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLeftWhiskerEvaluationComponentValues.Proofs",
  "definitions": [],
  "claims":

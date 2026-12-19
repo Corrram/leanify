@@ -336,6 +336,15 @@ def go : Nat → List PTok → St → St
       else if n == w!"subsection" || n == w!"subsubsection" || n == w!"appendix" then
         go f ts (flush s)
       else go f ts { s with cur := t :: s.cur }
+    | .mclose =>
+      match s.cur with
+      | dot :: rest =>
+        if dot.tok == .msym 46 && !s.tfae && endsAfter ts &&
+            !(rest.head?.any fun p => p.tok == .msym 46) then
+          let period := { t with tok := Tok.punct 46, math := false }
+          go f ts (flush { s with cur := period :: t :: rest })
+        else go f ts { s with cur := t :: s.cur }
+      | [] => go f ts { s with cur := [t] }
     | .punct 46 =>
       if !t.math && !s.tfae && listIntroPeriod s.cur ts then
         go f ts { s with cur := { t with tok := .punct 58 } :: s.cur }

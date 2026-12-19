@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapRelationsAndDescents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRelationsAndDescents.Proofs",
  "definitions": [],
  "claims":

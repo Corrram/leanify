@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIsomorphismTransportComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapIsomorphismTransportComponents.Proofs",
  "definitions": [],
  "claims":

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBinaryDiagramRestorations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapBinaryDiagramRestorations.Proofs",
  "definitions": [],
  "claims":

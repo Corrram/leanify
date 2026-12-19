@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCoconeMorphismValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCoconeMorphismValues.Proofs",
  "definitions": [],
  "claims":

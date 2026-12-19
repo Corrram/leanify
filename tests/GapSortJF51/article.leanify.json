@@ -640,7 +640,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapSortJF51",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSortJF51.Proofs",
  "definitions": [],
  "claims":

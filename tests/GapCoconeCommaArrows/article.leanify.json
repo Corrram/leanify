@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoconeCommaArrows",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCoconeCommaArrows.Proofs",
  "definitions": [],
  "claims":

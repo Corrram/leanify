@@ -68,7 +68,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCatJD32",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCatJD32.Proofs",
  "definitions": [],
  "claims":

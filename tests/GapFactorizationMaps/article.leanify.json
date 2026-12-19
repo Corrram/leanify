@@ -198,7 +198,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapFactorizationMaps",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFactorizationMaps.Proofs",
  "definitions": [],
  "claims":

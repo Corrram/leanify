@@ -549,7 +549,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapGroupExtensions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapGroupExtensions.Proofs",
  "definitions": [],
  "claims":

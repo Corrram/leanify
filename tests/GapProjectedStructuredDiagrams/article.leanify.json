@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProjectedStructuredDiagrams",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapProjectedStructuredDiagrams.Proofs",
  "definitions": [],
  "claims":

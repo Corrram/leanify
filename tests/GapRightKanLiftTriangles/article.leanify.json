@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightKanLiftTriangles",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRightKanLiftTriangles.Proofs",
  "definitions": [],
  "claims":

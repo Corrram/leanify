@@ -393,7 +393,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapLocalizationUniversality",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLocalizationUniversality.Proofs",
  "definitions": [],
  "claims":

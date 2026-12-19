@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBrutalTruncationComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapBrutalTruncationComponents.Proofs",
  "definitions": [],
  "claims":

@@ -341,7 +341,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapAlgebraArrows",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAlgebraArrows.Proofs",
  "definitions": [],
  "claims":

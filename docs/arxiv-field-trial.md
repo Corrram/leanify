@@ -1,5 +1,106 @@
 # Can an author check an existing paper with small edits?
 
+## Follow-up with Leanify 0.15.2
+
+**One complete graph remark has a companion proof in a pinned excerpt.**
+None of the six unchanged articles yields a theorem claim. The sample
+still falls far short of the three-step goal.
+
+I ran the same six sources at each checkpoint, with the package alone
+and with the original edits too. The counts below are for the unedited
+articles. A compiled introduction alone proves nothing. Every row has
+zero complete printed proofs out of 72. The [per-paper counts](arxiv-checkpoints.tsv)
+include a second sample of six papers drawn before the changes, two
+more per category from the same lists, with seed 20261219.
+
+| Checkpoint | Warnings | Result sentences read | Definitions | Holdout result sentences read |
+| --- | ---: | ---: | ---: | ---: |
+| Baseline | 246 | 2 / 459 | 2 | 6 / 256 |
+| P0, definition guard | 246 | 2 / 459 | 1 | 5 / 256 |
+| P1, boundaries | 251 | 2 / 459 | 1 | 5 / 258 |
+| P2, attributes and hypothesis sources | 250 | 3 / 459 | 1 | 5 / 258 |
+| P3, first warning and trial edit | 250 | 3 / 459 | 1 | 5 / 258 |
+| P4, coloring vocabulary and log safeguard | 262 | 3 / 459 | 1 | 5 / 258 |
+| P5, scratch checks | 262 | 3 / 459 | 1 | 5 / 258 |
+
+P0 removed the conditional zero definition below. It also refused two
+holdout definitions. One begins with “Otherwise”. The other is a named
+function defined by a series (2505.02973, line 252), a coverage
+regression. The holdout produced no claims and 116 warnings throughout.
+I kept it out of grammar tuning.
+
+P1 removed the need to edit 21 pairs of display delimiters and the
+period on line 247. The code-tree definition now covers lines 368–372.
+P2 removed a binder rewrite on line 145. The compact and expanded
+binders give identical core terms in the graph and absolute-value
+controls. By P2 the original edit set still gave five compiled
+introductions. The count on unedited articles had risen by one.
+I also corrected P0's handling of explanatory prose and participles
+during the P2 regression pass.
+
+### What the first blocker tells the author
+
+The [first-warning tool](../scripts/leanify_first.py) reports the source
+and explicitly linked results. One proposed rephrasing per paper passed
+through the trial process. Only removing the parenthetical abbreviation
+“(iid)” while keeping the full phrase reduced warnings (36 to 35)
+and passed the reading checks. No change was applied to an original.
+
+| Paper | First warning | Whole result attempted and remaining issue |
+| --- | --- | --- |
+| 2505.01349 | 148, undeclared group | Proposition at 258 needs a Brauer relation in a specified group. |
+| 2505.01739 | 166, random-variable declaration | Proposition at 254 needs a copy of a family of random variables. |
+| 2505.02150 | 104, Hamiltonian connectivity | Lemma at 231 needs fault-tolerant connectivity, with its cited result kept explicit. |
+| 2505.02768 | 128, bound with undefined notation | Remark at 258 is checked in the excerpt below. |
+| 2505.04213 | 235, prime power | Theorem at 245 needs the Drinfeld module and its coefficient field. |
+| 2505.04801 | 269, ambiguous inclusion | Lemma at 269 still needs a choice of inclusion and meanings for the geometric quantities. |
+
+### A complete result after clarification
+
+The [test article](../tests/Colorings/article.tex) keeps the statement of
+the remark from 2505.02768. It changes two operator declarations to
+`\newcommand` with the same symbol bodies (operator spacing may change)
+and introduces the two number names in separate printed sentences.
+The [field model](../Leanify/Library/GraphsModel.lean) formalizes the
+definitions on lines 109–117. A color occurs once on each connected
+subgraph in a centered coloring. Each simple path gives such a subgraph.
+Using a different color for each vertex shows that both minima exist,
+including on the empty graph. The [certificate](../tests/Colorings/Certified.lean)
+checks both definitions and the inequality for every finite simple graph.
+It has no hypotheses to discharge. The proof is a companion proof.
+The paper's prose definitions and its printed argument have not been
+automatically checked.
+
+With those four edits in the full article, 93 warnings remain. Of three
+claims, only the remark is in a completely read result. Another uses
+an unread definition of a caterpillar in a partly read result. The
+proof step follows eight unread sentences. Neither counts as verified.
+A fourth candidate was rejected on review. Line 216 specifies binary
+logarithms, so interpreting `\log` as natural log would change the
+claim. The new guard refuses that default, exposing twelve additional
+warnings in the unchanged paper.
+
+### Replay
+
+Run the [trial](../scripts/arxiv_trial.py) as described below, adding
+`--colorings` for the graph clarification or `--holdout` for the separate
+comparison directory. For the two arithmetic experiments use
+
+```sh
+python scripts/arxiv_trial.py DIR --scratch-plan > plan.json
+python scripts/leanify_scratch.py plan.json
+```
+
+Review the original lines, each proposed assumption and the compiled
+obligations. Repeat the second command with `--confirm DIGEST --out scratch`.
+For this plan the [companion proofs](../scripts/arxiv_step_proofs.lean)
+can be copied into that new directory next to `article.tex` and run with
+`lake env lean scratch/arxiv_step_proofs.lean`. The pinned preview reproduced
+the two proofs and one refutation below. Both sets of assumptions have
+witnesses. None of these local results certifies or refutes a parent theorem.
+
+## Original evaluation
+
 **Leanify 0.15.1, commit `2d6fd7b1f`.** Six arXiv papers, three passes per paper.
 The [published workflow](https://corrram.github.io/leanify/#three-steps) promises a short path from ordinary LaTeX to checked statements.
 In this sample **no complete paper produced even one theorem claim**. The first engineering priority is to protect the meaning of definitions. A second priority is to make the first useful proof possible without rewriting the surrounding article.

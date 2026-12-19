@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapCategoryTransfers",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCategoryTransfers.Proofs",
  "definitions": [],
  "claims":

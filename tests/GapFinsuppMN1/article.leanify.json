@@ -718,7 +718,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapFinsuppMN1",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFinsuppMN1.Proofs",
  "definitions": [],
  "claims":

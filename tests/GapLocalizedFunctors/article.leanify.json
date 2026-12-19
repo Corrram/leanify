@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLocalizedFunctors",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLocalizedFunctors.Proofs",
  "definitions": [],
  "claims":

@@ -224,7 +224,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapSortJF23",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSortJF23.Proofs",
  "definitions": [],
  "claims":

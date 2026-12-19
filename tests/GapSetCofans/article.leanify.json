@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSetCofans",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSetCofans.Proofs",
  "definitions": [],
  "claims":

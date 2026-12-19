@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSequenceShifts",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSequenceShifts.Proofs",
  "definitions": [],
  "claims":

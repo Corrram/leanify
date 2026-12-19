@@ -108,7 +108,7 @@ def cstateExpr (vocab : Expr) (c : CState) : Expr :=
   let stE := toExpr { c.st with vocab := {} }
   let stE := match stE.getAppFn, stE.getAppArgs with
     | f, args => if h : 0 < args.size then mkAppN f (args.set 0 vocab) else stE
-  mkApp4 (Lean.mkConst ``CState.mk) stE (toExpr c.idx) (toExpr c.outcomesRev) (toExpr c.proofs)
+  mkApp5 (Lean.mkConst ``CState.mk) stE (toExpr c.idx) (toExpr c.outcomesRev) (toExpr c.proofs) (toExpr c.logConflict)
 
 def defineExpr (n : Name) (ty val : Expr) : CommandElabM Unit :=
   liftCoreM <| addDecl <| Declaration.defnDecl
@@ -966,7 +966,14 @@ stages (`start`, `preamble`, `paragraphs`, `lex{i}`, `seg{i}`, `segFinished`,
     | some f =>
       if let some sel := known.bind fun _ => selected then
         learnLiteral L (Lean.mkConst base) sel (← share L (toExpr (← liftCoreM <| evalVocab vocabName)))
+      -- The vocabulary with article-local notions is an application to the
+      -- checked base. For small vocabularies, use the direct kernel equality
+      -- instead of compiling projections from this application into list pieces.
+      -- The latter can produce invalid temporary IR in Lean's evaluator.
+      let split := (← L.get).pieces
+      if V.consts.length ≤ 1000 then L.modify fun l => { l with pieces := false }
       kernelFields L value (f.beta #[Lean.mkConst base]) (← share L (toExpr V)) step
+      L.modify fun l => { l with pieces := split }
       liftTermElabM do mkEqTrans (← mkCongrArg f (Lean.mkConst (ns ++ `vocabBaseEq))) (Lean.mkConst (value ++ `eq))
   let eqName := ns ++ `vocabEq
   let ty ← liftTermElabM <| mkEq (Lean.mkConst (ns ++ `vocab)) (Lean.mkConst value)

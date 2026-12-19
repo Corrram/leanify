@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPrefiberedBaseProjection",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapPrefiberedBaseProjection.Proofs",
  "definitions": [],
  "claims":

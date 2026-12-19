@@ -406,7 +406,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapAlgebraExtensions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAlgebraExtensions.Proofs",
  "definitions": [],
  "claims":

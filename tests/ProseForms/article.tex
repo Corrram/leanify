@@ -2,6 +2,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage[vocab={polynomials,series}]{leanify}
 \newtheorem{lemma}{Lemma}
+\newcommand{\resultdisplay}{equation}
 \begin{document}
 
 \begin{lemma}\label{square}\label{positive-square}
@@ -11,8 +12,7 @@ If $r>1$, then $r>0$.
 
 \begin{lemma}
 Let $x$ be real.
-However, $x^2\ge0$.
-Nevertheless, $x^2+1>0$.
+However, $x^2\ge0.$ Nevertheless, $x^2+1>0$.
 But $x^2+1\ne0$.
 In contrast, $-x^2\le0$.
 \end{lemma}
@@ -34,7 +34,10 @@ The sequence $(2^{-k})_{k\in\mathbb{N}}$ converges to $0$.
 
 \begin{lemma}
 Let $(a_n)_{n=1}^{\infty}$ be a sequence of real numbers.
-Then $a_1^2\ge0$.
+Then
+\begin{\resultdisplay}\label{positive-term}
+a_1^2\ge0.
+\end{\resultdisplay}
 \end{lemma}
 
 
@@ -44,5 +47,16 @@ We write $b_k$ for $k^2$.
 \begin{lemma}
 Let $m$ be a positive integer.
 Then $b_m\ge0$.
+\end{lemma}
+
+\begin{lemma}
+Let $x$ be a real number of absolute value $b\ge3$.
+Then $b>0$.
+\end{lemma}
+
+\begin{lemma}
+Let $x$ be a real number, and let $b$ be its absolute value.
+Suppose that $b\ge3$.
+Then $b>0$.
 \end{lemma}
 \end{document}

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLatticeStructureRestrictions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLatticeStructureRestrictions.Proofs",
  "definitions": [],
  "claims":

@@ -484,7 +484,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapFractionComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFractionComponents.Proofs",
  "definitions": [],
  "claims":

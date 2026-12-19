@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAffineSitePresieves",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAffineSitePresieves.Proofs",
  "definitions": [],
  "claims":

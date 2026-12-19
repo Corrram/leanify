@@ -1,24 +1,26 @@
 # Leanify report: article.tex
 
-Written by Leanify 0.15.1 for the article with pin `fnv1a64:95b24a98d49e39df`, each time the article is compiled or certified. Do not edit.
+Written by Leanify 0.15.2 for the article with pin `fnv1a64:3998761375bc5bff`, each time the article is compiled or certified. Do not edit.
 
 ## Summary
 
-- **Claims:** 10 read from the article. None is verified yet: the certificate has not been built.
+- **Claims:** 12 read from the article. None is verified yet: the certificate has not been built.
 - **Definitions:** 1, of which 0 are shown to be well defined.
-- **Sentences:** 20 of 20 are read. Of the 18 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
+- **Sentences:** 25 of 25 are read. Of the 23 sentences of results and proofs, 0 are not read; the other sentences that are not read are running text.
 
 ## Results
 
 | Result | Line | Sentences read | Claims | How the claims are verified | Proof sentences read | Proof steps |
 |---|---|---|---|---|---|---|
-| lemma `square` | 8 | 3 of 3 | 1 | 1 not verified | no proof |  |
-| lemma `—` | 13 | 5 of 5 | 4 | 4 not verified | no proof |  |
+| lemma `square` | 9 | 3 of 3 | 1 | 1 not verified | no proof |  |
+| lemma `—` | 14 | 5 of 5 | 4 | 4 not verified | no proof |  |
 | lemma `—` | 21 | 2 of 2 | 1 | 1 not verified | no proof |  |
 | lemma `—` | 26 | 3 of 3 | 1 | 1 not verified | no proof |  |
 | lemma `—` | 32 | 1 of 1 | 1 | 1 not verified | no proof |  |
 | lemma `—` | 36 | 2 of 2 | 1 | 1 not verified | no proof |  |
-| lemma `—` | 45 | 2 of 2 | 1 | 1 not verified | no proof |  |
+| lemma `—` | 48 | 2 of 2 | 1 | 1 not verified | no proof |  |
+| lemma `—` | 53 | 2 of 2 | 1 | 1 not verified | no proof |  |
+| lemma `—` | 58 | 3 of 3 | 1 | 1 not verified | no proof |  |
 
 ## Claims in the running text
 

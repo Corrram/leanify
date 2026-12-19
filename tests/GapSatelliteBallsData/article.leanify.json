@@ -81,7 +81,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSatelliteBallsData",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSatelliteBallsData.Proofs",
  "definitions": [],
  "claims":

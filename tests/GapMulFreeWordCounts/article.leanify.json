@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapMulFreeWordCounts",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapMulFreeWordCounts.Proofs",
  "definitions": [],
  "claims":

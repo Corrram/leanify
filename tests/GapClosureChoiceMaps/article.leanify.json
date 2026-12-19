@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapClosureChoiceMaps",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapClosureChoiceMaps.Proofs",
  "definitions": [],
  "claims":

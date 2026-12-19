@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSchemeChartData",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSchemeChartData.Proofs",
  "definitions": [],
  "claims":

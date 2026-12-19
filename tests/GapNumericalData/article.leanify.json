@@ -237,7 +237,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapNumericalData",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapNumericalData.Proofs",
  "definitions": [],
  "claims":

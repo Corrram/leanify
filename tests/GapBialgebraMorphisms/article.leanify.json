@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapBialgebraMorphisms",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapBialgebraMorphisms.Proofs",
  "definitions": [],
  "claims":

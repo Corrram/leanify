@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapInitialAndTerminalSpectra",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapInitialAndTerminalSpectra.Proofs",
  "definitions": [],
  "claims":

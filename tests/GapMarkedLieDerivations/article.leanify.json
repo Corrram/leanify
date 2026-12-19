@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapMarkedLieDerivations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapMarkedLieDerivations.Proofs",
  "definitions": [],
  "claims":

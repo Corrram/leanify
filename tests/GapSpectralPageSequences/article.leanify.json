@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSpectralPageSequences",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSpectralPageSequences.Proofs",
  "definitions": [],
  "claims":

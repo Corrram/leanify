@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapUniversalComparisons",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapUniversalComparisons.Proofs",
  "definitions": [],
  "claims":

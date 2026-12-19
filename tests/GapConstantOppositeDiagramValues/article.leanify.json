@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapConstantOppositeDiagramValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapConstantOppositeDiagramValues.Proofs",
  "definitions": [],
  "claims":

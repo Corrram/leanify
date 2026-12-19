@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapOppositeTriangleCompatibility",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapOppositeTriangleCompatibility.Proofs",
  "definitions": [],
  "claims":

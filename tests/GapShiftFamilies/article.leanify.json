@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapShiftFamilies",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapShiftFamilies.Proofs",
  "definitions": [],
  "claims":

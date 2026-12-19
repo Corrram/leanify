@@ -211,7 +211,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapExtensionMorphismKernels",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapExtensionMorphismKernels.Proofs",
  "definitions": [],
  "claims":

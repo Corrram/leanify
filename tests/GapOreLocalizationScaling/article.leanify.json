@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapOreLocalizationScaling",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapOreLocalizationScaling.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapKroneckerProducts",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapKroneckerProducts.Proofs",
  "definitions": [],
  "claims":

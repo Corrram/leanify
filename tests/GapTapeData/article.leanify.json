@@ -107,7 +107,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTapeData",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapTapeData.Proofs",
  "definitions": [],
  "claims":

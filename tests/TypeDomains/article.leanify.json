@@ -614,7 +614,7 @@
    "claims": [14]}],
  "notDefined": [],
  "namespace": "TypeDomains",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "TypeDomains.Proofs",
  "definitions":
  [{"wellDefined": "True",

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSuccessorStringComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSuccessorStringComponents.Proofs",
  "definitions": [],
  "claims":

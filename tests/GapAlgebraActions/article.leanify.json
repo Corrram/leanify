@@ -627,7 +627,7 @@
    "claims": [12]}],
  "notDefined": [],
  "namespace": "GapAlgebraActions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAlgebraActions.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStandardRingSymbols",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapStandardRingSymbols.Proofs",
  "definitions": [],
  "claims":

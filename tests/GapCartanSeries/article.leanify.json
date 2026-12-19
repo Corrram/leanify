@@ -406,7 +406,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapCartanSeries",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCartanSeries.Proofs",
  "definitions": [],
  "claims":

@@ -211,7 +211,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapFunctorialComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFunctorialComponents.Proofs",
  "definitions": [],
  "claims":

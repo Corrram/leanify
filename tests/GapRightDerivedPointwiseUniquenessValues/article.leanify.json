@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRightDerivedPointwiseUniquenessValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRightDerivedPointwiseUniquenessValues.Proofs",
  "definitions": [],
  "claims":

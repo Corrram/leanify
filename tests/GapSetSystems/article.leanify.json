@@ -562,7 +562,7 @@
    "claims": [15]}],
  "notDefined": [],
  "namespace": "GapSetSystems",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSetSystems.Proofs",
  "definitions": [],
  "claims":

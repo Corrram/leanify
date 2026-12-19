@@ -471,7 +471,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapAlgebraOrders",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAlgebraOrders.Proofs",
  "definitions": [],
  "claims":

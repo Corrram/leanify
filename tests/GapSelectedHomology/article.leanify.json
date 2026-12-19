@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSelectedHomology",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSelectedHomology.Proofs",
  "definitions": [],
  "claims":

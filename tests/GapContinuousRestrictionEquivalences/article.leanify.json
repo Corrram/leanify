@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapContinuousRestrictionEquivalences",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapContinuousRestrictionEquivalences.Proofs",
  "definitions": [],
  "claims":

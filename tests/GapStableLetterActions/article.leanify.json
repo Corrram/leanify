@@ -250,7 +250,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapStableLetterActions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapStableLetterActions.Proofs",
  "definitions": [],
  "claims":

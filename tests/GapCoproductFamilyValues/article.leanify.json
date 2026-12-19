@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCoproductFamilyValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCoproductFamilyValues.Proofs",
  "definitions": [],
  "claims":

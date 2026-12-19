@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFacesAndFillings",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFacesAndFillings.Proofs",
  "definitions": [],
  "claims":

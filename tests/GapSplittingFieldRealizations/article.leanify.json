@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSplittingFieldRealizations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSplittingFieldRealizations.Proofs",
  "definitions": [],
  "claims":

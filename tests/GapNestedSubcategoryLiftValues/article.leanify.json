@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapNestedSubcategoryLiftValues",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapNestedSubcategoryLiftValues.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAdjointBicategoryWhiskerLeft",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAdjointBicategoryWhiskerLeft.Proofs",
  "definitions": [],
  "claims":

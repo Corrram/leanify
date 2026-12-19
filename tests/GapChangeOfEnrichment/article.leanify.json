@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapChangeOfEnrichment",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapChangeOfEnrichment.Proofs",
  "definitions": [],
  "claims":

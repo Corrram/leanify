@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCurriedTensorators",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCurriedTensorators.Proofs",
  "definitions": [],
  "claims":

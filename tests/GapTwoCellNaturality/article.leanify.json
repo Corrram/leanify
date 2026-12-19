@@ -341,7 +341,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapTwoCellNaturality",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapTwoCellNaturality.Proofs",
  "definitions": [],
  "claims":

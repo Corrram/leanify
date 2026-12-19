@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapLocalConstantContinuity",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapLocalConstantContinuity.Proofs",
  "definitions": [],
  "claims":

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCompatibleSystemSplittings",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCompatibleSystemSplittings.Proofs",
  "definitions": [],
  "claims":

@@ -120,7 +120,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapPresentationReindexing",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapPresentationReindexing.Proofs",
  "definitions": [],
  "claims":

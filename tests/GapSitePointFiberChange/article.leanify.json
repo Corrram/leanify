@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSitePointFiberChange",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSitePointFiberChange.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInjectiveResolutionFirstHomotopyComponents",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapInjectiveResolutionFirstHomotopyComponents.Proofs",
  "definitions": [],
  "claims":

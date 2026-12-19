@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapIdealRadicalDiagrams",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapIdealRadicalDiagrams.Proofs",
  "definitions": [],
  "claims":

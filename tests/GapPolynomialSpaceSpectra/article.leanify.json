@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapPolynomialSpaceSpectra",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapPolynomialSpaceSpectra.Proofs",
  "definitions": [],
  "claims":

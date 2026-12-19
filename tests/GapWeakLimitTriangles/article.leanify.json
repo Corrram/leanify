@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapWeakLimitTriangles",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapWeakLimitTriangles.Proofs",
  "definitions": [],
  "claims":

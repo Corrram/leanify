@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCospanSquareIsomorphisms",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCospanSquareIsomorphisms.Proofs",
  "definitions": [],
  "claims":

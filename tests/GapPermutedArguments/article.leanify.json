@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapPermutedArguments",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapPermutedArguments.Proofs",
  "definitions": [],
  "claims":

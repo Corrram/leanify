@@ -11536,6 +11536,25 @@ fields of the vocabulary and what happens when a word has several meanings.
 
 ## House style
 
+A period can close an inline formula and its sentence together.
+For example, `Then $x^2\ge0.$ Hence $x^2+1>0$.` gives two sentences.
+Decimal points inside a formula stay inside it. A preamble command whose
+entire expansion is a literal display environment name works in both
+delimiters, including a label in the display.
+
+```latex
+\newcommand{\formula}{equation}
+% In the document
+Then
+\begin{\formula}\label{bound}
+  a_n^2\ge0
+\end{\formula}.
+```
+
+Use the literal environment name when the command takes arguments or has
+conflicting definitions. Redefining a math delimiter such as `\(` makes it
+unavailable as a delimiter.
+
 1. **Define before use.** The defining sentence of a symbol comes before its
    first use. Its definition is its only meaning, so defining a symbol twice is
    an error. Preamble macros (`\newcommand` and `\renewcommand`, with or
@@ -11665,6 +11684,11 @@ fields of the vocabulary and what happens when a word has several meanings.
 
 ## Definitions in the running text
 
+`We also set $c:=2$.` has the same reading as `We set $c:=2$.`
+The words after the formula matter. For example, `We also set $c:=2$ unless $u=0$.`
+cannot introduce an unconditional constant. If Leanify cannot read a
+condition, the definition and claims that need it remain unchecked.
+
 A paper defines most of its notation in passing: a notion in the middle of a
 paragraph, a symbol in the statement of the theorem that uses it, an
 abbreviation after a `where`. Leanify reads these where they stand.
@@ -11746,6 +11770,20 @@ where the block is read, and the sentence is reported as not read. Findings and 
 name the places of the file as it is written. There is one such block in an article.
 
 ## Claims
+
+A result may bind one object and name an attribute of it in the same sentence.
+`Let $x$ be a real number of absolute value $b\ge3$.` introduces $x$, binds
+$b$ to the absolute value of $x$ and assumes $b\ge3$. In the graphs field
+`Let $T$ be a tree with maximum degree $\Delta\ge3$.` works the same way.
+The attribute must be defined for the owner's type. Its usual domain
+conditions still apply.
+
+In `Let $x$ be a real number, and let $b$ be its absolute value.` the
+coordinated clause refers to the single object introduced there. With
+several possible owners, name the intended one. The `hypothesisSources`
+of each claim in `check --json` lists the sentence indices of explicit
+hypotheses carried into the clause. Look up their file and line in
+`sentences`. Binder restrictions remain in the printed reading.
 
 A claim sentence is an optional discourse marker ("Hence", "In particular",
 "Consequently", …), optional binders ("For every $x\in A$,", "For a NOUN
@@ -12293,7 +12331,62 @@ elementary analysis, `tests/Operators/article.tex` with operators on `L^2`.
 | `\lVert T_C^{k+1}f\rVert\le\lVert T_C^kf\rVert` (field `hilbert`) | the powers of an operator, for a natural number `k` (`T^0` is the identity) |
 | `for every Borel measurable function $g:[0,1]^2\to[0,1]$` (field `unitsquare`) | a map of the square to `[0,1]`, measurable as a function of the pair; `\int g(u,v)\,\mathrm{d}C(u,v)` is its integral against the copula `C` |
 
+### Coloring numbers and logarithms
+
+In `graphs`, the linear chromatic number is the least number of colors
+needed so that on each simple path some color occurs exactly once. The
+centered chromatic number requires this on every connected subgraph.
+A palette with one color per vertex always suffices. The empty graph
+needs zero colors. For example, `We write $l(G)$ for the linear chromatic
+number of a graph $G$.` The article chooses the symbol.
+
+The usual `\log` reading is natural logarithm. A declaration such as
+`Throughout, logarithms are decimal.` or `All logarithms are binary.`
+blocks that default for subsequent `\log` expressions. Use
+`$\ln(x)/\ln(10)$` or `$\ln(x)/\ln(2)$` to give the base explicitly.
+
 ## Checking while writing
+
+### Trying one local step
+
+`python scripts/leanify_scratch.py plan.json` shows exactly what a
+local check would assume. Each entry selects an inclusive range of
+one-based lines in a UTF-8 source file relative to the plan. List each
+assumption with its own ranges. For example, suppose line 7 says that
+$x$ is real and line 18 concludes that its square is nonnegative.
+
+```json
+[{
+  "source": "paper.tex",
+  "lines": [18, 18],
+  "assumptions": [{"text": "Let $x$ be real.", "lines": [[7, 7]]}],
+  "claim": "Then $x^2\\ge0$."
+}]
+```
+
+Optional `conditions` use the same structure as `assumptions` and supply
+the clauses of `If … and …, then …`. In that case write the conclusion
+without `Then`. Use self-contained core language. The tool accepts one
+claim per step and refuses citations, definitions and unread sentences.
+
+Compare the displayed excerpts, dependencies, reading and definedness
+conditions. Confirm with `--confirm DIGEST --out NEW_DIRECTORY` on the
+same command. Leanify checks the preview again before writing the local
+article and review. A change to a source invalidates the digest. The
+author is responsible for matching each proposed assumption to its
+source. A local certificate proves only the stated implication. It
+establishes neither its premises in the paper nor the parent result.
+
+### Trying an edit
+
+Run `python scripts/leanify_first.py article.tex` to see the first warning,
+its source span, and the results linked to it by the checker. Add `--json`
+for all groups. `--try 'OLD' 'NEW'` tests one complete unread sentence in a
+temporary copy, for example `--try 'Let $x$ be real-valued number.' 'Let $x$ be a real number.'`.
+Use shell quoting that preserves the dollar signs. The tool checks the
+ordered formulas and common qualifiers, the previous readings, and the
+warning count. Review the meaning of the edit yourself. The tool never
+applies a change or proves that two sentences mean the same thing.
 
 ```sh
 lake exe leanify check article.tex            # undefined symbols, failed sentences, unread statements

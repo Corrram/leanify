@@ -237,7 +237,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapGaloisSubgroups",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapGaloisSubgroups.Proofs",
  "definitions": [],
  "claims":

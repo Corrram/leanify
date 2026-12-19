@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapRingIsoConversions",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRingIsoConversions.Proofs",
  "definitions": [],
  "claims":

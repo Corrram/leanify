@@ -328,7 +328,7 @@
    "claims": [7]}],
  "notDefined": [],
  "namespace": "GapGroupWords",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapGroupWords.Proofs",
  "definitions": [],
  "claims":

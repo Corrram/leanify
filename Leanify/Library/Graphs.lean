@@ -68,6 +68,8 @@ def numOddDeg : Nat := 33
 def numOfDeg : Nat := 34
 def spanningSub : Nat := 35
 def sumDegrees : Nat := 36
+def linearChromatic : Nat := 37
+def centeredChromatic : Nat := 38
 end Const
 open Const
 
@@ -138,7 +140,7 @@ def vocab : Vocab where
     G ⟶ .real, G ⟶ .real, G ⟶ .prop, G ⟶ .prop, G ⟶ .prop, G ⟶ .prop, G ⟶ .prop, G ⟶ .prop, G ⟶ .prop,
     .real ⟶ G, .real ⟶ G, .real ⟶ G, .real ⟶ G, .real ⟶ .real ⟶ G, G ⟶ G, .real ⟶ .real ⟶ G ⟶ .prop,
     .real ⟶ G ⟶ .prop, G ⟶ .prop, G ⟶ .prop, G ⟶ .prop, G ⟶ .prop, G ⟶ .real, .real ⟶ G ⟶ .real, G ⟶ G ⟶ .prop,
-    G ⟶ .real]
+    G ⟶ .real, G ⟶ .real, G ⟶ .real]
   constNames := [w!"#2\\in V(#1)", w!"\\lvert V(#)\\rvert", w!"\\lvert E(#)\\rvert", w!"\\deg_{#2}(#1)",
     w!"\\operatorname{Adj}", w!"\\operatorname{dist}", w!"\\delta", w!"\\Delta", w!"\\chi", w!"\\omega",
     w!"\\alpha", w!"\\operatorname{c}", w!"\\operatorname{diam}", w!"\\operatorname{girth}",
@@ -148,7 +150,8 @@ def vocab : Vocab where
     w!"\\overline{#}", w!"\\operatorname{Reachable}", w!"\\operatorname{Colorable}", w!"\\operatorname{Eulerian}",
     w!"\\operatorname{EulerTrail}", w!"\\operatorname{HamiltonianPath}", w!"\\operatorname{OddCycle}",
     w!"\\lvert V_{\\mathrm{odd}}(#)\\rvert", w!"\\lvert\\{v:\\deg(v)=#1\\}\\rvert",
-    w!"\\operatorname{SpanningSub}", w!"\\sum_{v\\in V(#)}\\deg(v)"]
+    w!"\\operatorname{SpanningSub}", w!"\\sum_{v\\in V(#)}\\deg(v)",
+    w!"\\chi_{\\mathrm{lin}}(#)", w!"\\chi_{\\mathrm{cen}}(#)"]
   constLean := [w!"Leanify.Graphs.IsVertex", w!"Leanify.Graphs.numVertices", w!"Leanify.Graphs.numEdges",
     w!"Leanify.Graphs.degree", w!"Leanify.Graphs.Adjacent", w!"Leanify.Graphs.dist", w!"Leanify.Graphs.minDegree",
     w!"Leanify.Graphs.maxDegree", w!"Leanify.Graphs.chromaticNumber", w!"Leanify.Graphs.cliqueNumber",
@@ -160,7 +163,7 @@ def vocab : Vocab where
     w!"Leanify.Graphs.complement", w!"Leanify.Graphs.Reachable", w!"Leanify.Graphs.Colorable", w!"Leanify.Graphs.Eulerian",
     w!"Leanify.Graphs.EulerTrail", w!"Leanify.Graphs.HamiltonianPath", w!"Leanify.Graphs.OddCycle",
     w!"Leanify.Graphs.numOddDegree", w!"Leanify.Graphs.numOfDegree", w!"Leanify.Graphs.SpanningSub",
-    w!"Leanify.Graphs.sumDegrees"]
+    w!"Leanify.Graphs.sumDegrees", w!"Leanify.Graphs.linearChromaticNumber", w!"Leanify.Graphs.centeredChromaticNumber"]
   typeLean := [(w!"Leanify.Graphs.Graph", w!"Leanify.Graphs.Graph.empty")]
   modules := [w!"Leanify.Library.GraphsModel"]
   nouns := [
@@ -288,6 +291,8 @@ def vocab : Vocab where
     { ofG phrase!"maximum degree of $v$" maxDegree "of a graph with a vertex (Mathlib `SimpleGraph.maxDegree`)" with
       doms := [some nonempty] },
     ofG phrase!"chromatic number of $v$" chromatic "(Mathlib `SimpleGraph.chromaticNumber`)",
+    ofG phrase!"linear chromatic number of $v$" linearChromatic "fewest colours giving a unique colour on each simple path",
+    ofG phrase!"centered chromatic number of $v$" centeredChromatic "fewest colours giving a unique colour on each connected subgraph",
     ofG phrase!"clique number of $v$" clique "(Mathlib `SimpleGraph.cliqueNum`)",
     ofG phrase!"independence number of $v$" indep "(Mathlib `SimpleGraph.indepNum`)",
     ofG phrase!"number of connected components of $v$" components "(Mathlib `SimpleGraph.ConnectedComponent`)",

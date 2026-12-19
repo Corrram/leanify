@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapSpectralTriangleEvaluations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapSpectralTriangleEvaluations.Proofs",
  "definitions": [],
  "claims":

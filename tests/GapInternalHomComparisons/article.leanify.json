@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapInternalHomComparisons",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapInternalHomComparisons.Proofs",
  "definitions": [],
  "claims":

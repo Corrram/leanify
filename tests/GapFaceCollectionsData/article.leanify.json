@@ -107,7 +107,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFaceCollectionsData",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFaceCollectionsData.Proofs",
  "definitions": [],
  "claims":

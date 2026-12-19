@@ -1436,7 +1436,7 @@
    "claims": [67]}],
  "notDefined": [],
  "namespace": "Verbs",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "Verbs.Proofs",
  "definitions":
  [{"wellDefined": "True",

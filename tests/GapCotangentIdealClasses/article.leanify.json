@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCotangentIdealClasses",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCotangentIdealClasses.Proofs",
  "definitions": [],
  "claims":

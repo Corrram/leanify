@@ -224,7 +224,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapRootDataSplittings",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRootDataSplittings.Proofs",
  "definitions": [],
  "claims":

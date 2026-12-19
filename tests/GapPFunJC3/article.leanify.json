@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPFunJC3",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapPFunJC3.Proofs",
  "definitions": [],
  "claims":

@@ -900,7 +900,7 @@
    "claims": [22]}],
  "notDefined": [],
  "namespace": "GapWalkJC2",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapWalkJC2.Proofs",
  "definitions": [],
  "claims":

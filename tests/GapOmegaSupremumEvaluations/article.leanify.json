@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapOmegaSupremumEvaluations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapOmegaSupremumEvaluations.Proofs",
  "definitions": [],
  "claims":

@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapAccessibleFunctors",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapAccessibleFunctors.Proofs",
  "definitions": [],
  "claims":

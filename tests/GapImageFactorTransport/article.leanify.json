@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapImageFactorTransport",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapImageFactorTransport.Proofs",
  "definitions": [],
  "claims":

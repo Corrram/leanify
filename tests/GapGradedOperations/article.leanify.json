@@ -289,7 +289,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapGradedOperations",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapGradedOperations.Proofs",
  "definitions": [],
  "claims":

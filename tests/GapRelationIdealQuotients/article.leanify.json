@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapRelationIdealQuotients",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapRelationIdealQuotients.Proofs",
  "definitions": [],
  "claims":

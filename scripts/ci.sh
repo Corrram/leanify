@@ -397,6 +397,8 @@ checks() {
   grep -q "no other field of the vocabulary reads more" "$TMP/fields.txt" || fail "tests/Graphs: a further field is suggested"
   endgroup
 
+  $PYTHON tests/author_workflow.py $LEANIFY || fail "author workflow"
+
   group "A bundle of fields reads an article as its fields do"
   lake exe glossary --bundles || fail "two fields of a bundle give a phrase different meanings"
   $PYTHON tests/bundles.py $LEANIFY > "$TMP/bundles.txt" || { grep -v "^ok" "$TMP/bundles.txt"; fail "a bundle reads a test article differently"; }
@@ -429,7 +431,7 @@ checks() {
 
 proofs() {
   group "Every claim of the examples is verified"
-  for a in examples/Demo examples/Means tests/TailDependence; do
+  for a in examples/Demo examples/Means tests/TailDependence tests/Colorings; do
     $PYTHON scripts/leanify_diagnostics.py $a/article.leanify.json --strict --verified
   done
   endgroup

@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCategoricalClosures",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapCategoricalClosures.Proofs",
  "definitions": [],
  "claims":

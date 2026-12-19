@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapProductMonoidCurrying",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapProductMonoidCurrying.Proofs",
  "definitions": [],
  "claims":

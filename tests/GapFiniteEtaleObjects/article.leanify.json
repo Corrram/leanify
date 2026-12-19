@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFiniteEtaleObjects",
- "leanify": "0.15.1",
+ "leanify": "0.15.2",
  "justifications": "GapFiniteEtaleObjects.Proofs",
  "definitions": [],
  "claims":
