@@ -752,6 +752,28 @@ def about (G : Generic) (c : Nat) : Generic :=
   G.keep (fun a => men a.ty) (fun n => men n.ty) (fun m => men m.ty || m.pred.anyTy men)
     (fun n => men n.ty) (fun m => men m.ty) (fun e => Bits.has e.cons c)
 
+private def directPairs (H : Generic) (cs : List Nat) : List (Nat × GenericPart) :=
+  cs.map fun c =>
+      let P := H.about c
+      (c, { adjectives := P.adjectives, nouns := P.nouns, mods := P.mods, notions := P.notions
+            methods := P.methods, info := P.infoOf })
+
+-- Generic.about already requires this bit for every entry with EntryInfo.
+-- Methods have no such index and must reach every leaf.
+private def candidates (g : Generic) (cs : List Nat) : Generic :=
+  let mask := Bits.ofList cs
+  let hit (i : EntryInfo) := !Nat.beq (Nat.land i.cons mask) 0
+  ofPart <| g.keepWith g.infoOf (hit ·.2) (hit ·.2) (hit ·.2) (hit ·.2) (fun _ => true)
+
+-- Splitting only narrows the search. At any depth the leaves still use about.
+private def groupedPairs (g : Generic) (cs : List Nat) (fuel : Nat) : List (Nat × GenericPart) :=
+  match fuel with
+  | 0 => directPairs g cs
+  | n+1 =>
+    if cs.length ≤ 8 then directPairs g cs else
+    let (l, r) := cs.splitAt (cs.length / 2)
+    groupedPairs (candidates g l) l n ++ groupedPairs (candidates g r) r n
+
 /-- The entries of `G` in parts (`GenericParts`), with those about each of the constructors `cs`. -/
 def partsOf (G : Generic) (cs : List Nat) : GenericParts :=
   let I := G.infoOf
@@ -759,20 +781,19 @@ def partsOf (G : Generic) (cs : List Nat) : GenericParts :=
     G.keepWith I (p ·.2.arity) (p ·.2.arity) (p ·.2.arity) (p ·.2.arity) fun _ => false
   let H := { G with info := some I }
   { one := at_ (Nat.beq · 1), two := at_ (Nat.beq · 2), three := at_ (Nat.beq · 3), more := at_ (Nat.ble 4 ·)
-    pairs := cs.map fun c =>
-      let P := H.about c
-      (c, { adjectives := P.adjectives, nouns := P.nouns, mods := P.mods, notions := P.notions
-            methods := P.methods, info := P.infoOf }) }
+    pairs := groupedPairs H cs 12 }
 
 /-- The entries of `G` about types built by the constructors `cs`. -/
 def aboutAny (G : Generic) (cs : List Nat) : Generic :=
+  -- Build the mask once per map, outside the per-entry predicate.
+  let mask := Bits.ofList cs
   let rec men : Ty → Bool
-    | .tcon c => cs.contains c
+    | .tcon c => Bits.has mask c
     | .tapp f a => men f || men a
     | .fn a b => men a || men b
     | _ => false
   G.keep (fun a => men a.ty) (fun n => men n.ty) (fun m => men m.ty || m.pred.anyTy men)
-    (fun n => men n.ty) (fun m => men m.ty) (fun e => !Nat.beq (Nat.land e.cons (Bits.ofList cs)) 0)
+    (fun n => men n.ty) (fun m => men m.ty) (fun e => !Nat.beq (Nat.land e.cons mask) 0)
 
 /-- The entries of `G` about types built by the constructor `c`, from its parts where it has them. -/
 def pairPart (G : Generic) (c : Nat) : Generic :=

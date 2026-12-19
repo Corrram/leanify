@@ -74,41 +74,11 @@ def fieldsOf (opts : List String) : List String :=
   | some v => (v.splitOn ",").map (fun n => String.ofList (n.toList.filter (· != ' ')))
       |>.filter fun n => n != "" && n != "core"
 
-namespace Leanify.Generic
-
--- Generic.about already requires this bit for every entry with EntryInfo.
--- Methods have no such index and must reach every leaf.
-private def candidates (g : Generic) (cs : List Nat) : Generic :=
-  let mask := Bits.ofList cs
-  let hit (i : EntryInfo) := !Nat.beq (Nat.land i.cons mask) 0
-  ofPart <| g.keepWith g.infoOf (hit ·.2) (hit ·.2) (hit ·.2) (hit ·.2) (fun _ => true)
-
-private def groupedPairs (g : Generic) (cs : List Nat) (fuel : Nat) : List (Nat × GenericPart) :=
-  match fuel with
-  | 0 => (g.partsOf cs).pairs
-  | n+1 =>
-    if cs.length ≤ 8 then (g.partsOf cs).pairs else
-    let (l, r) := cs.splitAt (cs.length / 2)
-    groupedPairs (candidates g l) l n ++ groupedPairs (candidates g r) r n
-
-/-- Build the same cache as Vocab.withParts for the CLI. Split the constructors
-into halves, preserving order and duplicates. At each leaf use the ordinary
-partsOf tests. The depth limit only bounds splitting, never the entries read. -/
-def prepareChecker (v : Vocab) : Vocab :=
-  let w := v.withLookups.withInfo
-  let cs := w.pairCons.map (·.2)
-  if cs.length ≤ 8 then w.withParts else
-  let g := w.generic
-  let parts := { g.partsOf [] with pairs := groupedPairs g cs 12 }
-  { w with generic := { g with parts := some parts, phrases := some g.computePhrases } }
-
-end Leanify.Generic
-
 /-- The vocabulary of the named fields, or the names that are not fields. -/
 def vocabOf (fs : List String) : Except String Vocab :=
   match Fields.unknown fs with
   | [] => .ok (if fs == ["unitsquare"] then UnitSquare.withCore
-      else if fs.isEmpty then Vocab.core else Generic.prepareChecker (Fields.selected fs))
+      else if fs.isEmpty then Vocab.core else Fields.select fs)
   | bad => .error s!"unknown vocabulary field {String.intercalate ", " bad}; the fields are \
       {String.intercalate ", " Fields.names}; the bundles of fields are \
       {String.intercalate ", " Fields.bundleNames}"
