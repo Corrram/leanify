@@ -1,0 +1,8 @@
+tests/GapUnblockJB844/article.tex:15:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{rootMotionWeight}=\operatorname{rootMotionWeightEnd}
+tests/GapUnblockJB844/article.tex:19:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{rootMotionCoweight}=\operatorname{rootMotionCoweightEnd}
+tests/GapUnblockJB844/article.tex:23:83: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBRootMotionOf}(X),\ \operatorname{rootMotionIndex}(y)
+tests/GapUnblockJB844/article.tex:27:83: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBRootMotionOf}(X),\ \operatorname{rootMotionUnit}(y)
+tests/GapUnblockJB844/article.tex:31:83: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBRootMotionOf}(X),\ \operatorname{rootMotionDual}(y)
+tests/GapUnblockJB844/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

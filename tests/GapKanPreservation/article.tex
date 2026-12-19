@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Preserving Kan extensions}
+
+\begin{lemma}\label{leftglobal}
+Let $C$ be a category and let $A$ be a Kan preservation problem over $C$.
+If $A$ is solvable by pointwise left extension and $A$ is preserving pointwise left extensions, then $A$ is preserving left extensions.
+\end{lemma}
+
+\begin{lemma}\label{leftlocal}
+Let $C$ be a category and let $A$ be a pointed Kan preservation problem over $C$.
+If the underlying Kan problem of $A$ is preserving pointwise left extensions, then $A$ is preserving left extensions at the chosen object.
+\end{lemma}
+
+\begin{lemma}\label{rightglobal}
+Let $C$ be a category and let $A$ be a Kan preservation problem over $C$.
+If $A$ is solvable by pointwise right extension and $A$ is preserving pointwise right extensions, then $A$ is preserving right extensions.
+\end{lemma}
+
+\begin{lemma}\label{rightlocal}
+Let $C$ be a category and let $A$ be a pointed Kan preservation problem over $C$.
+If the underlying Kan problem of $A$ is preserving pointwise right extensions, then $A$ is preserving right extensions at the chosen object.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapOppositeBicategoryCells/article.tex:10:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFBiZCellOf}(X),\ \operatorname{OpBiClQOriginal}(\operatorname{OpBiClQOpposite}(y))=y
+tests/GapOppositeBicategoryCells/article.tex:14:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFOpBiClQReverseOf}(X),\ \operatorname{OpBiClQOpposite}(\operatorname{OpBiClQOriginal}(y))=y
+tests/GapOppositeBicategoryCells/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

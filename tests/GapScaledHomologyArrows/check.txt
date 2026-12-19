@@ -1,0 +1,5 @@
+tests/GapScaledHomologyArrows/article.tex:8:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{LeftHomologyScalarInduced}=\operatorname{LeftHomologyScalarMultiple}
+tests/GapScaledHomologyArrows/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{RightHomologyScalarInduced}=\operatorname{RightHomologyScalarMultiple}
+tests/GapScaledHomologyArrows/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

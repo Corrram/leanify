@@ -1,0 +1,8 @@
+tests/GapUnblockJB896/article.tex:15:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{transvectionFrameValue}=\operatorname{transvectionFrameBase}
+tests/GapUnblockJB896/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTransvectionFrameOf}(X),\ \operatorname{transvectionFrameInverse}(y)
+tests/GapUnblockJB896/article.tex:23:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTransvectionFrameOf}(X),\ \operatorname{transvectionFrameRight}(y)
+tests/GapUnblockJB896/article.tex:27:78: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTransvectionFrameOf}(X),\ \operatorname{transvectionFrameExtend}(y)
+tests/GapUnblockJB896/article.tex:31:78: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTransvectionFrameOf}(X),\ \operatorname{transvectionFrameReindex}(y)
+tests/GapUnblockJB896/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

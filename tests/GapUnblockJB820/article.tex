@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 323, batch JB323)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Isometries of orthogonal sums}
+
+\begin{lemma}\label{left}
+Let $E$ be a real normed space and let $z$ be a quadratic isometry sample on $E$. Then the left embedded coordinate of $z$ equals the left projected coordinate of $z$.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $E$ be a real normed space and let $z$ be a quadratic isometry sample on $E$. Then the right embedded coordinate of $z$ equals the right projected coordinate of $z$.
+\end{lemma}
+
+\begin{lemma}\label{trans}
+Let $E$ be a real normed space and let $z$ be a quadratic isometry sample on $E$. Then $z$ is unchanged under composition with the identity isometry.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $E$ be a real normed space and let $z$ be a quadratic isometry sample on $E$. Then $z$ is compatible with products of quadratic isometries.
+\end{lemma}
+
+\begin{lemma}\label{exchange}
+Let $E$ be a real normed space and let $z$ be a quadratic isometry sample on $E$. Then $z$ is compatible with quadratic factor exchange.
+\end{lemma}
+
+\begin{lemma}\label{middle}
+Let $E$ be a real normed space and let $z$ be a quadratic isometry sample on $E$. Then $z$ is compatible with quadratic middle factor exchange.
+\end{lemma}
+
+\end{document}

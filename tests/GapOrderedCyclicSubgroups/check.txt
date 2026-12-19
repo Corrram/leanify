@@ -1,0 +1,5 @@
+tests/GapOrderedCyclicSubgroups/article.tex:8:101: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommGroup}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsOrderedCommGroupOf}(X)\Rightarrow \forall y\in \operatorname{CyclicSubgroupWithOrder}(X),\ \operatorname{SmallCyclicGenerator}(y)<1
+tests/GapOrderedCyclicSubgroups/article.tex:12:115: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommGroup}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\Rightarrow \forall y\in \operatorname{AdditiveCyclicSubgroupWithOrder}(X),\ \operatorname{NegativeCyclicGenerator}(y)<0
+tests/GapOrderedCyclicSubgroups/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

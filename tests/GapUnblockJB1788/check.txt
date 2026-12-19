@@ -1,0 +1,5 @@
+tests/GapUnblockJB1788/article.tex:15:45: info: claim 0: \operatorname{bundleAtlasChoicePoint}=\operatorname{bundleAtlasChoiceBase}
+tests/GapUnblockJB1788/article.tex:19:45: info: claim 1: \forall x\in \operatorname{JBBundleAtlasChoiceOf},\ \operatorname{bundleAtlasChoiceMap}(x)
+tests/GapUnblockJB1788/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

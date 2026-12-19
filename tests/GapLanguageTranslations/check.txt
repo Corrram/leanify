@@ -1,0 +1,8 @@
+tests/GapLanguageTranslations/article.tex:8:38: info: claim 0: \operatorname{IdentityImageMappedTerm}=\operatorname{ImageMappedTerm}
+tests/GapLanguageTranslations/article.tex:12:49: info: claim 1: \operatorname{IdentityImageMappedBoundedFormula}=\operatorname{ImageMappedBoundedFormula}
+tests/GapLanguageTranslations/article.tex:16:41: info: claim 2: \operatorname{IdentityImageMappedFormula}=\operatorname{ImageMappedFormula}
+tests/GapLanguageTranslations/article.tex:20:42: info: claim 3: \operatorname{IdentityImageMappedSentence}=\operatorname{ImageMappedSentence}
+tests/GapLanguageTranslations/article.tex:24:40: info: claim 4: \operatorname{IdentityImageMappedTheory}=\operatorname{ImageMappedTheory}
+tests/GapLanguageTranslations/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

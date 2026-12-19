@@ -1,0 +1,5 @@
+tests/GapCoinvariantTensorCoordinates/article.tex:8:38: info: claim 0: \forall x\in \operatorname{JBRepTensorQuot},\ \operatorname{JBRepTensorQuotProperty}(x)
+tests/GapCoinvariantTensorCoordinates/article.tex:12:50: info: claim 1: \forall x\in \operatorname{JBRepTensorFree},\ \operatorname{JBRepTensorFreeProperty}(x)
+tests/GapCoinvariantTensorCoordinates/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

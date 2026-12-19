@@ -1,0 +1,6 @@
+tests/GapCotridentPresentations/article.tex:8:43: info: claim 0: \forall x\in \operatorname{JBCotridentPoint},\ \operatorname{JBCotridentPointProperty}(x)
+tests/GapCotridentPresentations/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBCotridentArrow},\ \operatorname{JBCotridentArrowProperty}(x)
+tests/GapCotridentPresentations/article.tex:16:51: info: claim 2: \forall x\in \operatorname{JBCotridentChosen},\ \operatorname{JBCotridentChosenProperty}(x)
+tests/GapCotridentPresentations/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

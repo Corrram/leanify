@@ -1,0 +1,5 @@
+tests/GapUnblockJB774/article.tex:15:34: info: claim 0: \operatorname{smoothStalkEval}=\operatorname{smoothSectionEval}
+tests/GapUnblockJB774/article.tex:19:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBCellEndpointsOf}(X),\ \operatorname{cellEnds}(y)
+tests/GapUnblockJB774/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

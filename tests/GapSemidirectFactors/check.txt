@@ -1,0 +1,6 @@
+tests/GapSemidirectFactors/article.tex:8:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{SemidirectElementData}(Y)(X),\ \operatorname{SemidirectFactorProduct}(z)=z
+tests/GapSemidirectFactors/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{SemidirectElementData}(Y)(X),\ \operatorname{SemidirectRight}(\operatorname{SemidirectSplitImage}(z))=\operatorname{SemidirectRight}(z)
+tests/GapSemidirectFactors/article.tex:16:89: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupProductPoint}(Y)(X),\ \operatorname{SemidirectCoordinates}(\operatorname{DirectAsSemidirect}(z))=z
+tests/GapSemidirectFactors/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

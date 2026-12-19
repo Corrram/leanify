@@ -1,0 +1,6 @@
+tests/GapFunctorialComplexMaps/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBComplexFunctorIdentity},\ \operatorname{JBComplexFunctorIdentityProperty}(x)
+tests/GapFunctorialComplexMaps/article.tex:12:55: info: claim 1: \forall x\in \operatorname{JBComplexSingleFunctor},\ \operatorname{JBComplexSingleFunctorProperty}(x)
+tests/GapFunctorialComplexMaps/article.tex:16:54: info: claim 2: \forall x\in \operatorname{JBComplexIsoMap},\ \operatorname{JBComplexIsoMapProperty}(x)
+tests/GapFunctorialComplexMaps/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

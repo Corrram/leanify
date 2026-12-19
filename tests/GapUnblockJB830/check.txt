@@ -1,0 +1,8 @@
+tests/GapUnblockJB830/article.tex:15:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{orderedBlocksComposite}=\operatorname{orderedBlocksOuter}
+tests/GapUnblockJB830/article.tex:19:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOrderedBlocksOf}(X),\ \operatorname{orderedBlocksLinear}(y)
+tests/GapUnblockJB830/article.tex:23:79: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOrderedBlocksOf}(X),\ \operatorname{orderedBlocksContinuous}(y)
+tests/GapUnblockJB830/article.tex:27:79: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOrderedBlocksOf}(X),\ \operatorname{orderedBlocksBound}(y)
+tests/GapUnblockJB830/article.tex:31:79: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOrderedBlocksOf}(X),\ \operatorname{orderedBlocksNorm}(y)
+tests/GapUnblockJB830/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

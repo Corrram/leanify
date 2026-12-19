@@ -1,0 +1,7 @@
+tests/GapAdicLinearTensorMaps/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBAdicPureTensor},\ \operatorname{JBAdicPureTensorProperty}(x)
+tests/GapAdicLinearTensorMaps/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBAdicNoetherian},\ \operatorname{JBAdicNoetherianProperty}(x)
+tests/GapAdicLinearTensorMaps/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBAdicPowerInclusion},\ \operatorname{JBAdicPowerInclusionProperty}(x)
+tests/GapAdicLinearTensorMaps/article.tex:20:44: info: claim 3: \forall x\in \operatorname{JBAdicKernel},\ \operatorname{JBAdicKernelProperty}(x)
+tests/GapAdicLinearTensorMaps/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

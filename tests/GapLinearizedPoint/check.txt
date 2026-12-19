@@ -1,0 +1,7 @@
+tests/GapLinearizedPoint/article.tex:8:118: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Monoid}(Y)\Rightarrow \forall z\in \operatorname{TrivialScalarVector}(X)(Y),\ \operatorname{PointActionCoefficient}(\operatorname{PointActionExpansion}(z))=z
+tests/GapLinearizedPoint/article.tex:12:118: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Monoid}(Y)\Rightarrow \forall z\in \operatorname{TrivialScalarVector}(X)(Y)\text{ with }\operatorname{TrivialScalarEmpty}(z),\ \operatorname{PointActionEmpty}(\operatorname{PointActionExpansion}(z))
+tests/GapLinearizedPoint/article.tex:16:116: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Monoid}(Y)\Rightarrow \forall z\in \operatorname{PointActionVector}(X)(Y),\ \operatorname{PointActionExpansion}(\operatorname{PointActionCoefficient}(z))=z
+tests/GapLinearizedPoint/article.tex:20:116: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Monoid}(Y)\Rightarrow \forall z\in \operatorname{PointActionVector}(X)(Y)\text{ with }\operatorname{PointActionEmpty}(z),\ \operatorname{TrivialScalarEmpty}(\operatorname{PointActionCoefficient}(z))
+tests/GapLinearizedPoint/article.tex: 0 definitions, 4 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 201, batch JB201)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Singletons and zero rings}
+
+\begin{lemma}\label{evaluation}
+Let $R$ be a commutative ring and let $p$ be a singleton commutant datum over $R$. Then $p$ is evaluated at its unique index.
+\end{lemma}
+
+\begin{lemma}\label{marked}
+Let $R$ be a commutative ring and let $p$ be a singleton commutant datum over $R$. Then the marked singleton datum of $p$ is extended coordinatewise.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $p$ be a zero ring coordinate datum. Then $p$ is represented by zero coordinates.
+\end{lemma}
+
+\end{document}

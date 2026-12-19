@@ -1,0 +1,5 @@
+tests/GapModuleSheafPushforwardChanges/article.tex:8:55: info: claim 0: \forall x\in \operatorname{JBContinuousSheafpushforwardNatIso},\ \operatorname{JBContinuousSheafpushforwardNatIsoProperty}(x)
+tests/GapModuleSheafPushforwardChanges/article.tex:12:56: info: claim 1: \forall x\in \operatorname{JBContinuousSheafpushforwardCongr₂},\ \operatorname{JBContinuousSheafpushforwardCongr₂Property}(x)
+tests/GapModuleSheafPushforwardChanges/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

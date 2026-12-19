@@ -1,0 +1,9 @@
+tests/GapPointwisePairs/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{PPQProduct}=\operatorname{PPQProductVertex}
+tests/GapPointwisePairs/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{PPQCoproduct}=\operatorname{PPQCoproductVertex}
+tests/GapPointwisePairs/article.tex:21:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFPPQPairOf}(X),\ \operatorname{PPQProductUniversal}(y)
+tests/GapPointwisePairs/article.tex:26:1: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFPPQPairOf}(X),\ \operatorname{PPQCoproductUniversal}(y)
+tests/GapPointwisePairs/article.tex:31:1: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFPPQPairOf}(X),\ \operatorname{PPQProductIso}(y)
+tests/GapPointwisePairs/article.tex:36:1: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFPPQPairOf}(X),\ \operatorname{PPQCoproductIso}(y)
+tests/GapPointwisePairs/article.tex: 0 definitions, 6 claims
+  results: 14 compiled, 0 failed, 0 prose (of 14)
+  all: 14 compiled, 0 failed, 0 prose (of 14)

@@ -1,0 +1,8 @@
+tests/GapUnblockJB399/article.tex:15:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBAugCosimplicialDiagramOf}(X),\ \operatorname{augCosimplicialIso}(y)
+tests/GapUnblockJB399/article.tex:19:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBAugCosimplicialDiagramOf}(X),\ \operatorname{augCosimplicialDrop}(y)
+tests/GapUnblockJB399/article.tex:23:84: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBAugCosimplicialDiagramOf}(X),\ \operatorname{augCosimplicialPoint}(y)
+tests/GapUnblockJB399/article.tex:27:84: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBAugCosimplicialDiagramOf}(X),\ \operatorname{augCosimplicialToArrow}(y)
+tests/GapUnblockJB399/article.tex:31:84: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JBAugCosimplicialDiagramOf}(X),\ \operatorname{augCosimplicialPoint}(\operatorname{augCosimplicialDiagramify}(\operatorname{augCosimplicialRealize}(y)))
+tests/GapUnblockJB399/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

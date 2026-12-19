@@ -1,0 +1,8 @@
+tests/GapUnblockJB1905/article.tex:15:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumMeasLawOf}(X),\ \operatorname{sumMeasLawTest0}(y)
+tests/GapUnblockJB1905/article.tex:19:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumMeasLawOf}(X),\ \operatorname{sumMeasLawTest1}(y)
+tests/GapUnblockJB1905/article.tex:23:87: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumMeasLawOf}(X),\ \operatorname{sumMeasLawTest2}(y)
+tests/GapUnblockJB1905/article.tex:27:87: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumMeasLawOf}(X),\ \operatorname{sumMeasLawTest3}(y)
+tests/GapUnblockJB1905/article.tex:31:87: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSumMeasLawOf}(X),\ \operatorname{sumMeasLawTest4}(y)
+tests/GapUnblockJB1905/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

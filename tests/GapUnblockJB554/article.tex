@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 191, batch JB191)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Extension to integrable functions}
+
+\begin{lemma}\label{sum}
+Let $X$ be a measurable space and let $p$ be a dominated extension datum on $X$. Then the extension value on the sum of $p$ equals the sum of extension values of $p$.
+\end{lemma}
+
+\begin{lemma}\label{class}
+Let $X$ be a measurable space and let $p$ be a dominated extension datum on $X$. Then the first extension value of $p$ equals the evaluation on the first integrable class of $p$.
+\end{lemma}
+
+\end{document}

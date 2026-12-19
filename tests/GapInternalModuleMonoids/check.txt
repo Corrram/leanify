@@ -1,0 +1,4 @@
+tests/GapInternalModuleMonoids/article.tex:10:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JFAlgCatOf}(X),\ \operatorname{IntMoAQIso}(y)(\operatorname{IntMoAQAlgebra}(\operatorname{IntMoAQMonoid}(y)))
+tests/GapInternalModuleMonoids/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

@@ -1,0 +1,5 @@
+tests/GapInternalTruncationObjects/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JBInternalTruncationObject0},\ \operatorname{JBInternalTruncationObject0Property}(x)
+tests/GapInternalTruncationObjects/article.tex:12:53: info: claim 1: \forall x\in \operatorname{JBInternalTruncationObject1},\ \operatorname{JBInternalTruncationObject1Property}(x)
+tests/GapInternalTruncationObjects/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

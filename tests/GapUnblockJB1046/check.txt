@@ -1,0 +1,6 @@
+tests/GapUnblockJB1046/article.tex:15:40: info: claim 0: \operatorname{lightComparisonPoint}=\operatorname{lightComparisonImage}
+tests/GapUnblockJB1046/article.tex:19:40: info: claim 1: \forall x\in \operatorname{JBLightComparisonOf},\ \operatorname{lightComparisonSequence}(x)
+tests/GapUnblockJB1046/article.tex:23:40: info: claim 2: \forall x\in \operatorname{JBLightComparisonOf},\ \operatorname{lightComparisonReturn}(x)
+tests/GapUnblockJB1046/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

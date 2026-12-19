@@ -1,0 +1,5 @@
+tests/GapImagesOfFixedGraph/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JQFixedGraphInput},\ \operatorname{JQFixedGraphLaw0}(x)
+tests/GapImagesOfFixedGraph/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JQFixedGraphInput},\ \operatorname{JQFixedGraphLaw1}(x)
+tests/GapImagesOfFixedGraph/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

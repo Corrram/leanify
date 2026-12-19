@@ -1,0 +1,4 @@
+tests/GapCommutingTranslations/article.tex:8:98: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \operatorname{LeftShiftAsEnd}=\operatorname{LeftShiftThenRight}
+tests/GapCommutingTranslations/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

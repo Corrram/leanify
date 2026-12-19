@@ -1,0 +1,5 @@
+tests/GapFilterImages/article.tex:8:41: info: claim 0: \operatorname{BinaryImageFilter}=\operatorname{ProductImageFilter}
+tests/GapFilterImages/article.tex:12:40: info: claim 1: \operatorname{AppliedPureFilter}=\operatorname{UnaryImageFilter}
+tests/GapFilterImages/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

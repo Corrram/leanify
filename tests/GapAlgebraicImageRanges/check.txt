@@ -1,0 +1,6 @@
+tests/GapAlgebraicImageRanges/article.tex:8:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{FieldImagePoint}(X),\ \operatorname{FieldImageOf}(\operatorname{FieldImageInverse}(y))=y
+tests/GapAlgebraicImageRanges/article.tex:12:95: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{RingImagePoint}(X),\ \operatorname{RingImageOf}(\operatorname{RingImageInverse}(y))=y
+tests/GapAlgebraicImageRanges/article.tex:16:87: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{PolynomialTargetData}(X)\text{ with }\operatorname{PolynomialCoefficientLiftable}(y),\ \operatorname{PolynomialLiftable}(y)
+tests/GapAlgebraicImageRanges/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

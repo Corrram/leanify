@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 304, batch JB304)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Restriction and extension of chart domains}
+
+\begin{lemma}\label{pre}
+Let $z$ be a restricted chart sample. Then $z$ is compatible with forgetting continuity on restriction.
+\end{lemma}
+
+\begin{lemma}\label{aux}
+Let $z$ be a restricted chart sample. Then $z$ is compatible with forgetting continuity for the general preimage restriction.
+\end{lemma}
+
+\begin{lemma}\label{cod}
+Let $z$ be a restricted chart sample. Then $z$ is compatible with forgetting continuity on extending the base.
+\end{lemma}
+
+\begin{lemma}\label{codaux}
+Let $z$ be a restricted chart sample. Then $z$ is compatible with forgetting continuity for the general base extension.
+\end{lemma}
+
+\begin{lemma}\label{dom}
+Let $z$ be a restricted chart sample. Then $z$ is compatible with forgetting continuity on extending the total space.
+\end{lemma}
+
+\begin{lemma}\label{open}
+Let $z$ be a restricted chart sample. Then $z$ is based on the intersection after open restriction.
+\end{lemma}
+
+\end{document}

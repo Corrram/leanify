@@ -1,0 +1,5 @@
+tests/GapRestrictedEquidecompositions/article.tex:8:57: info: claim 0: \forall x\in \operatorname{MotionAndRegion},\ \operatorname{MotionSource}(\operatorname{MotionRestricted}(x))=\operatorname{MotionSourceIntersection}(x)
+tests/GapRestrictedEquidecompositions/article.tex:12:57: info: claim 1: \forall x\in \operatorname{MotionAndRegion},\ \operatorname{MotionSource}(\operatorname{MotionPrecomposed}(x))=\operatorname{MotionSourceIntersection}(x)
+tests/GapRestrictedEquidecompositions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

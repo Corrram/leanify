@@ -1,0 +1,5 @@
+tests/GapEnvelopingActions/article.tex:8:95: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{RegularEnvelopingOperator}(X),\ \operatorname{RegularEnvelopingAction}(\operatorname{RegularRepresentingTensor}(y))=y
+tests/GapEnvelopingActions/article.tex:12:98: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{MatrixEnvelopingOperator}(X),\ \operatorname{MatrixEnvelopingAction}(\operatorname{MatrixRepresentingTensor}(y))=y
+tests/GapEnvelopingActions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

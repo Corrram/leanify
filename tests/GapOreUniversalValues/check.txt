@@ -1,0 +1,5 @@
+tests/GapOreUniversalValues/article.tex:8:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{MulUniversalOreValue}=\operatorname{MulDirectOreValue}
+tests/GapOreUniversalValues/article.tex:12:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddUniversalOreValue}=\operatorname{AddDirectOreValue}
+tests/GapOreUniversalValues/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

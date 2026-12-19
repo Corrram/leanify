@@ -1,0 +1,6 @@
+tests/GapImagesOfClosedNonunitalCarrier/article.tex:8:57: info: claim 0: \forall x\in \operatorname{JQClosedNonunitalCarrierInput},\ \operatorname{JQClosedNonunitalCarrierLaw0}(x)
+tests/GapImagesOfClosedNonunitalCarrier/article.tex:12:57: info: claim 1: \forall x\in \operatorname{JQClosedNonunitalCarrierInput},\ \operatorname{JQClosedNonunitalCarrierLaw1}(x)
+tests/GapImagesOfClosedNonunitalCarrier/article.tex:16:57: info: claim 2: \forall x\in \operatorname{JQClosedNonunitalCarrierInput},\ \operatorname{JQClosedNonunitalCarrierLaw2}(x)
+tests/GapImagesOfClosedNonunitalCarrier/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

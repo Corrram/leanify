@@ -1,0 +1,4 @@
+tests/GapModuleLimitSymmetries/article.tex:8:158: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Preorder}(Y)\Rightarrow \forall z\in \operatorname{ModuleDiagram}(X)(Y),\ \forall s\in \operatorname{ModuleStageSymmetry}(X)(Y)\text{ with }\operatorname{ModuleStageSymmetryOf}(z)(s),\ \operatorname{ModuleSymmetryTransport}(s)=\operatorname{ModuleSymmetryMap}(s)
+tests/GapModuleLimitSymmetries/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

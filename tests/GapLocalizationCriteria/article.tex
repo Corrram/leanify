@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Functorial properties after localization}
+
+\begin{lemma}\label{source}
+Let $C$ and $D$ be categories and let $L\colon C\to D$ be a morphism of localizers.
+Then the localizer functor of $L$ equals the source identity composite of $L$.
+\end{lemma}
+
+\begin{lemma}\label{target}
+Let $C$ and $D$ be categories and let $L\colon C\to D$ be a morphism of localizers.
+Then the localizer functor of $L$ equals the target identity composite of $L$.
+\end{lemma}
+
+\begin{lemma}\label{equivdual}
+Let $C$ and $D$ be categories and let $L\colon C\to D$ be a morphism of localizers.
+If $L$ is invertible after localization, then $L$ is dually invertible after localization.
+\end{lemma}
+
+\begin{lemma}\label{equivinduced}
+Let $C$ and $D$ be categories and let $L\colon C\to D$ be a morphism of localizers.
+If $L$ is invertible after localization, then $L$ is inducing an equivalence.
+\end{lemma}
+
+\begin{lemma}\label{faithfuldual}
+Let $C$ and $D$ be categories and let $L\colon C\to D$ be a morphism of localizers.
+If $L$ is fully faithful after localization, then $L$ is dually fully faithful after localization.
+\end{lemma}
+
+\begin{lemma}\label{faithfulinduced}
+Let $C$ and $D$ be categories and let $L\colon C\to D$ be a morphism of localizers.
+If $L$ is fully faithful after localization, then $L$ is inducing a fully faithful functor.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapImagesOfIdealFilteredAssembly/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JQIdealFilteredAssemblyInput},\ \operatorname{JQIdealFilteredAssemblyLaw0}(x)
+tests/GapImagesOfIdealFilteredAssembly/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JQIdealFilteredAssemblyInput},\ \operatorname{JQIdealFilteredAssemblyLaw1}(x)
+tests/GapImagesOfIdealFilteredAssembly/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

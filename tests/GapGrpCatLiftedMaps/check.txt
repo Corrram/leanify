@@ -1,0 +1,7 @@
+tests/GapGrpCatLiftedMaps/article.tex:8:41: info: claim 0: \operatorname{GrpCatLiftedEvaluationLiftedMap}=\operatorname{GrpCatLiftedEvaluationLiftedValue}
+tests/GapGrpCatLiftedMaps/article.tex:12:53: info: claim 1: \operatorname{CommGrpCatLiftedEvaluationLiftedMap}=\operatorname{CommGrpCatLiftedEvaluationLiftedValue}
+tests/GapGrpCatLiftedMaps/article.tex:16:50: info: claim 2: \operatorname{AddGrpCatLiftedEvaluationLiftedMap}=\operatorname{AddGrpCatLiftedEvaluationLiftedValue}
+tests/GapGrpCatLiftedMaps/article.tex:20:62: info: claim 3: \operatorname{AddCommGrpCatLiftedEvaluationLiftedMap}=\operatorname{AddCommGrpCatLiftedEvaluationLiftedValue}
+tests/GapGrpCatLiftedMaps/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 657, batch JB657)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reconstructing a metric uniformity}
+
+\begin{lemma}\label{ball}
+Let $E$ be a metric space and let $z$ be an entourage basis sample on $E$. Then the reconstructed inseparability class of $z$ equals the original inseparability class of $z$.
+\end{lemma}
+
+\begin{lemma}\label{core}
+Let $E$ be a metric space and let $z$ be an entourage basis sample on $E$. Then $z$ is compatible with recovery of the original uniformity.
+\end{lemma}
+
+\end{document}

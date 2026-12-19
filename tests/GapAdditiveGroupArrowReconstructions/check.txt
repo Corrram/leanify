@@ -1,0 +1,5 @@
+tests/GapAdditiveGroupArrowReconstructions/article.tex:8:63: info: claim 0: \forall x\in \operatorname{JBAddGrpRecon0},\ \operatorname{JBAddGrpRecon0Property}(x)
+tests/GapAdditiveGroupArrowReconstructions/article.tex:12:59: info: claim 1: \forall x\in \operatorname{JBAddGrpRecon1},\ \operatorname{JBAddGrpRecon1Property}(x)
+tests/GapAdditiveGroupArrowReconstructions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

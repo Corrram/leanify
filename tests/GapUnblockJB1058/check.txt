@@ -1,0 +1,8 @@
+tests/GapUnblockJB1058/article.tex:15:40: info: claim 0: \operatorname{sheafImmersionPoint}=\operatorname{sheafImmersionImage}
+tests/GapUnblockJB1058/article.tex:19:40: info: claim 1: \forall x\in \operatorname{JBSheafImmersionOf},\ \operatorname{sheafImmersionForget}(x)
+tests/GapUnblockJB1058/article.tex:23:40: info: claim 2: \forall x\in \operatorname{JBSheafImmersionOf},\ \operatorname{sheafImmersionTop}(x)
+tests/GapUnblockJB1058/article.tex:27:40: info: claim 3: \forall x\in \operatorname{JBSheafImmersionOf},\ \operatorname{sheafImmersionUnit}(x)
+tests/GapUnblockJB1058/article.tex:31:40: info: claim 4: \forall x\in \operatorname{JBSheafImmersionOf},\ \operatorname{sheafImmersionRestrict}(x)
+tests/GapUnblockJB1058/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

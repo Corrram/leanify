@@ -1,0 +1,5 @@
+tests/GapFlatCotangentHomology/article.tex:8:169: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \forall s\in \operatorname{FlatHomologyTensor}(X)(Y)\text{ with }\operatorname{FlatHomologyTensorOf}(z)(s),\ \operatorname{FlatTransferInverse}(\operatorname{FlatTransferHomology}(s))=s
+tests/GapFlatCotangentHomology/article.tex:12:178: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \forall s\in \operatorname{CotangentOfExtensionKernel}(X)(Y)\text{ with }\operatorname{CotangentOfExtensionKernelOf}(z)(s),\ \operatorname{CotangentToExtensionKernel}(\operatorname{CotangentFromExtensionKernel}(s))=s
+tests/GapFlatCotangentHomology/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

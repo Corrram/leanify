@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 162, batch JB162)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Normalizing formal retracts}
+
+\begin{lemma}\label{ordinary}
+Let $C$ be a preadditive category and let $p$ be a simplicial object in $C$. Then the Karoubi chain target of the canonical normalization comparison of $p$ equals the ordinary normalization of $p$.
+\end{lemma}
+
+\begin{lemma}\label{iso}
+Let $C$ be a preadditive category and let $p$ be a simplicial object in $C$. Then $p$ is unchanged up to isomorphism by extended normalization.
+\end{lemma}
+
+\begin{lemma}\label{extended}
+Let $C$ be a preadditive category and let $p$ be a Dold Kan retract datum in $C$. Then the Karoubi chain source of the retract reconstruction of $p$ equals the extended normalization of the extended denormalization of $p$.
+\end{lemma}
+
+\end{document}

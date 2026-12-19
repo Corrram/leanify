@@ -1,0 +1,5 @@
+tests/GapDihedralCoordinates/article.tex:8:32: info: claim 0: \forall x\in \operatorname{IndexedDihedralElement},\ \operatorname{DihedralReconstruction}(\operatorname{DihedralCoordinates}(x))=x
+tests/GapDihedralCoordinates/article.tex:12:61: info: claim 1: \forall x\in \operatorname{OddCommutingDihedralPair},\ \operatorname{OddDihedralReconstruction}(\operatorname{OddDihedralCoordinates}(x))=x
+tests/GapDihedralCoordinates/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

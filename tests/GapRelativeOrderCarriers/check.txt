@@ -1,0 +1,6 @@
+tests/GapRelativeOrderCarriers/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBRelativeLowerCarrier},\ \operatorname{JBRelativeLowerCarrierProperty}(x)
+tests/GapRelativeOrderCarriers/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBRelativeUpperCarrier},\ \operatorname{JBRelativeUpperCarrierProperty}(x)
+tests/GapRelativeOrderCarriers/article.tex:16:43: info: claim 2: \forall x\in \operatorname{JBCofinalCarrier},\ \operatorname{JBCofinalCarrierProperty}(x)
+tests/GapRelativeOrderCarriers/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

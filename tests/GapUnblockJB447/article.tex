@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 138, batch JB138)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Generators of the Geck Lie algebra}
+
+\begin{lemma}\label{diagonal}
+Let $p$ be a marked Geck datum. Then the Geck diagonal generator of $p$ is contained in the Geck Lie algebra.
+\end{lemma}
+
+\begin{lemma}\label{raising}
+Let $p$ be a marked Geck datum. Then the Geck raising generator of $p$ is contained in the Geck Lie algebra.
+\end{lemma}
+
+\begin{lemma}\label{lowering}
+Let $p$ be a marked Geck datum. Then the Geck lowering generator of $p$ is contained in the Geck Lie algebra.
+\end{lemma}
+
+\begin{lemma}\label{cartan}
+Let $p$ be a marked Geck datum. Then the ambient Cartan generator of $p$ equals the Geck diagonal generator of $p$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapClosureChoiceMaps/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBClosureChoice},\ \operatorname{JBClosureChoiceProperty}(x)
+tests/GapClosureChoiceMaps/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBLowerUpperChoice},\ \operatorname{JBLowerUpperChoiceProperty}(x)
+tests/GapClosureChoiceMaps/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBSupInfChoice},\ \operatorname{JBSupInfChoiceProperty}(x)
+tests/GapClosureChoiceMaps/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapRelationAssignments/article.tex:8:103: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{AssignmentByColumns}=\operatorname{AssignmentByComposition}
+tests/GapRelationAssignments/article.tex:12:110: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{ModuleRelationsData}(X),\ \forall z\in \operatorname{RelationGenerator}(X)\text{ with }\operatorname{RelationGeneratorOf}(y)(z),\ \operatorname{QuotientGeneratorSolution}(z)=\operatorname{RelationGeneratorClass}(z)
+tests/GapRelationAssignments/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

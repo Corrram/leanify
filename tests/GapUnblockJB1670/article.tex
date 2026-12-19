@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 746, batch JB746)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Base point change in the fundamental group}
+
+\begin{lemma}\label{point}
+Let $E$ be a topological space and let $z$ be a base point transport sample on $E$. Then the transported loop product observable of $z$ equals the product of transports observable of $z$.
+\end{lemma}
+
+\begin{lemma}\label{unit}
+Let $E$ be a topological space and let $z$ be a base point transport sample on $E$. Then $z$ is compatible with transport of the constant loop class.
+\end{lemma}
+
+\end{document}

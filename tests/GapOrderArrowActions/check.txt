@@ -1,0 +1,8 @@
+tests/GapOrderArrowActions/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JBCompositionPartOrd},\ \operatorname{JBCompositionPartOrdProperty}(x)
+tests/GapOrderArrowActions/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBCompositionPreord},\ \operatorname{JBCompositionPreordProperty}(x)
+tests/GapOrderArrowActions/article.tex:16:49: info: claim 2: \forall x\in \operatorname{JBCompositionPartOrdEmb},\ \operatorname{JBCompositionPartOrdEmbProperty}(x)
+tests/GapOrderArrowActions/article.tex:20:45: info: claim 3: \forall x\in \operatorname{JBCompositionLinOrd},\ \operatorname{JBCompositionLinOrdProperty}(x)
+tests/GapOrderArrowActions/article.tex:24:40: info: claim 4: \forall x\in \operatorname{JBCompositionLat},\ \operatorname{JBCompositionLatProperty}(x)
+tests/GapOrderArrowActions/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

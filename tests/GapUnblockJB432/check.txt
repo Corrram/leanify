@@ -1,0 +1,5 @@
+tests/GapUnblockJB432/article.tex:15:48: info: claim 0: \forall x\in \operatorname{JBStableProcessOf},\ \operatorname{processStable}(\operatorname{localizedProperty}(x))
+tests/GapUnblockJB432/article.tex:19:40: info: claim 1: \forall x\in \operatorname{JBStablePairOf},\ \operatorname{pairLocalAnd}(x)\Leftrightarrow \operatorname{pairLocalLeft}(x)\land \operatorname{pairLocalRight}(x)
+tests/GapUnblockJB432/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

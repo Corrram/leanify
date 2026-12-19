@@ -1,0 +1,49 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Cones in slices and cocones in coslices}
+
+\begin{lemma}\label{slicebase}
+Let $C$ be a category and let $A$ be a slice cone in $C$.
+Then the lifted terminal value of $A$ equals the slice base object of $A$.
+\end{lemma}
+
+\begin{lemma}\label{sliceleg}
+Let $C$ be a category and let $A$ be a slice cone in $C$.
+Then the lifted terminal leg of $A$ equals the slice vertex map of $A$.
+\end{lemma}
+
+\begin{lemma}\label{sliceextension}
+Let $C$ be a category and let $A$ be a slice cone in $C$.
+If $A$ is universal in the slice, then $A$ is universal after terminal extension.
+\end{lemma}
+
+\begin{lemma}\label{slicerestriction}
+Let $C$ be a category and let $A$ be a slice cone in $C$.
+If $A$ is universal after terminal extension, then $A$ is universal in the slice.
+\end{lemma}
+
+\begin{lemma}\label{coslicebase}
+Let $C$ be a category and let $A$ be a coslice cocone in $C$.
+Then the lifted initial value of $A$ equals the coslice base object of $A$.
+\end{lemma}
+
+\begin{lemma}\label{cosliceleg}
+Let $C$ be a category and let $A$ be a coslice cocone in $C$.
+Then the lifted initial leg of $A$ equals the coslice vertex map of $A$.
+\end{lemma}
+
+\begin{lemma}\label{cosliceextension}
+Let $C$ be a category and let $A$ be a coslice cocone in $C$.
+If $A$ is universal in the coslice, then $A$ is universal after initial extension.
+\end{lemma}
+
+\begin{lemma}\label{coslicerestriction}
+Let $C$ be a category and let $A$ be a coslice cocone in $C$.
+If $A$ is universal after initial extension, then $A$ is universal in the coslice.
+\end{lemma}
+
+\end{document}

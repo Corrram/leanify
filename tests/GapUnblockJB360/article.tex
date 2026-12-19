@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 95, batch JB95)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Duality on tensor products}
+
+\begin{lemma}\label{product}
+Let $K$ be a field and let $p$ be a vector space pair over $K$. Then the underlying module map of the product dual isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{bijective}
+Let $K$ be a field and let $p$ be a finite dimensional vector space pair over $K$. Then the underlying pair of $p$ is bijective under tensor duality.
+\end{lemma}
+
+\begin{lemma}\label{tensor}
+Let $K$ be a field and let $p$ be a finite dimensional vector space pair over $K$. Then the underlying module map of the tensor dual isomorphism of $p$ equals the tensor dual map of the underlying pair of $p$.
+\end{lemma}
+
+\end{document}

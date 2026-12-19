@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 308, batch JB308)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Insertion at a single coordinate}
+
+\begin{lemma}\label{singleadd}
+Let $z$ be a sequence coordinate sample. Then $z$ is unchanged by forgetting continuity of additive insertion.
+\end{lemma}
+
+\begin{lemma}\label{singlelinear}
+Let $z$ be a sequence coordinate sample. Then $z$ is unchanged by forgetting continuity of linear insertion.
+\end{lemma}
+
+\begin{lemma}\label{singlebasis}
+Let $z$ be a sequence coordinate sample. Then $z$ is represented by a coordinate unit in the finite support basis.
+\end{lemma}
+
+\begin{lemma}\label{singlesum}
+Let $z$ be a sequence coordinate sample. Then $z$ is recovered by summing the single coordinate insertion.
+\end{lemma}
+
+\end{document}

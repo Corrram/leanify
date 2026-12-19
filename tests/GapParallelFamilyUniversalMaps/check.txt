@@ -1,0 +1,7 @@
+tests/GapParallelFamilyUniversalMaps/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBTridentBuild0},\ \operatorname{JBTridentBuild0Property}(x)
+tests/GapParallelFamilyUniversalMaps/article.tex:12:49: info: claim 1: \forall x\in \operatorname{JBTridentBuild1},\ \operatorname{JBTridentBuild1Property}(x)
+tests/GapParallelFamilyUniversalMaps/article.tex:16:54: info: claim 2: \forall x\in \operatorname{JBCotridentBuild0},\ \operatorname{JBCotridentBuild0Property}(x)
+tests/GapParallelFamilyUniversalMaps/article.tex:20:51: info: claim 3: \forall x\in \operatorname{JBCotridentBuild1},\ \operatorname{JBCotridentBuild1Property}(x)
+tests/GapParallelFamilyUniversalMaps/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

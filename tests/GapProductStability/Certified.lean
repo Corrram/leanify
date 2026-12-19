@@ -1,0 +1,9 @@
+import GapProductStability.Proofs
+import Leanify.Certify
+
+/-! # The certified article
+
+The kernel checks `GapProductStability.certificate`: every verified claim of `article.tex` holds. The
+command also writes `article.leanify.json`, `article.leanify.tex` and `article.leanify.md`. -/
+
+#leanify_certify GapProductStability "article.tex" using GapProductStability.Proofs

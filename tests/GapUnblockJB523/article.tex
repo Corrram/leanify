@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 176, batch JB176)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{A zero convolution factor}
+
+\begin{lemma}\label{local}
+Let $E$ be a real normed space and let $p$ be a bilinear convolution datum on $E$. Then the right zero specialization of $p$ is integrable at the evaluation point.
+\end{lemma}
+
+\begin{lemma}\label{global}
+Let $E$ be a real normed space and let $p$ be a bilinear convolution datum on $E$. Then the right zero specialization of $p$ is integrable at every evaluation point.
+\end{lemma}
+
+\end{document}

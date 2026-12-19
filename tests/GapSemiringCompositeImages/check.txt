@@ -1,0 +1,6 @@
+tests/GapSemiringCompositeImages/article.tex:8:58: info: claim 0: \operatorname{SemiRingCatMarkedCompositeDirect}=\operatorname{SemiRingCatMarkedCompositeSequential}
+tests/GapSemiringCompositeImages/article.tex:12:70: info: claim 1: \operatorname{CommSemiRingCatMarkedCompositeDirect}=\operatorname{CommSemiRingCatMarkedCompositeSequential}
+tests/GapSemiringCompositeImages/article.tex:16:62: info: claim 2: \operatorname{BoolRingMarkedCompositeDirect}=\operatorname{BoolRingMarkedCompositeSequential}
+tests/GapSemiringCompositeImages/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

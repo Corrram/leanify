@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 273, batch JB273)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Extracting vectors and including points}
+
+\begin{lemma}\label{head}
+Let $K$ be a field and let $z$ be an independent tuple test over $K$. Then $z$ is unchanged at the extracted head.
+\end{lemma}
+
+\begin{lemma}\label{inclusion}
+Let $K$ be a field and let $z$ be an affine inclusion test over $K$. Then $z$ is fixed by affine inclusion.
+\end{lemma}
+
+\end{document}

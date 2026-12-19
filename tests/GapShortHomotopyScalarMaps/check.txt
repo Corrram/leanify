@@ -1,0 +1,5 @@
+tests/GapShortHomotopyScalarMaps/article.tex:8:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{ShortHomotopyScalarFirst}=\operatorname{ShortHomotopyComponentFirst}
+tests/GapShortHomotopyScalarMaps/article.tex:12:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{ShortHomotopyScalarSecond}=\operatorname{ShortHomotopyComponentSecond}
+tests/GapShortHomotopyScalarMaps/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

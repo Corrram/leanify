@@ -1,0 +1,4 @@
+tests/GapProjectiveExtendedAugmentation/article.tex:10:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \forall y\in X,\ \forall z\in \operatorname{JFHProjectiveResolutionOf}(X)\text{ with }\operatorname{HProjectiveResolutionAt}(y)(z),\ \operatorname{ProExQzQuasiIso}(z)
+tests/GapProjectiveExtendedAugmentation/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

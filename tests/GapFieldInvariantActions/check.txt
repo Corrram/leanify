@@ -1,0 +1,5 @@
+tests/GapFieldInvariantActions/article.tex:8:111: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\Rightarrow \forall z\in \operatorname{ActionSubfieldPair}(X)(Y)\text{ with }\operatorname{ActionSubfieldInvariant}(z),\ \operatorname{ActionSubfieldCore}(z)=\operatorname{ActionSubfieldSet}(z)
+tests/GapFieldInvariantActions/article.tex:12:120: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionAutomorphismSubgroup}(X)(Y)\text{ with }\operatorname{KrullFullSubgroup}(z),\ \operatorname{KrullBasicSubgroup}(z)
+tests/GapFieldInvariantActions/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

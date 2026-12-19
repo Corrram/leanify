@@ -1,0 +1,6 @@
+tests/GapAffineIdealAdjunctions/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBSchemeRestrictionSection},\ \operatorname{JBSchemeRestrictionSectionProperty}(x)
+tests/GapAffineIdealAdjunctions/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBGraphCycleIdentity},\ \operatorname{JBGraphCycleIdentityProperty}(x)
+tests/GapAffineIdealAdjunctions/article.tex:16:45: info: claim 2: \forall x\in \operatorname{JBSchemeIdealOrder},\ \operatorname{JBSchemeIdealOrderProperty}(x)
+tests/GapAffineIdealAdjunctions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

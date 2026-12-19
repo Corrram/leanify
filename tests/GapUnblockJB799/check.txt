@@ -1,0 +1,9 @@
+tests/GapUnblockJB799/article.tex:15:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBTestCompactOf}(X),\ \operatorname{testCompactFirst}(y)
+tests/GapUnblockJB799/article.tex:19:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBTestCompactOf}(X),\ \operatorname{testCompactHigher}(y)
+tests/GapUnblockJB799/article.tex:23:79: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBTestCompactOf}(X),\ \operatorname{testCompactStructure}(y)
+tests/GapUnblockJB799/article.tex:27:79: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBTestCompactOf}(X),\ \operatorname{testCompactPost}(y)
+tests/GapUnblockJB799/article.tex:31:79: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBTestCompactOf}(X),\ \operatorname{testCompactBilin}(y)
+tests/GapUnblockJB799/article.tex:35:79: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{testCompactIntegral}=\operatorname{testCompactLinear}
+tests/GapUnblockJB799/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

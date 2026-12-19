@@ -1,0 +1,5 @@
+tests/GapCotangentExactness/article.tex:8:165: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \forall s\in \operatorname{ExtensionCotangentTensor}(X)(Y)\text{ with }\operatorname{ExtensionCotangentTensorOf}(z)(s),\ \operatorname{TensorOfCotangentClass}(\operatorname{ClassOfCotangentTensor}(s))=s
+tests/GapCotangentExactness/article.tex:12:181: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \forall s\in \operatorname{ExtensionCotangentData}(X)(Y)\text{ with }\operatorname{ExtensionCotangentOf}(z)(s),\ \operatorname{DifferentialProjectionZero}(\operatorname{DifferentialProjection}(\operatorname{CotangentDifferential}(s)))
+tests/GapCotangentExactness/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

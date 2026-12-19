@@ -1,0 +1,5 @@
+tests/GapUnblockJB498/article.tex:15:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCStarAlgebra}(X)\Rightarrow \operatorname{posPointEval}=\operatorname{posPointDiff}
+tests/GapUnblockJB498/article.tex:19:93: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBPosPointedOf}(X),\ \operatorname{posPointCont}(y)
+tests/GapUnblockJB498/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

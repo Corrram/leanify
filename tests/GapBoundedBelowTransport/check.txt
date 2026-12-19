@@ -1,0 +1,4 @@
+tests/GapBoundedBelowTransport/article.tex:8:96: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{BoundedBelowHomotopyPlus}=\operatorname{BoundedBelowHomotopyFull}
+tests/GapBoundedBelowTransport/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

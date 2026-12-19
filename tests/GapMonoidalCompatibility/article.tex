@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Compatibility of adjunctions with tensor products}
+
+\begin{lemma}\label{induced}
+Let $C$ be a monoidal category and let $S$ be a forward monoidal equivalence in $C$.
+Then the induced monoidal structure pair of $S$ is monoidally compatible.
+\end{lemma}
+
+\begin{lemma}\label{compatibility}
+Let $C$ be a monoidal category and let $S$ be a structured equivalence in $C$.
+If $S$ is monoidally compatible, then $S$ is compatible with the monoidal structures.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $C$ be a monoidal category and let $S$ be an oplax adjunction in $C$.
+Then the induced lax structure of $S$ is compatible with the adjunction.
+\end{lemma}
+
+\end{document}

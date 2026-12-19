@@ -1,0 +1,5 @@
+tests/GapUnblockJB1572/article.tex:15:94: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{sMulSheetChartSource}=\operatorname{sMulSheetChartSaturation}
+tests/GapUnblockJB1572/article.tex:19:94: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSMulSheetChartOf}(X),\ \operatorname{sMulSheetChartOpen}(y)
+tests/GapUnblockJB1572/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

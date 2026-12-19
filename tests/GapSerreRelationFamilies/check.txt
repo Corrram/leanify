@@ -1,0 +1,9 @@
+tests/GapSerreRelationFamilies/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBSerreHH},\ \operatorname{JBSerreHHProperty}(x)
+tests/GapSerreRelationFamilies/article.tex:12:49: info: claim 1: \forall x\in \operatorname{JBSerreEF},\ \operatorname{JBSerreEFProperty}(x)
+tests/GapSerreRelationFamilies/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBSerreHE},\ \operatorname{JBSerreHEProperty}(x)
+tests/GapSerreRelationFamilies/article.tex:20:46: info: claim 3: \forall x\in \operatorname{JBSerreHF},\ \operatorname{JBSerreHFProperty}(x)
+tests/GapSerreRelationFamilies/article.tex:24:45: info: claim 4: \forall x\in \operatorname{JBSerreadE},\ \operatorname{JBSerreadEProperty}(x)
+tests/GapSerreRelationFamilies/article.tex:28:45: info: claim 5: \forall x\in \operatorname{JBSerreadF},\ \operatorname{JBSerreadFProperty}(x)
+tests/GapSerreRelationFamilies/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

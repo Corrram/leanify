@@ -1,0 +1,5 @@
+tests/GapOneObjectActionEvaluation/article.tex:10:37: info: claim 0: \forall x\in \operatorname{JFOnAcEvQInputOf},\ \operatorname{OnAcEvQFunction}(x)
+tests/GapOneObjectActionEvaluation/article.tex:14:37: info: claim 1: \forall x\in \operatorname{JFOnAcEvQInputOf},\ \operatorname{OnAcEvQRecovered}(x)
+tests/GapOneObjectActionEvaluation/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

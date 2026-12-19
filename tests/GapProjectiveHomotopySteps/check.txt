@@ -1,0 +1,5 @@
+tests/GapProjectiveHomotopySteps/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{PrjHtSQInitialBoundary}=\operatorname{PrjHtSQInitialDifference}
+tests/GapProjectiveHomotopySteps/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{PrjHtSQStepBoundary}=\operatorname{PrjHtSQStepDifference}
+tests/GapProjectiveHomotopySteps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

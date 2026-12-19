@@ -1,0 +1,6 @@
+tests/GapBicomplexEvaluation/article.tex:8:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{BicomplexEvaluationBicomplex}=\operatorname{BicomplexEvaluationDirect}
+tests/GapBicomplexEvaluation/article.tex:12:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{BicomplexEvaluationRow}=\operatorname{BicomplexMappedRow}
+tests/GapBicomplexEvaluation/article.tex:16:84: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{BicomplexEvaluationColumn}=\operatorname{BicomplexMappedColumn}
+tests/GapBicomplexEvaluation/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

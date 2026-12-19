@@ -1,0 +1,7 @@
+tests/GapLinearActions/article.tex:8:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{PrimaryMapImage}=\operatorname{PrimaryAmbientImage}
+tests/GapLinearActions/article.tex:12:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{PrimaryMapDatum}(X),\ \operatorname{IdealMarkedPrimary}(\operatorname{PrimaryAmbientImage}(y))
+tests/GapLinearActions/article.tex:16:97: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{EpiTensorContraction}=\operatorname{EpiProduct}
+tests/GapLinearActions/article.tex:20:94: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{MonoidAlgebraActionImage}=\operatorname{MonoidAlgebraProductImage}
+tests/GapLinearActions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 202, batch JB202)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finitely supported sequences}
+
+\begin{lemma}\label{criterion}
+Let $E$ be a real normed space and let $p$ be a finite support recurrence datum on $E$. Then $p$ is tested componentwise for subspace membership.
+\end{lemma}
+
+\begin{lemma}\label{initial}
+Let $E$ be a real normed space and let $p$ be a finite support recurrence datum on $E$. Then the first recurrence component of $p$ equals the initial sequence entry of $p$.
+\end{lemma}
+
+\end{document}

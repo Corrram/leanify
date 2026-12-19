@@ -1,0 +1,5 @@
+tests/GapUnblockJB1669/article.tex:15:39: info: claim 0: \forall x\in \operatorname{JBChainAdjunctionsOf},\ \operatorname{chainAdjunctionsSingular}(x)
+tests/GapUnblockJB1669/article.tex:19:39: info: claim 1: \forall x\in \operatorname{JBChainAdjunctionsOf},\ \operatorname{chainAdjunctionsOther}(x)
+tests/GapUnblockJB1669/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

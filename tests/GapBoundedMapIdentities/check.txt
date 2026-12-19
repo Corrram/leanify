@@ -1,0 +1,8 @@
+tests/GapBoundedMapIdentities/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBRebundleTopHom},\ \operatorname{JBRebundleTopHomStable}(x)
+tests/GapBoundedMapIdentities/article.tex:12:47: info: claim 1: \forall x\in \operatorname{JBRebundleBotHom},\ \operatorname{JBRebundleBotHomStable}(x)
+tests/GapBoundedMapIdentities/article.tex:16:47: info: claim 2: \forall x\in \operatorname{JBRebundleBoundedOrderHom},\ \operatorname{JBRebundleBoundedOrderHomStable}(x)
+tests/GapBoundedMapIdentities/article.tex:20:54: info: claim 3: \forall x\in \operatorname{JBRebundlesInfHom},\ \operatorname{JBRebundlesInfHomStable}(x)
+tests/GapBoundedMapIdentities/article.tex:24:54: info: claim 4: \forall x\in \operatorname{JBRebundlesSupHom},\ \operatorname{JBRebundlesSupHomStable}(x)
+tests/GapBoundedMapIdentities/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

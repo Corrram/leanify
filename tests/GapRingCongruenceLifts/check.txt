@@ -1,0 +1,6 @@
+tests/GapRingCongruenceLifts/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBRingConLift},\ \operatorname{JBRingConLiftProperty}(x)
+tests/GapRingCongruenceLifts/article.tex:12:40: info: claim 1: \forall x\in \operatorname{JBRingConKerLift},\ \operatorname{JBRingConKerLiftProperty}(x)
+tests/GapRingCongruenceLifts/article.tex:16:43: info: claim 2: \forall x\in \operatorname{JBRingConMap},\ \operatorname{JBRingConMapProperty}(x)
+tests/GapRingCongruenceLifts/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

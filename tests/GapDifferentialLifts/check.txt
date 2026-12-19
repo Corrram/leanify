@@ -1,0 +1,6 @@
+tests/GapDifferentialLifts/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBDerTensor},\ \operatorname{JBDerTensorProperty}(x)
+tests/GapDifferentialLifts/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBQuotKer},\ \operatorname{JBQuotKerProperty}(x)
+tests/GapDifferentialLifts/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBCotangentLift},\ \operatorname{JBCotangentLiftProperty}(x)
+tests/GapDifferentialLifts/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

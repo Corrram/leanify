@@ -1,0 +1,5 @@
+tests/GapModuleDirectLimitInclusions/article.tex:8:149: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Preorder}(Y)\Rightarrow \forall z\in \operatorname{ModuleDiagram}(X)(Y),\ \forall s\in \operatorname{ModuleStageVector}(X)(Y)\text{ with }\operatorname{ModuleStageVectorOf}(z)(s),\ \operatorname{ModuleStageLeg}(s)=\operatorname{ModuleStageImage}(s)
+tests/GapModuleDirectLimitInclusions/article.tex:12:149: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Preorder}(Y)\Rightarrow \forall z\in \operatorname{ModuleDiagram}(X)(Y),\ \forall s\in \operatorname{ModuleStageVector}(X)(Y)\text{ with }\operatorname{ModuleStageVectorOf}(z)(s),\ \operatorname{ModuleStageDesc}(s)=\operatorname{ModuleStageImage}(s)
+tests/GapModuleDirectLimitInclusions/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

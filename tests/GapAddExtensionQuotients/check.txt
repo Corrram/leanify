@@ -1,0 +1,5 @@
+tests/GapAddExtensionQuotients/article.tex:8:150: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \forall z\in \operatorname{AddGroupSequenceData}(Y)(X),\ \forall s\in \operatorname{AddGroupMiddleData}(Y)(X)\text{ with }\operatorname{AddGroupMiddleOf}(z)(s),\ \operatorname{AddSequenceQuotKer}(s)=\operatorname{AddSequenceQuotRange}(s)
+tests/GapAddExtensionQuotients/article.tex:12:122: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddGroup}(Y)\Rightarrow \forall z\in \operatorname{AddGroupSequenceData}(Y)(X),\ \forall s\in \operatorname{AddGroupSplittingData}(Y)(X)\text{ with }\operatorname{AddGroupSplittingOf}(z)(s),\ \operatorname{AddSequenceQuotOrbit}(s)(s)
+tests/GapAddExtensionQuotients/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,6 @@
+tests/GapAlgebraElementActions/article.tex:8:138: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{PointedAlgebraAction}(X),\ \forall z\in \operatorname{ActionOperand}(X)\text{ with }\operatorname{ActionOperandBaseOf}(y)(z),\ \operatorname{AlgebraActionValue}(z)=\operatorname{LinearActionValue}(z)
+tests/GapAlgebraElementActions/article.tex:12:143: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{PointedAlgebraAction}(X),\ \forall z\in \operatorname{ActionAuto}(X)\text{ with }\operatorname{ActionAutoBaseOf}(y)(z),\ \operatorname{BackwardActionConjugate}(\operatorname{ForwardActionConjugate}(z))=z
+tests/GapAlgebraElementActions/article.tex:16:137: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{PointedAlgebraAction}(X),\ \forall z\in \operatorname{ActionRingPart}(X)\text{ with }\operatorname{ActionRingPartBaseOf}(y)(z),\ \operatorname{ActionInvariantSubring}(z)\Rightarrow \operatorname{ActionStableSubring}(z)
+tests/GapAlgebraElementActions/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

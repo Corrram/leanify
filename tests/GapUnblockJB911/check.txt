@@ -1,0 +1,9 @@
+tests/GapUnblockJB911/article.tex:15:40: info: claim 0: \forall x\in \operatorname{JBCoreTransitionOf},\ \operatorname{coreTransitionTransition}(x)
+tests/GapUnblockJB911/article.tex:19:40: info: claim 1: \forall x\in \operatorname{JBCoreTransitionOf},\ \operatorname{coreTransitionChange}(x)
+tests/GapUnblockJB911/article.tex:23:40: info: claim 2: \forall x\in \operatorname{JBCoreTransitionOf},\ \operatorname{coreTransitionPreferred}(x)
+tests/GapUnblockJB911/article.tex:27:40: info: claim 3: \forall x\in \operatorname{JBCoreTransitionOf},\ \operatorname{coreTransitionMembership}(x)
+tests/GapUnblockJB911/article.tex:31:40: info: claim 4: \forall x\in \operatorname{JBCoreTransitionOf},\ \operatorname{coreTransitionAtlas}(x)
+tests/GapUnblockJB911/article.tex:35:40: info: claim 5: \forall x\in \operatorname{JBCoreTransitionOf},\ \operatorname{coreTransitionRegistration}(x)
+tests/GapUnblockJB911/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

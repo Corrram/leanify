@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 642, batch JB642)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coordinates from reference distances}
+
+\begin{lemma}\label{point}
+Let $E$ be a metric space and let $z$ be a compact distance sample on $E$. Then the normalized distance coordinate of $z$ equals the difference from the initial distance of $z$.
+\end{lemma}
+
+\begin{lemma}\label{bound}
+Let $E$ be a metric space and let $z$ be a compact distance sample on $E$. Then $z$ is compatible with contraction of reference distances.
+\end{lemma}
+
+\end{document}

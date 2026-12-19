@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 110, batch JB110)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Left tensor products of exact pairs}
+
+\begin{lemma}\label{exact}
+Let $R$ be a commutative ring and let $p$ be a right exact tensor datum over $R$. Then $p$ is exact after tensoring on the left.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $R$ be a commutative ring and let $p$ be a right exact tensor datum over $R$. Then the inverse module map of the left quotient isomorphism of $p$ equals the left quotient inverse of $p$.
+\end{lemma}
+
+\begin{lemma}\label{section}
+Let $R$ be a commutative ring and let $p$ be a sectioned right exact tensor datum over $R$. Then the inverse module map of the left section isomorphism of $p$ equals the left section inverse of $p$.
+\end{lemma}
+
+\begin{lemma}\label{forward}
+Let $R$ be a commutative ring and let $p$ be a sectioned right exact tensor datum over $R$. Then the forward module map of the left section isomorphism of $p$ equals the forward module map of the left quotient isomorphism of the underlying exact datum of $p$.
+\end{lemma}
+
+\end{document}

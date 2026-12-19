@@ -238,8 +238,49 @@ def runMeta {α : Type} (env : Environment) (x : MetaM α) : IO α := do
   let (a, _) ← (x.run' {} {}).toIO ctx { env }
   return a
 
+/-- Names Lean registers as rules for its unifier. These look like predicates
+in the inventory. Read the module entries directly since the inventory imports
+without initializing the extensions. -/
+def registeredUnificationHints (env : Environment) : NameSet := Id.run do
+  let mut names : NameSet := {}
+  for i in [:env.header.moduleNames.size] do
+    for e in Lean.Meta.unificationHintExtension.ext.getModuleEntries env i do
+      match e with
+      | .global a | .scoped _ a => names := names.insert a.val
+  return names
+
+/-- Constructor declarations are distinct from their inductive types. List
+public data constructors separately so the original ledger keeps its scope.
+A constructor of a proposition is a proof, not a way of building data. -/
+def dataConstructorParent? (env : Environment) (ci : ConstantInfo) : Option Name := do
+  let .ctorInfo c := ci | none
+  let some (.inductInfo parent) := env.find? c.induct | none
+  if parent.type.getForallBody == .sort .zero then none else some c.induct
+
+unsafe def constructorsMode (out : System.FilePath) : IO UInt32 := do
+  let env ← importEnv #[`Mathlib] .server
+  let mut uses : Std.HashMap Name Nat := {}
+  let mut ctors : Array (Name × Name × Name × String) := #[]
+  for (n, ci) in env.constants.map₁.toList do
+    let some m := moduleOf env n | continue
+    if !isMathlibModule m || isGenerated env n then continue
+    for c in ci.type.getUsedConstants do
+      if c != n then uses := uses.insert c (uses.getD c 0 + 1)
+    let some parent := dataConstructorParent? env ci | continue
+    if isGenerated env parent || Linter.isDeprecated env n || Linter.isDeprecated env parent then
+      continue
+    ctors := ctors.push (n, parent, m, implementationKind env ci)
+  let h ← IO.FS.Handle.mk out .write
+  for (n, parent, m, kind) in ctors do
+    h.putStrLn (Json.mkObj [("name", toJson n.toString), ("parent", toJson parent.toString),
+      ("module", toJson m.toString), ("uses", toJson (uses.getD n 0)),
+      ("implementationKind", toJson kind)]).compress
+  IO.eprintln s!"{ctors.size} public data constructors"
+  return 0
+
 unsafe def mathlibMode (out : System.FilePath) : IO UInt32 := do
   let env ← importEnv #[`Mathlib] .server
+  let hints := registeredUnificationHints env
   let classes := classNames env
   -- how many statements and definitions of Mathlib mention each declaration
   let mut uses : Std.HashMap Name Nat := {}
@@ -269,7 +310,7 @@ unsafe def mathlibMode (out : System.FilePath) : IO UInt32 := do
     let shape ← try runMeta env (analyze ci)
       catch e => pure (Json.mkObj [("error", toJson (toString e))])
     let row := Json.mkObj [("name", toJson n.toString), ("module", toJson m.toString),
-      ("implementationKind", toJson (implementationKind env ci)),
+      ("implementationKind", toJson (if hints.contains n then "metaprogram" else implementationKind env ci)),
       ("inductiveHelper", toJson (inductiveHelper env n)),
       ("kind", toJson (kindOf env classes ci)), ("uses", toJson (uses.getD n 0)),
       ("projOf", toJson (proj.map fun p => if p.fromClass then "class" else "structure")),
@@ -288,9 +329,9 @@ def identifiers (src : String) : Array (String × String) := Id.run do
       continue
     let mut cur := ""
     for c in (line ++ " ").toList do
-      if c.isAlphanum || c == '_' || c == '.' || c == '\'' then cur := cur.push c
+      if Lean.isIdRest c || c == '.' then cur := cur.push c
       else
-        if cur.length > 0 && (cur.front).isAlpha then out := out.push (field, cur)
+        if cur.length > 0 && Lean.isIdFirst cur.front then out := out.push (field, cur)
         cur := ""
   return out
 
@@ -400,8 +441,9 @@ end MathlibGap
 
 unsafe def main (args : List String) : IO UInt32 := do
   match args with
+  | ["constructors", out] => MathlibGap.constructorsMode out
   | ["mathlib", out] => MathlibGap.mathlibMode out
   | ["leanify", check, out] => MathlibGap.leanifyMode check out
   | _ =>
-    IO.eprintln "usage: mathlibgap mathlib OUT.jsonl | mathlibgap leanify tests/ModelsCheck/Check.lean OUT.jsonl"
+    IO.eprintln "usage: mathlibgap mathlib OUT.jsonl | mathlibgap constructors OUT.jsonl | mathlibgap leanify tests/ModelsCheck/Check.lean OUT.jsonl"
     return 2

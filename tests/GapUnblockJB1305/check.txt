@@ -1,0 +1,6 @@
+tests/GapUnblockJB1305/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBDualProductsOf}(X),\ \operatorname{dualProductsDiff}(y)
+tests/GapUnblockJB1305/article.tex:19:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBDualProductsOf}(X),\ \operatorname{dualProductsSubtract}(y)
+tests/GapUnblockJB1305/article.tex:23:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBDualProductsOf}(X),\ \operatorname{dualProductsProduct}(y)
+tests/GapUnblockJB1305/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,6 @@
+tests/GapSnakeDiagramComposition/article.tex:8:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{SnakeDiagramFirstComposite}=\operatorname{SnakeDiagramFirstFactors}
+tests/GapSnakeDiagramComposition/article.tex:12:74: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{SnakeDiagramLastComposite}=\operatorname{SnakeDiagramLastFactors}
+tests/GapSnakeDiagramComposition/article.tex:16:68: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{SnakeDiagramIdentity}=\operatorname{SnakeDiagramSourceIdentity}
+tests/GapSnakeDiagramComposition/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

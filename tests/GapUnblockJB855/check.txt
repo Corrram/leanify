@@ -1,0 +1,8 @@
+tests/GapUnblockJB855/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBCliffordTrialOf}(X),\ \operatorname{cliffordTrialQuaternion}(y)
+tests/GapUnblockJB855/article.tex:19:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBCliffordTrialOf}(X),\ \operatorname{cliffordTrialPlane}(y)
+tests/GapUnblockJB855/article.tex:23:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBCliffordTrialOf}(X),\ \operatorname{cliffordTrialFirst}(y)
+tests/GapUnblockJB855/article.tex:27:85: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBCliffordTrialOf}(X),\ \operatorname{cliffordTrialSecond}(y)
+tests/GapUnblockJB855/article.tex:31:85: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBCliffordTrialOf}(X),\ \operatorname{cliffordTrialThird}(y)
+tests/GapUnblockJB855/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

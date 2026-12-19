@@ -1,0 +1,9 @@
+tests/GapUnblockJB875/article.tex:15:54: info: claim 0: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareSecond}(x)
+tests/GapUnblockJB875/article.tex:19:54: info: claim 1: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareSecondUnit}(x)
+tests/GapUnblockJB875/article.tex:23:54: info: claim 2: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareSecondCounit}(x)
+tests/GapUnblockJB875/article.tex:27:54: info: claim 3: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareInverse}(x)
+tests/GapUnblockJB875/article.tex:31:54: info: claim 4: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareFinalUnit}(x)
+tests/GapUnblockJB875/article.tex:35:54: info: claim 5: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareFinalCounit}(x)
+tests/GapUnblockJB875/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

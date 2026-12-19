@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Derived functors as Kan extensions}
+
+\begin{lemma}\label{right}
+Let $C$, $D$ and $H$ be categories. Let $F\colon C\to H$ and $L\colon C\to D$ be functors. Let $W$ be a class of morphisms of $C$.
+Let $E$ be a left extension of $F$ relative to $L$. If $E$ is exhibiting a right derived functor for $W$, then $E$ is a left Kan extension.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $C$, $D$ and $H$ be categories. Let $F\colon C\to H$ and $L\colon C\to D$ be functors. Let $W$ be a class of morphisms of $C$.
+Let $E$ be a right extension of $F$ relative to $L$. If $E$ is exhibiting a left derived functor for $W$, then $E$ is a right Kan extension.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,7 @@
+tests/GapUnblockJB854/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{cliffordTrialImage}=\operatorname{cliffordTrialScalar}
+tests/GapUnblockJB854/article.tex:19:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBCliffordTrialOf}(X),\ \operatorname{cliffordTrialComplex}(y)
+tests/GapUnblockJB854/article.tex:23:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBCliffordTrialOf}(X),\ \operatorname{cliffordTrialRing}(y)
+tests/GapUnblockJB854/article.tex:27:85: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBCliffordTrialOf}(X),\ \operatorname{cliffordTrialDual}(y)
+tests/GapUnblockJB854/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

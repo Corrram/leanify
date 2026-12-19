@@ -1,0 +1,5 @@
+tests/GapMonoidProductMaps/article.tex:8:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \forall y\in \operatorname{MultiplicativePiHom}(X),\ \operatorname{MultiplicativeAssembledMap}(\operatorname{MultiplicativeComponentMaps}(y))=y
+tests/GapMonoidProductMaps/article.tex:12:113: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall y\in \operatorname{AdditivePiHom}(X),\ \operatorname{AdditiveAssembledMap}(\operatorname{AdditiveComponentMaps}(y))=y
+tests/GapMonoidProductMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

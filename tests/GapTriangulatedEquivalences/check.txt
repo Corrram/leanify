@@ -1,0 +1,5 @@
+tests/GapTriangulatedEquivalences/article.tex:11:40: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \forall y\in \operatorname{JFTrEqQDiagramOf}(X)\text{ with }\operatorname{TrEqQForward}(y),\ \operatorname{TrEqQTriangulated}(y)
+tests/GapTriangulatedEquivalences/article.tex:16:40: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \forall y\in \operatorname{JFTrEqQDiagramOf}(X)\text{ with }\operatorname{TrEqQInverse}(y),\ \operatorname{TrEqQTriangulated}(y)
+tests/GapTriangulatedEquivalences/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapUnblockJB546/article.tex:15:28: info: claim 0: \operatorname{posetComplex}=\operatorname{posetCategorical}
+tests/GapUnblockJB546/article.tex:19:28: info: claim 1: \forall x\in \operatorname{JBPosetNerveOf},\ \operatorname{posetVertex}(x)
+tests/GapUnblockJB546/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

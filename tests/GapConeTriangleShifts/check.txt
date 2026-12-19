@@ -1,0 +1,7 @@
+tests/GapConeTriangleShifts/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBConeShift0},\ \operatorname{JBConeShift0Property}(x)
+tests/GapConeTriangleShifts/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBConeShift1},\ \operatorname{JBConeShift1Property}(x)
+tests/GapConeTriangleShifts/article.tex:16:50: info: claim 2: \forall x\in \operatorname{JBConeShift2},\ \operatorname{JBConeShift2Property}(x)
+tests/GapConeTriangleShifts/article.tex:20:53: info: claim 3: \forall x\in \operatorname{JBConeShift3},\ \operatorname{JBConeShift3Property}(x)
+tests/GapConeTriangleShifts/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,5 @@
+tests/GapJoinInterchangeSquares/article.tex:10:39: info: claim 0: \forall x\in \operatorname{JFJnWhIxQInputOf},\ \operatorname{JnWhIxQCommute}(x)
+tests/GapJoinInterchangeSquares/article.tex:14:39: info: claim 1: \forall x\in \operatorname{JFJnWhIxQInputOf},\ \operatorname{JnWhIxQReverse}(x)
+tests/GapJoinInterchangeSquares/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

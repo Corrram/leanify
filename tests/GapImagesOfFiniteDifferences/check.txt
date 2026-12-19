@@ -1,0 +1,4 @@
+tests/GapImagesOfFiniteDifferences/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JQFiniteDifferencesInput},\ \operatorname{JQFiniteDifferencesLaw0}(x)
+tests/GapImagesOfFiniteDifferences/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

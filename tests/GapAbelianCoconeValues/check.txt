@@ -1,0 +1,6 @@
+tests/GapAbelianCoconeValues/article.tex:8:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{AbelianCoconeQuotient}=\operatorname{AbelianCoconeImage}
+tests/GapAbelianCoconeValues/article.tex:12:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{AbelianCoconeRebuilt}=\operatorname{AbelianCoconeImage}
+tests/GapAbelianCoconeValues/article.tex:16:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{AbelianCoconeUniversal}=\operatorname{AbelianCoconeImage}
+tests/GapAbelianCoconeValues/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

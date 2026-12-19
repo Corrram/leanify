@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 331, batch JB331)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{From finite sequences to tuples}
+
+\begin{lemma}\label{finite}
+Let $E$ be a real normed space and let $z$ be a discrete power sample on $E$. Then the finite sequence coordinate of $z$ equals the additive sequence coordinate of $z$.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $E$ be a real normed space and let $z$ be a discrete power sample on $E$. Then $z$ is compatible with finite sequence isometry.
+\end{lemma}
+
+\begin{lemma}\label{norm}
+Let $E$ be a real normed space and let $z$ be a discrete power sample on $E$. Then $z$ is unchanged in norm on passing to the finite power.
+\end{lemma}
+
+\end{document}

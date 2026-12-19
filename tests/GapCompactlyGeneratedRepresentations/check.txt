@@ -1,0 +1,6 @@
+tests/GapCompactlyGeneratedRepresentations/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JBCompactlyGeneratedCounitPoint},\ \operatorname{JBCompactlyGeneratedCounitPointProperty}(x)
+tests/GapCompactlyGeneratedRepresentations/article.tex:12:56: info: claim 1: \forall x\in \operatorname{JBCompactlyGeneratedCondMap},\ \operatorname{JBCompactlyGeneratedCondMapProperty}(x)
+tests/GapCompactlyGeneratedRepresentations/article.tex:16:58: info: claim 2: \forall x\in \operatorname{JBCompactlyGeneratedCounit},\ \operatorname{JBCompactlyGeneratedCounitProperty}(x)
+tests/GapCompactlyGeneratedRepresentations/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

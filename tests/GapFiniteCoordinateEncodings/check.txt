@@ -1,0 +1,7 @@
+tests/GapFiniteCoordinateEncodings/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JBFinTwoCoordSource},\ \operatorname{JBFinTwoCoordBackward}(\operatorname{JBFinTwoCoordForward}(x))=x
+tests/GapFiniteCoordinateEncodings/article.tex:12:35: info: claim 1: \forall x\in \operatorname{JBBitVectorResidueSource},\ \operatorname{JBBitVectorResidueBackward}(\operatorname{JBBitVectorResidueForward}(x))=x
+tests/GapFiniteCoordinateEncodings/article.tex:16:33: info: claim 2: \forall x\in \operatorname{JBVectorFiniteTupleSource},\ \operatorname{JBVectorFiniteTupleBackward}(\operatorname{JBVectorFiniteTupleForward}(x))=x
+tests/GapFiniteCoordinateEncodings/article.tex:20:43: info: claim 3: \forall x\in \operatorname{JBResidueAutoSource},\ \operatorname{JBResidueAutoBackward}(\operatorname{JBResidueAutoForward}(x))=x
+tests/GapFiniteCoordinateEncodings/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

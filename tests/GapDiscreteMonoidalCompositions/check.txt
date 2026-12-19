@@ -1,0 +1,5 @@
+tests/GapDiscreteMonoidalCompositions/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBDiscreteComposition},\ \operatorname{JBDiscreteCompositionProperty}(x)
+tests/GapDiscreteMonoidalCompositions/article.tex:12:55: info: claim 1: \forall x\in \operatorname{JBDiscreteAddComposition},\ \operatorname{JBDiscreteAddCompositionProperty}(x)
+tests/GapDiscreteMonoidalCompositions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

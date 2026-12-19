@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{reversal}
+Let $X$ be a set and let $w$ be a word in the free monoid on $X$. Then the multiplicative word reversal of the multiplicative word reversal of $w$ equals $w$.
+\end{lemma}
+
+\begin{lemma}\label{letters}
+Let $X$ be a set and let $w$ be a word in the free monoid on $X$. Then the multiplicative word alphabet of $w$ equals the multiplicative letter support of $w$.
+\end{lemma}
+
+\begin{lemma}\label{subset}
+Let $X$ be a set and let $w$ be a word in the free monoid on $X$. Let $S$ be a subset of $X$. Then the multiplicative subset count of $S$ in $w$ equals the multiplicative direct subset count of $S$ in $w$.
+\end{lemma}
+
+\begin{lemma}\label{count}
+Let $X$ be a set and let $w$ be a word in the free monoid on $X$. Let $s$ be an element of $X$. Then the multiplicative letter count of $s$ in $w$ equals the multiplicative letter count of $s$ in the multiplicative word reversal of the multiplicative word reversal of $w$.
+\end{lemma}
+
+\end{document}

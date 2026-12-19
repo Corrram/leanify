@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 268, batch JB268)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Extending independent families}
+
+\begin{lemma}\label{left}
+Let $K$ be a field and let $z$ be a quotient basis test over $K$. Then $z$ is unchanged on the subspace indices.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $K$ be a field and let $z$ be a quotient basis test over $K$. Then $z$ is lifting the quotient basis.
+\end{lemma}
+
+\begin{lemma}\label{independent}
+Let $K$ be a field and let $z$ be an independent extension test over $K$. Then $z$ is independent after extension to a basis.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Two dualities for internal monoids}
+
+\begin{lemma}\label{tensor}
+Let $C$ be a monoidal category and let $A$ be an internal monoid in $C$.
+Then the restored internal monoid of the tensor reversal of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $C$ be a monoidal category and let $A$ be a tensor reversed monoid in $C$.
+Then the tensor reversal of the restored internal monoid of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{coalgebra}
+Let $C$ be a monoidal category and let $A$ be an internal comonoid in $C$.
+Then the dual comonoid of the dual monoid of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $C$ be a monoidal category and let $A$ be an opposite category monoid in $C$.
+Then the dual monoid of the dual comonoid of $A$ equals $A$.
+\end{lemma}
+
+\end{document}

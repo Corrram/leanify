@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 247, batch JB247)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bijections between bases}
+
+\begin{lemma}\label{forward}
+Let $K$ be a field and let $z$ be a basis matching over $K$. Then $z$ is preserved on the first basis by linear extension.
+\end{lemma}
+
+\begin{lemma}\label{backward}
+Let $K$ be a field and let $z$ be a basis matching over $K$. Then $z$ is preserved on the second basis by inverse extension.
+\end{lemma}
+
+\begin{lemma}\label{index}
+Let $K$ be a field and let $z$ be a basis matching over $K$. Then the returned basis coefficient of $z$ equals the original basis coefficient of $z$.
+\end{lemma}
+
+\end{document}

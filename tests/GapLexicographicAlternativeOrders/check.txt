@@ -1,0 +1,7 @@
+tests/GapLexicographicAlternativeOrders/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBOrderedLexAssoc},\ \operatorname{JBOrderedLexAssocProperty}(x)
+tests/GapLexicographicAlternativeOrders/article.tex:12:57: info: claim 1: \forall x\in \operatorname{JBOrderedLexDual},\ \operatorname{JBOrderedLexDualProperty}(x)
+tests/GapLexicographicAlternativeOrders/article.tex:16:52: info: claim 2: \forall x\in \operatorname{JBOrderedLexLeft},\ \operatorname{JBOrderedLexLeftProperty}(x)
+tests/GapLexicographicAlternativeOrders/article.tex:20:53: info: claim 3: \forall x\in \operatorname{JBOrderedLexRight},\ \operatorname{JBOrderedLexRightProperty}(x)
+tests/GapLexicographicAlternativeOrders/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

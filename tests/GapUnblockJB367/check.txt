@@ -1,0 +1,6 @@
+tests/GapUnblockJB367/article.tex:15:46: info: claim 0: \operatorname{innerTensorNorm}=\operatorname{innerProductNorm}
+tests/GapUnblockJB367/article.tex:19:48: info: claim 1: \forall x\in \operatorname{JBInnerOperatorPairOf},\ \operatorname{innerNormBound}(x)
+tests/GapUnblockJB367/article.tex:23:52: info: claim 2: \forall x\in \operatorname{JBInnerBasisPairOf},\ \operatorname{innerBasisTensorIndependent}(x)
+tests/GapUnblockJB367/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

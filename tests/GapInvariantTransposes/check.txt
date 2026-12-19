@@ -1,0 +1,5 @@
+tests/GapInvariantTransposes/article.tex:8:42: info: claim 0: \forall x\in \operatorname{InvariantsHomSource},\ \operatorname{InvariantsHomBackward}(\operatorname{InvariantsHomForward}(x))=x
+tests/GapInvariantTransposes/article.tex:12:42: info: claim 1: \forall x\in \operatorname{CoinvariantsHomSource},\ \operatorname{CoinvariantsHomBackward}(\operatorname{CoinvariantsHomForward}(x))=x
+tests/GapInvariantTransposes/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

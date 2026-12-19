@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 300, batch JB300)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Values at points and endpoints}
+
+\begin{lemma}\label{stalk}
+Let $z$ be a smooth germ sample. Then the stalk evaluation of $z$ equals the marked section value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{cell}
+Let $X$ be a topological space and let $z$ be a cell incidence sample in $X$. Then $z$ is subject to the endpoint criterion.
+\end{lemma}
+
+\end{document}

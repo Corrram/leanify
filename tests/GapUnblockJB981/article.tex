@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 403, batch JB403)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Preferred coordinates and the zero section}
+
+\begin{lemma}\label{center}
+Let $E$ be a real normed space and let $z$ be a vector bundle transition sample on $E$. Then $z$ is normalized in the preferred trivialization.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $E$ be a real normed space and let $z$ be a vector bundle transition sample on $E$. Then $z$ is normalized on the zero section.
+\end{lemma}
+
+\begin{lemma}\label{section}
+Let $E$ be a real normed space and let $z$ be a vector bundle transition sample on $E$. Then $z$ is continuous along the zero section.
+\end{lemma}
+
+\begin{lemma}\label{trivial}
+Let $E$ be a real normed space and let $z$ be a vector bundle transition sample on $E$. Then $z$ is unchanged under trivial coordinate change.
+\end{lemma}
+
+\end{document}

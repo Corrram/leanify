@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Universal properties of lifts}
+
+\begin{lemma}\label{Cartesianstrong}
+Let $C$ be a category and let $S$ be a lift candidate in $C$.
+If $S$ is strongly cartesian over the base arrow, then $S$ is cartesian over the base arrow.
+\end{lemma}
+
+\begin{lemma}\label{Cartesianbase}
+Let $C$ be a category and let $S$ be a lift candidate in $C$.
+If $S$ is cartesian over the base arrow, then $S$ is lying over the base arrow.
+\end{lemma}
+
+\begin{lemma}\label{Cocartesianstrong}
+Let $C$ be a category and let $S$ be a lift candidate in $C$.
+If $S$ is strongly cocartesian over the base arrow, then $S$ is cocartesian over the base arrow.
+\end{lemma}
+
+\begin{lemma}\label{Cocartesianbase}
+Let $C$ be a category and let $S$ be a lift candidate in $C$.
+If $S$ is cocartesian over the base arrow, then $S$ is lying over the base arrow.
+\end{lemma}
+
+\begin{lemma}\label{Cartesianfac}
+Let $C$ be a category and let $S$ be a cartesian lift comparison in $C$.
+Then the cartesian factorization of $S$ equals the competing lift to the common target of $S$.
+\end{lemma}
+
+\begin{lemma}\label{Cocartesianfac}
+Let $C$ be a category and let $S$ be a cocartesian lift comparison in $C$.
+Then the cocartesian factorization of $S$ equals the competing lift from the common source of $S$.
+\end{lemma}
+
+\end{document}

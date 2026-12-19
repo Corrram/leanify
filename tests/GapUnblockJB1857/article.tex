@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 839, batch JB839)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The cut after a point}
+
+\begin{lemma}\label{right}
+Let $E$ be a linearly ordered set and let $z$ be a marked order cut on $E$. Then the reconstruction from the upper cut of $z$ equals the reconstruction from the right relation cut of $z$.
+\end{lemma}
+
+\begin{lemma}\label{rightrecover}
+Let $E$ be a linearly ordered set and let $z$ be a marked order cut on $E$. Then $z$ is reversible at the right relation cut.
+\end{lemma}
+
+\begin{lemma}\label{rightorder}
+Let $E$ be a linearly ordered set and let $z$ be a marked order cut on $E$. Then $z$ is order preserving across the upper cut.
+\end{lemma}
+
+\end{document}

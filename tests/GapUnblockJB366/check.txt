@@ -1,0 +1,6 @@
+tests/GapUnblockJB366/article.tex:15:49: info: claim 0: \forall x\in \operatorname{JBInnerOperatorFactorOf},\ \operatorname{innerLeftOp}(x)=\operatorname{innerMapL}(\operatorname{innerLeftId}(x))
+tests/GapUnblockJB366/article.tex:19:49: info: claim 1: \forall x\in \operatorname{JBInnerOperatorFactorOf},\ \operatorname{innerRightOp}(x)=\operatorname{innerMapL}(\operatorname{innerRightId}(x))
+tests/GapUnblockJB366/article.tex:23:60: info: claim 2: \forall x\in \operatorname{JBInnerInvertiblePairOf},\ \operatorname{innerOpBijective}(\operatorname{innerInvertibleTensor}(x))
+tests/GapUnblockJB366/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

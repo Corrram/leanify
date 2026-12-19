@@ -1,0 +1,5 @@
+tests/GapComparingCotangentHomology/article.tex:8:183: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GeneratorFamilyData}(X)(Y),\ \forall s\in \operatorname{GeneratorHomologyClass}(X)(Y)\text{ with }\operatorname{GeneratorHomologyClassOf}(z)(s),\ \operatorname{GeneratorClassIntrinsic}(s)=\operatorname{GeneratorClassUniversal}(s)
+tests/GapComparingCotangentHomology/article.tex:12:204: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{AlgebraFirstHomology}(X)(Y),\ \forall s\in \operatorname{FirstHomologyTransport}(X)(Y)\text{ with }\operatorname{FirstHomologyTransportOf}(z)(s),\ \operatorname{FirstHomologyViaEquivalence}(s)=\operatorname{FirstHomologyViaMap}(s)
+tests/GapComparingCotangentHomology/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

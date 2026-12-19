@@ -1,0 +1,5 @@
+tests/GapFinitelySupportedSums/article.tex:8:101: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall y\in \operatorname{ComponentHomSystem}(X),\ \operatorname{SupportCoordinates}(\operatorname{SupportLiftedMap}(y))=y
+tests/GapFinitelySupportedSums/article.tex:12:100: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall y\in \operatorname{SingletonSupportVector}(X),\ \operatorname{ConstantOnSingleton}(y)=y
+tests/GapFinitelySupportedSums/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

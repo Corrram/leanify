@@ -1,0 +1,5 @@
+tests/GapTypeParallelDiagrams/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JBTypeUniversal10},\ \operatorname{JBTypeUniversal10Property}(x)
+tests/GapTypeParallelDiagrams/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBTypeUniversal11},\ \operatorname{JBTypeUniversal11Property}(x)
+tests/GapTypeParallelDiagrams/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

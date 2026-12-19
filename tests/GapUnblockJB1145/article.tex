@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 485, batch JB485)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Comparing open and clopen sets}
+
+\begin{lemma}\label{compact}
+Let $X$ be a Hausdorff space and let $z$ be a compact open image sample on $X$. Then $z$ is subject to compactness of the direct image.
+\end{lemma}
+
+\begin{lemma}\label{closed}
+Let $X$ be a Hausdorff space and let $z$ be a compact open image sample on $X$. Then $z$ is subject to closedness of the direct image.
+\end{lemma}
+
+\begin{lemma}\label{source}
+Let $X$ be a Hausdorff space and let $z$ be a compact open image sample on $X$. Then $z$ is compatible with the two underlying open sets.
+\end{lemma}
+
+\end{document}

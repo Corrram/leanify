@@ -1,0 +1,42 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 334, batch JB334)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Successive truncations}
+
+\begin{lemma}\label{weight}
+Let $z$ be a truncation comparison sample. Then the long edge weight of $z$ equals the diagonal restriction weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{simplicialsteps}
+Let $z$ be a truncation comparison sample. Then $z$ is compatible with successive simplicial truncation.
+\end{lemma}
+
+\begin{lemma}\label{simplicialiso}
+Let $z$ be a truncation comparison sample. Then $z$ is recovered by the simplicial truncation comparison.
+\end{lemma}
+
+\begin{lemma}\label{simplicialwhisker}
+Let $z$ be a truncation comparison sample. Then $z$ is compatible with simplicial postcomposition.
+\end{lemma}
+
+\begin{lemma}\label{cosimplicialsteps}
+Let $z$ be a truncation comparison sample. Then $z$ is compatible with successive cosimplicial truncation.
+\end{lemma}
+
+\begin{lemma}\label{cosimplicialiso}
+Let $z$ be a truncation comparison sample. Then $z$ is recovered by the cosimplicial truncation comparison.
+\end{lemma}
+
+\begin{lemma}\label{cosimplicialwhisker}
+Let $z$ be a truncation comparison sample. Then $z$ is compatible with cosimplicial postcomposition.
+\end{lemma}
+
+\end{document}

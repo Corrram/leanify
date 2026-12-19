@@ -1,0 +1,5 @@
+tests/GapRestrictedSliceConstructors/article.tex:10:71: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{RsSlCtQOver}=\operatorname{RsSlCtQOriginal}
+tests/GapRestrictedSliceConstructors/article.tex:14:71: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{RsSlCtQUnder}=\operatorname{RsSlCtQOriginal}
+tests/GapRestrictedSliceConstructors/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

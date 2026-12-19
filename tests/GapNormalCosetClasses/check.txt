@@ -1,0 +1,5 @@
+tests/GapNormalCosetClasses/article.tex:8:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{MulNormalCongruenceClass}=\operatorname{MulPointedCoset}
+tests/GapNormalCosetClasses/article.tex:12:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \operatorname{AddNormalCongruenceClass}=\operatorname{AddPointedCoset}
+tests/GapNormalCosetClasses/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

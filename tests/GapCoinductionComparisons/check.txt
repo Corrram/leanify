@@ -1,0 +1,6 @@
+tests/GapCoinductionComparisons/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBCoinducedRepFunction},\ \operatorname{JBCoinducedRepFunctionProperty}(x)
+tests/GapCoinductionComparisons/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBCoinducedRepIso},\ \operatorname{JBCoinducedRepIsoProperty}(x)
+tests/GapCoinductionComparisons/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBCoinducedRepNatural},\ \operatorname{JBCoinducedRepNaturalProperty}(x)
+tests/GapCoinductionComparisons/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

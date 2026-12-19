@@ -1,0 +1,6 @@
+tests/GapUnblockJB473/article.tex:15:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{prefixEntry}=\operatorname{extraEntry}
+tests/GapUnblockJB473/article.tex:19:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{suffixEntry}=\operatorname{extraEntry}
+tests/GapUnblockJB473/article.tex:23:83: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBBasisAugmentOf}(X),\ \operatorname{augmentRetains}(y)
+tests/GapUnblockJB473/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

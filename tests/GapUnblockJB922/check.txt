@@ -1,0 +1,8 @@
+tests/GapUnblockJB922/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{singleLoopValue}=\operatorname{singleLoopBase}
+tests/GapUnblockJB922/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSingleLoopOf}(X),\ \operatorname{singleLoopHomeo}(y)
+tests/GapUnblockJB922/article.tex:23:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSingleLoopOf}(X),\ \operatorname{singleLoopUncurry}(y)
+tests/GapUnblockJB922/article.tex:27:80: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSingleLoopOf}(X),\ \operatorname{singleLoopForward}(y)
+tests/GapUnblockJB922/article.tex:31:80: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSingleLoopOf}(X),\ \operatorname{singleLoopReverse}(y)
+tests/GapUnblockJB922/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

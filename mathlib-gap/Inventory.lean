@@ -1,4 +1,5 @@
 import MathlibGapMain
+import Mathlib.CategoryTheory.Yoneda
 import Mathlib.Dynamics.Circle.RotationNumber.TranslationNumber
 import Mathlib.Order.UpperLower.Basic
 import Mathlib.Data.Seq.Defs
@@ -47,3 +48,25 @@ run_cmd do
   unless (fields `withSet `UpperSet.instSetLike).contains `UpperSet.carrier do throwError "set"
   for n in [`withInstance, `withProjection, `withSet] do
     unless (fields n `CircleDeg1Lift.instFunLikeReal).isEmpty do throwError "unused instance at {n}"
+
+run_cmd do
+  let hints := registeredUnificationHints (← getEnv)
+  unless hints.contains `CategoryTheory.yoneda_obj_obj_eq_hom do
+    throwError "expected the registered Yoneda unification hint"
+  if hints.contains `CategoryTheory.yoneda then
+    throwError "the Yoneda functor is mathematical data"
+
+run_cmd do
+  let names := (identifiers "example : A := Leanify.Types.Map₂Property\nexample : B := Leanify.Types.ι'").map Prod.snd
+  unless names.contains "Leanify.Types.Map₂Property" && names.contains "Leanify.Types.ι'" do
+    throwError "expected complete Lean identifiers"
+  if names.contains "Leanify.Types.Map" then
+    throwError "a prefix of a model identifier is not a reference"
+
+run_cmd do
+  let env ← getEnv
+  let parent := fun n => (env.find? n).bind (dataConstructorParent? env)
+  unless parent `HelperCheck.left == some `HelperCheck do
+    throwError "expected the constructor of a data type"
+  for n in [`True.intro, `Eq.refl, `HelperCheck] do
+    if (parent n).isSome then throwError "expected no data constructor for {n}"

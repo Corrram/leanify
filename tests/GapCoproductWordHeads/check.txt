@@ -1,0 +1,6 @@
+tests/GapCoproductWordHeads/article.tex:8:136: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{MonoidWordData}(Y)(X),\ \forall s\in Y,\ \operatorname{RebuiltCopyWord}(\operatorname{SplitCopyWord}(z)(s))=z
+tests/GapCoproductWordHeads/article.tex:12:134: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{StrictCopySplit}(Y)(X),\ \operatorname{RebuiltCopyWord}(\operatorname{RelaxCopySplit}(z))=\operatorname{StrictlyRebuiltCopyWord}(z)
+tests/GapCoproductWordHeads/article.tex:16:122: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{RecursiveCopyWordProduct}=\operatorname{MonoidCopiesProduct}
+tests/GapCoproductWordHeads/article.tex: 0 definitions, 3 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

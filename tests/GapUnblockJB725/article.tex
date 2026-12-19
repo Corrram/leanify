@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 277, batch JB277)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tightness and continuous transformations}
+
+\begin{lemma}\label{tight}
+Let $z$ be a real measure family. Then $z$ is tight as a family if and only if $z$ is uniformly concentrated on compact sets.
+\end{lemma}
+
+\begin{lemma}\label{mapping}
+Let $X$ be a measurable space and let $z$ be a distribution map test on $X$. Then $z$ is convergent in distribution after composition.
+\end{lemma}
+
+\end{document}

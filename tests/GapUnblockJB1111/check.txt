@@ -1,0 +1,6 @@
+tests/GapUnblockJB1111/article.tex:15:93: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBMultiplierTrialOf}(X),\ \operatorname{multiplierTrialPair}(y)
+tests/GapUnblockJB1111/article.tex:19:93: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBMultiplierTrialOf}(X),\ \operatorname{multiplierTrialOpposite}(y)
+tests/GapUnblockJB1111/article.tex:23:93: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NonUnitalCStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBMultiplierTrialOf}(X),\ \operatorname{multiplierTrialReverse}(y)
+tests/GapUnblockJB1111/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

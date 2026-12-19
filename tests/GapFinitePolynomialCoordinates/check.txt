@@ -1,0 +1,7 @@
+tests/GapFinitePolynomialCoordinates/article.tex:8:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{Polynomial}(X),\ \operatorname{FirstCoordinatePolynomial}(\operatorname{PolynomialProjectivePair}(y))=\operatorname{CanonicalHomogenization}(y)
+tests/GapFinitePolynomialCoordinates/article.tex:12:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{Polynomial}(X),\ \operatorname{CoordinateHomogeneous}(\operatorname{SecondCoordinatePolynomial}(\operatorname{PolynomialProjectivePair}(y)))
+tests/GapFinitePolynomialCoordinates/article.tex:16:84: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{FiniteCoefficientVector}(X),\ \operatorname{BoundedPolynomialVector}(\operatorname{CoefficientVectorPolynomial}(y))=y
+tests/GapFinitePolynomialCoordinates/article.tex:20:96: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{StrictDegreeBound}(X),\ \operatorname{CoordinateHomogeneous}(\operatorname{BoundedHomogenization}(y))
+tests/GapFinitePolynomialCoordinates/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,8 @@
+tests/GapTwoSidedIdealCorrespondences/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBTwoIdealCorrespondence0},\ \operatorname{JBTwoIdealCorrespondence0Property}(x)
+tests/GapTwoSidedIdealCorrespondences/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBTwoIdealCorrespondence1},\ \operatorname{JBTwoIdealCorrespondence1Property}(x)
+tests/GapTwoSidedIdealCorrespondences/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBTwoIdealCorrespondence2},\ \operatorname{JBTwoIdealCorrespondence2Property}(x)
+tests/GapTwoSidedIdealCorrespondences/article.tex:20:40: info: claim 3: \forall x\in \operatorname{JBTwoIdealOp},\ \operatorname{JBTwoIdealOpProperty}(x)
+tests/GapTwoSidedIdealCorrespondences/article.tex:24:46: info: claim 4: \forall x\in \operatorname{JBTwoIdealOrder},\ \operatorname{JBTwoIdealOrderProperty}(x)
+tests/GapTwoSidedIdealCorrespondences/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

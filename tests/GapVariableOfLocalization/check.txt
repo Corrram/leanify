@@ -1,0 +1,5 @@
+tests/GapVariableOfLocalization/article.tex:8:181: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GeneratorFamilyData}(X)(Y),\ \forall s\in \operatorname{LocalizedGeneratorChoice}(X)(Y)\text{ with }\operatorname{LocalizedGeneratorChoiceOf}(z)(s),\ \operatorname{LocalizedNewVariableImage}(s)=\operatorname{LocalizedInverseOfLift}(s)
+tests/GapVariableOfLocalization/article.tex:12:49: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{LocalizationJacobianValue}=\operatorname{LocalizationParameterValue}
+tests/GapVariableOfLocalization/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

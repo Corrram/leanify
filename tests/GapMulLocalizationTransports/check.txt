@@ -1,0 +1,5 @@
+tests/GapMulLocalizationTransports/article.tex:8:152: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommMonoid}(Y)\Rightarrow \operatorname{MulLocalizationTransportDirect}=\operatorname{MulLocalizationTransportQuot}
+tests/GapMulLocalizationTransports/article.tex:12:152: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommMonoid}(Y)\Rightarrow \operatorname{MulLocalizationTransportDirect}=\operatorname{MulLocalizationTransportMap}
+tests/GapMulLocalizationTransports/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

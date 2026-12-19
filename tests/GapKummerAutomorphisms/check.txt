@@ -1,0 +1,5 @@
+tests/GapKummerAutomorphisms/article.tex:8:145: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{KummerBinomial}(X)(Y),\ \forall s\in \operatorname{KummerAutomorphism}(X)(Y)\text{ with }\operatorname{KummerAutomorphismBaseOf}(z)(s),\ \operatorname{KummerRootAutomorphism}(\operatorname{KummerAutomorphismRoot}(s))=s
+tests/GapKummerAutomorphisms/article.tex:12:146: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{KummerBinomial}(X)(Y),\ \forall s\in \operatorname{KummerUnityRoot}(X)(Y)\text{ with }\operatorname{KummerUnityRootBaseOf}(z)(s),\ \operatorname{KummerUnityRootNeutral}(s)\Rightarrow \operatorname{KummerAutomorphismNeutral}(\operatorname{KummerRootAutomorphism}(s))
+tests/GapKummerAutomorphisms/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

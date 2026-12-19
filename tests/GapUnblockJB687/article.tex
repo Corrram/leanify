@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 258, batch JB258)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Recovering a function from its restriction}
+
+\begin{lemma}\label{dense}
+Let $X$ be a topological space and let $z$ be a dense restriction test on $X$. Then the dense reconstruction value of $z$ equals the ambient scalar value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{subring}
+Let $R$ be a normed ring and let $z$ be a dense subring test in $R$. Then the extended ring value of $z$ equals the subring value of $z$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapMulExtensionQuotients/article.tex:8:122: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupSequenceData}(Y)(X),\ \forall s\in \operatorname{GroupMiddleData}(Y)(X)\text{ with }\operatorname{GroupMiddleOf}(z)(s),\ \operatorname{MulSequenceQuotKer}(s)=\operatorname{MulSequenceQuotRange}(s)
+tests/GapMulExtensionQuotients/article.tex:12:103: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Group}(Y)\Rightarrow \forall z\in \operatorname{GroupSequenceData}(Y)(X),\ \forall s\in \operatorname{GroupSplittingData}(Y)(X)\text{ with }\operatorname{GroupSplittingOf}(z)(s),\ \operatorname{MulSequenceQuotOrbit}(s)(s)
+tests/GapMulExtensionQuotients/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

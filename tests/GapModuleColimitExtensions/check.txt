@@ -1,0 +1,5 @@
+tests/GapModuleColimitExtensions/article.tex:8:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{ModuleColimitLinearMap}(X),\ \operatorname{ModuleColimitExtension}(\operatorname{ModuleColimitRestriction}(y))=y
+tests/GapModuleColimitExtensions/article.tex:12:92: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{ModuleColimitConeMap}(X),\ \operatorname{ModuleColimitRestriction}(\operatorname{ModuleColimitExtension}(y))=y
+tests/GapModuleColimitExtensions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

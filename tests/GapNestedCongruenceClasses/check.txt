@@ -1,0 +1,7 @@
+tests/GapNestedCongruenceClasses/article.tex:8:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{ConNestedPairSuccessive}=\operatorname{ConNestedPairDirect}
+tests/GapNestedCongruenceClasses/article.tex:12:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{ConNestedPairDouble}=\operatorname{ConNestedPairDirect}
+tests/GapNestedCongruenceClasses/article.tex:16:106: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddConNestedPairSuccessive}=\operatorname{AddConNestedPairDirect}
+tests/GapNestedCongruenceClasses/article.tex:20:106: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddConNestedPairDouble}=\operatorname{AddConNestedPairDirect}
+tests/GapNestedCongruenceClasses/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

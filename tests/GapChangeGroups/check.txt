@@ -1,0 +1,7 @@
+tests/GapChangeGroups/article.tex:8:48: info: claim 0: \forall x\in \operatorname{JBChangeGroups0},\ \operatorname{JBChangeGroups0Property}(x)
+tests/GapChangeGroups/article.tex:12:48: info: claim 1: \forall x\in \operatorname{JBChangeGroups1},\ \operatorname{JBChangeGroups1Property}(x)
+tests/GapChangeGroups/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBChangeGroups2},\ \operatorname{JBChangeGroups2Property}(x)
+tests/GapChangeGroups/article.tex:20:46: info: claim 3: \forall x\in \operatorname{JBChangeGroups3},\ \operatorname{JBChangeGroups3Property}(x)
+tests/GapChangeGroups/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

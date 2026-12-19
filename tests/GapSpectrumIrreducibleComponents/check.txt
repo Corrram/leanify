@@ -1,0 +1,7 @@
+tests/GapSpectrumIrreducibleComponents/article.tex:8:43: info: claim 0: \forall x\in \operatorname{JBIrrPrimeTest0},\ \operatorname{JBIrrPrimeTest0Property}(x)
+tests/GapSpectrumIrreducibleComponents/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBIrrPrimeTest1},\ \operatorname{JBIrrPrimeTest1Property}(x)
+tests/GapSpectrumIrreducibleComponents/article.tex:16:43: info: claim 2: \forall x\in \operatorname{JBIrrPrimeTest2},\ \operatorname{JBIrrPrimeTest2Property}(x)
+tests/GapSpectrumIrreducibleComponents/article.tex:20:45: info: claim 3: \forall x\in \operatorname{JBIrrPrimeTest3},\ \operatorname{JBIrrPrimeTest3Property}(x)
+tests/GapSpectrumIrreducibleComponents/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

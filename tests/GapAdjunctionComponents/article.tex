@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Component formulas for adjunctions}
+
+\begin{lemma}\label{conjugate}
+Let $C$ be a category and let $S$ be a pointed adjoint transformation in $C$.
+Then the conjugate counit composite of $S$ equals the transformation counit composite of $S$.
+\end{lemma}
+
+\begin{lemma}\label{isomorphism}
+Let $C$ be a category and let $S$ be a pointed adjoint isomorphism in $C$.
+Then the conjugate isomorphism component of $S$ equals the conjugated forward component of $S$.
+\end{lemma}
+
+\begin{lemma}\label{mate}
+Let $C$ be a category and let $S$ be a pointed mate square in $C$.
+Then the mate counit composite of $S$ equals the square counit composite of $S$.
+\end{lemma}
+
+\begin{lemma}\label{composite}
+Let $C$ be a category and let $S$ be a pointed adjunction composite in $C$.
+Then the composite adjunction counit of $S$ equals the successive counits of $S$.
+\end{lemma}
+
+\end{document}

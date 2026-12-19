@@ -1,0 +1,5 @@
+tests/GapUnblockJB610/article.tex:15:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{JBAddConvTestOf}(X),\ \operatorname{addLeftConv}(y)
+tests/GapUnblockJB610/article.tex:19:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{addRightConv}=\operatorname{addScaledConv}
+tests/GapUnblockJB610/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

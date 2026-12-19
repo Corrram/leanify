@@ -1,0 +1,5 @@
+tests/GapParallelStarEndomorphisms/article.tex:8:135: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{StarRing}(Y)\land \operatorname{Algebra}(X)(Y)\land \operatorname{JAStarAlgebra}(X)(Y)\Rightarrow \operatorname{ParallelStarPullback}=\operatorname{ParallelStarIntersection}
+tests/GapParallelStarEndomorphisms/article.tex:12:140: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{StarRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\land \operatorname{StarRing}(Y)\land \operatorname{Algebra}(X)(Y)\land \operatorname{JAStarAlgebra}(X)(Y)\Rightarrow \operatorname{ParallelStarRestricted}=\operatorname{ParallelStarEqualizer}
+tests/GapParallelStarEndomorphisms/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

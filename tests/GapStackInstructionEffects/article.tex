@@ -1,0 +1,27 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{jbstackpush}
+Let $x$ be a stack push instruction. Then $x$ is prepending the computed symbol before halting.
+\end{lemma}
+
+\begin{lemma}\label{jbstackpeek}
+Let $x$ be a stack inspection instruction. Then $x$ is reading the head without removing it.
+\end{lemma}
+
+\begin{lemma}\label{jbstackpop}
+Let $x$ be a stack removal instruction. Then $x$ is reading the head and leaving the tail.
+\end{lemma}
+
+\begin{lemma}\label{jbstackjump}
+Let $x$ be a stack register transfer. Then $x$ is jumping according to the updated register.
+\end{lemma}
+
+\begin{lemma}\label{jbstackbranch}
+Let $x$ be a stack machine branch. Then $x$ is branching on the register alone.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapSkewAdjointTransport/article.tex:8:109: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{BilinearSkewTransport}(X),\ \operatorname{BilinearToSource}(\operatorname{BilinearToOriginal}(y))=y
+tests/GapSkewAdjointTransport/article.tex:12:100: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{MatrixSkewTransport}(X),\ \operatorname{MatrixToSource}(\operatorname{MatrixToOriginal}(y))=y
+tests/GapSkewAdjointTransport/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

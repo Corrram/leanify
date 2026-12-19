@@ -1,0 +1,5 @@
+tests/GapImagesOfOrderedRingMorphism/article.tex:8:59: info: claim 0: \forall x\in \operatorname{JQOrderedRingMorphismInput},\ \operatorname{JQOrderedRingMorphismLaw0}(x)
+tests/GapImagesOfOrderedRingMorphism/article.tex:12:59: info: claim 1: \forall x\in \operatorname{JQOrderedRingMorphismInput},\ \operatorname{JQOrderedRingMorphismLaw1}(x)
+tests/GapImagesOfOrderedRingMorphism/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

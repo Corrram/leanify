@@ -1,0 +1,6 @@
+tests/GapFormalCechActions/article.tex:8:34: info: claim 0: \forall x\in \operatorname{JBFormalCechAction},\ \operatorname{JBFormalCechActionProperty}(x)
+tests/GapFormalCechActions/article.tex:12:35: info: claim 1: \forall x\in \operatorname{JBFormalPowerAction},\ \operatorname{JBFormalPowerActionProperty}(x)
+tests/GapFormalCechActions/article.tex:16:37: info: claim 2: \forall x\in \operatorname{JBFormalPowerFan},\ \operatorname{JBFormalPowerFanProperty}(x)
+tests/GapFormalCechActions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapUnblockJB683/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBWeakTestOf}(X),\ \operatorname{weakTopology}(y)\Leftrightarrow \operatorname{weakSlices}(y)
+tests/GapUnblockJB683/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBWeakTestOf}(X),\ \operatorname{continuousPerfect}(y)\Leftrightarrow \operatorname{flippedPerfect}(y)
+tests/GapUnblockJB683/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

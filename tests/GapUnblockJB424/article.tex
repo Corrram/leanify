@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 127, batch JB127)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Special linear matrices}
+
+\begin{lemma}\label{determinant}
+Let $R$ be a commutative ring and let $p$ be a special linear matrix over $R$. Then the underlying coordinate matrix of $p$ is of determinant one.
+\end{lemma}
+
+\begin{lemma}\label{action}
+Let $R$ be a commutative ring and let $p$ be a special linear matrix over $R$. Then the coordinate action of $p$ is injective.
+\end{lemma}
+
+\begin{lemma}\label{coefficients}
+Let $R$ be a commutative ring and let $p$ be a special linear coefficient datum over $R$. Then the underlying coordinate matrix of the special linear coefficient image of $p$ equals the entrywise coefficient image of $p$.
+\end{lemma}
+
+\end{document}

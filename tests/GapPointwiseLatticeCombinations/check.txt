@@ -1,0 +1,5 @@
+tests/GapPointwiseLatticeCombinations/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBPointwiseSupValues},\ \operatorname{JBPointwiseSupValuesProperty}(x)
+tests/GapPointwiseLatticeCombinations/article.tex:12:37: info: claim 1: \forall x\in \operatorname{JBPointwiseInfValues},\ \operatorname{JBPointwiseInfValuesProperty}(x)
+tests/GapPointwiseLatticeCombinations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

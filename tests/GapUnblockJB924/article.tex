@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 375, batch JB375)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Transport around a loop}
+
+\begin{lemma}\label{value}
+Let $z$ be a quotient covering loop sample. Then the monodromy endpoint weight of $z$ equals the permutation endpoint weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{transport}
+Let $z$ be a quotient covering loop sample. Then $z$ is bijective in fibre transport.
+\end{lemma}
+
+\begin{lemma}\label{functor}
+Let $z$ be a quotient covering loop sample. Then $z$ is compatible with groupoid transport.
+\end{lemma}
+
+\begin{lemma}\label{lift}
+Let $z$ be a quotient covering loop sample. Then $z$ is recovered by projecting the lifted path class.
+\end{lemma}
+
+\end{document}

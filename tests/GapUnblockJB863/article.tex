@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 344, batch JB344)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Identities and inverses}
+
+\begin{lemma}\label{left}
+Let $z$ be a marked simplicial triangle. Then $z$ is normalized for left composition by an identity.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $z$ be a marked simplicial triangle. Then $z$ is normalized for right composition by an identity.
+\end{lemma}
+
+\begin{lemma}\label{both}
+Let $z$ be a marked simplicial triangle. Then $z$ is normalized for composition of two identities.
+\end{lemma}
+
+\begin{lemma}\label{identity}
+Let $z$ be a marked simplicial triangle. Then $z$ is normalized for inversion of the identity.
+\end{lemma}
+
+\begin{lemma}\label{double}
+Let $z$ be a marked simplicial triangle. Then $z$ is stable under double inversion.
+\end{lemma}
+
+\begin{lemma}\label{invtransport}
+Let $z$ be a marked simplicial triangle. Then $z$ is compatible with transport of the inverse.
+\end{lemma}
+
+\end{document}

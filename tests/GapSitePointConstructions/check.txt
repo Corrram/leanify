@@ -1,0 +1,5 @@
+tests/GapSitePointConstructions/article.tex:10:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSiPtQLocalOf}(X),\ \operatorname{SiPtQTopology}(\operatorname{SiPtQCanonical}(y))=\operatorname{SiPtQLocalTopology}(y)
+tests/GapSitePointConstructions/article.tex:14:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSiPtQDiagramOf}(X),\ \operatorname{SiPtQTopology}(\operatorname{SiPtQCofiltered}(y))=\operatorname{SiPtQDiagramTopology}(y)
+tests/GapSitePointConstructions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,7 @@
+tests/GapGradedAlgebraEndomorphisms/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBGradedEndComp},\ \operatorname{JBGradedEndCompProperty}(x)
+tests/GapGradedAlgebraEndomorphisms/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBGradedEndUnderlying},\ \operatorname{JBGradedEndUnderlyingProperty}(x)
+tests/GapGradedAlgebraEndomorphisms/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBGradedEndRestrict},\ \operatorname{JBGradedEndRestrictProperty}(x)
+tests/GapGradedAlgebraEndomorphisms/article.tex:20:40: info: claim 3: \forall x\in \operatorname{JBGradedEndBundle},\ \operatorname{JBGradedEndBundleProperty}(x)
+tests/GapGradedAlgebraEndomorphisms/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,8 @@
+tests/GapHahnFamilyOperations/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JBHahnFamilyProduct},\ \operatorname{JBHahnFamilyProductProperty}(x)
+tests/GapHahnFamilyOperations/article.tex:12:39: info: claim 1: \forall x\in \operatorname{JBHahnFamilyPerm},\ \operatorname{JBHahnFamilyPermProperty}(x)
+tests/GapHahnFamilyOperations/article.tex:16:37: info: claim 2: \forall x\in \operatorname{JBHahnFamilyExtension},\ \operatorname{JBHahnFamilyExtensionProperty}(x)
+tests/GapHahnFamilyOperations/article.tex:20:47: info: claim 3: \forall x\in \operatorname{JBHahnFamilyScalar},\ \operatorname{JBHahnFamilyScalarProperty}(x)
+tests/GapHahnFamilyOperations/article.tex:24:47: info: claim 4: \forall x\in \operatorname{JBHahnFamilyConstant},\ \operatorname{JBHahnFamilyConstantProperty}(x)
+tests/GapHahnFamilyOperations/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

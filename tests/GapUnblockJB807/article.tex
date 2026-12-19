@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 316, batch JB316)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Quadratic forms in a basis}
+
+\begin{lemma}\label{discr}
+Let $E$ be a real normed space and let $z$ be a quadratic coordinate sample on $E$. Then the quadratic discriminant of $z$ equals the quadratic matrix determinant of $z$.
+\end{lemma}
+
+\begin{lemma}\label{matrix}
+Let $E$ be a real normed space and let $z$ be a quadratic coordinate sample on $E$. Then $z$ is compatible with matrix evaluation.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $E$ be a real normed space and let $z$ be a quadratic coordinate sample on $E$. Then $z$ is compatible with quadratic change to coordinates.
+\end{lemma}
+
+\begin{lemma}\label{proj}
+Let $E$ be a real normed space and let $z$ be a quadratic coordinate sample on $E$. Then $z$ is compatible with the marked coordinate product.
+\end{lemma}
+
+\begin{lemma}\label{congr}
+Let $E$ be a real normed space and let $z$ be a quadratic coordinate sample on $E$. Then $z$ is compatible with changing the value space.
+\end{lemma}
+
+\begin{lemma}\label{scalar}
+Let $E$ be a real normed space and let $z$ be a quadratic coordinate sample on $E$. Then $z$ is compatible with integral scalar restriction.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapOpenChartRepresentability/article.tex:8:34: info: claim 0: \forall x\in \operatorname{JBSchemeSheafGluing},\ \operatorname{JBSchemeSheafGluingProperty}(x)
+tests/GapOpenChartRepresentability/article.tex:12:36: info: claim 1: \forall x\in \operatorname{JBSchemeSheafGlued},\ \operatorname{JBSchemeSheafGluedProperty}(x)
+tests/GapOpenChartRepresentability/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

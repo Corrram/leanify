@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Natural families of arrows}
+
+\begin{lemma}\label{family}
+Let $C$ and $D$ be categories and let $F,G\colon C\to D$ be functors.
+Let $H$ be a parametrized morphism of functors from $F$ to $G$.
+Then the parametrized presentation of the curried presentation of $H$ equals $H$.
+\end{lemma}
+
+\begin{lemma}\label{arrow}
+Let $C$ and $D$ be categories and let $F,G\colon C\to D$ be functors.
+Let $H$ be a curried morphism of functors from $F$ to $G$.
+Then the curried presentation of the parametrized presentation of $H$ equals $H$.
+\end{lemma}
+
+\end{document}

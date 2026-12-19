@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 97, batch JB97)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Canonical tensor isometries}
+
+\begin{lemma}\label{comm}
+Let $p$ be a real inner product pair. Then the tensor interchange of $p$ is bijective as an isometry.
+\end{lemma}
+
+\begin{lemma}\label{assoc}
+Let $p$ be a real inner product triple. Then the tensor associator of $p$ is bijective as an isometry.
+\end{lemma}
+
+\begin{lemma}\label{lid}
+Let $p$ be a real inner product factor. Then the left tensor unit map of $p$ is bijective as an isometry.
+\end{lemma}
+
+\begin{lemma}\label{rid}
+Let $p$ be a real inner product factor. Then the right tensor unit map of $p$ is bijective as an isometry.
+\end{lemma}
+
+\end{document}

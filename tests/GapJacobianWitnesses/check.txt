@@ -1,0 +1,6 @@
+tests/GapJacobianWitnesses/article.tex:8:132: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SubmersiveData}(X)(Y),\ \operatorname{Finite}(\operatorname{EquationCoefficients}(\operatorname{SubmersiveUnderlying}(z)))
+tests/GapJacobianWitnesses/article.tex:12:132: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SubmersiveData}(X)(Y),\ \operatorname{Finite}(\operatorname{DescentCoefficients}(z))
+tests/GapJacobianWitnesses/article.tex:16:180: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SubmersiveData}(X)(Y),\ \forall s\in \operatorname{MarkedSubmersiveDescent}(X)(Y)\text{ with }\operatorname{MarkedSubmersiveDescentOf}(z)(s),\ \operatorname{MappedJacobianMultiplier}(s)=\operatorname{JacobianMultiplier}(s)
+tests/GapJacobianWitnesses/article.tex: 0 definitions, 3 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

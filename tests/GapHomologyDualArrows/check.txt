@@ -1,0 +1,5 @@
+tests/GapHomologyDualArrows/article.tex:8:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{LeftHomologyDualityRecovered}=\operatorname{LeftHomologyDualityOriginal}
+tests/GapHomologyDualArrows/article.tex:12:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\Rightarrow \operatorname{RightHomologyDualityRecovered}=\operatorname{RightHomologyDualityOriginal}
+tests/GapHomologyDualArrows/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

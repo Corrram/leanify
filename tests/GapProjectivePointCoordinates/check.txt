@@ -1,0 +1,6 @@
+tests/GapProjectivePointCoordinates/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBProjectivePointAddition},\ \operatorname{JBProjectivePointAdditionProperty}(x)
+tests/GapProjectivePointCoordinates/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBProjectivePointNegation},\ \operatorname{JBProjectivePointNegationProperty}(x)
+tests/GapProjectivePointCoordinates/article.tex:16:50: info: claim 2: \forall x\in \operatorname{JBProjectivePointRecovery},\ \operatorname{JBProjectivePointRecoveryProperty}(x)
+tests/GapProjectivePointCoordinates/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

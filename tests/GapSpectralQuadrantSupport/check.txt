@@ -1,0 +1,5 @@
+tests/GapSpectralQuadrantSupport/article.tex:10:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \forall y\in \operatorname{JFSpQdrQObjectOf}(X)\text{ with }\operatorname{SpQdrQFirst}(y),\ \operatorname{SpQdrQFirstSupport}(y)
+tests/GapSpectralQuadrantSupport/article.tex:14:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \forall y\in \operatorname{JFSpQdrQObjectOf}(X)\text{ with }\operatorname{SpQdrQThird}(y),\ \operatorname{SpQdrQThirdSupport}(y)
+tests/GapSpectralQuadrantSupport/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

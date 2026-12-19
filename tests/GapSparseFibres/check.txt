@@ -1,0 +1,6 @@
+tests/GapSparseFibres/article.tex:8:38: info: claim 0: \forall x\in \operatorname{SparseFibresSource},\ \operatorname{SparseFibresBackward}(\operatorname{SparseFibresForward}(x))=x
+tests/GapSparseFibres/article.tex:12:35: info: claim 1: \forall x\in \operatorname{SparseFibreSplitSource},\ \operatorname{SparseFibreSplitBackward}(\operatorname{SparseFibreSplitForward}(x))=x
+tests/GapSparseFibres/article.tex:16:35: info: claim 2: \operatorname{LinearSparseSplit}=\operatorname{SparseFibreSplitForward}
+tests/GapSparseFibres/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

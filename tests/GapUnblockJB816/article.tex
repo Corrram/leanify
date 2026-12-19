@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 321, batch JB321)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coverings by sets of finite measure}
+
+\begin{lemma}\label{mass}
+Let $z$ be a measure covering sample. Then the rational interval mass of $z$ equals the symmetric interval mass of $z$.
+\end{lemma}
+
+\begin{lemma}\label{compact}
+Let $z$ be a measure covering sample. Then $z$ is spanned by compact sets.
+\end{lemma}
+
+\begin{lemma}\label{open}
+Let $z$ be a measure covering sample. Then $z$ is finite on the marked open covering set.
+\end{lemma}
+
+\begin{lemma}\label{second}
+Let $z$ be a measure covering sample. Then $z$ is spanned by the countable base construction.
+\end{lemma}
+
+\begin{lemma}\label{measurable}
+Let $z$ be a measure covering sample. Then $z$ is unchanged on viewing open covering sets as measurable.
+\end{lemma}
+
+\end{document}

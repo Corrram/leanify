@@ -1,0 +1,5 @@
+tests/GapCoefficientExtension/article.tex:8:185: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{AlgebraPresentationData}(X)(Y),\ \forall s\in \operatorname{ExtendedCoefficientModel}(X)(Y)\text{ with }\operatorname{ExtendedCoefficientModelOf}(z)(s),\ \operatorname{EvaluateExtendedModel}(s)=\operatorname{EquivalentExtendedValue}(s)
+tests/GapCoefficientExtension/article.tex:12:135: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{AlgebraPresentationData}(X)(Y),\ \forall s\in Y,\ \operatorname{EvaluateExtendedModel}(\operatorname{ExtendedCoefficientInverse}(s)(z))=s
+tests/GapCoefficientExtension/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

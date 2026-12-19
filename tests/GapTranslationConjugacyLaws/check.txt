@@ -1,0 +1,5 @@
+tests/GapTranslationConjugacyLaws/article.tex:8:99: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \operatorname{PointedTranslationRound}=\operatorname{PointedTranslationRefl}
+tests/GapTranslationConjugacyLaws/article.tex:12:99: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\Rightarrow \operatorname{PointedTranslationComposite}=\operatorname{PointedTranslationIdentity}
+tests/GapTranslationConjugacyLaws/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

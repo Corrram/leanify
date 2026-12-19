@@ -1,0 +1,6 @@
+tests/GapUnblockJB474/article.tex:15:92: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{insidePrefix}=\operatorname{insideEntry}
+tests/GapUnblockJB474/article.tex:19:92: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{insideSuffix}=\operatorname{insideEntry}
+tests/GapUnblockJB474/article.tex:23:92: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBBasisInsideOf}(X),\ \operatorname{insideRetains}(y)
+tests/GapUnblockJB474/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

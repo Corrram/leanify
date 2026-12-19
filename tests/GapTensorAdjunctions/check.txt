@@ -1,0 +1,6 @@
+tests/GapTensorAdjunctions/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBAdjunctionInput0},\ \operatorname{JBAdjunctionInput0Property}(x)
+tests/GapTensorAdjunctions/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBAdjunctionInput1},\ \operatorname{JBAdjunctionInput1Property}(x)
+tests/GapTensorAdjunctions/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBAdjunctionInput2},\ \operatorname{JBAdjunctionInput2Property}(x)
+tests/GapTensorAdjunctions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

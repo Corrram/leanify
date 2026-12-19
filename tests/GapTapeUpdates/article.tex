@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{jbtapeupdate}
+Let $x$ be a binary tape update. Then $x$ is local to the head.
+\end{lemma}
+
+\begin{lemma}\label{jbtaperecode}
+Let $x$ be a tape recoding. Then $x$ is compatible with writing.
+\end{lemma}
+
+\begin{lemma}\label{jbmachinehalt}
+Let $x$ be a binary machine configuration. Then $x$ is halted exactly when the instruction is absent.
+\end{lemma}
+
+\begin{lemma}\label{jbturingcontinuation}
+Let $x$ be a continuation input. Then $x$ is unchanged by the final halt.
+\end{lemma}
+
+\end{document}

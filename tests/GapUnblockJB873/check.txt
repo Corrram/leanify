@@ -1,0 +1,8 @@
+tests/GapUnblockJB873/article.tex:15:52: info: claim 0: \forall x\in \operatorname{JBAlgebraPairOf},\ \operatorname{algebraPairSubalgebra}(x)
+tests/GapUnblockJB873/article.tex:19:52: info: claim 1: \forall x\in \operatorname{JBAlgebraPairOf},\ \operatorname{algebraPairRange}(x)
+tests/GapUnblockJB873/article.tex:23:52: info: claim 2: \forall x\in \operatorname{JBAlgebraPairOf},\ \operatorname{algebraPairTower}(x)
+tests/GapUnblockJB873/article.tex:27:52: info: claim 3: \forall x\in \operatorname{JBAlgebraPairOf},\ \operatorname{algebraPairForget}(x)
+tests/GapUnblockJB873/article.tex:31:52: info: claim 4: \forall x\in \operatorname{JBAlgebraPairOf},\ \operatorname{algebraPairCopy}(x)
+tests/GapUnblockJB873/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

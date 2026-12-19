@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 277, batch JB277)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subgaussian kernel bounds}
+
+\begin{lemma}\label{integrability}
+Let $X$ be a measurable space and let $z$ be a subgaussian kernel test on $X$. Then $z$ is exponentially integrable on almost every fiber.
+\end{lemma}
+
+\begin{lemma}\label{normalization}
+Let $X$ be a measurable space and let $z$ be a subgaussian kernel test on $X$. Then the mixture generating value at zero of $z$ equals the total mixture mass of $z$.
+\end{lemma}
+
+\end{document}

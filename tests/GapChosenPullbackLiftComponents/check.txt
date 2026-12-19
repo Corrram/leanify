@@ -1,0 +1,6 @@
+tests/GapChosenPullbackLiftComponents/article.tex:10:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{ChPLqZFirst}=\operatorname{ChPLqZFirstLeg}
+tests/GapChosenPullbackLiftComponents/article.tex:14:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{ChPLqZSecond}=\operatorname{ChPLqZSecondLeg}
+tests/GapChosenPullbackLiftComponents/article.tex:19:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFChPLqZChoiceOf}(X),\ \operatorname{ChPLqZIdentity}(y)
+tests/GapChosenPullbackLiftComponents/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

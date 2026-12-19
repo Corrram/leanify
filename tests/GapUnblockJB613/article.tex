@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 221, batch JB221)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Currying continuous alternating forms}
+
+\begin{lemma}\label{norm}
+Let $E$ be a real normed space and let $z$ be an alternating form of positive degree on $E$. Then the curried form norm of $z$ equals the alternating form norm of $z$.
+\end{lemma}
+
+\begin{lemma}\label{operator}
+Let $E$ be a real normed space and let $z$ be an alternating form of positive degree on $E$. Then $z$ is uncurried identically by the alternating operator.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,8 @@
+tests/GapSemiringCentroidMaps/article.tex:8:58: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\Rightarrow \forall y\in \operatorname{SemiringCentroidElement}(X),\ \operatorname{SemiringCentroidSquare}(y)=\operatorname{SemiringCentroidComp}(y)(y)
+tests/GapSemiringCentroidMaps/article.tex:12:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\Rightarrow \forall y\in \operatorname{SemiringCentroidElement}(X),\ \forall z\in X,\ \operatorname{SemiringCentroidId}(\operatorname{SemiringCentroidVal}(y)(z))=\operatorname{SemiringCentroidVal}(y)(z)
+tests/GapSemiringCentroidMaps/article.tex:16:54: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\Rightarrow \forall y\in X,\ \operatorname{SemiringCentroidId}(y)=y
+tests/GapSemiringCentroidMaps/article.tex:20:77: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\Rightarrow \operatorname{SemiringCentroidCentral}=\operatorname{SemiringCentroidMult}
+tests/GapSemiringCentroidMaps/article.tex:24:77: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Semiring}(X)\Rightarrow \operatorname{SemiringCentroidIso}=\operatorname{SemiringCentroidMult}
+tests/GapSemiringCentroidMaps/article.tex: 0 definitions, 5 claims
+  results: 16 compiled, 0 failed, 0 prose (of 16)
+  all: 16 compiled, 0 failed, 0 prose (of 16)

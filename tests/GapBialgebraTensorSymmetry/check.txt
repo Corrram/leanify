@@ -1,0 +1,6 @@
+tests/GapBialgebraTensorSymmetry/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBBialgebraTensorSwap},\ \operatorname{JBBialgebraTensorSwapProperty}(x)
+tests/GapBialgebraTensorSymmetry/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBBialgebraTensorAssoc},\ \operatorname{JBBialgebraTensorAssocProperty}(x)
+tests/GapBialgebraTensorSymmetry/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBBialgebraTensorPair},\ \operatorname{JBBialgebraTensorPairProperty}(x)
+tests/GapBialgebraTensorSymmetry/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

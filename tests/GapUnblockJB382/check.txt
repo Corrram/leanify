@@ -1,0 +1,7 @@
+tests/GapUnblockJB382/article.tex:15:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBStereoSourceOf}(X),\ \operatorname{stereoSourceValid}(y)
+tests/GapUnblockJB382/article.tex:19:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \operatorname{stereoChart}=\operatorname{stereoProject}
+tests/GapUnblockJB382/article.tex:23:91: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBStereoTargetOf}(X),\ \operatorname{stereoProject}(\operatorname{stereoLift}(y))=y
+tests/GapUnblockJB382/article.tex:27:91: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBStereoSourceOf}(X),\ \operatorname{stereoLift}(\operatorname{stereoProject}(y))=y
+tests/GapUnblockJB382/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

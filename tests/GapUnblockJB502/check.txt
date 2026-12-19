@@ -1,0 +1,6 @@
+tests/GapUnblockJB502/article.tex:15:44: info: claim 0: \forall x\in \operatorname{JBPosteriorRuleOf},\ \operatorname{riskOptimal}(\operatorname{posteriorDecision}(x))
+tests/GapUnblockJB502/article.tex:19:44: info: claim 1: \forall x\in \operatorname{JBPosteriorRuleOf},\ \operatorname{riskAvg}(\operatorname{posteriorDecision}(x))=\operatorname{posteriorLower}(x)
+tests/GapUnblockJB502/article.tex:23:44: info: claim 2: \forall x\in \operatorname{JBPosteriorRuleOf},\ \operatorname{riskAvg}(\operatorname{posteriorDecision}(x))=\operatorname{riskBayes}(\operatorname{posteriorDecision}(x))
+tests/GapUnblockJB502/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

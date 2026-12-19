@@ -1,0 +1,4 @@
+tests/GapRingLimitSymmetries/article.tex:8:137: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{RingDiagram}(X),\ \forall z\in \operatorname{RingStageSymmetry}(X)\text{ with }\operatorname{RingStageSymmetryOf}(y)(z),\ \operatorname{RingSymmetryTransport}(z)=\operatorname{RingSymmetryMap}(z)
+tests/GapRingLimitSymmetries/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

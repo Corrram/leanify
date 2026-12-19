@@ -1,0 +1,5 @@
+tests/GapUnblockJB755/article.tex:15:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBControlledOperatorOf}(X),\ \operatorname{controlledOperatorCont}(y)
+tests/GapUnblockJB755/article.tex:19:35: info: claim 1: \operatorname{unitBasisImage}=\operatorname{unitBasisOriginal}
+tests/GapUnblockJB755/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 513, batch JB513)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Constructing a measure on measurable sets}
+
+\begin{lemma}\label{value}
+Let $X$ be a measurable space and let $z$ be a measure construction sample on $X$. Then the constructed measure value of $z$ equals the prescribed measurable set value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $X$ be a measurable space and let $z$ be a measure construction sample on $X$. Then $z$ is compatible with vanishing of the constructed measure on the empty set.
+\end{lemma}
+
+\end{document}

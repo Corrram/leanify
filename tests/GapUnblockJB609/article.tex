@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 219, batch JB219)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Multiplicative discrete convolution}
+
+\begin{lemma}\label{left}
+Let $M$ be a monoid and let $z$ be a multiplicative convolution test on $M$. Then $z$ is homogeneous in the first multiplicative convolution argument.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $M$ be a monoid and let $z$ be a multiplicative convolution test on $M$. Then the multiplicative convolution value after right scaling of $z$ equals the scaled multiplicative convolution value of $z$.
+\end{lemma}
+
+\end{document}

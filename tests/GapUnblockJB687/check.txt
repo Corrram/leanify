@@ -1,0 +1,5 @@
+tests/GapUnblockJB687/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{denseRecovery}=\operatorname{denseDirect}
+tests/GapUnblockJB687/article.tex:19:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedRing}(X)\Rightarrow \operatorname{ringDenseExtension}=\operatorname{ringDenseValue}
+tests/GapUnblockJB687/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 623, batch JB623)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Passing to a measurable copy}
+
+\begin{lemma}\label{point}
+Let $X$ be a measurable space and let $z$ be a measurable power copy sample on $X$. Then the point after measurable reidentification of $z$ equals the original measurable point of $z$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $X$ be a measurable space and let $z$ be a measurable power copy sample on $X$. Then $z$ is compatible with cancellation by the inverse measurable identification.
+\end{lemma}
+
+\end{document}

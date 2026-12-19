@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 327, batch JB327)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Operator matrix entries}
+
+\begin{lemma}\label{entry}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then the operator matrix entry of $z$ equals the linear matrix entry of $z$.
+\end{lemma}
+
+\begin{lemma}\label{transpose}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then $z$ is compatible with transposition of operator matrices.
+\end{lemma}
+
+\begin{lemma}\label{ring}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then $z$ is compatible with the ring identification.
+\end{lemma}
+
+\begin{lemma}\label{star}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then $z$ is compatible with the star algebra identification.
+\end{lemma}
+
+\begin{lemma}\label{one}
+Let $A$ be a unital $C^*$-algebra and let $z$ be an operator matrix sample on $A$. Then $z$ is compatible with the single entry representation.
+\end{lemma}
+
+\end{document}

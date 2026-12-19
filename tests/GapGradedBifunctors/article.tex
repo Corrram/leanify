@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Components of graded bifunctors}
+
+\begin{lemma}\label{value}
+Let $C$ be a category with coproducts and let $S$ be a graded bifunctor input in $C$.
+Then the graded bifunctor value of $S$ equals the regrouped bifunctor value of $S$.
+\end{lemma}
+
+\begin{lemma}\label{component}
+Let $C$ be a category with coproducts and let $S$ be a graded bifunctor input in $C$.
+Then the graded bifunctor value of $S$ equals the graded image component of $S$.
+\end{lemma}
+
+\begin{lemma}\label{inclusion}
+Let $C$ be a category with coproducts and let $S$ be a graded bifunctor input in $C$.
+Then the graded summand map of $S$ equals the regrouping inclusion of $S$.
+\end{lemma}
+
+\begin{lemma}\label{descent}
+Let $C$ be a category with coproducts and let $S$ be a graded bifunctor cocone in $C$.
+Then the graded descent of $S$ equals the regrouping descent of $S$.
+\end{lemma}
+
+\begin{lemma}\label{restriction}
+Let $C$ be a category with coproducts and let $S$ be a graded bifunctor cocone in $C$.
+Then the restriction to the graded summand of $S$ equals the graded cocone leg of $S$.
+\end{lemma}
+
+\end{document}

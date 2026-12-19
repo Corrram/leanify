@@ -1,0 +1,4 @@
+tests/GapSliceArrowProperties/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{ArrowsOf}(X)\to \mathrm{Prop},\ \forall z\in X,\ \forall s\in X,\ \forall t\in \operatorname{ArrowsOf}(X)\text{ with }\operatorname{source}(t)(z)\land \operatorname{target}(t)(s),\ \operatorname{SlAPQOver}(y)(t)\Leftrightarrow \operatorname{SlAPQUnder}(y)(t)
+tests/GapSliceArrowProperties/article.tex: 0 definitions, 1 claims
+  results: 3 compiled, 0 failed, 0 prose (of 3)
+  all: 3 compiled, 0 failed, 0 prose (of 3)

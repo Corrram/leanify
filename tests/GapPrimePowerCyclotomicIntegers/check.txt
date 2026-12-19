@@ -1,0 +1,6 @@
+tests/GapPrimePowerCyclotomicIntegers/article.tex:8:57: info: claim 0: \forall x\in \operatorname{JBCyclotomicAdjoin1},\ \operatorname{JBCyclotomicAdjoin1Property}(x)
+tests/GapPrimePowerCyclotomicIntegers/article.tex:12:59: info: claim 1: \forall x\in \operatorname{JBCyclotomicGen10},\ \operatorname{JBCyclotomicGen10Property}(x)
+tests/GapPrimePowerCyclotomicIntegers/article.tex:16:70: info: claim 2: \forall x\in \operatorname{JBCyclotomicGen11},\ \operatorname{JBCyclotomicGen11Property}(x)
+tests/GapPrimePowerCyclotomicIntegers/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

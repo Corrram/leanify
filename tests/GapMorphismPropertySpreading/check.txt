@@ -1,0 +1,6 @@
+tests/GapMorphismPropertySpreading/article.tex:10:64: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSpMPzQInputOf}(X)\text{ with }\operatorname{SpMPzQContains}(y),\ \operatorname{SpMPzQMember}(y)
+tests/GapMorphismPropertySpreading/article.tex:14:64: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSpMPzQInputOf}(X)\text{ with }\operatorname{SpMPzQMember}(y),\ \operatorname{SpMPzQContains}(y)
+tests/GapMorphismPropertySpreading/article.tex:18:63: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFSpMPzQFilteredOf}(X)\text{ with }\operatorname{SpMPzQCondition}(y),\ \operatorname{SpMPzQSpreads}(y)
+tests/GapMorphismPropertySpreading/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

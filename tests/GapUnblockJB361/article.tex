@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 95, batch JB95)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products of hom spaces}
+
+\begin{lemma}\label{operator}
+Let $K$ be a field and let $p$ be a finite dimensional vector space pair over $K$. Then the underlying module map of the tensor hom isomorphism of $p$ equals the tensor hom map of the underlying pair of $p$.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $K$ be a field and let $p$ be a finite dimensional vector space pair over $K$. Then the basis tensor hom isomorphism of $p$ equals the tensor hom isomorphism of $p$.
+\end{lemma}
+
+\begin{lemma}\label{two}
+Let $K$ be a field and let $p$ be a tensor hom datum over $K$. Then the underlying module map of the double hom isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $K$ be a field and let $p$ be a tensor hom datum over $K$. Then the underlying module map of the left tensor hom isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $K$ be a field and let $p$ be a tensor hom datum over $K$. Then the underlying module map of the right tensor hom isomorphism of $p$ is bijective on the underlying modules.
+\end{lemma}
+
+\end{document}

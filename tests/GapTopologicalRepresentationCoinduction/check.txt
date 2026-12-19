@@ -1,0 +1,5 @@
+tests/GapTopologicalRepresentationCoinduction/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBTopRepConstant},\ \operatorname{JBTopRepConstantProperty}(x)
+tests/GapTopologicalRepresentationCoinduction/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBTopRepCoind},\ \operatorname{JBTopRepCoindProperty}(x)
+tests/GapTopologicalRepresentationCoinduction/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

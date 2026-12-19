@@ -1,0 +1,5 @@
+tests/GapOppositeContractibleComparisons/article.tex:10:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \operatorname{OpCnTrQFirst}=\operatorname{OpCnTrQIdentity}
+tests/GapOppositeContractibleComparisons/article.tex:14:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \operatorname{OpCnTrQSecond}=\operatorname{OpCnTrQIdentity}
+tests/GapOppositeContractibleComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

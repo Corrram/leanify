@@ -1,0 +1,7 @@
+tests/GapSemigroupCompositeImages/article.tex:8:59: info: claim 0: \operatorname{SemigrpMarkedCompositeDirect}=\operatorname{SemigrpMarkedCompositeSequential}
+tests/GapSemigroupCompositeImages/article.tex:12:68: info: claim 1: \operatorname{AddSemigrpMarkedCompositeDirect}=\operatorname{AddSemigrpMarkedCompositeSequential}
+tests/GapSemigroupCompositeImages/article.tex:16:55: info: claim 2: \operatorname{MagmaCatMarkedCompositeDirect}=\operatorname{MagmaCatMarkedCompositeSequential}
+tests/GapSemigroupCompositeImages/article.tex:20:64: info: claim 3: \operatorname{AddMagmaCatMarkedCompositeDirect}=\operatorname{AddMagmaCatMarkedCompositeSequential}
+tests/GapSemigroupCompositeImages/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

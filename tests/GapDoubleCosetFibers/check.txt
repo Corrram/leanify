@@ -1,0 +1,4 @@
+tests/GapDoubleCosetFibers/article.tex:8:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \operatorname{QuotientDoubleCoset}=\operatorname{FiberDoubleCoset}
+tests/GapDoubleCosetFibers/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

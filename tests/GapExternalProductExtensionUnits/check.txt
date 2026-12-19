@@ -1,0 +1,5 @@
+tests/GapExternalProductExtensionUnits/article.tex:10:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \operatorname{ExtPrUXLeft}=\operatorname{ExtPrUXLeftTensor}
+tests/GapExternalProductExtensionUnits/article.tex:14:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\Rightarrow \operatorname{ExtPrUXRight}=\operatorname{ExtPrUXRightTensor}
+tests/GapExternalProductExtensionUnits/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

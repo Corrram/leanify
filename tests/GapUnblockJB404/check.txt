@@ -1,0 +1,6 @@
+tests/GapUnblockJB404/article.tex:15:77: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{HomotopicalAlgebra.ModelCategory}(X)\Rightarrow \forall y\in \operatorname{JBMCofOf}(X),\ \operatorname{mCofHoArrWeak}(\operatorname{cofHomotopyComparison}(y))
+tests/GapUnblockJB404/article.tex:19:77: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{HomotopicalAlgebra.ModelCategory}(X)\Rightarrow \forall y\in \operatorname{JBMCofArrOf}(X),\ \operatorname{mCofHoArrWeak}(\operatorname{cofHomotopyQuotient}(y))\Leftrightarrow \operatorname{mCofArrWeak}(y)
+tests/GapUnblockJB404/article.tex:23:77: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{HomotopicalAlgebra.ModelCategory}(X)\Rightarrow \forall y\in \operatorname{JBMBifArrOf}(X),\ \operatorname{mCofHoArrWeak}(\operatorname{bifCofResolution}(y))\Leftrightarrow \operatorname{mBifArrWeak}(y)
+tests/GapUnblockJB404/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

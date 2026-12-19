@@ -1,0 +1,4 @@
+tests/GapFiniteActionQuotientProjections/article.tex:10:49: info: claim 0: \forall x\in \operatorname{JFFiAcQuPQInputOf},\ \operatorname{FiAcQuPQLaw}(x)
+tests/GapFiniteActionQuotientProjections/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

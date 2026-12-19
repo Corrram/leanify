@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 128, batch JB128)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Orthonormal frames in the plane}
+
+\begin{lemma}\label{image}
+Let $E$ be a Hilbert space and let $p$ be a complex plane identification in $E$. Then the plane identification of the image frame of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{transport}
+Let $E$ be a Hilbert space and let $p$ be a plane transport datum in $E$. Then the plane identification of the transported plane frame of $p$ equals the transported plane identification of $p$.
+\end{lemma}
+
+\begin{lemma}\label{onto}
+Let $E$ be a Hilbert space and let $p$ be an orthonormal plane frame in $E$. Then the plane identification of $p$ is surjective.
+\end{lemma}
+
+\end{document}

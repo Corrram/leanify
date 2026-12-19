@@ -1,0 +1,7 @@
+tests/GapFilteredGroupClasses/article.tex:8:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.IsFiltered}(X)\Rightarrow \operatorname{GrpCatSystemViaLeg}=\operatorname{GrpCatSystemRepresentative}
+tests/GapFilteredGroupClasses/article.tex:12:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.IsFiltered}(X)\Rightarrow \operatorname{GrpCatSystemViaForget}=\operatorname{GrpCatSystemRepresentative}
+tests/GapFilteredGroupClasses/article.tex:16:100: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.IsFiltered}(X)\Rightarrow \operatorname{AddGrpCatSystemViaLeg}=\operatorname{AddGrpCatSystemRepresentative}
+tests/GapFilteredGroupClasses/article.tex:20:100: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.IsFiltered}(X)\Rightarrow \operatorname{AddGrpCatSystemViaForget}=\operatorname{AddGrpCatSystemRepresentative}
+tests/GapFilteredGroupClasses/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

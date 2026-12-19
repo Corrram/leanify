@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 160, batch JB160)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Duality of left homotopies}
+
+\begin{lemma}\label{return}
+Let $C$ be a category and let $p$ be a left homotopy witness in $C$. Then the recovered left homotopy of the dual right homotopy of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{opposite}
+Let $C$ be a category and let $p$ be an opposite right homotopy witness in $C$. Then the dual right homotopy of the recovered left homotopy of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{swap}
+Let $C$ be a category and let $p$ be a left homotopy witness in $C$. Then the reversed left homotopy of the reversed left homotopy of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{order}
+Let $C$ be a category and let $p$ be a left homotopy witness in $C$. Then $p$ is compatible with interchange of the left endpoints.
+\end{lemma}
+
+\end{document}

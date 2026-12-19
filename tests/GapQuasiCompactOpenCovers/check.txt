@@ -1,0 +1,5 @@
+tests/GapQuasiCompactOpenCovers/article.tex:8:49: info: claim 0: \forall x\in \operatorname{JBQuasiCompactRecovery},\ \operatorname{JBQuasiCompactRecoveryProperty}(x)
+tests/GapQuasiCompactOpenCovers/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBQuasiCompactResize},\ \operatorname{JBQuasiCompactResizeProperty}(x)
+tests/GapQuasiCompactOpenCovers/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

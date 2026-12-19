@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 137, batch JB137)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Disintegration of finite joint kernels}
+
+\begin{lemma}\label{markov}
+Let $p$ be a finite kernel disintegration datum. Then the chosen conditional factor of $p$ is Markov in the second factor.
+\end{lemma}
+
+\begin{lemma}\label{disintegration}
+Let $p$ be a finite kernel disintegration datum. Then the chosen conditional factor of $p$ is reconstructing the joint kernel.
+\end{lemma}
+
+\begin{lemma}\label{borel}
+Let $p$ be a generated kernel disintegration datum. Then the Borel conditional factor of $p$ is reconstructing the joint kernel.
+\end{lemma}
+
+\begin{lemma}\label{real}
+Let $p$ be a real kernel disintegration datum. Then the real conditional factor of $p$ is reconstructing the joint kernel.
+\end{lemma}
+
+\end{document}

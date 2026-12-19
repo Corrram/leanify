@@ -1,0 +1,5 @@
+tests/GapAbelianSquareSequences/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBAbelianPullbackZero},\ \operatorname{JBAbelianPullbackZeroProperty}(x)
+tests/GapAbelianSquareSequences/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBAbelianPushoutZero},\ \operatorname{JBAbelianPushoutZeroProperty}(x)
+tests/GapAbelianSquareSequences/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

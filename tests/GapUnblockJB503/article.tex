@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 166, batch JB166)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite dimensional Brownian laws}
+
+\begin{lemma}\label{cov}
+Let $p$ be a marked Brownian grid. Then the Brownian grid covariance of $p$ equals the Brownian matrix entry of $p$.
+\end{lemma}
+
+\begin{lemma}\label{time}
+Let $p$ be a marked Brownian grid. Then the Brownian matrix entry of $p$ equals the earlier grid time of $p$.
+\end{lemma}
+
+\begin{lemma}\label{matrix}
+Let $p$ be a marked Brownian grid. Then $p$ is of positive semidefinite covariance.
+\end{lemma}
+
+\begin{lemma}\label{restriction}
+Let $p$ be a marked Brownian grid. Then $p$ is consistent under grid restriction.
+\end{lemma}
+
+\end{document}

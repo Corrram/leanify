@@ -1,0 +1,6 @@
+tests/GapClosedLatticeCarriers/article.tex:8:30: info: claim 0: \forall x\in \operatorname{JBClosedSublattice},\ \operatorname{JBClosedSublatticeProperty}(x)
+tests/GapClosedLatticeCarriers/article.tex:12:34: info: claim 1: \forall x\in \operatorname{JBClosedBoolean},\ \operatorname{JBClosedBooleanProperty}(x)
+tests/GapClosedLatticeCarriers/article.tex:16:51: info: claim 2: \forall x\in \operatorname{JBClosedIntervalEnds},\ \operatorname{JBClosedIntervalEndsProperty}(x)
+tests/GapClosedLatticeCarriers/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

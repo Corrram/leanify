@@ -1,0 +1,5 @@
+tests/GapUnblockJB1824/article.tex:15:38: info: claim 0: \operatorname{finiteKernelSeriesPoint}=\operatorname{finiteKernelSeriesBase}
+tests/GapUnblockJB1824/article.tex:19:38: info: claim 1: \forall x\in \operatorname{JBFiniteKernelSeriesOf},\ \operatorname{finiteKernelSeriesRecover}(x)
+tests/GapUnblockJB1824/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 100, batch JB100)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Composition and transport of alternating operations}
+
+\begin{lemma}\label{pullback}
+Let $E$ be a real normed space and let $p$ be an alternating composition datum on $E$. Then the underlying multilinear operation of the alternating pullback of $p$ equals the multilinear pullback of $p$.
+\end{lemma}
+
+\begin{lemma}\label{post}
+Let $E$ be a real normed space and let $p$ be an alternating composition datum on $E$. Then the underlying multilinear operation of the alternating postcomposition of $p$ equals the multilinear postcomposition of $p$.
+\end{lemma}
+
+\begin{lemma}\label{slot}
+Let $E$ be a real normed space and let $p$ be an alternating slot datum on $E$. Then the alternating slot map of $p$ equals the multilinear slot map of $p$.
+\end{lemma}
+
+\begin{lemma}\label{conjugate}
+Let $E$ be a real normed space and let $p$ be an alternating transport datum on $E$. Then the alternating conjugate of $p$ equals the successive transport of $p$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapUnblockJB622/article.tex:15:68: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{JBDilaTestOf}(X),\ \operatorname{dilaTestFormula}(y)
+tests/GapUnblockJB622/article.tex:19:68: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \operatorname{dilaTestValue}=\operatorname{dilaTestPrediction}
+tests/GapUnblockJB622/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

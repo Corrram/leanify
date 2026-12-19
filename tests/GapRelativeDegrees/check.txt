@@ -1,0 +1,5 @@
+tests/GapRelativeDegrees/article.tex:8:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{FiniteRelativeDegreePair}(X)\text{ with }\operatorname{PairDecreasing}(y),\ \operatorname{PairRelativeDegree}(y)=1
+tests/GapRelativeDegrees/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{FiniteRelativeDegreePair}(X)\text{ with }\operatorname{PairRelativeDegree}(y)=1,\ \operatorname{PairDecreasing}(y)
+tests/GapRelativeDegrees/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,9 @@
+tests/GapAdditiveGroupWords/article.tex:8:65: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{FreeAddGroup}(X),\ \operatorname{WordToFreeAdd}(\operatorname{FreeAddToWord}(y))=y
+tests/GapAdditiveGroupWords/article.tex:12:56: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JCGroupWordOf}(X),\ \operatorname{FreeAddToWord}(\operatorname{WordToFreeAdd}(y))=\operatorname{WordReduce}(y)
+tests/GapAdditiveGroupWords/article.tex:16:65: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{FreeAddGroup}(X)\text{ with }\operatorname{FreeAddSumZero}(y),\ \operatorname{SignedWordEmpty}(\operatorname{FreeAddToWord}(y))
+tests/GapAdditiveGroupWords/article.tex:20:65: info: claim 3: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{FreeAddGroup}(X)\text{ with }\operatorname{SignedWordEmpty}(\operatorname{FreeAddToWord}(y)),\ \operatorname{FreeAddSumZero}(y)
+tests/GapAdditiveGroupWords/article.tex:24:124: info: claim 4: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{ChoiceOfBijection}(X)(Y),\ \forall s\in \operatorname{FreeGroup}(X),\ \operatorname{FreeGroupUnlabel}(z)(\operatorname{FreeGroupRelabel}(z)(s))=s
+tests/GapAdditiveGroupWords/article.tex:28:133: info: claim 5: \forall X\in \mathrm{Type},\ \forall Y\in \mathrm{Type},\ \forall z\in \operatorname{ChoiceOfBijection}(X)(Y),\ \forall s\in \operatorname{FreeAddGroup}(X),\ \operatorname{FreeAddGroupUnlabel}(z)(\operatorname{FreeAddGroupRelabel}(z)(s))=s
+tests/GapAdditiveGroupWords/article.tex: 0 definitions, 6 claims
+  results: 16 compiled, 0 failed, 0 prose (of 16)
+  all: 16 compiled, 0 failed, 0 prose (of 16)

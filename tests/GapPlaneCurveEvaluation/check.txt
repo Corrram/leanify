@@ -1,0 +1,4 @@
+tests/GapPlaneCurveEvaluation/article.tex:8:64: info: claim 0: \operatorname{PlaneEvaluationVia}=\operatorname{PlaneEvaluationDirect}
+tests/GapPlaneCurveEvaluation/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

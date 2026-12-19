@@ -1,0 +1,5 @@
+tests/GapDialecticaTensorComponents/article.tex:10:100: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasFiniteProducts}(X)\land \operatorname{CategoryTheory.Limits.HasPullbacks}(X)\Rightarrow \operatorname{DiTsCpQSource}=\operatorname{DiTsCpQSourceProduct}
+tests/GapDialecticaTensorComponents/article.tex:14:100: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Limits.HasFiniteProducts}(X)\land \operatorname{CategoryTheory.Limits.HasPullbacks}(X)\Rightarrow \operatorname{DiTsCpQTarget}=\operatorname{DiTsCpQTargetProduct}
+tests/GapDialecticaTensorComponents/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

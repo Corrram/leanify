@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 135, batch JB135)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Riesz content on compact sets}
+
+\begin{lemma}\label{regular}
+Let $p$ be a compact Riesz test. Then $p$ is regular in its content.
+\end{lemma}
+
+\begin{lemma}\label{content}
+Let $p$ be a compact Riesz test. Then the Riesz content value of $p$ equals the compact majorant infimum of $p$.
+\end{lemma}
+
+\begin{lemma}\label{measure}
+Let $p$ be a compact Riesz test. Then the Riesz measure value of $p$ equals the Riesz content value of $p$.
+\end{lemma}
+
+\end{document}

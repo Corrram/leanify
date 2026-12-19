@@ -1,0 +1,7 @@
+tests/GapOreInvariants/article.tex:8:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{MulUnaryOreLift}=\operatorname{MulUnaryOreRep}
+tests/GapOreInvariants/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{MulBinaryOreLift}=\operatorname{MulBinaryOreRep}
+tests/GapOreInvariants/article.tex:16:92: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddUnaryOreLift}=\operatorname{AddUnaryOreRep}
+tests/GapOreInvariants/article.tex:20:93: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddBinaryOreLift}=\operatorname{AddBinaryOreRep}
+tests/GapOreInvariants/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

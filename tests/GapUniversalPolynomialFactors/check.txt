@@ -1,0 +1,6 @@
+tests/GapUniversalPolynomialFactors/article.tex:8:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{FactorizationProblem}(X),\ \operatorname{UniversalFactorPairMultiply}(\operatorname{UniversalFactorPairMap}(y))=\operatorname{UniversalFactorPolynomialMap}(y)
+tests/GapUniversalPolynomialFactors/article.tex:12:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{FactorizationProblem}(X),\ \operatorname{UniversalCoprimeFactorPairMultiply}(\operatorname{UniversalCoprimeFactorPairMap}(y))=\operatorname{UniversalCoprimeFactorPolynomialMap}(y)
+tests/GapUniversalPolynomialFactors/article.tex:16:86: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{FactorizationProblem}(X),\ \operatorname{UniversalCoprimeFactorPairIsCoprime}(\operatorname{UniversalCoprimeFactorPairMap}(y))
+tests/GapUniversalPolynomialFactors/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

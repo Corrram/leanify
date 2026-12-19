@@ -1,0 +1,5 @@
+tests/GapJoinsBySaturation/article.tex:8:75: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \operatorname{MulSaturationJoin}=\operatorname{MulSaturationAfterJoin}
+tests/GapJoinsBySaturation/article.tex:12:94: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddSaturationJoin}=\operatorname{AddSaturationAfterJoin}
+tests/GapJoinsBySaturation/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

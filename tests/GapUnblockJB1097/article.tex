@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 461, batch JB461)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coordinate filtrations on sequences}
+
+\begin{lemma}\label{past}
+Let $E$ be a measurable space and let $z$ be a filtration sample on $E$. Then $z$ is compatible with the past coordinate filtration.
+\end{lemma}
+
+\begin{lemma}\label{finite}
+Let $E$ be a measurable space and let $z$ be a filtration sample on $E$. Then $z$ is compatible with finite coordinate observation.
+\end{lemma}
+
+\begin{lemma}\label{tail}
+Let $E$ be a measurable space and let $z$ be a filtration sample on $E$. Then $z$ is compatible with exterior cylinder events.
+\end{lemma}
+
+\end{document}

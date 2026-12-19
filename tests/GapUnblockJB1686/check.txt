@@ -1,0 +1,5 @@
+tests/GapUnblockJB1686/article.tex:15:51: info: claim 0: \operatorname{truncatedCollapsePoint}=\operatorname{truncatedCollapseBase}
+tests/GapUnblockJB1686/article.tex:19:51: info: claim 1: \forall x\in \operatorname{JBTruncatedCollapseOf},\ \operatorname{truncatedCollapseMap}(x)
+tests/GapUnblockJB1686/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

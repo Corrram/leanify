@@ -1,0 +1,8 @@
+tests/GapUnblockJB817/article.tex:15:39: info: claim 0: \forall x\in \operatorname{JBSpanningRealOf},\ \operatorname{spanningRealDominated}(x)
+tests/GapUnblockJB817/article.tex:19:39: info: claim 1: \forall x\in \operatorname{JBSpanningRealOf},\ \operatorname{spanningRealDisjoint}(x)
+tests/GapUnblockJB817/article.tex:23:39: info: claim 2: \forall x\in \operatorname{JBSpanningRealOf},\ \operatorname{spanningRealRectangle}(x)
+tests/GapUnblockJB817/article.tex:27:39: info: claim 3: \forall x\in \operatorname{JBSpanningRealOf},\ \operatorname{spanningRealPower}(x)
+tests/GapUnblockJB817/article.tex:31:39: info: claim 4: \forall x\in \operatorname{JBSpanningRealOf},\ \operatorname{spanningRealRay}(x)
+tests/GapUnblockJB817/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

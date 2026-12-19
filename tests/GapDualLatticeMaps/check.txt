@@ -1,0 +1,6 @@
+tests/GapDualLatticeMaps/article.tex:8:62: info: claim 0: \forall x\in \operatorname{JBCompleteInfHomA},\ \operatorname{JBCompleteInfHomPrimal}(\operatorname{JBCompleteInfHomDual}(x))=x
+tests/GapDualLatticeMaps/article.tex:12:62: info: claim 1: \forall x\in \operatorname{JBCompleteSupHomA},\ \operatorname{JBCompleteSupHomPrimal}(\operatorname{JBCompleteSupHomDual}(x))=x
+tests/GapDualLatticeMaps/article.tex:16:58: info: claim 2: \forall x\in \operatorname{JBCompleteLatticeHomA},\ \operatorname{JBCompleteLatticeHomPrimal}(\operatorname{JBCompleteLatticeHomDual}(x))=x
+tests/GapDualLatticeMaps/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

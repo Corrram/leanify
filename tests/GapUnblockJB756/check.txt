@@ -1,0 +1,5 @@
+tests/GapUnblockJB756/article.tex:15:36: info: claim 0: \forall x\in \operatorname{JBFunctionRestrictionOf},\ \operatorname{functionRestrictionSep}(x)
+tests/GapUnblockJB756/article.tex:19:36: info: claim 1: \operatorname{functionRestrictionComplex}=\operatorname{functionRestrictionReal}
+tests/GapUnblockJB756/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

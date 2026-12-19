@@ -1,0 +1,6 @@
+tests/GapSeriesCoefficients/article.tex:8:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{BinomialExponentData}(X),\ \operatorname{PowerSeries.constantCoeff}(\operatorname{FormalBinomialSeries}(y))=1
+tests/GapSeriesCoefficients/article.tex:12:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{NonzeroSeriesChoice}(X),\ \neg (\operatorname{FirstUnitSeriesCoefficient}(y)=0)
+tests/GapSeriesCoefficients/article.tex:16:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{NonzeroSeriesChoice}(X)\text{ with }\operatorname{FirstUnitSeriesNormalized}(y),\ \operatorname{FirstUnitSeriesCoefficient}(y)=1
+tests/GapSeriesCoefficients/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapBoundVariableAssignments/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBCombinedFormula},\ \operatorname{JBCombinedFormulaProperty}(x)
+tests/GapBoundVariableAssignments/article.tex:12:37: info: claim 1: \forall x\in \operatorname{JBCombinedTerm},\ \operatorname{JBCombinedTermProperty}(x)
+tests/GapBoundVariableAssignments/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

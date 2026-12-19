@@ -1,0 +1,5 @@
+tests/GapLieWordEvaluation/article.tex:8:125: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{BracketValueQuotient}=\operatorname{BracketValueDirect}
+tests/GapLieWordEvaluation/article.tex:12:125: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{BracketValueAlgebra}=\operatorname{BracketValueDirect}
+tests/GapLieWordEvaluation/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

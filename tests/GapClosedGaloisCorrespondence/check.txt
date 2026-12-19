@@ -1,0 +1,5 @@
+tests/GapClosedGaloisCorrespondence/article.tex:8:115: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\land \operatorname{IsGalois}(X)(Y)\Rightarrow \operatorname{ClosedCorrespondenceField}=\operatorname{ClosedFixedCoinsertion}
+tests/GapClosedGaloisCorrespondence/article.tex:12:121: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\land \operatorname{IsGalois}(X)(Y)\Rightarrow \operatorname{ClosedCorrespondenceSubgroup}=\operatorname{ClosedFixingInsertion}
+tests/GapClosedGaloisCorrespondence/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

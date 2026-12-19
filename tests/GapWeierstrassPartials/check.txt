@@ -1,0 +1,9 @@
+tests/GapWeierstrassPartials/article.tex:8:42: info: claim 0: \forall x\in \operatorname{CurveOverRing},\ \operatorname{CurvePresentationProjectiveX}(x)=\operatorname{TernaryDerivativeX}(\operatorname{CurvePresentationProjective}(x))
+tests/GapWeierstrassPartials/article.tex:12:42: info: claim 1: \forall x\in \operatorname{CurveOverRing},\ \operatorname{CurvePresentationProjectiveY}(x)=\operatorname{TernaryDerivativeY}(\operatorname{CurvePresentationProjective}(x))
+tests/GapWeierstrassPartials/article.tex:16:42: info: claim 2: \forall x\in \operatorname{CurveOverRing},\ \operatorname{CurvePresentationProjectiveZ}(x)=\operatorname{TernaryDerivativeZ}(\operatorname{CurvePresentationProjective}(x))
+tests/GapWeierstrassPartials/article.tex:20:42: info: claim 3: \forall x\in \operatorname{CurveOverRing},\ \operatorname{CurvePresentationJacobianX}(x)=\operatorname{TernaryDerivativeX}(\operatorname{CurvePresentationJacobian}(x))
+tests/GapWeierstrassPartials/article.tex:24:42: info: claim 4: \forall x\in \operatorname{CurveOverRing},\ \operatorname{CurvePresentationJacobianY}(x)=\operatorname{TernaryDerivativeY}(\operatorname{CurvePresentationJacobian}(x))
+tests/GapWeierstrassPartials/article.tex:28:42: info: claim 5: \forall x\in \operatorname{CurveOverRing},\ \operatorname{CurvePresentationJacobianZ}(x)=\operatorname{TernaryDerivativeZ}(\operatorname{CurvePresentationJacobian}(x))
+tests/GapWeierstrassPartials/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

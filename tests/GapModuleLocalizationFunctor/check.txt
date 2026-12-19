@@ -1,0 +1,5 @@
+tests/GapModuleLocalizationFunctor/article.tex:8:129: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{ModuleFractionArrow}(X),\ \forall z\in \operatorname{ModuleFractionSource}(X)\text{ with }\operatorname{ModuleFractionSourceBaseOf}(y)(z),\ \operatorname{LocalizedArrowValue}(\operatorname{LocalizedSourceValue}(z))=\operatorname{LocalizedTargetValue}(\operatorname{OriginalArrowValue}(z))
+tests/GapModuleLocalizationFunctor/article.tex:12:129: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{ModuleFractionArrow}(X),\ \forall z\in \operatorname{LocalizedArrowSource}(X)\text{ with }\operatorname{LocalizedArrowSourceBaseOf}(y)(z),\ \operatorname{LocalizedSourceZero}(z)\Rightarrow \operatorname{LocalizedTargetZero}(\operatorname{LocalizedArrowValue}(z))
+tests/GapModuleLocalizationFunctor/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

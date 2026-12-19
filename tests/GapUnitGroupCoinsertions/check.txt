@@ -1,0 +1,5 @@
+tests/GapUnitGroupCoinsertions/article.tex:8:65: info: claim 0: \operatorname{MulUnitCoinsertionChosen}=\operatorname{MulUnitCoinsertionUnits}
+tests/GapUnitGroupCoinsertions/article.tex:12:60: info: claim 1: \operatorname{AddUnitCoinsertionChosen}=\operatorname{AddUnitCoinsertionUnits}
+tests/GapUnitGroupCoinsertions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

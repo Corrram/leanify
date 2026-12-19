@@ -1,0 +1,7 @@
+tests/GapVectorListConversions/article.tex:8:26: info: claim 0: \forall x\in \operatorname{JBVectorSplit},\ \operatorname{JBVectorSplitProperty}(x)
+tests/GapVectorListConversions/article.tex:12:32: info: claim 1: \forall x\in \operatorname{JBVectorScan},\ \operatorname{JBVectorScanProperty}(x)
+tests/GapVectorListConversions/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBVectorZip},\ \operatorname{JBVectorZipProperty}(x)
+tests/GapVectorListConversions/article.tex:20:35: info: claim 3: \forall x\in \operatorname{JBVectorShift},\ \operatorname{JBVectorShiftProperty}(x)
+tests/GapVectorListConversions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

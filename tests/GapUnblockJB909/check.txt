@@ -1,0 +1,8 @@
+tests/GapUnblockJB909/article.tex:15:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{JBOrderTopologyPairOf}(X),\ \operatorname{orderTopologyPairOrder}(y)
+tests/GapUnblockJB909/article.tex:19:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{JBOrderTopologyPairOf}(X),\ \operatorname{orderTopologyPairReverse}(y)
+tests/GapUnblockJB909/article.tex:23:88: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{JBOrderTopologyPairOf}(X),\ \operatorname{orderTopologyPairUpperPoint}(y)
+tests/GapUnblockJB909/article.tex:27:88: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{JBOrderTopologyPairOf}(X),\ \operatorname{orderTopologyPairLowerPoint}(y)
+tests/GapUnblockJB909/article.tex:31:88: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{JBOrderTopologyPairOf}(X),\ \operatorname{orderTopologyPairDual}(y)
+tests/GapUnblockJB909/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

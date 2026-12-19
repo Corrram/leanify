@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 123, batch JB123)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Linear extension from a free space}
+
+\begin{lemma}\label{linear}
+Let $K$ be a field and let $p$ be a free extension datum over $K$. Then the linear lifting image of $p$ equals the free linear extension of $p$.
+\end{lemma}
+
+\begin{lemma}\label{generator}
+Let $K$ be a field and let $p$ be a free extension datum over $K$. Then the standard basis data of the free linear extension of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{splitting}
+Let $K$ be a field and let $p$ be a free target surjection over $K$. Then $p$ is split by its chosen free section.
+\end{lemma}
+
+\begin{lemma}\label{injective}
+Let $K$ be a field and let $p$ be a free target surjection over $K$. Then the chosen free section of $p$ is injective.
+\end{lemma}
+
+\end{document}

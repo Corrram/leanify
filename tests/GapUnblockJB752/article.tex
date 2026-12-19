@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 290, batch JB290)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor evaluation of second derivatives}
+
+\begin{lemma}\label{tensor}
+Let $E$ be a real normed space and let $p$ be a second variation sample on $E$. Then the pure tensor second variation of $p$ equals the ordered second variation of $p$.
+\end{lemma}
+
+\begin{lemma}\label{within}
+Let $E$ be a real normed space and let $p$ be a second variation sample on $E$. Then $p$ is compatible with tensor evaluation within the neighborhood.
+\end{lemma}
+
+\begin{lemma}\label{holder}
+Let $E$ be a real normed space and let $p$ be a second variation sample on $E$. Then $p$ is pointwise Lipschitz in the first derivative.
+\end{lemma}
+
+\end{document}

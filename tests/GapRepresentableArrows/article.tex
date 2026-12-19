@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Morphism properties under representation}
+
+\begin{lemma}\label{yoneda}
+Let $C$ be a category and let $W$ be a class of morphisms in $C$. Let $A$ be a presheaf transformation on $C$.
+If $A$ is representable with property $W$, then $A$ is representable along Yoneda.
+\end{lemma}
+
+\begin{lemma}\label{relative}
+Let $C$ be a category and let $W$ be a class of morphisms in $C$. Let $A$ be a relative representability problem over $C$.
+If $A$ is relatively representable with property $W$, then $A$ is representable along the given functor.
+\end{lemma}
+
+\end{document}

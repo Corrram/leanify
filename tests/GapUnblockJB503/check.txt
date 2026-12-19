@@ -1,0 +1,7 @@
+tests/GapUnblockJB503/article.tex:15:36: info: claim 0: \operatorname{brownianGridCov}=\operatorname{brownianMatrix}
+tests/GapUnblockJB503/article.tex:19:36: info: claim 1: \operatorname{brownianMatrix}=\operatorname{brownianGridMin}
+tests/GapUnblockJB503/article.tex:23:36: info: claim 2: \forall x\in \operatorname{JBBrownianGridOf},\ \operatorname{brownianPositive}(x)
+tests/GapUnblockJB503/article.tex:27:36: info: claim 3: \forall x\in \operatorname{JBBrownianGridOf},\ \operatorname{brownianConsistent}(x)
+tests/GapUnblockJB503/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

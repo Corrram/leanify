@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 125, batch JB125)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases from independent tuples}
+
+\begin{lemma}\label{tuple}
+Let $K$ be a field and let $p$ be a full independent tuple over $K$. Then the tuple basis of $p$ is spanning its ambient space.
+\end{lemma}
+
+\begin{lemma}\label{positive}
+Let $K$ be a field and let $p$ be a nonempty full independent tuple over $K$. Then the nonempty tuple basis of $p$ is spanning its ambient space.
+\end{lemma}
+
+\begin{lemma}\label{square}
+Let $K$ be a field and let $p$ be an independent square array over $K$. Then the row basis of $p$ is spanning its ambient space.
+\end{lemma}
+
+\end{document}

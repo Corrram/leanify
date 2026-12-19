@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 366, batch JB366)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subordinate opens and sieve arrows}
+
+\begin{lemma}\label{value}
+Let $C$ be a category and let $z$ be a subordinate open sample in $C$. Then the cover cocone weight of $z$ equals the direct union weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{chosen}
+Let $C$ be a category and let $z$ be a subordinate open sample in $C$. Then $z$ is subordinate at the chosen index.
+\end{lemma}
+
+\begin{lemma}\label{cone}
+Let $C$ be a category and let $z$ be a subordinate open sample in $C$. Then $z$ is compatible with the marked leg of the cover cocone.
+\end{lemma}
+
+\begin{lemma}\label{return}
+Let $C$ be a category and let $z$ be a subordinate open sample in $C$. Then $z$ is recovered from the generated sieve.
+\end{lemma}
+
+\end{document}

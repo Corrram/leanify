@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Duality of adjunctions}
+
+\begin{lemma}\label{plain}
+Let $A$ be a bundled adjunction.
+Then the original adjunction of the opposite adjunction of $A$ equals $A$.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $B$ be a dual adjunction.
+Then the opposite adjunction of the original adjunction of $B$ equals $B$.
+\end{lemma}
+
+\begin{lemma}\label{identity}
+Let $A$ be a bundled adjunction.
+Then the adjunction codomain of the identity adjunction on the adjunction domain of $A$ equals the adjunction domain of $A$.
+\end{lemma}
+
+\end{document}

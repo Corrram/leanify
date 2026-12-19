@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 146, batch JB146)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rectangular arrays and semilinearity}
+
+\begin{lemma}\label{array}
+Let $R$ be a commutative ring and let $p$ be a twisted coefficient array over $R$. Then the twisted array of the twisted coordinate pairing of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{map}
+Let $R$ be a commutative ring and let $p$ be a coordinate sesquilinear pairing over $R$. Then the twisted coordinate pairing of the twisted array of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{entries}
+Let $R$ be a commutative ring and let $p$ be a twisted coefficient array over $R$. Then $p$ is recovered by semilinear extension on standard basis vectors.
+\end{lemma}
+
+\end{document}

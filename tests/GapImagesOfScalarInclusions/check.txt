@@ -1,0 +1,5 @@
+tests/GapImagesOfScalarInclusions/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JQScalarInclusionsInput},\ \operatorname{JQScalarInclusionsLaw0}(x)
+tests/GapImagesOfScalarInclusions/article.tex:12:50: info: claim 1: \forall x\in \operatorname{JQScalarInclusionsInput},\ \operatorname{JQScalarInclusionsLaw1}(x)
+tests/GapImagesOfScalarInclusions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

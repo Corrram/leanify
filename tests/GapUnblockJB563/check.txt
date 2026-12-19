@@ -1,0 +1,5 @@
+tests/GapUnblockJB563/article.tex:15:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{bilinearReverse}=\operatorname{bilinearDirect}
+tests/GapUnblockJB563/article.tex:19:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBBilinearFlipOf}(X),\ \operatorname{bilinearNormFlip}(y)
+tests/GapUnblockJB563/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

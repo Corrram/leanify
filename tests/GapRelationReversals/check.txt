@@ -1,0 +1,7 @@
+tests/GapRelationReversals/article.tex:8:41: info: claim 0: \forall x\in \operatorname{ReversedEmbeddingSource},\ \operatorname{ReversedEmbeddingBackward}(\operatorname{ReversedEmbeddingForward}(x))=x
+tests/GapRelationReversals/article.tex:12:43: info: claim 1: \forall x\in \operatorname{ReversedIsomorphismSource},\ \operatorname{ReversedIsomorphismBackward}(\operatorname{ReversedIsomorphismForward}(x))=x
+tests/GapRelationReversals/article.tex:16:45: info: claim 2: \forall x\in \operatorname{SurjRelEmbeddingSource},\ \operatorname{SurjRelEmbeddingBackward}(\operatorname{SurjRelEmbeddingForward}(x))=x
+tests/GapRelationReversals/article.tex:20:43: info: claim 3: \forall x\in \operatorname{ReversedIsomorphismSource},\ \operatorname{ComplementIsoBackward}(\operatorname{ComplementIsoForward}(x))=x
+tests/GapRelationReversals/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

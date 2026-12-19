@@ -1,0 +1,4 @@
+tests/GapSubfieldIntersectionAssembly/article.tex:8:33: info: claim 0: \operatorname{MeetSubfieldIntersection}=\operatorname{MeetSubfieldInfimum}
+tests/GapSubfieldIntersectionAssembly/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

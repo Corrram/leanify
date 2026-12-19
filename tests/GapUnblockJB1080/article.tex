@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 453, batch JB453)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Isomorphisms from presheaf components}
+
+\begin{lemma}\label{point}
+Let $z$ be a sheaf change sample. Then the weighted presheafed comparison map of $z$ equals the weighted underlying space map of $z$.
+\end{lemma}
+
+\begin{lemma}\label{projection}
+Let $z$ be a sheaf change sample. Then $z$ is compatible with recovery of the presheaf component.
+\end{lemma}
+
+\begin{lemma}\label{push}
+Let $z$ be a sheaf change sample. Then $z$ is compatible with forgetting after sheaf pushforward.
+\end{lemma}
+
+\end{document}

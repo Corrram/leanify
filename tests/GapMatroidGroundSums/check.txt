@@ -1,0 +1,5 @@
+tests/GapMatroidGroundSums/article.tex:8:34: info: claim 0: \operatorname{MatroidPairGround}=\operatorname{MatroidPairUnion}
+tests/GapMatroidGroundSums/article.tex:12:39: info: claim 1: \operatorname{IndexedMatroidGround}=\operatorname{IndexedMatroidUnion}
+tests/GapMatroidGroundSums/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

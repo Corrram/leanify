@@ -1,0 +1,5 @@
+tests/GapBeckCreationCriteria/article.tex:10:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in \operatorname{UFunctorOf}(X)(Y)\text{ with }\operatorname{IsRightAdjoint}(z)\land \operatorname{BckCrQCoequalizers}(z),\ \operatorname{MonadicRightAdjoint}(z)
+tests/GapBeckCreationCriteria/article.tex:14:73: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in \operatorname{UFunctorOf}(X)(Y)\text{ with }\operatorname{IsLeftAdjoint}(z)\land \operatorname{BckCrQEqualizers}(z),\ \operatorname{ComonadicLeftAdjoint}(z)
+tests/GapBeckCreationCriteria/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

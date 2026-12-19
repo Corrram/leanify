@@ -1,0 +1,7 @@
+tests/GapPushoutCoconeOppositeEquivalences/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBPushoutCoconeDouble0},\ \operatorname{JBPushoutCoconeDouble0Property}(x)
+tests/GapPushoutCoconeOppositeEquivalences/article.tex:12:60: info: claim 1: \forall x\in \operatorname{JBPushoutCoconeOpposite0},\ \operatorname{JBPushoutCoconeOpposite0Property}(x)
+tests/GapPushoutCoconeOppositeEquivalences/article.tex:16:52: info: claim 2: \forall x\in \operatorname{JBPushoutCoconeDouble1},\ \operatorname{JBPushoutCoconeDouble1Property}(x)
+tests/GapPushoutCoconeOppositeEquivalences/article.tex:20:62: info: claim 3: \forall x\in \operatorname{JBPushoutCoconeOpposite1},\ \operatorname{JBPushoutCoconeOpposite1Property}(x)
+tests/GapPushoutCoconeOppositeEquivalences/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

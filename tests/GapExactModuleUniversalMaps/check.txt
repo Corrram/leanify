@@ -1,0 +1,5 @@
+tests/GapExactModuleUniversalMaps/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBModuleExactUniversal0},\ \operatorname{JBModuleExactUniversal0Property}(x)
+tests/GapExactModuleUniversalMaps/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBModuleExactUniversal1},\ \operatorname{JBModuleExactUniversal1Property}(x)
+tests/GapExactModuleUniversalMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

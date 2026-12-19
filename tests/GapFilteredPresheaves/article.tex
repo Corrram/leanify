@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Filtered presentations of presheaves}
+
+\begin{lemma}\label{ind}
+Let $C$ be a category and let $A$ be an ind-object of $C$.
+Then the underlying ind presheaf of $A$ is a filtered colimit of representables.
+\end{lemma}
+
+\begin{lemma}\label{yoneda}
+Let $C$ be a category and let $X\in C$.
+Then the underlying ind presheaf of the Yoneda ind object of $X$ is a filtered colimit of representables.
+\end{lemma}
+
+\begin{lemma}\label{vertex}
+Let $C$ be a category and let $A$ be an ind-object of $C$.
+Then the presentation cocone vertex of the chosen filtered presentation of $A$ equals the underlying ind presheaf of $A$.
+\end{lemma}
+
+\begin{lemma}\label{colimit}
+Let $C$ be a category and let $A$ be an ind-object of $C$.
+Then the chosen filtered presentation of $A$ is universal as a filtered cocone.
+\end{lemma}
+
+\end{document}

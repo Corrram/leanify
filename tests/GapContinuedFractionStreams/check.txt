@@ -1,0 +1,8 @@
+tests/GapContinuedFractionStreams/article.tex:8:78: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{GenContFract}(X),\ \operatorname{ContinuantShiftedPairs}(\operatorname{ContinuantStartingPair}(y))=\operatorname{ContinuantOrdinaryPairs}(y)
+tests/GapContinuedFractionStreams/article.tex:12:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{GenContFract}(X),\ \operatorname{ContinuantNumeratorProjection}(\operatorname{ContinuantOrdinaryPairs}(y))=\operatorname{ContinuantNumeratorStream}(y)
+tests/GapContinuedFractionStreams/article.tex:16:78: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{GenContFract}(X),\ \operatorname{PartialNumeratorProjection}(\operatorname{FractionPartialPairs}(y))=\operatorname{PartialNumeratorList}(y)
+tests/GapContinuedFractionStreams/article.tex:20:78: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{GenContFract}(X),\ \operatorname{ContinuantDenominatorProjection}(\operatorname{ContinuantOrdinaryPairs}(y))=\operatorname{ContinuantDenominatorStream}(y)
+tests/GapContinuedFractionStreams/article.tex:24:78: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{GenContFract}(X),\ \operatorname{PartialDenominatorProjection}(\operatorname{FractionPartialPairs}(y))=\operatorname{PartialDenominatorList}(y)
+tests/GapContinuedFractionStreams/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

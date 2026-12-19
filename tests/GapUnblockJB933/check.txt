@@ -1,0 +1,7 @@
+tests/GapUnblockJB933/article.tex:15:43: info: claim 0: \forall x\in \operatorname{JBFiniteCompletionOf},\ \operatorname{finiteCompletionPreimage}(x)
+tests/GapUnblockJB933/article.tex:19:43: info: claim 1: \forall x\in \operatorname{JBFiniteCompletionOf},\ \operatorname{finiteCompletionIndex}(x)
+tests/GapUnblockJB933/article.tex:23:43: info: claim 2: \forall x\in \operatorname{JBFiniteCompletionOf},\ \operatorname{finiteCompletionReflect}(x)
+tests/GapUnblockJB933/article.tex:27:43: info: claim 3: \forall x\in \operatorname{JBFiniteCompletionOf},\ \operatorname{finiteCompletionQuot}(x)
+tests/GapUnblockJB933/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

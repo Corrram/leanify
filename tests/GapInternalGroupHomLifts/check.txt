@@ -1,0 +1,5 @@
+tests/GapInternalGroupHomLifts/article.tex:8:49: info: claim 0: \forall x\in \operatorname{JBGrpHomLift},\ \operatorname{JBGrpHomLiftProperty}(x)
+tests/GapInternalGroupHomLifts/article.tex:12:58: info: claim 1: \forall x\in \operatorname{JBAddGrpHomLift},\ \operatorname{JBAddGrpHomLiftProperty}(x)
+tests/GapInternalGroupHomLifts/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

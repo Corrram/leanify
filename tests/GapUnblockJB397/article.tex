@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 113, batch JB113)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products over a ring and its algebra}
+
+\begin{lemma}\label{assoc}
+Let $R$ be a commutative ring and let $p$ be a mixed module triple over $R$. Then the mixed associator of $p$ is bijective over the extension.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $R$ be a commutative ring and let $p$ be a mixed module triple over $R$. Then the mixed left interchange of $p$ is bijective over the extension.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $R$ be a commutative ring and let $p$ be a mixed module triple over $R$. Then the mixed right interchange of $p$ is bijective over the extension.
+\end{lemma}
+
+\begin{lemma}\label{cancel}
+Let $R$ be a commutative ring and let $p$ be a mixed module triple over $R$. Then the extension cancellation map of $p$ is bijective over the extension.
+\end{lemma}
+
+\begin{lemma}\label{distribute}
+Let $R$ be a commutative ring and let $p$ be a scalar extension pair over $R$. Then the extension distribution map of $p$ is bijective over the extension.
+\end{lemma}
+
+\begin{lemma}\label{submodule}
+Let $R$ be a commutative ring and let $p$ be a submodule extension datum over $R$. Then the submodule extension map of $p$ is surjective over the extension.
+\end{lemma}
+
+\end{document}

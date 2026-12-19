@@ -1,0 +1,5 @@
+tests/GapAddCompletionCharacters/article.tex:8:152: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\Rightarrow \forall z\in \operatorname{AddCompletionMorph}(X)(Y),\ \operatorname{AddCompletionMorphRes}(\operatorname{AddCompletionMorphExt}(z))=z
+tests/GapAddCompletionCharacters/article.tex:12:182: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\Rightarrow \forall z\in \operatorname{AddCompletionMorph}(X)(Y),\ \forall s\in X,\ \operatorname{AddCompletionMorphLiftVal}(z)(\operatorname{AddCompletionMorphOf}(s))=\operatorname{AddCompletionMorphVal}(z)(s)
+tests/GapAddCompletionCharacters/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

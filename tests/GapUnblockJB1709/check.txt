@@ -1,0 +1,5 @@
+tests/GapUnblockJB1709/article.tex:15:51: info: claim 0: \forall x\in \operatorname{JBRelativeHomotopyAxiomOf},\ \operatorname{relativeHomotopyAxiomPre}(x)
+tests/GapUnblockJB1709/article.tex:19:51: info: claim 1: \forall x\in \operatorname{JBRelativeHomotopyAxiomOf},\ \operatorname{relativeHomotopyAxiomPost}(x)
+tests/GapUnblockJB1709/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

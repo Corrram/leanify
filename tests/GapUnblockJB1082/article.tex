@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 454, batch JB454)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The canonical family of germs}
+
+\begin{lemma}\label{point}
+Let $z$ be a germ family sample. Then the weighted sheafification value of $z$ equals the weighted chosen germ of $z$.
+\end{lemma}
+
+\begin{lemma}\label{global}
+Let $z$ be a germ family sample. Then $z$ is represented by a single section on the marked open.
+\end{lemma}
+
+\begin{lemma}\label{local}
+Let $z$ be a germ family sample. Then $z$ is locally represented by germs.
+\end{lemma}
+
+\end{document}

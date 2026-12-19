@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 820, batch JB820)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Pulling back the identity kernel}
+
+\begin{lemma}\label{pull}
+Let $z$ be a measurable transition rule. Then the identity kernel pulled back along the map of $z$ equals the deterministic kernel of $z$.
+\end{lemma}
+
+\begin{lemma}\label{dirac}
+Let $z$ be a measurable transition rule. Then $z$ is concentrated at the image point.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,8 @@
+tests/GapMonColimitFactorizations/article.tex:8:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{MonDiagramFactor}=\operatorname{MonDiagramLift}
+tests/GapMonColimitFactorizations/article.tex:12:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{MonDiagramDesc}=\operatorname{MonDiagramLift}
+tests/GapMonColimitFactorizations/article.tex:16:91: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{MonDiagramUniversal}=\operatorname{MonDiagramLift}
+tests/GapMonColimitFactorizations/article.tex:20:74: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{MonDiagramByHom}=\operatorname{MonDiagramByFunction}
+tests/GapMonColimitFactorizations/article.tex:24:74: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{MonDiagramByLeg}=\operatorname{MonDiagramByFunction}
+tests/GapMonColimitFactorizations/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

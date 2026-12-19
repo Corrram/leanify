@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Comparison with chosen pullbacks and pushouts}
+
+\begin{lemma}\label{edgepullback}
+Let $C$ be a category and let $S$ be a cartesian square in $C$.
+Then the first pullback projection of the square $S$ equals the upper edge of $S$.
+\end{lemma}
+
+\begin{lemma}\label{edgepushout}
+Let $C$ be a category and let $S$ be a cocartesian square in $C$.
+Then the first pushout inclusion of the square $S$ equals the right edge of $S$.
+\end{lemma}
+
+\begin{lemma}\label{comparisonpullback}
+Let $C$ be a category with pullbacks and let $S$ be a cartesian square in $C$.
+Then the pullback identification of $S$ equals the square lift of $S$.
+\end{lemma}
+
+\begin{lemma}\label{comparisonpushout}
+Let $C$ be a category with pushouts and let $S$ be a cocartesian square in $C$.
+Then the pushout identification of $S$ equals the square descent of $S$.
+\end{lemma}
+
+\end{document}

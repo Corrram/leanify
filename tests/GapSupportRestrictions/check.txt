@@ -1,0 +1,5 @@
+tests/GapSupportRestrictions/article.tex:8:44: info: claim 0: \forall x\in \operatorname{FiniteSupportRestrictionSource},\ \operatorname{FiniteSupportRestrictionBackward}(\operatorname{FiniteSupportRestrictionForward}(x))=x
+tests/GapSupportRestrictions/article.tex:12:42: info: claim 1: \forall x\in \operatorname{SingletonSupportEvaluationSource},\ \operatorname{SingletonSupportEvaluationBackward}(\operatorname{SingletonSupportEvaluationForward}(x))=x
+tests/GapSupportRestrictions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,7 @@
+tests/GapGraphImageMaps/article.tex:8:40: info: claim 0: \forall x\in \operatorname{GraphMapAtPoint},\ \operatorname{GraphMapAtPointProperty}(x)
+tests/GapGraphImageMaps/article.tex:12:41: info: claim 1: \forall x\in \operatorname{GraphPullAtPoint},\ \operatorname{GraphPullAtPointProperty}(x)
+tests/GapGraphImageMaps/article.tex:16:48: info: claim 2: \forall x\in \operatorname{GraphComposeAtPoint},\ \operatorname{GraphComposeAtPointProperty}(x)
+tests/GapGraphImageMaps/article.tex:20:51: info: claim 3: \forall x\in \operatorname{GraphHomCopyAtPoint},\ \operatorname{GraphHomCopyAtPointProperty}(x)
+tests/GapGraphImageMaps/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

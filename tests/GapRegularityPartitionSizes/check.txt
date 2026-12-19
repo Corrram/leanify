@@ -1,0 +1,5 @@
+tests/GapRegularityPartitionSizes/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBEquitabiliseParts},\ \operatorname{JBEquitabilisePartsProperty}(x)
+tests/GapRegularityPartitionSizes/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBNonuniformWitnesses},\ \operatorname{JBNonuniformWitnessesProperty}(x)
+tests/GapRegularityPartitionSizes/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

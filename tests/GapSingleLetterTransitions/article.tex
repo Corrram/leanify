@@ -1,0 +1,19 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{jbdeterministicletter}
+Let $x$ be a deterministic automaton presentation. Then $x$ is following the transition on a single letter.
+\end{lemma}
+
+\begin{lemma}\label{jbnondeterministicletter}
+Let $x$ be a nondeterministic automaton presentation. Then $x$ is taking the union of single letter transitions.
+\end{lemma}
+
+\begin{lemma}\label{jbsilentletter}
+Let $x$ be an epsilon automaton presentation. Then $x$ is closing under silent transitions before and after each single letter.
+\end{lemma}
+
+\end{document}

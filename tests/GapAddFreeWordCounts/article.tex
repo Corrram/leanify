@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{reversal}
+Let $X$ be a set and let $w$ be a word in the free additive monoid on $X$. Then the additive word reversal of the additive word reversal of $w$ equals $w$.
+\end{lemma}
+
+\begin{lemma}\label{letters}
+Let $X$ be a set and let $w$ be a word in the free additive monoid on $X$. Then the additive word alphabet of $w$ equals the additive letter support of $w$.
+\end{lemma}
+
+\begin{lemma}\label{subset}
+Let $X$ be a set and let $w$ be a word in the free additive monoid on $X$. Let $S$ be a subset of $X$. Then the additive subset count of $S$ in $w$ equals the additive direct subset count of $S$ in $w$.
+\end{lemma}
+
+\begin{lemma}\label{count}
+Let $X$ be a set and let $w$ be a word in the free additive monoid on $X$. Let $s$ be an element of $X$. Then the additive letter count of $s$ in $w$ equals the additive letter count of $s$ in the additive word reversal of the additive word reversal of $w$.
+\end{lemma}
+
+\end{document}

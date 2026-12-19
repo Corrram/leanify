@@ -1,0 +1,5 @@
+tests/GapStableMonoidSubmodules/article.tex:8:63: info: claim 0: \operatorname{PlainStableModuleExtension}=\operatorname{PlainStableModuleOriginal}
+tests/GapStableMonoidSubmodules/article.tex:12:58: info: claim 1: \operatorname{SkewStableModuleExtension}=\operatorname{SkewStableModuleOriginal}
+tests/GapStableMonoidSubmodules/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

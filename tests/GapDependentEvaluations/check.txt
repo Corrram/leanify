@@ -1,0 +1,7 @@
+tests/GapDependentEvaluations/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{DEZEval}=\operatorname{DEZCounit}
+tests/GapDependentEvaluations/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{DEZCoeval}=\operatorname{DEZUnit}
+tests/GapDependentEvaluations/article.tex:21:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{DEZCurry}=\operatorname{DEZAdjoint}
+tests/GapDependentEvaluations/article.tex:26:1: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{DEZUncurried}=\operatorname{DEZInitial}
+tests/GapDependentEvaluations/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

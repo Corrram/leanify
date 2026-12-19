@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Components of dependent adjunctions}
+
+\begin{lemma}\label{evaluation}
+Let $C$ be a category and let $S$ be a dependent evaluation problem in $C$.
+Then the dependent evaluation map of $S$ equals the dependent counit component of $S$.
+\end{lemma}
+
+\begin{lemma}\label{coevaluation}
+Let $C$ be a category and let $S$ be a dependent coevaluation problem in $C$.
+Then the dependent coevaluation map of $S$ equals the slice unit component of $S$.
+\end{lemma}
+
+\begin{lemma}\label{curry}
+Let $C$ be a category and let $S$ be a dependent currying problem in $C$.
+Then the dependent transpose of $S$ equals the slice adjoint transpose of $S$.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $C$ be a category and let $S$ be a dependent currying problem in $C$.
+Then the uncurried dependent transpose of $S$ equals the original slice map of $S$.
+\end{lemma}
+
+\end{document}

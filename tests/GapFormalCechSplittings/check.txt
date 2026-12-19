@@ -1,0 +1,4 @@
+tests/GapFormalCechSplittings/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBFormalDegeneracy},\ \operatorname{JBFormalDegeneracyProperty}(x)
+tests/GapFormalCechSplittings/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

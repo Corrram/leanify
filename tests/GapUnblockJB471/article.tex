@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 150, batch JB150)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matrix permutations and block maps}
+
+\begin{lemma}\label{rows}
+Let $R$ be a commutative ring and let $p$ be a matrix permutation datum over $R$. Then the additive matrix reindexing of $p$ equals the linear matrix reindexing of $p$.
+\end{lemma}
+
+\begin{lemma}\label{square}
+Let $R$ be a commutative ring and let $p$ be a square permutation datum over $R$. Then the ring matrix reindexing of $p$ equals the algebra matrix reindexing of $p$.
+\end{lemma}
+
+\begin{lemma}\label{block}
+Let $R$ be a commutative ring and let $p$ be a module power endomorphism over $R$. Then the ring block representation of $p$ equals the algebra block representation of $p$.
+\end{lemma}
+
+\end{document}

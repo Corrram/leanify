@@ -1,0 +1,5 @@
+tests/GapChangedDiagramPresentations/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBChangedDiagramPresentationsLimit},\ \operatorname{JBChangedDiagramPresentationsLimitProperty}(x)
+tests/GapChangedDiagramPresentations/article.tex:12:53: info: claim 1: \forall x\in \operatorname{JBChangedDiagramPresentationsColimit},\ \operatorname{JBChangedDiagramPresentationsColimitProperty}(x)
+tests/GapChangedDiagramPresentations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

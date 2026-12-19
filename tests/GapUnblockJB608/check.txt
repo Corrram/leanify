@@ -1,0 +1,5 @@
+tests/GapUnblockJB608/article.tex:15:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \operatorname{dilationHomValue}=\operatorname{dilationRatio}
+tests/GapUnblockJB608/article.tex:19:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBDilationSampleOf}(X),\ \operatorname{dilationSquared}(y)
+tests/GapUnblockJB608/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

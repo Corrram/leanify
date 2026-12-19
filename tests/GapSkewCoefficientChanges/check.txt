@@ -1,0 +1,5 @@
+tests/GapSkewCoefficientChanges/article.tex:8:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \operatorname{SkewCoefficientZero}=\operatorname{SkewCoefficientErasure}
+tests/GapSkewCoefficientChanges/article.tex:12:113: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{MarkedSkewCoefficient}(X),\ \forall z\in X,\ \operatorname{SkewCoefficientGet}(\operatorname{SkewCoefficientReplace}(y)(z))=z
+tests/GapSkewCoefficientChanges/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

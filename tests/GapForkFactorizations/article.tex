@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Factoring zero composites}
+
+\begin{lemma}\label{fork}
+Let $C$ be a category with zero morphisms with kernels and let $S$ be a kernel fork in $C$.
+Then the kernel factorization composite of $S$ equals the fork leg of $S$.
+\end{lemma}
+
+\begin{lemma}\label{cofork}
+Let $C$ be a category with zero morphisms with cokernels and let $S$ be a cokernel cofork in $C$.
+Then the cokernel factorization composite of $S$ equals the cofork leg of $S$.
+\end{lemma}
+
+\begin{lemma}\label{mono}
+Let $C$ be a category with zero morphisms with kernels and let $S$ be a kernel fork in $C$.
+If the fork leg of $S$ is a monomorphism, then the kernel lift of $S$ is a monomorphism.
+\end{lemma}
+
+\begin{lemma}\label{epi}
+Let $C$ be a category with zero morphisms with cokernels and let $S$ be a cokernel cofork in $C$.
+If the cofork leg of $S$ is an epimorphism, then the cokernel descent of $S$ is an epimorphism.
+\end{lemma}
+
+\end{document}

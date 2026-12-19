@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 478, batch JB478)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subdivision in the Urysohn construction}
+
+\begin{lemma}\label{value}
+Let $X$ be a topological space and let $z$ be a Urysohn subdivision sample on $X$. Then the Urysohn limit value of $z$ equals the midpoint of the two Urysohn limits of $z$.
+\end{lemma}
+
+\begin{lemma}\label{nested}
+Let $X$ be a topological space and let $z$ be a Urysohn subdivision sample on $X$. Then $z$ is compatible with nested Urysohn subdivisions.
+\end{lemma}
+
+\begin{lemma}\label{next}
+Let $X$ be a topological space and let $z$ be a Urysohn subdivision sample on $X$. Then $z$ is compatible with Urysohn subdivision at the next stage.
+\end{lemma}
+
+\end{document}

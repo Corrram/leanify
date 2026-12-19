@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 408, batch JB408)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Grade involution and reversion}
+
+\begin{lemma}\label{grade}
+Let $z$ be a Clifford transport sample. Then $z$ is negated on the first generator by the grade involution.
+\end{lemma}
+
+\begin{lemma}\label{opposite}
+Let $z$ be a Clifford transport sample. Then $z$ is fixed on the second generator up to the opposite algebra.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $z$ be a Clifford transport sample. Then $z$ is fixed on the first generator by reversion.
+\end{lemma}
+
+\begin{lemma}\label{recover}
+Let $z$ be a Clifford transport sample. Then $z$ is reversible under opposite Clifford reversion.
+\end{lemma}
+
+\end{document}

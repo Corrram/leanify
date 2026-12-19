@@ -1,0 +1,5 @@
+tests/GapCongruenceIdealExchange/article.tex:8:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{ChosenRingCongruence}(X),\ \operatorname{CongruenceOfTwoSidedIdeal}(\operatorname{RingCongruenceZeroIdeal}(y))=y
+tests/GapCongruenceIdealExchange/article.tex:12:70: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{ChosenTwoSidedIdeal}(X),\ \operatorname{RingCongruenceZeroIdeal}(\operatorname{CongruenceOfTwoSidedIdeal}(y))=y
+tests/GapCongruenceIdealExchange/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

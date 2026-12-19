@@ -1,0 +1,5 @@
+tests/GapUnblockJB1712/article.tex:15:38: info: claim 0: \operatorname{bifibrantArrowsPoint}=\operatorname{bifibrantArrowsBase}
+tests/GapUnblockJB1712/article.tex:19:38: info: claim 1: \forall x\in \operatorname{JBBifibrantArrowsOf},\ \operatorname{bifibrantArrowsMap}(x)
+tests/GapUnblockJB1712/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

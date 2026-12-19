@@ -1,0 +1,6 @@
+tests/GapMulOrderedTags/article.tex:8:122: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommMonoid}(Y)\land \operatorname{PartialOrder}(Y)\land \operatorname{IsOrderedMonoid}(Y)\Rightarrow \operatorname{OctMulTarget}=\operatorname{OctMulBoth}
+tests/GapMulOrderedTags/article.tex:12:122: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommMonoid}(Y)\land \operatorname{PartialOrder}(Y)\land \operatorname{IsOrderedMonoid}(Y)\Rightarrow \operatorname{OctMulSource}=\operatorname{OctMulBoth}
+tests/GapMulOrderedTags/article.tex:16:122: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommMonoid}(X)\land \operatorname{PartialOrder}(X)\land \operatorname{IsOrderedMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommMonoid}(Y)\land \operatorname{PartialOrder}(Y)\land \operatorname{IsOrderedMonoid}(Y)\Rightarrow \operatorname{OctMulPost}=\operatorname{OctMulMap}
+tests/GapMulOrderedTags/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

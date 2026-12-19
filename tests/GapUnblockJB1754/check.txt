@@ -1,0 +1,5 @@
+tests/GapUnblockJB1754/article.tex:15:43: info: claim 0: \operatorname{segalSpineRecoveryPoint}=\operatorname{segalSpineRecoveryBase}
+tests/GapUnblockJB1754/article.tex:19:43: info: claim 1: \forall x\in \operatorname{JBSegalSpineRecoveryOf},\ \operatorname{segalSpineRecoveryMap}(x)
+tests/GapUnblockJB1754/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

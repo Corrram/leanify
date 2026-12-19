@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Functoriality for three graded objects}
+
+\begin{lemma}\label{value}
+Let $C$ be a category with coproducts and let $S$ be a graded trifunctor input in $C$.
+Then the graded trifunctor value of $S$ equals the regrouped trifunctor value of $S$.
+\end{lemma}
+
+\begin{lemma}\label{component}
+Let $C$ be a category with coproducts and let $S$ be a graded trifunctor input in $C$.
+Then the graded trifunctor component of $S$ equals the partially evaluated graded component of $S$.
+\end{lemma}
+
+\begin{lemma}\label{inclusion}
+Let $C$ be a category with coproducts and let $S$ be a graded trifunctor input in $C$.
+Then the triple summand map of $S$ equals the triple regrouping inclusion of $S$.
+\end{lemma}
+
+\begin{lemma}\label{naturality}
+Let $C$ be a category with coproducts and let $S$ be a graded trifunctor map in $C$.
+Then the composite with the triple summand map of $S$ equals the image of the triple summand of $S$.
+\end{lemma}
+
+\end{document}

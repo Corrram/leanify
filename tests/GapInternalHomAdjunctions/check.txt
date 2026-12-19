@@ -1,0 +1,5 @@
+tests/GapInternalHomAdjunctions/article.tex:10:57: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\land \operatorname{CategoryTheory.MonoidalClosed}(X)\Rightarrow \forall y\in X,\ \operatorname{IhAdjQLeft}(\operatorname{IhAdjQAdjunction}(y))
+tests/GapInternalHomAdjunctions/article.tex:14:57: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.MonoidalCategory}(X)\land \operatorname{CategoryTheory.MonoidalClosed}(X)\Rightarrow \forall y\in X,\ \operatorname{IhAdjQRight}(\operatorname{IhAdjQAdjunction}(y))
+tests/GapInternalHomAdjunctions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

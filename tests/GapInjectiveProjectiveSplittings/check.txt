@@ -1,0 +1,5 @@
+tests/GapInjectiveProjectiveSplittings/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBInjectiveExactSplitting},\ \operatorname{JBInjectiveExactSplittingProperty}(x)
+tests/GapInjectiveProjectiveSplittings/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBProjectiveExactSplitting},\ \operatorname{JBProjectiveExactSplittingProperty}(x)
+tests/GapInjectiveProjectiveSplittings/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

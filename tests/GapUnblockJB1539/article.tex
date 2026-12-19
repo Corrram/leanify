@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 681, batch JB681)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Forgetting topology and lifting}
+
+\begin{lemma}\label{forget}
+Let $E$ be a topological space and let $z$ be a topological lift sample on $E$. Then $z$ is compatible with forgetting the lifted topology.
+\end{lemma}
+
+\begin{lemma}\label{compare}
+Let $E$ be a topological space and let $z$ be a topological lift sample on $E$. Then $z$ is compatible with inverse lift comparison.
+\end{lemma}
+
+\end{document}

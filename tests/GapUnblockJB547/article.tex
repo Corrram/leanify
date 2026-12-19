@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 188, batch JB188)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Characters of finite abelian groups}
+
+\begin{lemma}\label{complex}
+Let $G$ be a finite additive abelian group and let $p$ be a complex additive character on $G$. Then the complex realization of the circle realization of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{circle}
+Let $G$ be a finite additive abelian group and let $p$ be a circle valued additive character on $G$. Then the circle realization of the complex realization of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $G$ be a finite additive abelian group and let $p$ be a complex additive character on $G$. Then $p$ is unchanged in the character basis.
+\end{lemma}
+
+\end{document}

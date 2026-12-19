@@ -1,0 +1,6 @@
+tests/GapSubrepresentationConversions/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBSubrepBack},\ \operatorname{JBSubrepBackProperty}(x)
+tests/GapSubrepresentationConversions/article.tex:12:50: info: claim 1: \forall x\in \operatorname{JBModuleBack},\ \operatorname{JBModuleBackProperty}(x)
+tests/GapSubrepresentationConversions/article.tex:16:52: info: claim 2: \forall x\in \operatorname{JBSubrepEvaluation},\ \operatorname{JBSubrepEvaluationProperty}(x)
+tests/GapSubrepresentationConversions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

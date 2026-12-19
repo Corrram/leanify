@@ -1,0 +1,5 @@
+tests/GapModuleSheafValues/article.tex:8:72: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{MarkedModuleSheaf}(X),\ \operatorname{MarkedPresheafEvaluate}(\operatorname{MarkedSheafUnderlying}(y))=\operatorname{MarkedSheafEvaluate}(y)
+tests/GapModuleSheafValues/article.tex:12:75: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{MarkedModulePresheaf}(X),\ \operatorname{MarkedValueAdditive}(\operatorname{MarkedPresheafEvaluate}(y))=\operatorname{MarkedPresheafAdditive}(y)
+tests/GapModuleSheafValues/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

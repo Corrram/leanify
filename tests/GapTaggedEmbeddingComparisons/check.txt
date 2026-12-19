@@ -1,0 +1,7 @@
+tests/GapTaggedEmbeddingComparisons/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBTaggedLeft},\ \operatorname{JBTaggedLeftProperty}(x)
+tests/GapTaggedEmbeddingComparisons/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBTaggedRight},\ \operatorname{JBTaggedRightProperty}(x)
+tests/GapTaggedEmbeddingComparisons/article.tex:16:43: info: claim 2: \forall x\in \operatorname{JBTaggedDouble},\ \operatorname{JBTaggedDoubleProperty}(x)
+tests/GapTaggedEmbeddingComparisons/article.tex:20:52: info: claim 3: \forall x\in \operatorname{JBDisjointEmbedPair},\ \operatorname{JBDisjointEmbedPairProperty}(x)
+tests/GapTaggedEmbeddingComparisons/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

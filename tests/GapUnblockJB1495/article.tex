@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 659, batch JB659)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Coinducing an additive group topology}
+
+\begin{lemma}\label{additivecontinuous}
+Let $E$ be a topological space and let $z$ be a group coinduction sample on $E$. Then $z$ is compatible with continuity under additive coinduction.
+\end{lemma}
+
+\begin{lemma}\label{additiveopen}
+Let $E$ be a topological space and let $z$ be a group coinduction sample on $E$. Then $z$ is compatible with open preimages under additive coinduction.
+\end{lemma}
+
+\end{document}

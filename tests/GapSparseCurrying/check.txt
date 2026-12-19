@@ -1,0 +1,5 @@
+tests/GapSparseCurrying/article.tex:8:37: info: claim 0: \forall x\in \operatorname{SparseCurryingSource},\ \operatorname{SparseCurryingBackward}(\operatorname{SparseCurryingForward}(x))=x
+tests/GapSparseCurrying/article.tex:12:37: info: claim 1: \operatorname{AddSparseCurry}=\operatorname{SparseCurryingForward}
+tests/GapSparseCurrying/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 850, batch JB850)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Passing to closed and clopen sets}
+
+\begin{lemma}\label{closed}
+Let $E$ be a topological space and let $z$ be a clopen carrier presentation on $E$. Then $z$ is retained in the closed carrier.
+\end{lemma}
+
+\begin{lemma}\label{clopen}
+Let $E$ be a topological space and let $z$ be a clopen carrier presentation on $E$. Then $z$ is retained in the clopen carrier.
+\end{lemma}
+
+\end{document}

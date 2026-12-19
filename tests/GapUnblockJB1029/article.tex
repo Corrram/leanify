@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 427, batch JB427)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Subspaces and convex cone hulls}
+
+\begin{lemma}\label{sub}
+Let $E$ be a real normed space and let $z$ be a convex cone sample on $E$. Then $z$ is compatible with passage from subspaces to cones.
+\end{lemma}
+
+\begin{lemma}\label{flat}
+Let $E$ be a real normed space and let $z$ be a convex cone sample on $E$. Then $z$ is subject to the flatness criterion.
+\end{lemma}
+
+\begin{lemma}\label{span}
+Let $E$ be a real normed space and let $z$ be a convex cone sample on $E$. Then $z$ is subject to the reproducing cone criterion.
+\end{lemma}
+
+\begin{lemma}\label{hull}
+Let $E$ be a real normed space and let $z$ be a convex cone sample on $E$. Then $z$ is compatible with convex cone hull insertion.
+\end{lemma}
+
+\end{document}

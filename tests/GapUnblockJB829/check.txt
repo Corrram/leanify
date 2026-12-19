@@ -1,0 +1,7 @@
+tests/GapUnblockJB829/article.tex:15:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBStarMatrixTrialOf}(X),\ \operatorname{starMatrixTrialReindex}(y)
+tests/GapUnblockJB829/article.tex:19:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBStarMatrixTrialOf}(X),\ \operatorname{starMatrixTrialScalar}(y)
+tests/GapUnblockJB829/article.tex:23:84: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBStarMatrixTrialOf}(X),\ \operatorname{starMatrixTrialImage}(y)
+tests/GapUnblockJB829/article.tex:27:84: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CStarAlgebra}(X)\Rightarrow \forall y\in \operatorname{JBStarMatrixTrialOf}(X),\ \operatorname{starMatrixTrialOperator}(y)
+tests/GapUnblockJB829/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,5 @@
+tests/GapFiberwiseCoconeTransfers/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBTransferFiberwise0},\ \operatorname{JBTransferFiberwise0Property}(x)
+tests/GapFiberwiseCoconeTransfers/article.tex:12:37: info: claim 1: \forall x\in \operatorname{JBTransferFiberwise1},\ \operatorname{JBTransferFiberwise1Property}(x)
+tests/GapFiberwiseCoconeTransfers/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

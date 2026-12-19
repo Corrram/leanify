@@ -1,0 +1,5 @@
+tests/GapFiniteStageTorsion/article.tex:8:109: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{FiniteStageTransition}=\operatorname{FiniteStageOriginal}
+tests/GapFiniteStageTorsion/article.tex:12:109: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{MarkedFiniteStage}(X)\text{ with }\operatorname{MarkedTestTorsion}(\operatorname{FiniteStageOriginal}(y)),\ \operatorname{MarkedTestTorsion}(\operatorname{FiniteStageTransition}(y))
+tests/GapFiniteStageTorsion/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

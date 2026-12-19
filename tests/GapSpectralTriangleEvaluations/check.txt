@@ -1,0 +1,5 @@
+tests/GapSpectralTriangleEvaluations/article.tex:10:122: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \forall y\in \operatorname{JFSpTrEvQInputOf}(X),\ \operatorname{SpTrEvQBoundary}(y)
+tests/GapSpectralTriangleEvaluations/article.tex:14:122: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \forall y\in \operatorname{JFSpTrEvQInputOf}(X),\ \operatorname{SpTrEvQComparison}(y)
+tests/GapSpectralTriangleEvaluations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,8 @@
+tests/GapCompositeDecoding/article.tex:8:35: info: claim 0: \forall x\in \operatorname{EncodeListInput},\ \operatorname{EncodeListInputProperty}(x)
+tests/GapCompositeDecoding/article.tex:12:39: info: claim 1: \forall x\in \operatorname{EncodeMultisetInput},\ \operatorname{EncodeMultisetInputProperty}(x)
+tests/GapCompositeDecoding/article.tex:16:45: info: claim 2: \forall x\in \operatorname{EncodeSumInput},\ \operatorname{EncodeSumInputProperty}(x)
+tests/GapCompositeDecoding/article.tex:20:45: info: claim 3: \forall x\in \operatorname{EncodeSigmaInput},\ \operatorname{EncodeSigmaInputProperty}(x)
+tests/GapCompositeDecoding/article.tex:24:38: info: claim 4: \forall x\in \operatorname{EncodeSubtypeInput},\ \operatorname{EncodeSubtypeInputProperty}(x)
+tests/GapCompositeDecoding/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

@@ -1,0 +1,6 @@
+tests/GapDirectedTopColimits/article.tex:10:41: info: claim 0: \forall x\in \operatorname{JFDiTpClQInputOf},\ \operatorname{DiTpClQUnderlying}(x)
+tests/GapDirectedTopColimits/article.tex:14:41: info: claim 1: \forall x\in \operatorname{JFDiTpClQInputOf},\ \operatorname{DiTpClQApex}(x)
+tests/GapDirectedTopColimits/article.tex:18:41: info: claim 2: \forall x\in \operatorname{JFDiTpClQInputOf},\ \operatorname{DiTpClQUniversal}(x)
+tests/GapDirectedTopColimits/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,8 @@
+tests/GapUnblockJB779/article.tex:15:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{lineLinearChange}=\operatorname{lineRawChange}
+tests/GapUnblockJB779/article.tex:19:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{lineTopChange}=\operatorname{lineRawChange}
+tests/GapUnblockJB779/article.tex:23:86: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineOverlapOf}(X),\ \operatorname{linePreRecover}(y)
+tests/GapUnblockJB779/article.tex:27:86: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineOverlapOf}(X),\ \operatorname{lineRecover}(y)
+tests/GapUnblockJB779/article.tex:31:86: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineOverlapOf}(X),\ \operatorname{lineContRecover}(y)
+tests/GapUnblockJB779/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

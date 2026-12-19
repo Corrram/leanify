@@ -1,0 +1,8 @@
+tests/GapRingColimitFactorizations/article.tex:8:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{RingDiagramFactor}=\operatorname{RingDiagramLift}
+tests/GapRingColimitFactorizations/article.tex:12:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{RingDiagramDesc}=\operatorname{RingDiagramLift}
+tests/GapRingColimitFactorizations/article.tex:16:89: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{RingDiagramUniversal}=\operatorname{RingDiagramLift}
+tests/GapRingColimitFactorizations/article.tex:20:72: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{RingDiagramByHom}=\operatorname{RingDiagramByFunction}
+tests/GapRingColimitFactorizations/article.tex:24:72: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{RingDiagramByLeg}=\operatorname{RingDiagramByFunction}
+tests/GapRingColimitFactorizations/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

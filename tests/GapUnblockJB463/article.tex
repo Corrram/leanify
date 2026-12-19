@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 146, batch JB146)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Rectangular arrays and bilinear pairings}
+
+\begin{lemma}\label{array}
+Let $R$ be a commutative ring and let $p$ be a rectangular coefficient array over $R$. Then the rectangular array of the coordinate pairing of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{map}
+Let $R$ be a commutative ring and let $p$ be a coordinate bilinear pairing over $R$. Then the coordinate pairing of the rectangular array of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{entries}
+Let $R$ be a commutative ring and let $p$ be a rectangular coefficient array over $R$. Then $p$ is recovered on standard basis vectors.
+\end{lemma}
+
+\end{document}

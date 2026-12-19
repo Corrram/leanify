@@ -1,0 +1,5 @@
+tests/GapDiscreteFamilyComparisons/article.tex:10:72: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{DiFmCpQProduct}=\operatorname{DiFmCpQProductIdentity}
+tests/GapDiscreteFamilyComparisons/article.tex:14:74: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{DiFmCpQCoproduct}=\operatorname{DiFmCpQCoproductIdentity}
+tests/GapDiscreteFamilyComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

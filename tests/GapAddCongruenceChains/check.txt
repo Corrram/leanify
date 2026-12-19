@@ -1,0 +1,5 @@
+tests/GapAddCongruenceChains/article.tex:8:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddCongLayerImage}=\operatorname{AddCongLayerDirect}
+tests/GapAddCongruenceChains/article.tex:12:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \operatorname{AddCongLayerGenerated}=\operatorname{AddCongLayerDirect}
+tests/GapAddCongruenceChains/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

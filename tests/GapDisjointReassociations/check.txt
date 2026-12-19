@@ -1,0 +1,8 @@
+tests/GapDisjointReassociations/article.tex:8:39: info: claim 0: \forall x\in \operatorname{JBDisjointSwap},\ \operatorname{JBDisjointSwapProperty}(x)
+tests/GapDisjointReassociations/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBDisjointAssoc},\ \operatorname{JBDisjointAssocProperty}(x)
+tests/GapDisjointReassociations/article.tex:16:36: info: claim 2: \forall x\in \operatorname{JBDisjointFour},\ \operatorname{JBDisjointFourProperty}(x)
+tests/GapDisjointReassociations/article.tex:20:40: info: claim 3: \forall x\in \operatorname{JBDisjointRight},\ \operatorname{JBDisjointRightProperty}(x)
+tests/GapDisjointReassociations/article.tex:24:39: info: claim 4: \forall x\in \operatorname{JBDisjointLeft},\ \operatorname{JBDisjointLeftProperty}(x)
+tests/GapDisjointReassociations/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

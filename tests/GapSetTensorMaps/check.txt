@@ -1,0 +1,5 @@
+tests/GapSetTensorMaps/article.tex:10:30: info: claim 0: \forall x\in \operatorname{JFStTnMpQInputOf},\ \operatorname{StTnMpQProduct}(x)
+tests/GapSetTensorMaps/article.tex:14:30: info: claim 1: \forall x\in \operatorname{JFStTnMpQInputOf},\ \operatorname{StTnMpQCurry}(x)
+tests/GapSetTensorMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

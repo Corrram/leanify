@@ -1,0 +1,7 @@
+tests/GapMagmaWordRecursions/article.tex:8:62: info: claim 0: \operatorname{MulRecursiveMagmaMul}=\operatorname{MulRecursiveMagmaPure}
+tests/GapMagmaWordRecursions/article.tex:12:62: info: claim 1: \operatorname{MulRecursiveMagmaLift}=\operatorname{MulRecursiveMagmaHom}
+tests/GapMagmaWordRecursions/article.tex:16:56: info: claim 2: \operatorname{AddRecursiveMagmaAdd}=\operatorname{AddRecursiveMagmaPure}
+tests/GapMagmaWordRecursions/article.tex:20:56: info: claim 3: \operatorname{AddRecursiveMagmaLift}=\operatorname{AddRecursiveMagmaHom}
+tests/GapMagmaWordRecursions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

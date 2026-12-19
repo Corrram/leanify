@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 480, batch JB480)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Graphs and cores}
+
+\begin{lemma}\label{closed}
+Let $E$ be a real inner product space and let $z$ be a formal adjunction sample on $E$. Then $z$ is subject to the closed graph condition.
+\end{lemma}
+
+\begin{lemma}\label{closable}
+Let $E$ be a real inner product space and let $z$ be a formal adjunction sample on $E$. Then $z$ is compatible with closability of the first operator.
+\end{lemma}
+
+\begin{lemma}\label{core}
+Let $E$ be a real inner product space and let $z$ be a formal adjunction sample on $E$. Then $z$ is compatible with the original domain as a core.
+\end{lemma}
+
+\end{document}

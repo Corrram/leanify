@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 194, batch JB194)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Submodules of adjoint endomorphisms}
+
+\begin{lemma}\label{criterion}
+Let $R$ be a commutative ring and let $p$ be a paired adjoint test over $R$. Then $p$ is characterized by paired adjointness.
+\end{lemma}
+
+\begin{lemma}\label{self}
+Let $R$ be a commutative ring and let $p$ be a paired adjoint test over $R$. Then the equal form specialization of $p$ is equivalent to the self adjoint submodule condition.
+\end{lemma}
+
+\begin{lemma}\label{skew}
+Let $R$ be a commutative ring and let $p$ be a paired adjoint test over $R$. Then the opposite form specialization of $p$ is equivalent to the skew adjoint submodule condition.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,5 @@
+tests/GapBinaryUniversalConeLifts/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBBinaryUniversalConeLift0},\ \operatorname{JBBinaryUniversalConeLift0Property}(x)
+tests/GapBinaryUniversalConeLifts/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBBinaryUniversalConeLift1},\ \operatorname{JBBinaryUniversalConeLift1Property}(x)
+tests/GapBinaryUniversalConeLifts/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

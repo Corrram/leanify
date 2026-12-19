@@ -1,0 +1,18 @@
+import GapUnblockJB632.Article
+
+/-! # Proofs of the claims of `article.tex`
+
+Every claim is about a type that a sentence binds with Mathlib's classes, so its statement is
+Mathlib's and its proof is an instance or a lemma of Mathlib.
+
+* `proofK : obligationK`: claim `K` is meaningful and holds. -/
+
+namespace GapUnblockJB632.Proofs
+open GapUnblockJB632 Leanify.Types
+
+theorem proof0 : obligation0 := ⟨True.intro, by
+  unfold claim0; intro E _ _ z
+  let _ := z.fd
+  exact InnerProductSpace.canonicalCovariantTensor_eq_sum E z.b⟩
+
+end GapUnblockJB632.Proofs

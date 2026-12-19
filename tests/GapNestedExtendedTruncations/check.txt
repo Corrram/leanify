@@ -1,0 +1,4 @@
+tests/GapNestedExtendedTruncations/article.tex:10:119: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{PretriangulatedCat}(X)\land \operatorname{CategoryTheory.Preadditive}(X)\land \operatorname{CategoryTheory.Limits.HasZeroObject}(X)\Rightarrow \operatorname{NeExTrQIso}=\operatorname{NeExTrQMap}
+tests/GapNestedExtendedTruncations/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

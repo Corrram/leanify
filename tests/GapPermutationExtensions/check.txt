@@ -1,0 +1,6 @@
+tests/GapPermutationExtensions/article.tex:8:67: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SubsetPermutationData}(X),\ \operatorname{ExtendedSubsetPerm}(\operatorname{SquareSubsetPerm}(y))=\operatorname{SquareChosenPermutation}(\operatorname{ExtendedSubsetPerm}(y))
+tests/GapPermutationExtensions/article.tex:12:78: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{TwoPartPermutationData}(X),\ \operatorname{ExtendedTwoPartPerm}(\operatorname{SquareTwoPartPerm}(y))=\operatorname{SquareChosenPermutation}(\operatorname{ExtendedTwoPartPerm}(y))
+tests/GapPermutationExtensions/article.tex:16:80: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{ParametrizedPermutationData}(X),\ \operatorname{ExtendedParametrizedPerm}(\operatorname{SquareParametrizedPerm}(y))=\operatorname{SquareChosenPermutation}(\operatorname{ExtendedParametrizedPerm}(y))
+tests/GapPermutationExtensions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

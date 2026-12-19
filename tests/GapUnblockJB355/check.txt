@@ -1,0 +1,7 @@
+tests/GapUnblockJB355/article.tex:15:60: info: claim 0: \forall x\in \operatorname{JBGSInputOf},\ \operatorname{gSIndependent}(\operatorname{gSchmidtOrtho}(x))
+tests/GapUnblockJB355/article.tex:19:60: info: claim 1: \forall x\in \operatorname{JBGSInputOf},\ \operatorname{oNBSpanning}(\operatorname{gSchmidtONB}(x))
+tests/GapUnblockJB355/article.tex:23:47: info: claim 2: \forall x\in \operatorname{JBUnitLineOf},\ \operatorname{gSIndependent}(\operatorname{unitLineBasis}(x))
+tests/GapUnblockJB355/article.tex:27:47: info: claim 3: \forall x\in \operatorname{JBUnitLineOf},\ \operatorname{oNBIndependent}(\operatorname{unitLineONB}(x))
+tests/GapUnblockJB355/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

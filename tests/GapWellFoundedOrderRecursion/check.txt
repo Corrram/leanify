@@ -1,0 +1,6 @@
+tests/GapWellFoundedOrderRecursion/article.tex:8:41: info: claim 0: \forall x\in \operatorname{JBRecursionLT},\ \operatorname{JBRecursionLTProperty}(x)
+tests/GapWellFoundedOrderRecursion/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBRecursionGT},\ \operatorname{JBRecursionGTProperty}(x)
+tests/GapWellFoundedOrderRecursion/article.tex:16:40: info: claim 2: \forall x\in \operatorname{JBWellOrderRelation},\ \operatorname{JBWellOrderRelationProperty}(x)
+tests/GapWellFoundedOrderRecursion/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

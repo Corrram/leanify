@@ -1,0 +1,7 @@
+tests/GapAdjoinedVertices/article.tex:11:1: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFAVQTerminalDiagramOf}(X),\ \operatorname{AVQTerminalValue}(y)=\operatorname{AVQTerminalApex}(\operatorname{AVQTerminalPackage}(y))
+tests/GapAdjoinedVertices/article.tex:16:1: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFAVQTerminalCommaOf}(X),\ \operatorname{AVQTerminalValue}(\operatorname{AVQTerminalRecover}(y))=\operatorname{AVQTerminalApex}(y)
+tests/GapAdjoinedVertices/article.tex:21:1: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFAVQInitialDiagramOf}(X),\ \operatorname{AVQInitialValue}(y)=\operatorname{AVQInitialApex}(\operatorname{AVQInitialPackage}(y))
+tests/GapAdjoinedVertices/article.tex:26:1: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall y\in \operatorname{JFAVQInitialCommaOf}(X),\ \operatorname{AVQInitialValue}(\operatorname{AVQInitialRecover}(y))=\operatorname{AVQInitialApex}(y)
+tests/GapAdjoinedVertices/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

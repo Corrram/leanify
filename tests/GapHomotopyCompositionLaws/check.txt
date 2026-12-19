@@ -1,0 +1,6 @@
+tests/GapHomotopyCompositionLaws/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBHomotopyComposition},\ \operatorname{JBHomotopyCompositionProperty}(x)
+tests/GapHomotopyCompositionLaws/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBHomotopyOpposite},\ \operatorname{JBHomotopyOppositeProperty}(x)
+tests/GapHomotopyCompositionLaws/article.tex:16:42: info: claim 2: \forall x\in \operatorname{JBHomologicalCompose},\ \operatorname{JBHomologicalComposeProperty}(x)
+tests/GapHomotopyCompositionLaws/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

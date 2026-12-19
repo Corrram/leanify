@@ -1,0 +1,6 @@
+tests/GapUnblockJB673/article.tex:15:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBClopenCutOf}(X),\ \operatorname{clopenOne}(y)\Leftrightarrow \operatorname{clopenInside}(y)
+tests/GapUnblockJB673/article.tex:19:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBClopenCutOf}(X),\ \operatorname{clopenAdditive}(y)
+tests/GapUnblockJB673/article.tex:23:79: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBClopenCutOf}(X),\ \operatorname{clopenMultiplicative}(y)
+tests/GapUnblockJB673/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

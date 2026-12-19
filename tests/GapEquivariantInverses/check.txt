@@ -1,0 +1,5 @@
+tests/GapEquivariantInverses/article.tex:8:110: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{MulEquivariantInverseValue}=\operatorname{MulEquivariantInverseScalar}
+tests/GapEquivariantInverses/article.tex:12:129: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddEquivariantInverseValue}=\operatorname{AddEquivariantInverseScalar}
+tests/GapEquivariantInverses/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

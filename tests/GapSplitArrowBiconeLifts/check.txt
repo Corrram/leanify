@@ -1,0 +1,5 @@
+tests/GapSplitArrowBiconeLifts/article.tex:8:57: info: claim 0: \forall x\in \operatorname{JBSplitArrowBiconeLift0},\ \operatorname{JBSplitArrowBiconeLift0Property}(x)
+tests/GapSplitArrowBiconeLifts/article.tex:12:54: info: claim 1: \forall x\in \operatorname{JBSplitArrowBiconeLift1},\ \operatorname{JBSplitArrowBiconeLift1Property}(x)
+tests/GapSplitArrowBiconeLifts/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

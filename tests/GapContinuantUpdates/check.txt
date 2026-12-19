@@ -1,0 +1,5 @@
+tests/GapContinuantUpdates/article.tex:8:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{ContinuantStepData}(X),\ \operatorname{ContinuantStepNumCoord}(\operatorname{ContinuantStepNext}(y))=\operatorname{ContinuantStepNum}(y)
+tests/GapContinuantUpdates/article.tex:12:74: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{ContinuantStepData}(X),\ \operatorname{ContinuantStepDenCoord}(\operatorname{ContinuantStepNext}(y))=\operatorname{ContinuantStepDen}(y)
+tests/GapContinuantUpdates/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

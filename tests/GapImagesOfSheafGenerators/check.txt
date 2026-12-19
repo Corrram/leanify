@@ -1,0 +1,4 @@
+tests/GapImagesOfSheafGenerators/article.tex:8:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{ImageGeneratorDirect}=\operatorname{ImageGeneratorSection}
+tests/GapImagesOfSheafGenerators/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

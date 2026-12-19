@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 599, batch JB599)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Closure as a convex cone}
+
+\begin{lemma}\label{convex}
+Let $E$ be a real normed space and let $z$ be a cone closure sample on $E$. Then the closed convex cone carrier of $z$ equals the closed cone carrier of $z$.
+\end{lemma}
+
+\begin{lemma}\label{closed}
+Let $E$ be a real normed space and let $z$ be a cone closure sample on $E$. Then $z$ is compatible with closedness of the convex cone closure.
+\end{lemma}
+
+\begin{lemma}\label{add}
+Let $E$ be a real normed space and let $z$ be a cone closure sample on $E$. Then $z$ is compatible with addition in the closed convex cone.
+\end{lemma}
+
+\end{document}

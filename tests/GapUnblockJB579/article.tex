@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 204, batch JB204)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Selected orthonormal vectors}
+
+\begin{lemma}\label{span}
+Let $E$ be an inner product space and let $p$ be a marked orthonormal selection in $E$. Then the selected span basis vector of $p$ equals the selected family vector of $p$.
+\end{lemma}
+
+\begin{lemma}\label{perp}
+Let $E$ be an inner product space and let $p$ be a nonzero direction datum in $E$. Then $p$ is orthonormally framed in the perpendicular space.
+\end{lemma}
+
+\end{document}

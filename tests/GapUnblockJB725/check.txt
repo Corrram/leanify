@@ -1,0 +1,5 @@
+tests/GapUnblockJB725/article.tex:15:35: info: claim 0: \forall x\in \operatorname{JBTightFamilyOf},\ \operatorname{tightFamilyProp}(x)\Leftrightarrow \operatorname{tightUniform}(x)
+tests/GapUnblockJB725/article.tex:19:78: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBDistributionMappingOf}(X),\ \operatorname{distributionMapped}(y)
+tests/GapUnblockJB725/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

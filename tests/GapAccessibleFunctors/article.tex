@@ -1,0 +1,17 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Accessible functors}
+
+\begin{lemma}\label{regular}
+Let $C$ and $D$ be categories, let $F\colon C\to D$ be a functor and let $\kappa$ be a cardinal. If $F$ is $\kappa$-accessible, then $F$ is accessible.
+\end{lemma}
+
+\begin{lemma}\label{composite}
+Let $C$, $D$ and $E$ be categories. Let $F\colon C\to D$ and $G\colon D\to E$ be functors. If $F$ is accessible and $G$ is accessible, then $G\circ F$ is accessible.
+\end{lemma}
+
+\end{document}

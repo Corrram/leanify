@@ -1,0 +1,7 @@
+tests/GapUnblockJB1065/article.tex:15:34: info: claim 0: \forall x\in \operatorname{JBSheafBasisOf},\ \operatorname{sheafBasisRecover}(x)
+tests/GapUnblockJB1065/article.tex:19:34: info: claim 1: \forall x\in \operatorname{JBSheafBasisOf},\ \operatorname{sheafBasisEmpty}(x)
+tests/GapUnblockJB1065/article.tex:23:34: info: claim 2: \forall x\in \operatorname{JBSheafBasisOf},\ \operatorname{sheafBasisMarked}(x)
+tests/GapUnblockJB1065/article.tex:27:34: info: claim 3: \forall x\in \operatorname{JBSheafBasisOf},\ \operatorname{sheafBasisLocal}(x)
+tests/GapUnblockJB1065/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

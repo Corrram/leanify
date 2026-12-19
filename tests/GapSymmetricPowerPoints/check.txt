@@ -1,0 +1,5 @@
+tests/GapSymmetricPowerPoints/article.tex:8:65: info: claim 0: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SymmetricPowerPoint}(X),\ \operatorname{SymmetricForgetWitnesses}(y)=y
+tests/GapSymmetricPowerPoints/article.tex:12:65: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{SymmetricPowerPoint}(X),\ \operatorname{card}(\operatorname{SymmetricPowerContents}(\operatorname{SymmetricDouble}(y)))=\operatorname{SymmetricPowerDegree}(\operatorname{SymmetricDouble}(y))
+tests/GapSymmetricPowerPoints/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,4 @@
+tests/GapGroupLimitSymmetries/article.tex:8:134: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Preorder}(X)\Rightarrow \forall y\in \operatorname{GroupDiagram}(X),\ \forall z\in \operatorname{GroupStageSymmetry}(X)\text{ with }\operatorname{GroupStageSymmetryOf}(y)(z),\ \operatorname{GroupSymmetryTransport}(z)=\operatorname{GroupSymmetryMap}(z)
+tests/GapGroupLimitSymmetries/article.tex: 0 definitions, 1 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

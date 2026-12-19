@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 452, batch JB452)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Reconstruction from a strict Segal cone}
+
+\begin{lemma}\label{point}
+Let $z$ be a Segal reconstruction sample. Then the weighted lifted Segal edge of $z$ equals the weighted Segal cone component of $z$.
+\end{lemma}
+
+\begin{lemma}\label{limit}
+Let $z$ be a Segal reconstruction sample. Then $z$ is subject to pointwise Segal reconstruction.
+\end{lemma}
+
+\begin{lemma}\label{kan}
+Let $z$ be a Segal reconstruction sample. Then $z$ is subject to the Segal right extension property.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,24 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Transporting the source and target of a functor}
+
+\begin{lemma}\label{source}
+Let $C$, $D$ and $H$ be categories. Let $F$ be a functor from $C$ to $D$ and let $E$ be an equivalence structure on $F$. Let $G$ be a functor from $C$ to $H$.
+Then the source transport of $G$ along $E$ equals the functorial source transport of $G$ along $E$.
+\end{lemma}
+
+\begin{lemma}\label{target}
+Let $C$, $D$ and $H$ be categories. Let $F$ be a functor from $C$ to $D$ and let $E$ be an equivalence structure on $F$. Let $G$ be a functor from $H$ to $C$.
+Then the target transport of $G$ along $E$ equals the functorial target transport of $G$ along $E$.
+\end{lemma}
+
+\begin{lemma}\label{composite}
+Let $C$, $D$ and $H$ be categories. Let $F$ be a functor from $C$ to $D$ and let $E$ be an equivalence structure on $F$. Let $G$ be a functor from $D$ to $H$ and let $K$ be an equivalence structure on $G$.
+Then the forward functor of the composite equivalence of $E$ and $K$ equals the target transport of $F$ along $K$.
+\end{lemma}
+
+\end{document}

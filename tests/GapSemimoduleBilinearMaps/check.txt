@@ -1,0 +1,5 @@
+tests/GapSemimoduleBilinearMaps/article.tex:8:90: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommSemiring}(X)\Rightarrow \forall y\in \operatorname{BilinearSemimoduleDatum}(X),\ \operatorname{SemimoduleBilinearUncurry}(\operatorname{SemimoduleBilinearCurry}(y))=y
+tests/GapSemimoduleBilinearMaps/article.tex:12:106: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommSemiring}(X)\Rightarrow \forall y\in \operatorname{CurriedSemimoduleDatum}(X),\ \operatorname{SemimoduleBilinearCurry}(\operatorname{SemimoduleBilinearUncurry}(y))=y
+tests/GapSemimoduleBilinearMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

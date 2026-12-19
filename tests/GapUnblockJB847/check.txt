@@ -1,0 +1,7 @@
+tests/GapUnblockJB847/article.tex:15:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBGTwoMotionOf}(X),\ \operatorname{gTwoMotionListed}(y)
+tests/GapUnblockJB847/article.tex:19:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBGTwoMotionOf}(X),\ \operatorname{gTwoMotionDistinct}(y)
+tests/GapUnblockJB847/article.tex:23:87: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBGTwoMotionOf}(X),\ \operatorname{gTwoMotionLabel}(y)
+tests/GapUnblockJB847/article.tex:27:87: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBGTwoMotionOf}(X),\ \operatorname{gTwoMotionBasis}(y)
+tests/GapUnblockJB847/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

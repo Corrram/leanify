@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 109, batch JB109)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products of module maps}
+
+\begin{lemma}\label{hom}
+Let $R$ be a commutative ring and let $p$ be a module map pair over $R$. Then the hom tensor image of $p$ equals the tensor product map of $p$.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $R$ be a commutative ring and let $p$ be a module tensor datum over $R$. Then the left tensor map of $p$ equals the tensor product map of the left identity map pair of $p$.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $R$ be a commutative ring and let $p$ be a module tensor datum over $R$. Then the right tensor map of $p$ equals the tensor product map of the right identity map pair of $p$.
+\end{lemma}
+
+\begin{lemma}\label{leftvalue}
+Let $R$ be a commutative ring and let $p$ be a marked module tensor datum over $R$. Then $p$ is compatible with evaluation on the left.
+\end{lemma}
+
+\begin{lemma}\label{rightvalue}
+Let $R$ be a commutative ring and let $p$ be a marked module tensor datum over $R$. Then $p$ is compatible with evaluation on the right.
+\end{lemma}
+
+\end{document}

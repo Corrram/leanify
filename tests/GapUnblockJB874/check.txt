@@ -1,0 +1,8 @@
+tests/GapUnblockJB874/article.tex:15:54: info: claim 0: \operatorname{doldSquareWeight}=\operatorname{doldSquareEdge}
+tests/GapUnblockJB874/article.tex:19:54: info: claim 1: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareInitial}(x)
+tests/GapUnblockJB874/article.tex:23:54: info: claim 2: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareFirst}(x)
+tests/GapUnblockJB874/article.tex:27:54: info: claim 3: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareUnit}(x)
+tests/GapUnblockJB874/article.tex:31:54: info: claim 4: \forall x\in \operatorname{JBDoldSquareOf},\ \operatorname{doldSquareCounit}(x)
+tests/GapUnblockJB874/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

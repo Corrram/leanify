@@ -1,0 +1,6 @@
+tests/GapPartialSelectionImages/article.tex:8:33: info: claim 0: \forall x\in \operatorname{JBStoppingSelection},\ \operatorname{JBStoppingSelectionProperty}(x)
+tests/GapPartialSelectionImages/article.tex:12:40: info: claim 1: \forall x\in \operatorname{JBPartialImage},\ \operatorname{JBPartialImageProperty}(x)
+tests/GapPartialSelectionImages/article.tex:16:47: info: claim 2: \forall x\in \operatorname{JBQuotientOut},\ \operatorname{JBQuotientOutProperty}(x)
+tests/GapPartialSelectionImages/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

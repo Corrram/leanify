@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 107, batch JB107)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor entries of finitely supported families}
+
+\begin{lemma}\label{left}
+Let $K$ be a field and let $p$ be a marked vector family pair over $K$. Then the left tensor entry of $p$ equals the tensor of the marked vectors of $p$.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $K$ be a field and let $p$ be a marked vector family pair over $K$. Then the right tensor entry of $p$ equals the tensor of the marked vectors of $p$.
+\end{lemma}
+
+\begin{lemma}\label{both}
+Let $K$ be a field and let $p$ be a marked vector family pair over $K$. Then the joint tensor entry of $p$ equals the tensor of the marked vectors of $p$.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $K$ be a field and let $p$ be a marked scalar family pair over $K$. Then the scalar tensor entry of $p$ equals the marked scalar product of $p$.
+\end{lemma}
+
+\begin{lemma}\label{zero}
+Let $K$ be a field and let $p$ be a marked scalar family pair over $K$. Then $p$ is zero in the tensor entry precisely at zero factors.
+\end{lemma}
+
+\end{document}

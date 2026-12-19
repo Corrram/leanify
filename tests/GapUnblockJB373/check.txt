@@ -1,0 +1,7 @@
+tests/GapUnblockJB373/article.tex:15:65: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{vAltConstEquiv}=\operatorname{vAltConst}
+tests/GapUnblockJB373/article.tex:19:65: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBVNullaryOf}(X),\ \operatorname{vForget}(\operatorname{vAltConst}(y))=\operatorname{vMultConstEquiv}(y)
+tests/GapUnblockJB373/article.tex:23:74: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBVScaledOf}(X),\ \operatorname{vForget}(\operatorname{vAltScale}(y))=\operatorname{vMultScale}(y)
+tests/GapUnblockJB373/article.tex:27:74: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBVScaledOf}(X),\ \operatorname{vAltLine}(y)
+tests/GapUnblockJB373/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

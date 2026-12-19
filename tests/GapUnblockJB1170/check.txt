@@ -1,0 +1,6 @@
+tests/GapUnblockJB1170/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \operatorname{complexSplitValue}=\operatorname{complexSplitBase}
+tests/GapUnblockJB1170/article.tex:19:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBComplexSplitOf}(X),\ \operatorname{complexSplitImag}(y)
+tests/GapUnblockJB1170/article.tex:23:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBComplexSplitOf}(X),\ \operatorname{complexSplitRecover}(y)
+tests/GapUnblockJB1170/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

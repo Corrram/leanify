@@ -1,0 +1,4 @@
+tests/GapImagesOfIntegralMultipleAssembly/article.tex:8:58: info: claim 0: \forall x\in \operatorname{JQIntegralMultipleAssemblyInput},\ \operatorname{JQIntegralMultipleAssemblyLaw0}(x)
+tests/GapImagesOfIntegralMultipleAssembly/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

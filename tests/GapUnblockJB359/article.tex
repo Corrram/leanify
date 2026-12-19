@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 94, batch JB94)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Order reversal by annihilators}
+
+\begin{lemma}\label{uniqueness}
+Let $K$ be a field and let $p$ be a vector subspace datum over $K$. Then $p$ is uniquely determined by its annihilator.
+\end{lemma}
+
+\begin{lemma}\label{double}
+Let $K$ be a field and let $p$ be a finite ambient subspace datum over $K$. Then $p$ is mapped by evaluation onto its double annihilator.
+\end{lemma}
+
+\begin{lemma}\label{finite}
+Let $K$ be a field and let $p$ be a finite ambient subspace datum over $K$. Then the finite dual correspondent of $p$ equals the annihilator of the ambient subspace datum of $p$.
+\end{lemma}
+
+\begin{lemma}\label{cofinite}
+Let $K$ be a field and let $p$ be a finite codimension datum over $K$. Then the finite codimension correspondent of $p$ equals the annihilator of the subspace datum of $p$.
+\end{lemma}
+
+\end{document}

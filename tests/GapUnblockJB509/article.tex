@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 169, batch JB169)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplicial images and preimages}
+
+\begin{lemma}\label{image}
+Let $p$ be a marked simplicial map. Then $p$ is compatible with its image inclusion.
+\end{lemma}
+
+\begin{lemma}\label{preimage}
+Let $p$ be a marked simplicial map. Then $p$ is compatible with its preimage inclusion.
+\end{lemma}
+
+\begin{lemma}\label{pair}
+Let $p$ be a marked simplicial map. Then the marked direct image of $p$ is functorial as a simplicial pair.
+\end{lemma}
+
+\begin{lemma}\label{level}
+Let $p$ be a marked simplicial map. Then the marked inverse image of $p$ is evaluated degree by degree.
+\end{lemma}
+
+\end{document}

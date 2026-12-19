@@ -1,0 +1,5 @@
+tests/GapCommRingFactors/article.tex:8:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{RingProductByCone}=\operatorname{RingProductByCoordinate}
+tests/GapCommRingFactors/article.tex:12:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{RingProductViaLimit}=\operatorname{RingProductByCoordinate}
+tests/GapCommRingFactors/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

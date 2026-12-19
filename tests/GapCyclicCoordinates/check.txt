@@ -1,0 +1,9 @@
+tests/GapCyclicCoordinates/article.tex:8:42: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{IsCyclic}(X)\Rightarrow \forall y\in X,\ \operatorname{MulFromIndex}(\operatorname{MulChosenIndex}(y))=y
+tests/GapCyclicCoordinates/article.tex:12:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{IsCyclic}(X)\Rightarrow \forall y\in \operatorname{MulGeneratorData}(X),\ \forall z\in X,\ \operatorname{MulFromBased}(\operatorname{MulBasedIndex}(z)(y))=z
+tests/GapCyclicCoordinates/article.tex:16:28: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{IsCyclic}(X)\Rightarrow \operatorname{MulNeutralCoordinate}(\operatorname{MulChosenIndex}(1))
+tests/GapCyclicCoordinates/article.tex:20:51: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\land \operatorname{IsAddCyclic}(X)\Rightarrow \forall y\in X,\ \operatorname{AddFromIndex}(\operatorname{AddChosenIndex}(y))=y
+tests/GapCyclicCoordinates/article.tex:24:99: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\land \operatorname{IsAddCyclic}(X)\Rightarrow \forall y\in \operatorname{AddGeneratorData}(X),\ \forall z\in X,\ \operatorname{AddFromBased}(\operatorname{AddBasedIndex}(z)(y))=z
+tests/GapCyclicCoordinates/article.tex:28:37: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddGroup}(X)\land \operatorname{IsAddCyclic}(X)\Rightarrow \operatorname{AddNeutralCoordinate}(\operatorname{AddChosenIndex}(0))
+tests/GapCyclicCoordinates/article.tex: 0 definitions, 6 claims
+  results: 18 compiled, 0 failed, 0 prose (of 18)
+  all: 18 compiled, 0 failed, 0 prose (of 18)

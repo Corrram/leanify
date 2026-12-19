@@ -1,0 +1,5 @@
+tests/GapRationalIntermediateFields/article.tex:8:62: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{RatFunc}(X),\ \operatorname{ZeroOnIndeterminate}(\operatorname{RationalIndeterminateRelation}(y))
+tests/GapRationalIntermediateFields/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{RationalIntermediatePoint}(X),\ \operatorname{ForgetReadjunction}(\operatorname{ReadjoinFraction}(y))=y
+tests/GapRationalIntermediateFields/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

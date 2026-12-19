@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 116, batch JB116)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Cofibrant resolutions and localization}
+
+\begin{lemma}\label{comparison}
+Let $C$ be a model category and let $X\in C$. Then the cofibrant comparison arrow of $X$ is among the weak equivalences.
+\end{lemma}
+
+\begin{lemma}\label{resolution}
+Let $C$ be a model category and let $p$ be a model category arrow in $C$. Then the cofibrant resolution arrow of $p$ is among the weak equivalences if and only if $p$ is among the weak equivalences.
+\end{lemma}
+
+\begin{lemma}\label{localization}
+Let $C$ be a model category and let $p$ be a localization functor from $C$. Then $p$ is localizing on cofibrant objects.
+\end{lemma}
+
+\begin{lemma}\label{invertible}
+Let $C$ be a model category and let $p$ be a localization functor from $C$. Then $p$ is invertible in the cofibrant resolution comparison.
+\end{lemma}
+
+\begin{lemma}\label{factor}
+Let $C$ be a model category and let $p$ be a localization functor from $C$. Then $p$ is factoring through cofibrant homotopy.
+\end{lemma}
+
+\end{document}

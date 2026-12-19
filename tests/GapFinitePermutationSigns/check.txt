@@ -1,0 +1,7 @@
+tests/GapFinitePermutationSigns/article.tex:8:41: info: claim 0: \forall x\in \operatorname{PermutationIndexPair}\text{ with }\operatorname{MarkedPairDescending}(x),\ \operatorname{MarkedPairDescending}(\operatorname{MarkedPairAction}(x))
+tests/GapFinitePermutationSigns/article.tex:12:60: info: claim 1: \forall x\in \operatorname{FiniteAlternatingElement},\ \operatorname{PermutationPositiveSign}(\operatorname{AlternatingUnderlyingPerm}(x))
+tests/GapFinitePermutationSigns/article.tex:16:60: info: claim 2: \forall x\in \operatorname{FiniteAlternatingElement}\text{ with }\operatorname{AlternatingDoubleTransposition}(x),\ \operatorname{AlternatingKleinMember}(x)
+tests/GapFinitePermutationSigns/article.tex:20:43: info: claim 3: \forall x\in \operatorname{EmbeddedPermutationChoice}\text{ with }\operatorname{TargetPermTrivial}(\operatorname{ViaEmbeddingValue}(x)),\ \operatorname{SourcePermTrivial}(x)
+tests/GapFinitePermutationSigns/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,6 @@
+tests/GapUnblockJB435/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \operatorname{summandAssembly}=\operatorname{summandEquiv}
+tests/GapUnblockJB435/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSummandMapsOf}(X),\ \operatorname{summandCollection}(\operatorname{summandAssembly}(y))=y
+tests/GapUnblockJB435/article.tex:23:80: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBSummandMapsOf}(X),\ \operatorname{sumOnto}(\operatorname{summandAssembly}(y))\Leftrightarrow \operatorname{jointOnto}(y)
+tests/GapUnblockJB435/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

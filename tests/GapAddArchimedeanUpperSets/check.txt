@@ -1,0 +1,5 @@
+tests/GapAddArchimedeanUpperSets/article.tex:8:119: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddCommGroup}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\Rightarrow \operatorname{AddArchSemigroup}=\operatorname{AddArchGroup}
+tests/GapAddArchimedeanUpperSets/article.tex:12:111: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommGroup}(X)\land \operatorname{LinearOrder}(X)\land \operatorname{IsOrderedAddMonoid}(X)\Rightarrow \operatorname{AddArchFinite}=\operatorname{AddArchExtend}
+tests/GapAddArchimedeanUpperSets/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

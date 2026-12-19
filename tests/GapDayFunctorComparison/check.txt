@@ -1,0 +1,5 @@
+tests/GapDayFunctorComparison/article.tex:8:33: info: claim 0: \forall x\in \operatorname{JBDayEquivalenceArrow},\ \operatorname{JBDayEquivalenceArrowProperty}(x)
+tests/GapDayFunctorComparison/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBDayExtensionLaw},\ \operatorname{JBDayExtensionLawProperty}(x)
+tests/GapDayFunctorComparison/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

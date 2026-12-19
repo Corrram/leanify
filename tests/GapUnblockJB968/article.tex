@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 397, batch JB397)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Simplex arrows and truncations}
+
+\begin{lemma}\label{value}
+Let $z$ be a truncated simplex diagram. Then the middle simplex weight of $z$ equals the middle index weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{order}
+Let $z$ be a truncated simplex diagram. Then $z$ is recoverable from the monotone simplex map.
+\end{lemma}
+
+\begin{lemma}\label{composite}
+Let $z$ be a truncated simplex diagram. Then $z$ is compatible with simplex map composition.
+\end{lemma}
+
+\begin{lemma}\label{truncated}
+Let $z$ be a truncated simplex diagram. Then $z$ is recoverable from the truncated simplex arrow.
+\end{lemma}
+
+\begin{lemma}\label{inclusion}
+Let $z$ be a truncated simplex diagram. Then $z$ is unchanged on increasing the truncation bound.
+\end{lemma}
+
+\begin{lemma}\label{comparison}
+Let $z$ be a truncated simplex diagram. Then $z$ is compatible with the composite simplex inclusion.
+\end{lemma}
+
+\end{document}

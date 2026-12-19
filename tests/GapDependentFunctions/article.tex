@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\begin{lemma}\label{pair}
+Let $f$ be a dependent pair function. The dependent uncurrying of the dependent currying of $f$ equals $f$.
+\end{lemma}
+
+\begin{lemma}\label{curried}
+Let $g$ be a curried dependent pair function. The dependent currying of the dependent uncurrying of $g$ equals $g$.
+\end{lemma}
+
+\begin{lemma}\label{equivalence}
+Let $t$ be a dependent pair transport. The direct pair image of $t$ equals the equivalence pair image of $t$.
+\end{lemma}
+
+\begin{lemma}\label{sort}
+Let $t$ be a dependent pair transport. The direct pair image of $t$ equals the sort pair image of $t$.
+\end{lemma}
+
+\end{document}

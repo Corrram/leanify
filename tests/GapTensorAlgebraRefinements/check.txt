@@ -1,0 +1,6 @@
+tests/GapTensorAlgebraRefinements/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JBTensorRefinement0},\ \operatorname{JBTensorRefinement0Property}(x)
+tests/GapTensorAlgebraRefinements/article.tex:12:60: info: claim 1: \forall x\in \operatorname{JBTensorRefinement1},\ \operatorname{JBTensorRefinement1Property}(x)
+tests/GapTensorAlgebraRefinements/article.tex:16:52: info: claim 2: \forall x\in \operatorname{JBTensorRefinement2},\ \operatorname{JBTensorRefinement2Property}(x)
+tests/GapTensorAlgebraRefinements/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

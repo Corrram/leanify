@@ -1,0 +1,5 @@
+tests/GapFiniteDescentClasses/article.tex:8:52: info: claim 0: \forall x\in \operatorname{LightCondensedFiniteDescentSource},\ \operatorname{LightCondensedFiniteDescentBackward}(\operatorname{LightCondensedFiniteDescentForward}(x))=x
+tests/GapFiniteDescentClasses/article.tex:12:46: info: claim 1: \forall x\in \operatorname{CondensedFiniteDescentSource},\ \operatorname{CondensedFiniteDescentBackward}(\operatorname{CondensedFiniteDescentForward}(x))=x
+tests/GapFiniteDescentClasses/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

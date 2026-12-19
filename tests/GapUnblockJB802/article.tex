@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 314, batch JB314)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Time slices of path homotopies}
+
+\begin{lemma}\label{start}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then the initial slice value of $z$ equals the initial path value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{vertical}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is recovered by two vertical reversals.
+\end{lemma}
+
+\begin{lemma}\label{trans}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is restored by return along the first homotopy.
+\end{lemma}
+
+\begin{lemma}\label{hcomp}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is compatible with horizontal composition.
+\end{lemma}
+
+\begin{lemma}\label{reparam}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is compatible with path reparametrization.
+\end{lemma}
+
+\begin{lemma}\label{cast}
+Let $X$ be a topological space and let $z$ be a path homotopy sample on $X$. Then $z$ is unchanged on identifying the boundary paths.
+\end{lemma}
+
+\end{document}

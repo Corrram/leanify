@@ -1,0 +1,5 @@
+tests/GapOppositeMonoidAlgebras/article.tex:8:126: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\Rightarrow \forall z\in \operatorname{MulOppositeSeriesRing}(X)(Y),\ \operatorname{MulOppositeSeriesRound}(z)=z
+tests/GapOppositeMonoidAlgebras/article.tex:12:145: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Ring}(Y)\Rightarrow \forall z\in \operatorname{AddOppositeSeriesRing}(X)(Y),\ \operatorname{AddOppositeSeriesRound}(z)=z
+tests/GapOppositeMonoidAlgebras/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

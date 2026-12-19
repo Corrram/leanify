@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 580, batch JB580)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Matrices of dual numbers}
+
+\begin{lemma}\label{value}
+Let $z$ be a dual matrix sample. Then the real coefficient of the dual matrix of $z$ equals the real part of the dual entry of $z$.
+\end{lemma}
+
+\begin{lemma}\label{dual}
+Let $z$ be a dual matrix sample. Then $z$ is compatible with extraction of the infinitesimal component.
+\end{lemma}
+
+\end{document}

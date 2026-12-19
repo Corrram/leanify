@@ -1,0 +1,6 @@
+tests/GapCoinvariantMaps/article.tex:8:128: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Monoid}(Y)\Rightarrow \forall z\in \operatorname{ActionInvariantFunctional}(X)(Y),\ \operatorname{CoinvariantPullback}(\operatorname{InvariantDescent}(z))=z
+tests/GapCoinvariantMaps/article.tex:12:144: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Monoid}(Y)\Rightarrow \forall z\in \operatorname{CoinvariantFunctional}(X)(Y),\ \operatorname{InvariantDescent}(\operatorname{CoinvariantPullback}(z))=z
+tests/GapCoinvariantMaps/article.tex:16:128: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Monoid}(Y)\Rightarrow \forall z\in \operatorname{ActionInvariantFunctional}(X)(Y),\ \operatorname{ActionCoinvariantIdentity}(\operatorname{RepCoinvariantFunctor}(\operatorname{InvariantSource}(z)))
+tests/GapCoinvariantMaps/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

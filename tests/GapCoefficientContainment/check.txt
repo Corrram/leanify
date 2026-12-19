@@ -1,0 +1,5 @@
+tests/GapCoefficientContainment/article.tex:8:121: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{AlgebraPresentationData}(X)(Y),\ \operatorname{EnoughRelationCoefficients}(\operatorname{MinimalPresentationRing}(z))
+tests/GapCoefficientContainment/article.tex:12:176: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{SubmersiveData}(X)(Y),\ \forall s\in \operatorname{SubmersiveCoefficientCandidate}(X)(Y)\text{ with }\operatorname{SubmersiveCoefficientCandidateOf}(z)(s),\ \operatorname{EnoughSubmersiveCoefficients}(s)\Rightarrow \operatorname{EnoughRelationCoefficients}(\operatorname{OrdinaryCoefficientCandidate}(s))
+tests/GapCoefficientContainment/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

@@ -1,0 +1,5 @@
+tests/GapGradingDerivationSums/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBLieGradingSum0},\ \operatorname{JBLieGradingSum0Property}(x)
+tests/GapGradingDerivationSums/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBLieGradingSum1},\ \operatorname{JBLieGradingSum1Property}(x)
+tests/GapGradingDerivationSums/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 183, batch JB183)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor isometries of quadratic forms}
+
+\begin{lemma}\label{assoc}
+Let $E$ be a real normed space and let $p$ be a quadratic tensor triple on $E$. Then the reassociated quadratic value of $p$ equals the original quadratic value of $p$.
+\end{lemma}
+
+\begin{lemma}\label{left}
+Let $E$ be a real normed space and let $p$ be a pointed quadratic form on $E$. Then the left unit image of $p$ equals the marked quadratic vector of $p$.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $E$ be a real normed space and let $p$ be a pointed quadratic form on $E$. Then the right unit image of $p$ equals the marked quadratic vector of $p$.
+\end{lemma}
+
+\begin{lemma}\label{complex}
+Let $E$ be a real normed space and let $p$ be a pointed quadratic form on $E$. Then $p$ is quadratic under complex scalar extension.
+\end{lemma}
+
+\end{document}

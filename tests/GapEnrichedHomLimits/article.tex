@@ -1,0 +1,29 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Enriched homs as limits}
+
+\begin{lemma}\label{restriction}
+Let $C$ be a monoidal category and let $S$ be an enriched hom problem in $C$.
+If $S$ is locally end complete, then $S$ is complete at the chosen object.
+\end{lemma}
+
+\begin{lemma}\label{vertex}
+Let $C$ be a monoidal category and let $S$ be an enriched hom cone in $C$.
+Then the global enriched hom of $S$ equals the enriched limit vertex of $S$.
+\end{lemma}
+
+\begin{lemma}\label{value}
+Let $C$ be a monoidal category and let $S$ be an enriched hom cone in $C$.
+Then the local enriched hom of $S$ equals the restricted hom object of $S$.
+\end{lemma}
+
+\begin{lemma}\label{lift}
+Let $C$ be a monoidal category and let $S$ be an enriched hom cone in $C$.
+Then the enriched hom lift of $S$ equals the enriched limit factor of $S$.
+\end{lemma}
+
+\end{document}

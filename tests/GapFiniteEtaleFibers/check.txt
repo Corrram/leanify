@@ -1,0 +1,7 @@
+tests/GapFiniteEtaleFibers/article.tex:8:48: info: claim 0: \forall x\in \operatorname{JBEtaleFiber0},\ \operatorname{JBEtaleFiber0Property}(x)
+tests/GapFiniteEtaleFibers/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBEtaleFiber1},\ \operatorname{JBEtaleFiber1Property}(x)
+tests/GapFiniteEtaleFibers/article.tex:16:49: info: claim 2: \forall x\in \operatorname{JBEtaleFiber2},\ \operatorname{JBEtaleFiber2Property}(x)
+tests/GapFiniteEtaleFibers/article.tex:20:46: info: claim 3: \forall x\in \operatorname{JBEtaleSepSpec},\ \operatorname{JBEtaleSepSpecProperty}(x)
+tests/GapFiniteEtaleFibers/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

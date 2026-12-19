@@ -1,0 +1,5 @@
+tests/GapLieSectionDifferences/article.tex:8:129: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{LieExtensionSplittingComparison}=\operatorname{LieExtensionSplittingDifference}
+tests/GapLieSectionDifferences/article.tex:12:129: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \operatorname{LieExtensionSplittingCocycle}=\operatorname{LieExtensionSplittingDefect}
+tests/GapLieSectionDifferences/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

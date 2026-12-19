@@ -1,0 +1,6 @@
+tests/GapUnblockJB1852/article.tex:15:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \operatorname{endpointAutomorphismTop}=\operatorname{endpointAutomorphismTopEmbed}
+tests/GapUnblockJB1852/article.tex:19:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in \operatorname{JBEndpointAutomorphismOf}(X),\ \operatorname{endpointAutomorphismTopRestore}(y)
+tests/GapUnblockJB1852/article.tex:23:87: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{PartialOrder}(X)\Rightarrow \forall y\in \operatorname{JBEndpointAutomorphismOf}(X),\ \operatorname{endpointAutomorphismTopCase}(y)
+tests/GapUnblockJB1852/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,6 @@
+tests/GapUnitActions/article.tex:8:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in \operatorname{AdditiveUnitMap}(X),\ \operatorname{LiftAdditiveValues}(\operatorname{ForgetAdditiveLift}(y))=y
+tests/GapUnitActions/article.tex:12:164: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in \operatorname{MultiplicativeUnitChoice}(X),\ \forall z\text{ with }z=\operatorname{RightUnitQuotient}(y),\ \forall s\in X\text{ with }s=\operatorname{MultiplicativeUnitValue}(y),\ z(s)=1
+tests/GapUnitActions/article.tex:16:137: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Torsor}(X)(Y)\Rightarrow \forall z\in Y,\ \forall s\in X,\ \forall t\in Y\text{ with }t=\operatorname{ForwardTorsorTranslation}(z)(s),\ \operatorname{BackwardTorsorTranslation}(t)(s)=z
+tests/GapUnitActions/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

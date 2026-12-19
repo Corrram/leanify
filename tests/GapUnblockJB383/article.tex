@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 106, batch JB106)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Charts and tangent planes of spheres}
+
+\begin{lemma}\label{target}
+Let $E$ be a real inner product space and let $p$ be a finite dimensional sphere datum in $E$. Then $p$ is onto in stereographic coordinates.
+\end{lemma}
+
+\begin{lemma}\label{pole}
+Let $E$ be a real inner product space and let $p$ be a finite dimensional sphere datum in $E$. Then $p$ is punctured only at its pole.
+\end{lemma}
+
+\begin{lemma}\label{injective}
+Let $E$ be a real inner product space and let $p$ be a finite dimensional sphere datum in $E$. Then $p$ is immersed at its pole.
+\end{lemma}
+
+\begin{lemma}\label{tangent}
+Let $E$ be a real inner product space and let $p$ be a finite dimensional sphere datum in $E$. Then $p$ is tangent to the orthogonal hyperplane at its pole.
+\end{lemma}
+
+\end{document}

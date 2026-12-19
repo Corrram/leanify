@@ -1,0 +1,5 @@
+tests/GapSectionsAndInverses/article.tex:8:41: info: claim 0: \forall x\in \operatorname{DependentGraphSectionSource},\ \operatorname{DependentGraphSectionBackward}(\operatorname{DependentGraphSectionForward}(x))=x
+tests/GapSectionsAndInverses/article.tex:12:41: info: claim 1: \forall x\in \operatorname{ReverseEquivalenceSource},\ \operatorname{ReverseEquivalenceBackward}(\operatorname{ReverseEquivalenceForward}(x))=x
+tests/GapSectionsAndInverses/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

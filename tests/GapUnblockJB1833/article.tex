@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 827, batch JB827)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Projection along the orthogonal complement}
+
+\begin{lemma}\label{orthogonal}
+Let $E$ be a real inner product space and let $z$ be a projection comparison on $E$. Then the subspace-valued orthogonal projection of $z$ equals the projection along the orthogonal complement of $z$.
+\end{lemma}
+
+\begin{lemma}\label{norm}
+Let $E$ be a real inner product space and let $z$ be a projection comparison on $E$. Then $z$ is contractive in its orthogonal projection.
+\end{lemma}
+
+\begin{lemma}\label{kernel}
+Let $E$ be a real inner product space and let $z$ be a projection comparison on $E$. Then $z$ is consistent with the orthogonal complement formula for the projection kernel.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,7 @@
+tests/GapComposedMonoidMorphisms/article.tex:8:67: info: claim 0: \operatorname{AddMonCatHomCompositeVia}=\operatorname{AddMonCatHomCompositeDirect}
+tests/GapComposedMonoidMorphisms/article.tex:12:79: info: claim 1: \operatorname{AddCommMonCatHomCompositeVia}=\operatorname{AddCommMonCatHomCompositeDirect}
+tests/GapComposedMonoidMorphisms/article.tex:16:70: info: claim 2: \operatorname{CommMonCatHomCompositeVia}=\operatorname{CommMonCatHomCompositeDirect}
+tests/GapComposedMonoidMorphisms/article.tex:20:69: info: claim 3: \operatorname{CommGrpCatHomCompositeVia}=\operatorname{CommGrpCatHomCompositeDirect}
+tests/GapComposedMonoidMorphisms/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

@@ -1,0 +1,5 @@
+tests/GapDegreewiseConeSplittings/article.tex:8:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{SplitConeForward}=\operatorname{SplitConeTerm}
+tests/GapDegreewiseConeSplittings/article.tex:12:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.Abelian}(X)\Rightarrow \operatorname{SplitConeConnecting}=\operatorname{SplitConeCocycle}
+tests/GapDegreewiseConeSplittings/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapFunctionFieldClassNumbers/article.tex:8:46: info: claim 0: \forall x\in \operatorname{SeparableFunctionFieldEntry}\text{ with }\operatorname{FunctionFieldClassOne}(x),\ \operatorname{FunctionFieldPrincipal}(x)
+tests/GapFunctionFieldClassNumbers/article.tex:12:46: info: claim 1: \forall x\in \operatorname{SeparableFunctionFieldEntry}\text{ with }\operatorname{FunctionFieldPrincipal}(x),\ \operatorname{FunctionFieldClassOne}(x)
+tests/GapFunctionFieldClassNumbers/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

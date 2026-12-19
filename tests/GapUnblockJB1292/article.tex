@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 559, batch JB559)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Tensor products of bilinear maps and forms}
+
+\begin{lemma}\label{value}
+Let $E$ be a real normed space and let $z$ be a bilinear tensor sample on $E$. Then the tensor form evaluation of $z$ equals the product of factor evaluations of $z$.
+\end{lemma}
+
+\begin{lemma}\label{map}
+Let $E$ be a real normed space and let $z$ be a bilinear tensor sample on $E$. Then $z$ is compatible with tensoring the two bilinear maps.
+\end{lemma}
+
+\begin{lemma}\label{distribution}
+Let $E$ be a real normed space and let $z$ be a bilinear tensor sample on $E$. Then $z$ is compatible with distribution over bilinear maps.
+\end{lemma}
+
+\end{document}

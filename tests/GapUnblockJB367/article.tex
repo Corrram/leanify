@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 98, batch JB98)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Norms and bases of tensor products}
+
+\begin{lemma}\label{norm}
+Let $p$ be a real inner product vector pair. Then the pure tensor norm of $p$ equals the product of the norms of $p$.
+\end{lemma}
+
+\begin{lemma}\label{bound}
+Let $p$ be a real inner product operator pair. Then $p$ is submultiplicative in tensor norm.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $p$ be an ordered real orthonormal basis pair. Then $p$ is independent after tensoring.
+\end{lemma}
+
+\end{document}

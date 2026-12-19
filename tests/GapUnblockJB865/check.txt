@@ -1,0 +1,8 @@
+tests/GapUnblockJB865/article.tex:15:47: info: claim 0: \forall x\in \operatorname{JBSpinalPathOf},\ \operatorname{spinalPathInterval}(x)
+tests/GapUnblockJB865/article.tex:19:47: info: claim 1: \forall x\in \operatorname{JBSpinalPathOf},\ \operatorname{spinalPathPair}(x)
+tests/GapUnblockJB865/article.tex:23:47: info: claim 2: \forall x\in \operatorname{JBSpinalPathOf},\ \operatorname{spinalPathSpine}(x)
+tests/GapUnblockJB865/article.tex:27:47: info: claim 3: \forall x\in \operatorname{JBSpinalPathOf},\ \operatorname{spinalPathEnd}(x)
+tests/GapUnblockJB865/article.tex:31:47: info: claim 4: \forall x\in \operatorname{JBSpinalPathOf},\ \operatorname{spinalPathHorn}(x)
+tests/GapUnblockJB865/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

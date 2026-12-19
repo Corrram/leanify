@@ -1,0 +1,4 @@
+tests/GapModuleLocalBijections/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBModuleLocalBijective},\ \operatorname{JBModuleLocalBijectiveProperty}(x)
+tests/GapModuleLocalBijections/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

@@ -1,0 +1,7 @@
+tests/GapFractionMapEvaluations/article.tex:8:43: info: claim 0: \forall x\in \operatorname{JBLocalizedLinearEvaluation},\ \operatorname{JBLocalizedLinearEvaluationProperty}(x)
+tests/GapFractionMapEvaluations/article.tex:12:39: info: claim 1: \forall x\in \operatorname{JBLocAdditive},\ \operatorname{JBLocAdditiveProperty}(x)
+tests/GapFractionMapEvaluations/article.tex:16:39: info: claim 2: \forall x\in \operatorname{JBLocAwayLift},\ \operatorname{JBLocAwayLiftProperty}(x)
+tests/GapFractionMapEvaluations/article.tex:20:46: info: claim 3: \forall x\in \operatorname{JBLocAwayMap},\ \operatorname{JBLocAwayMapProperty}(x)
+tests/GapFractionMapEvaluations/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

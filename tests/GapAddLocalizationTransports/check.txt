@@ -1,0 +1,5 @@
+tests/GapAddLocalizationTransports/article.tex:8:166: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommMonoid}(Y)\Rightarrow \operatorname{AddLocalizationTransportDirect}=\operatorname{AddLocalizationTransportQuot}
+tests/GapAddLocalizationTransports/article.tex:12:166: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddCommMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommMonoid}(Y)\Rightarrow \operatorname{AddLocalizationTransportDirect}=\operatorname{AddLocalizationTransportMap}
+tests/GapAddLocalizationTransports/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

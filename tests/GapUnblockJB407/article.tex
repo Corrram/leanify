@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 118, batch JB118)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Additive Haar extensions}
+
+\begin{lemma}\label{regular}
+Let $p$ be an additive Haar extension. Then $p$ is equipped with a regular induced measure.
+\end{lemma}
+
+\begin{lemma}\label{haar}
+Let $p$ be an additive Haar extension. Then $p$ is equipped with an induced Haar measure.
+\end{lemma}
+
+\begin{lemma}\label{fiber}
+Let $p$ be an additive Haar extension test function. Then the pushforward value at the identity of $p$ equals the kernel fiber integral of $p$.
+\end{lemma}
+
+\begin{lemma}\label{integral}
+Let $p$ be an additive Haar extension test function. Then the induced Haar integral of $p$ equals the iterated Haar integral of $p$.
+\end{lemma}
+
+\end{document}

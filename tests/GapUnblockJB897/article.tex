@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 361, batch JB361)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Invertible matrices and coordinate actions}
+
+\begin{lemma}\label{underlying}
+Let $K$ be a field and let $z$ be a transvection coordinate sample over $K$. Then $z$ is unchanged on passage to the general linear group.
+\end{lemma}
+
+\begin{lemma}\label{action}
+Let $K$ be a field and let $z$ be a transvection coordinate sample over $K$. Then $z$ is compatible with the standard linear action.
+\end{lemma}
+
+\begin{lemma}\label{equivalence}
+Let $K$ be a field and let $z$ be a transvection coordinate sample over $K$. Then $z$ is compatible with the induced linear equivalence.
+\end{lemma}
+
+\begin{lemma}\label{basis}
+Let $K$ be a field and let $z$ be a transvection coordinate sample over $K$. Then $z$ is recovered from the action in the marked basis.
+\end{lemma}
+
+\end{document}

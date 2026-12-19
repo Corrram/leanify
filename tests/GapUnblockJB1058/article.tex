@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 442, batch JB442)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Global sections of sheafed spaces}
+
+\begin{lemma}\label{point}
+Let $z$ be a sheafed immersion sample. Then the weighted global section object of $z$ equals the weighted full section object of $z$.
+\end{lemma}
+
+\begin{lemma}\label{forget}
+Let $z$ be a sheafed immersion sample. Then $z$ is compatible with forgetting the sheaf condition.
+\end{lemma}
+
+\begin{lemma}\label{top}
+Let $z$ be a sheafed immersion sample. Then $z$ is compatible with forgetting the sheaf.
+\end{lemma}
+
+\begin{lemma}\label{unit}
+Let $z$ be a sheafed immersion sample. Then $z$ is compatible with the trivial sheaf on the source.
+\end{lemma}
+
+\begin{lemma}\label{restrict}
+Let $z$ be a sheafed immersion sample. Then $z$ is recoverable from restriction to the full open set.
+\end{lemma}
+
+\end{document}

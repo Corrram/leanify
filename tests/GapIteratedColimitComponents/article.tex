@@ -1,0 +1,21 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Components of iterated colimits}
+
+\begin{lemma}\label{flip}
+Let $C$ be a category and let $S$ be a marked iterated colimit in $C$. Then the interchanged colimit composite of $S$ equals the interchanged colimit leg of $S$.
+\end{lemma}
+
+\begin{lemma}\label{uncurry}
+Let $C$ be a category and let $S$ be a marked iterated colimit in $C$. Then the uncurried double colimit composite of $S$ equals the uncurried double colimit leg of $S$.
+\end{lemma}
+
+\begin{lemma}\label{curry}
+Let $C$ be a category and let $S$ be a marked product colimit in $C$. Then the curried double colimit composite of $S$ equals the curried double colimit leg of $S$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 128, batch JB128)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Orthonormal bases of orthogonal sums}
+
+\begin{lemma}\label{subordinate}
+Let $E$ be a Hilbert space and let $p$ be a finite orthogonal decomposition in $E$. Then the subordinate basis of $p$ is subordinate to its decomposition.
+\end{lemma}
+
+\begin{lemma}\label{collection}
+Let $E$ be a Hilbert space and let $p$ be a finite orthogonal decomposition in $E$. Then the collected basis of $p$ equals the subordinate basis of $p$.
+\end{lemma}
+
+\end{document}

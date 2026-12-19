@@ -1,0 +1,5 @@
+tests/GapGeneralizedMonoidElements/article.tex:10:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\Rightarrow \operatorname{GMEltQImage}=\operatorname{GMEltQComposite}
+tests/GapGeneralizedMonoidElements/article.tex:14:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\land \operatorname{CategoryTheory.CartesianMonoidalCategory}(X)\Rightarrow \operatorname{GMEltQAddImage}=\operatorname{GMEltQAddComposite}
+tests/GapGeneralizedMonoidElements/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

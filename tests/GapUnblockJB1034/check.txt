@@ -1,0 +1,6 @@
+tests/GapUnblockJB1034/article.tex:15:38: info: claim 0: \operatorname{discEvaluationOpen}=\operatorname{discEvaluationInterior}
+tests/GapUnblockJB1034/article.tex:19:38: info: claim 1: \forall x\in \operatorname{JBDiscEvaluationOf},\ \operatorname{discEvaluationBuild}(x)
+tests/GapUnblockJB1034/article.tex:23:38: info: claim 2: \forall x\in \operatorname{JBDiscEvaluationOf},\ \operatorname{discEvaluationInclusion}(x)
+tests/GapUnblockJB1034/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

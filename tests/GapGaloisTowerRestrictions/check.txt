@@ -1,0 +1,6 @@
+tests/GapGaloisTowerRestrictions/article.tex:8:133: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{NormalSubfieldEmbedding}(X)(Y),\ \operatorname{NormalSubfieldEmbeddingOf}(\operatorname{NormalSubfieldAutomorphismOf}(z))=z
+tests/GapGaloisTowerRestrictions/article.tex:12:136: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{NormalSubfieldAutomorphism}(X)(Y),\ \operatorname{NormalSubfieldAutomorphismOf}(\operatorname{NormalSubfieldEmbeddingOf}(z))=z
+tests/GapGaloisTowerRestrictions/article.tex:16:116: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{Field}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GaloisRestrictionSystem}(X)(Y)\text{ with }\operatorname{GaloisRestrictionTrivial}(z),\ \operatorname{NormalAutomorphismTrivial}(\operatorname{GaloisTowerRestriction}(z))
+tests/GapGaloisTowerRestrictions/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

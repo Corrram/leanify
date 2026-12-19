@@ -1,0 +1,5 @@
+tests/GapForgettingEdgeDirections/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBQuiverWideOrientations},\ \operatorname{JBQuiverWideOrientationsProperty}(x)
+tests/GapForgettingEdgeDirections/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBQuiverReflexiveUnit},\ \operatorname{JBQuiverReflexiveUnitProperty}(x)
+tests/GapForgettingEdgeDirections/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

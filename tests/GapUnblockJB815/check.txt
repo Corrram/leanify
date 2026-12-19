@@ -1,0 +1,11 @@
+tests/GapUnblockJB815/article.tex:15:38: info: claim 0: \forall x\in \operatorname{JBOpenForkOf},\ \operatorname{openForkProduct}(x)
+tests/GapUnblockJB815/article.tex:19:38: info: claim 1: \forall x\in \operatorname{JBOpenForkOf},\ \operatorname{openForkOverlapProduct}(x)
+tests/GapUnblockJB815/article.tex:23:38: info: claim 2: \forall x\in \operatorname{JBOpenForkOf},\ \operatorname{openForkDiagram}(x)
+tests/GapUnblockJB815/article.tex:27:38: info: claim 3: \forall x\in \operatorname{JBOpenForkOf},\ \operatorname{openForkFork}(x)
+tests/GapUnblockJB815/article.tex:31:38: info: claim 4: \forall x\in \operatorname{JBOpenForkOf},\ \operatorname{openForkUnit}(x)
+tests/GapUnblockJB815/article.tex:35:38: info: claim 5: \forall x\in \operatorname{JBOpenForkOf},\ \operatorname{openForkCounit}(x)
+tests/GapUnblockJB815/article.tex:39:38: info: claim 6: \forall x\in \operatorname{JBOpenForkOf},\ \operatorname{openForkForward}(x)
+tests/GapUnblockJB815/article.tex:43:38: info: claim 7: \forall x\in \operatorname{JBOpenForkOf},\ \operatorname{openForkBack}(x)
+tests/GapUnblockJB815/article.tex: 0 definitions, 8 claims
+  results: 16 compiled, 0 failed, 0 prose (of 16)
+  all: 16 compiled, 0 failed, 0 prose (of 16)

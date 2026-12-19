@@ -1,0 +1,9 @@
+tests/GapUnblockJB968/article.tex:15:41: info: claim 0: \operatorname{simplexBoundsValue}=\operatorname{simplexBoundsBase}
+tests/GapUnblockJB968/article.tex:19:41: info: claim 1: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsOrder}(x)
+tests/GapUnblockJB968/article.tex:23:41: info: claim 2: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsComposite}(x)
+tests/GapUnblockJB968/article.tex:27:41: info: claim 3: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsTruncated}(x)
+tests/GapUnblockJB968/article.tex:31:41: info: claim 4: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsInclusion}(x)
+tests/GapUnblockJB968/article.tex:35:41: info: claim 5: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsComparison}(x)
+tests/GapUnblockJB968/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)

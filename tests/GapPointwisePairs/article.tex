@@ -1,0 +1,39 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+\section{Products and coproducts of set functors}
+
+\begin{lemma}\label{product}
+Let $C$ be a category and let $F$ be a covariant set functor on $C$. Let $G$ be a covariant set functor on $C$.
+Then the pointwise product of $F$ and $G$ equals the binary product cone vertex of $F$ and $G$.
+\end{lemma}
+
+\begin{lemma}\label{coproduct}
+Let $C$ be a category and let $F$ be a covariant set functor on $C$. Let $G$ be a covariant set functor on $C$.
+Then the pointwise coproduct of $F$ and $G$ equals the binary coproduct cocone vertex of $F$ and $G$.
+\end{lemma}
+
+\begin{lemma}\label{productuniversal}
+Let $C$ be a category and let $A$ be a pair of set functors on $C$.
+Then $A$ is universal for pointwise products.
+\end{lemma}
+
+\begin{lemma}\label{coproductuniversal}
+Let $C$ be a category and let $A$ be a pair of set functors on $C$.
+Then $A$ is universal for pointwise coproducts.
+\end{lemma}
+
+\begin{lemma}\label{productcomparison}
+Let $C$ be a category and let $A$ be a pair of set functors on $C$.
+Then $A$ is compatible with the product comparison.
+\end{lemma}
+
+\begin{lemma}\label{coproductcomparison}
+Let $C$ be a category and let $A$ be a pair of set functors on $C$.
+Then $A$ is compatible with the coproduct comparison.
+\end{lemma}
+
+\end{document}

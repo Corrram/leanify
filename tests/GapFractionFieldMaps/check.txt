@@ -1,0 +1,6 @@
+tests/GapFractionFieldMaps/article.tex:8:126: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \operatorname{EmbeddedFractionImage}=\operatorname{LiftFractionMap}
+tests/GapFractionFieldMaps/article.tex:12:128: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \operatorname{SemilinearFractionImage}=\operatorname{IsoFractionMap}
+tests/GapFractionFieldMaps/article.tex:16:72: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \forall y\in \operatorname{DomainComparison}(X),\ \operatorname{DomainEmbeddingSurj}(\operatorname{IsoToDomainEmbedding}(y))
+tests/GapFractionFieldMaps/article.tex: 0 definitions, 3 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

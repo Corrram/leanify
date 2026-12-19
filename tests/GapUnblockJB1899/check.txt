@@ -1,0 +1,7 @@
+tests/GapUnblockJB1899/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSimpleFunctionAssemblyOf}(X),\ \operatorname{simpleFunctionAssemblyTest0}(y)
+tests/GapUnblockJB1899/article.tex:19:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSimpleFunctionAssemblyOf}(X),\ \operatorname{simpleFunctionAssemblyTest1}(y)
+tests/GapUnblockJB1899/article.tex:23:85: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSimpleFunctionAssemblyOf}(X),\ \operatorname{simpleFunctionAssemblyTest2}(y)
+tests/GapUnblockJB1899/article.tex:27:85: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{MeasurableSpace}(X)\Rightarrow \forall y\in \operatorname{JBSimpleFunctionAssemblyOf}(X),\ \operatorname{simpleFunctionAssemblyTest3}(y)
+tests/GapUnblockJB1899/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

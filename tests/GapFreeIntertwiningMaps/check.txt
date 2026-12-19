@@ -1,0 +1,6 @@
+tests/GapFreeIntertwiningMaps/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JBRegularIntertwiner},\ \operatorname{JBRegularIntertwinerProperty}(x)
+tests/GapFreeIntertwiningMaps/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBFreeIntertwiner},\ \operatorname{JBFreeIntertwinerProperty}(x)
+tests/GapFreeIntertwiningMaps/article.tex:16:36: info: claim 2: \forall x\in \operatorname{JBFreeLiftGenerator},\ \operatorname{JBFreeLiftGeneratorProperty}(x)
+tests/GapFreeIntertwiningMaps/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

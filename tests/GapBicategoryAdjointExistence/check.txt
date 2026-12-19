@@ -1,0 +1,5 @@
+tests/GapBicategoryAdjointExistence/article.tex:11:31: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFBKAdjOf}(X),\ \forall z\in \operatorname{JFBKCellOf}(X)\text{ with }z=\operatorname{BKLeft}(y),\ \operatorname{BcAdQLeft}(z)
+tests/GapBicategoryAdjointExistence/article.tex:16:31: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallBicategory}(X)\Rightarrow \forall y\in \operatorname{JFBKAdjOf}(X),\ \forall z\in \operatorname{JFBKCellOf}(X)\text{ with }z=\operatorname{BKRight}(y),\ \operatorname{BcAdQRight}(z)
+tests/GapBicategoryAdjointExistence/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

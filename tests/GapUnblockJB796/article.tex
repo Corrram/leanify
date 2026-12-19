@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 311, batch JB311)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Lifting multilinear forms}
+
+\begin{lemma}\label{lift}
+Let $E$ be a real normed space and let $z$ be an indexed tensor sample on $E$. Then the lifted multilinear value of $z$ equals the direct multilinear value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{weight}
+Let $E$ be a real normed space and let $z$ be an indexed tensor sample on $E$. Then $z$ is compatible with scalar weighting.
+\end{lemma}
+
+\begin{lemma}\label{presentation}
+Let $E$ be a real normed space and let $z$ be an indexed tensor sample on $E$. Then $z$ is representable by a finite tensor sum.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $E$ be a real normed space and let $z$ be an indexed tensor sample on $E$. Then $z$ is compatible with weighted additive lifting.
+\end{lemma}
+
+\begin{lemma}\label{reindex}
+Let $E$ be a real normed space and let $z$ be an indexed tensor sample on $E$. Then $z$ is compatible with tensor reindexing.
+\end{lemma}
+
+\begin{lemma}\label{congr}
+Let $E$ be a real normed space and let $z$ be an indexed tensor sample on $E$. Then $z$ is compatible with tensor congruence.
+\end{lemma}
+
+\end{document}

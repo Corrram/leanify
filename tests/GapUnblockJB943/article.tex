@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 384, batch JB384)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Constant paths and retracing}
+
+\begin{lemma}\label{left}
+Let $X$ be a topological space and let $z$ be a path concatenation sample on $X$. Then $z$ is unchanged after the left unit homotopy.
+\end{lemma}
+
+\begin{lemma}\label{right}
+Let $X$ be a topological space and let $z$ be a path concatenation sample on $X$. Then $z$ is unchanged after the right unit homotopy.
+\end{lemma}
+
+\begin{lemma}\label{back}
+Let $X$ be a topological space and let $z$ be a path concatenation sample on $X$. Then $z$ is constant before forward retracing.
+\end{lemma}
+
+\begin{lemma}\label{forth}
+Let $X$ be a topological space and let $z$ be a path concatenation sample on $X$. Then $z$ is constant before backward retracing.
+\end{lemma}
+
+\end{document}

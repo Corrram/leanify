@@ -1,0 +1,7 @@
+tests/GapUnblockJB780/article.tex:15:86: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineOverlapOf}(X),\ \operatorname{lineInverses}(y)
+tests/GapUnblockJB780/article.tex:19:86: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineOverlapOf}(X),\ \operatorname{linePreLinear}(y)
+tests/GapUnblockJB780/article.tex:23:86: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineOverlapOf}(X),\ \operatorname{lineEquivs}(y)
+tests/GapUnblockJB780/article.tex:27:86: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBLineOverlapOf}(X),\ \operatorname{lineContinuousEquivs}(y)
+tests/GapUnblockJB780/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

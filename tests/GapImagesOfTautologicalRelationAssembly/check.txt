@@ -1,0 +1,5 @@
+tests/GapImagesOfTautologicalRelationAssembly/article.tex:8:52: info: claim 0: \forall x\in \operatorname{JQTautologicalRelationAssemblyInput},\ \operatorname{JQTautologicalRelationAssemblyLaw0}(x)
+tests/GapImagesOfTautologicalRelationAssembly/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JQTautologicalRelationAssemblyInput},\ \operatorname{JQTautologicalRelationAssemblyLaw1}(x)
+tests/GapImagesOfTautologicalRelationAssembly/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

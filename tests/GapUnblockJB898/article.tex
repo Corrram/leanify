@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 362, batch JB362)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Characters of projective matrices}
+
+\begin{lemma}\label{value}
+Let $z$ be a projective character sample. Then the projective character value of $z$ equals the matrix character value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{lift}
+Let $z$ be a projective character sample. Then $z$ is compatible with descent of the character.
+\end{lemma}
+
+\begin{lemma}\label{sign}
+Let $z$ be a projective character sample. Then $z$ is compatible with the sign of the real determinant.
+\end{lemma}
+
+\begin{lemma}\label{scalar}
+Let $z$ be a projective character sample. Then $z$ is compatible with extension to complex scalars.
+\end{lemma}
+
+\end{document}

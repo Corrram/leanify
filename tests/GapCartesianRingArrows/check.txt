@@ -1,0 +1,5 @@
+tests/GapCartesianRingArrows/article.tex:8:42: info: claim 0: \operatorname{CartesianPairRingHomCross}=\operatorname{CartesianPairRingHomPair}
+tests/GapCartesianRingArrows/article.tex:12:52: info: claim 1: \operatorname{CartesianPairNonUnitalRingHomCross}=\operatorname{CartesianPairNonUnitalRingHomPair}
+tests/GapCartesianRingArrows/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

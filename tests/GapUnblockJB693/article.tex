@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 261, batch JB261)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The valuation ring and its value group}
+
+\begin{lemma}\label{nonunit}
+Let $z$ be a valuation ring sample. Then $z$ is in the maximal valuation ideal if and only if $z$ is noninvertible in the valuation ring.
+\end{lemma}
+
+\begin{lemma}\label{completion}
+Let $z$ be a valuation ring sample. Then $z$ is unchanged in valuation upon completion.
+\end{lemma}
+
+\begin{lemma}\label{group}
+Let $z$ be a valuation ring sample. Then $z$ is strictly ordered under value group identification.
+\end{lemma}
+
+\end{document}

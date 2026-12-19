@@ -1,0 +1,7 @@
+tests/GapRelativeSpectra/article.tex:8:48: info: claim 0: \forall x\in \operatorname{RelativeAffineSource},\ \operatorname{RelativeAffineBackward}(\operatorname{RelativeAffineForward}(x))=x
+tests/GapRelativeSpectra/article.tex:12:50: info: claim 1: \forall x\in \operatorname{algMapTransferSource},\ \operatorname{algMapTransferBackward}(\operatorname{algMapTransferForward}(x))=x
+tests/GapRelativeSpectra/article.tex:16:52: info: claim 2: \forall x\in \operatorname{bialgMapTransferSource},\ \operatorname{bialgMapTransferBackward}(\operatorname{bialgMapTransferForward}(x))=x
+tests/GapRelativeSpectra/article.tex:20:55: info: claim 3: \forall x\in \operatorname{hopfMapTransferSource},\ \operatorname{hopfMapTransferBackward}(\operatorname{hopfMapTransferForward}(x))=x
+tests/GapRelativeSpectra/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

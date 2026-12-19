@@ -1,0 +1,7 @@
+tests/GapUnblockJB852/article.tex:15:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{projectiveTrialLift}=\operatorname{projectiveTrialDirect}
+tests/GapUnblockJB852/article.tex:19:82: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBProjectiveTrialOf}(X),\ \operatorname{projectiveTrialPure}(y)
+tests/GapUnblockJB852/article.tex:23:82: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBProjectiveTrialOf}(X),\ \operatorname{projectiveTrialBound}(y)
+tests/GapUnblockJB852/article.tex:27:82: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBProjectiveTrialOf}(X),\ \operatorname{projectiveTrialCost}(y)
+tests/GapUnblockJB852/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

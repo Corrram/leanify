@@ -1,0 +1,61 @@
+name	module	reason
+AddQuantale.mk	Mathlib.Algebra.Order.Quantale	Fieldless variable_alias binder for the semigroup, complete lattice and distributivity instances. No operation or law is projected from the constructor.
+CommRingCat.Colimits.Prequotient.add	Mathlib.Algebra.Category.Ring.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+CommRingCat.Colimits.Prequotient.neg	Mathlib.Algebra.Category.Ring.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+CommRingCat.Colimits.Prequotient.of	Mathlib.Algebra.Category.Ring.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+CommRingCat.Colimits.Prequotient.zero	Mathlib.Algebra.Category.Ring.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+FreeAlgebra.Pre.add	Mathlib.Algebra.FreeAlgebra	Syntax of free algebra representatives before quotienting by the algebra laws.
+FreeAlgebra.Pre.of	Mathlib.Algebra.FreeAlgebra	Syntax of free algebra representatives before quotienting by the algebra laws.
+FreeAlgebra.Pre.ofScalar	Mathlib.Algebra.FreeAlgebra	Syntax of free algebra representatives before quotienting by the algebra laws.
+GrpCat.SurjectiveOfEpiAuxs.XWithInfinity.fromCoset	Mathlib.Algebra.Category.Grp.EpiMono	Auxiliary points in the permutation-action proof that group epimorphisms are surjective.
+GrpCat.SurjectiveOfEpiAuxs.XWithInfinity.infinity	Mathlib.Algebra.Category.Grp.EpiMono	Auxiliary points in the permutation-action proof that group epimorphisms are surjective.
+HilbertSpace.mk	Mathlib.Analysis.InnerProductSpace.Defs	Empty structure for variable suggestions. The mathematical hypotheses are the inner product space and completeness.
+Manifold.Elab.FindModelResult.mk	Mathlib.Geometry.Manifold.Notation	Records the result of Lean's search for a manifold model during elaboration.
+Manifold.Elab.NormedSpaceInfo.mk	Mathlib.Geometry.Manifold.Notation	Stores normed space information used by the manifold elaborator.
+Mathlib.Ineq.eq	Mathlib.Data.Ineq	Tag for the equality case of Lean tactic comparisons. The article grammar already expresses equality.
+Mathlib.Ineq.le	Mathlib.Data.Ineq	Tag for a weak inequality in Lean tactics. The article grammar already expresses weak inequalities.
+MonCat.Colimits.Prequotient.of	Mathlib.Algebra.Category.MonCat.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+PNat.XgcdType.mk	Mathlib.Data.PNat.Xgcd	Six registers of Mathlib's internal extended gcd algorithm for positive naturals, without the invariants needed to interpret them as a result.
+PreOpposite.op'	Mathlib.Algebra.Opposites	Implementation carrier shared by opposite operations. Its bare wrapper leaves the choice of operation to reverse unspecified.
+Quantale.mk	Mathlib.Algebra.Order.Quantale	Fieldless variable_alias binder for the semigroup, complete lattice and distributivity instances. No operation or law is projected from the constructor.
+Rack.PreEnvelGroup.incl	Mathlib.Algebra.Quandle	Raw words before quotienting to the enveloping group of a rack.
+Rack.PreEnvelGroup.mul	Mathlib.Algebra.Quandle	Raw words before quotienting to the enveloping group of a rack.
+Rack.PreEnvelGroup.unit	Mathlib.Algebra.Quandle	Raw words before quotienting to the enveloping group of a rack.
+Rack.PreEnvelGroupRel'.act_incl	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+Rack.PreEnvelGroupRel'.assoc	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+Rack.PreEnvelGroupRel'.congr_inv	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+Rack.PreEnvelGroupRel'.congr_mul	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+Rack.PreEnvelGroupRel'.inv_mul_cancel	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+Rack.PreEnvelGroupRel'.mul_one	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+Rack.PreEnvelGroupRel'.one_mul	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+Rack.PreEnvelGroupRel'.refl	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+Rack.PreEnvelGroupRel'.trans	Mathlib.Algebra.Quandle	Type-valued derivation rule for the congruence on rack words. The enveloping group uses the associated proposition-valued relation.
+RingCat.Colimits.Prequotient.add	Mathlib.Algebra.Category.Ring.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+RingCat.Colimits.Prequotient.neg	Mathlib.Algebra.Category.Ring.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+RingCat.Colimits.Prequotient.of	Mathlib.Algebra.Category.Ring.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+RingCat.Colimits.Prequotient.zero	Mathlib.Algebra.Category.Ring.Colimits	Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.
+Turing.PartrecToTM2.Cont'.comp	Mathlib.Computability.TuringMachine.ToPartrec	Control tag after the simulator separates a continuation from its data. The source program's continuation is tracked separately.
+Turing.PartrecToTM2.Cont'.cons₁	Mathlib.Computability.TuringMachine.ToPartrec	Control tag after the simulator separates a continuation from its data. The source program's continuation is tracked separately.
+Turing.PartrecToTM2.Cont'.cons₂	Mathlib.Computability.TuringMachine.ToPartrec	Control tag after the simulator separates a continuation from its data. The source program's continuation is tracked separately.
+Turing.PartrecToTM2.Cont'.fix	Mathlib.Computability.TuringMachine.ToPartrec	Control tag after the simulator separates a continuation from its data. The source program's continuation is tracked separately.
+Turing.PartrecToTM2.K'.aux	Mathlib.Computability.TuringMachine.ToPartrec	Stack identifier in Mathlib's particular four-stack implementation of partial recursive programs.
+Turing.PartrecToTM2.K'.rev	Mathlib.Computability.TuringMachine.ToPartrec	Stack identifier in Mathlib's particular four-stack implementation of partial recursive programs.
+Turing.PartrecToTM2.K'.stack	Mathlib.Computability.TuringMachine.ToPartrec	Stack identifier in Mathlib's particular four-stack implementation of partial recursive programs.
+Turing.PartrecToTM2.Γ'.bit0	Mathlib.Computability.TuringMachine.ToPartrec	Alphabet symbol in the implementation of lists of lists on a machine stack.
+Turing.PartrecToTM2.Γ'.bit1	Mathlib.Computability.TuringMachine.ToPartrec	Alphabet symbol in the implementation of lists of lists on a machine stack.
+Turing.PartrecToTM2.Γ'.cons	Mathlib.Computability.TuringMachine.ToPartrec	Alphabet symbol in the implementation of lists of lists on a machine stack.
+Turing.PartrecToTM2.Γ'.consₗ	Mathlib.Computability.TuringMachine.ToPartrec	Alphabet symbol in the implementation of lists of lists on a machine stack.
+Turing.PartrecToTM2.Λ'.clear	Mathlib.Computability.TuringMachine.ToPartrec	Internal control label for a subroutine of the partial recursive program simulator. Its meaning depends on that simulator's encoded stacks.
+Turing.PartrecToTM2.Λ'.copy	Mathlib.Computability.TuringMachine.ToPartrec	Internal control label for a subroutine of the partial recursive program simulator. Its meaning depends on that simulator's encoded stacks.
+Turing.PartrecToTM2.Λ'.move	Mathlib.Computability.TuringMachine.ToPartrec	Internal control label for a subroutine of the partial recursive program simulator. Its meaning depends on that simulator's encoded stacks.
+Turing.PartrecToTM2.Λ'.pred	Mathlib.Computability.TuringMachine.ToPartrec	Internal control label for a subroutine of the partial recursive program simulator. Its meaning depends on that simulator's encoded stacks.
+Turing.PartrecToTM2.Λ'.push	Mathlib.Computability.TuringMachine.ToPartrec	Internal control label for a subroutine of the partial recursive program simulator. Its meaning depends on that simulator's encoded stacks.
+Turing.PartrecToTM2.Λ'.read	Mathlib.Computability.TuringMachine.ToPartrec	Internal control label for a subroutine of the partial recursive program simulator. Its meaning depends on that simulator's encoded stacks.
+Turing.PartrecToTM2.Λ'.succ	Mathlib.Computability.TuringMachine.ToPartrec	Internal control label for a subroutine of the partial recursive program simulator. Its meaning depends on that simulator's encoded stacks.
+Turing.TM0to1.Λ'.act	Mathlib.Computability.TuringMachine.PostTuringMachine	Intermediate control label used by Mathlib to simulate a basic Turing machine in its extended machine language.
+Turing.TM0to1.Λ'.normal	Mathlib.Computability.TuringMachine.PostTuringMachine	Intermediate control label used by Mathlib to simulate a basic Turing machine in its extended machine language.
+Turing.TM1to1.Λ'.write	Mathlib.Computability.TuringMachine.PostTuringMachine	Intermediate control label used in the simulation of one tape alphabet by another.
+Turing.TM2to1.StAct.peek	Mathlib.Computability.TuringMachine.StackTuringMachine	Auxiliary stack action during the translation of a stack machine to a tape machine.
+Turing.TM2to1.StAct.pop	Mathlib.Computability.TuringMachine.StackTuringMachine	Auxiliary stack action during the translation of a stack machine to a tape machine.
+Turing.TM2to1.Λ'.go	Mathlib.Computability.TuringMachine.StackTuringMachine	Intermediate control label of Mathlib's stack-to-tape machine simulation.
+Turing.TM2to1.Λ'.ret	Mathlib.Computability.TuringMachine.StackTuringMachine	Intermediate control label of Mathlib's stack-to-tape machine simulation.

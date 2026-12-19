@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 415, batch JB415)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The linear lift of an alternating family}
+
+\begin{lemma}\label{value}
+Let $z$ be a graded alternating family sample. Then the exterior family lift weight of $z$ equals the graded alternating weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{unit}
+Let $z$ be a graded alternating family sample. Then $z$ is normalized at the exterior unit.
+\end{lemma}
+
+\begin{lemma}\label{generator}
+Let $z$ be a graded alternating family sample. Then $z$ is normalized at the exterior generator.
+\end{lemma}
+
+\begin{lemma}\label{recover}
+Let $z$ be a graded alternating family sample. Then $z$ is recoverable from the exterior family lift.
+\end{lemma}
+
+\end{document}

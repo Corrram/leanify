@@ -1,0 +1,5 @@
+tests/GapExtensionDifferences/article.tex:8:177: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \forall s\in \operatorname{ExtensionDifferencePoint}(X)(Y)\text{ with }\operatorname{ExtensionDifferencePointOf}(z)(s),\ \operatorname{DifferenceByDifferential}(s)=\operatorname{DifferenceFromKernel}(s)
+tests/GapExtensionDifferences/article.tex:12:182: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{ExtensionData}(X)(Y),\ \forall s\in \operatorname{ExtensionHomologyComparison}(X)(Y)\text{ with }\operatorname{ExtensionHomologyComparisonOf}(z)(s),\ \operatorname{FirstHomologyRoundTrip}(s)=\operatorname{FirstHomologyDeparture}(s)
+tests/GapExtensionDifferences/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

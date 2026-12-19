@@ -1,0 +1,6 @@
+tests/GapContinuousRepresentationEquivalences/article.tex:8:51: info: claim 0: \forall x\in \operatorname{JBContRepInverse},\ \operatorname{JBContRepInverseProperty}(x)
+tests/GapContinuousRepresentationEquivalences/article.tex:12:52: info: claim 1: \forall x\in \operatorname{JBContRepRefl},\ \operatorname{JBContRepReflProperty}(x)
+tests/GapContinuousRepresentationEquivalences/article.tex:16:56: info: claim 2: \forall x\in \operatorname{JBContRepMk},\ \operatorname{JBContRepMkProperty}(x)
+tests/GapContinuousRepresentationEquivalences/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,6 @@
+tests/GapDependentChoiceExtensions/article.tex:8:37: info: claim 0: \forall x\in \operatorname{JBListProductChoice},\ \operatorname{JBListProductChoiceProperty}(x)
+tests/GapDependentChoiceExtensions/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBMultisetProductChoice},\ \operatorname{JBMultisetProductChoiceProperty}(x)
+tests/GapDependentChoiceExtensions/article.tex:16:42: info: claim 2: \forall x\in \operatorname{JBFinsetProductChoice},\ \operatorname{JBFinsetProductChoiceProperty}(x)
+tests/GapDependentChoiceExtensions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,5 @@
+tests/GapInvariantRepresentationMaps/article.tex:8:53: info: claim 0: \forall x\in \operatorname{JBInvariantAction0},\ \operatorname{JBInvariantAction0Property}(x)
+tests/GapInvariantRepresentationMaps/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBInvariantAction1},\ \operatorname{JBInvariantAction1Property}(x)
+tests/GapInvariantRepresentationMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

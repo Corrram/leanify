@@ -1,0 +1,5 @@
+tests/GapUnblockJB1461/article.tex:15:76: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompactSequenceMetricOf}(X),\ \operatorname{compactSequenceMetricIsometry}(y)
+tests/GapUnblockJB1461/article.tex:19:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{MetricSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompactSequenceMetricOf}(X),\ \operatorname{compactSequenceMetricImage}(y)
+tests/GapUnblockJB1461/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

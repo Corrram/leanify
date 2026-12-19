@@ -1,0 +1,5 @@
+tests/GapExtendedReciprocals/article.tex:8:34: info: claim 0: \operatorname{ExtendedUnitInverse}=\operatorname{EmbeddedUnitInverse}
+tests/GapExtendedReciprocals/article.tex:12:34: info: claim 1: \forall x\in \operatorname{FiniteRealUnit},\ 0<\operatorname{UnitAbsoluteMagnitude}(x)
+tests/GapExtendedReciprocals/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

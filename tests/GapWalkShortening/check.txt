@@ -1,0 +1,6 @@
+tests/GapWalkShortening/article.tex:8:37: info: claim 0: \forall x\in \operatorname{WalkShorteningInput},\ \operatorname{WalkShorteningInputProperty}(x)
+tests/GapWalkShortening/article.tex:12:40: info: claim 1: \forall x\in \operatorname{CircuitShorteningInput},\ \operatorname{CircuitShorteningInputProperty}(x)
+tests/GapWalkShortening/article.tex:16:32: info: claim 2: \forall x\in \operatorname{GraphChordTest},\ \operatorname{GraphChordTestProperty}(x)
+tests/GapWalkShortening/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

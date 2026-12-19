@@ -1,0 +1,5 @@
+tests/GapMonoidNotationEquivalences/article.tex:8:37: info: claim 0: \operatorname{MonoidNotationFunctor}=\operatorname{MonoidNotationResult}
+tests/GapMonoidNotationEquivalences/article.tex:12:49: info: claim 1: \operatorname{CommMonoidNotationFunctor}=\operatorname{CommMonoidNotationResult}
+tests/GapMonoidNotationEquivalences/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

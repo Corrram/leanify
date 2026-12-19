@@ -1,0 +1,7 @@
+tests/GapUnblockJB1047/article.tex:15:40: info: claim 0: \forall x\in \operatorname{JBLightComparisonOf},\ \operatorname{lightComparisonEquiv}(x)
+tests/GapUnblockJB1047/article.tex:19:40: info: claim 1: \forall x\in \operatorname{JBLightComparisonOf},\ \operatorname{lightComparisonInverse}(x)
+tests/GapUnblockJB1047/article.tex:23:40: info: claim 2: \forall x\in \operatorname{JBLightComparisonOf},\ \operatorname{lightComparisonSmall}(x)
+tests/GapUnblockJB1047/article.tex:27:40: info: claim 3: \forall x\in \operatorname{JBLightComparisonOf},\ \operatorname{lightComparisonLimit}(x)
+tests/GapUnblockJB1047/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

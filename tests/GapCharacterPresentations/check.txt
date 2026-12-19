@@ -1,0 +1,5 @@
+tests/GapCharacterPresentations/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBCharacterFromMonoid},\ \operatorname{JBCharacterFromMonoidProperty}(x)
+tests/GapCharacterPresentations/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBPrimitiveCharacterBundle},\ \operatorname{JBPrimitiveCharacterBundleProperty}(x)
+tests/GapCharacterPresentations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,7 @@
+tests/GapUnblockJB413/article.tex:15:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAltLineOf}(X),\ \operatorname{altOpForget}(\operatorname{altFlip}(y))=\operatorname{multiFlip}(\operatorname{altLineForget}(y))
+tests/GapUnblockJB413/article.tex:19:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{multiFlipLin}=\operatorname{multiFlip}
+tests/GapUnblockJB413/article.tex:23:83: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{multiFlipCont}=\operatorname{multiFlip}
+tests/GapUnblockJB413/article.tex:27:83: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBMultiLineOf}(X),\ \operatorname{multiUnflip}(\operatorname{multiFlip}(y))=y
+tests/GapUnblockJB413/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

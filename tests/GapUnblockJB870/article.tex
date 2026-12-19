@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 348, batch JB348)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Finite coproducts of spaces}
+
+\begin{lemma}\label{weight}
+Let $z$ be a compact Hausdorff diagram sample. Then the coproduct image weight of $z$ equals the direct diagram weight of $z$.
+\end{lemma}
+
+\begin{lemma}\label{injective}
+Let $z$ be a compact Hausdorff diagram sample. Then $z$ is equipped with an injective inclusion of the selected summand.
+\end{lemma}
+
+\begin{lemma}\label{restriction}
+Let $z$ be a compact Hausdorff diagram sample. Then $z$ is compatible with restriction to the selected summand.
+\end{lemma}
+
+\begin{lemma}\label{colimit}
+Let $z$ be a compact Hausdorff diagram sample. Then $z$ is compatible with the universal coproduct map.
+\end{lemma}
+
+\begin{lemma}\label{terminal}
+Let $z$ be a compact Hausdorff diagram sample. Then $z$ is compatible with the terminal point.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,7 @@
+tests/GapSubmonoidUnitGroups/article.tex:8:56: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{IsSubmonoid}(y),\ \operatorname{SubmonoidHasUnits}(y)\Rightarrow \operatorname{SubmonoidAllUnits}(\operatorname{SubmonoidUnitGroup}(y))
+tests/GapSubmonoidUnitGroups/article.tex:8:56: info: claim 0 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{IsSubmonoid}(y),\ \operatorname{SubmonoidHasUnits}(y)\Rightarrow \operatorname{IsSubmonoid}(y)
+tests/GapSubmonoidUnitGroups/article.tex:12:76: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{IsAddSubmonoid}(y),\ \operatorname{AddSubmonoidHasUnits}(y)\Rightarrow \operatorname{AddSubmonoidAllUnits}(\operatorname{AddSubmonoidUnitGroup}(y))
+tests/GapSubmonoidUnitGroups/article.tex:12:76: info: claim 1 is meaningful if: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall y\in X\to \mathrm{Prop}\text{ with }\operatorname{IsAddSubmonoid}(y),\ \operatorname{AddSubmonoidHasUnits}(y)\Rightarrow \operatorname{IsAddSubmonoid}(y)
+tests/GapSubmonoidUnitGroups/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

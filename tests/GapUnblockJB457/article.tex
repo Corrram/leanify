@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 143, batch JB143)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Operations on fine tagged prepartitions}
+
+\begin{lemma}\label{union}
+Let $p$ be a disjoint fine pair. Then the tagged union of $p$ is subordinate to its gauge.
+\end{lemma}
+
+\begin{lemma}\label{coverage}
+Let $p$ be a disjoint fine pair. Then $p$ is additive in covered sets.
+\end{lemma}
+
+\begin{lemma}\label{inter}
+Let $p$ be a fine intersection datum. Then the tagged intersection of $p$ is subordinate to its gauge.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,7 @@
+tests/GapCauchyCompletions/article.tex:8:27: info: claim 0: \forall x\in \mathbb{R},\ \operatorname{RealCauchyLimit}(\operatorname{ConstantRealCauchy}(x))=x
+tests/GapCauchyCompletions/article.tex:12:36: info: claim 1: \forall x\in \operatorname{JBRealCauSeq},\ \operatorname{RealSequenceCompletionClassOf}(x)=\operatorname{EmbeddedRealCauchy}(\operatorname{RealCauchyLimit}(x))
+tests/GapCauchyCompletions/article.tex:16:97: info: claim 2: \forall x\in \operatorname{JBRealCauSeq},\ \forall y\in \operatorname{JBRealCauSeq},\ \forall z\in \operatorname{UniformPositiveCauchy}\text{ with }x=\operatorname{UnmarkedPositiveCauchy}(z)\land y=\operatorname{InversePositiveCauchy}(z),\ \operatorname{TermwiseCauchyProduct}(x)(y)=\operatorname{ConstantRealCauchy}(1)
+tests/GapCauchyCompletions/article.tex:20:55: info: claim 3: \forall x\in \operatorname{UniformPositiveCauchy},\ \neg \operatorname{nullSequence}(\operatorname{UnmarkedPositiveCauchy}(x))
+tests/GapCauchyCompletions/article.tex: 0 definitions, 4 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

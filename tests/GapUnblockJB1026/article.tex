@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 426, batch JB426)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Pullback of compactly supported functions}
+
+\begin{lemma}\label{point}
+Let $E$ be a topological space and let $z$ be a compact support sample on $E$. Then the compactly supported pullback value of $z$ equals the compactly supported value at the image of $z$.
+\end{lemma}
+
+\begin{lemma}\label{add}
+Let $E$ be a topological space and let $z$ be a compact support sample on $E$. Then $z$ is compatible with additive pullback.
+\end{lemma}
+
+\begin{lemma}\label{mul}
+Let $E$ be a topological space and let $z$ be a compact support sample on $E$. Then $z$ is compatible with multiplicative pullback.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $E$ be a topological space and let $z$ be a compact support sample on $E$. Then $z$ is compatible with linear pullback.
+\end{lemma}
+
+\begin{lemma}\label{algebra}
+Let $E$ be a topological space and let $z$ be a compact support sample on $E$. Then $z$ is compatible with algebraic pullback.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,7 @@
+tests/GapFinitePartitionExtensions/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JBExtendPartition},\ \operatorname{JBExtendPartitionProperty}(x)
+tests/GapFinitePartitionExtensions/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBAdjoinPartition},\ \operatorname{JBAdjoinPartitionProperty}(x)
+tests/GapFinitePartitionExtensions/article.tex:16:42: info: claim 2: \forall x\in \operatorname{JBRestrictPartition},\ \operatorname{JBRestrictPartitionProperty}(x)
+tests/GapFinitePartitionExtensions/article.tex:20:41: info: claim 3: \forall x\in \operatorname{JBAvoidPartition},\ \operatorname{JBAvoidPartitionProperty}(x)
+tests/GapFinitePartitionExtensions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

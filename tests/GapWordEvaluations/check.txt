@@ -1,0 +1,5 @@
+tests/GapWordEvaluations/article.tex:8:82: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\Rightarrow \forall y\in \operatorname{MultiplicativeAssignment}(X),\ \operatorname{MultiplicativeLetterRestriction}(\operatorname{MultiplicativeWordEval}(y))=y
+tests/GapWordEvaluations/article.tex:12:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\Rightarrow \forall y\in \operatorname{AdditiveAssignment}(X),\ \operatorname{AdditiveLetterRestriction}(\operatorname{AdditiveWordEval}(y))=y
+tests/GapWordEvaluations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

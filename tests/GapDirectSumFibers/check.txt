@@ -1,0 +1,5 @@
+tests/GapDirectSumFibers/article.tex:8:128: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{FiberModuleSystem}(X),\ \forall z\in \operatorname{UnpartitionedSum}(X)\text{ with }\operatorname{UnpartitionedSumBaseOf}(y)(z),\ \operatorname{ModuleSumRecombine}(\operatorname{ModuleSumByColor}(z))=z
+tests/GapDirectSumFibers/article.tex:12:128: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Ring}(X)\Rightarrow \forall y\in \operatorname{FiberModuleSystem}(X),\ \forall z\in \operatorname{UnpartitionedSum}(X)\text{ with }\operatorname{UnpartitionedSumBaseOf}(y)(z),\ \operatorname{OriginalModuleSumZero}(z)\Rightarrow \operatorname{FiberwiseModuleProductZero}(\operatorname{ModuleSumByColor}(z))
+tests/GapDirectSumFibers/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

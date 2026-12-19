@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 393, batch JB393)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Convergence on compact sets}
+
+\begin{lemma}\label{compactpre}
+Let $E$ be a real normed space and let $z$ be an operator convergence sample on $E$. Then $z$ is compatible with compact operator precomposition.
+\end{lemma}
+
+\begin{lemma}\label{compactpost}
+Let $E$ be a real normed space and let $z$ be an operator convergence sample on $E$. Then $z$ is compatible with compact operator postcomposition.
+\end{lemma}
+
+\begin{lemma}\label{compactproduct}
+Let $E$ be a real normed space and let $z$ be an operator convergence sample on $E$. Then $z$ is compatible with compact operator coordinates.
+\end{lemma}
+
+\begin{lemma}\label{compactcongruence}
+Let $E$ be a real normed space and let $z$ be an operator convergence sample on $E$. Then $z$ is compatible with compact operator transport.
+\end{lemma}
+
+\begin{lemma}\label{compactsemi}
+Let $E$ be a real normed space and let $z$ be an operator convergence sample on $E$. Then $z$ is compatible with compact semilinear transport.
+\end{lemma}
+
+\end{document}

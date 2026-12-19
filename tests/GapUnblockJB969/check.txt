@@ -1,0 +1,7 @@
+tests/GapUnblockJB969/article.tex:15:41: info: claim 0: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsSkeletal}(x)
+tests/GapUnblockJB969/article.tex:19:41: info: claim 1: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsPoset}(x)
+tests/GapUnblockJB969/article.tex:23:41: info: claim 2: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsCategory}(x)
+tests/GapUnblockJB969/article.tex:27:41: info: claim 3: \forall x\in \operatorname{JBSimplexBoundsOf},\ \operatorname{simplexBoundsTerminal}(x)
+tests/GapUnblockJB969/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

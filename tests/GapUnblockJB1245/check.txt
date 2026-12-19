@@ -1,0 +1,5 @@
+tests/GapUnblockJB1245/article.tex:15:69: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTensorDualDistribOf}(X),\ \operatorname{tensorDualDistribLeft}(y)
+tests/GapUnblockJB1245/article.tex:19:69: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBTensorDualDistribOf}(X),\ \operatorname{tensorDualDistribRight}(y)
+tests/GapUnblockJB1245/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

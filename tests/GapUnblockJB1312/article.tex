@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 569, batch JB569)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Images of products of subspaces}
+
+\begin{lemma}\label{value}
+Let $K$ be a field and let $z$ be a multilinear image sample over $K$. Then the restricted multilinear image of $z$ equals the image of the product of subspaces of $z$.
+\end{lemma}
+
+\begin{lemma}\label{member}
+Let $K$ be a field and let $z$ be a multilinear image sample over $K$. Then $z$ is compatible with membership in the multilinear image.
+\end{lemma}
+
+\begin{lemma}\label{scale}
+Let $K$ be a field and let $z$ be a multilinear image sample over $K$. Then $z$ is compatible with scaling the multilinear image.
+\end{lemma}
+
+\end{document}

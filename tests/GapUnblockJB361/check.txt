@@ -1,0 +1,8 @@
+tests/GapUnblockJB361/article.tex:15:84: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBFiniteTensorSpacesOf}(X),\ \operatorname{equivalenceMap}(\operatorname{tensorHomIso}(y))=\operatorname{tensorHomMap}(\operatorname{tensorForget}(y))
+tests/GapUnblockJB361/article.tex:19:84: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \operatorname{tensorHomBasisIso}=\operatorname{tensorHomIso}
+tests/GapUnblockJB361/article.tex:23:64: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBHomTensorSpacesOf}(X),\ \operatorname{ModulePairBijective}(\operatorname{equivalenceMap}(\operatorname{tensorTwoHom}(y)))
+tests/GapUnblockJB361/article.tex:27:64: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBHomTensorSpacesOf}(X),\ \operatorname{ModulePairBijective}(\operatorname{equivalenceMap}(\operatorname{tensorLeftHom}(y)))
+tests/GapUnblockJB361/article.tex:31:64: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Field}(X)\Rightarrow \forall y\in \operatorname{JBHomTensorSpacesOf}(X),\ \operatorname{ModulePairBijective}(\operatorname{equivalenceMap}(\operatorname{tensorRightHom}(y)))
+tests/GapUnblockJB361/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

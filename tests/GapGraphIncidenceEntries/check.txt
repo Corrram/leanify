@@ -1,0 +1,5 @@
+tests/GapGraphIncidenceEntries/article.tex:8:37: info: claim 0: \forall x\in \operatorname{GraphIncidenceQuery}\text{ with }\operatorname{GraphIncidenceHolds}(x),\ \operatorname{GraphIncidenceEntry}(x)=1
+tests/GapGraphIncidenceEntries/article.tex:12:37: info: claim 1: \forall x\in \operatorname{GraphIncidenceQuery}\text{ with }\operatorname{GraphIncidenceEntry}(x)=1,\ \operatorname{GraphIncidenceHolds}(x)
+tests/GapGraphIncidenceEntries/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

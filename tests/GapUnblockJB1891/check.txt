@@ -1,0 +1,7 @@
+tests/GapUnblockJB1891/article.tex:15:88: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBContinuousAffineLawOf}(X),\ \operatorname{continuousAffineLawTest0}(y)
+tests/GapUnblockJB1891/article.tex:19:88: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBContinuousAffineLawOf}(X),\ \operatorname{continuousAffineLawTest1}(y)
+tests/GapUnblockJB1891/article.tex:23:88: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBContinuousAffineLawOf}(X),\ \operatorname{continuousAffineLawTest2}(y)
+tests/GapUnblockJB1891/article.tex:27:88: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBContinuousAffineLawOf}(X),\ \operatorname{continuousAffineLawTest3}(y)
+tests/GapUnblockJB1891/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

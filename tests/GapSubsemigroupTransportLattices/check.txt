@@ -1,0 +1,7 @@
+tests/GapSubsemigroupTransportLattices/article.tex:8:91: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\Rightarrow \operatorname{MulSubsemigroupTransportJoin}=\operatorname{MulSubsemigroupExplicitJoin}
+tests/GapSubsemigroupTransportLattices/article.tex:12:91: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Semigroup}(X)\Rightarrow \operatorname{MulSubsemigroupTransportMeet}=\operatorname{MulSubsemigroupExplicitMeet}
+tests/GapSubsemigroupTransportLattices/article.tex:16:110: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\Rightarrow \operatorname{AddSubsemigroupTransportJoin}=\operatorname{AddSubsemigroupExplicitJoin}
+tests/GapSubsemigroupTransportLattices/article.tex:20:110: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddSemigroup}(X)\Rightarrow \operatorname{AddSubsemigroupTransportMeet}=\operatorname{AddSubsemigroupExplicitMeet}
+tests/GapSubsemigroupTransportLattices/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

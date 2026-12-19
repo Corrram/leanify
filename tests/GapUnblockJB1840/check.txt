@@ -1,0 +1,5 @@
+tests/GapUnblockJB1840/article.tex:15:85: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \operatorname{positiveExtensionPoint}=\operatorname{positiveExtensionBase}
+tests/GapUnblockJB1840/article.tex:19:85: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBPositiveExtensionOf}(X),\ 0\le \operatorname{positiveExtensionPoint}(y)
+tests/GapUnblockJB1840/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

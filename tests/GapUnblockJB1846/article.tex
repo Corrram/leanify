@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 834, batch JB834)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Arbitrary joins and meets}
+
+\begin{lemma}\label{point}
+Let $E$ be a complete lattice and let $z$ be a complete lattice endomorphism presentation on $E$. Then the image of the marked supremum of $z$ equals the supremum of the frame image of $z$.
+\end{lemma}
+
+\begin{lemma}\label{meet}
+Let $E$ be a complete lattice and let $z$ be a complete lattice endomorphism presentation on $E$. Then the image of the marked infimum of $z$ equals the infimum of the complete lattice image of $z$.
+\end{lemma}
+
+\end{document}

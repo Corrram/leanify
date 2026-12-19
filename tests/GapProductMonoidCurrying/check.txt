@@ -1,0 +1,9 @@
+tests/GapProductMonoidCurrying/article.tex:8:131: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulProductAdditive}=\operatorname{MulProductRing}
+tests/GapProductMonoidCurrying/article.tex:12:131: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulProductAlgebra}=\operatorname{MulProductRing}
+tests/GapProductMonoidCurrying/article.tex:16:126: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulNestedRing}=\operatorname{MulNestedAlgebra}
+tests/GapProductMonoidCurrying/article.tex:20:150: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddProductAdditive}=\operatorname{AddProductRing}
+tests/GapProductMonoidCurrying/article.tex:24:150: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddProductAlgebra}=\operatorname{AddProductRing}
+tests/GapProductMonoidCurrying/article.tex:28:145: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddNestedRing}=\operatorname{AddNestedAlgebra}
+tests/GapProductMonoidCurrying/article.tex: 0 definitions, 6 claims
+  results: 18 compiled, 0 failed, 0 prose (of 18)
+  all: 18 compiled, 0 failed, 0 prose (of 18)

@@ -1,0 +1,6 @@
+tests/GapCompositeVertexCoefficients/article.tex:8:120: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{DoubleVertexIterated}=\operatorname{DoubleVertexCompose}
+tests/GapCompositeVertexCoefficients/article.tex:12:120: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{DoubleVertexSeparate}=\operatorname{DoubleVertexCompose}
+tests/GapCompositeVertexCoefficients/article.tex:16:120: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{AddCommGroup}(Y)\land \operatorname{Module}(X)(Y)\Rightarrow \operatorname{DoubleVertexRecover}=\operatorname{DoubleVertexCompose}
+tests/GapCompositeVertexCoefficients/article.tex: 0 definitions, 3 claims
+  results: 9 compiled, 0 failed, 0 prose (of 9)
+  all: 9 compiled, 0 failed, 0 prose (of 9)

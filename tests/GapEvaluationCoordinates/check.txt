@@ -1,0 +1,5 @@
+tests/GapEvaluationCoordinates/article.tex:8:142: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{TwoVariableEvaluation}(X)(Y),\ \operatorname{PairedBivariateEvaluation}(\operatorname{CoordinateEvaluations}(z))=z
+tests/GapEvaluationCoordinates/article.tex:12:139: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{EvaluationMapPair}(X)(Y),\ \operatorname{UnivariateAtPoint}(\operatorname{FirstUnivariateEvaluation}(\operatorname{CoordinateEvaluations}(\operatorname{PairedBivariateEvaluation}(z))))=\operatorname{UnivariateAtPoint}(\operatorname{FirstUnivariateEvaluation}(z))
+tests/GapEvaluationCoordinates/article.tex: 0 definitions, 2 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

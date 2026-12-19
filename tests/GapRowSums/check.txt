@@ -1,0 +1,7 @@
+tests/GapRowSums/article.tex:8:143: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{IndexedModuleTable}(X),\ \forall z\in \operatorname{FlatModuleSum}(X)\text{ with }\operatorname{FlatModuleSumBaseOf}(y)(z),\ \operatorname{ModuleSumFlatten}(\operatorname{ModuleSumByRows}(z))=z
+tests/GapRowSums/article.tex:12:146: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{IndexedModuleTable}(X),\ \forall z\in \operatorname{NestedModuleSum}(X)\text{ with }\operatorname{NestedModuleSumBaseOf}(y)(z),\ \operatorname{ModuleSumByRows}(\operatorname{ModuleSumFlatten}(z))=z
+tests/GapRowSums/article.tex:16:143: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{IndexedModuleTable}(X),\ \forall z\in \operatorname{FlatModuleSum}(X)\text{ with }\operatorname{FlatModuleSumBaseOf}(y)(z),\ \operatorname{FlatModuleSumZero}(z)\Rightarrow \operatorname{NestedModuleSumZero}(\operatorname{ModuleSumByRows}(z))
+tests/GapRowSums/article.tex:20:91: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{IndexedModuleTable}(X),\ \operatorname{UnderlyingRowIdentification}(\operatorname{LinearRowIdentification}(y))=\operatorname{AdditiveRowIdentification}(y)
+tests/GapRowSums/article.tex: 0 definitions, 4 claims
+  results: 11 compiled, 0 failed, 0 prose (of 11)
+  all: 11 compiled, 0 failed, 0 prose (of 11)

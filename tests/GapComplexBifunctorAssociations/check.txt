@@ -1,0 +1,5 @@
+tests/GapComplexBifunctorAssociations/article.tex:8:48: info: claim 0: \forall x\in \operatorname{JBComplexAssocTotal},\ \operatorname{JBComplexAssocTotalProperty}(x)
+tests/GapComplexBifunctorAssociations/article.tex:12:48: info: claim 1: \forall x\in \operatorname{JBComplexAssocInclusion},\ \operatorname{JBComplexAssocInclusionProperty}(x)
+tests/GapComplexBifunctorAssociations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

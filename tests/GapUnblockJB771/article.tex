@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 299, batch JB299)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Local presentations and chart changes}
+
+\begin{lemma}\label{local}
+Let $z$ be a plane immersion sample. Then $z$ is governed by a local immersion condition.
+\end{lemma}
+
+\begin{lemma}\label{lift}
+Let $z$ be a plane immersion sample. Then $z$ is presented as an inclusion at the marked point.
+\end{lemma}
+
+\begin{lemma}\label{reverse}
+Let $z$ be a real chart comparison. Then $z$ is bidifferentiable on the inverse first chart.
+\end{lemma}
+
+\begin{lemma}\label{change}
+Let $z$ be a real chart comparison. Then $z$ is reversed by interchanging the extended charts.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapPullbackConeReconstructions/article.tex:8:55: info: claim 0: \forall x\in \operatorname{JBPullbackConeBuild0},\ \operatorname{JBPullbackConeBuild0Property}(x)
+tests/GapPullbackConeReconstructions/article.tex:12:60: info: claim 1: \forall x\in \operatorname{JBPullbackConeBuild1},\ \operatorname{JBPullbackConeBuild1Property}(x)
+tests/GapPullbackConeReconstructions/article.tex:16:46: info: claim 2: \forall x\in \operatorname{JBPullbackConeBuild2},\ \operatorname{JBPullbackConeBuild2Property}(x)
+tests/GapPullbackConeReconstructions/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

@@ -1,0 +1,34 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 385, batch JB385)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Algebra of germ evaluation}
+
+\begin{lemma}\label{value}
+Let $X$ be a topological space and let $z$ be a germ evaluation sample on $X$. Then the ordered evaluation of germs of $z$ equals the first germ value of $z$.
+\end{lemma}
+
+\begin{lemma}\label{sum}
+Let $X$ be a topological space and let $z$ be a germ evaluation sample on $X$. Then $z$ is additive under germ evaluation.
+\end{lemma}
+
+\begin{lemma}\label{product}
+Let $X$ be a topological space and let $z$ be a germ evaluation sample on $X$. Then $z$ is multiplicative under germ evaluation.
+\end{lemma}
+
+\begin{lemma}\label{ring}
+Let $X$ be a topological space and let $z$ be a germ evaluation sample on $X$. Then $z$ is unital under germ evaluation.
+\end{lemma}
+
+\begin{lemma}\label{linear}
+Let $X$ be a topological space and let $z$ be a germ evaluation sample on $X$. Then $z$ is linear under germ evaluation.
+\end{lemma}
+
+\end{document}

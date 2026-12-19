@@ -1,0 +1,5 @@
+tests/GapUnblockJB1581/article.tex:15:80: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompactSurjectionOf}(X),\ \operatorname{compactSurjectionUnique}(y)
+tests/GapUnblockJB1581/article.tex:19:80: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBCompactSurjectionOf}(X),\ \operatorname{compactSurjectionForget}(y)
+tests/GapUnblockJB1581/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

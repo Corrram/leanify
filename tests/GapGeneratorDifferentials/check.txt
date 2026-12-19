@@ -1,0 +1,5 @@
+tests/GapGeneratorDifferentials/article.tex:8:183: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GeneratorFamilyData}(X)(Y),\ \forall s\in \operatorname{GeneratorDirection}(X)(Y)\text{ with }\operatorname{GeneratorDirectionOf}(z)(s),\ \operatorname{GeneratorDifferentialBasis}(s)=\operatorname{GeneratorDifferentialForm}(s)
+tests/GapGeneratorDifferentials/article.tex:12:183: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\land \operatorname{Algebra}(X)(Y)\Rightarrow \forall z\in \operatorname{GeneratorFamilyData}(X)(Y),\ \forall s\in \operatorname{GeneratorRelationDirection}(X)(Y)\text{ with }\operatorname{GeneratorRelationDirectionOf}(z)(s),\ \operatorname{GeneratorRestrictedCoefficient}(s)=\operatorname{GeneratorPartialCoefficient}(s)
+tests/GapGeneratorDifferentials/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

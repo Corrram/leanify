@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 305, batch JB305)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Gluing real bundle charts}
+
+\begin{lemma}\label{chartgluedirect}
+Let $z$ be a line cut gluing sample. Then $z$ is based on the indicated half line pieces.
+\end{lemma}
+
+\begin{lemma}\label{chartglueadjusted}
+Let $z$ be a line cut gluing sample. Then $z$ is unchanged in base set by the transition correction.
+\end{lemma}
+
+\begin{lemma}\label{chartgluefrontier}
+Let $z$ be a frontier gluing sample. Then $z$ is based on the prescribed pieces.
+\end{lemma}
+
+\begin{lemma}\label{chartgluedisjoint}
+Let $z$ be a disjoint gluing sample. Then $z$ is based on the union of the two domains.
+\end{lemma}
+
+\end{document}

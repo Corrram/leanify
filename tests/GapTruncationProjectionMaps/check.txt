@@ -1,0 +1,6 @@
+tests/GapTruncationProjectionMaps/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBTruncationFactor},\ \operatorname{JBTruncationFactorProperty}(x)
+tests/GapTruncationProjectionMaps/article.tex:12:55: info: claim 1: \forall x\in \operatorname{JBTruncationExtension},\ \operatorname{JBTruncationExtensionProperty}(x)
+tests/GapTruncationProjectionMaps/article.tex:16:47: info: claim 2: \forall x\in \operatorname{JBExtensionValue},\ \operatorname{JBExtensionValueProperty}(x)
+tests/GapTruncationProjectionMaps/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

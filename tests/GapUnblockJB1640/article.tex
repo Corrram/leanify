@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 732, batch JB732)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Restricting a bundle chart before lifting}
+
+\begin{lemma}\label{point}
+Let $E$ be a topological space and let $z$ be a restricted chart lift sample on $E$. Then the restricted chart lift of $z$ equals the full source chart lift of $z$.
+\end{lemma}
+
+\begin{lemma}\label{restricted}
+Let $E$ be a topological space and let $z$ be a restricted chart lift sample on $E$. Then $z$ is compatible with the restricted lift domain.
+\end{lemma}
+
+\end{document}

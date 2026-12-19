@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 125, batch JB125)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Independent sets and linear embeddings}
+
+\begin{lemma}\label{finite}
+Let $K$ be a field and let $p$ be a nonempty full independent set over $K$. Then the finite set basis of $p$ is spanning its ambient space.
+\end{lemma}
+
+\begin{lemma}\label{underlying}
+Let $K$ be a field and let $p$ be a nonempty full independent set over $K$. Then the underlying set basis of $p$ is independent as a family.
+\end{lemma}
+
+\begin{lemma}\label{onto}
+Let $K$ be a field and let $p$ be an equal dimension embedding over $K$. Then $p$ is surjective.
+\end{lemma}
+
+\begin{lemma}\label{equivalence}
+Let $K$ be a field and let $p$ be an equal dimension embedding over $K$. Then the induced vector space isomorphism of $p$ is surjective.
+\end{lemma}
+
+\end{document}

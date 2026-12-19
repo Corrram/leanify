@@ -1,0 +1,5 @@
+tests/GapCommutativeConjugacyClasses/article.tex:8:56: info: claim 0: \operatorname{MulCommutativeConjugacyVia}=\operatorname{MulCommutativeConjugacyClass}
+tests/GapCommutativeConjugacyClasses/article.tex:12:50: info: claim 1: \operatorname{AddCommutativeConjugacyVia}=\operatorname{AddCommutativeConjugacyClass}
+tests/GapCommutativeConjugacyClasses/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

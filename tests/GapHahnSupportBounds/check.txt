@@ -1,0 +1,6 @@
+tests/GapHahnSupportBounds/article.tex:8:49: info: claim 0: \forall x\in \operatorname{JBHahnAddBounds},\ \operatorname{JBHahnAddBoundsProperty}(x)
+tests/GapHahnSupportBounds/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBHahnRingBounds},\ \operatorname{JBHahnRingBoundsProperty}(x)
+tests/GapHahnSupportBounds/article.tex:16:45: info: claim 2: \forall x\in \operatorname{JBHahnFieldBounds},\ \operatorname{JBHahnFieldBoundsProperty}(x)
+tests/GapHahnSupportBounds/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

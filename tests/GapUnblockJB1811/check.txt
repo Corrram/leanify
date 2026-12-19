@@ -1,0 +1,5 @@
+tests/GapUnblockJB1811/article.tex:15:53: info: claim 0: \forall x\in \operatorname{JBDifferentialDescentOf},\ \operatorname{differentialDescentFactor}(x)
+tests/GapUnblockJB1811/article.tex:19:53: info: claim 1: \forall x\in \operatorname{JBDifferentialDescentOf},\ \operatorname{differentialDescentOnly}(x)
+tests/GapUnblockJB1811/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

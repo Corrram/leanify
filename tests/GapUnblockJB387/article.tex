@@ -1,0 +1,38 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 108, batch JB108)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Bases in Smith normal form}
+
+\begin{lemma}\label{smith}
+Let $R$ be a principal ideal domain and let $p$ be a based ambient module datum over $R$. Then the Smith submodule basis of $p$ is independent in its basis vectors.
+\end{lemma}
+
+\begin{lemma}\label{upper}
+Let $R$ be a principal ideal domain and let $p$ be a nested submodule datum over $R$. Then the upper Smith basis of $p$ is independent in its basis vectors.
+\end{lemma}
+
+\begin{lemma}\label{full}
+Let $R$ be a principal ideal domain and let $p$ be a full rank submodule datum over $R$. Then $p$ is diagonal in the Smith bases.
+\end{lemma}
+
+\begin{lemma}\label{coefficients}
+Let $R$ be a principal ideal domain and let $p$ be a full rank submodule datum over $R$. Then $p$ is nonzero in every Smith coefficient.
+\end{lemma}
+
+\begin{lemma}\label{ideal}
+Let $R$ be a principal ideal domain and let $p$ be an ideal extension datum over $R$. Then $p$ is diagonal in the ideal bases.
+\end{lemma}
+
+\begin{lemma}\label{nonzero}
+Let $R$ be a principal ideal domain and let $p$ be an ideal extension datum over $R$. Then $p$ is nonzero in every ideal coefficient.
+\end{lemma}
+
+\end{document}

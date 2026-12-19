@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 360, batch JB360)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Block triangular matrices}
+
+\begin{lemma}\label{value}
+Let $K$ be a commutative ring and let $z$ be a block matrix comparison sample over $K$. Then the upper block triangular determinant of $z$ equals the product of diagonal block determinants of $z$.
+\end{lemma}
+
+\begin{lemma}\label{lower}
+Let $K$ be a commutative ring and let $z$ be a block matrix comparison sample over $K$. Then $z$ is compatible with lower triangular factorization.
+\end{lemma}
+
+\begin{lemma}\label{upperinvertible}
+Let $K$ be a commutative ring and let $z$ be a block matrix comparison sample over $K$. Then $z$ is subject to the upper triangular invertibility criterion with matching inverse data.
+\end{lemma}
+
+\begin{lemma}\label{lowerinvertible}
+Let $K$ be a commutative ring and let $z$ be a block matrix comparison sample over $K$. Then $z$ is subject to the lower triangular invertibility criterion with matching inverse data.
+\end{lemma}
+
+\end{document}

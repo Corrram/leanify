@@ -1,0 +1,5 @@
+tests/GapUnblockJB1838/article.tex:15:87: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \operatorname{outerOperatorPoint}=\operatorname{outerOperatorScaled}
+tests/GapUnblockJB1838/article.tex:19:87: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{InnerProductSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBOuterOperatorOf}(X),\ \operatorname{outerOperatorFactor}(y)
+tests/GapUnblockJB1838/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

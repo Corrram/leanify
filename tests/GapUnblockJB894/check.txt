@@ -1,0 +1,7 @@
+tests/GapUnblockJB894/article.tex:15:89: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \operatorname{blockPivotValue}=\operatorname{blockPivotBase}
+tests/GapUnblockJB894/article.tex:19:89: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBBlockPivotOf}(X),\ \operatorname{blockPivotLower}(y)
+tests/GapUnblockJB894/article.tex:23:89: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBBlockPivotOf}(X),\ \operatorname{blockPivotUpperInvertible}(y)
+tests/GapUnblockJB894/article.tex:27:89: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall y\in \operatorname{JBBlockPivotOf}(X),\ \operatorname{blockPivotLowerInvertible}(y)
+tests/GapUnblockJB894/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

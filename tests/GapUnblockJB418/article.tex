@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 124, batch JB124)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Projections and complements}
+
+\begin{lemma}\label{kernel}
+Let $K$ be a field and let $p$ be a complementary subspace pair over $K$. Then the kernel decomposition of the associated retraction of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{project}
+Let $K$ be a field and let $p$ be a subspace retraction over $K$. Then the associated retraction of the kernel decomposition of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{range}
+Let $K$ be a field and let $p$ be a subspace retraction over $K$. Then the range retraction of the associated idempotent of $p$ equals $p$.
+\end{lemma}
+
+\begin{lemma}\label{idempotent}
+Let $K$ be a field and let $p$ be an idempotent endomorphism over $K$. Then $p$ is projecting onto its range.
+\end{lemma}
+
+\end{document}

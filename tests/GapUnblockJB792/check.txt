@@ -1,0 +1,7 @@
+tests/GapUnblockJB792/article.tex:15:40: info: claim 0: \operatorname{germRingValue}=\operatorname{germRingSection}
+tests/GapUnblockJB792/article.tex:19:40: info: claim 1: \operatorname{germSetValue}=\operatorname{germSetSection}
+tests/GapUnblockJB792/article.tex:23:40: info: claim 2: \operatorname{germForget}=\operatorname{germRingValue}
+tests/GapUnblockJB792/article.tex:27:40: info: claim 3: \forall x\in \operatorname{JBGermComparisonOf},\ \operatorname{germSurject}(x)
+tests/GapUnblockJB792/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

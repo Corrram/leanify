@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 210, batch JB210)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Restriction and reversal of bilinear forms}
+
+\begin{lemma}\label{restriction}
+Let $R$ be a commutative semiring and let $p$ be a submodule pairing datum over $R$. Then the restricted pairing value of $p$ equals the ambient pairing value of $p$.
+\end{lemma}
+
+\begin{lemma}\label{flip}
+Let $R$ be a commutative semiring and let $p$ be a submodule pairing datum over $R$. Then the reversed pairing value of $p$ equals the ambient pairing value of $p$.
+\end{lemma}
+
+\begin{lemma}\label{curried}
+Let $R$ be a commutative semiring and let $p$ be a submodule pairing datum over $R$. Then the reversed curried value of $p$ equals the reversed pairing value of $p$.
+\end{lemma}
+
+\end{document}

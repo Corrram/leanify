@@ -1,0 +1,5 @@
+tests/GapIndFaithfulEmbeddings/article.tex:8:47: info: claim 0: \forall x\in \operatorname{JBIndFullinclusion},\ \operatorname{JBIndFullinclusionProperty}(x)
+tests/GapIndFaithfulEmbeddings/article.tex:12:44: info: claim 1: \forall x\in \operatorname{JBIndFullyoneda},\ \operatorname{JBIndFullyonedaProperty}(x)
+tests/GapIndFaithfulEmbeddings/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

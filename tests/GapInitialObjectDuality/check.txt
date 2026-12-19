@@ -1,0 +1,7 @@
+tests/GapInitialObjectDuality/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBInitialDoubleOp},\ \operatorname{JBInitialDoubleOpProperty}(x)
+tests/GapInitialObjectDuality/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBInitialOpposite},\ \operatorname{JBInitialOppositeProperty}(x)
+tests/GapInitialObjectDuality/article.tex:16:42: info: claim 2: \forall x\in \operatorname{JBInitialHom},\ \operatorname{JBInitialHomProperty}(x)
+tests/GapInitialObjectDuality/article.tex:20:48: info: claim 3: \forall x\in \operatorname{JBInitialExplicit},\ \operatorname{JBInitialExplicitProperty}(x)
+tests/GapInitialObjectDuality/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

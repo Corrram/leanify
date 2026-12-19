@@ -1,0 +1,5 @@
+tests/GapCommutativeGroupUnderlyingCones/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBCommMonLimitComparison},\ \operatorname{JBCommMonLimitComparisonProperty}(x)
+tests/GapCommutativeGroupUnderlyingCones/article.tex:12:60: info: claim 1: \forall x\in \operatorname{JBAddCommMonLimitComparison},\ \operatorname{JBAddCommMonLimitComparisonProperty}(x)
+tests/GapCommutativeGroupUnderlyingCones/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

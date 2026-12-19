@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 539, batch JB539)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Weights for the Monge point}
+
+\begin{lemma}\label{value}
+Let $z$ be a Monge weight sample. Then the Monge circumcenter coefficient of $z$ equals the face displacement circumcenter coefficient of $z$.
+\end{lemma}
+
+\begin{lemma}\label{sum}
+Let $z$ be a Monge weight sample. Then $z$ is compatible with normalization of the Monge weights.
+\end{lemma}
+
+\begin{lemma}\label{vertices}
+Let $z$ be a Monge weight sample. Then $z$ is compatible with equal vertex weights.
+\end{lemma}
+
+\end{document}

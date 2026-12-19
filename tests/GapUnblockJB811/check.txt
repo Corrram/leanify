@@ -1,0 +1,11 @@
+tests/GapUnblockJB811/article.tex:15:83: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBGeneratedSpaceOf}(X),\ \operatorname{generatedSpaceUnitGen}(y)
+tests/GapUnblockJB811/article.tex:19:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBGeneratedSpaceOf}(X),\ \operatorname{generatedSpaceCounitGen}(y)
+tests/GapUnblockJB811/article.tex:23:83: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBGeneratedSpaceOf}(X),\ \operatorname{generatedSpaceInclusion}(y)
+tests/GapUnblockJB811/article.tex:27:83: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBGeneratedSpaceOf}(X),\ \operatorname{generatedSpaceForward}(y)
+tests/GapUnblockJB811/article.tex:31:83: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBGeneratedSpaceOf}(X),\ \operatorname{generatedSpaceReturn}(y)
+tests/GapUnblockJB811/article.tex:35:83: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBGeneratedSpaceOf}(X),\ \operatorname{generatedSpaceIso}(y)
+tests/GapUnblockJB811/article.tex:39:83: info: claim 6: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBGeneratedSpaceOf}(X),\ \operatorname{generatedSpaceEquivUnit}(y)
+tests/GapUnblockJB811/article.tex:43:83: info: claim 7: \forall X\in \mathrm{Type},\ \operatorname{TopologicalSpace}(X)\Rightarrow \forall y\in \operatorname{JBGeneratedSpaceOf}(X),\ \operatorname{generatedSpaceEquivCounit}(y)
+tests/GapUnblockJB811/article.tex: 0 definitions, 8 claims
+  results: 16 compiled, 0 failed, 0 prose (of 16)
+  all: 16 compiled, 0 failed, 0 prose (of 16)

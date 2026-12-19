@@ -1,0 +1,7 @@
+tests/GapNullaryFunctions/article.tex:8:37: info: claim 0: \forall x\in \operatorname{EmptyArgumentSource},\ \operatorname{EmptyArgumentBackward}(\operatorname{EmptyArgumentForward}(x))=x
+tests/GapNullaryFunctions/article.tex:12:42: info: claim 1: \forall x\in \operatorname{EmptyFamilyArgumentSource},\ \operatorname{EmptyFamilyArgumentBackward}(\operatorname{EmptyFamilyArgumentForward}(x))=x
+tests/GapNullaryFunctions/article.tex:16:41: info: claim 2: \forall x\in \operatorname{UniqueTransferSource},\ \operatorname{UniqueTransferBackward}(\operatorname{UniqueTransferForward}(x))=x
+tests/GapNullaryFunctions/article.tex:20:44: info: claim 3: \forall x\in \operatorname{UniqueIterationSource},\ \operatorname{UniqueIterationBackward}(\operatorname{UniqueIterationForward}(x))=x
+tests/GapNullaryFunctions/article.tex: 0 definitions, 4 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

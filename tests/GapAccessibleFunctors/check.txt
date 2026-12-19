@@ -1,0 +1,5 @@
+tests/GapAccessibleFunctors/article.tex:10:98: info: claim 0: \forall x\in \operatorname{QCCardinalOf}(\mathbb{R}),\ \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{SmallCategory}(Z)\Rightarrow \forall s\in \operatorname{UFunctorOf}(Y)(Z)\text{ with }\operatorname{FunctorCardinalAccessible}(x)(s),\ \operatorname{ACQAccessible}(s)
+tests/GapAccessibleFunctors/article.tex:14:92: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall Z\in \mathrm{Type},\ \operatorname{SmallCategory}(Z)\Rightarrow \forall s\in \operatorname{UFunctorOf}(X)(Y),\ \forall t\in \operatorname{UFunctorOf}(Y)(Z)\text{ with }\operatorname{ACQAccessible}(s)\land \operatorname{ACQAccessible}(t),\ \operatorname{ACQAccessible}(t\circ s)
+tests/GapAccessibleFunctors/article.tex: 0 definitions, 2 claims
+  results: 5 compiled, 0 failed, 0 prose (of 5)
+  all: 5 compiled, 0 failed, 0 prose (of 5)

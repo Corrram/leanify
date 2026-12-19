@@ -1,0 +1,5 @@
+tests/GapLieBasisCoordinates/article.tex:8:176: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{LieBasisData}(X)(Y),\ \forall s\in \operatorname{LieBasisPosition}(X)(Y)\text{ with }\operatorname{LieBasisPositionOf}(z)(s),\ \operatorname{LiePositionPair}(s)=\operatorname{LiePositionCell}(s)
+tests/GapLieBasisCoordinates/article.tex:12:132: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{LieBasisData}(X)(Y),\ \operatorname{LieBasisNilUpper}(\operatorname{LieBasisOpposite}(z))=\operatorname{LieBasisNilLower}(z)
+tests/GapLieBasisCoordinates/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

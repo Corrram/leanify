@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 464, batch JB464)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Closed images and preimages of linear subspaces}
+
+\begin{lemma}\label{point}
+Let $E$ be a real normed space and let $z$ be a closed transport sample on $E$. Then the closed linear image carrier of $z$ equals the closure of the linear image carrier of $z$.
+\end{lemma}
+
+\begin{lemma}\label{underlying}
+Let $E$ be a real normed space and let $z$ be a closed transport sample on $E$. Then $z$ is compatible with passage to the underlying closed set.
+\end{lemma}
+
+\begin{lemma}\label{galois}
+Let $E$ be a real normed space and let $z$ be a closed transport sample on $E$. Then $z$ is subject to the closed image criterion.
+\end{lemma}
+
+\begin{lemma}\label{membership}
+Let $E$ be a real normed space and let $z$ be a closed transport sample on $E$. Then $z$ is subject to inverse subspace membership.
+\end{lemma}
+
+\end{document}

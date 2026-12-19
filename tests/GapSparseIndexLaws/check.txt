@@ -1,0 +1,6 @@
+tests/GapSparseIndexLaws/article.tex:8:36: info: claim 0: \forall x\in \operatorname{SparseRowsSource},\ \operatorname{SparseRowsBackward}(\operatorname{SparseRowsForward}(x))=x
+tests/GapSparseIndexLaws/article.tex:12:33: info: claim 1: \forall x\in \operatorname{SparseLinearRowsSource},\ \operatorname{SparseLinearRowsBackward}(\operatorname{SparseLinearRowsForward}(x))=x
+tests/GapSparseIndexLaws/article.tex:16:41: info: claim 2: \forall x\in \operatorname{LinearTableRowsSource},\ \operatorname{LinearTableRowsBackward}(\operatorname{LinearTableRowsForward}(x))=x
+tests/GapSparseIndexLaws/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

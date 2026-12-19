@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 232, batch JB232)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Prescribing values on a finite basis}
+
+\begin{lemma}\label{linear}
+Let $E$ be a real normed space and let $z$ be a marked basis assignment on $E$. Then $z$ is realized on every basis vector.
+\end{lemma}
+
+\begin{lemma}\label{continuous}
+Let $E$ be a real normed space and let $z$ be a marked basis assignment on $E$. Then the continuous extension value of $z$ equals the linear extension value of $z$.
+\end{lemma}
+
+\end{document}

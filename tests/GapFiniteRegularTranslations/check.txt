@@ -1,0 +1,5 @@
+tests/GapFiniteRegularTranslations/article.tex:8:46: info: claim 0: \forall x\in \operatorname{JBTannakaTranslation0},\ \operatorname{JBTannakaTranslation0Property}(x)
+tests/GapFiniteRegularTranslations/article.tex:12:45: info: claim 1: \forall x\in \operatorname{JBTannakaTranslation1},\ \operatorname{JBTannakaTranslation1Property}(x)
+tests/GapFiniteRegularTranslations/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

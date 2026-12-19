@@ -1,0 +1,5 @@
+tests/GapFirstOrderImages/article.tex:8:41: info: claim 0: \forall x\in \operatorname{FirstOrderSource},\ \operatorname{FirstOrderImage}(\operatorname{FirstOrderInverse}(\operatorname{FirstOrderImage}(x)))=\operatorname{FirstOrderImage}(x)
+tests/GapFirstOrderImages/article.tex:12:41: info: claim 1: \forall x\in \operatorname{FirstOrderTarget},\ \operatorname{FirstOrderInverse}(\operatorname{FirstOrderImage}(\operatorname{FirstOrderInverse}(x)))=\operatorname{FirstOrderInverse}(x)
+tests/GapFirstOrderImages/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

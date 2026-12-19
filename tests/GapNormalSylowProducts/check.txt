@@ -1,0 +1,5 @@
+tests/GapNormalSylowProducts/article.tex:8:81: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{Finite}(X)\Rightarrow \forall y\in \operatorname{NormalSylowElement}(X),\ \operatorname{NormalSylowElementCompose}(\operatorname{NormalSylowElementDecompose}(y))=y
+tests/GapNormalSylowProducts/article.tex:12:83: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\land \operatorname{Finite}(X)\Rightarrow \forall y\in \operatorname{NormalSylowElementCoordinates}(X),\ \operatorname{NormalSylowElementDecompose}(\operatorname{NormalSylowElementCompose}(y))=y
+tests/GapNormalSylowProducts/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

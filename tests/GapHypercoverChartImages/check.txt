@@ -1,0 +1,5 @@
+tests/GapHypercoverChartImages/article.tex:10:71: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{HyChImQLeft}=\operatorname{HyChImQLeftImage}
+tests/GapHypercoverChartImages/article.tex:14:71: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{HyChImQRight}=\operatorname{HyChImQRightImage}
+tests/GapHypercoverChartImages/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 109, batch JB109)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{The tensor product universal property}
+
+\begin{lemma}\label{extension}
+Let $R$ be a commutative ring and let $p$ be a module bilinear map over $R$. Then $p$ is unique in its tensor extension.
+\end{lemma}
+
+\begin{lemma}\label{lift}
+Let $R$ be a commutative ring and let $p$ be a module bilinear map over $R$. Then the universal tensor lift of $p$ equals the tensor uncurrying of $p$.
+\end{lemma}
+
+\begin{lemma}\label{currying}
+Let $R$ be a commutative ring and let $p$ be a tensor domain linear map over $R$. Then the tensor currying of $p$ equals the linear currying image of $p$.
+\end{lemma}
+
+\begin{lemma}\label{additive}
+Let $R$ be a commutative ring and let $p$ be a module bilinear map over $R$. Then the balanced additive lift of $p$ equals the underlying additive tensor map of the universal tensor lift of $p$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,6 @@
+tests/GapGraphRegularityThresholds/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBGraphSparsePairs},\ \operatorname{JBGraphSparsePairsProperty}(x)
+tests/GapGraphRegularityThresholds/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBGraphUniformPairs},\ \operatorname{JBGraphUniformPairsProperty}(x)
+tests/GapGraphRegularityThresholds/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBGraphRegularityReduced},\ \operatorname{JBGraphRegularityReducedProperty}(x)
+tests/GapGraphRegularityThresholds/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

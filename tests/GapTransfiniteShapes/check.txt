@@ -1,0 +1,5 @@
+tests/GapTransfiniteShapes/article.tex:11:1: info: claim 0: \forall x\in \operatorname{JFTFQShapeOf},\ \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in \operatorname{ArrowsOf}(Y)\to \mathrm{Prop}\text{ with }\operatorname{TFQStable}(z),\ \operatorname{TFQStableShape}(x)(z)
+tests/GapTransfiniteShapes/article.tex:17:1: info: claim 1: \forall x\in \operatorname{JFTFQShapeOf},\ \forall Y\in \mathrm{Type},\ \operatorname{SmallCategory}(Y)\Rightarrow \forall z\in \operatorname{ArrowsOf}(Y)\to \mathrm{Prop},\ \forall s\in Y,\ \forall t\in Y,\ \forall a\in \operatorname{ArrowsOf}(Y)\text{ with }\operatorname{source}(a)(s)\land \operatorname{target}(a)(t),\ \operatorname{TFQStableShape}(x)(z)\land \operatorname{TFQMaps}(z)(x)(a)\Rightarrow z(a)
+tests/GapTransfiniteShapes/article.tex: 0 definitions, 2 claims
+  results: 7 compiled, 0 failed, 0 prose (of 7)
+  all: 7 compiled, 0 failed, 0 prose (of 7)

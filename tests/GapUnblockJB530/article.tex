@@ -1,0 +1,26 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 179, batch JB179)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Equivalences on open sets}
+
+\begin{lemma}\label{pull}
+Let $p$ be a topological isomorphism. Then $p$ is acting on opens by inverse image.
+\end{lemma}
+
+\begin{lemma}\label{push}
+Let $p$ be a topological isomorphism. Then $p$ is inducing direct image as the inverse functor on opens.
+\end{lemma}
+
+\begin{lemma}\label{inverse}
+Let $p$ be a topological isomorphism. Then the inverse topological isomorphism of $p$ is acting on opens by inverse image.
+\end{lemma}
+
+\end{document}

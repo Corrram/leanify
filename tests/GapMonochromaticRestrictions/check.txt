@@ -1,0 +1,5 @@
+tests/GapMonochromaticRestrictions/article.tex:8:42: info: claim 0: \forall x\in \operatorname{JBMonoRecolor},\ \operatorname{JBMonoRecolorProperty}(x)
+tests/GapMonochromaticRestrictions/article.tex:12:42: info: claim 1: \forall x\in \operatorname{JBMonoReindex},\ \operatorname{JBMonoReindexProperty}(x)
+tests/GapMonochromaticRestrictions/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

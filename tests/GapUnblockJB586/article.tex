@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 207, batch JB207)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Morphisms of coface complexes}
+
+\begin{lemma}\label{component}
+Let $C$ be a preadditive category and let $p$ be a bundled cosimplicial arrow in $C$. Then $p$ is unchanged degreewise by the coface construction.
+\end{lemma}
+
+\begin{lemma}\label{functor}
+Let $C$ be a preadditive category and let $p$ be a bundled cosimplicial arrow in $C$. Then $p$ is sent to the induced cochain map by the coface functor.
+\end{lemma}
+
+\end{document}

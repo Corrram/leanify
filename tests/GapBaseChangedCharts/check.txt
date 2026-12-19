@@ -1,0 +1,6 @@
+tests/GapBaseChangedCharts/article.tex:8:43: info: claim 0: \forall x\in \operatorname{JBFiberCoverBase},\ \operatorname{JBFiberCoverBaseProperty}(x)
+tests/GapBaseChangedCharts/article.tex:12:48: info: claim 1: \forall x\in \operatorname{JBFiberProductRing},\ \operatorname{JBFiberProductRingProperty}(x)
+tests/GapBaseChangedCharts/article.tex:16:41: info: claim 2: \forall x\in \operatorname{JBBaseChangeProjection},\ \operatorname{JBBaseChangeProjectionProperty}(x)
+tests/GapBaseChangedCharts/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

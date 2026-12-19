@@ -1,0 +1,4 @@
+tests/GapLocalizationLiftsPreservingZero/article.tex:8:48: info: claim 0: \operatorname{ZeroLocalizationLiftValue}=\operatorname{ZeroLocalizationDirectValue}
+tests/GapLocalizationLiftsPreservingZero/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

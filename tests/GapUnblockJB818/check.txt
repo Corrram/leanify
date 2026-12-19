@@ -1,0 +1,8 @@
+tests/GapUnblockJB818/article.tex:15:79: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \operatorname{affineMotionMetric}=\operatorname{affineMotionTopological}
+tests/GapUnblockJB818/article.tex:19:79: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAffineMotionOf}(X),\ \operatorname{affineMotionContinuous}(y)
+tests/GapUnblockJB818/article.tex:23:79: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAffineMotionOf}(X),\ \operatorname{affineMotionCompose}(y)
+tests/GapUnblockJB818/article.tex:27:79: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAffineMotionOf}(X),\ \operatorname{affineMotionVector}(y)
+tests/GapUnblockJB818/article.tex:31:79: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBAffineMotionOf}(X),\ \operatorname{affineMotionSubtract}(y)
+tests/GapUnblockJB818/article.tex: 0 definitions, 5 claims
+  results: 10 compiled, 0 failed, 0 prose (of 10)
+  all: 10 compiled, 0 failed, 0 prose (of 10)

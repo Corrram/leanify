@@ -1,0 +1,6 @@
+tests/GapPushoutDifferentials/article.tex:8:45: info: claim 0: \forall x\in \operatorname{JBPushoutDifferential0},\ \operatorname{JBPushoutDifferential0Property}(x)
+tests/GapPushoutDifferentials/article.tex:12:43: info: claim 1: \forall x\in \operatorname{JBPushoutDifferential1},\ \operatorname{JBPushoutDifferential1Property}(x)
+tests/GapPushoutDifferentials/article.tex:16:40: info: claim 2: \forall x\in \operatorname{JBPushoutDerivationSum},\ \operatorname{JBPushoutDerivationSumProperty}(x)
+tests/GapPushoutDifferentials/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

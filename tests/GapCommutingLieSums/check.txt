@@ -1,0 +1,5 @@
+tests/GapCommutingLieSums/article.tex:8:186: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{MarkedCommutingSystem}(X)(Y),\ \forall s\in \operatorname{MarkedLieVector}(X)(Y)\text{ with }\operatorname{MarkedLieVectorBaseOf}(z)(s),\ \operatorname{MarkedLieProjection}(\operatorname{MarkedLieSingle}(s))=s
+tests/GapCommutingLieSums/article.tex:12:186: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{LieRing}(Y)\land \operatorname{LieAlgebra}(X)(Y)\Rightarrow \forall z\in \operatorname{MarkedCommutingSystem}(X)(Y),\ \forall s\in \operatorname{MarkedLieVector}(X)(Y)\text{ with }\operatorname{MarkedLieVectorBaseOf}(z)(s),\ \operatorname{CommutingLieAssembly}(\operatorname{MarkedLieSingle}(s))=\operatorname{MarkedLieAmbient}(s)
+tests/GapCommutingLieSums/article.tex: 0 definitions, 2 claims
+  results: 8 compiled, 0 failed, 0 prose (of 8)
+  all: 8 compiled, 0 failed, 0 prose (of 8)

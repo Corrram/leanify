@@ -1,0 +1,5 @@
+tests/GapImagesOfRingTriangle/article.tex:8:40: info: claim 0: \forall x\in \operatorname{JQRingTriangleInput},\ \operatorname{JQRingTriangleLaw0}(x)
+tests/GapImagesOfRingTriangle/article.tex:12:40: info: claim 1: \forall x\in \operatorname{JQRingTriangleInput},\ \operatorname{JQRingTriangleLaw1}(x)
+tests/GapImagesOfRingTriangle/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

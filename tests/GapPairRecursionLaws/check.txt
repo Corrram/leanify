@@ -1,0 +1,5 @@
+tests/GapPairRecursionLaws/article.tex:8:44: info: claim 0: \forall x\in \operatorname{JBPairRecursionProd},\ \operatorname{JBPairRecursionProdProperty}(x)
+tests/GapPairRecursionLaws/article.tex:12:46: info: claim 1: \forall x\in \operatorname{JBPairRecursionSym2},\ \operatorname{JBPairRecursionSym2Property}(x)
+tests/GapPairRecursionLaws/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

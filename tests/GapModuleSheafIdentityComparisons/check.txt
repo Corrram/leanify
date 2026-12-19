@@ -1,0 +1,5 @@
+tests/GapModuleSheafIdentityComparisons/article.tex:8:60: info: claim 0: \forall x\in \operatorname{JBModuleSheafpushforwardId},\ \operatorname{JBModuleSheafpushforwardIdProperty}(x)
+tests/GapModuleSheafIdentityComparisons/article.tex:12:57: info: claim 1: \forall x\in \operatorname{JBModuleSheafpullbackId},\ \operatorname{JBModuleSheafpullbackIdProperty}(x)
+tests/GapModuleSheafIdentityComparisons/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

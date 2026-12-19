@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[vocab=types]{leanify}
+\newtheorem{lemma}{Lemma}
+\begin{document}
+
+% Entries added from the ledger of what Mathlib has (mathlib-gap/ledger.tsv): the types of topology, geometry, analysis and measure theory that entries of the ledger need (checkpoint 139, batch JB139)
+% Every statement is Mathlib's, and its proof is an instance or a lemma of Mathlib.
+% (A test article of the field `types` stays small: the kernel's audit of such an article
+% grows faster than the article.)
+
+\section{Möbius transformations on the upper half plane}
+
+\begin{lemma}\label{regular}
+Let $p$ be a Möbius evaluation datum. Then $p$ is regular at the evaluation point.
+\end{lemma}
+
+\begin{lemma}\label{numerator}
+Let $p$ be a Möbius evaluation datum. Then the numerator modulus of the opposite Möbius datum of $p$ equals the numerator modulus of $p$.
+\end{lemma}
+
+\begin{lemma}\label{denominator}
+Let $p$ be a Möbius evaluation datum. Then the denominator modulus of the reflected Möbius datum of $p$ equals the denominator modulus of $p$.
+\end{lemma}
+
+\begin{lemma}\label{height}
+Let $p$ be a Möbius evaluation datum. Then the fractional linear height of $p$ equals the image height of $p$.
+\end{lemma}
+
+\end{document}

@@ -1,0 +1,4 @@
+tests/GapUnblockJB2135/article.tex:15:74: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{NormedAddCommGroup}(X)\land \operatorname{NormedSpace}(\mathbb{R})(X)\Rightarrow \forall y\in \operatorname{JBFaceAssemblyOf}(X),\ \operatorname{faceAssemblyTest1}(y)
+tests/GapUnblockJB2135/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

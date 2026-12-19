@@ -1,0 +1,6 @@
+tests/GapUnblockJB938/article.tex:15:70: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{uniformEvaluationValue}=\operatorname{uniformEvaluationBase}
+tests/GapUnblockJB938/article.tex:19:70: info: claim 1: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBUniformEvaluationOf}(X),\ \operatorname{uniformEvaluationDomain}(y)
+tests/GapUnblockJB938/article.tex:23:70: info: claim 2: \forall X\in \mathrm{Type},\ \forall y\in \operatorname{JBUniformEvaluationOf}(X),\ \operatorname{uniformEvaluationTotal}(y)
+tests/GapUnblockJB938/article.tex: 0 definitions, 3 claims
+  results: 6 compiled, 0 failed, 0 prose (of 6)
+  all: 6 compiled, 0 failed, 0 prose (of 6)

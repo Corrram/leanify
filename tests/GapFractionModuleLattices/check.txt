@@ -1,0 +1,5 @@
+tests/GapFractionModuleLattices/article.tex:8:95: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \forall y\in \operatorname{FractionLatticeBasis}(X),\ \operatorname{FractionAmbientMarked}(\operatorname{ExtendFractionLatticeBasis}(y))=\operatorname{FractionLatticeMarked}(y)
+tests/GapFractionModuleLattices/article.tex:12:95: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{CommRing}(X)\land \operatorname{IsDomain}(X)\Rightarrow \forall y\in \operatorname{FractionLatticeBasis}(X),\ \operatorname{FractionCoordinateNonzero}(\operatorname{FractionAmbientMarked}(\operatorname{ExtendFractionLatticeBasis}(y)))
+tests/GapFractionModuleLattices/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

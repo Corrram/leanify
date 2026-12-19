@@ -1,0 +1,9 @@
+tests/GapSeriesAutomorphismReindexing/article.tex:8:132: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulAutoReindexLinear}=\operatorname{MulAutoReindexAdd}
+tests/GapSeriesAutomorphismReindexing/article.tex:12:132: info: claim 1: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulAutoReindexRing}=\operatorname{MulAutoReindexAdd}
+tests/GapSeriesAutomorphismReindexing/article.tex:16:132: info: claim 2: \forall X\in \mathrm{Type},\ \operatorname{Monoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{MulAutoReindexAlgebra}=\operatorname{MulAutoReindexAdd}
+tests/GapSeriesAutomorphismReindexing/article.tex:20:152: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddAutoReindexLinear}=\operatorname{AddAutoReindexAdd}
+tests/GapSeriesAutomorphismReindexing/article.tex:24:152: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddAutoReindexRing}=\operatorname{AddAutoReindexAdd}
+tests/GapSeriesAutomorphismReindexing/article.tex:28:152: info: claim 5: \forall X\in \mathrm{Type},\ \operatorname{AddMonoid}(X)\Rightarrow \forall Y\in \mathrm{Type},\ \operatorname{CommRing}(Y)\Rightarrow \operatorname{AddAutoReindexAlgebra}=\operatorname{AddAutoReindexAdd}
+tests/GapSeriesAutomorphismReindexing/article.tex: 0 definitions, 6 claims
+  results: 18 compiled, 0 failed, 0 prose (of 18)
+  all: 18 compiled, 0 failed, 0 prose (of 18)

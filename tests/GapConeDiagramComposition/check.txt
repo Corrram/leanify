@@ -1,0 +1,4 @@
+tests/GapConeDiagramComposition/article.tex:10:73: info: claim 0: \forall X\in \mathrm{Type},\ \operatorname{SmallCategory}(X)\Rightarrow \operatorname{NewCat3245QMapped}=\operatorname{NewCat3245QImage}
+tests/GapConeDiagramComposition/article.tex: 0 definitions, 1 claims
+  results: 2 compiled, 0 failed, 0 prose (of 2)
+  all: 2 compiled, 0 failed, 0 prose (of 2)

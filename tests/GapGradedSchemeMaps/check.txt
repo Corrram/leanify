@@ -1,0 +1,5 @@
+tests/GapGradedSchemeMaps/article.tex:8:50: info: claim 0: \forall x\in \operatorname{JBProjBaseComparison},\ \operatorname{JBProjBaseComparisonProperty}(x)
+tests/GapGradedSchemeMaps/article.tex:12:41: info: claim 1: \forall x\in \operatorname{JBProjInducedCover},\ \operatorname{JBProjInducedCoverProperty}(x)
+tests/GapGradedSchemeMaps/article.tex: 0 definitions, 2 claims
+  results: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 4 compiled, 0 failed, 0 prose (of 4)

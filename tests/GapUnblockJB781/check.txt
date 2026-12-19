@@ -1,0 +1,9 @@
+tests/GapUnblockJB781/article.tex:15:39: info: claim 0: \forall x\in \operatorname{JBRestrictedPatchOf},\ \operatorname{restrictionPre}(x)
+tests/GapUnblockJB781/article.tex:19:39: info: claim 1: \forall x\in \operatorname{JBRestrictedPatchOf},\ \operatorname{restrictionAux}(x)
+tests/GapUnblockJB781/article.tex:23:39: info: claim 2: \forall x\in \operatorname{JBRestrictedPatchOf},\ \operatorname{restrictionCod}(x)
+tests/GapUnblockJB781/article.tex:27:39: info: claim 3: \forall x\in \operatorname{JBRestrictedPatchOf},\ \operatorname{restrictionCodAux}(x)
+tests/GapUnblockJB781/article.tex:31:39: info: claim 4: \forall x\in \operatorname{JBRestrictedPatchOf},\ \operatorname{restrictionDom}(x)
+tests/GapUnblockJB781/article.tex:35:39: info: claim 5: \forall x\in \operatorname{JBRestrictedPatchOf},\ \operatorname{restrictionOpen}(x)
+tests/GapUnblockJB781/article.tex: 0 definitions, 6 claims
+  results: 12 compiled, 0 failed, 0 prose (of 12)
+  all: 12 compiled, 0 failed, 0 prose (of 12)
