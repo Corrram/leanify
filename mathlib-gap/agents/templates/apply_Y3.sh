@@ -4,10 +4,10 @@
 #   LEANIFY_ROOT=/path/to/leanify bash apply.sh
 set -e
 W=${LEANIFY_ROOT:?set LEANIFY_ROOT}; D=$(dirname "$(readlink -f "$0")")
-M=$W/Leanify/Library/TypesModel.lean
+M=$W/Leanify/Library/TypesModel/Base.lean
 grep -q 'abbrev YRelIsoSymmOf' $M || { echo 'checkpoint 2 of batch Y is not applied'; exit 1; }
 ! grep -q 'abbrev YPullbackOf' $M || { echo 'checkpoint 3 of batch Y is applied already'; exit 1; }
-cd "$D" && LEANIFY_ROOT=$W python3 gen3.py                     # Types.lean, TypesModel.lean; bY3.json
+cd "$D" && LEANIFY_ROOT=$W python3 gen3.py                     # Types.lean, TypesModel/Base.lean; bY3.json
 cd "$W" && patch -p1 < "$D/nonvocab.patch"                     # mathlib-gap/backlog.md (a section after part 2's)
 export PATH=/opt/lean/lean-4.34.0-linux/bin:$PATH
 flock -w 7200 /tmp/leanify-build.lock lake build leanify glossary
