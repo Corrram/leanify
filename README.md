@@ -207,6 +207,19 @@ the same fields and options. Each article starts with fresh definitions.
 Use `bash scripts/ci.sh quick` for all saved readings and changed certificates,
 and `bash scripts/ci.sh` for the full suite including kernel audits.
 
+To recheck several small ledger certificates together, run
+
+```sh
+python scripts/check_certificates.py tests/GapActionProducts tests/GapActionProjections
+```
+
+This command accepts standard generated certificates with up to eight standalone
+claims proved by companion proofs. Lake builds each article and proof in its own
+module. Up to eight final certification commands share a Lean process. The
+command compares the JSON, Markdown and TeX reports with the saved files in
+each test directory. It leaves them unchanged. Use `lake build NAME` to build
+the individual certificate module or regenerate its reports.
+
 To build the project from scratch, run
 
 ```sh
