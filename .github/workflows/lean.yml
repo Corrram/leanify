@@ -33,6 +33,7 @@ on:
 permissions:
   contents: read
 env:
+  MATHLIB_NO_CACHE_ON_UPDATE: '1'
   LEANIFY_PR_BASE: ${{ github.event.pull_request.base.sha || '' }}
 # A newer push to the same branch replaces the run of the older one.
 concurrency:
@@ -64,14 +65,16 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
-      - uses: leanprover/lean-action@v1
+      - &lean_setup
+        uses: leanprover/lean-action@v1
         with:
           build: 'false'
           test: 'false'
-          use-mathlib-cache: 'true'
-          # (the build of this job is kept by the cache below; a second copy of `.lake`
-          # would take most of the repository's room for caches)
+          use-mathlib-cache: 'false'
           use-github-cache: 'false'
+      - &mathlib_cache
+        name: Fetch Mathlib artifacts
+        run: python3 scripts/mathlib_cache.py
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -105,8 +108,8 @@ jobs:
       - name: Reports and dependency pins are up to date
         run: bash scripts/ci.sh clean
   # The readings need the checker alone, not the certificates: they run beside the build, and
-  # the checker comes from the cache of `.lake` that the audit jobs keep too (lean-action's),
-  # which has the checker of the last run on `main`, without the articles.
+  # the read and audit jobs share a cache saved after their builds. Do not
+  # restore the native Mathlib cache executable from another runner.
   read:
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
@@ -114,11 +117,17 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
-      - uses: leanprover/lean-action@v1
+      - *lean_setup
+      - &checker_cache
+        uses: actions/cache@v4
         with:
-          build: 'false'
-          test: 'false'
-          use-mathlib-cache: 'true'
+          path: |
+            .lake
+            !.lake/packages/mathlib/.lake/build/bin/cache
+          key: leanify-checker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            leanify-checker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - *mathlib_cache
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -129,6 +138,7 @@ jobs:
       - run: npm ci --ignore-scripts
       - name: Check test selection and report comparisons
         run: |
+          python -B -m unittest discover -s tests -p test_mathlib_cache.py
           python -B -m unittest discover -s tests -p test_ci_performance.py
           python -B -m unittest discover -s tests -p test_check_readings.py
       - name: Build the checker and the glossary
@@ -169,13 +179,11 @@ jobs:
       - uses: actions/checkout@v7.0.1
         with:
           fetch-depth: 2
-      - uses: leanprover/lean-action@v1
-        with:
-          build: 'true'
-          test: 'false'
-          use-mathlib-cache: 'true'
-      - name: Build the checker
-        run: lake build leanify
+      - *lean_setup
+      - *checker_cache
+      - *mathlib_cache
+      - name: Build the library and checker
+        run: lake build Leanify leanify
       - name: The audits that passed before
         uses: actions/cache/restore@v4
         with:
