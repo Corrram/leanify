@@ -191,6 +191,24 @@ The examples are short papers in the usual style, each certified by CI:
 
 ## Build
 
+For a quick check while editing, compare the readings of just the articles you
+changed. The first command builds the checker. The second uses the existing
+binary, so use it when only the article changed.
+
+```sh
+bash scripts/ci.sh focus tests/Graphs tests/GapCoveredGraphs1
+python scripts/check_readings.py tests/Graphs
+lake build Graphs   # also check the proofs of this article
+```
+
+The reading checks accept a directory, a source file or a saved reading such as
+`examples/Demo/draft.check.txt`. They reuse the vocabulary when articles name
+the same fields and options. Each article starts with fresh definitions.
+Use `bash scripts/ci.sh quick` for all saved readings and changed certificates,
+and `bash scripts/ci.sh` for the full suite including kernel audits.
+
+To build the project from scratch, run
+
 ```sh
 lake exe cache get
 lake build

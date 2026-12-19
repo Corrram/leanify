@@ -10,6 +10,8 @@ import Leanify.Library.Fields
   diagnostics (fast; certifies nothing); `--json` prints them for tools, with every
   sentence, its place and its text. Projects with their own vocabulary define a
   three-line executable calling `Leanify.checkArticle`.
+* `leanify check-batch --vocab FIELDS [OPTIONS]` checks one article path per line of stdin and
+  emits one JSON record per article with its file, check status and output.
 * `leanify fields ARTICLE.tex [--vocab FIELDS]` tries every field of the vocabulary on
   the article and names the fields that read more of its sentences.
 * `leanify certify ARTICLE.tex [--vocab FIELDS] [--name NAME]` goes from the article to
@@ -72,11 +74,41 @@ def fieldsOf (opts : List String) : List String :=
   | some v => (v.splitOn ",").map (fun n => String.ofList (n.toList.filter (· != ' ')))
       |>.filter fun n => n != "" && n != "core"
 
+namespace Leanify.Generic
+
+-- Generic.about already requires this bit for every entry with EntryInfo.
+-- Methods have no such index and must reach every leaf.
+private def candidates (g : Generic) (cs : List Nat) : Generic :=
+  let mask := Bits.ofList cs
+  let hit (i : EntryInfo) := !Nat.beq (Nat.land i.cons mask) 0
+  ofPart <| g.keepWith g.infoOf (hit ·.2) (hit ·.2) (hit ·.2) (hit ·.2) (fun _ => true)
+
+private def groupedPairs (g : Generic) (cs : List Nat) (fuel : Nat) : List (Nat × GenericPart) :=
+  match fuel with
+  | 0 => (g.partsOf cs).pairs
+  | n+1 =>
+    if cs.length ≤ 8 then (g.partsOf cs).pairs else
+    let (l, r) := cs.splitAt (cs.length / 2)
+    groupedPairs (candidates g l) l n ++ groupedPairs (candidates g r) r n
+
+/-- Build the same cache as Vocab.withParts for the CLI. Split the constructors
+into halves, preserving order and duplicates. At each leaf use the ordinary
+partsOf tests. The depth limit only bounds splitting, never the entries read. -/
+def prepareChecker (v : Vocab) : Vocab :=
+  let w := v.withLookups.withInfo
+  let cs := w.pairCons.map (·.2)
+  if cs.length ≤ 8 then w.withParts else
+  let g := w.generic
+  let parts := { g.partsOf [] with pairs := groupedPairs g cs 12 }
+  { w with generic := { g with parts := some parts, phrases := some g.computePhrases } }
+
+end Leanify.Generic
+
 /-- The vocabulary of the named fields, or the names that are not fields. -/
 def vocabOf (fs : List String) : Except String Vocab :=
   match Fields.unknown fs with
   | [] => .ok (if fs == ["unitsquare"] then UnitSquare.withCore
-      else if fs.isEmpty then Vocab.core else Fields.select fs)
+      else if fs.isEmpty then Vocab.core else Generic.prepareChecker (Fields.selected fs))
   | bad => .error s!"unknown vocabulary field {String.intercalate ", " bad}; the fields are \
       {String.intercalate ", " Fields.names}; the bundles of fields are \
       {String.intercalate ", " Fields.bundleNames}"
@@ -951,14 +983,7 @@ def readerCommand (path : System.FilePath) (opts : List String) : IO UInt32 := d
       if code != 0 then return code
     inTerminal "node" (#[script.toString, path.toString] ++ opts.toArray)
 
-def main (args : List String) : IO UInt32 := do
-  match args with
-  | "check" :: path :: opts =>
-    let fs ← fieldsFor path opts
-    if let .error e := vocabOf fs then
-      IO.eprintln s!"leanify check: {e}"
-      return 2
-    let vocab := (vocabOf fs).toOption.getD Vocab.core
+private def checkWith (vocab : Vocab) (path : String) (opts : List String) : IO UInt32 := do
     -- (`--notions "graph, finite graph"`: as the option `notions` of the package, to try it)
     let extra := (((optArg opts "--notions").getD "").splitOn ",").filterMap (fun e =>
       Declared.ofEntry (Codes.ofString e)) ++
@@ -967,6 +992,36 @@ def main (args : List String) : IO UInt32 := do
     let failed ← checkArticle vocab path (opts.contains "--prose") (opts.contains "--claims")
       (opts.contains "--json") (opts.contains "--defined") extra
     pure (if failed == 0 then 0 else 1)
+
+/-- Reuse only the immutable vocabulary. Each source goes through the ordinary
+checker with fresh per-article definitions, declarations and diagnostics. -/
+private def checkBatch (opts : List String) : IO UInt32 := do
+  if (optArg opts "--vocab").isNone then
+    IO.eprintln "leanify check-batch requires --vocab FIELDS"
+    return 2
+  let .ok vocab := vocabOf (fieldsOf opts) | do
+    IO.eprintln "leanify check-batch: unknown vocabulary"
+    return 2
+  let input ← IO.getStdin
+  repeat
+    let line ← input.getLine
+    if line.isEmpty then break
+    let path := line.trimAsciiEnd.toString
+    if path.isEmpty then continue
+    let (out, status) ← IO.FS.withIsolatedStreams (checkWith vocab path opts)
+    IO.println (Lean.Json.mkObj [("file", Lean.toJson path), ("status", Lean.toJson status.toNat),
+      ("output", Lean.toJson out)]).compress
+    (← IO.getStdout).flush
+  return 0
+
+def main (args : List String) : IO UInt32 := do
+  match args with
+  | "check-batch" :: opts => checkBatch opts
+  | "check" :: path :: opts =>
+    let fs ← fieldsFor path opts
+    match vocabOf fs with
+    | .error e => IO.eprintln s!"leanify check: {e}"; pure 2
+    | .ok vocab => checkWith vocab path opts
   | "fields" :: path :: opts =>
     if let .error e := vocabOf (fieldsOf opts) then
       IO.eprintln s!"leanify fields: {e}"

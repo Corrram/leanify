@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The checks of the repository, as CI runs them: `bash scripts/ci.sh` (all of them), or one
-# part: `checker`, `build`, `quick`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
+# part: `checker`, `build`, `quick`, `focus DIR...`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
 # rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
 # scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
 # side); `audit-list` names them. `AUDIT_SAMPLE=N` audits the examples and every N-th test
@@ -105,7 +105,7 @@ sample() {
 }
 
 libraries() { awk '/^\[\[lean_lib\]\]/{lib=1; next} lib && /^name *=/{gsub(/[" ]/,"",$0); sub(/^name=/,"",$0); if ($0 != "Leanify" && $0 != "LeanifyNative") print $0; lib=0}' lakefile.toml; }
-articles() { for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "$(dirname "$f")/article.tex"; done; }
+articles() { local f; for f in examples/*/Compiled.lean tests/*/Compiled.lean; do echo "${f%/*}/article.tex"; done; }
 # The articles from the costliest audit to the cheapest (`costs`): the parts of the audit
 # (`shard`) then take about the same time, and the long audits start first.
 articles_by_cost() { articles | costs | sort -k1,1nr -k3,3 | cut -d' ' -f3; }
@@ -234,11 +234,6 @@ for a in articles:
     print(h.hexdigest(), a)
 PY
 }
-expectations() { ls examples/*/*check.txt tests/*/*check.txt 2>/dev/null; }
-# the article and the options of an expected output
-article_of() { case "$(basename "$1")" in check.txt) echo "$(dirname "$1")/article.tex";; *) echo "${1%.check.txt}.tex";; esac; }
-args_of() { local a="${1%check.txt}check.args"; if [ -f "$a" ]; then cat "$a"; fi; }
-
 # The libraries that `build` builds: all of them, or with `BUILD_SAMPLE=N` every N-th of the
 # articles of the Mathlib ledger (`Gap*`, the most of them and the slowest) and all others.
 build_sample() {
@@ -272,11 +267,14 @@ checker() {
 
 build() {
   checker_libs
-  # (checked here: a failure in the list below, inside `$(…)`, would not stop the build)
-  libraries | build_shard > /dev/null || exit 1
+  libraries | build_sample | build_shard > "$TMP/build-libraries"
   group "Build the checker, the glossary and the certificates of the articles"
-  # shellcheck disable=SC2046
-  lake build leanify glossary $(libraries | build_sample | build_shard)
+  # The full target list can exceed the Windows command line limit.
+  if [ -n "${WINDIR:-}" ]; then
+    xargs -s 24000 lake build leanify glossary < "$TMP/build-libraries"
+  else
+    xargs lake build leanify glossary < "$TMP/build-libraries"
+  fi
   endgroup
 }
 
@@ -288,37 +286,27 @@ build() {
 quick() {
   checker
   checks
-  local base=${BASE:-@{upstream}} libs="" d
-  for d in $( { git diff --name-only "$base" -- examples tests 2>/dev/null; git ls-files --others --exclude-standard -- examples tests; } | cut -d/ -f1,2 | sort -u); do
-    if libraries | grep -qx "$(basename "$d")"; then libs="$libs $(basename "$d")"; fi
-  done
-  if [ -n "$libs" ]; then
-    group "Build the certificates of the changed articles:$libs"
-    # shellcheck disable=SC2086
-    lake build $libs
+  local base=${BASE:-'@{upstream}'}
+  if [ -z "${BASE:-}" ] && ! git rev-parse --verify "$base" >/dev/null 2>&1; then base=HEAD; fi
+  libraries > "$TMP/libraries"
+  { git diff --name-only "$base" -- examples tests
+    git ls-files --others --exclude-standard -- examples tests
+  } | cut -d/ -f2 | sort -u | awk 'NR==FNR {lib[$0]=1; next} $0 in lib' "$TMP/libraries" - > "$TMP/changed"
+  if [ -s "$TMP/changed" ]; then
+    group "Build the certificates of the changed articles"
+    xargs -s 24000 lake build < "$TMP/changed"
     endgroup
   fi
 }
 
 checks() {
   group "The articles are read as their expected outputs say"
-  local bad=0 out="$TMP/checks" exp art
-  rm -rf "$out"; mkdir -p "$out"
-  # (read in parallel, compared in order)
-  for exp in $(expectations); do
-    art=$(article_of "$exp")
-    throttle
-    # shellcheck disable=SC2046
-    $LEANIFY check "$art" $(args_of "$exp") > "$out/${exp//\//_}" 2>&1 &
-  done
-  wait || true
-  for exp in $(expectations); do
-    local got="$out/${exp//\//_}"
-    if [ "${UPDATE:-}" = 1 ]; then cp "$got" "$exp"; echo "wrote $exp"
-    elif diff "$exp" "$got" > "$TMP/check.diff"; then echo "ok   $exp"
-    else echo "DIFF $exp"; head -20 "$TMP/check.diff"; bad=1; fi
-  done
-  [ $bad = 0 ] || fail "an article is not read as its check.txt says (bash scripts/ci.sh update rewrites them)"
+  local jobs="${READING_JOBS:-$JOBS}"
+  local flags=()
+  if [ -z "${READING_JOBS:-}" ] && [ "$jobs" -gt 6 ]; then jobs=6; fi
+  if [ "${UPDATE:-}" = 1 ]; then flags+=(--update); fi
+  "$PYTHON" scripts/check_readings.py --checker "$LEANIFY" --jobs "$jobs" "${flags[@]}" ||
+    fail "an article is not read as its check.txt says (bash scripts/ci.sh update rewrites them)"
   endgroup
 
   group "The example articles are read without a finding"
@@ -587,10 +575,15 @@ case "${1:-all}" in
   audit-keys) audit_keys $(articles_by_cost | sample | shard);;
   reader) reader;;
   clean) clean;;
+  focus)
+    shift
+    [ "$#" -gt 0 ] || fail "give at least one test or example directory"
+    lake build leanify
+    "$PYTHON" scripts/check_readings.py --checker "$LEANIFY" "$@";;
   quick) quick;;
   # (with the checker of the sources as they are: an older one writes its own readings)
   checker) checker;;
   update) checker; UPDATE=1 checks;;
   all) build; checks; proofs; audit; reader; clean;;
-  *) echo "usage: bash scripts/ci.sh [checker|build|quick|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
+  *) echo "usage: bash scripts/ci.sh [checker|build|quick|focus DIR...|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
 esac
