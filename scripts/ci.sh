@@ -29,6 +29,12 @@ LEANIFY=.lake/build/bin/leanify
 [ -f "$LEANIFY.exe" ] && LEANIFY=$(cygpath -m "$PWD/$LEANIFY.exe")
 PYTHON=${PYTHON:-python3}
 TMP=${RUNNER_TEMP:-$(mktemp -d)}
+unset LEANIFY_PR_SCOPE
+if [ -n "${LEANIFY_PR_BASE:-}" ]; then
+  export LEANIFY_PR_SCOPE="$TMP/pr-scope"
+  "$PYTHON" scripts/ci_scope.py "$LEANIFY_PR_BASE" > "$LEANIFY_PR_SCOPE"
+  echo "Pull request scope: $(head -1 "$LEANIFY_PR_SCOPE"), $(($(wc -l < "$LEANIFY_PR_SCOPE") - 1)) changed ledger articles" >&2
+fi
 
 group() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::group::$1"; else echo "== $1"; fi; }
 endgroup() { if [ -n "${GITHUB_ACTIONS:-}" ]; then echo "::endgroup::"; fi; }
@@ -54,11 +60,11 @@ COSTS=tests/audit-costs.txt
 costs() {
   local list; list=$(cat)
   [ -n "$list" ] || return 0
-  # (one grep and one wc for all of them: the lists have hundreds of articles)
-  { grep -l 'Fields\.select \[.*"types"' $(for a in $list $(awk '/^[^#]/ && NF >= 3 {print $1}' "$COSTS" 2>/dev/null); do echo "$(dirname "$a")/Compiled.lean"; done | sort -u) 2>/dev/null |
-      sed 's|Compiled\.lean$|article.tex|; s|^|heavy |' || true  # (grep fails where no article has the field, or where a measured one is gone)
-    # shellcheck disable=SC2086
-    wc -c $list | awk '$2 != "total" {print "size", $2, $1}'
+  # Thousands of article paths exceed command line limits on Windows.
+  { { echo "$list"; awk '/^[^#]/ && NF >= 3 {print $1}' "$COSTS" 2>/dev/null; } |
+      sed 's|/[^/]*$|/Compiled.lean|' | sort -u | xargs -s 12000 grep -l 'Fields\.select \[.*"types"' 2>/dev/null |
+      sed 's|Compiled\.lean$|article.tex|; s|^|heavy |' || true
+    echo "$list" | xargs -s 12000 wc -c | awk '$2 != "total" {print "size", $2, $1}'
     for a in $list; do echo "article $a"; done
   } | awk -v costs="$COSTS" '
     BEGIN {
@@ -97,9 +103,11 @@ shard() {
 sample() {
   local n=${AUDIT_SAMPLE:-}
   if [ -z "$n" ] || [ "$n" -le 1 ] 2>/dev/null; then cat; return; fi
-  costs | awk -v n="$n" -v limit="$(( ${AUDIT_MEM_GB:-$(audit_mem_gb)} * 1024 ))" '
+  costs | awk -v n="$n" -v scope="${LEANIFY_PR_SCOPE:-}" -v limit="$(( ${AUDIT_MEM_GB:-$(audit_mem_gb)} * 1024 ))" '
+    BEGIN { if (scope != "") { getline mode < scope; while ((getline name < scope) > 0) changed[name]=1 } }
     $3 ~ /^examples\// { print $3; next }
-    { i++; if (i % n != 1) next
+    { i++; split($3, path, "/")
+      if (!(path[2] in changed) && ((mode == "local" && path[2] ~ /^Gap/) || i % n != 1)) next
       if ($2 > limit) { printf "left to the full audit: %s (about %d GB)\n", $3, ($2 + 1023) / 1024 > "/dev/stderr"; next }
       print $3 }'
 }
@@ -180,7 +188,10 @@ audit_one() {
 # the article (as a value: see below), the checker's own source, and the pins of Lean and of
 # the packages. One line per article: `KEY ARTICLE` (`scripts/ci.sh audit-keys` prints them).
 audit_keys() {
-  $PYTHON - "$LEANIFY" "$@" <<'PY'
+  local paths
+  paths=$(mktemp "$TMP/keys.XXXXXX")
+  cat > "$paths"
+  "$PYTHON" - "$LEANIFY" "$paths" <<'PY'
 import hashlib, os, re, subprocess, sys
 # The key of the audit of an article: what the audit reads. The kernel evaluates the compiler
 # (`Leanify/*.lean`) on the article with its vocabulary, and the library enters through that
@@ -190,10 +201,20 @@ import hashlib, os, re, subprocess, sys
 # library runs the audits of the articles that read it again, and no others. For any other
 # vocabulary, or without the checker, the key has every source that the compiled file
 # imports, as before.
-leanify, articles = sys.argv[1], sys.argv[2:]
+from functools import lru_cache
+leanify = sys.argv[1]
+with open(sys.argv[2], encoding="utf-8") as file:
+    articles = file.read().splitlines()
+@lru_cache(maxsize=512)
+def source(path):
+    with open(path, 'rb') as file:
+        return file.read()
+@lru_cache(maxsize=512)
+def dependencies(path):
+    return re.findall(r'^import\s+(Leanify(?:\.\w+)*)', source(path).decode('utf-8'), re.M)
 def imports(path, seen, library=True):
-    for m in re.finditer(r'^import\s+(Leanify(?:\.\w+)*)', open(path, encoding='utf-8').read(), re.M):
-        f = m.group(1).replace('.', '/') + '.lean'
+    for module in dependencies(path):
+        f = module.replace('.', '/') + '.lean'
         if not library and f.startswith('Leanify/Library/'): continue
         if f not in seen and os.path.exists(f):
             seen.add(f); imports(f, seen, library)
@@ -229,7 +250,7 @@ for a in articles:
     if lists[a] == 'types': seen.add('LeanifyAudited/Types.lean')
     h = hashlib.sha256()
     for f in ['lean-toolchain', 'lake-manifest.json', 'LeanifyCli.lean', a, compiled] + sorted(seen):
-        h.update(f.encode() + b'\0' + open(f, 'rb').read() + b'\0')
+        h.update(f.encode() + b'\0' + source(f) + b'\0')
     if vocab is not None: h.update(b'vocabulary\0' + vocab.encode() + b'\0')
     print(h.hexdigest(), a)
 PY
@@ -239,7 +260,10 @@ PY
 build_sample() {
   local n=${BUILD_SAMPLE:-}
   if [ -z "$n" ] || [ "$n" -le 1 ] 2>/dev/null; then cat; return; fi
-  awk -v n="$n" '/^Gap/ { i++; if (i % n == 1) print; next } { print }'
+  awk -v n="$n" -v scope="${LEANIFY_PR_SCOPE:-}" '
+    BEGIN { if (scope != "") { getline mode < scope; while ((getline name < scope) > 0) changed[name]=1 } }
+    /^Gap/ { i++; if (($0 in changed) || (mode != "local" && i % n == 1)) print; next }
+    { print }'
 }
 
 # One part of the libraries for a build job that runs beside others: with `BUILD_SHARD=K/N`,
@@ -271,7 +295,7 @@ build() {
   group "Build the checker, the glossary and the certificates of the articles"
   # The full target list can exceed the Windows command line limit.
   if [ -n "${WINDIR:-}" ]; then
-    xargs -s 24000 lake build leanify glossary < "$TMP/build-libraries"
+    xargs -s 12000 lake build leanify glossary < "$TMP/build-libraries"
   else
     xargs lake build leanify glossary < "$TMP/build-libraries"
   fi
@@ -294,12 +318,16 @@ quick() {
   } | cut -d/ -f2 | sort -u | awk 'NR==FNR {lib[$0]=1; next} $0 in lib' "$TMP/libraries" - > "$TMP/changed"
   if [ -s "$TMP/changed" ]; then
     group "Build the certificates of the changed articles"
-    xargs -s 24000 lake build < "$TMP/changed"
+    xargs -s 12000 lake build < "$TMP/changed"
     endgroup
   fi
 }
 
 checks() {
+  group "The kernel checks the constructor index"
+  lake env lean -DwarningAsError=true tests/PairIndex.lean
+  endgroup
+
   group "The articles are read as their expected outputs say"
   local jobs="${READING_JOBS:-$JOBS}"
   local flags=()
@@ -497,11 +525,15 @@ audit() {
   # starting it again for half a minute each, as long as its sources and N stay the same.
   # With AUDIT_ALL=1, on a machine that is meant to hold every audit, it fails the audit.
   local list key skipped=0 left=0 big=0 deadline=$(( SECONDS + ${AUDIT_MINUTES:-100000} * 60 ))
-  list=$(audit_keys $(articles_by_cost | sample | shard) | tr -d '\r')  # (Python on Windows ends lines with \r\n)
+  list=$(articles_by_cost | sample | shard | audit_keys | tr -d '\r')  # (Python on Windows ends lines with \r\n)
   # The audits of the articles of the field `types` import its vocabulary as a literal that the
   # kernel has checked (`LeanifyAudited`): it is built once, before them, and not by the first
   # of them under its limit of memory.
-  if cut -d' ' -f2 <<< "$list" | sed 's|article\.tex$|Compiled.lean|' | xargs grep -ls 'Leanify\.Fields\.select \["types"\]' | grep -q .; then
+  if "$PYTHON" -c 'import pathlib, sys
+for a in sys.stdin:
+    if a.strip() and "Leanify.Fields.select [\"types\"]" in pathlib.Path(a.strip()).with_name("Compiled.lean").read_text(encoding="utf-8"):
+        sys.exit(0)
+sys.exit(1)' <<< "$(cut -d' ' -f2 <<< "$list")"; then
     lake build LeanifyAudited || fail "the vocabulary of the field types was not checked"
   fi
   while read -r key a; do
@@ -572,7 +604,7 @@ case "${1:-all}" in
   proofs) proofs;;
   audit) audit;;
   audit-list) articles_by_cost | sample | shard;;
-  audit-keys) audit_keys $(articles_by_cost | sample | shard);;
+  audit-keys) articles_by_cost | sample | shard | audit_keys;;
   reader) reader;;
   clean) clean;;
   focus)

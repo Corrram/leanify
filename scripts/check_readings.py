@@ -13,8 +13,13 @@ import sys
 
 def cases(paths):
     if not paths:
+        if __package__:
+            from .ci_scope import reading_filter
+        else:
+            from ci_scope import reading_filter
+        include = reading_filter()
         paths = sorted(p for root in ("examples", "tests")
-                       for p in Path(root).glob("*/*check.txt"))
+                       for p in Path(root).glob("*/*check.txt") if include(p.parent))
     for path in paths:
         if path.is_dir():
             path = path / "check.txt"

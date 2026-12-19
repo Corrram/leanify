@@ -32,6 +32,8 @@ on:
     - cron: '17 3 * * *'
 permissions:
   contents: read
+env:
+  LEANIFY_PR_BASE: ${{ github.event.pull_request.base.sha || '' }}
 # A newer push to the same branch replaces the run of the older one.
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -40,6 +42,10 @@ concurrency:
 # repository (the libraries of lakefile.toml, every check.txt, every compiled article).
 # A new test or a changed option needs no change of this file.
 jobs:
+  # Pull requests include every directly edited ledger fixture in the build
+  # and audit samples, subject to the audit memory budget. When only ledger
+  # fixtures change, the jobs skip unrelated ledger fixtures.
+  # On main and on demand no pull request filter or sample is applied.
   # The build of the certificates is kept between runs (`.lake/build`, the cache below): Lake
   # rebuilds only what a change touches, so a change that leaves the compiler alone builds
   # only its own articles again. A change of the compiler rebuilds every article. A pull
@@ -56,6 +62,8 @@ jobs:
         part: [1, 2]
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
       - uses: leanprover/lean-action@v1
         with:
           build: 'false'
@@ -104,6 +112,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
       - uses: leanprover/lean-action@v1
         with:
           build: 'false'
@@ -117,6 +127,10 @@ jobs:
           node-version: "24"
           cache: npm
       - run: npm ci --ignore-scripts
+      - name: Check test selection and report comparisons
+        run: |
+          python -B -m unittest discover -s tests -p test_ci_performance.py
+          python -B -m unittest discover -s tests -p test_check_readings.py
       - name: Build the checker and the glossary
         run: bash scripts/ci.sh checker
       - name: The articles are read as their expected outputs say
@@ -153,6 +167,8 @@ jobs:
         part: [1, 2, 3, 4, 5, 6, 7, 8, 9]
     steps:
       - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
       - uses: leanprover/lean-action@v1
         with:
           build: 'true'

@@ -28,6 +28,7 @@ not know is read, and a letter that a field reserves (`\\zeta`, the Riemann zeta
 import pathlib, re, sys, os
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "scripts"))
 from check_readings import read_all
+from ci_scope import reading_filter
 exe = sys.argv[1:]
 src = pathlib.Path('Leanify/Library/Fields.lean').read_text()
 block = src[src.index('def bundles'):src.index('def bundleNames')]
@@ -49,7 +50,9 @@ def closure(fs):
 bad = n = 0
 # (the readings are independent: several at a time, reported in order)
 runs = []
+include = reading_filter()
 for args in sorted(list(pathlib.Path('tests').glob('*/*check.args')) + list(pathlib.Path('examples').glob('*/*check.args'))):
+    if not include(args.parent): continue
     a = args.read_text().split()
     if '--vocab' not in a: continue
     i = a.index('--vocab'); fields = a[i + 1].split(',')
