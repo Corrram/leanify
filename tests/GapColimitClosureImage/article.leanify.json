@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapColimitClosureImage",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapColimitClosureImage.Proofs",
  "definitions": [],
  "claims":

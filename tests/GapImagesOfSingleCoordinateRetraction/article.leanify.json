@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfSingleCoordinateRetraction",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapImagesOfSingleCoordinateRetraction.Proofs",
  "definitions": [],
  "claims":

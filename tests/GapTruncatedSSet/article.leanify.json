@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapTruncatedSSet",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapTruncatedSSet.Proofs",
  "definitions": [],
  "claims":

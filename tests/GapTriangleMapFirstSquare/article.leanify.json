@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTriangleMapFirstSquare",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapTriangleMapFirstSquare.Proofs",
  "definitions": [],
  "claims":

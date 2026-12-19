@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapTruncationProjectionMaps",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapTruncationProjectionMaps.Proofs",
  "definitions": [],
  "claims":

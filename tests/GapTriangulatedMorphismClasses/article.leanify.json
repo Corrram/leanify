@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTriangulatedMorphismClasses",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapTriangulatedMorphismClasses.Proofs",
  "definitions": [],
  "claims":

@@ -289,7 +289,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapMonMO2",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapMonMO2.Proofs",
  "definitions": [],
  "claims":

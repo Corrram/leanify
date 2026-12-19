@@ -16,7 +16,7 @@ constructor has no independent reading. The last column tracks statement evidenc
 
 | Constructor status | Verified statement | No statement found |
 | --- | ---: | ---: |
-| Model reference | 1841 | 58 |
+| Model reference | 1890 | 9 |
 | No model reference | 0 | 60 |
 
 Of the constructors without a model reference, 60 have
@@ -58,17 +58,17 @@ group it favors declarations mentioned by more Mathlib signatures, breaking ties
 
 ## Verified statements
 
-The supplied statement scan found [witnesses](../mathlib-gap/witnesses.tsv) for 22526 names.
-The [evidence queue](../mathlib-gap/unwitnessed.tsv) lists all 38025 names
+The supplied statement scan found [witnesses](../mathlib-gap/witnesses.tsv) for 35546 names.
+The [evidence queue](../mathlib-gap/unwitnessed.tsv) lists all 25005 names
 without a witness in that scan, including declarations already used by the model.
-Of those, 24356 also lack a model reference. The remaining 13669
+Of those, 24355 also lack a model reference. The remaining 650
 have a model reference and need an example or further investigation.
 Missing evidence is relative to the articles scanned and their built artifacts.
 The article and claim columns identify a sample verified statement by its zero-based index.
 See the [statement scanner](../scripts/mathlib_evidence/README.md) for limitations.
 
-The scan read 16418 verified claims across 4548
-of 10256 candidate articles and skipped 5708.
+The scan read 26999 verified claims across 10256
+of 10256 candidate articles and skipped 0.
 These figures describe the available build at the time of the scan.
 
 Regenerate after running `python scripts/mathlib_gap.py` with

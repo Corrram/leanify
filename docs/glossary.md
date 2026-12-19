@@ -804,6 +804,13 @@ except a notion whose meanings take arguments of different types, which the type
 | with real coefficients | ℝ → ℝ | a polynomial (Mathlib `Polynomial ℝ`) |
 | with integer coefficients | ℝ → ℝ | every coefficient is an integer |
 | with rational coefficients | ℝ → ℝ | every coefficient is rational |
+| with at most $x$ real zeros | ℝ → ℝ | finitely many real roots, at most `n` |
+| with exactly $x$ real zeros | ℝ → ℝ | exactly `n` real roots |
+| with at least $x$ real zeros | ℝ → ℝ | at least `n` real roots (or infinitely many) |
+| with a real zero | ℝ → ℝ | `p(x) = 0` for some real `x` |
+| without real zeros | ℝ → ℝ | `p(x) ≠ 0` for every real `x` (also `has no real roots`) |
+| without real zero | ℝ → ℝ | `p(x) ≠ 0` for every real `x` |
+| without a real zero | ℝ → ℝ | `p(x) ≠ 0` for every real `x` |
 
 | Notion | Type | Meaning |
 | --- | --- | --- |

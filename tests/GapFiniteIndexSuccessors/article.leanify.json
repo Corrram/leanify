@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFiniteIndexSuccessors",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapFiniteIndexSuccessors.Proofs",
  "definitions": [],
  "claims":

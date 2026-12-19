@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapControlTranslationData",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapControlTranslationData.Proofs",
  "definitions": [],
  "claims":

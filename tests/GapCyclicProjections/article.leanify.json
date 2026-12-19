@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapCyclicProjections",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapCyclicProjections.Proofs",
  "definitions": [],
  "claims":

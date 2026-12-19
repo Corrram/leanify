@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapChosenLocalizationArrow",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapChosenLocalizationArrow.Proofs",
  "definitions": [],
  "claims":

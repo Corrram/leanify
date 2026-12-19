@@ -14,6 +14,32 @@ proofs, prose is reported, so uncompiled mathematics stays visible.
 reading stops (`a form reads it up to "…", and none reads it with "…" after that`) and
 its words that have no reading.
 
+`Is $x>0$?` and `Determine whether $x>0$.` leave a question or instruction
+unchecked. To check a proposed answer, state it as a claim. An unread sentence
+still counts when Leanify checks what a later claim depends on.
+
+### Sentence openings and local names
+
+* Repeating `We write $b_n$ for $n^2$.` with `k` in place of `n` keeps the
+  same meaning. If another visible convention gives the same pattern a
+  different meaning, Leanify refuses its use. Give the two quantities
+  different names.
+* Consecutive labels before a result leave its first sentence intact.
+  In `\label{square}\label{positive-square}Let $x$ be real.` use the first
+  label, `square`, to cite the result in Leanify.
+* `However,`, `Nevertheless,`, `But` and `In contrast,` can introduce a
+  conclusion. They add no hypothesis. For instance, `Nevertheless, $x^2\ge0$.`
+  asserts the inequality.
+* `Let $x$ be real. Set $r\coloneqq x^2$. If $r>1$, then $r>0$.`
+  uses the value just defined in both parts of the conditional.
+* In the field `polynomials`, a real zero is a real root. For example,
+  `$P$ has at most $n$ real zeros` counts distinct real solutions of `$P(x)=0$`.
+* In the field `series`, `The sequence $(2^{-k})_{k\in\mathbb{N}}$ converges
+  to $0$.` indexes the whole power. When naming a sequence by its terms,
+  use the same index inside and outside the parentheses, as in
+  `$(a_n)_{n=1}^{\infty}$`. A finite upper bound cannot name an infinite
+  sequence.
+
 Text that is not a sentence of the article is not read, and it is not prose. The sentences
 around it read as they do without it (`tests/NotText`):
 

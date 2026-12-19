@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapInternalRelationDiagonal",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapInternalRelationDiagonal.Proofs",
  "definitions": [],
  "claims":

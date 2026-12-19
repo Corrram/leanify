@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSparseFibres",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSparseFibres.Proofs",
  "definitions": [],
  "claims":

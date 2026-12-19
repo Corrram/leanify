@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapImagesOfNonunitalImages",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapImagesOfNonunitalImages.Proofs",
  "definitions": [],
  "claims":

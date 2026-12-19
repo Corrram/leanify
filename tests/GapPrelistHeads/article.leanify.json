@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPrelistHeads",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPrelistHeads.Proofs",
  "definitions": [],
  "claims":

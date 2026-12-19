@@ -354,7 +354,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapDeviceJE28",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapDeviceJE28.Proofs",
  "definitions": [],
  "claims":

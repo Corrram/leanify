@@ -185,7 +185,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapPolynomials3",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPolynomials3.Proofs",
  "definitions": [],
  "claims":

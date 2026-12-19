@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLowerJC3",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapLowerJC3.Proofs",
  "definitions": [],
  "claims":

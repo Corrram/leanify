@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSubgraphVertexEquivalences",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSubgraphVertexEquivalences.Proofs",
  "definitions": [],
  "claims":

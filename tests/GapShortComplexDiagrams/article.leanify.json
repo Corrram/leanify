@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapShortComplexDiagrams",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapShortComplexDiagrams.Proofs",
  "definitions": [],
  "claims":

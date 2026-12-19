@@ -315,7 +315,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapMiddleIsomorphisms",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapMiddleIsomorphisms.Proofs",
  "definitions": [],
  "claims":

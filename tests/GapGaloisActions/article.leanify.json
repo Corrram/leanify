@@ -367,7 +367,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapGaloisActions",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapGaloisActions.Proofs",
  "definitions": [],
  "claims":

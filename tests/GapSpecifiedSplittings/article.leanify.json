@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSpecifiedSplittings",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSpecifiedSplittings.Proofs",
  "definitions": [],
  "claims":

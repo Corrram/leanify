@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapTransportLocalizedMorphisms",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapTransportLocalizedMorphisms.Proofs",
  "definitions": [],
  "claims":

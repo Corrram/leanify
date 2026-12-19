@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapLinearActionComponents",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapLinearActionComponents.Proofs",
  "definitions": [],
  "claims":

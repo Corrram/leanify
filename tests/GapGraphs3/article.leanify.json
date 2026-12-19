@@ -601,7 +601,7 @@
    "claims": [19]}],
  "notDefined": [],
  "namespace": "GapGraphs3",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapGraphs3.Proofs",
  "definitions": [],
  "claims":

@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapGradedExpansions",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapGradedExpansions.Proofs",
  "definitions": [],
  "claims":

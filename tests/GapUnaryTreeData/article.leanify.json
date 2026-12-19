@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapUnaryTreeData",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapUnaryTreeData.Proofs",
  "definitions": [],
  "claims":

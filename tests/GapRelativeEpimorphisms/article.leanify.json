@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapRelativeEpimorphisms",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapRelativeEpimorphisms.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapAtomicBooleanChoiceDistribution",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapAtomicBooleanChoiceDistribution.Proofs",
  "definitions": [],
  "claims":

@@ -17,7 +17,7 @@ theorem proof2 : obligation2 := ⟨True.intro, by
   unfold claim2
   rintro ⟨X,I⟩
   change I.subschemeIso.hom ≫ I.gluedTo = I.subschemeι
-  unfold Scheme.IdealSheafData.subschemeι
-  rw [Scheme.Hom.copyBase_eq]⟩
+  symm
+  exact Scheme.Hom.copyBase_eq _ _ _⟩
 
 end GapClosedSubschemeInclusions.Proofs

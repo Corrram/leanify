@@ -497,7 +497,7 @@
    "claims": [17]}],
  "notDefined": [],
  "namespace": "GapFormulaJC1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapFormulaJC1.Proofs",
  "definitions": [],
  "claims":

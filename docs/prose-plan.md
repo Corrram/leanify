@@ -318,6 +318,25 @@ wrong certificate waiting to happen), then the non-claims recognized as such, th
 fields of calculus on `ℝⁿ` and of measures. The rewritten articles and one
 `<id>.residual.json` per article lie with the downloaded articles, outside the repository.
 
+### Regression checks in 0.15.1
+
+The probe reads 100 of the 102 cases in `scripts/prose_cases.txt` (97 in 0.15.0).
+It checks the outcome of every sentence and requires a claim with no unread
+predecessor. That measures reading only. A proof is a separate check.
+
+The three new readings cover real zeros of polynomials, including a bound
+on their number, and the geometric sequence written as a parenthesized
+power with an index range. The remaining probes have a citation with no
+policy yet and a theorem reference with no matching label.
+
+`tests/ProseForms` also checks a local definition in a conditional,
+consecutive labels, and contrast words at the start of a sentence.
+Repeated conventions with the same pattern and replacement agree up to
+renaming the arguments. Conflicting replacements block uses in either order.
+The negative examples reject a mismatched index and a finite range
+on an infinite sequence. Questions and instructions of the form
+“Determine whether …” get their own warnings and stay unchecked.
+
 ### Wave 5: citations inside statements (decide first)
 
 A citation in a statement can mean two things, and the maintainer decides which:

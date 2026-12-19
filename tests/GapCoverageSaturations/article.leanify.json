@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCoverageSaturations",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapCoverageSaturations.Proofs",
  "definitions": [],
  "claims":

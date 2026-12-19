@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfSnakeInputAssembly",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapImagesOfSnakeInputAssembly.Proofs",
  "definitions": [],
  "claims":

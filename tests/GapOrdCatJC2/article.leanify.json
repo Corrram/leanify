@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapOrdCatJC2",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapOrdCatJC2.Proofs",
  "definitions": [],
  "claims":

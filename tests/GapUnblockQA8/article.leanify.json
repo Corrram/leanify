@@ -172,7 +172,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapUnblockQA8",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapUnblockQA8.Proofs",
  "definitions": [],
  "claims":

@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapDualDiagramSquares",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapDualDiagramSquares.Proofs",
  "definitions": [],
  "claims":

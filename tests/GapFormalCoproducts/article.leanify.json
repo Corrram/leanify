@@ -94,7 +94,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapFormalCoproducts",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapFormalCoproducts.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSimplexCodegeneracyLocalization",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSimplexCodegeneracyLocalization.Proofs",
  "definitions": [],
  "claims":

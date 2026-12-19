@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapFinitePartitionExtensions",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapFinitePartitionExtensions.Proofs",
  "definitions": [],
  "claims":

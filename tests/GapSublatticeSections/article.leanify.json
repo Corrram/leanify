@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSublatticeSections",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSublatticeSections.Proofs",
  "definitions": [],
  "claims":

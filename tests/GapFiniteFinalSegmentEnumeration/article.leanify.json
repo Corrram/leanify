@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFiniteFinalSegmentEnumeration",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapFiniteFinalSegmentEnumeration.Proofs",
  "definitions": [],
  "claims":

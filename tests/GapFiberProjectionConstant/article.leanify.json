@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapFiberProjectionConstant",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapFiberProjectionConstant.Proofs",
  "definitions": [],
  "claims":

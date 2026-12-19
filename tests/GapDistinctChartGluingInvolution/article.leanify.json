@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDistinctChartGluingInvolution",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapDistinctChartGluingInvolution.Proofs",
  "definitions": [],
  "claims":

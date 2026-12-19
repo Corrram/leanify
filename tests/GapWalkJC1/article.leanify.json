@@ -822,7 +822,7 @@
    "claims": [23]}],
  "notDefined": [],
  "namespace": "GapWalkJC1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapWalkJC1.Proofs",
  "definitions": [],
  "claims":

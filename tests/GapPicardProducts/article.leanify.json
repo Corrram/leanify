@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapPicardProducts",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPicardProducts.Proofs",
  "definitions": [],
  "claims":

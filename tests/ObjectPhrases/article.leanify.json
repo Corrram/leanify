@@ -146,7 +146,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "ObjectPhrases",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "ObjectPhrases.Proofs",
  "definitions": [],
  "claims":

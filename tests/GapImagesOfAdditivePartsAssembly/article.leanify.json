@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfAdditivePartsAssembly",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapImagesOfAdditivePartsAssembly.Proofs",
  "definitions": [],
  "claims":

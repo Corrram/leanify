@@ -380,7 +380,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapAlgebraData",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapAlgebraData.Proofs",
  "definitions": [],
  "claims":

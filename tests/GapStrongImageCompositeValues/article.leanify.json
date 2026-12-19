@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapStrongImageCompositeValues",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapStrongImageCompositeValues.Proofs",
  "definitions": [],
  "claims":

@@ -7,6 +7,8 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 BUILD = Path(".lake/build/lib/lean")
 os.chdir(ROOT)
+sys.path.insert(0, str(HERE.parent))
+from certify_batch import index as batch_index
 
 def pin(raw):
     h = 0xcbf29ce484222325
@@ -20,7 +22,7 @@ def write(file, labels, rows):
         out.writerow(labels.split())
         out.writerows(rows)
 
-def trusted(dir, k, *, strict_refuted=False, results_only=False, article_build=None):
+def trusted(dir, k, *, strict_refuted=False, results_only=False, article_build=None, batches=None):
     source = dir/"article.tex"
     data = json.loads((dir/"article.leanify.json").read_text(encoding="utf-8-sig"))
     ns = data["namespace"]
@@ -48,6 +50,11 @@ def trusted(dir, k, *, strict_refuted=False, results_only=False, article_build=N
     if article_build and (article_build / dir.name / "Certified.olean").is_file():
         base = article_build / dir.name
     files = [base/(s+".olean") for s in ("Compiled","Article","Proofs","Certified")]
+    if batches and dir.name in batches:
+        if ns != dir.name:
+            raise ValueError("batch namespace mismatch")
+        base = batches[dir.name]
+        files = [base]
     if not all(f.is_file() for f in files):
         raise ValueError("incomplete build")
     times = [f.stat().st_mtime_ns for f in files]
@@ -153,11 +160,12 @@ def execute(args):
                  if d.parent.match(args.pattern)),key=lambda p:p.as_posix())
     if args.limit: dirs=dirs[:args.limit]
     paths={str(i):p for i,p in enumerate(dirs)}
+    batches = batch_index(args.batch_build)
     group={}
     size=0
     for k,d in paths.items():
         try:
-            v=trusted(d,k,article_build=args.article_build,strict_refuted=args.strict_refuted,results_only=args.results_only)
+            v=trusted(d,k,batches=batches,article_build=args.article_build,strict_refuted=args.strict_refuted,results_only=args.results_only)
         except (KeyError,ValueError,OSError) as e:
             notes[k]=("skipped",str(e))
             continue
@@ -189,6 +197,8 @@ if __name__=="__main__":
     cli.add_argument("--inventory",type=Path,default=Path(".mathlib-gap/mathlib.jsonl"))
     cli.add_argument("--article-build",type=Path,
                      help="prefer completed certificates from this trusted local Lean output directory")
+    cli.add_argument("--batch-build", type=Path,
+                     help="directory of trusted modules built with scripts/certify_batch.py")
     cli.add_argument("--pattern",default="*")
     cli.add_argument("--limit",type=int)
     cli.add_argument("--batch",type=int,default=96)

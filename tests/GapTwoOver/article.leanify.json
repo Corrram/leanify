@@ -705,7 +705,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapTwoOver",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapTwoOver.Proofs",
  "definitions": [],
  "claims":

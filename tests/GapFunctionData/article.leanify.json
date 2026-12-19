@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapFunctionData",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapFunctionData.Proofs",
  "definitions": [],
  "claims":

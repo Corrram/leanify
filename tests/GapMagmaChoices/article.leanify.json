@@ -367,7 +367,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapMagmaChoices",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapMagmaChoices.Proofs",
  "definitions": [],
  "claims":

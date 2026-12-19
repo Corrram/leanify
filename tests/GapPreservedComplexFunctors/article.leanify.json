@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapPreservedComplexFunctors",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPreservedComplexFunctors.Proofs",
  "definitions": [],
  "claims":

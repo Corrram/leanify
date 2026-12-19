@@ -146,7 +146,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSegmentProjections",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSegmentProjections.Proofs",
  "definitions": [],
  "claims":

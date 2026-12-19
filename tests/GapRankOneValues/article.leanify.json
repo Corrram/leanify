@@ -133,7 +133,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapRankOneValues",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapRankOneValues.Proofs",
  "definitions": [],
  "claims":

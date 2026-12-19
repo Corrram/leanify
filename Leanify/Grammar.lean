@@ -872,6 +872,7 @@ def moreCites : Nat → List Chunk → List Codes × List Chunk
 /-- Discourse markers: they connect sentences and assert nothing. -/
 def wMarkers : List (List Codes) :=
   [[w!"to", w!"make", w!"this", w!"precise"], [w!"consequently"], [w!"hence"], [w!"in", w!"particular"],
+   [w!"however"], [w!"but"], [w!"nevertheless"], [w!"in", w!"contrast"],
    [w!"then"], [w!"thus"], [w!"therefore"], [w!"indeed"], [w!"moreover"], [w!"furthermore"],
    [w!"in", w!"addition"], [w!"finally"], [w!"again"], [w!"conversely"], [w!"similarly"], [w!"likewise"],
    [w!"in", w!"other", w!"words"], [w!"that", w!"is"], [w!"we", w!"have"], [w!"it", w!"follows", w!"that"],

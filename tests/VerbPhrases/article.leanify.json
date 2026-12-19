@@ -224,7 +224,7 @@
    "claims": [6, 7]}],
  "notDefined": [],
  "namespace": "VerbPhrases",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "VerbPhrases.Proofs",
  "definitions": [],
  "claims":

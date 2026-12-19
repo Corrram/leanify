@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfAddCancelCommutativeConstruction",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapImagesOfAddCancelCommutativeConstruction.Proofs",
  "definitions": [],
  "claims":

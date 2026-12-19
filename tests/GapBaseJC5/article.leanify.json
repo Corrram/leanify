@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapBaseJC5",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapBaseJC5.Proofs",
  "definitions": [],
  "claims":

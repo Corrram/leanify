@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPairedFunctionInputs",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPairedFunctionInputs.Proofs",
  "definitions": [],
  "claims":

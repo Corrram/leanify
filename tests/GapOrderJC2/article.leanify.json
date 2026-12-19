@@ -172,7 +172,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapOrderJC2",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapOrderJC2.Proofs",
  "definitions": [],
  "claims":

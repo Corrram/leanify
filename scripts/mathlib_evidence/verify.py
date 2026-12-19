@@ -2,7 +2,7 @@
 from pathlib import Path
 import csv, json, sys
 
-from scan import HERE, launch, pin, trusted
+from scan import HERE, batch_index, launch, pin, trusted
 
 directory = Path(sys.argv[1]) if len(sys.argv)>1 else Path(".mathlib-gap/evidence")
 stats = json.loads((directory/"metadata.json").read_text(encoding="utf-8"))
@@ -50,7 +50,8 @@ probe.mkdir(exist_ok=True)
 first=next(iter(checked))
 args = stats["arguments"]
 article_build = Path(args[args.index("--article-build")+1]) if "--article-build" in args else None
-manifest=trusted(Path(first[0]).parent,0,article_build=article_build)[0].split("\t")
+batches = batch_index(Path(args[args.index("--batch-build")+1])) if "--batch-build" in args else {}
+manifest=trusted(Path(first[0]).parent,0,article_build=article_build,batches=batches)[0].split("\t")
 lines=[]
 for i,slot,value in [(1,2,"fnv1a64:invalid"),(2,3,"99999999"),(3,1,"NotThisArticle")]:
     fields=manifest.copy()

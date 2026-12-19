@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBinaryChineseRemainderIsomorphisms",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapBinaryChineseRemainderIsomorphisms.Proofs",
  "definitions": [],
  "claims":

@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapPresentationPieces",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPresentationPieces.Proofs",
  "definitions": [],
  "claims":

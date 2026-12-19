@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapClassJC1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapClassJC1.Proofs",
  "definitions": [],
  "claims":

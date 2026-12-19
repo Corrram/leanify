@@ -159,7 +159,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSplittingFieldFactors",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSplittingFieldFactors.Proofs",
  "definitions": [],
  "claims":

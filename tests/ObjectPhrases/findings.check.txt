@@ -1,5 +1,5 @@
 tests/ObjectPhrases/findings.tex:11:1: warning: the ends of the morphism are not objects of the category that the sentence names after `in`: sentence not checked
-tests/ObjectPhrases/findings.tex:11:107: warning: Lemma other is not checked: Leanify cannot read any of its 2 sentences; not read as a noun: "monomorphism"
+tests/ObjectPhrases/findings.tex:11:107: warning: f is not defined: sentence not checked
 tests/ObjectPhrases/findings.tex:15:1: warning: unknown noun: object of: sentence not checked; X is then undefined at line 15
 tests/ObjectPhrases/findings.tex:19:1: warning: no claim of the result uses $z$: the condition on $z$ is in no claim, and the claims are made without it. If one needs it, say it there (If …, then …); if none does, leave it out
 tests/ObjectPhrases/findings.tex:19:36: info: claim 0: 1=1
@@ -9,6 +9,5 @@ tests/ObjectPhrases/findings.tex:28:43: info: claim 2: \forall x\in \mathbb{Z},\
 tests/ObjectPhrases/findings.tex:33:100: info: claim 3: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in X,\ y\,y^{-1}=1
 tests/ObjectPhrases/findings.tex:33:118: info: claim 4: \forall X\in \mathrm{Type},\ \operatorname{Group}(X)\Rightarrow \forall y\in X\to X\text{ with }\operatorname{Bijective}(y),\ \operatorname{Injective}(y)
 tests/ObjectPhrases/findings.tex: 0 definitions, 5 claims
-  results: 11 compiled, 3 failed, 1 prose (of 15)
-  all: 11 compiled, 3 failed, 1 prose (of 15)
-tests/ObjectPhrases/findings.tex: nouns without a reading: monomorphism (to use a noun without defining it: \usepackage[notions={…}]{leanify}, docs/writing.md)
+  results: 11 compiled, 4 failed, 0 prose (of 15)
+  all: 11 compiled, 4 failed, 0 prose (of 15)

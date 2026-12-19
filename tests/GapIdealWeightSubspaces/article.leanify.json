@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapIdealWeightSubspaces",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapIdealWeightSubspaces.Proofs",
  "definitions": [],
  "claims":

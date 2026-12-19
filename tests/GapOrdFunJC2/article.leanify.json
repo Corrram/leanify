@@ -640,7 +640,7 @@
    "claims": [13, 14]}],
  "notDefined": [],
  "namespace": "GapOrdFunJC2",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapOrdFunJC2.Proofs",
  "definitions": [],
  "claims":

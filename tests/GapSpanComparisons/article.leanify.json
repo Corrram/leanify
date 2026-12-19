@@ -185,7 +185,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapSpanComparisons",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSpanComparisons.Proofs",
  "definitions": [],
  "claims":

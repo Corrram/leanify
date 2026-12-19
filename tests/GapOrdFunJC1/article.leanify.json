@@ -575,7 +575,7 @@
    "claims": [10]}],
  "notDefined": [],
  "namespace": "GapOrdFunJC1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapOrdFunJC1.Proofs",
  "definitions": [],
  "claims":

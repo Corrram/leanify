@@ -1814,7 +1814,7 @@ rank	group	name	module	shape	uses	curated	decision	parent	article	claim	model
 1813	skip	CategoryTheory.Comma.coconeOfPreserves	Mathlib.CategoryTheory.Limits.Comma	func	6		skip				no
 1814	skip	CategoryTheory.Comma.coneOfPreserves	Mathlib.CategoryTheory.Limits.Comma	func	6		skip				no
 1815	skip	CategoryTheory.Comma.isCardinalPresentable	Mathlib.CategoryTheory.Presentable.Comma	func	6		skip				no
-1816	skip	CategoryTheory.ComposableArrows.Mk₁.obj	Mathlib.CategoryTheory.ComposableArrows.Basic	func	6		skip				no
+1816	skip	CategoryTheory.ComposableArrows.Mk₁.obj	Mathlib.CategoryTheory.ComposableArrows.Basic	func	6		skip		tests/GapSingleChainMapValues/article.tex	0	no
 1817	skip	CategoryTheory.Enriched.FunctorCategory.enrichedHomπ	Mathlib.CategoryTheory.Enriched.FunctorCategory	func	6		skip				no
 1818	skip	CategoryTheory.Enriched.FunctorCategory.functorEnrichedId	Mathlib.CategoryTheory.Enriched.FunctorCategory	func	6		skip				no
 1819	skip	CategoryTheory.Enriched.FunctorCategory.homEquiv	Mathlib.CategoryTheory.Enriched.FunctorCategory	func	6		skip				no

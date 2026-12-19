@@ -918,7 +918,7 @@
    "claims": [30]}],
  "notDefined": [],
  "namespace": "GapSpaces3",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSpaces3.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDiophantineDomains",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapDiophantineDomains.Proofs",
  "definitions": [],
  "claims":

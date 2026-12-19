@@ -801,7 +801,15 @@ def run : Nat → Mode → List MTok → R
       (do
         let (m, rest') ← run f (.list 41 []) rest
         match m with
-        | .conj [x] => some (bracketed x rest', rest')
+        | .conj [x] =>
+          -- A subscript after a closing parenthesis belongs to the whole
+          -- power. The postfix rule for ungrouped scripts would move it
+          -- inside the power, changing the term of a sequence.
+          match x, rest' with
+          | .sup .., .sym 95 :: more => do
+            let (i, tail) ← run f .group more
+            some (.sub x i, tail)
+          | _, _ => some (bracketed x rest', rest')
         | .conj xs => some (.tuple xs, rest')
         | _ => none) <|>
       (do

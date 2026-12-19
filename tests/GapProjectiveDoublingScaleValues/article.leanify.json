@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProjectiveDoublingScaleValues",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapProjectiveDoublingScaleValues.Proofs",
  "definitions": [],
  "claims":

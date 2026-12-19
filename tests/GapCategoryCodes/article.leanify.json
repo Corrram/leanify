@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapCategoryCodes",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapCategoryCodes.Proofs",
  "definitions": [],
  "claims":

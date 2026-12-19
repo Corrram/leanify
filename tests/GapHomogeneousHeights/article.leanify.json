@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapHomogeneousHeights",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapHomogeneousHeights.Proofs",
  "definitions": [],
  "claims":

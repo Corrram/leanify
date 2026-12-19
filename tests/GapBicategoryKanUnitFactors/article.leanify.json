@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapBicategoryKanUnitFactors",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapBicategoryKanUnitFactors.Proofs",
  "definitions": [],
  "claims":

@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapDirectedCoverTransition",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapDirectedCoverTransition.Proofs",
  "definitions": [],
  "claims":

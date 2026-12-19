@@ -237,7 +237,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapIncidJC1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapIncidJC1.Proofs",
  "definitions": [],
  "claims":

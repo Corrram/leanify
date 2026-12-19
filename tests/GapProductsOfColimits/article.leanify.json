@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProductsOfColimits",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapProductsOfColimits.Proofs",
  "definitions": [],
  "claims":

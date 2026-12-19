@@ -1,80 +1,80 @@
 name	parent	module	uses	parent_model	model	article	claim	review	evidence
-Opposite.op	Opposite	Mathlib.Data.Opposite	5381	yes	yes	tests/GapAdditiveYonedaGroups/article.tex	0		verified
+Opposite.op	Opposite	Mathlib.Data.Opposite	5381	yes	yes	tests/GapAbelianArrowOpOp/article.tex	0		verified
 SimplexCategory.mk	SimplexCategory	Mathlib.AlgebraicTopology.SimplexCategory.Defs	1900	yes	yes	tests/GapAugmentationSection/article.tex	0		verified
-CommRingCat.of	CommRingCat	Mathlib.Algebra.Category.Ring.Basic	464	yes	yes	tests/GapAlgebraArrows/article.tex	0		verified
+CommRingCat.of	CommRingCat	Mathlib.Algebra.Category.Ring.Basic	464	yes	yes	tests/GapAffineArrowDuality/article.tex	2		verified
 CategoryTheory.ObjectProperty.FullSubcategory.mk	CategoryTheory.ObjectProperty.FullSubcategory	Mathlib.CategoryTheory.ObjectProperty.FullSubcategory	367	yes	yes	tests/GapCofilteredClosureBoundImage/article.tex	0		verified
-CategoryTheory.Discrete.mk	CategoryTheory.Discrete	Mathlib.CategoryTheory.Discrete.Basic	329	yes	yes	tests/GapBilimitSummandComparison/article.tex	0		verified
-CategoryTheory.LocallyDiscrete.mk	CategoryTheory.LocallyDiscrete	Mathlib.CategoryTheory.Bicategory.LocallyDiscrete	312	yes	yes	tests/GapDescentCoalgebraMapSquare/article.tex	0		verified
+CategoryTheory.Discrete.mk	CategoryTheory.Discrete	Mathlib.CategoryTheory.Discrete.Basic	329	yes	yes	tests/GapAbelianProductCoordinates/article.tex	0		verified
+CategoryTheory.LocallyDiscrete.mk	CategoryTheory.LocallyDiscrete	Mathlib.CategoryTheory.Bicategory.LocallyDiscrete	312	yes	yes	tests/GapChosenDescentIsoComponents/article.tex	0		verified
 AddZero.mk	AddZero	Mathlib.Algebra.Group.Monoid	303	no	yes	tests/GapDeviceX1/article.tex	2		verified
 CategoryTheory.Functor.mk	CategoryTheory.Functor	Mathlib.CategoryTheory.Functor.Basic	244	yes	yes	tests/GapDeviceVD4/article.tex	0		verified
-TopCat.of	TopCat	Mathlib.Topology.Category.TopCat.Basic	237	yes	yes	tests/GapSortJF88/article.tex	0		verified
+TopCat.of	TopCat	Mathlib.Topology.Category.TopCat.Basic	237	yes	yes	tests/GapEtaleCoefficientSheaves/article.tex	1		verified
 Bundle.TotalSpace.mk	Bundle.TotalSpace	Mathlib.Data.Bundle	170	yes	yes	tests/GapCuratedQT2/article.tex	16		verified
-WithLp.toLp	WithLp	Mathlib.Analysis.Normed.Lp.WithLp	159	yes	yes	tests/GapUnblockJB42/article.tex	0		verified
-CategoryTheory.Limits.WalkingPair.left	CategoryTheory.Limits.WalkingPair	Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.WalkingPair	117	yes	yes				unwitnessed
+WithLp.toLp	WithLp	Mathlib.Analysis.Normed.Lp.WithLp	159	yes	yes	tests/GapUnblockJB1337/article.tex	0		verified
+CategoryTheory.Limits.WalkingPair.left	CategoryTheory.Limits.WalkingPair	Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.WalkingPair	117	yes	yes	tests/GapBinaryBiconeFunctorProjections/article.tex	0		verified
 ContinuousMap.mk	ContinuousMap	Mathlib.Topology.ContinuousMap.Defs	113	yes	yes	tests/GapDeviceWZ3/article.tex	16		verified
 CategoryTheory.Comma.mk	CategoryTheory.Comma	Mathlib.CategoryTheory.Comma.Basic	112	yes	yes	tests/GapCatJD41/article.tex	0		verified
-CategoryTheory.Limits.WalkingPair.right	CategoryTheory.Limits.WalkingPair	Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.WalkingPair	112	yes	yes				unwitnessed
+CategoryTheory.Limits.WalkingPair.right	CategoryTheory.Limits.WalkingPair	Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.WalkingPair	112	yes	yes	tests/GapBinaryCofanFactorizations/article.tex	1		verified
 CategoryTheory.ShortComplex.mk	CategoryTheory.ShortComplex	Mathlib.Algebra.Homology.ShortComplex.Basic	111	yes	yes	tests/GapAlternatingComplexTerms/article.tex	0		verified
-CategoryTheory.NatTrans.mk	CategoryTheory.NatTrans	Mathlib.CategoryTheory.NatTrans	109	yes	yes	tests/GapDayExtensionUnits/article.tex	1		verified
+CategoryTheory.NatTrans.mk	CategoryTheory.NatTrans	Mathlib.CategoryTheory.NatTrans	109	yes	yes	tests/GapArrowDiagramComparisons/article.tex	0		verified
 CategoryTheory.WithInitial.star	CategoryTheory.WithInitial	Mathlib.CategoryTheory.WithTerminal.Basic	96	yes	yes	tests/GapAdjoinedArrows/article.tex	0		verified
-WithConv.toConv	WithConv	Mathlib.Algebra.WithConv	91	yes	yes				unwitnessed
+WithConv.toConv	WithConv	Mathlib.Algebra.WithConv	91	yes	yes	tests/GapUnblockJB1333/article.tex	1		verified
 CategoryTheory.Limits.WalkingParallelPair.zero	CategoryTheory.Limits.WalkingParallelPair	Mathlib.CategoryTheory.Limits.Shapes.Equalizers	89	yes	yes	tests/GapParallelPairDiagramGeneratorValues/article.tex	0		verified
 SimpleGraph.Walk.nil	SimpleGraph.Walk	Mathlib.Combinatorics.SimpleGraph.Walk.Basic	88	yes	yes	tests/GapWalkJC1/article.tex	11		verified
-Function.Embedding.mk	Function.Embedding	Mathlib.Logic.Embedding.Basic	87	yes	yes				unwitnessed
+Function.Embedding.mk	Function.Embedding	Mathlib.Logic.Embedding.Basic	87	yes	yes	tests/GapMarkedActionConfigurations/article.tex	0		verified
 CategoryTheory.Limits.WalkingParallelPair.one	CategoryTheory.Limits.WalkingParallelPair	Mathlib.CategoryTheory.Limits.Shapes.Equalizers	83	yes	yes	tests/GapParallelPairDiagramGeneratorValues/article.tex	0		verified
 CategoryTheory.MonoidalOpposite.mop	CategoryTheory.MonoidalOpposite	Mathlib.CategoryTheory.Monoidal.Opposite	83	yes	yes	tests/GapInducedArrows/article.tex	4		verified
 SimpleGraph.Walk.cons	SimpleGraph.Walk	Mathlib.Combinatorics.SimpleGraph.Walk.Basic	82	yes	yes	tests/GapGraphWalkExtensions/article.tex	0		verified
 CategoryTheory.FreeMonoidalCategory.tensor	CategoryTheory.FreeMonoidalCategory	Mathlib.CategoryTheory.Monoidal.Free.Basic	80	yes	yes	tests/GapCatJD20/article.tex	2		verified
 CategoryTheory.WithTerminal.star	CategoryTheory.WithTerminal	Mathlib.CategoryTheory.WithTerminal.Basic	70	yes	yes	tests/GapAdjoinedArrows/article.tex	1		verified
-FundamentalGroupoid.mk	FundamentalGroupoid	Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic	67	yes	yes	tests/GapUnblockJB72/article.tex	0		verified
-CategoryTheory.Limits.Cocone.mk	CategoryTheory.Limits.Cocone	Mathlib.CategoryTheory.Limits.Cones	65	yes	yes	tests/GapColimitMapLocalization/article.tex	0		verified
-CategoryTheory.WithInitial.of	CategoryTheory.WithInitial	Mathlib.CategoryTheory.WithTerminal.Basic	62	yes	yes				unwitnessed
-CategoryTheory.Limits.WalkingReflexivePair.zero	CategoryTheory.Limits.WalkingReflexivePair	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	61	yes	yes	tests/GapReflexiveCoequalizerLegs/article.tex	0		verified
+FundamentalGroupoid.mk	FundamentalGroupoid	Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic	67	yes	yes	tests/GapUnblockJB1670/article.tex	0		verified
+CategoryTheory.Limits.Cocone.mk	CategoryTheory.Limits.Cocone	Mathlib.CategoryTheory.Limits.Cones	65	yes	yes	tests/GapArrowDiagramComparisons/article.tex	1		verified
+CategoryTheory.WithInitial.of	CategoryTheory.WithInitial	Mathlib.CategoryTheory.WithTerminal.Basic	62	yes	yes	tests/GapAdjoinedEndpointFunctorValues/article.tex	0		verified
+CategoryTheory.Limits.WalkingReflexivePair.zero	CategoryTheory.Limits.WalkingReflexivePair	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	61	yes	yes	tests/GapReflexionForgettingVertices/article.tex	0		verified
 CategoryTheory.Join.left	CategoryTheory.Join	Mathlib.CategoryTheory.Join.Basic	57	yes	yes	tests/GapAdjoinedArrows/article.tex	2		verified
 CategoryTheory.Join.right	CategoryTheory.Join	Mathlib.CategoryTheory.Join.Basic	57	yes	yes	tests/GapAdjoinedArrows/article.tex	2		verified
-CategoryTheory.Limits.WalkingReflexivePair.one	CategoryTheory.Limits.WalkingReflexivePair	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	57	yes	yes	tests/GapReflexivePairDiagramGeneratorValues/article.tex	0		verified
+CategoryTheory.Limits.WalkingReflexivePair.one	CategoryTheory.Limits.WalkingReflexivePair	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	57	yes	yes	tests/GapReflexionForgettingVertices/article.tex	0		verified
 CategoryTheory.Limits.WalkingParallelFamily.zero	CategoryTheory.Limits.WalkingParallelFamily	Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers	55	yes	yes	tests/GapParallelFamilies/article.tex	0		verified
-WithVal.toVal	WithVal	Mathlib.Topology.Algebra.Valued.WithVal	55	yes	yes	tests/GapValuedAlgebras/article.tex	7		verified
-CategoryTheory.Limits.WalkingParallelFamily.one	CategoryTheory.Limits.WalkingParallelFamily	Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers	53	yes	yes	tests/GapParallelFamilies/article.tex	1		verified
-CategoryTheory.WithTerminal.of	CategoryTheory.WithTerminal	Mathlib.CategoryTheory.WithTerminal.Basic	53	yes	yes				unwitnessed
-CategoryTheory.Limits.Cone.mk	CategoryTheory.Limits.Cone	Mathlib.CategoryTheory.Limits.Cones	51	yes	yes	tests/GapLimitMapLocalization/article.tex	0		verified
-WeierstrassCurve.Affine.Point.some	WeierstrassCurve.Affine.Point	Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point	51	yes	yes	tests/GapSortJF81/article.tex	6		verified
-CategoryTheory.FreeBicategory.Hom₂.vcomp	CategoryTheory.FreeBicategory.Hom₂	Mathlib.CategoryTheory.Bicategory.Free	49	yes	yes	tests/GapFreeBicategoryWhiskerRepresentatives/article.tex	0		verified
-CategoryTheory.FreeBicategory.Hom.comp	CategoryTheory.FreeBicategory.Hom	Mathlib.CategoryTheory.Bicategory.Free	44	yes	yes	tests/GapFreeBicategoryWhiskerRepresentatives/article.tex	0		verified
+WithVal.toVal	WithVal	Mathlib.Topology.Algebra.Valued.WithVal	55	yes	yes	tests/GapAdicCompletionComparisons/article.tex	1		verified
+CategoryTheory.Limits.WalkingParallelFamily.one	CategoryTheory.Limits.WalkingParallelFamily	Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers	53	yes	yes	tests/GapCotridentMapComparisons/article.tex	0		verified
+CategoryTheory.WithTerminal.of	CategoryTheory.WithTerminal	Mathlib.CategoryTheory.WithTerminal.Basic	53	yes	yes	tests/GapAdjoinedEndpointFunctorValues/article.tex	0		verified
+CategoryTheory.Limits.Cone.mk	CategoryTheory.Limits.Cone	Mathlib.CategoryTheory.Limits.Cones	51	yes	yes	tests/GapArrowDiagramComparisons/article.tex	0		verified
+WeierstrassCurve.Affine.Point.some	WeierstrassCurve.Affine.Point	Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point	51	yes	yes	tests/GapNonsingularPointCoordinates/article.tex	1		verified
+CategoryTheory.FreeBicategory.Hom₂.vcomp	CategoryTheory.FreeBicategory.Hom₂	Mathlib.CategoryTheory.Bicategory.Free	49	yes	yes	tests/GapFormalVerticalComposition/article.tex	0		verified
+CategoryTheory.FreeBicategory.Hom.comp	CategoryTheory.FreeBicategory.Hom	Mathlib.CategoryTheory.Bicategory.Free	44	yes	yes	tests/GapFreeBicategoryCompositeImages/article.tex	0		verified
 RatFunc.ofFractionRing	RatFunc	Mathlib.FieldTheory.RatFunc.Defs	42	yes	yes	tests/GapUnitProjections/article.tex	3		verified
-CategoryTheory.FreeMonoidalCategory.Hom.comp	CategoryTheory.FreeMonoidalCategory.Hom	Mathlib.CategoryTheory.Monoidal.Free.Basic	41	yes	yes	tests/GapFreeMonoidalCompositionRepresentatives/article.tex	0		verified
+CategoryTheory.FreeMonoidalCategory.Hom.comp	CategoryTheory.FreeMonoidalCategory.Hom	Mathlib.CategoryTheory.Monoidal.Free.Basic	41	yes	yes	tests/GapFormalMonoidalComposition/article.tex	0		verified
 SupHom.mk	SupHom	Mathlib.Order.Hom.Lattice	41	yes	yes	tests/GapUnblockJB1844/article.tex	0		verified
-CategoryTheory.Limits.WalkingReflexivePair.Hom.left	CategoryTheory.Limits.WalkingReflexivePair.Hom	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	40	yes	yes	tests/GapSplitDiagrams/article.tex	2		verified
-CategoryTheory.Limits.WalkingReflexivePair.Hom.right	CategoryTheory.Limits.WalkingReflexivePair.Hom	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	40	yes	yes	tests/GapSplitDiagrams/article.tex	2		verified
+CategoryTheory.Limits.WalkingReflexivePair.Hom.left	CategoryTheory.Limits.WalkingReflexivePair.Hom	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	40	yes	yes	tests/GapReflexionForgettingVertices/article.tex	0		verified
+CategoryTheory.Limits.WalkingReflexivePair.Hom.right	CategoryTheory.Limits.WalkingReflexivePair.Hom	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	40	yes	yes	tests/GapReflexionForgettingVertices/article.tex	0		verified
 ONote.oadd	ONote	Mathlib.SetTheory.Ordinal.Notation	40	yes	yes	tests/GapOrdinalNotationValues/article.tex	0		verified
 TopologicalSpace.Opens.mk	TopologicalSpace.Opens	Mathlib.Topology.Sets.Opens	40	yes	yes	tests/GapCuratedQT10/article.tex	0		verified
-CategoryTheory.Idempotents.Karoubi.mk	CategoryTheory.Idempotents.Karoubi	Mathlib.CategoryTheory.Idempotents.Karoubi	39	yes	yes				unwitnessed
+CategoryTheory.Idempotents.Karoubi.mk	CategoryTheory.Idempotents.Karoubi	Mathlib.CategoryTheory.Idempotents.Karoubi	39	yes	yes	tests/GapKaroubiExtensionCounitComponents/article.tex	0		verified
 AddHom.mk	AddHom	Mathlib.Algebra.Group.Hom.Defs	38	yes	yes	tests/GapAddHomCompositionAssembly/article.tex	0		verified
 LinearMap.mk	LinearMap	Mathlib.Algebra.Module.LinearMap.Defs	38	yes	yes	tests/GapLinearMapCompositionAssembly/article.tex	0		verified
-CategoryTheory.Grp.mk	CategoryTheory.Grp	Mathlib.CategoryTheory.Monoidal.Grp	37	yes	yes				unwitnessed
+CategoryTheory.Grp.mk	CategoryTheory.Grp	Mathlib.CategoryTheory.Monoidal.Grp	37	yes	yes	tests/GapGroupObjectIsoLiftValues/article.tex	0		verified
 Cubic.mk	Cubic	Mathlib.Algebra.CubicDiscriminant	37	yes	yes	tests/GapCubicData/article.tex	0		verified
 Equiv.mk	Equiv	Mathlib.Logic.Equiv.Defs	37	yes	yes	tests/GapRestrictedSectionData/article.tex	0		verified
 SkewMonoidAlgebra.ofCoeff	SkewMonoidAlgebra	Mathlib.Algebra.SkewMonoidAlgebra.Basic	37	yes	yes	tests/GapMonoidCoefficientAssemblies/article.tex	2		verified
 LatticeHom.mk	LatticeHom	Mathlib.Order.Hom.Lattice	36	yes	yes	tests/GapUnblockJB1844/article.tex	0		verified
-WithAbs.toAbs	WithAbs	Mathlib.Analysis.Normed.Ring.WithAbs	36	yes	yes	tests/GapValuedAlgebras/article.tex	6		verified
-CategoryTheory.Mon.mk	CategoryTheory.Mon	Mathlib.CategoryTheory.Monoidal.Mon	35	yes	yes				unwitnessed
+WithAbs.toAbs	WithAbs	Mathlib.Analysis.Normed.Ring.WithAbs	36	yes	yes	tests/GapUnblockJB1116/article.tex	0		verified
+CategoryTheory.Mon.mk	CategoryTheory.Mon	Mathlib.CategoryTheory.Monoidal.Mon	35	yes	yes	tests/GapInternalMonoidHomLifts/article.tex	0		verified
 MonoidHom.mk	MonoidHom	Mathlib.Algebra.Group.Hom.Defs	35	yes	yes	tests/GapMonoidHomCompositionAssembly/article.tex	0		verified
 OneHom.mk	OneHom	Mathlib.Algebra.Group.Hom.Defs	35	yes	yes	tests/GapMonoidHomCompositionAssembly/article.tex	0		verified
 Prefunctor.mk	Prefunctor	Mathlib.Combinatorics.Quiver.Prefunctor	35	yes	yes	tests/GapPrelaxFunctorAssemblyValues/article.tex	0		verified
 WType.mk	WType	Mathlib.Data.W.Basic	35	yes	yes	tests/GapUnaryTreeData/article.tex	0		verified
-CategoryTheory.Core.mk	CategoryTheory.Core	Mathlib.CategoryTheory.Core	34	yes	yes				unwitnessed
+CategoryTheory.Core.mk	CategoryTheory.Core	Mathlib.CategoryTheory.Core	34	yes	yes	tests/GapEquivalenceFunctorCoreValues/article.tex	0		verified
 CategoryTheory.FreeMonoidalCategory.unit	CategoryTheory.FreeMonoidalCategory	Mathlib.CategoryTheory.Monoidal.Free.Basic	33	yes	yes	tests/GapCatJD20/article.tex	3		verified
 CategoryTheory.Limits.WalkingParallelPairHom.left	CategoryTheory.Limits.WalkingParallelPairHom	Mathlib.CategoryTheory.Limits.Shapes.Equalizers	33	yes	yes	tests/GapParallelPairDiagramGeneratorValues/article.tex	0		verified
 CategoryTheory.Limits.WalkingParallelPairHom.right	CategoryTheory.Limits.WalkingParallelPairHom	Mathlib.CategoryTheory.Limits.Shapes.Equalizers	33	yes	yes	tests/GapParallelPairDiagramGeneratorValues/article.tex	0		verified
 FirstOrder.Language.BoundedFormula.all	FirstOrder.Language.BoundedFormula	Mathlib.ModelTheory.Syntax	33	yes	yes	tests/GapBoundedFormulaInterpretations/article.tex	1		verified
-Polynomial.ofFinsupp	Polynomial	Mathlib.Algebra.Polynomial.Basic	33	yes	yes				unwitnessed
-Quiver.Path.cons	Quiver.Path	Mathlib.Combinatorics.Quiver.Path	33	yes	yes				unwitnessed
+Polynomial.ofFinsupp	Polynomial	Mathlib.Algebra.Polynomial.Basic	33	yes	yes	tests/GapActionProjections/article.tex	5		verified
+Quiver.Path.cons	Quiver.Path	Mathlib.Combinatorics.Quiver.Path	33	yes	yes	tests/GapRootedQuiverDistances/article.tex	2		verified
 CategoryTheory.Limits.WalkingMultispan.right	CategoryTheory.Limits.WalkingMultispan	Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer	32	yes	yes	tests/GapMultispanDiagramGeneratorValues/article.tex	0		verified
 Quiver.Path.nil	Quiver.Path	Mathlib.Combinatorics.Quiver.Path	32	yes	yes	tests/GapPathJC1/article.tex	2		verified
 SSet.S.mk	SSet.S	Mathlib.AlgebraicTopology.SimplicialSet.Simplices	32	yes	yes	tests/GapUnblockJB306/article.tex	1		verified
 Ordnode.node	Ordnode	Mathlib.Data.Ordmap.Ordnode	31	yes	yes	tests/GapSearchTreeNodeSizes/article.tex	0		verified
 SemilatticeInf.mk	SemilatticeInf	Mathlib.Order.Lattice	30	yes	yes	tests/GapUniquenessOfLatticeOperations/article.tex	0		verified
-CommRingCat.Colimits.Prequotient.mul	CommRingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	29	yes	yes	tests/GapAlgebraColimits/article.tex	2		verified
+CommRingCat.Colimits.Prequotient.mul	CommRingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	29	yes	yes	tests/GapAlgebraColimitCongruences/article.tex	2		verified
 UpperHalfPlane.mk	UpperHalfPlane	Mathlib.Analysis.Complex.UpperHalfPlane.Basic	29	yes	yes	tests/GapUnblockJA82/article.tex	0		verified
 AddMonoidAlgebra.ofCoeff	AddMonoidAlgebra	Mathlib.Algebra.MonoidAlgebra.Defs	28	yes	yes	tests/GapMonoidCoefficientAssemblies/article.tex	1		verified
 CategoryTheory.PrelaxFunctor.mk	CategoryTheory.PrelaxFunctor	Mathlib.CategoryTheory.Bicategory.Functor.Prelax	28	yes	yes	tests/GapPrelaxFunctorAssemblyValues/article.tex	0		verified
@@ -82,21 +82,21 @@ CategoryTheory.PrelaxFunctorStruct.mk	CategoryTheory.PrelaxFunctorStruct	Mathlib
 CategoryTheory.StrictPseudofunctorCore.mk	CategoryTheory.StrictPseudofunctorCore	Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor	28	yes	yes	tests/GapStrictBicategoricalComposition/article.tex	0		verified
 CategoryTheory.StrictPseudofunctorPreCore.mk	CategoryTheory.StrictPseudofunctorPreCore	Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor	28	yes	yes	tests/GapStrictBicategoricalComposition/article.tex	0		verified
 RingHom.mk	RingHom	Mathlib.Algebra.Ring.Hom.Defs	28	yes	yes	tests/GapRingHomCompositionAssembly/article.tex	0		verified
-CategoryTheory.FreeMonoidalCategory.Hom.id	CategoryTheory.FreeMonoidalCategory.Hom	Mathlib.CategoryTheory.Monoidal.Free.Basic	27	yes	yes	tests/GapFreeMonoidalCompositionRepresentatives/article.tex	0		verified
+CategoryTheory.FreeMonoidalCategory.Hom.id	CategoryTheory.FreeMonoidalCategory.Hom	Mathlib.CategoryTheory.Monoidal.Free.Basic	27	yes	yes	tests/GapFormalMonoidalComposition/article.tex	1		verified
 CategoryTheory.Limits.WalkingMultispan.left	CategoryTheory.Limits.WalkingMultispan	Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer	27	yes	yes	tests/GapMultispanDiagramGeneratorValues/article.tex	0		verified
 CommRingCat.Colimits.Prequotient.add	CommRingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	27	yes	no			Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.	unwitnessed
 NumberField.InfinitePlace.Completion.ofCompletion	NumberField.InfinitePlace.Completion	Mathlib.NumberTheory.NumberField.Completion.InfinitePlace	27	yes	yes	tests/GapEchelonCompletions/article.tex	3		verified
 RingCat.Colimits.Prequotient.add	RingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	27	yes	no			Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.	unwitnessed
-RingCat.Colimits.Prequotient.mul	RingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	27	yes	yes	tests/GapAlgebraColimits/article.tex	1		verified
+RingCat.Colimits.Prequotient.mul	RingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	27	yes	yes	tests/GapAlgebraColimitCongruences/article.tex	1		verified
 CategoryTheory.FreeBicategory.Hom₂.whisker_left	CategoryTheory.FreeBicategory.Hom₂	Mathlib.CategoryTheory.Bicategory.Free	26	yes	yes	tests/GapFreeBicategoryWhiskerRepresentatives/article.tex	0		verified
-CategoryTheory.Grothendieck.mk	CategoryTheory.Grothendieck	Mathlib.CategoryTheory.Grothendieck	26	yes	yes				unwitnessed
+CategoryTheory.Grothendieck.mk	CategoryTheory.Grothendieck	Mathlib.CategoryTheory.Grothendieck	26	yes	yes	tests/GapFiberStructuredArrows/article.tex	0		verified
 Finset.mk	Finset	Mathlib.Data.Finset.Defs	26	yes	yes	tests/GapDistinctMultisetCounts/article.tex	0		verified
-IsDedekindDomain.HeightOneSpectrum.adicCompletion.ofCompletion	IsDedekindDomain.HeightOneSpectrum.adicCompletion	Mathlib.RingTheory.DedekindDomain.AdicValuation	26	yes	yes	tests/GapEchelonCompletions/article.tex	4		verified
+IsDedekindDomain.HeightOneSpectrum.adicCompletion.ofCompletion	IsDedekindDomain.HeightOneSpectrum.adicCompletion	Mathlib.RingTheory.DedekindDomain.AdicValuation	26	yes	yes	tests/GapAdicCompletionComparisons/article.tex	1		verified
 MonoidAlgebra.ofCoeff	MonoidAlgebra	Mathlib.Algebra.MonoidAlgebra.Defs	26	yes	yes	tests/GapMonoidCoefficientAssemblies/article.tex	0		verified
 Ordnode.nil	Ordnode	Mathlib.Data.Ordmap.Ordnode	26	yes	yes	tests/GapSearchTreeNodeSizes/article.tex	0		verified
 Representation.IntertwiningMap.mk	Representation.IntertwiningMap	Mathlib.RepresentationTheory.Intertwining	26	yes	yes	tests/GapImagesOfAssembledIntertwiner/article.tex	0		verified
 Zsqrtd.mk	Zsqrtd	Mathlib.NumberTheory.Zsqrtd.Basic	26	yes	yes	tests/GapQuadraticIntegerCoordinates/article.tex	0		verified
-CategoryTheory.FreeBicategory.Hom₂.id	CategoryTheory.FreeBicategory.Hom₂	Mathlib.CategoryTheory.Bicategory.Free	25	yes	yes	tests/GapFreeBicategoryIdentityRepresentatives/article.tex	0		verified
+CategoryTheory.FreeBicategory.Hom₂.id	CategoryTheory.FreeBicategory.Hom₂	Mathlib.CategoryTheory.Bicategory.Free	25	yes	yes	tests/GapFormalVerticalComposition/article.tex	1		verified
 CategoryTheory.FreeBicategory.Hom₂.whisker_right	CategoryTheory.FreeBicategory.Hom₂	Mathlib.CategoryTheory.Bicategory.Free	25	yes	yes	tests/GapFreeBicategoryWhiskerRepresentatives/article.tex	0		verified
 CommHopfAlgCat.of	CommHopfAlgCat	Mathlib.Algebra.Category.CommHopfAlgCat	25	yes	yes	tests/GapSortJF46/article.tex	2		verified
 Complex.mk	Complex	Mathlib.Basic.Complex.Basic	25	yes	yes	tests/GapComplexCoordinateProducts/article.tex	0		verified
@@ -105,38 +105,38 @@ GenContFract.Pair.mk	GenContFract.Pair	Mathlib.Algebra.ContinuedFractions.Basic	
 CategoryTheory.Limits.WalkingMulticospan.right	CategoryTheory.Limits.WalkingMulticospan	Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer	24	yes	yes	tests/GapMulticospanDiagramGeneratorValues/article.tex	0		verified
 CategoryTheory.Limits.WalkingParallelFamily.Hom.line	CategoryTheory.Limits.WalkingParallelFamily.Hom	Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers	24	yes	yes	tests/GapParallelFamilyDiagramGeneratorValues/article.tex	0		verified
 Fin2.fs	Fin2	Mathlib.Data.Fin.Fin2	24	yes	yes	tests/GapFiniteIndexSuccessors/article.tex	0		verified
-Fin2.fz	Fin2	Mathlib.Data.Fin.Fin2	24	yes	yes	tests/GapFiniteIndexSuccessors/article.tex	0		verified
+Fin2.fz	Fin2	Mathlib.Data.Fin.Fin2	24	yes	yes	tests/GapDiscreteReindexings/article.tex	1		verified
 BoundedLatticeHom.mk	BoundedLatticeHom	Mathlib.Order.Hom.BoundedLattice	23	yes	yes	tests/GapUnblockJB1844/article.tex	2		verified
 CategoryTheory.Limits.WalkingReflexivePair.Hom.reflexion	CategoryTheory.Limits.WalkingReflexivePair.Hom	Mathlib.CategoryTheory.Limits.Shapes.Reflexive	23	yes	yes	tests/GapReflexivePairDiagramGeneratorValues/article.tex	0		verified
-FirstOrder.Language.BoundedFormula.imp	FirstOrder.Language.BoundedFormula	Mathlib.ModelTheory.Syntax	23	yes	yes				unwitnessed
-CategoryTheory.Limits.WalkingMulticospan.left	CategoryTheory.Limits.WalkingMulticospan	Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer	22	yes	yes	tests/GapMulticospanDiagramGeneratorValues/article.tex	0		verified
+FirstOrder.Language.BoundedFormula.imp	FirstOrder.Language.BoundedFormula	Mathlib.ModelTheory.Syntax	23	yes	yes	tests/GapFormulaWeakening/article.tex	2		verified
+CategoryTheory.Limits.WalkingMulticospan.left	CategoryTheory.Limits.WalkingMulticospan	Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer	22	yes	yes	tests/GapCoverMulticospanComparisonComponents/article.tex	0		verified
 ContinuousLinearMap.mk	ContinuousLinearMap	Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic	22	yes	yes	tests/GapUnblockJB1841/article.tex	0		verified
 DihedralGroup.r	DihedralGroup	Mathlib.GroupTheory.SpecificGroups.Dihedral	22	yes	yes	tests/GapDihedralAndDicyclicPowers/article.tex	0		verified
 Subsemigroup.mk	Subsemigroup	Mathlib.Algebra.Group.Subsemigroup.Defs	22	yes	yes	tests/GapIntermediateFieldIntersectionAssembly/article.tex	0		verified
-CategoryTheory.CommMon.mk	CategoryTheory.CommMon	Mathlib.CategoryTheory.Monoidal.CommMon_	21	yes	yes				unwitnessed
+CategoryTheory.CommMon.mk	CategoryTheory.CommMon	Mathlib.CategoryTheory.Monoidal.CommMon_	21	yes	yes	tests/GapCommMonObjectIsoProducts/article.tex	0		verified
 PrimeSpectrum.mk	PrimeSpectrum	Mathlib.RingTheory.Spectrum.Prime.Defs	21	yes	yes	tests/GapPrimeLocalizationSpectra/article.tex	1		verified
 QuadraticAlgebra.mk	QuadraticAlgebra	Mathlib.Algebra.QuadraticAlgebra.Defs	21	yes	yes	tests/GapQuadraticCoordinateElements/article.tex	0		verified
 Submonoid.mk	Submonoid	Mathlib.Algebra.Group.Submonoid.Defs	21	yes	yes	tests/GapIntermediateFieldIntersectionAssembly/article.tex	0		verified
-CategoryTheory.CommGrp.mk	CategoryTheory.CommGrp	Mathlib.CategoryTheory.Monoidal.CommGrp_	20	yes	yes				unwitnessed
+CategoryTheory.CommGrp.mk	CategoryTheory.CommGrp	Mathlib.CategoryTheory.Monoidal.CommGrp_	20	yes	yes	tests/GapCommGrpObjectIsoProducts/article.tex	0		verified
 CategoryTheory.MorphismProperty.Comma.mk	CategoryTheory.MorphismProperty.Comma	Mathlib.CategoryTheory.MorphismProperty.Comma	20	yes	yes	tests/GapRestrictedCommaSquare/article.tex	0		verified
 ContinuousMapZero.mk	ContinuousMapZero	Mathlib.Topology.ContinuousMap.ContinuousMapZero	20	yes	yes	tests/GapUnblockJB581/article.tex	1		verified
 DyckStep.D	DyckStep	Mathlib.Combinatorics.Enumerative.DyckWord	20	yes	yes	tests/GapBoundaryAndPathPresentations/article.tex	1		verified
 HomologicalComplex.mk	HomologicalComplex	Mathlib.Algebra.Homology.HomologicalComplex	20	yes	yes	tests/GapDeviceJE8/article.tex	1		verified
 NonUnitalNonAssocSemiring.mk	NonUnitalNonAssocSemiring	Mathlib.Algebra.Ring.Defs	20	yes	yes	tests/GapImagesOfCommutativeDistributionMonoid/article.tex	0		verified
-QuaternionAlgebra.mk	QuaternionAlgebra	Mathlib.Algebra.Quaternion	20	yes	yes				unwitnessed
+QuaternionAlgebra.mk	QuaternionAlgebra	Mathlib.Algebra.Quaternion	20	yes	yes	tests/GapQuaternionGeneratorExchange/article.tex	0		verified
 WithTopology.toTopology	WithTopology	Mathlib.Topology.Defs.Basic	20	yes	yes	tests/GapUnblockJB157/article.tex	0		verified
-CategoryTheory.AddGrp.mk	CategoryTheory.AddGrp	Mathlib.CategoryTheory.Monoidal.Grp	19	yes	yes				unwitnessed
+CategoryTheory.AddGrp.mk	CategoryTheory.AddGrp	Mathlib.CategoryTheory.Monoidal.Grp	19	yes	yes	tests/GapAddGrpObjectIsoProducts/article.tex	0		verified
 CategoryTheory.FreeBicategory.Hom₂.associator	CategoryTheory.FreeBicategory.Hom₂	Mathlib.CategoryTheory.Bicategory.Free	19	yes	yes	tests/GapFreeBicategoryAssociatorRepresentatives/article.tex	0		verified
 CategoryTheory.FreeMonoidalCategory.Hom.whiskerLeft	CategoryTheory.FreeMonoidalCategory.Hom	Mathlib.CategoryTheory.Monoidal.Free.Basic	19	yes	yes	tests/GapFreeMonoidalWhiskerRepresentatives/article.tex	0		verified
 CategoryTheory.FreeMonoidalCategory.Hom.whiskerRight	CategoryTheory.FreeMonoidalCategory.Hom	Mathlib.CategoryTheory.Monoidal.Free.Basic	19	yes	yes	tests/GapFreeMonoidalWhiskerRepresentatives/article.tex	0		verified
 CategoryTheory.Limits.CoconeMorphism.mk	CategoryTheory.Limits.CoconeMorphism	Mathlib.CategoryTheory.Limits.Cones	19	yes	yes	tests/GapCoconeMorphismAssemblyValues/article.tex	0		verified
 CategoryTheory.Limits.ConeMorphism.mk	CategoryTheory.Limits.ConeMorphism	Mathlib.CategoryTheory.Limits.Cones	19	yes	yes	tests/GapConeMorphismAssemblyValues/article.tex	0		verified
 DyckStep.U	DyckStep	Mathlib.Combinatorics.Enumerative.DyckWord	19	yes	yes	tests/GapBoundaryAndPathPresentations/article.tex	1		verified
-MonCat.Colimits.Prequotient.mul	MonCat.Colimits.Prequotient	Mathlib.Algebra.Category.MonCat.Colimits	19	yes	yes	tests/GapAlgebraColimits/article.tex	0		verified
+MonCat.Colimits.Prequotient.mul	MonCat.Colimits.Prequotient	Mathlib.Algebra.Category.MonCat.Colimits	19	yes	yes	tests/GapAlgebraColimitCongruences/article.tex	0		verified
 PolynomialModule.ofCoeff	PolynomialModule	Mathlib.Algebra.Polynomial.Module.Basic	19	yes	yes	tests/GapCoordinateReconstruction/article.tex	1		verified
 Rack.PreEnvelGroup.mul	Rack.PreEnvelGroup	Mathlib.Algebra.Quandle	19	yes	no			Raw words before quotienting to the enveloping group of a rack.	unwitnessed
 Real.ofCauchy	Real	Mathlib.Basic.Real.Basic	19	yes	yes	tests/GapRationalCompletionData/article.tex	0		verified
-RingCat.of	RingCat	Mathlib.Algebra.Category.Ring.Basic	19	yes	yes	tests/GapSortJF31/article.tex	0		verified
+RingCat.of	RingCat	Mathlib.Algebra.Category.Ring.Basic	19	yes	yes	tests/GapBooleanIsomorphismValues/article.tex	0		verified
 AddSubsemigroup.mk	AddSubsemigroup	Mathlib.Algebra.Group.Subsemigroup.Defs	18	yes	yes	tests/GapAddSubgroupIntersectionAssembly/article.tex	0		verified
 AlgHom.mk	AlgHom	Mathlib.Algebra.Algebra.Hom	18	yes	yes	tests/GapAlgHomCompositionAssembly/article.tex	0		verified
 BoolAlg.of	BoolAlg	Mathlib.Order.Category.BoolAlg	18	yes	yes	tests/GapOrdCatJC3/article.tex	4		verified
@@ -153,10 +153,10 @@ CommRingCat.Colimits.Prequotient.zero	CommRingCat.Colimits.Prequotient	Mathlib.A
 RingCat.Colimits.Prequotient.zero	RingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	17	yes	no			Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.	unwitnessed
 RingEquiv.mk	RingEquiv	Mathlib.Algebra.Ring.Equiv	17	yes	yes	tests/GapRingEquivCompositionAssembly/article.tex	0		verified
 Turing.TM2.Stmt.goto	Turing.TM2.Stmt	Mathlib.Computability.TuringMachine.StackTuringMachine	17	yes	yes	tests/GapStackInstructionEffects/article.tex	3		verified
-WeierstrassCurve.Affine.Point.zero	WeierstrassCurve.Affine.Point	Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point	17	yes	yes	tests/GapSortJF81/article.tex	0		verified
-CategoryTheory.AddMon.mk	CategoryTheory.AddMon	Mathlib.CategoryTheory.Monoidal.Mon	16	yes	yes				unwitnessed
+WeierstrassCurve.Affine.Point.zero	WeierstrassCurve.Affine.Point	Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point	17	yes	yes	tests/GapAffineEquationCoordinates/article.tex	1		verified
+CategoryTheory.AddMon.mk	CategoryTheory.AddMon	Mathlib.CategoryTheory.Monoidal.Mon	16	yes	yes	tests/GapAddMonObjectIsoComponents/article.tex	0		verified
 CategoryTheory.Bicategory.Adj.mk	CategoryTheory.Bicategory.Adj	Mathlib.CategoryTheory.Bicategory.Adjunction.Adj	16	yes	yes	tests/GapBicategoricalAdjunctionArrowValues/article.tex	0		verified
-CategoryTheory.FreeBicategory.Hom.id	CategoryTheory.FreeBicategory.Hom	Mathlib.CategoryTheory.Bicategory.Free	16	yes	yes	tests/GapFreeBicategories/article.tex	0		verified
+CategoryTheory.FreeBicategory.Hom.id	CategoryTheory.FreeBicategory.Hom	Mathlib.CategoryTheory.Bicategory.Free	16	yes	yes	tests/GapFreeBicategoryUnitNormalization/article.tex	0		verified
 CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.mk	CategoryTheory.Limits.CategoricalPullback.CatCommSqOver	Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic	16	yes	yes	tests/GapCategoricalPullbackSquareComponent/article.tex	0		verified
 CategoryTheory.StrictlyUnitaryPseudofunctorCore.mk	CategoryTheory.StrictlyUnitaryPseudofunctorCore	Mathlib.CategoryTheory.Bicategory.Functor.StrictlyUnitary	16	yes	yes	tests/GapStrictlyUnitaryPseudofunctorCoreIdentity/article.tex	0		verified
 PartialHomeomorph.mk	PartialHomeomorph	Mathlib.Topology.PartialHomeomorph.Defs	16	yes	yes	tests/GapUnblockJB1876/article.tex	0		verified
@@ -178,7 +178,7 @@ Turing.PartrecToTM2.K'.main	Turing.PartrecToTM2.K'	Mathlib.Computability.TuringM
 CategoryTheory.Bicategory.Pith.mk	CategoryTheory.Bicategory.Pith	Mathlib.CategoryTheory.Bicategory.LocallyGroupoid	14	yes	yes	tests/GapBicategoryModels/article.tex	1		verified
 CategoryTheory.Iso.mk	CategoryTheory.Iso	Mathlib.CategoryTheory.Iso	14	yes	yes	tests/GapInversePairAssemblyValues/article.tex	0		verified
 CategoryTheory.Pairwise.pair	CategoryTheory.Pairwise	Mathlib.CategoryTheory.Category.Pairwise	14	yes	yes	tests/GapPairIntersectionRestriction/article.tex	0		verified
-CategoryTheory.Pseudofunctor.CoGrothendieck.mk	CategoryTheory.Pseudofunctor.CoGrothendieck	Mathlib.CategoryTheory.Bicategory.Grothendieck	14	yes	yes				unwitnessed
+CategoryTheory.Pseudofunctor.CoGrothendieck.mk	CategoryTheory.Pseudofunctor.CoGrothendieck	Mathlib.CategoryTheory.Bicategory.Grothendieck	14	yes	yes	tests/GapCartesianLiftProjectionValues/article.tex	0		verified
 EuclideanGeometry.Sphere.mk	EuclideanGeometry.Sphere	Mathlib.Geometry.Euclidean.Sphere.Basic	14	yes	yes	tests/GapUnblockJB11/article.tex	4		verified
 Frm.of	Frm	Mathlib.Order.Category.Frm	14	yes	yes	tests/GapOrdCatJC4/article.tex	2		verified
 LinOrd.of	LinOrd	Mathlib.Order.Defs.LinearOrder	14	yes	yes	tests/GapOrdCatJC1/article.tex	4		verified
@@ -192,23 +192,23 @@ CategoryTheory.FreeMonoidalCategory.Hom.ρ_hom	CategoryTheory.FreeMonoidalCatego
 CommRingCat.Colimits.Prequotient.neg	CommRingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	13	yes	no			Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.	unwitnessed
 DihedralGroup.sr	DihedralGroup	Mathlib.GroupTheory.SpecificGroups.Dihedral	13	yes	yes	tests/GapDihedralAndDicyclicPowers/article.tex	0		verified
 FirstOrder.Language.BoundedFormula.falsum	FirstOrder.Language.BoundedFormula	Mathlib.ModelTheory.Syntax	13	yes	yes	tests/GapBoundedFormulaInterpretations/article.tex	2		verified
-FirstOrder.Language.Term.func	FirstOrder.Language.Term	Mathlib.ModelTheory.Syntax	13	yes	yes				unwitnessed
+FirstOrder.Language.Term.func	FirstOrder.Language.Term	Mathlib.ModelTheory.Syntax	13	yes	yes	tests/GapFormulaConstants/article.tex	1		verified
 FirstOrder.Language.Term.var	FirstOrder.Language.Term	Mathlib.ModelTheory.Syntax	13	yes	yes	tests/GapBoundedFormulaInterpretations/article.tex	0		verified
 InfHom.mk	InfHom	Mathlib.Order.Hom.Lattice	13	yes	yes	tests/GapUnblockJB1844/article.tex	1		verified
 LieAlgebra.SemiDirectSum.mk	LieAlgebra.SemiDirectSum	Mathlib.Algebra.Lie.SemiDirect	13	yes	yes	tests/GapLieSystems/article.tex	1		verified
 Lists'.nil	Lists'	Mathlib.SetTheory.Lists	13	yes	yes	tests/GapOrdinalWellOrderRepresentatives/article.tex	2		verified
 Monoid.CoprodI.NeWord.append	Monoid.CoprodI.NeWord	Mathlib.GroupTheory.CoprodI	13	yes	yes	tests/GapJoiningReducedWords/article.tex	0		verified
-Monoid.CoprodI.NeWord.singleton	Monoid.CoprodI.NeWord	Mathlib.GroupTheory.CoprodI	13	yes	yes				unwitnessed
+Monoid.CoprodI.NeWord.singleton	Monoid.CoprodI.NeWord	Mathlib.GroupTheory.CoprodI	13	yes	yes	tests/GapCoproductLetters/article.tex	0		verified
 PFunctor.Approx.CofixA.intro	PFunctor.Approx.CofixA	Mathlib.Data.PFunctor.Univariate.M	13	yes	yes	tests/GapFiniteTreeApproximationRoots/article.tex	0		verified
 Rack.PreEnvelGroup.inv	Rack.PreEnvelGroup	Mathlib.Algebra.Quandle	13	yes	yes	tests/GapLieSystems/article.tex	4		verified
 RingCat.Colimits.Prequotient.neg	RingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	13	yes	no			Raw terms before imposing the ring or monoid colimit relations. Their syntactic equality does not represent equality in the colimit.	unwitnessed
 RingQuot.mk	RingQuot	Mathlib.Algebra.RingQuot	13	yes	yes	tests/GapImagesOfQuotientRepresentatives/article.tex	0		verified
 SFinKer.of	SFinKer	Mathlib.Probability.Kernel.Category.SFinKer	13	yes	yes	tests/GapUnblockJB2058/article.tex	0		verified
-SSet.Truncated.HomotopyCategory₂.mk	SSet.Truncated.HomotopyCategory₂	Mathlib.AlgebraicTopology.Quasicategory.TwoTruncated	13	yes	yes				unwitnessed
+SSet.Truncated.HomotopyCategory₂.mk	SSet.Truncated.HomotopyCategory₂	Mathlib.AlgebraicTopology.Quasicategory.TwoTruncated	13	yes	yes	tests/GapUnblockJB1048/article.tex	0		verified
 Subsemiring.mk	Subsemiring	Mathlib.Algebra.Ring.Subsemiring.Defs	13	yes	yes	tests/GapIntermediateFieldIntersectionAssembly/article.tex	0		verified
 Turing.Dir.right	Turing.Dir	Mathlib.Computability.TuringMachine.Tape	13	yes	yes	tests/GapTapeData/article.tex	0		verified
 Turing.PartrecToTM2.K'.stack	Turing.PartrecToTM2.K'	Mathlib.Computability.TuringMachine.ToPartrec	13	yes	no			Stack identifier in Mathlib's particular four-stack implementation of partial recursive programs.	unwitnessed
-Unitization.mk	Unitization	Mathlib.Algebra.Algebra.Unitization	13	yes	yes				unwitnessed
+Unitization.mk	Unitization	Mathlib.Algebra.Algebra.Unitization	13	yes	yes	tests/GapIntegralUnitizationInputs/article.tex	0		verified
 ZeroHom.mk	ZeroHom	Mathlib.Algebra.Group.Hom.Defs	13	yes	yes	tests/GapAddMonoidHomCompositionAssembly/article.tex	0		verified
 AddUnits.mk	AddUnits	Mathlib.Algebra.Group.Units.Defs	12	yes	yes	tests/GapAdditiveUnitInverseAssembly/article.tex	0		verified
 BoundedContinuousFunction.mk	BoundedContinuousFunction	Mathlib.Topology.ContinuousMap.Bounded.Basic	12	yes	yes	tests/GapUnblockJB1893/article.tex	1		verified
@@ -232,7 +232,7 @@ WeierstrassCurve.Projective.Point.mk	WeierstrassCurve.Projective.Point	Mathlib.A
 AddEquiv.mk	AddEquiv	Mathlib.Algebra.Group.Equiv.Defs	11	yes	yes	tests/GapAddEquivCompositionAssembly/article.tex	0		verified
 AddMonoidHom.mk	AddMonoidHom	Mathlib.Algebra.Group.Hom.Defs	11	yes	yes	tests/GapAddMonoidHomCompositionAssembly/article.tex	0		verified
 BinaryTree.nil	BinaryTree	Mathlib.Data.Tree.Basic	11	yes	yes				unwitnessed
-BinaryTree.node	BinaryTree	Mathlib.Data.Tree.Basic	11	yes	yes				unwitnessed
+BinaryTree.node	BinaryTree	Mathlib.Data.Tree.Basic	11	yes	yes	tests/GapBinaryRootLookup/article.tex	0		verified
 CategoryTheory.Adjunction.CoreHomEquiv.mk	CategoryTheory.Adjunction.CoreHomEquiv	Mathlib.CategoryTheory.Adjunction.Basic	11	yes	yes	tests/GapAdjunctionTransposeNaturality/article.tex	0		verified
 CategoryTheory.Comonad.Coalgebra.Hom.mk	CategoryTheory.Comonad.Coalgebra.Hom	Mathlib.CategoryTheory.Monad.Algebra	11	yes	yes	tests/GapCoalgebraHomAssemblyValues/article.tex	0		verified
 CategoryTheory.FreeBicategory.Hom₂.left_unitor_inv	CategoryTheory.FreeBicategory.Hom₂	Mathlib.CategoryTheory.Bicategory.Free	11	yes	yes	tests/GapFreeBicategoryLeftRepresentatives/article.tex	0		verified
@@ -242,34 +242,34 @@ CategoryTheory.Limits.ColimitCocone.mk	CategoryTheory.Limits.ColimitCocone	Mathl
 CategoryTheory.Limits.LimitCone.mk	CategoryTheory.Limits.LimitCone	Mathlib.CategoryTheory.Limits.HasLimits	11	yes	yes	tests/GapLimitConeAssemblyValues/article.tex	0		verified
 CategoryTheory.Limits.MonoFactorisation.mk	CategoryTheory.Limits.MonoFactorisation	Mathlib.CategoryTheory.Limits.Shapes.Images	11	yes	yes	tests/GapStrongImageCompositeValues/article.tex	0		verified
 CoalgHom.mk	CoalgHom	Mathlib.RingTheory.Coalgebra.Hom	11	yes	yes	tests/GapImagesOfBialgebraAssembly/article.tex	0		verified
-CommRingCat.Colimits.Prequotient.one	CommRingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	11	yes	yes				unwitnessed
+CommRingCat.Colimits.Prequotient.one	CommRingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	11	yes	yes	tests/GapAlgebraColimitCongruences/article.tex	2		verified
 DiscreteTiling.PlacedTile.mk	DiscreteTiling.PlacedTile	Mathlib.Combinatorics.Tiling.Tile	11	yes	yes	tests/GapTileSymmetriesData/article.tex	1		verified
 DistribMulActionHom.mk	DistribMulActionHom	Mathlib.GroupTheory.GroupAction.Hom	11	yes	yes	tests/GapImagesOfEquivariantSemiring/article.tex	0		verified
 FreeAddMagma.of	FreeAddMagma	Mathlib.Algebra.Free	11	yes	yes	tests/GapFreeMagmaAssembly/article.tex	0		verified
 FreeMagma.of	FreeMagma	Mathlib.Algebra.Free	11	yes	yes	tests/GapFreeMagmaAssembly/article.tex	2		verified
 LieSubmodule.mk	LieSubmodule	Mathlib.Algebra.Lie.Submodule	11	yes	yes	tests/GapImagesOfAdjointStability/article.tex	1		verified
-MonCat.Colimits.Prequotient.one	MonCat.Colimits.Prequotient	Mathlib.Algebra.Category.MonCat.Colimits	11	yes	yes				unwitnessed
+MonCat.Colimits.Prequotient.one	MonCat.Colimits.Prequotient	Mathlib.Algebra.Category.MonCat.Colimits	11	yes	yes	tests/GapAlgebraColimitCongruences/article.tex	0		verified
 MulActionHom.mk	MulActionHom	Mathlib.GroupTheory.GroupAction.Hom	11	yes	yes	tests/GapImagesOfEquivariantSemiring/article.tex	0		verified
 MulEquiv.mk	MulEquiv	Mathlib.Algebra.Group.Equiv.Defs	11	yes	yes	tests/GapMulEquivCompositionAssembly/article.tex	0		verified
 NonUnitalAlgHom.mk	NonUnitalAlgHom	Mathlib.Algebra.Algebra.NonUnitalHom	11	yes	yes	tests/GapImagesOfStarWithoutUnit/article.tex	0		verified
 PSet.mk	PSet	Mathlib.SetTheory.ZFC.PSet	11	yes	yes	tests/GapExhaustionsAndEnumerations/article.tex	3		verified
 PosNum.bit1	PosNum	Mathlib.Data.Num.Basic	11	yes	yes	tests/GapBinaryDigitValues/article.tex	0		verified
-RingCat.Colimits.Prequotient.one	RingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	11	yes	yes				unwitnessed
+RingCat.Colimits.Prequotient.one	RingCat.Colimits.Prequotient	Mathlib.Algebra.Category.Ring.Colimits	11	yes	yes	tests/GapAlgebraColimitCongruences/article.tex	1		verified
 SSet.Subcomplex.N.mk'	SSet.Subcomplex.N	Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplicesSubcomplex	11	yes	yes	tests/GapRelativeSimplexExclusion/article.tex	0		verified
 Turing.PartrecToTM2.Cont'.cons₂	Turing.PartrecToTM2.Cont'	Mathlib.Computability.TuringMachine.ToPartrec	11	yes	no			Control tag after the simulator separates a continuation from its data. The source program's continuation is tracked separately.	unwitnessed
 Turing.PartrecToTM2.Γ'.consₗ	Turing.PartrecToTM2.Γ'	Mathlib.Computability.TuringMachine.ToPartrec	11	yes	no			Alphabet symbol in the implementation of lists of lists on a machine stack.	unwitnessed
 AList.mk	AList	Mathlib.Data.List.AList	10	yes	yes	tests/GapFiniteDictionaryLookups/article.tex	0		verified
-Action.mk	Action	Mathlib.CategoryTheory.Action.Basic	10	yes	yes				unwitnessed
+Action.mk	Action	Mathlib.CategoryTheory.Action.Basic	10	yes	yes	tests/GapTensorUnitActionValues/article.tex	0		verified
 CategoryTheory.Bicone.left	CategoryTheory.Bicone	Mathlib.CategoryTheory.Limits.Bicones	10	yes	yes	tests/GapBiconeVertexCompositions/article.tex	0		verified
 CategoryTheory.Functor.HomObj.mk	CategoryTheory.Functor.HomObj	Mathlib.CategoryTheory.Functor.FunctorHom	10	yes	yes	tests/GapFunctorObjectApplicationAssembly/article.tex	0		verified
-CategoryTheory.GrothendieckTopology.Cover.Arrow.mk	CategoryTheory.GrothendieckTopology.Cover.Arrow	Mathlib.CategoryTheory.Sites.Grothendieck	10	yes	yes				unwitnessed
+CategoryTheory.GrothendieckTopology.Cover.Arrow.mk	CategoryTheory.GrothendieckTopology.Cover.Arrow	Mathlib.CategoryTheory.Sites.Grothendieck	10	yes	yes	tests/GapHypercoverMatchingLifts/article.tex	0		verified
 CategoryTheory.Idempotents.Karoubi.Hom.mk	CategoryTheory.Idempotents.Karoubi.Hom	Mathlib.CategoryTheory.Idempotents.Karoubi	10	yes	yes	tests/GapKaroubiArrowRecovery/article.tex	0		verified
 CategoryTheory.Kleisli.mk	CategoryTheory.Kleisli	Mathlib.CategoryTheory.Monad.Kleisli	10	yes	yes	tests/GapKleisliArrowRecovery/article.tex	0		verified
 CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra.mk	CategoryTheory.Pseudofunctor.DescentDataAsCoalgebra	Mathlib.CategoryTheory.Sites.Descent.DescentDataAsCoalgebra	10	yes	yes	tests/GapDescentCoalgebraMapSquare/article.tex	0		verified
 CategoryTheory.WideSubcategory.mk	CategoryTheory.WideSubcategory	Mathlib.CategoryTheory.Widesubcategory	10	yes	yes	tests/GapWideInclusionArrow/article.tex	0		verified
 ContinuousGeneratedByCat.of	ContinuousGeneratedByCat	Mathlib.Topology.Convenient.Category	10	yes	yes	tests/GapUnblockJB2068/article.tex	0		verified
 Nat.Partrec.Code.prec	Nat.Partrec.Code	Mathlib.Computability.PartrecCode	10	yes	yes	tests/GapBoundedComputationEvidence/article.tex	0		verified
-PosNum.bit0	PosNum	Mathlib.Data.Num.Basic	10	yes	yes				unwitnessed
+PosNum.bit0	PosNum	Mathlib.Data.Num.Basic	10	yes	yes	tests/GapSequenceAndVectorSteps/article.tex	2		verified
 QuaternionGroup.xa	QuaternionGroup	Mathlib.GroupTheory.SpecificGroups.Quaternion	10	yes	yes	tests/GapDihedralAndDicyclicPowers/article.tex	1		verified
 Rack.PreEnvelGroup.unit	Rack.PreEnvelGroup	Mathlib.Algebra.Quandle	10	yes	no			Raw words before quotienting to the enveloping group of a rack.	unwitnessed
 StarAlgHom.mk	StarAlgHom	Mathlib.Algebra.Star.StarAlgHom	10	yes	yes	tests/GapImagesOfStarMorphism/article.tex	0		verified
@@ -292,7 +292,7 @@ CategoryTheory.Functor.Elements.mk	CategoryTheory.Functor.Elements	Mathlib.Categ
 CategoryTheory.Limits.Bicone.mk	CategoryTheory.Limits.Bicone	Mathlib.CategoryTheory.Limits.Shapes.Biproducts	9	yes	yes	tests/GapBiproductionSection/article.tex	0		verified
 CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.Hom.mk	CategoryTheory.Limits.CategoricalPullback.CatCommSqOver.Hom	Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic	9	yes	yes	tests/GapCategoricalPullbackSquareComponent/article.tex	0		verified
 CategoryTheory.Limits.CategoricalPullback.Hom.mk	CategoryTheory.Limits.CategoricalPullback.Hom	Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic	9	yes	yes	tests/GapCatJD47/article.tex	0		verified
-CategoryTheory.Limits.FormalCoproduct.mk	CategoryTheory.Limits.FormalCoproduct	Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic	9	yes	yes				unwitnessed
+CategoryTheory.Limits.FormalCoproduct.mk	CategoryTheory.Limits.FormalCoproduct	Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic	9	yes	yes	tests/GapCechFormalCoproductComplexValues/article.tex	0		verified
 CategoryTheory.Limits.WidePushoutShape.Hom.init	CategoryTheory.Limits.WidePushoutShape.Hom	Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks	9	yes	yes	tests/GapWideShapeLegIdentities/article.tex	0		verified
 CategoryTheory.Monad.Algebra.Hom.mk	CategoryTheory.Monad.Algebra.Hom	Mathlib.CategoryTheory.Monad.Algebra	9	yes	yes	tests/GapAlgebraHomAssemblyValues/article.tex	0		verified
 CategoryTheory.MonoidalCategory.DayFunctor.mk	CategoryTheory.MonoidalCategory.DayFunctor	Mathlib.CategoryTheory.Monoidal.DayConvolution.DayFunctor	9	yes	yes	tests/GapMonoidalComponents/article.tex	3		verified
@@ -302,7 +302,7 @@ ContinuousAffineMap.mk	ContinuousAffineMap	Mathlib.Topology.Algebra.ContinuousAf
 FirstOrder.Language.BoundedFormula.rel	FirstOrder.Language.BoundedFormula	Mathlib.ModelTheory.Syntax	9	yes	yes	tests/GapBoundedFormulaInterpretations/article.tex	3		verified
 GradedAlgHom.mk	GradedAlgHom	Mathlib.RingTheory.GradedAlgebra.AlgHom	9	yes	yes	tests/GapImagesOfGradedAssembly/article.tex	0		verified
 GrpCat.SurjectiveOfEpiAuxs.XWithInfinity.infinity	GrpCat.SurjectiveOfEpiAuxs.XWithInfinity	Mathlib.Algebra.Category.Grp.EpiMono	9	yes	no			Auxiliary points in the permutation-action proof that group epimorphisms are surjective.	unwitnessed
-HahnSeries.mk	HahnSeries	Mathlib.RingTheory.HahnSeries.Basic	9	yes	yes				unwitnessed
+HahnSeries.mk	HahnSeries	Mathlib.RingTheory.HahnSeries.Basic	9	yes	yes	tests/GapHahnExtensions/article.tex	1		verified
 LieSubalgebra.mk	LieSubalgebra	Mathlib.Algebra.Lie.Subalgebra	9	yes	yes	tests/GapImagesOfAdjointStability/article.tex	0		verified
 LowerSet.mk	LowerSet	Mathlib.Order.Defs.Unbundled	9	yes	yes	tests/GapLowerJC1/article.tex	0		verified
 MeasureTheory.SimpleFunc.mk	MeasureTheory.SimpleFunc	Mathlib.MeasureTheory.Function.SimpleFunc	9	yes	yes	tests/GapUnblockJB1899/article.tex	2		verified
@@ -325,10 +325,10 @@ AlternatingMap.mk	AlternatingMap	Mathlib.LinearAlgebra.Alternating.Basic	8	yes	y
 BooleanSubalgebra.mk	BooleanSubalgebra	Mathlib.Order.BooleanSubalgebra	8	yes	yes	tests/GapClosedLatticeCarriers/article.tex	1		verified
 CategoryTheory.Limits.WalkingMulticospan.Hom.fst	CategoryTheory.Limits.WalkingMulticospan.Hom	Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer	8	yes	yes	tests/GapMulticospanDiagramGeneratorValues/article.tex	0		verified
 CategoryTheory.Limits.WalkingMulticospan.Hom.snd	CategoryTheory.Limits.WalkingMulticospan.Hom	Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer	8	yes	yes	tests/GapMulticospanDiagramGeneratorValues/article.tex	0		verified
-CategoryTheory.Mod.mk	CategoryTheory.Mod	Mathlib.CategoryTheory.Monoidal.Mod	8	yes	yes				unwitnessed
+CategoryTheory.Mod.mk	CategoryTheory.Mod	Mathlib.CategoryTheory.Monoidal.Mod	8	yes	yes	tests/GapModArrowReconstructions/article.tex	2		verified
 CategoryTheory.Mon.Hom.mk	CategoryTheory.Mon.Hom	Mathlib.CategoryTheory.Monoidal.Mon	8	yes	yes	tests/GapInternalMonoidUnitMap/article.tex	0		verified
 CategoryTheory.Monad.Algebra.mk	CategoryTheory.Monad.Algebra	Mathlib.CategoryTheory.Monad.Algebra	8	yes	yes	tests/GapAlgebraStructureArrowAssembly/article.tex	0		verified
-CategoryTheory.Sigma.SigmaHom.mk	CategoryTheory.Sigma.SigmaHom	Mathlib.CategoryTheory.Sigma.Basic	8	yes	yes				unwitnessed
+CategoryTheory.Sigma.SigmaHom.mk	CategoryTheory.Sigma.SigmaHom	Mathlib.CategoryTheory.Sigma.Basic	8	yes	yes	tests/GapSigmaCategoryArrowCompositionValues/article.tex	0		verified
 ClosedSubmodule.mk	ClosedSubmodule	Mathlib.Topology.Algebra.Module.ClosedSubmodule	8	yes	yes	tests/GapUnblockJB1955/article.tex	0		verified
 FirstOrder.Language.BoundedFormula.equal	FirstOrder.Language.BoundedFormula	Mathlib.ModelTheory.Syntax	8	yes	yes	tests/GapBoundedFormulaInterpretations/article.tex	0		verified
 FrameHom.mk	FrameHom	Mathlib.Order.Hom.CompleteLattice	8	yes	yes	tests/GapUnblockJB1846/article.tex	0		verified
@@ -361,7 +361,7 @@ Turing.PartrecToTM2.Λ'.succ	Turing.PartrecToTM2.Λ'	Mathlib.Computability.Turin
 Turing.TM2.Stmt.push	Turing.TM2.Stmt	Mathlib.Computability.TuringMachine.StackTuringMachine	8	yes	yes	tests/GapStackInstructionEffects/article.tex	0		verified
 Turing.ToPartrec.Cfg.halt	Turing.ToPartrec.Cfg	Mathlib.Computability.TuringMachine.Config	8	yes	yes	tests/GapListControlData/article.tex	0		verified
 Turing.ToPartrec.Cont.fix	Turing.ToPartrec.Cont	Mathlib.Computability.TuringMachine.Config	8	yes	yes	tests/GapListProgramControl/article.tex	2		verified
-UniformSpaceCat.of	UniformSpaceCat	Mathlib.Topology.Category.UniformSpace	8	yes	yes	tests/GapUnblockJB2048/article.tex	0		verified
+UniformSpaceCat.of	UniformSpaceCat	Mathlib.Topology.Category.UniformSpace	8	yes	yes	tests/GapUnblockJB1548/article.tex	0		verified
 ZNum.pos	ZNum	Mathlib.Data.Num.Basic	8	yes	yes	tests/GapBinaryDigitValues/article.tex	0		verified
 Action.Hom.mk	Action.Hom	Mathlib.CategoryTheory.Action.Basic	7	yes	yes	tests/GapActionEquivarianceComponent/article.tex	0		verified
 AddConstMap.mk	AddConstMap	Mathlib.Algebra.AddConstMap.Basic	7	yes	yes	tests/GapImagesOfTranslationAssembly/article.tex	0		verified
@@ -370,7 +370,7 @@ AffineMap.mk	AffineMap	Mathlib.LinearAlgebra.AffineSpace.AffineMap	7	yes	yes	tes
 Bipointed.mk	Bipointed	Mathlib.CategoryTheory.Category.Bipointed	7	yes	yes	tests/GapBipointedAssembly/article.tex	0		verified
 BoolRing.of	BoolRing	Mathlib.Algebra.Category.BoolRing	7	yes	yes	tests/GapSortJF32C/article.tex	0		verified
 BoxIntegral.TaggedPrepartition.mk	BoxIntegral.TaggedPrepartition	Mathlib.Analysis.BoxIntegral.Partition.Tagged	7	yes	yes	tests/GapUnblockJB2004/article.tex	0		verified
-CategoryTheory.AddMod.mk	CategoryTheory.AddMod	Mathlib.CategoryTheory.Monoidal.Mod	7	yes	yes				unwitnessed
+CategoryTheory.AddMod.mk	CategoryTheory.AddMod	Mathlib.CategoryTheory.Monoidal.Mod	7	yes	yes	tests/GapAddModArrowReconstructions/article.tex	2		verified
 CategoryTheory.BiconeHom.diagram	CategoryTheory.BiconeHom	Mathlib.CategoryTheory.Limits.Bicones	7	yes	yes	tests/GapBiconeVertexCompositions/article.tex	0		verified
 CategoryTheory.Bundled.mk	CategoryTheory.Bundled	Mathlib.CategoryTheory.ConcreteCategory.Bundled	7	yes	yes	tests/GapCategoryCellSquare/article.tex	0		verified
 CategoryTheory.Cat.Hom.ofFunctor	CategoryTheory.Cat.Hom	Mathlib.CategoryTheory.Category.Cat	7	yes	yes	tests/GapCategoryCellSquare/article.tex	0		verified
@@ -378,7 +378,7 @@ CategoryTheory.Cokleisli.mk	CategoryTheory.Cokleisli	Mathlib.CategoryTheory.Mona
 CategoryTheory.DifferentialObject.mk	CategoryTheory.DifferentialObject	Mathlib.CategoryTheory.DifferentialObject	7	yes	yes	tests/GapDifferentialMorphismSquare/article.tex	0		verified
 CategoryTheory.Endofunctor.Algebra.mk	CategoryTheory.Endofunctor.Algebra	Mathlib.CategoryTheory.Endofunctor.Algebra	7	yes	yes	tests/GapEndofunctorAlgebraArrowAssembly/article.tex	0		verified
 CategoryTheory.Endofunctor.Coalgebra.mk	CategoryTheory.Endofunctor.Coalgebra	Mathlib.CategoryTheory.Endofunctor.Algebra	7	yes	yes	tests/GapEndofunctorCoalgebraArrowAssembly/article.tex	0		verified
-CategoryTheory.FreeBicategory.Hom.of	CategoryTheory.FreeBicategory.Hom	Mathlib.CategoryTheory.Bicategory.Free	7	yes	yes	tests/GapFreeBicategories/article.tex	0		verified
+CategoryTheory.FreeBicategory.Hom.of	CategoryTheory.FreeBicategory.Hom	Mathlib.CategoryTheory.Bicategory.Free	7	yes	yes	tests/GapFreeBicategoryGeneratorValues/article.tex	0		verified
 CategoryTheory.Grothendieck.Hom.mk	CategoryTheory.Grothendieck.Hom	Mathlib.CategoryTheory.Grothendieck	7	yes	yes	tests/GapGrothendieckBaseComposition/article.tex	0		verified
 CategoryTheory.MorphismProperty.LeftFraction.mk	CategoryTheory.MorphismProperty.LeftFraction	Mathlib.CategoryTheory.Localization.CalculusOfFractions	7	yes	yes	tests/GapLeftFractionCommonDenominator/article.tex	0		verified
 CategoryTheory.SimplicialThickening.mk	CategoryTheory.SimplicialThickening	Mathlib.AlgebraicTopology.SimplicialNerve	7	yes	yes	tests/GapUnblockJB135/article.tex	0		verified
@@ -413,7 +413,7 @@ Quiver.mk	Quiver	Mathlib.Combinatorics.Quiver.Basic	7	yes	yes				unwitnessed
 Rack.PreEnvelGroup.incl	Rack.PreEnvelGroup	Mathlib.Algebra.Quandle	7	yes	no			Raw words before quotienting to the enveloping group of a rack.	unwitnessed
 RingCon.mk	RingCon	Mathlib.RingTheory.Congruence.Defs	7	yes	yes	tests/GapImagesOfCongruenceAssembly/article.tex	0		verified
 SSet.N.mk'	SSet.N	Mathlib.AlgebraicTopology.SimplicialSet.NonDegenerateSimplices	7	yes	yes	tests/GapNondegenerateSimplexAssemblies/article.tex	0		verified
-SemiSimplexCategory.mk	SemiSimplexCategory	Mathlib.AlgebraicTopology.SimplexCategory.SemiSimplexCategory	7	yes	yes				unwitnessed
+SemiSimplexCategory.mk	SemiSimplexCategory	Mathlib.AlgebraicTopology.SimplexCategory.SemiSimplexCategory	7	yes	yes	tests/GapUnblockJB1614/article.tex	1		verified
 TopologicalSpace.Clopens.mk	TopologicalSpace.Clopens	Mathlib.Topology.Sets.Closeds	7	yes	yes	tests/GapUnblockJB1878/article.tex	1		verified
 Turing.Dir.left	Turing.Dir	Mathlib.Computability.TuringMachine.Tape	7	yes	yes	tests/GapMachineEncodingSteps/article.tex	0		verified
 Turing.PartrecToTM2.Λ'.push	Turing.PartrecToTM2.Λ'	Mathlib.Computability.TuringMachine.ToPartrec	7	yes	no			Internal control label for a subroutine of the partial recursive program simulator. Its meaning depends on that simulator's encoded stacks.	unwitnessed
@@ -438,7 +438,7 @@ sInfHom.mk	sInfHom	Mathlib.Order.Hom.CompleteLattice	7	yes	yes	tests/GapUnblockJ
 AbsoluteValue.mk	AbsoluteValue	Mathlib.Algebra.Order.AbsoluteValue.Basic	6	yes	yes	tests/GapImagesOfAbsoluteValueConstruction/article.tex	0		verified
 AddChar.mk	AddChar	Mathlib.Algebra.Group.AddChar	6	yes	yes	tests/GapImagesOfCharacterAssembly/article.tex	0		verified
 AddGroupExtension.Splitting.mk	AddGroupExtension.Splitting	Mathlib.GroupTheory.GroupExtension.Defs	6	yes	yes	tests/GapImagesOfAddSplitSequence/article.tex	0		verified
-Affine.Simplex.PointsWithCircumcenterIndex.pointIndex	Affine.Simplex.PointsWithCircumcenterIndex	Mathlib.Geometry.Euclidean.Circumcenter	6	yes	yes	tests/GapUnblockJB90/article.tex	0		verified
+Affine.Simplex.PointsWithCircumcenterIndex.pointIndex	Affine.Simplex.PointsWithCircumcenterIndex	Mathlib.Geometry.Euclidean.Circumcenter	6	yes	yes	tests/GapUnblockJB1252/article.tex	2		verified
 Algebra.Generators.mk	Algebra.Generators	Mathlib.RingTheory.Extension.Generators	6	yes	yes	tests/GapImagesOfAlgebraGeneratorAssembly/article.tex	0		verified
 AlgebraicGeometry.LocallyRingedSpace.Hom.mk	AlgebraicGeometry.LocallyRingedSpace.Hom	Mathlib.Geometry.RingedSpace.LocallyRingedSpace	6	yes	yes	tests/GapUnblockJB2096/article.tex	0		verified
 AlgebraicGeometry.PresheafedSpace.Hom.mk	AlgebraicGeometry.PresheafedSpace.Hom	Mathlib.Geometry.RingedSpace.PresheafedSpace	6	yes	yes	tests/GapUnblockJB2096/article.tex	0		verified
@@ -447,7 +447,7 @@ BoxIntegral.Prepartition.mk	BoxIntegral.Prepartition	Mathlib.Analysis.BoxIntegra
 Bundle.Trivialization.mk	Bundle.Trivialization	Mathlib.Topology.FiberBundle.Trivialization	6	yes	yes	tests/GapUnblockJB2010/article.tex	0		verified
 CFilter.mk	CFilter	Mathlib.Data.Analysis.Filter	6	yes	yes	tests/GapPrincipalFilterBases/article.tex	0		verified
 CategoryTheory.Adjunction.mk	CategoryTheory.Adjunction	Mathlib.CategoryTheory.Adjunction.Basic	6	yes	yes	tests/GapAdjunctionCoreAssembly/article.tex	0		verified
-CategoryTheory.Codiscrete.mk	CategoryTheory.Codiscrete	Mathlib.CategoryTheory.CodiscreteCategory	6	yes	yes				unwitnessed
+CategoryTheory.Codiscrete.mk	CategoryTheory.Codiscrete	Mathlib.CategoryTheory.CodiscreteCategory	6	yes	yes	tests/GapCodiscreteFunctorValues/article.tex	0		verified
 CategoryTheory.Comon.mk	CategoryTheory.Comon	Mathlib.CategoryTheory.Monoidal.Comon_	6	yes	yes	tests/GapInternalComonoidCounit/article.tex	0		verified
 CategoryTheory.Endofunctor.Algebra.Hom.mk	CategoryTheory.Endofunctor.Algebra.Hom	Mathlib.CategoryTheory.Endofunctor.Algebra	6	yes	yes	tests/GapEndofunctorAlgebraArrowAssembly/article.tex	0		verified
 CategoryTheory.Endofunctor.Coalgebra.Hom.mk	CategoryTheory.Endofunctor.Coalgebra.Hom	Mathlib.CategoryTheory.Endofunctor.Algebra	6	yes	yes	tests/GapEndofunctorCoalgebraArrowAssembly/article.tex	0		verified
@@ -472,7 +472,7 @@ CategoryTheory.Pseudofunctor.Grothendieck.mk	CategoryTheory.Pseudofunctor.Grothe
 CategoryTheory.Quotient.mk	CategoryTheory.Quotient	Mathlib.CategoryTheory.Quotient	6	yes	yes	tests/GapLocalizationVertexImage/article.tex	0		verified
 CategoryTheory.Sieve.mk	CategoryTheory.Sieve	Mathlib.CategoryTheory.Sites.Sieves.Basic	6	yes	yes	tests/GapCoveringSievePullback/article.tex	0		verified
 CategoryTheory.Span.Hom.mk	CategoryTheory.Span.Hom	Mathlib.CategoryTheory.Bicategory.Span.Basic	6	yes	yes	tests/GapRestrictedSpanComparison/article.tex	0		verified
-ClosedSubgroup.mk	ClosedSubgroup	Mathlib.Topology.Algebra.Group.ClosedSubgroup	6	yes	yes				unwitnessed
+ClosedSubgroup.mk	ClosedSubgroup	Mathlib.Topology.Algebra.Group.ClosedSubgroup	6	yes	yes	tests/GapClosedGaloisCorrespondence/article.tex	1		verified
 CompactlySupportedContinuousMap.mk	CompactlySupportedContinuousMap	Mathlib.Topology.ContinuousMap.CompactlySupported	6	yes	yes	tests/GapUnblockJB1926/article.tex	0		verified
 Composition.mk	Composition	Mathlib.Combinatorics.Enumerative.Composition	6	yes	yes	tests/GapBlockAndCellPresentations/article.tex	0		verified
 Con.mk	Con	Mathlib.GroupTheory.Congruence.Defs	6	yes	yes	tests/GapImagesOfCongruenceAssembly/article.tex	0		verified
@@ -599,7 +599,7 @@ CategoryTheory.ComonadHom.mk	CategoryTheory.ComonadHom	Mathlib.CategoryTheory.Mo
 CategoryTheory.Coverage.mk	CategoryTheory.Coverage	Mathlib.CategoryTheory.Sites.Coverage	5	yes	yes	tests/GapCoverageRefinementExistence/article.tex	0		verified
 CategoryTheory.Dial.Hom.mk	CategoryTheory.Dial.Hom	Mathlib.CategoryTheory.Dialectica.Basic	5	yes	yes	tests/GapDialecticaIdentityAction/article.tex	0		verified
 CategoryTheory.DifferentialObject.Hom.mk	CategoryTheory.DifferentialObject.Hom	Mathlib.CategoryTheory.DifferentialObject	5	yes	yes	tests/GapDifferentialMorphismSquare/article.tex	0		verified
-CategoryTheory.Discrete.Hom.mk	CategoryTheory.Discrete.Hom	Mathlib.CategoryTheory.Discrete.Basic	5	yes	yes				unwitnessed
+CategoryTheory.Discrete.Hom.mk	CategoryTheory.Discrete.Hom	Mathlib.CategoryTheory.Discrete.Basic	5	yes	yes	tests/GapDiscreteReverseArrowValues/article.tex	0		verified
 CategoryTheory.EnrichedNatTrans.mk	CategoryTheory.EnrichedNatTrans	Mathlib.CategoryTheory.Enriched.Basic	5	yes	yes	tests/GapEnrichedNaturalitySquare/article.tex	0		verified
 CategoryTheory.Factorisation.Hom.mk	CategoryTheory.Factorisation.Hom	Mathlib.CategoryTheory.Category.Factorisation	5	yes	yes	tests/GapFactorizationMapTriangles/article.tex	0		verified
 CategoryTheory.FilteredObject.Hom.mk	CategoryTheory.FilteredObject.Hom	Mathlib.CategoryTheory.Filtration.Basic	5	yes	yes	tests/GapFilteredMapStage/article.tex	0		verified
@@ -708,7 +708,7 @@ MeasureTheory.LevyProkhorov.ofMeasure	MeasureTheory.LevyProkhorov	Mathlib.Measur
 MeasureTheory.OuterMeasure.mk	MeasureTheory.OuterMeasure	Mathlib.MeasureTheory.OuterMeasure.Defs	5	yes	yes	tests/GapUnblockJB1948/article.tex	0		verified
 Metric.Snowflaking.mk	Metric.Snowflaking	Mathlib.Topology.MetricSpace.Snowflaking	5	yes	yes	tests/GapUnblockJB290/article.tex	1		verified
 Module.Basis.ofRepr	Module.Basis	Mathlib.LinearAlgebra.Basis.Defs	5	yes	yes	tests/GapCoordinateReconstruction/article.tex	0		verified
-Module.Relations.Solution.mk	Module.Relations.Solution	Mathlib.Algebra.Module.Presentation.Basic	5	yes	yes				unwitnessed
+Module.Relations.Solution.mk	Module.Relations.Solution	Mathlib.Algebra.Module.Presentation.Basic	5	yes	yes	tests/GapMarkedFreeAssignments/article.tex	0		verified
 Module.Relations.mk	Module.Relations	Mathlib.Algebra.Module.Presentation.Basic	5	yes	yes	tests/GapImagesOfModulePresentation/article.tex	0		verified
 Monoid.CoprodI.Word.mk	Monoid.CoprodI.Word	Mathlib.GroupTheory.CoprodI	5	yes	yes	tests/GapImagesOfAmalgamTransversalAssembly/article.tex	0		verified
 NFA.Path.cons	NFA.Path	Mathlib.Computability.NFA	5	yes	yes	tests/GapMachinePathSupports/article.tex	0		verified
@@ -727,7 +727,7 @@ PartialOrder.NonemptyFiniteChains.mk	PartialOrder.NonemptyFiniteChains	Mathlib.O
 Partition.mk	Partition	Mathlib.Order.Partition.Basic	5	yes	yes	tests/GapPartitionCarriers/article.tex	1		verified
 PointedCone.Face.mk	PointedCone.Face	Mathlib.Geometry.Convex.Cone.Face.Lattice	5	yes	yes	tests/GapUnblockJB2134/article.tex	0		verified
 Polynomial.Sequence.mk	Polynomial.Sequence	Mathlib.Algebra.Polynomial.Sequence	5	yes	yes	tests/GapImagesOfPolynomialSequenceAssembly/article.tex	0		verified
-PosNum.one	PosNum	Mathlib.Data.Num.Basic	5	yes	yes				unwitnessed
+PosNum.one	PosNum	Mathlib.Data.Num.Basic	5	yes	yes	tests/GapBinaryRootLookup/article.tex	0		verified
 Pregroupoid.mk	Pregroupoid	Mathlib.Geometry.Manifold.StructureGroupoid	5	yes	yes	tests/GapUnblockJB2146/article.tex	0		verified
 PresheafOfModules.Hom.mk	PresheafOfModules.Hom	Mathlib.Algebra.Category.ModuleCat.Presheaf	5	yes	yes	tests/GapImagesOfSheafMapAssembly/article.tex	0		verified
 PresheafOfModules.Sheafify.SMulCandidate.mk	PresheafOfModules.Sheafify.SMulCandidate	Mathlib.Algebra.Category.ModuleCat.Presheaf.Sheafify	5	yes	yes	tests/GapImagesOfSheafScalarAssembly/article.tex	0		verified
@@ -810,7 +810,7 @@ AddMagmaCat.mk	AddMagmaCat	Mathlib.Algebra.Category.Semigrp.Basic	4	yes	yes	test
 AddMonCat.mk	AddMonCat	Mathlib.Algebra.Category.MonCat.Basic	4	yes	yes	tests/GapImagesOfAddAbelianForgetful/article.tex	1		verified
 AddSemigrp.mk	AddSemigrp	Mathlib.Algebra.Category.Semigrp.Basic	4	yes	yes	tests/GapImagesOfSemigroupForgetting/article.tex	1		verified
 AddSubmonoid.LocalizationMap.mk	AddSubmonoid.LocalizationMap	Mathlib.GroupTheory.MonoidLocalization.Basic	4	yes	yes	tests/GapImagesOfAddLocalizationAssembly/article.tex	0		verified
-Affine.Simplex.PointsWithCircumcenterIndex.circumcenterIndex	Affine.Simplex.PointsWithCircumcenterIndex	Mathlib.Geometry.Euclidean.Circumcenter	4	yes	yes	tests/GapUnblockJB90/article.tex	0		verified
+Affine.Simplex.PointsWithCircumcenterIndex.circumcenterIndex	Affine.Simplex.PointsWithCircumcenterIndex	Mathlib.Geometry.Euclidean.Circumcenter	4	yes	yes	tests/GapUnblockJB1252/article.tex	0		verified
 AffineBasis.mk	AffineBasis	Mathlib.LinearAlgebra.AffineSpace.Basis	4	yes	yes	tests/GapImagesOfAffineSpanAssembly/article.tex	1		verified
 AffineSubspace.mk	AffineSubspace	Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs	4	yes	yes	tests/GapImagesOfAffineSpanAssembly/article.tex	0		verified
 AlexDisc.mk	AlexDisc	Mathlib.Topology.Order.Category.AlexDisc	4	yes	yes	tests/GapUnblockJB2082/article.tex	0		verified
@@ -1265,7 +1265,7 @@ PositiveLinearMap.mk	PositiveLinearMap	Mathlib.Algebra.Order.Module.PositiveLine
 PowerBasis.mk	PowerBasis	Mathlib.RingTheory.PowerBasis	4	yes	yes	tests/GapImagesOfPowerBasisAssembly/article.tex	0		verified
 PreAbstractSimplicialComplex.mk	PreAbstractSimplicialComplex	Mathlib.AlgebraicTopology.SimplicialComplex.Basic	4	yes	yes	tests/GapSimplicialSingletonFaces/article.tex	0		verified
 PreInnerProductSpace.Core.mk	PreInnerProductSpace.Core	Mathlib.Analysis.InnerProductSpace.Defs	4	yes	yes	tests/GapUnblockJB2022/article.tex	0		verified
-PreQuasiregular.mk	PreQuasiregular	Mathlib.Algebra.Algebra.Spectrum.Quasispectrum	4	yes	yes				unwitnessed
+PreQuasiregular.mk	PreQuasiregular	Mathlib.Algebra.Algebra.Spectrum.Quasispectrum	4	yes	yes	tests/GapCircleMonoidProducts/article.tex	0		verified
 Preorder.OfStdArgs.mk	Preorder.OfStdArgs	Mathlib.Order.Std	4	yes	yes	tests/GapStandardComparisonTrichotomy/article.tex	0		verified
 PresheafOfModules.Submodule.mk	PresheafOfModules.Submodule	Mathlib.Algebra.Category.ModuleCat.Presheaf.Submodule	4	yes	yes	tests/GapImagesOfSheafSubmoduleAssembly/article.tex	0		verified
 PresheafOfModules.mk	PresheafOfModules	Mathlib.Algebra.Category.ModuleCat.Presheaf	4	yes	yes	tests/GapImagesOfSheafLinearAssembly/article.tex	0		verified
@@ -1322,7 +1322,7 @@ Set.FiniteExhaustion.mk	Set.FiniteExhaustion	Mathlib.Data.Set.FiniteExhaustion	4
 SheafOfModules.GeneratingSections.mk	SheafOfModules.GeneratingSections	Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators	4	yes	yes	tests/GapImagesOfSheafGenerationAssembly/article.tex	0		verified
 SheafOfModules.Hom.mk	SheafOfModules.Hom	Mathlib.Algebra.Category.ModuleCat.Sheaf	4	yes	yes	tests/GapImagesOfSheafMapAssembly/article.tex	0		verified
 SheafOfModules.LocalGeneratorsData.mk	SheafOfModules.LocalGeneratorsData	Mathlib.Algebra.Category.ModuleCat.Sheaf.Generators	4	yes	yes	tests/GapImagesOfModuleLocalAssembly/article.tex	0		verified
-SheafOfModules.Presentation.mk	SheafOfModules.Presentation	Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent	4	yes	yes				unwitnessed
+SheafOfModules.Presentation.mk	SheafOfModules.Presentation	Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent	4	yes	yes	tests/GapSheafCokernelPresentations/article.tex	0		verified
 SheafOfModules.QuasicoherentData.mk	SheafOfModules.QuasicoherentData	Mathlib.Algebra.Category.ModuleCat.Sheaf.Quasicoherent	4	yes	yes	tests/GapImagesOfModuleQuasicoherenceAssembly/article.tex	0		verified
 SheafOfModules.Submodule.mk	SheafOfModules.Submodule	Mathlib.Algebra.Category.ModuleCat.Sheaf.Submodule	4	yes	yes	tests/GapImagesOfSheafSubmoduleAssembly/article.tex	0		verified
 ShelfHom.mk	ShelfHom	Mathlib.Algebra.Quandle	4	yes	yes	tests/GapImagesOfShelfAssemblyMap/article.tex	0		verified
@@ -1422,7 +1422,7 @@ Nat.Partrec.Code.right	Nat.Partrec.Code	Mathlib.Computability.PartrecCode	3	yes	
 Num.zero	Num	Mathlib.Data.Num.Basic	3	yes	yes	tests/GapBinaryDigitValues/article.tex	3		verified
 ONote.zero	ONote	Mathlib.SetTheory.Ordinal.Notation	3	yes	yes	tests/GapOrdinalNotationValues/article.tex	0		verified
 PFunctor.Approx.CofixA.continue	PFunctor.Approx.CofixA	Mathlib.Data.PFunctor.Univariate.M	3	yes	yes	tests/GapFiniteTreeApproximationRoots/article.tex	0		verified
-SemidirectProduct.mk	SemidirectProduct	Mathlib.GroupTheory.SemidirectProduct	3	yes	yes				unwitnessed
+SemidirectProduct.mk	SemidirectProduct	Mathlib.GroupTheory.SemidirectProduct	3	yes	yes	tests/GapComplementarySemidirectFactors/article.tex	0		verified
 Semigroup.mk	Semigroup	Mathlib.Algebra.Group.Semigroup	3	yes	yes	tests/GapImagesOfCommutativeProductConstruction/article.tex	0		verified
 TopologicalSpace.mk	TopologicalSpace	Mathlib.Topology.Defs.Basic	3	yes	yes				unwitnessed
 Unique.mk	Unique	Mathlib.Basic.Unique	3	yes	yes	tests/GapSingletonDesignations/article.tex	0		verified
@@ -1443,7 +1443,7 @@ CategoryTheory.Limits.WalkingReflexivePair.Hom.rightCompReflexion	CategoryTheory
 CategoryTheory.MonObj.mk	CategoryTheory.MonObj	Mathlib.CategoryTheory.Monoidal.Mon	2	yes	yes	tests/GapInternalGroupInverse/article.tex	0		verified
 CategoryTheory.Pairwise.Hom.id_pair	CategoryTheory.Pairwise.Hom	Mathlib.CategoryTheory.Category.Pairwise	2	yes	yes	tests/GapPairIntersectionRestriction/article.tex	0		verified
 CategoryTheory.Pairwise.Hom.id_single	CategoryTheory.Pairwise.Hom	Mathlib.CategoryTheory.Category.Pairwise	2	yes	yes	tests/GapPairIntersectionRestriction/article.tex	0		verified
-CategoryTheory.Pairwise.Hom.left	CategoryTheory.Pairwise.Hom	Mathlib.CategoryTheory.Category.Pairwise	2	yes	yes				unwitnessed
+CategoryTheory.Pairwise.Hom.left	CategoryTheory.Pairwise.Hom	Mathlib.CategoryTheory.Category.Pairwise	2	yes	yes	tests/GapUnblockJB904/article.tex	1		verified
 CategoryTheory.Pairwise.Hom.right	CategoryTheory.Pairwise.Hom	Mathlib.CategoryTheory.Category.Pairwise	2	yes	yes	tests/GapPairIntersectionRestriction/article.tex	0		verified
 CommMonoid.mk	CommMonoid	Mathlib.Algebra.Group.Monoid	2	yes	yes	tests/GapImagesOfPowerConstruction/article.tex	0		verified
 Computability.Γ'.blank	Computability.Γ'	Mathlib.Computability.Encoding	2	yes	yes	tests/GapMachineAlphabetData/article.tex	0		verified
@@ -1452,7 +1452,7 @@ Computability.Γ'.comma	Computability.Γ'	Mathlib.Computability.Encoding	2	yes	y
 Computability.Γ'.ket	Computability.Γ'	Mathlib.Computability.Encoding	2	yes	yes	tests/GapMachineAlphabetData/article.tex	0		verified
 DistribMulAction.mk	DistribMulAction	Mathlib.Algebra.GroupWithZero.Action.Defs	2	yes	yes	tests/GapImagesOfModuleActionConstruction/article.tex	0		verified
 FP.Float.nan	FP.Float	Mathlib.Data.FP.Basic	2	yes	yes	tests/GapFloatingPointPatterns/article.tex	1		verified
-FP.RMode.NE	FP.RMode	Mathlib.Data.FP.Basic	2	yes	yes	tests/GapNumericalData/article.tex	4		verified
+FP.RMode.NE	FP.RMode	Mathlib.Data.FP.Basic	2	yes	yes	tests/GapComparisonStrengths/article.tex	1		verified
 FirstOrder.Field.FieldAxiom.addAssoc	FirstOrder.Field.FieldAxiom	Mathlib.ModelTheory.Algebra.Field.Basic	2	yes	yes	tests/GapStandardFieldInterpretations/article.tex	0		verified
 FirstOrder.Field.FieldAxiom.existsInv	FirstOrder.Field.FieldAxiom	Mathlib.ModelTheory.Algebra.Field.Basic	2	yes	yes	tests/GapStandardFieldInterpretations/article.tex	0		verified
 FirstOrder.Field.FieldAxiom.existsPairNE	FirstOrder.Field.FieldAxiom	Mathlib.ModelTheory.Algebra.Field.Basic	2	yes	yes	tests/GapStandardFieldInterpretations/article.tex	0		verified
@@ -1495,7 +1495,7 @@ RegularExpression.epsilon	RegularExpression	Mathlib.Computability.RegularExpress
 RegularExpression.plus	RegularExpression	Mathlib.Computability.RegularExpressions	2	yes	yes	tests/GapRegularExpressionConstructors/article.tex	4		verified
 RegularExpression.zero	RegularExpression	Mathlib.Computability.RegularExpressions	2	yes	yes	tests/GapRegularExpressionConstructors/article.tex	0		verified
 RingFilterBasis.mk	RingFilterBasis	Mathlib.Topology.Algebra.FilterBasis	2	yes	yes	tests/GapUnblockJB2079/article.tex	0		verified
-UniformSpace.mk	UniformSpace	Mathlib.Topology.UniformSpace.Defs	2	yes	yes				unwitnessed
+UniformSpace.mk	UniformSpace	Mathlib.Topology.UniformSpace.Defs	2	yes	yes	tests/GapLaurentUniformLimits/article.tex	0		verified
 AddAction.mk	AddAction	Mathlib.Algebra.Group.Action.Defs	1	yes	yes	tests/GapImagesOfAdditiveTorsorConstruction/article.tex	0		verified
 AddCancelCommMonoid.mk	AddCancelCommMonoid	Mathlib.Algebra.Group.Monoid	1	yes	yes	tests/GapImagesOfAddCancelCommutativeConstruction/article.tex	0		verified
 AddCancelMonoid.mk	AddCancelMonoid	Mathlib.Algebra.Group.Monoid	1	yes	yes	tests/GapImagesOfAddCancelMonoidConstruction/article.tex	0		verified
@@ -1533,7 +1533,7 @@ Btw.mk	Btw	Mathlib.Order.Circular	1	yes	yes	tests/GapOrderPullbackPresentations/
 CStarAlgebra.mk	CStarAlgebra	Mathlib.Analysis.CStarAlgebra.Classes	1	yes	yes	tests/GapUnblockJB2070/article.tex	0		verified
 CStarModule.mk	CStarModule	Mathlib.Analysis.CStarAlgebra.Module.Defs	1	yes	yes	tests/GapUnblockJB2176/article.tex	0		verified
 CancelMonoid.mk	CancelMonoid	Mathlib.Algebra.Group.Monoid	1	yes	yes	tests/GapImagesOfCancelMonoidConstruction/article.tex	0		verified
-CategoryTheory.Abelian.mk	CategoryTheory.Abelian	Mathlib.CategoryTheory.Abelian.Basic	1	yes	yes	tests/GapDeviceJE56/article.tex	0		verified
+CategoryTheory.Abelian.mk	CategoryTheory.Abelian	Mathlib.CategoryTheory.Abelian.Basic	1	yes	yes	tests/GapConcreteCycleRepresentatives/article.tex	1		verified
 CategoryTheory.AddGrpObj.mk	CategoryTheory.AddGrpObj	Mathlib.CategoryTheory.Monoidal.Grp	1	yes	yes	tests/GapInternalAddGroupInverse/article.tex	0		verified
 CategoryTheory.AddModObj.mk	CategoryTheory.AddModObj	Mathlib.CategoryTheory.Monoidal.Mod	1	yes	yes	tests/GapAddModActionSquare/article.tex	0		verified
 CategoryTheory.Bicategory.mk	CategoryTheory.Bicategory	Mathlib.CategoryTheory.Bicategory.Basic	1	yes	yes	tests/GapBicategoryUnitorInverse/article.tex	0		verified
@@ -1594,7 +1594,7 @@ CategoryTheory.Limits.CreatesFiniteColimits.mk	CategoryTheory.Limits.CreatesFini
 CategoryTheory.Limits.CreatesFiniteCoproducts.mk	CategoryTheory.Limits.CreatesFiniteCoproducts	Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite	1	yes	yes	tests/GapCreatedFiniteCoproductComparison/article.tex	0		verified
 CategoryTheory.Limits.CreatesFiniteLimits.mk	CategoryTheory.Limits.CreatesFiniteLimits	Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite	1	yes	yes	tests/GapCreatedFiniteLimitComparison/article.tex	0		verified
 CategoryTheory.Limits.CreatesFiniteProducts.mk	CategoryTheory.Limits.CreatesFiniteProducts	Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite	1	yes	yes	tests/GapCreatedFiniteProductComparison/article.tex	0		verified
-CategoryTheory.Limits.HasZeroMorphisms.mk	CategoryTheory.Limits.HasZeroMorphisms	Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms	1	yes	yes	tests/GapDeviceJE18/article.tex	3		verified
+CategoryTheory.Limits.HasZeroMorphisms.mk	CategoryTheory.Limits.HasZeroMorphisms	Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms	1	yes	yes	tests/GapDegreewiseConeSplittings/article.tex	0		verified
 CategoryTheory.Linear.mk	CategoryTheory.Linear	Mathlib.CategoryTheory.Linear.Basic	1	yes	yes	tests/GapLinearArrowBalance/article.tex	0		verified
 CategoryTheory.Localization.Construction.relations.Winv₁	CategoryTheory.Localization.Construction.relations	Mathlib.CategoryTheory.Localization.Construction	1	yes	yes	tests/GapLocalizationRightInverseReduction/article.tex	0		verified
 CategoryTheory.Localization.Construction.relations.Winv₂	CategoryTheory.Localization.Construction.relations	Mathlib.CategoryTheory.Localization.Construction	1	yes	yes	tests/GapLocalizationLeftInverseReduction/article.tex	0		verified
@@ -1818,7 +1818,7 @@ LinearOrderedAddCommMonoidWithTop.mk	LinearOrderedAddCommMonoidWithTop	Mathlib.A
 LinearOrderedCommGroupWithZero.mk	LinearOrderedCommGroupWithZero	Mathlib.Algebra.Order.GroupWithZero.Canonical	1	yes	yes	tests/GapImagesOfOrderedInverseAssembly/article.tex	0		verified
 LinearOrderedCommMonoidWithZero.mk	LinearOrderedCommMonoidWithZero	Mathlib.Algebra.Order.GroupWithZero.Canonical	1	yes	yes	tests/GapImagesOfOrderedInverseAssembly/article.tex	0		verified
 LocallyFiniteOrderBot.mk	LocallyFiniteOrderBot	Mathlib.Order.Interval.Finset.Defs	1	yes	yes	tests/GapFiniteInitialSegmentEnumeration/article.tex	0		verified
-MeasureTheory.MeasureSpace.mk	MeasureTheory.MeasureSpace	Mathlib.MeasureTheory.Measure.MeasureSpaceDef	1	yes	yes				unwitnessed
+MeasureTheory.MeasureSpace.mk	MeasureTheory.MeasureSpace	Mathlib.MeasureTheory.Measure.MeasureSpaceDef	1	yes	yes	tests/GapUnblockJB1031/article.tex	0		verified
 MetricSpace.mk	MetricSpace	Mathlib.Topology.MetricSpace.Defs	1	yes	yes				unwitnessed
 Module.Oriented.mk	Module.Oriented	Mathlib.LinearAlgebra.Orientation	1	yes	yes	tests/GapUnblockJB3/article.tex	4		verified
 MonoidWithZero.mk	MonoidWithZero	Mathlib.Algebra.GroupWithZero.Defs	1	yes	yes	tests/GapImagesOfMonoidAbsorption/article.tex	0		verified
@@ -1953,7 +1953,7 @@ ValuativeRel.mk	ValuativeRel	Mathlib.RingTheory.Valuation.ValuativeRel.Basic	1	y
 Valued.mk	Valued	Mathlib.Topology.Algebra.Valued.ValuationTopology	1	yes	yes	tests/GapUnblockJB2170/article.tex	0		verified
 WeakEMetricSpace.mk	WeakEMetricSpace	Mathlib.Topology.EMetricSpace.Defs	1	yes	yes	tests/GapUnblockJB2055/article.tex	0		verified
 WeakPseudoEMetricSpace.mk	WeakPseudoEMetricSpace	Mathlib.Topology.EMetricSpace.Defs	1	yes	yes	tests/GapUnblockJB2054/article.tex	0		verified
-WithIdeal.mk	WithIdeal	Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology	1	yes	yes				unwitnessed
+WithIdeal.mk	WithIdeal	Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology	1	yes	yes	tests/GapUnblockJB740/article.tex	0		verified
 WittVector.Isocrystal.mk	WittVector.Isocrystal	Mathlib.RingTheory.WittVector.Isocrystal	1	yes	yes	tests/GapImagesOfWittIsocrystalAssembly/article.tex	0		verified
 ZFSet.Definable.mk	ZFSet.Definable	Mathlib.SetTheory.ZFC.Basic	1	yes	yes	tests/GapUnblockJB2222/article.tex	0		verified
 ZPow.mk	ZPow	Mathlib.Algebra.Group.DivInvMonoid	1	yes	yes	tests/GapImagesOfIntegralPowerAssembly/article.tex	0		verified

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapEndpointStructureRestrictions",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapEndpointStructureRestrictions.Proofs",
  "definitions": [],
  "claims":

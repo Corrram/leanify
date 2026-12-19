@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapShiftComparisonCancellation",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapShiftComparisonCancellation.Proofs",
  "definitions": [],
  "claims":

@@ -393,7 +393,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapPartBijJC1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPartBijJC1.Proofs",
  "definitions": [],
  "claims":

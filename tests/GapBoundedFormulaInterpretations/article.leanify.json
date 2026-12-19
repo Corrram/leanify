@@ -107,7 +107,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapBoundedFormulaInterpretations",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapBoundedFormulaInterpretations.Proofs",
  "definitions": [],
  "claims":

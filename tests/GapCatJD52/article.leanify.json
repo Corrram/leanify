@@ -406,7 +406,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapCatJD52",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapCatJD52.Proofs",
  "definitions": [],
  "claims":

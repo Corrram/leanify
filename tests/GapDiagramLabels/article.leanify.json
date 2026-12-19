@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDiagramLabels",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapDiagramLabels.Proofs",
  "definitions": [],
  "claims":

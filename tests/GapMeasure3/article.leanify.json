@@ -523,7 +523,7 @@
    "claims": [18]}],
  "notDefined": [],
  "namespace": "GapMeasure3",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapMeasure3.Proofs",
  "definitions": [],
  "claims":

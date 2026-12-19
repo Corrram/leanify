@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSurjectiveOrderMaps",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSurjectiveOrderMaps.Proofs",
  "definitions": [],
  "claims":

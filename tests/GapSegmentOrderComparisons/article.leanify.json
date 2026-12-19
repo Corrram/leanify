@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapSegmentOrderComparisons",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSegmentOrderComparisons.Proofs",
  "definitions": [],
  "claims":

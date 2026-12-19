@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapBiproductPresentations",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapBiproductPresentations.Proofs",
  "definitions": [],
  "claims":

@@ -68,7 +68,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapManifoldChartsData",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapManifoldChartsData.Proofs",
  "definitions": [],
  "claims":

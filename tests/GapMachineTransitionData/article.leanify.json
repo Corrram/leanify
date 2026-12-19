@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMachineTransitionData",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapMachineTransitionData.Proofs",
  "definitions": [],
  "claims":

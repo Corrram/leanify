@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapProductSetRepresentations",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapProductSetRepresentations.Proofs",
  "definitions": [],
  "claims":

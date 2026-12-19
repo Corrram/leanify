@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapImagesOfCliffordEvenAssembly",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapImagesOfCliffordEvenAssembly.Proofs",
  "definitions": [],
  "claims":

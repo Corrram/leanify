@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapOrdinalNotationValues",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapOrdinalNotationValues.Proofs",
  "definitions": [],
  "claims":

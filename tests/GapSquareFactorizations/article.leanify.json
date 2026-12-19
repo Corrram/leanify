@@ -42,7 +42,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSquareFactorizations",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSquareFactorizations.Proofs",
  "definitions": [],
  "claims":

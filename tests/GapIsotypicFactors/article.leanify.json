@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapIsotypicFactors",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapIsotypicFactors.Proofs",
  "definitions": [],
  "claims":

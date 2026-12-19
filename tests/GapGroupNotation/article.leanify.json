@@ -159,7 +159,7 @@
    "claims": [5]}],
  "notDefined": [],
  "namespace": "GapGroupNotation",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapGroupNotation.Proofs",
  "definitions": [],
  "claims":

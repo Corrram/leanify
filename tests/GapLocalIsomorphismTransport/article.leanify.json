@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapLocalIsomorphismTransport",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapLocalIsomorphismTransport.Proofs",
  "definitions": [],
  "claims":

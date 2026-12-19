@@ -159,7 +159,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapFiniteModuleIsomorphisms",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapFiniteModuleIsomorphisms.Proofs",
  "definitions": [],
  "claims":

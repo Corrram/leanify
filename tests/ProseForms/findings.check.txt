@@ -1,0 +1,11 @@
+tests/ProseForms/findings.tex:8:1: warning: Lemma "Let $(a_n)_{i\ge1}$ be a sequenc…" is not checked: Leanify cannot read any of its 2 sentences; no form reads its beginning "Let $…$ be a sequence …" (docs/writing.md lists the forms that are read)
+tests/ProseForms/findings.tex:9:1: warning: a is not defined: sentence not checked; the same at line 13
+tests/ProseForms/findings.tex:12:1: warning: Lemma "Let $(a_n)_{n=1}^{5}$ be a seque…" is not checked: Leanify cannot read any of its 2 sentences; no form reads its beginning "Let $…$ be a sequence …" (docs/writing.md lists the forms that are read)
+tests/ProseForms/findings.tex:17:1: warning: question left unchecked. State the conclusion as a claim to check it
+tests/ProseForms/findings.tex:21:1: warning: instruction left unchecked. State the conclusion as a claim to check it
+tests/ProseForms/findings.tex:31:1: warning: two conventions give this notation different meanings. Use different symbols or remove one convention: sentence not checked
+tests/ProseForms/findings.tex:35:1: warning: two conventions give this notation different meanings. Use different symbols or remove one convention: sentence not checked
+tests/ProseForms/findings.tex: 0 definitions, 0 claims
+  results: 4 compiled, 4 failed, 4 prose (of 12)
+  text: 4 compiled, 0 failed, 0 prose (of 4)
+  all: 8 compiled, 4 failed, 4 prose (of 16)

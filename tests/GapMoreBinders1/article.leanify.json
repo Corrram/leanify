@@ -692,7 +692,7 @@
    "claims": [13]}],
  "notDefined": [],
  "namespace": "GapMoreBinders1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapMoreBinders1.Proofs",
  "definitions": [],
  "claims":

@@ -328,7 +328,7 @@
    "claims": [8]}],
  "notDefined": [],
  "namespace": "GapNucleusJC1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapNucleusJC1.Proofs",
  "definitions": [],
  "claims":

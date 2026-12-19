@@ -56,7 +56,7 @@ def nounP (sing plural : Phrase) : Noun :=
   { sing, plural, ty := Ty.rfun, pred := polyPred,
     doc := "a real function given by a polynomial with real coefficients (Mathlib `Polynomial.eval`)" }
 
-def vocab : Vocab where
+private def baseVocab : Vocab where
   consts := [Ty.rfun ⟶ .prop, Ty.rfun ⟶ .real, Ty.rfun ⟶ .real, .real ⟶ Ty.rfun ⟶ .real, Ty.rfun ⟶ .real,
     Ty.rfun ⟶ .prop, Ty.rfun ⟶ .prop, Ty.rfun ⟶ .prop, Ty.rfun ⟶ .prop, Ty.rfun ⟶ .prop,
     .real ⟶ Ty.rfun ⟶ .real]
@@ -144,5 +144,16 @@ def vocab : Vocab where
   symbols := [
     { sym := w!"\\deg", ty := Ty.rfun ⟶ .real, const := some degree, doms := [some nonzeroPoly],
       doc := "the degree of a nonzero polynomial (Mathlib `Polynomial.natDegree`)" }]
+
+/-- A real zero of a polynomial is a real root, including in counts. -/
+def vocab : Vocab :=
+  let zeros := baseVocab.mods.filterMap fun m =>
+    match m.phrase.reverse with
+    | .w r :: .w adj :: rest =>
+      if adj == w!"real" && (r == w!"root" || r == w!"roots") then
+        some { m with phrase := rest.reverse ++ [.w adj, .w (if r == w!"root" then w!"zero" else w!"zeros")] }
+      else none
+    | _ => none
+  { baseVocab with mods := baseVocab.mods ++ zeros }
 
 end Leanify.Polynomials

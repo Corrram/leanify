@@ -7,7 +7,7 @@ theorem proof0 : obligation0 := ⟨True.intro, by
   unfold claim0
   rintro ⟨L,k,s,n⟩
   let _ := s
-  simpa using (Sentence.realize_cardGe (L := L) (M := Fin k) n)⟩
+  simp [Sentence.realize_cardGe]⟩
 
 theorem proof1 : obligation1 := ⟨True.intro, by
   unfold claim1

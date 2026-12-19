@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapPartialComputations",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPartialComputations.Proofs",
  "definitions": [],
  "claims":

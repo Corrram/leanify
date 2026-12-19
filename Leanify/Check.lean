@@ -13,7 +13,7 @@ namespace Leanify
 
 /-- The version of Leanify (of the Lean package and of `leanify.sty`). A reading is
 the reading of a version: reports and the PDF name it. -/
-def version : String := "0.15.0"
+def version : String := "0.15.1"
 
 /-- The text of a file. An article that is not UTF-8 (an older source in Latin-1) is read
 byte by byte, so that its formulas, which are ASCII, are read all the same. -/
@@ -842,6 +842,18 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
   let stated (ctx : Context) : Bool := match ctx.kind with
     | .result n => !wDiscussion.contains n | _ => false
   let isProse (s : Nat) : Bool := O[s]?.getD .prose == .prose
+  -- Keep these sentences unread for certification. Only the diagnostic changes.
+  let promptKind (s : Nat) : Option String := do
+    guard (isProse s)
+    let ⟨.word w, _, _⟩ :: rest := toks[s]?.getD [] | none
+    let first := Grammar.lower w
+    if first == w!"determine" then
+      let ⟨.word next, _, _⟩ :: _ := rest | none
+      guard (Grammar.lower next == w!"whether")
+      return "instruction"
+    guard ([w!"is", w!"are", w!"does", w!"do", w!"can", w!"must"].contains first)
+    guard ((String.ofList texts[s]!).trimAscii.endsWith "?")
+    return "question"
   -- a sentence of the notions block that defines nothing is commentary, as a sentence of
   -- the running text is, unless it begins as a context does (`Let …`, `Suppose …`): one
   -- that is not read would be missing from the definitions after it
@@ -924,8 +936,10 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
       if stated ctx && !commentary s then
         let env := (List.range d.sentences.length).filter fun t => (S[t]!).1.env == ctx.env && !(S[t]!).1.standing &&
           !commentary t
-        let unread := env.filter isProse
-        if unread.head? == some s then
+        let unread := env.filter fun t => isProse t && (promptKind t).isNone
+        if let some k := promptKind s then
+          out := out ++ [s!"{rel}:{l}:{c}: warning: {k} left unchecked. State the conclusion as a claim to check it{more}"]
+        else if unread.head? == some s then
           let first := env.headD s
           -- a result without a label is named by the beginning of its statement
           let name := capitalize (kindString ctx.kind) ++
@@ -937,6 +951,8 @@ def diagnostics (V : Vocab) (rel : String) (lines : List (List Nat)) (d : Doc)
             | some (.compiled _ _) => true | _ => false
           let what := if !read.isEmpty then
               s!"is only partly checked: Leanify cannot read {unread.length} of its {env.length} sentences ({linesText (unread.map lineOf)})"
+            else if env.any (fun t => (promptKind t).isSome) then
+              s!"is not checked: Leanify cannot read {unread.length} of its {env.length} sentences ({linesText (unread.map lineOf)})"
             else if env.length == 1 then "is not checked: Leanify cannot read its statement"
             else s!"is not checked: Leanify cannot read any of its {env.length} sentences"
           -- the noun phrases of the unread sentences that are not read as nouns: one that

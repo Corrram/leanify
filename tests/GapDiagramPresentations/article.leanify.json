@@ -94,7 +94,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapDiagramPresentations",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapDiagramPresentations.Proofs",
  "definitions": [],
  "claims":

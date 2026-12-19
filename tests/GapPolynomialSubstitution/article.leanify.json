@@ -133,7 +133,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapPolynomialSubstitution",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapPolynomialSubstitution.Proofs",
  "definitions": [],
  "claims":

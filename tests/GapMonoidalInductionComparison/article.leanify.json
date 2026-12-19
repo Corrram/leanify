@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapMonoidalInductionComparison",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapMonoidalInductionComparison.Proofs",
  "definitions": [],
  "claims":

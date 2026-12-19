@@ -36,13 +36,12 @@ includes constructors even though the original inventory omits them. The
 claim number for each example, and explains each skipped article in
 `.mathlib-gap/evidence/articles.tsv`.
 
-[Pending certificates](pending-certificates.tsv) records 5,680 articles from the
-earlier coverage expansion that had readings and proof sources but no completed
-certificate report at this checkpoint. Each row gives the directory under
-`tests/`, source pin and number of claims. These articles supply no statement
-evidence in this snapshot. To check a row, build its library with
-`lake build ARTICLE`, inspect the generated report, and remove the row only
-when every claim is verified. Refresh statement evidence with the commands above.
+[Pending certificates](pending-certificates.tsv) is empty. The 5,680 articles
+previously listed there now have certificates for all 10,309 claims. Lean
+checked companion proofs for those claims. The statement evidence reader
+checked the compiled source pins and the types of the verified theorems.
+The [batch instructions](../scripts/mathlib_evidence/README.md) describe
+how to repeat the checks. The header stays in place for future pending rows.
 
 * `constructors.tsv` lists all data constructors, even those with verified examples.
 * `constructor-reviews.tsv` records why an implementation detail needs no separate

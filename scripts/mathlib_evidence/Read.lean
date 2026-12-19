@@ -22,13 +22,15 @@ private def emitDef (tag : String) (d : ConstantInfo) : IO Unit := do
 
 private def article (id ns pin ks defs base : String) : IO Unit := do
   let ns := ns.toName
-  let compiled ← readData (base ++ "/Compiled.olean")
+  -- A batch is one module containing all four stages, with separate namespaces.
+  let packed := base.endsWith ".olean"
+  let compiled ← readData (if packed then base else base ++ "/Compiled.olean")
   let .defnInfo h ← findDecl compiled (ns ++ `sourceHash)
     | throw <| IO.userError "missing compiled hash"
   unless h.value == mkStrLit pin do throw <| IO.userError "stale compiled source hash"
-  let cert ← readData (base ++ "/Certified.olean")
+  let cert ← if packed then pure compiled else readData (base ++ "/Certified.olean")
   let _ ← findDecl cert (ns ++ `certificate)
-  let a ← readData (base ++ "/Article.olean")
+  let a ← if packed then pure compiled else readData (base ++ "/Article.olean")
   for k in ks.splitOn "," do
     let cn := ns ++ Name.mkSimple ("claim" ++ k)
     let mn := ns ++ Name.mkSimple ("meaningful" ++ k)

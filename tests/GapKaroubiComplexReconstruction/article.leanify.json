@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapKaroubiComplexReconstruction",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapKaroubiComplexReconstruction.Proofs",
  "definitions": [],
  "claims":

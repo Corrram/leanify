@@ -263,7 +263,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapArithmeticData",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapArithmeticData.Proofs",
  "definitions": [],
  "claims":

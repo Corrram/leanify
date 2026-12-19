@@ -159,7 +159,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapLinearizedPoint",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapLinearizedPoint.Proofs",
  "definitions": [],
  "claims":

@@ -211,7 +211,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapSumComponents",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSumComponents.Proofs",
  "definitions": [],
  "claims":

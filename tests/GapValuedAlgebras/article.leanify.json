@@ -640,7 +640,7 @@
    "claims": [11]}],
  "notDefined": [],
  "namespace": "GapValuedAlgebras",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapValuedAlgebras.Proofs",
  "definitions": [],
  "claims":

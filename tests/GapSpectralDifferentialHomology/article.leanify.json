@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSpectralDifferentialHomology",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSpectralDifferentialHomology.Proofs",
  "definitions": [],
  "claims":

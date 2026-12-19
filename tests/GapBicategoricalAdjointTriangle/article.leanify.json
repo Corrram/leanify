@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapBicategoricalAdjointTriangle",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapBicategoricalAdjointTriangle.Proofs",
  "definitions": [],
  "claims":

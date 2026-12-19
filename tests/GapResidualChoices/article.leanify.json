@@ -367,7 +367,7 @@
    "claims": [9]}],
  "notDefined": [],
  "namespace": "GapResidualChoices",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapResidualChoices.Proofs",
  "definitions": [],
  "claims":

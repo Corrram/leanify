@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapCategorySquareComponent",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapCategorySquareComponent.Proofs",
  "definitions": [],
  "claims":

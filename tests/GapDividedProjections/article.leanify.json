@@ -315,7 +315,7 @@
    "claims": [6]}],
  "notDefined": [],
  "namespace": "GapDividedProjections",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapDividedProjections.Proofs",
  "definitions": [],
  "claims":

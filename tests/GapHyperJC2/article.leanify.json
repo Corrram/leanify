@@ -198,7 +198,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapHyperJC2",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapHyperJC2.Proofs",
  "definitions": [],
  "claims":

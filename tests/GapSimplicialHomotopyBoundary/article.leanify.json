@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSimplicialHomotopyBoundary",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSimplicialHomotopyBoundary.Proofs",
  "definitions": [],
  "claims":

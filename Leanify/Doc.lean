@@ -227,6 +227,9 @@ def renameBound : List Tok → List Tok → List TItem → Option (List TItem)
 /-- Marks a notation that was not applied, before the variable it would capture. -/
 def captureMark : Tok := .cmd w!"@captured"
 
+/-- Two visible conventions match the same notation but give different readings. -/
+def conflictMark : Tok := .cmd w!"@notationConflict"
+
 /-- Replace every match of a template in the formulas of a token list. -/
 def rewrite (tpl : Template) : Nat → List PTok → List PTok
   | 0, ts => ts
@@ -342,7 +345,13 @@ def definedLetter : List PTok → Option Nat
 /-- All templates, in order, three times (a notation may use an earlier one). -/
 def rewriteAll (tpls : List Template) (ts : List PTok) : List PTok :=
   if tpls.isEmpty then ts else
-  let pass (ts : List PTok) := tpls.foldl (fun acc tpl => rewrite tpl (acc.length + 1) acc) ts
+  -- Check only the templates in scope. Mark a conflict where the notation is
+  -- used, including inside the expansion of another notation.
+  let rules := tpls.map fun t =>
+    if tpls.any (fun u => u.pat == t.pat && (u.repl != t.repl || u.binds != t.binds)) then
+      { t with repl := [.fixed conflictMark], binds := [] }
+    else t
+  let pass (ts : List PTok) := rules.foldl (fun acc tpl => rewrite tpl (acc.length + 1) acc) ts
   pass (pass (pass ts))
 
 /-- The formulas of a sentence, in order (the tokens between `$…$`). -/
@@ -2430,34 +2439,37 @@ def seqRanges : Nat → List PTok → List PTok
   | 0, ts => ts
   | _ + 1, [] => []
   | f + 1, t :: ts =>
-    -- (skip a group `{…}` or a single token)
-    let skipGroup (r : List PTok) : List PTok := match r with
-      | ⟨.lbrace, _, _⟩ :: r' =>
-        let rec go : Nat → Nat → List PTok → List PTok
-          | 0, _, r => r
-          | _ + 1, _, [] => []
-          | g + 1, d, ⟨.lbrace, _, _⟩ :: r => go g (d + 1) r
-          | g + 1, d, ⟨.rbrace, _, _⟩ :: r => if d == 0 then r else go g (d - 1) r
-          | g + 1, d, _ :: r => go g d r
-        go (r'.length + 1) 0 r'
-      | _ :: r' => r'
-      | [] => []
+    -- Only a range for this very index may disappear. In particular a finite
+    -- upper bound must survive, even when the lower endpoint looks familiar.
+    let rangeEnd (i : PTok) (r : List PTok) : Option (List PTok) := do
+      let .mvar n := i.tok | none
+      let ⟨.lbrace, _, _⟩ :: ⟨.mvar k, _, _⟩ :: tail := r | none
+      if n != k then none else
+      let rest ← match tail with
+        | ⟨.cmd op, _, _⟩ :: ⟨.mnum c, _, _⟩ :: ⟨.rbrace, _, _⟩ :: xs =>
+          if [w!"ge", w!"geq"].contains op && c ≤ 1 then some xs else none
+        | ⟨.cmd op, _, _⟩ :: ⟨.cmd bb, _, _⟩ :: ⟨.lbrace, _, _⟩ :: ⟨.mvar 78, _, _⟩ ::
+          ⟨.rbrace, _, _⟩ :: ⟨.rbrace, _, _⟩ :: xs =>
+          if op == w!"in" && bb == w!"mathbb" then some xs else none
+        | ⟨.msym 61, _, _⟩ :: ⟨.mnum c, _, _⟩ :: ⟨.rbrace, _, _⟩ :: ⟨.msym 94, _, _⟩ :: xs =>
+          match xs with
+          | ⟨.lbrace, _, _⟩ :: ⟨.cmd inf, _, _⟩ :: ⟨.rbrace, _, _⟩ :: ys
+          | ⟨.cmd inf, _, _⟩ :: ys => if c ≤ 1 && inf == w!"infty" then some ys else none
+          | _ => none
+        | _ => none
+      match rest with
+      | ⟨.msym 94, _, _⟩ :: _ | ⟨.msym 95, _, _⟩ :: _ => none
+      | _ => some rest
     match t.tok, ts with
     | .msym 40, ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: ⟨.msym 95, _, _⟩ :: rest =>
-      if !(match i.tok with | .mvar _ => true | _ => false) then t :: seqRanges f ts else
-      let rest := skipGroup rest
-      let rest := match rest with
-        | ⟨.msym 94, _, _⟩ :: r => skipGroup r
-        | r => r
-      t :: ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: seqRanges f rest
+      match rangeEnd i rest with
+      | none => t :: seqRanges f ts
+      | some rest => t :: ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: seqRanges f rest
     -- (`\{q_k\}_{k\in\mathbb{N}}`: the same sequence in braces, `(q_k)`)
     | .csym 123, ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.csym 125, pc, mc⟩ :: ⟨.msym 95, _, _⟩ :: rest =>
-      if !(match i.tok with | .mvar _ => true | _ => false) then t :: seqRanges f ts else
-      let rest := skipGroup rest
-      let rest := match rest with
-        | ⟨.msym 94, _, _⟩ :: r => skipGroup r
-        | r => r
-      ⟨.msym 40, t.pos, t.math⟩ :: ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: seqRanges f rest
+      match rangeEnd i rest with
+      | none => t :: seqRanges f ts
+      | some rest => ⟨.msym 40, t.pos, t.math⟩ :: ⟨.mvar a, pa, ma⟩ :: ⟨.msym 95, p9, m9⟩ :: i :: ⟨.msym 41, pc, mc⟩ :: seqRanges f rest
     | _, _ => t :: seqRanges f ts
 
 /-- Replace the words of the article's conventions in the text of a sentence (not
@@ -2553,9 +2565,7 @@ def seqVarName (ts : List MTok) : Option Codes := do
   let .sym 40 :: rest := ts | none
   let inner := rest.takeWhile (· != .sym 41)
   let after := rest.drop (inner.length + 1)
-  match after.head? with
-  | none | some (.sym 95) | some (.sym 94) => pure ()
-  | _ => none
+  guard (rest.length > inner.length && after.isEmpty)
   match Math.parseFormula inner with
   | some (.sub (.id a) (.id _)) => some a
   | _ => none
@@ -12514,7 +12524,10 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
     | .ifCond φ =>
       -- (a variable bound by the result or the sentence hides a definition of the article
       -- with its name)
-      let fr := ((dropBoundIndices st0 φ (freeIds 64 [] φ)).filter fun n => (known.contains n || !(st0.globs.zipIdx.any fun (g, i) => g.key == n && !g.family && Elab.visibleIn st0 i)) && !constName n && !st0.vocab.symbols.any (·.sym == n) && !st0.vocab.methods.any (·.op == .fn n)).eraseDups
+      let ids := dropBoundIndices st0 φ (freeIds 64 [] φ)
+      let definedHere := fun n => st0.globs.zipIdx.any fun (g, i) =>
+        g.key == n && !g.family && Elab.visibleIn st0 i
+      let fr := (ids.filter fun n => (known.contains n || !definedHere n) && !constName n && !st0.vocab.symbols.any (·.sym == n) && !st0.vocab.methods.any (·.op == .fn n)).eraseDups
       let fr := seqFree st0 [] φ fr
       -- (the sequences and families of the scope whose terms the condition is about, `If
       -- $a_n\to0$, …`: the condition names no other letter)
@@ -12524,7 +12537,8 @@ def claimSentenceCore (c : SentCtx) (topic : Topic) (binds : List Bind) (cls : L
         let base := n.takeWhile (· != 95)
         if base.length + 1 < n.length && known.contains base && !known.contains n &&
             (n.drop (base.length + 1)).all (fun c => 48 ≤ c && c ≤ 57) then base else n
-      !fr.isEmpty && fr.all known.contains
+      -- A condition can refer only to a visible definition, e.g. after Set r := x².
+      (!fr.isEmpty || ids.any definedHere) && fr.all known.contains
     | _ => false
   let knownAt (k : Nat) : List Codes := known ++ bindNames st0 known (binds.take k)
   let hyps := binds.zipIdx.filterMap fun (b, k) => if isHyp (knownAt k) b then some b else none
@@ -15208,7 +15222,8 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let s := { s with toks := Notation.onEvent (s.toks.length + 1) s.toks }
   -- a notation that binds a variable of its argument is not applied: a finding
   let capturedVar := Notation.captured s.toks
-  let s := if capturedVar.isSome then { s with toks := toks0 } else s
+  let conflict := !templates.isEmpty && s.toks.any (·.tok == Notation.conflictMark)
+  let s := if capturedVar.isSome || conflict then { s with toks := toks0 } else s
   -- other wordings of the forms that are read, then the words of the article's conventions
   let stdToks := Notation.rewriteWords Notation.standardWords (s.toks.length + 1) none s.toks
   let stdToks := Notation.familyVars stdToks
@@ -15253,7 +15268,10 @@ def compileOneWith (useFixed : Bool) (envs : List (Codes × Nat)) (c : CState) (
   let undefinedAlt : Option Grammar.Sent := match s.ctx.kind with
     | .text => Grammar.undefinedOf s
     | _ => none
-  if let some v := capturedVar then
+  if conflict then
+    let msg := w!"two conventions give this notation different meanings. Use different symbols or remove one convention"
+    { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }
+  else if let some v := capturedVar then
     let name : Codes := match v with | .mvar ch => [ch] | .cmd nm => 92 :: nm | _ => []
     let msg : Codes := w!"a notation of the article binds $" ++ name ++ w!"$, and the formula it is written with here uses $" ++ name ++ w!"$ as well: the notation would capture it. Rename one of the two"
     { c with st := st0u, idx := c.idx + 1, outcomesRev := .failed ⟨E.finding, msg⟩ :: c.outcomesRev, proofs := incomplete ps }

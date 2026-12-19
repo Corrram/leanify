@@ -229,7 +229,9 @@ def flush (s : St) : St :=
 def labelOf : List PTok → Codes × List PTok
   | t :: ts =>
     match t.tok with
-    | .ref .label l => (l, ts)
+    | .ref .label l => (l, ts.dropWhile fun p => match p.tok with
+      | .ref .label _ => true
+      | _ => false)
     | _ => ([], t :: ts)
   | [] => ([], [])
 

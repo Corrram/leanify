@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapCategoricalAlgebraEquivalences",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapCategoricalAlgebraEquivalences.Proofs",
  "definitions": [],
  "claims":

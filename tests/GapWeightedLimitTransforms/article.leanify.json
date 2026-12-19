@@ -29,7 +29,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapWeightedLimitTransforms",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapWeightedLimitTransforms.Proofs",
  "definitions": [],
  "claims":

@@ -562,7 +562,7 @@
    "claims": [16]}],
  "notDefined": [],
  "namespace": "GapChainJC1",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapChainJC1.Proofs",
  "definitions": [],
  "claims":

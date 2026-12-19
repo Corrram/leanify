@@ -55,7 +55,7 @@
    "claims": [1]}],
  "notDefined": [],
  "namespace": "GapMatroidGroundSums",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapMatroidGroundSums.Proofs",
  "definitions": [],
  "claims":

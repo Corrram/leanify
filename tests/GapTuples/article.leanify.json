@@ -172,7 +172,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapTuples",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapTuples.Proofs",
  "definitions": [],
  "claims":

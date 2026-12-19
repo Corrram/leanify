@@ -81,7 +81,7 @@
    "claims": [0]}],
  "notDefined": [],
  "namespace": "GapSiteModuleSheaves",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapSiteModuleSheaves.Proofs",
  "definitions": [],
  "claims":

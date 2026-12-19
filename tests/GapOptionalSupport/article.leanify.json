@@ -133,7 +133,7 @@
    "claims": [4]}],
  "notDefined": [],
  "namespace": "GapOptionalSupport",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapOptionalSupport.Proofs",
  "definitions": [],
  "claims":

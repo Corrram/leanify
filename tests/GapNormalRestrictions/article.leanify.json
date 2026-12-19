@@ -211,7 +211,7 @@
    "claims": [3]}],
  "notDefined": [],
  "namespace": "GapNormalRestrictions",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapNormalRestrictions.Proofs",
  "definitions": [],
  "claims":

@@ -81,7 +81,7 @@
    "claims": [2]}],
  "notDefined": [],
  "namespace": "GapAlgebraicImageRanges",
- "leanify": "0.15.0",
+ "leanify": "0.15.1",
  "justifications": "GapAlgebraicImageRanges.Proofs",
  "definitions": [],
  "claims":
