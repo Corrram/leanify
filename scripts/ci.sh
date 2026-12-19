@@ -325,7 +325,7 @@ quick() {
 
 checks() {
   group "The kernel checks the constructor index"
-  lake env lean -DwarningAsError=true tests/PairIndex.lean
+  LEAN_PATH=.lake/build/lib/lean lean -DwarningAsError=true tests/PairIndex.lean
   endgroup
 
   group "The articles are read as their expected outputs say"

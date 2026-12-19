@@ -2,8 +2,9 @@
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
-from scripts.check_certificates import compare, fixture, generate
+from scripts.check_certificates import build_proofs, compare, fixture, generate
 from scripts.ci_scope import classify, selected
 
 
@@ -41,6 +42,24 @@ class CertificateTests(unittest.TestCase):
             (out / dirs[0].name / "article.leanify.json").write_bytes(b"{}")
             with self.assertRaises(ValueError):
                 compare(dirs, out)
+
+    def test_failed_build_restores_preliminary_reports(self):
+        with tempfile.TemporaryDirectory() as temp:
+            d = Path(temp)
+            files = [d / f"article.leanify.{ext}" for ext in ("json", "md", "tex")]
+            for path in files:
+                path.write_bytes(b"saved")
+
+            def fail(*args, **kwargs):
+                for path in files:
+                    path.write_bytes(b"partial")
+                raise RuntimeError("proof failed")
+
+            with patch("scripts.check_certificates.subprocess.run", side_effect=fail):
+                with self.assertRaises(RuntimeError):
+                    build_proofs([d])
+            for path in files:
+                self.assertEqual(path.read_bytes(), b"saved")
 
     def test_other_modules_are_rejected(self):
         with self.assertRaises(ValueError):
