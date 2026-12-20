@@ -198,10 +198,12 @@ participle with two objects (`mapping $A$ into $B$`) is not either; mark such ro
 
 Several workers (people or agents) can add rows at the same time. Each has
 
-- The vocabulary is split to keep each compiled module below the Windows file
-  size limit. In `Leanify/Library`, `TypesTableFirst.lean` contains the classes
-  and the beginning of the constants, and `TypesTable.lean` continues the
-  constants. `TypesNouns.lean`, `TypesModifiers.lean` and `TypesNotions.lean`
+- The vocabulary is split to limit compiler memory and keep each compiled
+  module below the Windows file size limit. In `Leanify/Library`,
+  `TypesTableFirst.lean` contains the earlier segments and the classes of
+  `SegA`. Its constant tables continue in `TypesTableEarly.lean` (1–109),
+  `TypesTableMiddle.lean` (110–209) and `TypesTable.lean` (210 onward).
+  `TypesNouns.lean`, `TypesModifiers.lean` and `TypesNotions.lean`
   supply the three lists. `Types.lean` assembles them in order. The numeric
   indices continue across module boundaries. Later batches append entries to
   the lists in `Types.lean`. Check the assembled lists when looking for an

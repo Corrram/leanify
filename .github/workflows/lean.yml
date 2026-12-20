@@ -43,24 +43,10 @@ concurrency:
 # repository (the libraries of lakefile.toml, every check.txt, every compiled article).
 # A new test or a changed option needs no change of this file.
 jobs:
-  # Pull requests include every directly edited ledger fixture in the build
-  # and audit samples, subject to the audit memory budget. When only ledger
-  # fixtures change, the jobs skip unrelated ledger fixtures.
-  # On main and on demand no pull request filter or sample is applied.
-  # The build of the certificates is kept between runs (`.lake/build`, the cache below): Lake
-  # rebuilds only what a change touches, so a change that leaves the compiler alone builds
-  # only its own articles again. A change of the compiler rebuilds every article. A pull
-  # request then builds a sample of the articles of the Mathlib ledger (`tests/Gap*`, every
-  # tenth, `BUILD_SAMPLE`) and every other article; `main` and a run on demand build them all.
-  # The articles are built in two parts side by side (`BUILD_SHARD`), each with its own cache.
-  build:
-    # (not at night: the nightly run is the audit of every article alone)
-    if: github.event_name != 'schedule'
+  # Compile the large vocabulary once before starting the twelve consumers.
+  # Only project outputs are shared. Each job gets its own Mathlib client.
+  checker:
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        part: [1, 2]
     steps:
       - uses: actions/checkout@v7.0.1
         with:
@@ -72,6 +58,40 @@ jobs:
           test: 'false'
           use-mathlib-cache: 'false'
           use-github-cache: 'false'
+      - name: Reuse the last compiler build and publish this revision
+        uses: actions/cache@v4
+        with:
+          path: .lake/build
+          key: &checker_key leanify-native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
+          restore-keys: |
+            leanify-native-v1-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - name: Build the vocabulary, then the native checker
+        run: bash scripts/ci.sh prepare
+
+  # Pull requests include every directly edited ledger fixture in the build
+  # and audit samples, subject to the audit memory budget. When only ledger
+  # fixtures change, the jobs skip unrelated ledger fixtures.
+  # On main and on demand no pull request filter or sample is applied.
+  # The build of the certificates is kept between runs (`.lake/build`, the cache below): Lake
+  # rebuilds only what a change touches, so a change that leaves the compiler alone builds
+  # only its own articles again. A change of the compiler rebuilds every article. A pull
+  # request then builds a sample of the articles of the Mathlib ledger (`tests/Gap*`, every
+  # tenth, `BUILD_SAMPLE`) and every other article; `main` and a run on demand build them all.
+  # The articles are built in two parts side by side (`BUILD_SHARD`), each with its own cache.
+  build:
+    needs: checker
+    # (not at night: the nightly run is the audit of every article alone)
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2]
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 2
+      - *lean_setup
       - &mathlib_cache
         name: Fetch Mathlib artifacts
         run: python3 scripts/mathlib_cache.py
@@ -92,6 +112,18 @@ jobs:
           restore-keys: |
             leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-part${{ matrix.part }}-
             leanify-build-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      # Overlay the current compiler after restoring the older certificates.
+      - &restore_checker
+        name: Restore shared checker
+        id: checker_cache
+        uses: actions/cache/restore@v4
+        with:
+          path: .lake/build
+          key: *checker_key
+      - &ensure_checker
+        name: Prepare locally if the shared cache is unavailable
+        if: steps.checker_cache.outputs.cache-hit != 'true'
+        run: bash scripts/ci.sh prepare
       - name: Build the checker and certify the articles (part ${{ matrix.part }} of 2)
         env:
           BUILD_SAMPLE: ${{ github.event_name == 'pull_request' && '10' || '' }}
@@ -107,10 +139,9 @@ jobs:
         run: bash scripts/ci.sh proofs
       - name: Reports and dependency pins are up to date
         run: bash scripts/ci.sh clean
-  # The readings need the checker alone, not the certificates: they run beside the build, and
-  # the read and audit jobs share a cache saved after their builds. Do not
-  # restore the native Mathlib cache executable from another runner.
+  # The readings run beside the certificate build using the same checker.
   read:
+    needs: checker
     if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     steps:
@@ -118,15 +149,8 @@ jobs:
         with:
           fetch-depth: 2
       - *lean_setup
-      - &checker_cache
-        uses: actions/cache@v4
-        with:
-          path: |
-            .lake
-            !.lake/packages/mathlib/.lake/build/bin/cache
-          key: leanify-checker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-${{ github.sha }}
-          restore-keys: |
-            leanify-checker-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('lean-toolchain', 'lake-manifest.json') }}-
+      - *restore_checker
+      - *ensure_checker
       - *mathlib_cache
       - uses: actions/setup-python@v6
         with:
@@ -169,6 +193,7 @@ jobs:
   # that the job keeps what passed; the next run audits the rest. The time and memory of every
   # audit are kept as the artifact `audit-costs-K`, for `tests/audit-costs.txt`.
   audit:
+    needs: checker
     runs-on: ${{ vars.AUDIT_RUNNER || 'ubuntu-latest' }}
     timeout-minutes: 345
     strategy:
@@ -180,7 +205,8 @@ jobs:
         with:
           fetch-depth: 2
       - *lean_setup
-      - *checker_cache
+      - *restore_checker
+      - *ensure_checker
       - *mathlib_cache
       - name: Build the library and checker
         run: lake build Leanify leanify

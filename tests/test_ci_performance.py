@@ -1,11 +1,37 @@
 """Regression tests for the development commands and pull request selection."""
+import os
 from pathlib import Path
+import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 from scripts.check_certificates import build_proofs, compare, fixture, generate
 from scripts.ci_scope import classify, selected
+
+
+@unittest.skipUnless(sys.platform.startswith("linux"), "the workflow runs on Linux")
+class PreparationTests(unittest.TestCase):
+    def test_tables_finish_before_native_build_and_errors_stop_it(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            lake = Path(tmp, "lake")
+            calls = Path(tmp, "calls")
+            lake.write_text('#!/bin/sh\necho "$LEAN_NUM_THREADS $*" >> "$CALLS"\n'
+                            'if [ "$2" = Leanify.Library.Types ]; then exit "$TABLE_STATUS"; fi\n')
+            lake.chmod(0o755)
+            env = dict(os.environ, PATH=tmp + os.pathsep + os.environ["PATH"],
+                       RUNNER_TEMP=tmp, PYTHON=sys.executable, LEANIFY_PR_BASE="",
+                       LEAN_NUM_THREADS="8", CALLS=str(calls))
+            for status in (0, 17):
+                calls.write_text("")
+                result = subprocess.run(["bash", "scripts/ci.sh", "prepare"],
+                                        env=dict(env, TABLE_STATUS=str(status)), capture_output=True)
+                self.assertEqual(result.returncode, status, result.stderr)
+                expected = ["1 build Leanify.Library.Types"]
+                if not status:
+                    expected.append("2 build LeanifyNative:shared leanify glossary")
+                self.assertEqual(calls.read_text().splitlines(), expected)
 
 
 class SelectionTests(unittest.TestCase):

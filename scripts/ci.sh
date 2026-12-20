@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # The checks of the repository, as CI runs them: `bash scripts/ci.sh` (all of them), or one
-# part: `checker`, `build`, `quick`, `focus DIR...`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
+# part: `prepare`, `checker`, `build`, `quick`, `focus DIR...`, `models`, `checks`, `proofs`, `audit`, `reader`, `clean`. `bash scripts/ci.sh update`
 # rewrites the expected outputs (review the diff before committing it). `SHARD=K/N bash
 # scripts/ci.sh audit` audits one part of the articles (CI runs the parts in jobs side by
 # side); `audit-list` names them. `AUDIT_SAMPLE=N` audits the examples and every N-th test
@@ -280,6 +280,24 @@ build_shard() {
 # import no Mathlib are compiled to native code, which Lean loads to build an article):
 # `scripts/lake_libs.py` writes the lists, and a list that is not current fails here.
 checker_libs() { "$PYTHON" scripts/lake_libs.py || fail "the libraries of the checker in lakefile.toml are not current"; }
+
+# On a cold runner the large types tables can overlap with both C builds
+# of Elab. Finish the tables first, and limit native compilation separately.
+prepare() {
+  checker_libs
+  local -a measure=()
+  if [ -x /usr/bin/time ] && [ "$(uname -s)" = Linux ]; then
+    measure=(/usr/bin/time -v)
+    df -h .
+    free -h
+  fi
+  group "Build the types vocabulary in isolation"
+  LEAN_NUM_THREADS=1 "${measure[@]}" lake build Leanify.Library.Types
+  endgroup
+  group "Build the shared compiler and command line tools"
+  LEAN_NUM_THREADS=2 "${measure[@]}" lake build LeanifyNative:shared leanify glossary
+  endgroup
+}
 
 # The checker and the glossary alone (what `checks` needs).
 checker() {
@@ -600,6 +618,7 @@ models() {
 }
 
 case "${1:-all}" in
+  prepare) prepare;;
   build) build;;
   models) models;;
   checks) checks;;
@@ -619,5 +638,5 @@ case "${1:-all}" in
   checker) checker;;
   update) checker; UPDATE=1 checks;;
   all) build; checks; proofs; audit; reader; clean;;
-  *) echo "usage: bash scripts/ci.sh [checker|build|quick|focus DIR...|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
+  *) echo "usage: bash scripts/ci.sh [prepare|checker|build|quick|focus DIR...|models|checks|proofs|audit|reader|clean|update|all]" >&2; exit 2;;
 esac
