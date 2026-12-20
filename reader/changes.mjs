@@ -157,6 +157,7 @@ export function renderChanges({before, source, title, article, checks, notes, bi
 <title>Source changes · ${escape(title)}</title>
 ${styles.map(href => `<link rel="stylesheet" href="${escape(href)}">`).join('')}
 <style>
+html{scroll-behavior:auto;scroll-padding-top:12px}
 *{box-sizing:border-box}body{margin:0;background:#f5f6f8;color:#182b3c;font:16px/1.5 system-ui,sans-serif}
 main{max-width:1180px;margin:auto;padding:2rem 4%}a{color:#145c85;text-underline-offset:3px}
 main>header,nav{display:flex;align-items:center;justify-content:space-between;gap:1em;flex-wrap:wrap}

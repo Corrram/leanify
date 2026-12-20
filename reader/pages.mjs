@@ -110,7 +110,7 @@ export function projectOf(texPath) {
  * - `shortTitle`: the title on the two pages beside the reader (by default `title`).
  * - `strict`: refuse what the reader does not render, in place of showing it as source.
  */
-export function writeReaderPages({texPath, out, before, checks, notes, originalDate, meta, title, shortTitle, bibliography, config, figureURL, sourceURL, sourceDate,
+export function writeReaderPages({texPath, out, before, checks, notes, originalDate, related = [], meta, title, shortTitle, bibliography, config, figureURL, sourceURL, sourceDate,
     address = (file, from = '') => (from ? '../' : '') + (file === '' || file.endsWith('/') ? file + 'index.html' : file),
     asset = (name, from = '') => stamped((from ? '../' : '') + name, name), icon = '',
     repository = repositoryOf(texPath), proofs: proofList, development, home = '', more = [], declarationURL = () => null, intro, sourceName, strict = false}) {
@@ -172,6 +172,8 @@ export function writeReaderPages({texPath, out, before, checks, notes, originalD
     const homeAt = page => page && to.href && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(to.href) ? {...to, href: '../' + to.href} : to;
     // (the bar of a page: the article, and the page of its files and the guide)
     const bar = page => [page !== '' && {href: address('', page), label: 'Article'},
+      ...(page === '' ? related : []),
+      page === '' && {href: address('lean/'), label: 'Lean'},
       before !== undefined && {href: address('changes.html', page), label: 'Changes'},
       page !== 'verify/' && {href: address('verify/', page), label: guideName}, leanifyLink].filter(Boolean);
 

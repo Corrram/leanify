@@ -212,6 +212,8 @@ Mathlib that its noun names, and the Lean statement is about every such type:
 ([Types with structure in the core](structures-design.md)). The field is not among those
 of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 
+<!-- structured-examples:start -->
+
 | Sentence | Reading |
 | --- | --- |
 | `Let $G$ be a group.`, `For every abelian group $G$, …`, `Let $R$ be a commutative ring.`, `Let $K$ be a field.`, `Let $X$ be a set.` | the letter is a type with the class of the noun (`Group`, `CommGroup`, `CommRing`, `Field`; a set has none). A letter bound again with the same noun is the same type, so every result may begin with `Let $G$ be a group` |
@@ -267,6 +269,8 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `$f(A)$`, `$f^{-1}(B)$`, `$f(X)$`, `the image of $A$ under $f$`, `the preimage of $B$ under $f$` (`inverse image`), `the image of $f$`, `the range of $f$`, `the kernel of $\varphi$` | of a subset `A` of the domain and a subset `B` of the codomain: Mathlib's `f '' A` and `f ⁻¹' B`; `f(X)` of the whole domain; the set of all values (`Set.range f`); the kernel of a homomorphism of groups is the set of the elements that it sends to `1` |
 | `$K=\{1\}$`, `the kernel of $\varphi$ is $\{1\}$`, `Let $A=\{g,h\}$.`, `$g\in\{g,h\}$`, `$\{1,g\}$` | a set given by its elements, of elements of the type; a numeral among them is the element of the type (`1` of a group) |
 
+| Sentence | Reading |
+| --- | --- |
 | `Let $E$ be a normed space.`, `a Banach space`, `an inner product space`, `a Hilbert space` (also `real …`), `a complete metric space` | over the real numbers: the type has Mathlib's `NormedAddCommGroup` and `NormedSpace ℝ` (`InnerProductSpace ℝ`); `Banach`, `Hilbert` and `complete` add `CompleteSpace` |
 | `$\|x\|$`, `$\|x+y\|\le\|x\|+\|y\|$`, `$cx$`, `$2x$`, `$\langle x,y\rangle$`, `$d(x,0)$`, `$x-y$`, `$0$`; `a linear map $T\colon E\to F$` | the norm, the multiple by a real number (`c • x`), the inner product (`inner ℝ x y`), the distance of the norm; a linear map between normed spaces is Mathlib's `IsLinearMap ℝ T` |
 | `Let $P$ be a partially ordered set.` (`poset`), `a preordered set`, `a totally ordered set` (`linearly ordered`) | the type has Mathlib's `PartialOrder`, `Preorder`, `LinearOrder` |
@@ -2694,8 +2698,8 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `a marked group homomorphism`, `an element of a universe lift of a group` | **Lifting group homomorphisms** (field `types`). The mark is a domain element. For a marked map $D$, `the value of the lifted homomorphism of $D$` evaluates the lifted map at the lifted mark. Compare `the universe lift of the image of $D$`. Both nouns also accept `commutative group`, `additive group` and `additive commutative group` in place of `group`. |
 | `a terminating natural state run` | Evaluation induction constructs a finite iteration count. One additional iteration fixing terminal states leaves the result unchanged. See `tests/GapTerminatingIteration`. |
 | `an ordinary pair transport` | Eliminating an equality of ordered pairs preserves evaluation of a binary operation. The same holds for the polymorphic product. See `tests/GapPairTransport`. |
-| `a parity decomposition input` | The index obtained by even and odd recursion is the quotient by two.
-`a finite chain distributivity test` | On the five element chain, meet distributes over arbitrary suprema. See `tests/GapParityDecompositions`. |
+| `a parity decomposition input` | The index obtained by even and odd recursion is the quotient by two. See `tests/GapParityDecompositions`. |
+| `a finite chain distributivity test` | On the five element chain, meet distributes over arbitrary suprema. |
 | `a condensed set equalizer reconstruction` | Rebuilding the sheaf from its underlying presheaf using the equalizer condition recovers the original object. This also applies to modules and the light versions. See `tests/GapCondensedEqualizerConstructions`. |
 | `a profinite module sheaf extension` | After extension to compact Hausdorff spaces, restriction recovers the original sheaf of abelian groups up to isomorphism. The same holds for Stonean spaces. See `tests/GapCondensedModSheafExtension`. |
 | `a profinite set sheaf extension` | After extension to compact Hausdorff spaces, restriction recovers the original sheaf of sets up to isomorphism. The same holds for Stonean spaces. See `tests/GapCondensedSetSheafExtension`. |
@@ -4410,140 +4414,35 @@ of `vocab=math`: an article names it, `\usepackage[vocab=types]{leanify}`.
 | `Let $x$ be an element of the Coxeter group of $M$.` | **Coxeter generators** (field `types`). For a Coxeter matrix on an index set, write `the simple reflection of $M$ at $i$` for the generator with index $i$, and `the inverse of $x$` for inversion in this group. |
 | `Let $D$ be a realisation of a finite Cartan matrix over $R$ indexed by $X$.` | **Cartan matrices** (field `types`). The data include the matrix, modules in perfect pairing and indexed roots and coroots. The `root and coroot pairing of $D$ at $i$ and $j$` agrees with the `Cartan entry of $D$ at $i$ and $j$` in the scalar ring. |
 | `Let $v$ be an absolute valuation on $X$.` | **Cauchy completions** (field `types`). The data include an ordered field and an absolute value on the ring $X$ taking values in that field. A `completion point of $v$` is a Cauchy sequence modulo sequences tending to zero. Write `the constant sequence class of $x$ under $v$` for the canonical image of $x$. |
-| `Let $e$ be a Morita equivalence over $R$.` | **Morita equivalence** (field `types`). Two algebras over the specified commutative ring and a linear equivalence of their module categories. The `inverse Morita equivalence of $e@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
- exchanges the two algebras. |
-| `Let $D$ be a monic factorization problem over $R$.` | **Universal factorization** (field `types`). A monic polynomial together with two prescribed factor degrees whose sum is its degree. For an `element of the universal factorization ring of $D@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
-, the `canonical localization image of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
- belongs to the `universal coprime factorization ring of $D@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
-. Use `the additive inverse of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
- in either ring. |
-| `Let $f$ be a morphism of root pairings from $P$ to $Q$.` | **Root pairing morphisms** (field `types`). A weight map, a contravariant coweight map and a bijection of root indices satisfying the compatibility conditions of `RootPairing.Hom`. For a `root pairing endomorphism of $P@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
-, write `the underlying morphism of $e@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
-. Both support `the image of $x$ under the weight map of $f@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
-. |
+| `Let $e$ be a Morita equivalence over $R$.` | **Morita equivalence** (field `types`). Two algebras over the specified commutative ring and a linear equivalence of their module categories. The `inverse Morita equivalence of $e$` exchanges the two algebras. |
+| `Let $D$ be a monic factorization problem over $R$.` | **Universal factorization** (field `types`). A monic polynomial together with two prescribed factor degrees whose sum is its degree. For an `element of the universal factorization ring of $D$`, the `canonical localization image of $x$` belongs to the `universal coprime factorization ring of $D$`. Use `the additive inverse of $x$` in either ring. |
+| `Let $f$ be a morphism of root pairings from $P$ to $Q$.` | **Root pairing morphisms** (field `types`). A weight map, a contravariant coweight map and a bijection of root indices satisfying the compatibility conditions of `RootPairing.Hom`. For a `root pairing endomorphism of $P$`, write `the underlying morphism of $e$`. Both support `the image of $x$ under the weight map of $f$`. |
 | `Let $B$ be a root positive form on $P$. Then $B$ is symmetric.` | **Root positive forms** (field `types`). Over an ordered field, a symmetric bilinear form invariant under root reflections and positive on every root. |
 | `Let $e$ be a partial linear extension over $R$ with values in $X$. Then $e$ is defined throughout the embedded submodule.` | **Partial extensions** (field `types`). The data include an embedding between two modules and a map from the source into $X$. The extension agrees with this map on the embedded copy and has that copy in its domain (`Module.Baer.ExtensionOf`). |
 | `Let $B$ be a Clifford bilinear map on $X$ over $R$. Then $B$ is compatible with the quadratic form.` | **Even Clifford algebras** (field `types`). The quadratic form, target algebra and bilinear map satisfy both contraction laws of `CliffordAlgebra.EvenHom`. Compatibility here states that diagonal values are the scalar images of the quadratic form. |
-| `Let $a,b$ be elements of the associative quotient of $X$.` | **Associative quotients** (field `types`). The quotient of a magma by the congruence generated by associativity. Write `the associative class of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
- and `the quotient product of $a$ and $b@'
-from pathlib import Path
-p=Path('sandbox/algebra23/integrate.py')
-. The additive versions are `additive associative quotient`, `additive associative class` and `quotient sum`. |
+| `Let $a,b$ be elements of the associative quotient of $X$.` | **Associative quotients** (field `types`). The quotient of a magma by the congruence generated by associativity. Write `the associative class of $x$` and `the quotient product of $a$ and $b$`. The additive versions are `additive associative quotient`, `additive associative class` and `quotient sum`. |
 | `Let $B$ be a permutation cycle basis on $X$. Then $B$ is injective.` | **Cycle bases** (field `types`). A permutation on a finite index set and a representative from the support of each nontrivial cycle. Injectivity means that different cycles have different representatives. |
-| `Let $X$ be a generalized Boolean algebra. Let $a$ be an element of the Booleanisation of $X$.` | **Booleanisation** (field `types`). The Boolean algebra obtained by adjoining formal complements. Use `the canonical Boolean lift of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- for the image of an element under the canonical lattice embedding. |
-| `Let $X$ be a Heyting algebra. Let $a$ be an element of the regular part of $X$.` | **Regular elements** (field `types`). The `underlying Heyting element of $a@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- is fixed by double negation. Write `the Heyting negation of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- for the pseudocomplement. |
-| `Let $X$ be a Boolean ring. Let $a,b$ be elements of the associated Boolean algebra of $X$.` | **From rings to lattices** (field `types`). The `underlying Boolean ring element of $a@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- identifies the `lattice meet of $a$ and $b@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- with multiplication in $X$. |
-| `Let $X$ be a Boolean algebra. Let $a,b$ be elements of the associated Boolean ring of $X$.` | **From lattices to rings** (field `types`). The `underlying Boolean algebra element of $a@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- identifies the `ring product of $a$ and $b@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- with the `Boolean meet of $x$ and $y@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- of the corresponding elements. |
-| `Let $f$ be a finite partial isomorphism of linear orders from $X$ to $Y$.` | **Partial isomorphisms** (field `types`). A finite set of pairs that preserves and reflects all comparisons. The `inverse partial isomorphism of $f@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- reverses each pair. |
-| `Let $C$ be a finite multiplicative Archimedean class of $X$.` | **Archimedean classes** (field `types`). In a linearly ordered commutative group, finite here means that the class differs from the top class of the identity. Its cardinality is unrestricted. Use `the carrier of $C@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- for its representatives. |
-| `Let $D$ be an inverse system split at successors over $X$.` | **Successor splittings** (field `types`). A successor structure on a linear order, a family of sets with inverse transition maps, factor sets and a bijection from each successor stage to its predecessor times the corresponding factor. A `partial product equivalence of $D@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- over a subset is `natural on its domain` when its bijections commute with the projections. It must also respect the given splittings. |
-| `Let $u$ be an element of an initial product of $D$. Then $u$ is fixed by restriction to its own index.` | **Initial products** (field `types`). The data consist of `the upper index of $u@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- and a choice of one element of each factor strictly below that index. Restriction means projection to the given initial segment. |
-| `Let $D$ be a Hahn embedding seed of $X$. Let $S$ be a system of Archimedean strata of $X$.` | **Hahn embedding data** (field `types`). The linearly ordered additive abelian group carries an ordered module structure over an Archimedean ordered division ring. The `system of strata of $D@'
-from pathlib import Path
-p=Path('sandbox/algebra22/integrate.py')
- selects a complement to each open ball in its closed ball. The seed includes strictly monotone linear maps from the strata into a coefficient module. Being `disjoint from the open balls` means that each stratum meets its corresponding open ball only in zero. |
+| `Let $X$ be a generalized Boolean algebra. Let $a$ be an element of the Booleanisation of $X$.` | **Booleanisation** (field `types`). The Boolean algebra obtained by adjoining formal complements. Use `the canonical Boolean lift of $x$` for the image of an element under the canonical lattice embedding. |
+| `Let $X$ be a Heyting algebra. Let $a$ be an element of the regular part of $X$.` | **Regular elements** (field `types`). The `underlying Heyting element of $a$` is fixed by double negation. Write `the Heyting negation of $x$` for the pseudocomplement. |
+| `Let $X$ be a Boolean ring. Let $a,b$ be elements of the associated Boolean algebra of $X$.` | **From rings to lattices** (field `types`). The `underlying Boolean ring element of $a$` identifies the `lattice meet of $a$ and $b$` with multiplication in $X$. |
+| `Let $X$ be a Boolean algebra. Let $a,b$ be elements of the associated Boolean ring of $X$.` | **From lattices to rings** (field `types`). The `underlying Boolean algebra element of $a$` identifies the `ring product of $a$ and $b$` with the `Boolean meet of $x$ and $y$` of the corresponding elements. |
+| `Let $f$ be a finite partial isomorphism of linear orders from $X$ to $Y$.` | **Partial isomorphisms** (field `types`). A finite set of pairs that preserves and reflects all comparisons. The `inverse partial isomorphism of $f$` reverses each pair. |
+| `Let $C$ be a finite multiplicative Archimedean class of $X$.` | **Archimedean classes** (field `types`). In a linearly ordered commutative group, finite here means that the class differs from the top class of the identity. Its cardinality is unrestricted. Use `the carrier of $C$` for its representatives. |
+| `Let $D$ be an inverse system split at successors over $X$.` | **Successor splittings** (field `types`). A successor structure on a linear order, a family of sets with inverse transition maps, factor sets and a bijection from each successor stage to its predecessor times the corresponding factor. A `partial product equivalence of $D$` over a subset is `natural on its domain` when its bijections commute with the projections. It must also respect the given splittings. |
+| `Let $u$ be an element of an initial product of $D$. Then $u$ is fixed by restriction to its own index.` | **Initial products** (field `types`). The data consist of `the upper index of $u$` and a choice of one element of each factor strictly below that index. Restriction means projection to the given initial segment. |
+| `Let $D$ be a Hahn embedding seed of $X$. Let $S$ be a system of Archimedean strata of $X$.` | **Hahn embedding data** (field `types`). The linearly ordered additive abelian group carries an ordered module structure over an Archimedean ordered division ring. The `system of strata of $D$` selects a complement to each open ball in its closed ball. The seed includes strictly monotone linear maps from the strata into a coefficient module. Being `disjoint from the open balls` means that each stratum meets its corresponding open ball only in zero. |
 | `Let $f$ be a partial Hahn embedding of $D$. Then $f$ is injective.` | **Partial Hahn embeddings** (field `types`). A strictly monotone partial linear map to Hahn series extending the seed's base embedding and having truncation-closed range. Injectivity is on the domain submodule. |
-| `Let $f$ be a ring involution of $R$.` | **Ring involutions** (field `types`). An involutive ring anti-automorphism. The `image of $x$ under the involution $f@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- is an element of the original ring. |
-| `Let $u,v$ be elements of the circle monoid of $R$.` | **Circle products** (field `types`). The `ring coordinate of $u@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- gives the original ring element. In these coordinates the `circle product of $u$ and $v@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- is $x+y+xy$ (Mathlib `PreQuasiregular`). |
-| `Let $f$ be a localization map away from one element from $M$ to $N$.` | **Localization maps** (field `types`). A commutative monoid element and a localization map inverting its powers. Write `the distinguished element of $f@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- and `the image of $x$ under the localization map $f@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
-. This image is `invertible under multiplication` if it is a unit. For additive commutative monoids use `an additive localization map away from one element from $M$ to $N@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- and `invertible under addition`. |
-| `Let $g$ be an element of the set of group-like elements of $A$ over $R$.` | **Group-like elements** (field `types`). The `underlying coalgebra element of $g@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- has counit one and comultiplication equal to its tensor square. |
-| `Let $T$ be a tensor expansion of the comultiplication of $a$.` | **Tensor expansions** (field `types`). A finite sum of pure tensors equal to the coproduct of a coalgebra element, including the indexing set and both families of factors. The `left counit contraction of $T@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- sums the right factors weighted by the counit of their corresponding left factors. |
+| `Let $f$ be a ring involution of $R$.` | **Ring involutions** (field `types`). An involutive ring anti-automorphism. The `image of $x$ under the involution $f$` is an element of the original ring. |
+| `Let $u,v$ be elements of the circle monoid of $R$.` | **Circle products** (field `types`). The `ring coordinate of $u$` gives the original ring element. In these coordinates the `circle product of $u$ and $v$` is $x+y+xy$ (Mathlib `PreQuasiregular`). |
+| `Let $f$ be a localization map away from one element from $M$ to $N$.` | **Localization maps** (field `types`). A commutative monoid element and a localization map inverting its powers. Write `the distinguished element of $f$` and `the image of $x$ under the localization map $f$`. This image is `invertible under multiplication` if it is a unit. For additive commutative monoids use `an additive localization map away from one element from $M$ to $N$` and `invertible under addition`. |
+| `Let $g$ be an element of the set of group-like elements of $A$ over $R$.` | **Group-like elements** (field `types`). The `underlying coalgebra element of $g$` has counit one and comultiplication equal to its tensor square. |
+| `Let $T$ be a tensor expansion of the comultiplication of $a$.` | **Tensor expansions** (field `types`). A finite sum of pure tensors equal to the coproduct of a coalgebra element, including the indexing set and both families of factors. The `left counit contraction of $T$` sums the right factors weighted by the counit of their corresponding left factors. |
 | `Let $x$ be an element of the pretilt at a noninvertible prime of $R$. Then $x$ is compatible with Frobenius.` | **Pretilts** (field `types`). The data include a rational prime $p$ which is a nonunit in the commutative ring, and an element of the perfection of the ring modulo $p$. Each coefficient is the $p$th power of the next. |
-| `Let $a,b$ be extended multisets of irreducible associates of $M$.` | **Factor multisets** (field `types`). For a commutative monoid with zero, a multiset of irreducible associate classes or a top element with product zero. The `multiset sum of $a$ and $b@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- adds multiplicities with absorbing top. |
+| `Let $a,b$ be extended multisets of irreducible associates of $M$.` | **Factor multisets** (field `types`). For a commutative monoid with zero, a multiset of irreducible associate classes or a top element with product zero. The `multiset sum of $a$ and $b$` adds multiplicities with absorbing top. |
 | `Let $f$ be an embedding into the algebraic closure of $L$ over $K$.` | **Field embeddings** (field `types`). An embedding of $L$ into its own algebraic closure fixing $K$ (`Field.Emb`). Write `$f$ is injective`. |
-| `Let $S$ be a star subsemiring of $R$.` | **Star subsemirings** (field `types`). A subsemiring of a star ring closed under the involution. A `nonunital star subsemiring of $R@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- need not contain the identity. Write `the carrier of $S@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- for the underlying subset. |
+| `Let $S$ be a star subsemiring of $R$.` | **Star subsemirings** (field `types`). A subsemiring of a star ring closed under the involution. A `nonunital star subsemiring of $R$` need not contain the identity. Write `the carrier of $S$` for the underlying subset. |
 | `Let $V$ be a module equipped for restriction of scalars from $S$ to $R$. Let $x$ be an element of the restricted module of $V$.` | **Restriction of scalars** (field `types`). For an algebra $S$ over $R$, an arbitrary module over $S$ acquires the action of $R$ through the algebra map. In `$x$ is annihilated by zero` the scalar zero belongs to $R$. |
-| `Let $C$ be an action congruence on $X$ over $G$. Let $q$ be an element of the action quotient of $C$.` | **Action congruences** (field `types`). An equivalence relation preserved by the given group action. The `image of $q$ under the action of $g@'
-from pathlib import Path
-p=Path('sandbox/algebra21/integrate.py')
- uses the induced action on equivalence classes. |
+| `Let $C$ be an action congruence on $X$ over $G$. Let $q$ be an element of the action quotient of $C$.` | **Action congruences** (field `types`). An equivalence relation preserved by the given group action. The `image of $q$ under the action of $g$` uses the induced action on equivalence classes. |
 | `a simplicial face family on $X$`, `a Diophantine polynomial over $X$` | Vertex completion adds the missing singletons to the family. A Diophantine polynomial is an integer polynomial function on assignments of natural numbers to the variables in $X$. See `tests/GapFaceCollectionsData`. |
 | `a normal ordinal notation`, `a semistandard Young tableau` | The ordinal represented by a normal notation is its value in Cantor normal form. A tableau carries its Young diagram. Its rows increase weakly and its columns strictly. See `tests/GapNormalNotationData`. |
 | `a rooted tree node`, `a well-order point` | Each point carries its ambient structure. The subtree at a node includes the node. Ordinal rank counts the initial segment strictly below a point by its order type. See `tests/GapRootedOrderData`. |
@@ -4561,142 +4460,31 @@ p=Path('sandbox/algebra21/integrate.py')
 | `a finite subgraph of $G$`, `an independent partition of $G$` | The subgraph has finitely many vertices. The partition covers the vertex set with disjoint nonempty independent sets. |
 | `a complete equipartite subgraph of $G$` | The parts are finite sets of the same size, with every edge between distinct parts present. The nominal number of parts agrees with their actual number when that size is positive. See `tests/GapGraphPartitionsData`. |
 | `Let $E$ be a Lie algebra extension of $L$ over $R$. Then $E$ is surjective on the quotient.` | **Lie algebra extensions** (field `types`). A short exact sequence over a commutative ring with quotient $L$, including the choice of kernel, middle algebra, inclusion and projection. Surjectivity refers to the projection. |
-| `Let $D$ be a derivation action of $L$ over $R$. Let $x$ be an element of the semidirect sum of $D$.` | **Semidirect sums** (field `types`). A Lie algebra and an action of $L$ on it by derivations. In the corresponding semidirect sum, the `quotient component of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- belongs to $L$. The `canonical lift of $z$ under $D@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- has quotient component $z$ and zero kernel component. |
-| `Let $D$ be a module-valued two-cocycle of $L$ over $R$. Let $x$ be an element of the cocycle extension of $D$.` | **Cocycle extensions** (field `types`). A coefficient module with its Lie action and a Lie algebra two-cocycle. Use `the quotient component of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- and `the canonical lift of $z$ under $D@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- as for semidirect sums. The lift is a section of the underlying modules. |
-| `Let $u$ be an element of the loop algebra of $L$ over $R$.` | **Loop algebras** (field `types`). Laurent polynomial loops with coefficients in the given Lie algebra, indexed by the integers. Write `the constant loop at $x@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- and `the constant coefficient of $u@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- for the degree-zero inclusion and projection. |
-| `Let $X$ be a rack. Let $w$ be a formal group word of $X$ and let $g$ be an element of the enveloping group of $X$.` | **Enveloping groups of racks** (field `types`). Words are formal expressions built from rack elements, the identity, products and inverses. Use `the formal inverse of $w@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
-, `the group value of $w@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- and `the inverse of $g@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
-. The enveloping group imposes the group laws and realizes the rack operation by conjugation. |
-| `Let $f$ be a rack homomorphism from $X$ to the conjugation quandle of $G$.` | **Rack homomorphisms** (field `types`). The `image of $x$ under $f@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- is an `element of the conjugation quandle of $G@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
-, with `underlying group element of $y@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- in $G$. On the `generator of the enveloping group at $x@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
-, the `image of $z$ under the induced homomorphism of $f@'
-from pathlib import Path
-p=Path('sandbox/algebra20/integrate.py')
- gives that same group element. |
+| `Let $D$ be a derivation action of $L$ over $R$. Let $x$ be an element of the semidirect sum of $D$.` | **Semidirect sums** (field `types`). A Lie algebra and an action of $L$ on it by derivations. In the corresponding semidirect sum, the `quotient component of $x$` belongs to $L$. The `canonical lift of $z$ under $D$` has quotient component $z$ and zero kernel component. |
+| `Let $D$ be a module-valued two-cocycle of $L$ over $R$. Let $x$ be an element of the cocycle extension of $D$.` | **Cocycle extensions** (field `types`). A coefficient module with its Lie action and a Lie algebra two-cocycle. Use `the quotient component of $x$` and `the canonical lift of $z$ under $D$` as for semidirect sums. The lift is a section of the underlying modules. |
+| `Let $u$ be an element of the loop algebra of $L$ over $R$.` | **Loop algebras** (field `types`). Laurent polynomial loops with coefficients in the given Lie algebra, indexed by the integers. Write `the constant loop at $x$` and `the constant coefficient of $u$` for the degree-zero inclusion and projection. |
+| `Let $X$ be a rack. Let $w$ be a formal group word of $X$ and let $g$ be an element of the enveloping group of $X$.` | **Enveloping groups of racks** (field `types`). Words are formal expressions built from rack elements, the identity, products and inverses. Use `the formal inverse of $w$`, `the group value of $w$` and `the inverse of $g$`. The enveloping group imposes the group laws and realizes the rack operation by conjugation. |
+| `Let $f$ be a rack homomorphism from $X$ to the conjugation quandle of $G$.` | **Rack homomorphisms** (field `types`). The `image of $x$ under $f$` is an `element of the conjugation quandle of $G$`, with `underlying group element of $y$` in $G$. On the `generator of the enveloping group at $x$`, the `image of $z$ under the induced homomorphism of $f$` gives that same group element. |
 | `Let $P$ be a group presentation of $G$ indexed by $I$. Then $P$ is trivial on the defining relators.` | **Group presentations** (field `types`). A generating family and a set of relators whose normal closure equals the kernel of evaluation from the free group. Each relator evaluates to the identity. |
 | `Let $X$ be an action set over $G$. Let $T$ be an Iwasawa structure on $X$ over $G$. Then $T$ is generating.` | **Iwasawa structures** (field `types`). A family of abelian subgroups indexed by the action set, equivariant for conjugation. Generating means that the join of all members is $G$. |
-| `Let $D$ be an HNN datum on $G$. Let $T$ be a pair of transversals of $D$.` | **HNN extensions** (field `types`). Two subgroups of the given group and an isomorphism between them. The pair selects a transversal for each subgroup. An `element of the HNN extension of $D@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
- belongs to the group obtained by adjoining a stable letter implementing the isomorphism. |
-| `Let $u$ be a normal word relative to $T$. Let $w$ be a reduced word in the HNN extension of $D$.` | **HNN normal words** (field `types`). A reduced word has no pinch. A normal word also uses the chosen coset representatives. For `the underlying reduced word of $u@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-, the `product of the letters of $w@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
- gives the same element as `the normal word value of $u@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-. |
-| `Let $D$ be a choice of transversals for a group amalgam over $G$.` | **Amalgamated products** (field `types`). The data include an indexed family of groups, embeddings of $G$ into them and transversals containing the identity. For an `element of the amalgamated product of $D@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-, write `the normal form of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-. For a `normal word in the amalgamated product of $D@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-, write `the product of the letters of $w@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-. |
-| `Let $p$ be a normalized factor decomposition of $D$ and let $q$ be a reduced factor decomposition of $D$.` | **Factor decompositions** (field `types`). Each consists of a factor index, an element of that factor and a reduced tail. Being `separated at the first factor` means that the tail is empty or starts in another factor. A normalized tail uses the chosen representatives. Write `the underlying factor decomposition of $p@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
- to forget that condition. |
-| `Let $t$ be a transvection datum over $R$ indexed by $I$. Let $A$ be a matrix of prescribed determinant over $R$ indexed by $I$.` | **Transvections and determinants** (field `types`). For a commutative ring and a finite index set, two distinct indices and a coefficient specify `the transvection matrix of $t@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-, with determinant one. A matrix of prescribed determinant stores a value and a square matrix with that determinant. Use `the actual determinant of $A@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
- and `the prescribed determinant of $A@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-. |
-| `Let $x$ be an element of the projective special linear group over $R$ indexed by $I$.` | **Projective special linear groups** (field `types`). The special linear group modulo its center, with `the inverse of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
-. Here $R$ is a commutative ring and $I$ a finite index set. |
-| `Let $A$ be a dependent matrix on $I$ by $J$.` | **Dependent matrices** (field `types`). An entry type and an entry for each row and column pair. The `transpose of $A@'
-from pathlib import Path
-p=Path('sandbox/algebra19/integrate.py')
- exchanges the indices in both families. |
-| `Let $D$ be a system of module relations over $R$. Let $i$ be a generator index of $D$ and let $j$ be a relation index of $D$.` | **Module relations** (field `types`). The generator and relation indices belong to the two index sets of the given system. The `class of the generator at $i@'
-from pathlib import Path
-p=Path('sandbox/algebra18/integrate.py')
- and the `class of the relation at $j@'
-from pathlib import Path
-p=Path('sandbox/algebra18/integrate.py')
- are images of the corresponding basis vector and relation under the quotient map. |
-| `Let $x$ be an element of the module presented by the relations of $D$.` | **Presented modules** (field `types`). The free module on the generators modulo the span of the given relations. Use `the additive inverse of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra18/integrate.py')
- and `$x$ is zero` in this quotient. |
+| `Let $D$ be an HNN datum on $G$. Let $T$ be a pair of transversals of $D$.` | **HNN extensions** (field `types`). Two subgroups of the given group and an isomorphism between them. The pair selects a transversal for each subgroup. An `element of the HNN extension of $D$` belongs to the group obtained by adjoining a stable letter implementing the isomorphism. |
+| `Let $u$ be a normal word relative to $T$. Let $w$ be a reduced word in the HNN extension of $D$.` | **HNN normal words** (field `types`). A reduced word has no pinch. A normal word also uses the chosen coset representatives. For `the underlying reduced word of $u$`, the `product of the letters of $w$` gives the same element as `the normal word value of $u$`. |
+| `Let $D$ be a choice of transversals for a group amalgam over $G$.` | **Amalgamated products** (field `types`). The data include an indexed family of groups, embeddings of $G$ into them and transversals containing the identity. For an `element of the amalgamated product of $D$`, write `the normal form of $x$`. For a `normal word in the amalgamated product of $D$`, write `the product of the letters of $w$`. |
+| `Let $p$ be a normalized factor decomposition of $D$ and let $q$ be a reduced factor decomposition of $D$.` | **Factor decompositions** (field `types`). Each consists of a factor index, an element of that factor and a reduced tail. Being `separated at the first factor` means that the tail is empty or starts in another factor. A normalized tail uses the chosen representatives. Write `the underlying factor decomposition of $p$` to forget that condition. |
+| `Let $t$ be a transvection datum over $R$ indexed by $I$. Let $A$ be a matrix of prescribed determinant over $R$ indexed by $I$.` | **Transvections and determinants** (field `types`). For a commutative ring and a finite index set, two distinct indices and a coefficient specify `the transvection matrix of $t$`, with determinant one. A matrix of prescribed determinant stores a value and a square matrix with that determinant. Use `the actual determinant of $A$` and `the prescribed determinant of $A$`. |
+| `Let $x$ be an element of the projective special linear group over $R$ indexed by $I$.` | **Projective special linear groups** (field `types`). The special linear group modulo its center, with `the inverse of $x$`. Here $R$ is a commutative ring and $I$ a finite index set. |
+| `Let $A$ be a dependent matrix on $I$ by $J$.` | **Dependent matrices** (field `types`). An entry type and an entry for each row and column pair. The `transpose of $A$` exchanges the indices in both families. |
+| `Let $D$ be a system of module relations over $R$. Let $i$ be a generator index of $D$ and let $j$ be a relation index of $D$.` | **Module relations** (field `types`). The generator and relation indices belong to the two index sets of the given system. The `class of the generator at $i$` and the `class of the relation at $j$` are images of the corresponding basis vector and relation under the quotient map. |
+| `Let $x$ be an element of the module presented by the relations of $D$.` | **Presented modules** (field `types`). The free module on the generators modulo the span of the given relations. Use `the additive inverse of $x$` and `$x$ is zero` in this quotient. |
 | `Let $u$ be a witness of the universal property of $s$. Then $s$ is a presentation.` | **Universal property** (field `types`). For a module solution $s$, the witness gives the unique linear map realizing each solution in any small module by postcomposition with $s$. A solution is a presentation when the induced map from the presented module is bijective. |
 | `Let $L$ be a system of cokernel lifts relative to $P$. Then $L$ is compatible with the projection.` | **Cokernel lifts** (field `types`). Given a target presentation $P$, the data specify a source module, a linear map to the target, a generating family in the source and lifts of its images to formal sums of target generators. Projecting each lift gives the corresponding image. |
-| `Let $C$ be a module congruence on $M$ over $R$. Let $x$ be an element of the congruence quotient of $C$.` | **Module congruences** (field `types`). An equivalence relation compatible with addition and scalar multiplication (`ModuleCon`). The `additive inverse of $x@'
-from pathlib import Path
-p=Path('sandbox/algebra18/integrate.py')
- is taken in the quotient module. |
+| `Let $C$ be a module congruence on $M$ over $R$. Let $x$ be an element of the congruence quotient of $C$.` | **Module congruences** (field `types`). An equivalence relation compatible with addition and scalar multiplication (`ModuleCon`). The `additive inverse of $x$` is taken in the quotient module. |
 | `Let $A$ be a system of associative algebras indexed by $I$ over $R$.` | **Families of algebras** (field `types`). One unital associative algebra for each index in the given set, over a common commutative ring. No maps between the algebras are specified. |
-| `Let $t$ be an element of the tensor algebra of the direct sum of $A$ and let $x$ be an element of the free product of $A$.` | **Algebra free products** (field `types`). The `canonical image in the free product of $t@'
-from pathlib import Path
-p=Path('sandbox/algebra18/integrate.py')
- is the projection from the tensor algebra imposing the unit and multiplication relations of each factor. Use `$x$ is the multiplicative identity` in either algebra. |
-| `Let $I$ be a preordered set. Let $D$ be a direct system of sets indexed by $I$.` | **Direct systems** (field `types`). The index preorder is nonempty and directed. Each index has its own set, and the transition maps for comparable indices preserve identities and composition. Also `a direct system of abelian groups indexed by $I@'
-from pathlib import Path
-p=Path('sandbox/algebra17/integrate.py')
- and `a direct system of commutative rings indexed by $I@'
-from pathlib import Path
-p=Path('sandbox/algebra17/integrate.py')
-, with group and ring homomorphisms respectively. |
+| `Let $t$ be an element of the tensor algebra of the direct sum of $A$ and let $x$ be an element of the free product of $A$.` | **Algebra free products** (field `types`). The `canonical image in the free product of $t$` is the projection from the tensor algebra imposing the unit and multiplication relations of each factor. Use `$x$ is the multiplicative identity` in either algebra. |
+| `Let $I$ be a preordered set. Let $D$ be a direct system of sets indexed by $I$.` | **Direct systems** (field `types`). The index preorder is nonempty and directed. Each index has its own set, and the transition maps for comparable indices preserve identities and composition. Also `a direct system of abelian groups indexed by $I$` and `a direct system of commutative rings indexed by $I$`, with group and ring homomorphisms respectively. |
 | `Let $D$ be a direct system of modules indexed by $I$ over $R$.` | **Systems of modules** (field `types`). Modules over the given ring, with linear transition maps and the same index and coherence conditions as for sets. |
-| `Let $z$ be an element of the direct limit of $D$. Then $z$ is represented at some stage.` | **Direct limits** (field `types`). The system determines the construction (`DirectLimit`, `AddCommGroup.DirectLimit`, `Ring.DirectLimit` or `Module.DirectLimit`). A representative is an element whose canonical image equals $z$. The `set of representing indices of $z@'
-from pathlib import Path
-p=Path('sandbox/algebra17/integrate.py')
- consists of all indices admitting such an element. |
-| `Let $R$ be a commutative ring and let $P$ be a standard etale pair over $R$. Let $x$ be an element of the standard etale algebra of $P$.` | **Standard étale pairs** (field `types`). Polynomials $f,g$ with $f$ monic and its derivative invertible in the algebra obtained by imposing $f=0$ and inverting $g$ (`StandardEtalePair.Ring`). The `distinguished root of $P@'
-from pathlib import Path
-p=Path('sandbox/algebra17/integrate.py')
- is the class of the indeterminate. Write `$x$ is a root of the first polynomial` for vanishing of $f$ at $x$ and `$x$ is a point where the second polynomial is invertible` when $g(x)$ is a unit. |
+| `Let $z$ be an element of the direct limit of $D$. Then $z$ is represented at some stage.` | **Direct limits** (field `types`). The system determines the construction (`DirectLimit`, `AddCommGroup.DirectLimit`, `Ring.DirectLimit` or `Module.DirectLimit`). A representative is an element whose canonical image equals $z$. The `set of representing indices of $z$` consists of all indices admitting such an element. |
+| `Let $R$ be a commutative ring and let $P$ be a standard etale pair over $R$. Let $x$ be an element of the standard etale algebra of $P$.` | **Standard étale pairs** (field `types`). Polynomials $f,g$ with $f$ monic and its derivative invertible in the algebra obtained by imposing $f=0$ and inverting $g$ (`StandardEtalePair.Ring`). The `distinguished root of $P$` is the class of the indeterminate. Write `$x$ is a root of the first polynomial` for vanishing of $f$ at $x$ and `$x$ is a point where the second polynomial is invertible` when $g(x)$ is a unit. |
 | `a coequalizer point of $f$ with $g$`, `$p$ is represented by $y$` | For two maps from $X$ to $Y$, identify $f(x)$ with $g(x)$ for every $x$ in $X$. The point is a class in the quotient of $Y$ by the generated equivalence relation. See `tests/GapQuotientPointData`. |
 | `Let $f\colon X\to Y$ be a bi-Heyting homomorphism.` | A Heyting homomorphism preserves the bounded lattice operations and implication. A co-Heyting homomorphism preserves the bounded lattice operations and subtraction. A bi-Heyting homomorphism preserves all of them. See `tests/GapHeytingMapsData`. |
 | `a bounded closed interval in $X$`, `the lower endpoint of $I$` | The interval carries both endpoints and the condition that the lower one is at most the upper one. |
@@ -5336,6 +5124,8 @@ p=Path('sandbox/algebra17/integrate.py')
 
 
 
+| Sentence | Reading |
+| --- | --- |
 | `Let $z$ be a chain adjunction sample.` | **The unit of the simplicial chain adjunction.** Include the marked coefficient in the summand indexed by the identity simplex. See `tests/GapUnblockJB1668`. |
 | `Let $z$ be a chain adjunction sample.` | **The singular chain adjunction.** Use the corresponding adjunction after passage to topological spaces. See `tests/GapUnblockJB1669`. |
 | `Let $E$ be a topological space and let $z$ be a base point transport sample on $E$.` | **Base point change in the fundamental group.** Choose one path between the two base points and use its induced isomorphism throughout. See `tests/GapUnblockJB1670`. |
@@ -5838,6 +5628,8 @@ p=Path('sandbox/algebra17/integrate.py')
 
 
 
+| Sentence | Reading |
+| --- | --- |
 | `Let $E$ be a real normed space and let $z$ be a linear transport sample on $E$.` | **Conjugation by a linear equivalence.** Transport both the input and the output of the group element. See `tests/GapUnblockJB1326`. |
 | `Let $E$ be a real normed space and let $z$ be a linear transport sample on $E$.` | **Postcomposition of a bilinear map.** Apply the same linear equivalence to the target of a bilinear map. See `tests/GapUnblockJB1327`. |
 | `Let $E$ be a real normed space and let $z$ be a symmetric generator sample on $E$.` | **Commuting tensor generators.** Use the quotient of the tensor algebra by the commutation relations and compare it with the given presentation. See `tests/GapUnblockJB1328`. |
@@ -11158,6 +10950,8 @@ p=Path('sandbox/algebra17/integrate.py')
 | `Let $M$ be a monoid with zero.`, `a group with zero`, `a commutative monoid with zero`, `a commutative group with zero`; `a non-unital ring` (`nonunital`), `a non-associative ring`, `a non-unital non-associative ring`, and the same of semirings; `a unital magma`, `an additive unital magma`; `a pseudometric space`, `an extended pseudometric space`, `an extended metric space`, `a seminormed group`, `a seminormed additive group`, `a seminormed ring`, `a non-unital normed ring`, `a normed division ring`; `a magma with zero`, `a division monoid`, `a subtraction monoid`, `a division semiring`, `an additive semigroup`, `an additive monoid with one`; `a conditionally complete lattice`, `a frame`, `a co-Heyting algebra`, `a generalized Boolean algebra`, `an omega-complete partial order`; `a floor ring` (`the floor of $x$`, `the ceiling of $x$`, `the fractional part of $x$`), `a star ordered ring`, `a canonically ordered additive monoid`, `a linearly ordered commutative group with zero`; `a coalgebra over $R$`, `a bialgebra over $R$`; `preregular`, `pseudometrizable`, `with compact intervals` | **weaker structures**, each the class of Mathlib of that name (`MonoidWithZero`, `GroupWithZero`, `NonUnitalRing`, `NonAssocSemiring`, `MulOneClass`, `PseudoMetricSpace`, `SeminormedAddCommGroup`, …): what a sentence says of such a type is a statement about every type with that class, so a ring, a metric space or a normed group is one of them. |
 | `Let $L$ be a lattice.`, `a distributive lattice`, `a complete lattice`, `a Boolean algebra`, `a Heyting algebra`, `modular`; `the join of $a$ and $b$`, `the meet of $a$ and $b$`, `$a\vee b$`, `$a\wedge b$` (`$a\sqcup b$`, `$a\sqcap b$`), `$a\wedge(b\vee c)=(a\wedge b)\vee(a\wedge c)$` | **lattices**: Mathlib's `Lattice`, `DistribLattice`, `CompleteLattice`, `BooleanAlgebra`, `HeytingAlgebra`; `a ⊔ b`, `a ⊓ b`, with the order `$a\le b$` of the lattice. `\vee` and `\wedge` between two statements are `or` and `and` (`$x\le y\vee y\le x$`); between two elements they are the join and the meet, which bind closer than a relation (`$a\vee b=c$` is `a ⊔ b = c`). Between two real numbers they are the larger and the smaller: `$s\wedge t$` is `min s t`, `$s\vee t$` is `max s t` |
 | `Let $X$ be a measurable space.`, `a measurable subset $A$ of $X$` (`measurable set`), `$A\cup B$ is measurable`, `a measurable map $f\colon X\to Y$` | **measurable spaces**: `[MeasurableSpace X]`, `MeasurableSet A`, `Measurable f`. Measures on a type are not read yet |
+
+<!-- structured-examples:end -->
 
 A word that needs a structure is read where the type was bound with it. Elsewhere the
 finding names the word, the structure and the type: after `Let $X$ be a set`, `$U$ is

@@ -1,9 +1,15 @@
-# From the `.tex` file to the certificate
+# How verification works
 
-Leanify compiles an ordinary LaTeX article and verifies it in Lean. Readers
-and Lean work from one text: the definitions, statements and proof sentences
-that people read are the ones the kernel checks. There is no second,
-hand-written formal version that could drift away from the paper.
+<div class="pr-flow" aria-label="Verification stages">
+<span>LaTeX article</span> → <span>Formal reading</span> → <span>Proof obligations</span> → <span>Lean certificate</span>
+</div>
+
+You write the article once. A fixed grammar and the vocabulary you select
+determine each reading. Inspect that reading before proving it.
+The report tells readers which claims Lean checked and where the printed
+argument still needs work.
+
+[What is trusted?](#trust-boundary) · [Read a certificate](reports.md)
 
 ## Stages
 

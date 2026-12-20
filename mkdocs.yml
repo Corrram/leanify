@@ -17,31 +17,53 @@ site_dir: _site
 
 nav:
   - Home: index.md
-  - Quick start: quickstart.md
-  - Tutorial: getting-started.md
-  - Demo:
-      - Live demo: demo.md
-      - A research article, before and after: case-study.md
-  - For AI agents: agents.md
-  - Libraries: libraries.md
-  - Guide:
-      - Writing for Leanify: writing.md
-      - Vocabularies and models: vocabularies.md
-      - Words with several meanings: vocabulary.md
-  - Reference:
-      - Commands and files: reference.md
-      - From the .tex file to the certificate: pipeline.md
+  - Get started:
+      - Quick start: quickstart.md
+      - Tutorial: getting-started.md
+      - Use an AI agent: ai.md
       - Troubleshooting: troubleshooting.md
-      - Glossary of the vocabulary: glossary.md
+  - Examples:
+      - Interactive demo: demo.md
+      - Research articles: research.md
+      - Before and after: case-study.md
+  - Documentation:
+      - Writing mathematics:
+          - Writing guide: writing.md
+          - Notation and variables: notation.md
+          - Definitions: definitions.md
+          - Claims and assumptions: claims.md
+          - Proofs and citations: proofs.md
+          - Conventions: conventions.md
+          - Check while writing: checking.md
+      - Mathematical libraries:
+          - Browse by subject: libraries.md
+          - Dictionary: glossary.md
+          - Words with several meanings: vocabulary.md
+          - Fields and bundles: library-guide.md
+      - Reference:
+          - Commands: reference.md
+          - LaTeX package: latex.md
+          - Proofs and certificates: certificates.md
+          - Reports and automation: reports.md
+          - Web reader: web-reader.md
+          - Editors and CI: editors.md
+          - How verification works: pipeline.md
   - Project:
-      - Status and roadmap: roadmap.md
-      - Closing the gap to Mathlib: mathlib-coverage.md
-      - The Mathlib ledger: mathlib-gap.md
-      - Mathlib constructions to review: mathlib-queue.md
-      - arXiv field trial: arxiv-field-trial.md
-      - Types with structure in the core: structures-design.md
-      - "Types built from types: a proposal": types-from-types.md
-      - "Plan: fewer sentences read as prose": prose-plan.md
+      - Capabilities and limitations: capabilities.md
+      - Roadmap: roadmap.md
+      - Contributing: developer.md
+      - Developer documentation:
+          - Agent protocol: agents.md
+          - Meanings by subject: field-meanings.md
+          - Vocabulary internals: vocabularies.md
+          - Research notes: roadmap-notes.md
+          - Mathlib coverage: mathlib-coverage.md
+          - Ledger: mathlib-gap.md
+          - Constructor queue: mathlib-queue.md
+          - arXiv trial: arxiv-field-trial.md
+          - Structured types: structures-design.md
+          - Types built from types: types-from-types.md
+          - Reading more prose: prose-plan.md
 
 theme:
   name: material
@@ -86,6 +108,7 @@ extra_css:
 
 extra_javascript:
   - javascripts/copy-prompt.js
+  - javascripts/catalog.js
 
 hooks:
   - scripts/docs_hooks.py

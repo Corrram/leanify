@@ -300,3 +300,23 @@ a.lm-def, body.lm-compiled a.lm-def { color: var(--lm-definition); }
 .vg-limits summary { cursor: pointer; font-weight: 600; }
 .vg-expect { list-style: none; padding: 10px 14px; border: 1px solid var(--lm-line); border-left: 3px solid var(--lm-text); border-radius: 6px; background: var(--lm-panel); }
 .lm-inspector[hidden] { display: none !important; }
+
+.lm-evidence > summary { cursor:pointer; font-weight:600; font-size:.9rem; }
+.lm-evidence[open] > summary { margin-bottom:.75rem; }
+.lm-overview { scroll-margin-top:calc(var(--lm-bar-h, 46px) + 10px); }
+@media(max-width:900px) {
+  .lm-bar { gap:6px 12px; padding:8px 12px; }
+  .lm-links { flex-wrap:wrap; gap:4px 12px; font-size:.85rem; }
+  .lm-overview { padding:10px 12px; }
+  .lm-evidence > summary { font-size:.82rem; }
+  .lm-layout { gap:12px; }
+  .lm-alerts { flex-wrap:wrap; }
+}
+
+.lm-overview > details.lm-evidence { border:0; background:transparent; padding:0; margin:0; }
+@media(max-width:600px) {
+  .lm-bar { gap:5px 9px; }
+  .lm-bar .lm-links { font-size:.8rem; gap:4px 10px; }
+  .lm-bar .lm-links a[href="https://corrram.github.io/leanify/"] { display:none; }
+  .lm-overview > details.lm-evidence > summary { padding:2px; }
+}

@@ -248,6 +248,17 @@
   // narrower one. It shows the result that is open and the one the reader has reached.
 
   const bar = document.querySelector('.lm-bar');
+  const evidence = document.querySelector('.lm-evidence');
+  if (evidence) {
+    const narrow = matchMedia('(max-width: 900px)');
+    const setOverview = () => { evidence.open = !narrow.matches || location.hash === '#lm-summary'; };
+    setOverview();
+    narrow.addEventListener('change', setOverview);
+    bar?.querySelector('.lm-results')?.addEventListener('click', () => {
+      document.querySelector('.lm-inspector .lm-close')?.click();
+      evidence.open = true;
+    });
+  }
   let rail = null, railToggle = null;
   const openRail = open => {
     if (!rail) return;

@@ -1,11 +1,8 @@
 # A research article, before and after
 
-*Kendall and Spearman bounds for Chatterjee's rank correlation under positive dependence*
-(Marcus Rockel) is a research preprint: two main theorems, a pairwise
-inequality that the first one rests on, five examples, and proofs with Markov
-kernels, a smoothing argument and ordinal sums. It was written for readers, not for
-Leanify. This page shows what it took to have Lean check it, statement by statement:
-what changed in the text, what stayed, and what is still not read.
+**13 of 13 results verified. 0 of 8 printed proofs checked step by step.**
+Leanify read the statements in Marcus Rockel’s paper on Chatterjee’s rank correlation.
+Separate Lean proofs establish those statements. The author made edits in 39 places.
 
 [:octicons-arrow-right-24: Open the reader of the article](https://corrram.github.io/lean-verifications/leanify/xi-tau-bounds/){ .md-button .md-button--primary }
 [The files](https://github.com/Corrram/lean-verifications/tree/main/Papers/Rockel2026XiTau/Source){ .md-button }
@@ -16,8 +13,8 @@ what changed in the text, what stayed, and what is still not read.
 | | |
 | --- | --- |
 | Results | **13 of 13 verified**: both main theorems with their sharpness and equality cases, the pairwise bound, three lemmas, two propositions and five examples |
-| Claims | 43, each proved in Lean, with the axioms `propext`, `Classical.choice`, `Quot.sound` |
-| Definitions | 26, each shown to be well defined |
+| Claims | {{xi_claims}}, each proved in Lean, with the axioms `propext`, `Classical.choice`, `Quot.sound` |
+| Definitions | {{xi_definitions}}, each shown to be well defined |
 | Printed proofs | 0 of 8 derived sentence by sentence: every result is proved by a Lean proof of its own, which need not follow the printed argument |
 | Sentences | 85 of 508 are read; 23 are not read (19 in proofs, 3 in the running text, 1 in an example), the others are prose |
 
@@ -29,8 +26,8 @@ that the claims are proved from, but not as the sentences of the article.
 
 ## What changed in the text
 
-The diff to the preprint has 187 lines added and 180 removed, in 39 places. No edit
-changes the mathematics. They are of six kinds.
+<p data-case>Switch between <strong>Preprint</strong> and <strong>Verified</strong> to compare the same passage.
+Expand the LaTeX to see the exact edit. The diff adds 187 lines and removes 180.</p>
 
 ### 1. Say what a word means
 

@@ -157,6 +157,7 @@ test('the bar of the reader has the way back and one link; the article begins th
     leanSource: 'https://example.org/blob/abc/', sourceName: 'Papers/Note/Source/note.tex', guide: 'verify/'});
   assert(html.includes('<header class="lm-bar"><a class="lm-brand" href="/all/" title="All articles">Leanify</a>'));
   assert(html.includes('<nav class="lm-links"><a href="verify/">Source files &amp; verification</a></nav>'));
+  assert.match(html, /<details class="lm-evidence" open><summary>Verification · 1\/1 results/);
   // nothing stands between the bar and the article: no summary, no links under the title
   assert.match(html, /<main id="lm-article" tabindex="-1">\s*<article class="mirror-full-article">/);
   assert(!html.includes('Published source') && !html.includes('Verification map') && !html.includes('Further files'));
@@ -182,7 +183,7 @@ test('the pages of an article: the reader, the Lean version, and the files with 
     assert(fs.existsSync(path.join(out, file)), file);
   const page = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
   assert.match(page, /<title>The note, compiled · Leanify<\/title>/);
-  assert(page.includes('<a class="lm-brand" href="../index.html">') && page.includes('<nav class="lm-links"><a href="verify/index.html">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
+  assert(page.includes('<a class="lm-brand" href="../index.html">') && page.includes('<nav class="lm-links"><a href="lean/index.html">Lean</a><a href="verify/index.html">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
   assert.match(page, /href="standalone\.css\?v=[0-9a-f]{10}"><link rel="stylesheet" href="reader\.css\?v=[0-9a-f]{10}">/);
   assert.match(page, /src="proofs\.js\?v=[0-9a-f]{10}"><\/script><script defer src="reader\.js\?v=[0-9a-f]{10}">/);
   assert(page.includes(`"source":"https://github.com/someone/notes/blob/${'a'.repeat(40)}/"`));
@@ -190,7 +191,7 @@ test('the pages of an article: the reader, the Lean version, and the files with 
   // (what the page was made from: the Leanify of the report, the commit and its day, the pin of the text)
   assert.match(page, /<p class="lm-small lm-stamp">Certified with <a href="https:\/\/corrram\.github\.io\/leanify\/">Leanify<\/a> 0\.11\.0 \(<code>bbbbbbb<\/code>\) and Lean v4\.34\.0\. This page is made from commit <a href="https:\/\/github\.com\/someone\/notes\/tree\/a{40}"><code>aaaaaaa<\/code><\/a> of 31 January 2026\. The commands to check it are under <a href="verify\/index\.html">Source files and verification<\/a>\. Pin of the article’s text: <code>fnv1a64:[0-9a-f]{16}<\/code>\.<\/p>/);
   // (the files of the article are listed on the page of the guide, not on the article)
-  assert(!page.includes('note.leanify.md') && !page.includes('href="lean/index.html"'));
+  assert(!page.includes('note.leanify.md') && page.includes('href="lean/index.html"'));
   assert.equal(pages.proofs.main_result.file, 'Papers/Note/Main.lean');
   const lean = fs.readFileSync(path.join(out, 'lean/index.html'), 'utf8');
   assert(lean.includes('<a class="lm-brand" href="../../index.html">') && lean.includes('href="../reader.css?v='));
@@ -226,7 +227,7 @@ test('a site gives the pages its own addresses', () => {
     address: file => '/s/leanify/note/' + file, asset: name => stamped('/s/assets/leanify/' + name, name), home: {href: '/s/leanify/', title: 'All articles'},
     more: [{href: '/s/companions/note/', label: 'the original article'}], shortTitle: 'The note'});
   const page = fs.readFileSync(path.join(out, 'index.html'), 'utf8');
-  assert(page.includes('<nav class="lm-links"><a href="/s/leanify/note/verify/">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
+  assert(page.includes('<nav class="lm-links"><a href="/s/leanify/note/lean/">Lean</a><a href="/s/leanify/note/verify/">Source files and verification</a><a href="https://corrram.github.io/leanify/">What is Leanify?</a></nav>'));
   assert.match(page, /href="\/s\/assets\/leanify\/reader\.css\?v=[0-9a-f]{10}"/);
   const guide = fs.readFileSync(path.join(out, 'verify/index.html'), 'utf8');
   assert(!page.includes('/s/companions/note/') && guide.includes('<a href="/s/companions/note/">the original article</a>') && guide.includes('<a href="/s/leanify/note/lean/">Lean version</a>'));
