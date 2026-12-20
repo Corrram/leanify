@@ -3,6 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import {spawnSync} from 'node:child_process';
+import {renderChanges} from '../reader/changes.mjs';
 import {sourcePin, renderCompiledReader, withoutStrayLabels, markSentences} from '../reader/reader.mjs';
 import {proofFiles, proofsOf} from '../reader/proofs.mjs';
 import {projectOf, stamped, writeReaderPages} from '../reader/pages.mjs';
@@ -59,6 +61,47 @@ function repository() {
   fs.writeFileSync(path.join(top, 'Papers/Note/Main.lean'), 'theorem main_result : True := trivial\n');
   return {top, dir, tex: path.join(dir, 'note.tex')};
 }
+
+test('the comparison tracks both line ranges, highlights words and escapes both drafts', () => {
+  const before = 'drop\r\nkeep\r\nEvery <script>\r\nend\r\n';
+  const edited = 'keep\nEvery &number\nend\nextra\n';
+  const html = renderChanges({before, source: edited, title: '<title>'});
+  assert.match(html, /3 changed blocks/);
+  assert.match(html, /Original · L3/);
+  assert.match(html, /Edited · L2/);
+  assert.match(html, /Every <del>&lt;script&gt;<\/del>/);
+  assert.match(html, /Every <ins>&amp;number<\/ins>/);
+  assert.doesNotMatch(html, /<script>|<title><title>/);
+  assert.ok(html.includes(sourcePin(edited)));
+  assert.match(renderChanges({before, source: before.replaceAll('\r', ''), title: ''}), /No source changes/);
+  assert.match(renderChanges({before: 'x', source: 'x\n', title: ''}), /No final newline/);
+});
+
+test('a comparison works before certification and is only included on request', t => {
+  const {top, tex, dir} = repository();
+  t.after(() => fs.rmSync(top, {recursive: true, force: true}));
+  const out = path.join(top, 'reader');
+  const original = path.join(top, 'old.tex');
+  const changes = path.join(out, 'changes.html');
+  const index = path.join(out, 'index.html');
+  fs.writeFileSync(original, 'private draft');
+  const run = (...args) => spawnSync(process.execPath, ['reader/build.mjs', tex, '--out', out, ...args], {encoding: 'utf8'});
+  const reportFile = path.join(dir, 'note.leanify.json');
+  fs.rmSync(reportFile);
+  assert.equal(run('--changes-only').status, 2);
+  const result = run('--changes-only', '--original', original);
+  assert.equal(result.status, 0, result.stderr);
+  assert.deepEqual(fs.readdirSync(out), ['changes.html']);
+  assert.match(fs.readFileSync(changes, 'utf8'), /<del>private<\/del>/);
+  assert.equal(run('--original', original).status, 1);
+  fs.writeFileSync(reportFile, JSON.stringify(report()));
+  writeReaderPages({texPath: tex, out, before: 'private draft'});
+  assert.match(fs.readFileSync(index, 'utf8'), /href="changes.html">Changes/);
+  assert.match(fs.readFileSync(changes, 'utf8'), /href="index.html">Back to article/);
+  writeReaderPages({texPath: tex, out});
+  assert.ok(!fs.existsSync(changes));
+  assert.doesNotMatch(fs.readFileSync(index, 'utf8'), /changes.html/);
+});
 
 test('the proofs of an article are those beside it, then its development, by their paths in the repository', () => {
   const {top, tex} = repository();

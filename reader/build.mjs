@@ -26,27 +26,39 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {copyReaderAssets, repositoryOf, writeReaderPages} from './pages.mjs';
+import {renderChanges} from './changes.mjs';
 
 const args = process.argv.slice(2);
-const flags = new Set(['--no-proofs', '--no-guide', '--strict']);
+const flags = new Set(['--no-proofs', '--no-guide', '--strict', '--changes-only']);
 const option = name => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
 };
 const texPath = args.find((a, i) => !a.startsWith('--') && (i === 0 || !args[i - 1].startsWith('--') || flags.has(args[i - 1])));
-if (!texPath) {
-  console.error('usage: node reader/build.mjs ARTICLE.tex [--bbl FILE.bbl] [--title TITLE] [--date YYYY-MM-DD] [--out DIR] [--home URL] [--proofs FILES | --no-proofs] [--repository URL] [--commit SHA] [--no-guide] [--strict]');
+const changesOnly = args.includes('--changes-only');
+const original = option('--original');
+if (!texPath || ((changesOnly || args.includes('--original')) && (!original || original.startsWith('--')))) {
+  console.error('usage: node reader/build.mjs ARTICLE.tex [--original FILE.tex [--changes-only]] [--bbl FILE.bbl] [--title TITLE] [--date YYYY-MM-DD] [--out DIR] [--home URL] [--proofs FILES | --no-proofs] [--repository URL] [--commit SHA] [--no-guide] [--strict]');
   process.exit(2);
 }
 const strict = args.includes('--strict');
 const out = option('--out') ?? path.join(path.dirname(texPath), 'article-reader');
+const before = original ? fs.readFileSync(original, 'utf8') : undefined;
+if (changesOnly) {
+  const html = renderChanges({before, source: fs.readFileSync(texPath, 'utf8'),
+    title: option('--title') ?? path.basename(texPath)});
+  fs.mkdirSync(out, {recursive: true});
+  fs.writeFileSync(path.join(out, 'changes.html'), html);
+  console.log('wrote ' + path.join(out, 'changes.html'));
+  process.exit(0);
+}
 const found = repositoryOf(texPath);
 const repository = args.includes('--no-guide') ? {top: found.top}
   : {...found, ...(option('--repository') ? {url: option('--repository').replace(/(?:\.git)?\/?$/, '')} : {}), ...(option('--commit') ? {commit: option('--commit')} : {})};
 let pages;
 try {
   pages = writeReaderPages({
-    texPath, out, strict, repository,
+    texPath, out, strict, repository, before,
     title: option('--title'),
     bibliography: option('--bbl') && fs.existsSync(option('--bbl')) ? fs.readFileSync(option('--bbl'), 'utf8') : undefined,
     // `\today` is the day of the last change of the file (`--strict` leaves it out)
@@ -62,5 +74,5 @@ try {
 copyReaderAssets(out);
 if (pages.skipped.length) console.warn(`shown as source, not rendered: ${pages.skipped.join(', ')}`);
 const n = Object.keys(pages.proofs).length;
-console.log(`wrote ${path.join(out, 'index.html')}, lean/ and verify/` + (pages.guide ? '' : ' (without the guide: the article has no repository)') +
+console.log(`wrote ${path.join(out, 'index.html')}, lean/ and verify/` + (original ? ' and changes.html' : '') + (pages.guide ? '' : ' (without the guide: the article has no repository)') +
   (n ? ` (with ${n} Lean declarations of ${pages.files.map(f => path.basename(f)).join(', ')})` : ''));

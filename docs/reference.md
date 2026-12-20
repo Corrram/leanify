@@ -668,13 +668,14 @@ article without it.
 
 ```sh
 lake exe leanify reader ARTICLE.tex \
+    [--original ORIGINAL.tex [--changes-only]] \
     [--out DIR] [--title TITLE] [--bbl FILE.bbl] [--date YYYY-MM-DD] [--home URL] \
     [--proofs FILE.lean,FILE.lean | --no-proofs] \
     [--repository URL] [--commit SHA] [--no-guide] [--strict]
 ```
 
 The pages are written with Node.js by `reader/build.mjs` of Leanify, which the
-command runs (it installs KaTeX, the one package the reader needs, the first
+command runs (it installs KaTeX and the diff library the first
 time). Without Lean at hand, as on a server that only publishes the pages, run
 the script itself with the same options:
 
@@ -683,7 +684,19 @@ npm ci --prefix .lake/packages/leanify
 node .lake/packages/leanify/reader/build.mjs ARTICLE.tex
 ```
 
-Three pages are written into `DIR` (default `article-reader/` next to the
+**Review the edits before proving anything.** Save a copy before the first
+edit. Run `leanify reader ARTICLE.tex --original ORIGINAL.tex --changes-only`
+to write just `changes.html` without a certificate. This compares two LaTeX
+files line by line, highlighting changed words with links to individual
+edits. It treats CRLF and LF alike. For included files, compare two outputs
+of `leanify flatten`. The diff cannot tell whether an edit preserves meaning.
+
+After certification, use `--original ORIGINAL.tex` without `--changes-only`
+to link **Changes** from the reader. Removed text and comments are visible
+to anyone with the page. Omit both options to leave the comparison out.
+Neither typesetting nor certification runs the reader automatically.
+
+By default three pages are written into `DIR` (default `article-reader/` next to the
 article), with their stylesheets, script and fonts, a copy of the article, of
 its report and of the figures it includes:
 

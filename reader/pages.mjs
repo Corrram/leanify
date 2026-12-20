@@ -14,6 +14,7 @@ import {proofFiles, proofsOf} from './proofs.mjs';
 import {articleBlocks, lenient, parseArticle} from './article.mjs';
 import {leanSections, leanText, renderLeanVersion, resultHeadings} from './lean-version.mjs';
 import {renderVerifyGuide} from './verify-guide.mjs';
+import {renderChanges} from './changes.mjs';
 import {projectArchive, projectFiles} from './bundle.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -109,7 +110,7 @@ export function projectOf(texPath) {
  * - `shortTitle`: the title on the two pages beside the reader (by default `title`).
  * - `strict`: refuse what the reader does not render, in place of showing it as source.
  */
-export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliography, config, figureURL, sourceURL, sourceDate,
+export function writeReaderPages({texPath, out, before, meta, title, shortTitle, bibliography, config, figureURL, sourceURL, sourceDate,
     address = (file, from = '') => (from ? '../' : '') + (file === '' || file.endsWith('/') ? file + 'index.html' : file),
     asset = (name, from = '') => stamped((from ? '../' : '') + name, name), icon = '',
     repository = repositoryOf(texPath), proofs: proofList, development, home = '', more = [], declarationURL = () => null, intro, sourceName, strict = false}) {
@@ -171,6 +172,7 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
     const homeAt = page => page && to.href && !/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(to.href) ? {...to, href: '../' + to.href} : to;
     // (the bar of a page: the article, and the page of its files and the guide)
     const bar = page => [page !== '' && {href: address('', page), label: 'Article'},
+      before !== undefined && {href: address('changes.html', page), label: 'Changes'},
       page !== 'verify/' && {href: address('verify/', page), label: guideName}, leanifyLink].filter(Boolean);
 
     const html = renderCompiledReader({
@@ -181,6 +183,12 @@ export function writeReaderPages({texPath, out, meta, title, shortTitle, bibliog
     });
 
     fs.mkdirSync(path.join(out, 'lean'), {recursive: true});
+    const changes = path.join(out, 'changes.html');
+    if (before !== undefined) {
+      fs.writeFileSync(changes, renderChanges({before, source, title, article: address('')}));
+    } else if (fs.existsSync(changes) && fs.readFileSync(changes, 'utf8').includes('<strong>Leanify / Source changes</strong>')) {
+      fs.rmSync(changes);
+    }
     fs.writeFileSync(path.join(out, 'index.html'), html);
     // (a script, not JSON to fetch: the page also opens from the file system)
     if (hasProofs) fs.writeFileSync(path.join(out, 'proofs.js'), proofsScript);

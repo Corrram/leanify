@@ -57,7 +57,7 @@ def usage : String :=
   "       leanify init ARTICLE.tex [--name NAME] [--vocab FIELD,FIELD,…] [--leanify REV|PATH]\n" ++
   "       leanify prepare ARTICLE.tex --lean COMPILED.lean\n" ++
   "       leanify audit ARTICLE.tex\n" ++
-  "       leanify reader ARTICLE.tex [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
+  "       leanify reader ARTICLE.tex [--original FILE.tex [--changes-only]] [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
   "without --vocab an article is read with every field (--vocab math); --vocab core is the core vocabulary alone"
 
 def optArg (opts : List String) (flag : String) : Option String :=
@@ -925,7 +925,7 @@ partial def exprHash64 : Lean.Expr → UInt64
 
 /-- `leanify reader`: the web pages of a certified article, written by `reader/build.mjs`
 with Node.js. The reader is in the checkout of Leanify that this checker was built in
-(or in the one that `LEANIFY_HOME` names); KaTeX, the one package it needs, is installed
+(or in the one that `LEANIFY_HOME` names); the reader dependencies are installed
 there on the first run. -/
 def readerCommand (path : System.FilePath) (opts : List String) : IO UInt32 := do
   let app ← try some <$> (do IO.FS.realPath (← IO.appPath)) catch _ => pure none
@@ -947,8 +947,9 @@ def readerCommand (path : System.FilePath) (opts : List String) : IO UInt32 := d
         let child ← IO.Process.spawn { cmd, args }
         child.wait
       catch e => IO.eprintln s!"{cmd} could not be run: {e}"; pure 1
-    if !(← (root / "node_modules" / "katex").pathExists) then
-      IO.println s!"$ npm ci --ignore-scripts --prefix {root}   (KaTeX, once)"
+    if !(← (root / "node_modules" / "katex").pathExists) ||
+        !(← (root / "node_modules" / "diff").pathExists) then
+      IO.println s!"$ npm ci --ignore-scripts --prefix {root}   (reader dependencies, once)"
       let code ← inTerminal "npm" #["ci", "--ignore-scripts", "--prefix", root.toString]
       if code != 0 then return code
     inTerminal "node" (#[script.toString, path.toString] ++ opts.toArray)

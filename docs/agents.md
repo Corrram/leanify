@@ -93,6 +93,11 @@ nor mathlib. Steps 4 to 7 need Lean, which elan fetches when it is first used.
 
 ## 1. Read the findings
 
+Before editing, save the author's source in a private working folder. Keep
+this first copy throughout all three steps. In the commands below,
+`ORIGINAL.tex` means that copy. For a multi-file article, keep the complete
+tree and use `leanify flatten` on both versions for the visual comparison.
+
 ```sh
 leanify check ARTICLE.tex --claims --prose
 ```
@@ -170,6 +175,20 @@ A sentence of a proof that is read only in a wording the author would not write 
 it is: its result then stays at the first level, and the sentence goes on the list of
 step 8.
 
+### Show the author the edits
+
+Generate a local review page once the results parse, even if proofs are still open.
+
+```sh
+leanify reader ARTICLE.tex --original ORIGINAL.tex --changes-only
+```
+
+Open `article-reader/changes.html`. Check the highlighted words against the
+author's meaning and explain the reason for each edit using the numbered
+links such as `changes.html#edit-2`. Regenerate the page if the text changes.
+Keep the raw diff too. Use the same flattened sources on both sides when
+the article includes other files.
+
 ## 3. Make the Lean project
 
 ```sh
@@ -186,7 +205,7 @@ unverified).
 ## 4. Prove
 
 ```sh
-python lean/.lake/packages/leanify/scripts/leanify_auto.py ARTICLE.tex --model "claude -p"
+python lean/.lake/packages/leanify/scripts/leanify_auto.py ARTICLE.tex --original ORIGINAL.tex --model "claude -p"
 ```
 
 proves the routine steps by tactics, looks for counterexamples, gives the rest to the
@@ -252,11 +271,24 @@ trusted either. It takes minutes and several GB of memory.
 
 ## 8. Hand back
 
+After building the certificate, generate the local reader with the comparison.
+`leanify_auto.py --original ORIGINAL.tex` already does this for you. If you
+proved by hand or edited the article since then, run
+
+```sh
+leanify reader ARTICLE.tex --original ORIGINAL.tex
+```
+
+Hand back `article-reader/index.html` with its whole folder. The **Changes**
+link opens the comparison. It contains deleted text, including comments.
+Keep it private unless the author wants those changes published. Build a
+separate public reader without `--original` in a fresh output directory.
+
 Give the author:
 
 * the level that is reached: how many results are verified, and how many of their
   proofs are derived;
-* the diff of the article, edit by edit, with the reason for each;
+* the visual comparison and the diff of the article, edit by edit, with the reason for each;
 * the reading of every result (`leanify check ARTICLE.tex --claims`);
 * what the certificate assumes: the words without a meaning (`not defined here`) and the
   quoted results, from `ARTICLE.leanify.md`;

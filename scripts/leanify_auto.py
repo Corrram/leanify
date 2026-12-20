@@ -19,6 +19,8 @@ hook of your own (see `leanify_prove.py`). Without either, only tactics are trie
 It needs Lean (elan) and the checker `leanify`; a second run continues where the first
 stopped, and proves again only what changed in the article.
 
+With --original FILE.tex, write a private source comparison before proving
+and link it from the local HTML reader after certification. Requires Node.js.
 The exit status is that of the last step: 0 if nothing is left to do.
 """
 import argparse
@@ -51,6 +53,7 @@ def proofs_file(article, report):
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("article", type=pathlib.Path)
+    ap.add_argument("--original", type=pathlib.Path, help="original draft for a local HTML reader with changes")
     ap.add_argument("--model", help="command that reads a prompt on stdin and prints a model's answer")
     ap.add_argument("--hook", help="a hook of your own for leanify_prove.py (instead of --model)")
     ap.add_argument("--vocab", help="the fields of the article, as for `leanify certify`")
@@ -66,6 +69,10 @@ def main(argv=None):
         raise SystemExit("no `leanify` found: give --leanify EXE, or put the checker on the PATH "
                          "(https://github.com/Corrram/leanify/releases)")
     certify = exe + ["certify", str(article)] + (["--vocab", a.vocab] if a.vocab else []) + (["--name", a.name] if a.name else [])
+
+    if a.original:
+        reader = exe + ["reader", str(article), "--original", str(a.original.resolve())]
+        subprocess.run(reader + ["--changes-only"], check=True)
 
     step(1, "The statements of the article (leanify certify)")
     subprocess.run(certify, check=False)
@@ -85,6 +92,8 @@ def main(argv=None):
 
     step(3, "The certificate (Lean's kernel checks every proof)")
     subprocess.run(certify, check=False)
+    if a.original:
+        subprocess.run(reader, check=True)
 
     step(4, "Where the article stands")
     print()
