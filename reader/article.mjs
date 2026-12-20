@@ -384,7 +384,7 @@ export function parseArticle(source,bibliography='',{referenceChoices={}}={}) {
   return article;
 }
 
-export function renderArticle(article,{annotations={},evidence={},definitions={},figureURL=x=>x,sourceURL='',sourceDate='',pageReferences={},proofDetails=()=>'',certificateURL=()=>'',verificationAnchor='article-verification'}={}) {
+export function renderArticle(article,{annotations={},evidence={},definitions={},figureURL=x=>x,sourceURL='',sourceDate='',pageReferences={},proofDetails=()=>'',certificateURL=()=>'',verificationAnchor='article-verification',decorateBlock}={}) {
   const pageLabels=new Set(articleBlocks(article).flatMap(b=>[...uncomment(b.latex).matchAll(/\\pageref\{([^}]+)\}/g)].map(m=>m[1])));
   for(const label of pageLabels)if(!article.references[label]||!Number.isSafeInteger(pageReferences[label])||pageReferences[label]<1)throw new Error('Missing pinned page reference '+label);
   for(const label of Object.keys(pageReferences))if(!pageLabels.has(label))throw new Error('Unused page reference '+label);
@@ -513,6 +513,10 @@ export function renderArticle(article,{annotations={},evidence={},definitions={}
     return `<details class="article-evidence${refutation?' article-refutation':''}"><summary>${refutation?'Printed claim refuted · Open checked correction':'Open verification'} (${items.length})</summary>${precise}${precise?'<details class="article-native-types"><summary>Inspect the compiled Lean theorem types</summary>'+native+'</details>':native}</details>`;
   }
   function blocksHTML(blocks) {return blocks.map(b=>{
+    const html = blockHTML(b);
+    return decorateBlock ? decorateBlock(b, html) : html;
+  }).join('\n');}
+  function blockHTML(b) {
     const contentId=b.labels.find(l=>article.references[l])??b.id;
     const attrs=`id="${contentId===b.id?b.id:(b.referenceIds?.[contentId]??anchor(contentId))}" data-passage="${b.id}"`;
     const extraAnchors=b.labels.filter(l=>l!==contentId&&!b.children?.some(c=>c.labels.includes(l))).map(l=>`<span id="${b.referenceIds?.[l]??anchor(l)}"></span>`).join('');
@@ -544,7 +548,7 @@ export function renderArticle(article,{annotations={},evidence={},definitions={}
     if(b.kind==='list')return `<${b.style==='bullet'?'ul':'ol'} class="article-list ${b.style}"${b.style==='roman'?' style="list-style-type:lower-roman"':''} ${attrs}>${b.items.map((item,i)=>`<li${b.itemLabels[i]?' style="list-style-type:none"':''}>${b.itemLabels[i]?'<span class="article-item-label">'+inline(b.itemLabels[i])+'</span> ':''}${blocksHTML(item)}</li>`).join('')}</${b.style==='bullet'?'ul':'ol'}>`;
     if(b.kind==='unsupported')return `<pre class="article-unsupported" title="not rendered by the reader" ${attrs}><code>${escape(b.source)}</code></pre>`;
     throw new Error(`Unsupported block ${b.kind}`);
-  }).join('\n');}
+  }
   // A contents entry is one link; references inside its title retain their text.
   const contentsTitle=tex=>inline(tex).replace(/<a\b[^>]*>|<\/a>/g,'').replace(/\shref="[^"]*"/g,'');
   const toc=article.blocks.filter(b=>b.kind==='heading').map(b=>`<li class="level-${b.level}"><a href="#${b.labels[0]?(b.referenceIds?.[b.labels[0]]??anchor(b.labels[0])):b.id}">${b.number?b.number+'. ':''}${contentsTitle(b.title)}</a></li>`).join('');

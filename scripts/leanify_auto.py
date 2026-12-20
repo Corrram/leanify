@@ -54,6 +54,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("article", type=pathlib.Path)
     ap.add_argument("--original", type=pathlib.Path, help="original draft for a local HTML reader with changes")
+    ap.add_argument("--reasons", type=pathlib.Path, help="edit explanations for --original")
     ap.add_argument("--model", help="command that reads a prompt on stdin and prints a model's answer")
     ap.add_argument("--hook", help="a hook of your own for leanify_prove.py (instead of --model)")
     ap.add_argument("--vocab", help="the fields of the article, as for `leanify certify`")
@@ -63,6 +64,8 @@ def main(argv=None):
     ap.add_argument("--rounds", type=int, default=2, help="tries of the model per claim")
     ap.add_argument("--timeout", type=int, default=1800, help="seconds for one Lean run")
     a = ap.parse_args(argv)
+    if a.reasons and not a.original:
+        ap.error("--reasons requires --original")
     article = a.article.resolve()
     exe = [a.leanify] if a.leanify else leanify_status.find_exe(article, None)
     if not exe:
@@ -72,6 +75,10 @@ def main(argv=None):
 
     if a.original:
         reader = exe + ["reader", str(article), "--original", str(a.original.resolve())]
+        if a.reasons:
+            reader.extend(["--reasons", str(a.reasons.resolve())])
+        if a.vocab:
+            reader.extend(["--vocab", a.vocab])
         subprocess.run(reader + ["--changes-only"], check=True)
 
     step(1, "The statements of the article (leanify certify)")

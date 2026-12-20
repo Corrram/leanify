@@ -137,8 +137,9 @@ The same source gives the two readable outputs:
   article from its source with the status of every sentence and, for each
   claim, its formal reading, Lean statement, premises and justification, and
   writes beside it the Lean version of the article and a guide to checking the
-  certificate oneself. Add `--original original.tex` to see the edits side
-  by side. Before certification, use `--original original.tex --changes-only`
+  certificate oneself. Add `--original original.tex` to see edits and checker
+  findings in the rendered paper, and `--reasons reasons.json` to include
+  the editor's explanations. Before certification, use `--original original.tex --changes-only`
   to generate just the comparison in `article-reader/changes.html`.
 
 The examples are short papers in the usual style, each certified by CI:

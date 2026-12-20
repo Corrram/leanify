@@ -57,7 +57,7 @@ def usage : String :=
   "       leanify init ARTICLE.tex [--name NAME] [--vocab FIELD,FIELD,…] [--leanify REV|PATH]\n" ++
   "       leanify prepare ARTICLE.tex --lean COMPILED.lean\n" ++
   "       leanify audit ARTICLE.tex\n" ++
-  "       leanify reader ARTICLE.tex [--original FILE.tex [--changes-only]] [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
+  "       leanify reader ARTICLE.tex [--original FILE.tex [--changes-only] [--reasons FILE.json] [--vocab FIELDS]] [--out DIR] [--home URL] [--title TITLE] [--no-proofs] [--no-guide] (the web pages; needs Node.js)\n" ++
   "without --vocab an article is read with every field (--vocab math); --vocab core is the core vocabulary alone"
 
 def optArg (opts : List String) (flag : String) : Option String :=
@@ -944,7 +944,8 @@ def readerCommand (path : System.FilePath) (opts : List String) : IO UInt32 := d
       -- (on Windows npm is a batch file, which the shell runs)
       let (cmd, args) := if System.Platform.isWindows && cmd == "npm" then ("cmd", #["/c", cmd] ++ args) else (cmd, args)
       try
-        let child ← IO.Process.spawn { cmd, args }
+        let env := if cmd == "node" then #[("LEANIFY_REVIEW_CHECKER", app.map toString)] else #[]
+        let child ← IO.Process.spawn { cmd, args, env }
         child.wait
       catch e => IO.eprintln s!"{cmd} could not be run: {e}"; pure 1
     if !(← (root / "node_modules" / "katex").pathExists) ||

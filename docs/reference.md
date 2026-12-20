@@ -668,7 +668,7 @@ article without it.
 
 ```sh
 lake exe leanify reader ARTICLE.tex \
-    [--original ORIGINAL.tex [--changes-only]] \
+    [--original ORIGINAL.tex [--changes-only] [--reasons FILE.json] [--vocab FIELDS]] \
     [--out DIR] [--title TITLE] [--bbl FILE.bbl] [--date YYYY-MM-DD] [--home URL] \
     [--proofs FILE.lean,FILE.lean | --no-proofs] \
     [--repository URL] [--commit SHA] [--no-guide] [--strict]
@@ -686,10 +686,25 @@ node .lake/packages/leanify/reader/build.mjs ARTICLE.tex
 
 **Review the edits before proving anything.** Save a copy before the first
 edit. Run `leanify reader ARTICLE.tex --original ORIGINAL.tex --changes-only`
-to write just `changes.html` without a certificate. This compares two LaTeX
-files line by line, highlighting changed words with links to individual
-edits. It treats CRLF and LF alike. For included files, compare two outputs
-of `leanify flatten`. The diff cannot tell whether an edit preserves meaning.
+to write `changes.html` and its styles and fonts without a certificate.
+Read the paper with original passages in red and edits in green. Each edit
+links to the exact word changes in the LaTeX comparison. Preamble changes
+and other edits without a visible passage have a source link. If either
+draft cannot be rendered, the source comparison remains available.
+CRLF and LF are treated alike. For included files, compare two outputs
+of `leanify flatten`.
+
+The Leanify command runs `check --json` on both files and shows warnings
+on the affected lines and claims or definitions read there. Pass
+`--vocab FIELDS` to check both drafts with the same explicit vocabulary.
+Running the Node script directly skips the checker. A warning may cover
+more than one edit and a convention can resolve warnings elsewhere.
+Neither the diff nor the warnings establish necessity or equivalence.
+
+Use `--reasons reasons.json` for the editor's explanation beside each edit.
+The [agent guide](agents.md#show-the-author-the-edits) gives the format.
+The reader checks both source pins and the number of explanations. The
+explanations are commentary and never enter the compiler or certificate.
 
 After certification, use `--original ORIGINAL.tex` without `--changes-only`
 to link **Changes** from the reader. Removed text and comments are visible

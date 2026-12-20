@@ -77,6 +77,31 @@ test('the comparison tracks both line ranges, highlights words and escapes both 
   assert.match(renderChanges({before: 'x', source: 'x\n', title: ''}), /No final newline/);
 });
 
+test('rendered edits keep both formulas, checked diagnostics and pinned editor notes distinct', () => {
+  const before = source.replace('Every real number $x$ satisfies $q(x)\\ge0$.', 'Clearly $q(x)>0$.');
+  const notes = {original: sourcePin(before), edited: sourcePin(source), reasons: ['Include <zero> & specify the domain.']};
+  const checks = {before: {findings: [{line: 8, message: 'Cannot read <Clearly>'}, {line: 2, message: 'Other warning'}]},
+    after: {findings: [], sentences: [{line: 8, outcome: 'compiled', claims: [0]}]}};
+  const html = renderChanges({before, source, title: 'Squares', checks, notes});
+  const passage = html.slice(html.indexOf('id="review-1"'), html.indexOf('<h2 id="source">'));
+  assert.match(passage, /review-old[\s\S]*Clearly <span class="katex"/);
+  assert.match(passage, /review-new[\s\S]*Every real number <span class="katex"/);
+  assert.match(passage, /Cannot read &lt;Clearly&gt;/);
+  assert.doesNotMatch(passage, /Other warning/);
+  assert.match(passage, /Leanify read a claim here/);
+  assert.match(passage, /Include &lt;zero&gt; &amp; specify/);
+  assert.match(passage, /href="#edit-1"/);
+  assert.throws(() => renderChanges({before, source: source + ' ', notes}), /source pins/);
+  assert.throws(() => renderChanges({before, source, notes: {...notes, reasons: []}}), /one reason/);
+});
+
+test('a removed paragraph stays in context, with no invented justification', () => {
+  const before = source.replace('Nothing more.', 'Omitted paragraph.\n\nNothing more.');
+  const html = renderChanges({before, source, title: 'Note'});
+  assert.match(html, /review-old[\s\S]*Omitted paragraph\.[\s\S]*No reason recorded[\s\S]*Nothing more\./);
+  assert.doesNotMatch(html, /class="review-new"/);
+});
+
 test('a comparison works before certification and is only included on request', t => {
   const {top, tex, dir} = repository();
   t.after(() => fs.rmSync(top, {recursive: true, force: true}));
@@ -91,7 +116,8 @@ test('a comparison works before certification and is only included on request', 
   assert.equal(run('--changes-only').status, 2);
   const result = run('--changes-only', '--original', original);
   assert.equal(result.status, 0, result.stderr);
-  assert.deepEqual(fs.readdirSync(out), ['changes.html']);
+  assert.ok(fs.existsSync(path.join(out, 'katex/katex.min.css')));
+  assert.ok(!fs.existsSync(index));
   assert.match(fs.readFileSync(changes, 'utf8'), /<del>private<\/del>/);
   assert.equal(run('--original', original).status, 1);
   fs.writeFileSync(reportFile, JSON.stringify(report()));

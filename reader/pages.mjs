@@ -110,7 +110,7 @@ export function projectOf(texPath) {
  * - `shortTitle`: the title on the two pages beside the reader (by default `title`).
  * - `strict`: refuse what the reader does not render, in place of showing it as source.
  */
-export function writeReaderPages({texPath, out, before, meta, title, shortTitle, bibliography, config, figureURL, sourceURL, sourceDate,
+export function writeReaderPages({texPath, out, before, checks, notes, originalDate, meta, title, shortTitle, bibliography, config, figureURL, sourceURL, sourceDate,
     address = (file, from = '') => (from ? '../' : '') + (file === '' || file.endsWith('/') ? file + 'index.html' : file),
     asset = (name, from = '') => stamped((from ? '../' : '') + name, name), icon = '',
     repository = repositoryOf(texPath), proofs: proofList, development, home = '', more = [], declarationURL = () => null, intro, sourceName, strict = false}) {
@@ -185,7 +185,9 @@ export function writeReaderPages({texPath, out, before, meta, title, shortTitle,
     fs.mkdirSync(path.join(out, 'lean'), {recursive: true});
     const changes = path.join(out, 'changes.html');
     if (before !== undefined) {
-      fs.writeFileSync(changes, renderChanges({before, source, title, article: address('')}));
+      fs.writeFileSync(changes, renderChanges({before, source, title, article: address(''), checks, notes,
+        bibliography, config, figureURL, originalDate, sourceDate: sourceDate ?? meta.sourceDate,
+        styles: ['katex/katex.min.css', 'standalone.css'].map(name => asset(name, ''))}));
     } else if (fs.existsSync(changes) && fs.readFileSync(changes, 'utf8').includes('<strong>Leanify / Source changes</strong>')) {
       fs.rmSync(changes);
     }

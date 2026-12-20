@@ -183,11 +183,38 @@ Generate a local review page once the results parse, even if proofs are still op
 leanify reader ARTICLE.tex --original ORIGINAL.tex --changes-only
 ```
 
-Open `article-reader/changes.html`. Check the highlighted words against the
-author's meaning and explain the reason for each edit using the numbered
-links such as `changes.html#edit-2`. Regenerate the page if the text changes.
-Keep the raw diff too. Use the same flattened sources on both sides when
-the article includes other files.
+Open `article-reader/changes.html`. Review the original and revised passages
+in the rendered paper. Follow **Source** to see the exact words changed.
+Use the same flattened sources on both sides for an article with included files.
+
+Write `reasons.json` in the private working folder. Copy the two source pins
+from the footer and supply **one reason per numbered edit**, in order.
+
+```json
+{
+  "original": "fnv1a64:…",
+  "edited": "fnv1a64:…",
+  "reasons": [
+    "The checker could not read ‘Whenever’. ‘For every’ binds x over the same positive reals.",
+    "Editorial only. This line break keeps the display on the page."
+  ]
+}
+```
+
+Name the exact ambiguity or unread phrase and explain how the new wording
+resolves it. For a convention, identify the later uses it covers. Distinguish
+optional edits from necessary ones. A warning on the same line alone does
+not establish necessity. If the reason is uncertain, say so. If the meaning
+changed, ask the author to resolve it. Recheck the reasons after every
+source change, including changes to the order of the edits.
+
+```sh
+leanify reader ARTICLE.tex --original ORIGINAL.tex --changes-only --reasons reasons.json
+```
+
+Check that every edit has its explanation. Link directly to
+`changes.html#review-2` for the rendered passage or `changes.html#edit-2`
+for its LaTeX. Keep the raw diff too.
 
 ## 3. Make the Lean project
 
@@ -205,7 +232,7 @@ unverified).
 ## 4. Prove
 
 ```sh
-python lean/.lake/packages/leanify/scripts/leanify_auto.py ARTICLE.tex --original ORIGINAL.tex --model "claude -p"
+python lean/.lake/packages/leanify/scripts/leanify_auto.py ARTICLE.tex --original ORIGINAL.tex --reasons reasons.json --model "claude -p"
 ```
 
 proves the routine steps by tactics, looks for counterexamples, gives the rest to the
@@ -272,11 +299,11 @@ trusted either. It takes minutes and several GB of memory.
 ## 8. Hand back
 
 After building the certificate, generate the local reader with the comparison.
-`leanify_auto.py --original ORIGINAL.tex` already does this for you. If you
+`leanify_auto.py --original ORIGINAL.tex --reasons reasons.json` already does this for you. If you
 proved by hand or edited the article since then, run
 
 ```sh
-leanify reader ARTICLE.tex --original ORIGINAL.tex
+leanify reader ARTICLE.tex --original ORIGINAL.tex --reasons reasons.json
 ```
 
 Hand back `article-reader/index.html` with its whole folder. The **Changes**
